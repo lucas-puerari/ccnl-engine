@@ -3293,8 +3293,7 @@
       "status": "open",
       "rulesets": [
         "legno-arredamento-federlegno",
-        "noleggio-autobus-conducente-anav",
-        "poste-italiane-k700"
+        "noleggio-autobus-conducente-anav"
       ],
       "applies_when": {
         "trigger": "path"
