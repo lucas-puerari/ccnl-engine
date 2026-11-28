@@ -417,7 +417,9 @@ def test_the_provisional_limitations_are_not_gaps() -> None:
     assert "disability_permit_tfr" not in met
     assert "una_tantum_readings" not in met
     assert "sickness_cumulation_window" not in {*met, *outside}
-    paying, _ = report.ccnl_limitations(load_ccnl("poste-italiane-k700"), engine)
+    paying, _ = report.ccnl_limitations(
+        load_ccnl("legno-arredamento-federlegno"), engine
+    )
     assert "una_tantum_readings" in paying
 
 

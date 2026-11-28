@@ -314,6 +314,32 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-poste-italiane-k700-una-tantum",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The readings (months, part-time, taxation) of the una tantum of the CCNL 2024-2027.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
+            "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db"
+          }
+        ],
+        "findings": [
+          "Allegato 10 (PDF pp. 177-178): the anticipo is accrued per month of service over 15 days from July 2024 to August 2025, the vacanza at 1/12 per such month of the first half of 2024; both paid in September 2024, the year they belong to.",
+          "Art. 23 sets no part-time rule for them: the law's re-proportioning applies (d.lgs. 81/2015 art. 7 c. 2)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.una_tantum"
+        ]
       }
     ]
   },
@@ -451,6 +477,86 @@
             "verification_status": "unverified",
             "effective_from": "2024-09-01"
           }
+        },
+        "readings": {
+          "months": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "uilposte-ccnl-poste-2024",
+                "title": "CCNL Poste Italiane 2024-2027 (UILposte)",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "177",
+              "section": "Allegato 10 - Anticipo su futuri miglioramenti economici",
+              "quote": "Le somme sopraindicate, maturate pro quota per ogni mese di servizio o frazione di esso superiore a 15 giorni per il periodo dal 1 luglio 2024 al 31 agosto 2025"
+            },
+            "transformation": "Months of service, a fraction over 15 days counting whole (month_min_days 16), over the 14 months from 1 July 2024 to 31 August 2025; service months, so an absence does not reduce them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-una-tantum"
+            }
+          },
+          "part_time": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "uilposte-ccnl-poste-2024",
+                "title": "CCNL Poste Italiane 2024-2027 (UILposte)",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "67",
+              "section": "Art. 23 - Rapporto di lavoro a tempo parziale",
+              "quote": "Al personale a tempo parziale non deve essere riservato un trattamento meno favorevole rispetto al lavoratore a tempo pieno di pari inquadramento e devono essere applicate le tutele contrattuali e di legge."
+            },
+            "transformation": "The CCNL sets no part-time rule of its own for the una tantum: the law re-proportions the pay of a part-time worker to the reduced hours (d.lgs. 81/2015 art. 7 c. 2), so the amount is paid in proportion to the weekly hours of the run of the installment.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-una-tantum"
+            }
+          },
+          "taxation": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "uilposte-ccnl-poste-2024",
+                "title": "CCNL Poste Italiane 2024-2027 (UILposte)",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "177",
+              "section": "Allegato 10 - Anticipo su futuri miglioramenti economici",
+              "quote": "verranno corrisposte a titolo di anticipo sui futuri miglioramenti economici dei minimi contrattuali di cui alla tabella dell' Allegato 9"
+            },
+            "transformation": "An advance on the future increases of the minimum tables, paid with the pay of September 2024 for months up to August 2025: current pay of the year it is paid in, ordinary withholding, not arrears of past years.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-una-tantum"
+            }
+          }
         }
       },
       {
@@ -499,6 +605,86 @@
             "verification_status": "verified",
             "review_id": "2026-11-08-ai-vacanza-2024",
             "effective_from": "2024-09-01"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "uilposte-ccnl-poste-2024",
+                "title": "CCNL Poste Italiane 2024-2027 (UILposte)",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "178",
+              "section": "Allegato 10 - Vacanza contrattuale",
+              "quote": "Tali somme saranno corrisposte nella misura di 1/12 per ogni mese di servizio o frazione di esso superiore a 15 giorni, prestato nel suddetto periodo."
+            },
+            "transformation": "1/12 for each month of service, a fraction over 15 days counting whole (month_min_days 16, accrual_denominator 12), in the first half of 2024.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-una-tantum"
+            }
+          },
+          "part_time": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "uilposte-ccnl-poste-2024",
+                "title": "CCNL Poste Italiane 2024-2027 (UILposte)",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "67",
+              "section": "Art. 23 - Rapporto di lavoro a tempo parziale",
+              "quote": "Al personale a tempo parziale non deve essere riservato un trattamento meno favorevole rispetto al lavoratore a tempo pieno di pari inquadramento e devono essere applicate le tutele contrattuali e di legge."
+            },
+            "transformation": "The CCNL sets no part-time rule of its own for the una tantum: the law re-proportions the pay of a part-time worker to the reduced hours (d.lgs. 81/2015 art. 7 c. 2), so the amount is paid in proportion to the weekly hours of the run of the installment.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-una-tantum"
+            }
+          },
+          "taxation": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "uilposte-ccnl-poste-2024",
+                "title": "CCNL Poste Italiane 2024-2027 (UILposte)",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "178",
+              "section": "Allegato 10 - Vacanza contrattuale",
+              "quote": "Le somme sopraindicate verranno corrisposte, a titolo di vacanza contrattuale per il primo semestre 2024"
+            },
+            "transformation": "The vacanza contrattuale of the first half of 2024, paid with the pay of September 2024: pay of the same year, ordinary withholding, not arrears of a past year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-una-tantum"
+            }
           }
         }
       }
@@ -2169,7 +2355,7 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "5c83f527d985503f24105fcffd6c182998445be93c644a57cd913ddbb40966d5",
+    "source_hash": "68bd48f6c11816443d5943deabe48f4d5eb05d6d5b05c557266715f93365d637",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
