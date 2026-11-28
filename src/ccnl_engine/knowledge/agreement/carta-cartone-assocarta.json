@@ -226,6 +226,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-sunday-holidays",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
+            "sha256": "0f5fed9944514d7364253221b29fee9c45c621897309f8f4e748f30adb6690c7"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ]
       }
     ]
   },
@@ -2917,7 +2938,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
     "verification_status": "unverified",
-    "source_hash": "d69f44c1dc8ef30a4c6eabc85a17d86a0148477d899a1383342d81b6894e0d70",
+    "source_hash": "d7a93a3bc8b08ee84b5f1292f22d64620ceb2d2118a20fd61b188746f7e81c6c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3450,6 +3471,48 @@
             "verification_status": "verified",
             "review_id": "2026-11-16-ai-carta-cartone-assocarta-time-supplements"
           }
+        }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "11-04",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": 26,
+      "exclude_compensatory_rest_day": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "138131",
+            "title": "Accordo firmato 2021 — Giorni Festivi",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
+            "sha256": "0f5fed9944514d7364253221b29fee9c45c621897309f8f4e748f30adb6690c7"
+          },
+          "page": "2",
+          "section": "Giorni Festivi",
+          "quote": "Nel caso in cui una delle festività di cui alle lettere b) e c) cada di domenica, è dovuto in aggiunta al normale trattamento economico, un importo pari a un ventiseiesimo della normale retribuzione mensile."
+        },
+        "transformation": "Le lettere b) e c), elencate nello stesso articolo del documento 138131, corrispondono ai codici indicati; la clausola assegna 1/26 della normale retribuzione mensile. Lo stesso articolo estende il trattamento al 4 novembre, celebrato la domenica successiva, ed esclude un compenso per la festività coincidente con il riposo compensativo. Non prevede una quota per sabato, coincidenza con altra festività o riposo settimanale in generale. Non si include il 4 ottobre dell'ipotesi 2026, la cui applicabilità è subordinata alla firma definitiva e per il quale non è attestata la quota domenicale.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
+          "effective_from": "2021-01-01",
+          "verification_status": "unverified"
         }
       }
     }
