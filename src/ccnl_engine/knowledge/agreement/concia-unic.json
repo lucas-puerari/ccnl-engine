@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "5e653d6967ef3160633793e5d129000e88ef6fe49c562e7a49036a674f5f58db",
+    "source_hash": "58e45e039db69335ec8bb2059e57aadd9c66394f183cea07862c80ca5e89f8d5",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -3134,7 +3134,7 @@
   ],
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -3393,6 +3393,410 @@
               "effective_from": "2024-03-01"
             },
             "transformation": "The text does not say what the '1a ora' counts over; read as the first night overtime hour of each day, as the metalmeccanico 'prime 2 ore'."
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          },
+          "page": "69",
+          "section": "Art. 50, commi 1-3; Art. 46, comma 1; Art. 31, lett. a1; Art. 35, comma 3",
+          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173, fatto salvo il caso dell’art.51. La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal 1° comma dell’art. 46."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario fuori dai turni avvicendati, gruppo 3 (22:00–06:00).",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "58",
+              "section": "Art. 35, comma 1, punto 4; Art. 31, definizione di lavoro notturno",
+              "quote": "4) lavoro notturno non compreso in turni avvicendati: lavoratori di cui al gruppo 3 dell’art. 26                                                              30%"
+            },
+            "transformation": "Lavoro notturno ordinario fuori dai turni avvicendati, gruppo 3 (22:00–06:00).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_NIGHT_1",
+          "description": "Lavoro notturno ordinario fuori dai turni avvicendati: gruppi Q, 1 (impiegati) e 2 (qualifiche speciali); 22:00–06:00.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "58",
+              "section": "Art. 35, comma 1, punto 4; Art. 26; Art. 31",
+              "quote": "lavoratori di cui ai gruppi Q, 1 e 2 dell’art. 26                                                       50%"
+            },
+            "transformation": "Lavoro notturno ordinario fuori dai turni avvicendati: gruppi Q, 1 (impiegati) e 2 (qualifiche speciali); 22:00–06:00.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Lavoro ordinario nelle festività considerate festive (art. 38, lett. b e c). Le ore festive sono pagate oltre al mensile con maggiorazione.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "58",
+              "section": "Art. 35, comma 1, punto 3 e comma 2",
+              "quote": "3) lavoro non straordinario compiuto nei giorni considerati festivi                                        50%"
+            },
+            "transformation": "Lavoro ordinario nelle festività considerate festive (art. 38, lett. b e c). Le ore festive sono pagate oltre al mensile con maggiorazione.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_3",
+          "description": "Lavoro ordinario nel giorno destinato al riposo settimanale, se qualificato festivo ai sensi dell'art. 31; distinguere dalla domenica con riposo compensativo (27%).",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "57",
+              "section": "Art. 31, definizione di lavoro festivo; Art. 35, comma 1, punto 3",
+              "quote": "È considerato lavoro festivo quello effettuato nelle giornate destinate al riposo settimanale o nei giorni di festività di cui ai punti b) e c) dell’art. 38."
+            },
+            "transformation": "Lavoro ordinario nel giorno destinato al riposo settimanale, se qualificato festivo ai sensi dell'art. 31; distinguere dalla domenica con riposo compensativo (27%).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_4",
+          "description": "Lavoro domenicale con riposo compensativo.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.27"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "58",
+              "section": "Art. 35, comma 1, punto 6",
+              "quote": "6) lavoro domenicale con riposo compensativo                                                               27%"
+            },
+            "transformation": "Lavoro domenicale con riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_5",
+          "description": "Turni diurni avvicendati, anche soltanto due turni diurni; per donne e minori con mezz'ora di riposo retribuita la percentuale è ridotta di 4 punti.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.04"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "58",
+              "section": "Art. 35, comma 1, punto 5, lett. a; chiarimento a verbale, punto 2",
+              "quote": "5) lavoro effettuato in turni avvicendati: a) turni diurni                                                                                          4%"
+            },
+            "transformation": "Turni diurni avvicendati, anche soltanto due turni diurni; per donne e minori con mezz'ora di riposo retribuita la percentuale è ridotta di 4 punti.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_6",
+          "description": "Turno notturno avvicendato; per donne e minori con mezz'ora di riposo retribuita la percentuale è ridotta di 4 punti.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.37"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "58",
+              "section": "Art. 35, comma 1, punto 5, lett. b",
+              "quote": "b) turno notturno                                                                                       37%"
+            },
+            "transformation": "Turno notturno avvicendato; per donne e minori con mezz'ora di riposo retribuita la percentuale è ridotta di 4 punti.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT_7",
+          "description": "Turno notturno avvicendato in festività: 37% più 50%; caveat riduzione di 4 punti per donne/minori con pausa retribuita.",
+          "work": "night_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.87"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "59",
+              "section": "Art. 35, comma 6 e comma 1, punti 3 e 5",
+              "quote": "nei confronti del personale turnista, alle percentuali sopra previste per il lavoro effettuato in turni avvicendati andrà aggiunta la percentuale di maggiorazione di cui al precedente punto 6, in caso di lavoro prestato in giornata domenicale, o la percentuale di cui al precedente punto 3, in caso di lavoro prestato nei giorni considerati festivi."
+            },
+            "transformation": "Turno notturno avvicendato in festività: 37% più 50%; caveat riduzione di 4 punti per donne/minori con pausa retribuita.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST_8",
+          "description": "Turno notturno avvicendato domenicale con riposo compensativo: 37% più 27%; caveat riduzione di 4 punti per donne/minori con pausa retribuita.",
+          "work": "night_holiday_shift_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-11-01",
+                "valid_until": null,
+                "value": "0.64"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-148617",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+              },
+              "page": "59",
+              "section": "Art. 35, comma 6 e comma 1, punti 5 e 6",
+              "quote": "nei confronti del personale turnista, alle percentuali sopra previste per il lavoro effettuato in turni avvicendati andrà aggiunta la percentuale di maggiorazione di cui al precedente punto 6, in caso di lavoro prestato in giornata domenicale, o la percentuale di cui al precedente punto 3, in caso di lavoro prestato nei giorni considerati festivi."
+            },
+            "transformation": "Turno notturno avvicendato domenicale con riposo compensativo: 37% più 27%; caveat riduzione di 4 punti per donne/minori con pausa retribuita.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+            }
           }
         }
       ]
@@ -3783,6 +4187,46 @@
         },
         "transformation": "Le 4 ore sono gruppi di frazionamento, non ore equiparate a una giornata: day_hours=null. Per i part-time fino a 20 ore settimanali il gruppo è ridotto a 2 ore: part_time_scaled=true. La clausola non indica una data di applicazione specifica: effective_from=null."
       }
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "long_mission_discount": "0.30",
+      "two_month_mission_discount": "0.60",
+      "habitual_discount": "0.60",
+      "daily_share": {
+        "rate": "0.5",
+        "base": "pay",
+        "divisor": "25",
+        "no_overnight_discount": "0.26",
+        "partial_from_hours": "12",
+        "partial_rate": "0.5"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-148617-concia",
+            "title": "CCNL Concia (UNIC), testo depositato al CNEL, accordo 148617",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          },
+          "page": "70-71",
+          "section": "Art. 54 - Trasferta",
+          "quote": "d) una indennità per il rimborso delle spese non documentabili, diverse da quelle di cui alla lettera c), pari al 50% della retribuzione giornaliera di cui al 1° comma dell’art. 46, se la missione dura oltre le 12 ore sino alle 24 ore."
+        },
+        "transformation": "50% of the daily pay (the paga mensile of art. 46 c. 1 over 25, art. 50) for each day of a mission over 12 hours, nothing at or below 12 hours; after the first month 35% and after the second 20% (discounts 0.30 and 0.60), 20% for a worker whose job is habitual travel (discount 0.60); without an overnight stay 37%, 26% and 15% (discount 0.26 of each, which gives 37%, 25.9% and 14.8%: the last two rounded down by 0.1 and 0.2 points). Out of the pay 'a nessun effetto': no TFR.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2016-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-concia-unic-time-supplements"
+        }
+      }
     }
   },
   "coverage": {
@@ -4019,6 +4463,29 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-concia-unic-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:night], bands[2:holiday], bands[3:rest_day], bands[4:sunday], bands[5:day_shift], bands[6:night_shift], bands[7:night_holiday_shift], bands[8:night_holiday_shift_compensatory_rest].",
+          "Art. 54 (PDF pp. 70-71): the trasferta allowance as a share of the daily pay, 50% over 12 hours, 35% after a month, 20% after two months or for habitual travel, reduced without an overnight stay; out of every institute."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ],
