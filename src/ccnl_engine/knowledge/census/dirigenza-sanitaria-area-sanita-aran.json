@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "dirigenza-sanitaria-area-sanita-aran",
-  "requirements": [
-    {
-      "id": "position_pay_missing",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Retribuzione di posizione (Art. 14): obbligatoria ma variabile per tipo incarico. Non modellata — out_of_scope.",
-      "calculation": "ccnl/dirigenza-sanitaria-area-sanita-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Take the retribuzione di posizione (Art. 14) as a worker fact by type of incarico, or document IndividualElement as its channel.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "dirigenza-sanitaria-area-sanita-aran/position_pay_missing"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

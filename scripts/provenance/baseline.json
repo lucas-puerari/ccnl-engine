@@ -49,9 +49,6 @@
       "accrual_rule": "missing",
       "additional_months[2022-04-01]": "assumed"
     },
-    "agreement/funivie-anef.json": {
-      "accrual_rule": "missing"
-    },
     "agreement/gomma-plastica-federazione-gomma-plastica.json": {
       "accrual_rule": "missing"
     },
@@ -99,9 +96,6 @@
     "agreement/noleggio-autobus-conducente-anav.json": {
       "levels[Q1].fixed_allowances[INDENNITA_FUNZIONE]": "assumed",
       "levels[Q2].fixed_allowances[INDENNITA_FUNZIONE]": "assumed"
-    },
-    "agreement/ortofrutticoli-agrumari.json": {
-      "work_rules.absence_rules": "assumed"
     },
     "agreement/pelli-cuoio-industria-assopellettieri.json": {
       "accrual_rule": "missing",
@@ -507,9 +501,6 @@
       "cooperative-sociali/role_conditions_caller_stated",
       "cooperative-sociali/type_b_disadvantaged_exemption"
     ],
-    "agreement/dirigenza-sanitaria-area-sanita-aran.json": [
-      "dirigenza-sanitaria-area-sanita-aran/position_pay_missing"
-    ],
     "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json": [
       "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing",
       "dirigenza-sanitaria-medico-veterinaria-aran/specificita_pre_2025_estimated",
@@ -691,9 +682,6 @@
     ],
     "agreement/organizzazioni-allevatori-aia.json": [
       "organizzazioni-allevatori-aia/apprentice_inps_rates_unsourced"
-    ],
-    "agreement/ortofrutticoli-agrumari.json": [
-      "ortofrutticoli-agrumari/apprenticeship_other_durations"
     ],
     "agreement/panificazione-artigianato-confartigianato.json": [
       "panificazione-artigianato-confartigianato/ert_veneto",
