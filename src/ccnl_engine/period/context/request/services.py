@@ -15,7 +15,11 @@ from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.hourly.services import upcoming_percentages
 from ccnl_engine.compensation.presence.rules import add_daily_presence
 from ccnl_engine.compensation.proration.services import run_proration
-from ccnl_engine.compensation.una_tantum.rules import UNA_TANTUM, una_tantum_events
+from ccnl_engine.compensation.una_tantum.rules import (
+    UNA_TANTUM,
+    una_tantum_events,
+    unsourced,
+)
 from ccnl_engine.employment.category.rules import resolve_worker_category
 from ccnl_engine.extra_month.liquidation.services import run_settlements
 from ccnl_engine.extra_month.offset.services import offset_fourteenth
@@ -103,8 +107,9 @@ def build_context(
         request, contract, worker_category, change, (chain, settlements)
     )
     una_tantum, met = una_tantum_events(request, contract.ccnl, payment.run_id.kind)
-    if met:
+    if unsourced(met):
         chain = replace(chain, limitations=(*chain.limitations, UNA_TANTUM))
+    if una_tantum:
         request = replace(request, events=(*request.events, *una_tantum))
     request, contract = _with_equalisation(request, contract, payment.run_id.kind)
     schedule = resolve_withholding_schedule(request, payment, contract.ccnl, competence)

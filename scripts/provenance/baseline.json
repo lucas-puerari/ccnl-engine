@@ -1,8 +1,5 @@
 {
   "weak_rules": {
-    "agreement/agenti-immobiliari-fiaip.json": {
-      "seniority_increments": "assumed"
-    },
     "agreement/alimentaristi-cooperative-e016.json": {
       "additional_months[2023-12-01]": "assumed"
     },
@@ -504,9 +501,6 @@
       "cooperative-sociali/role_conditions_caller_stated",
       "cooperative-sociali/type_b_disadvantaged_exemption"
     ],
-    "agreement/dirigenza-sanitaria-area-sanita-aran.json": [
-      "dirigenza-sanitaria-area-sanita-aran/position_pay_missing"
-    ],
     "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json": [
       "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing",
       "dirigenza-sanitaria-medico-veterinaria-aran/specificita_pre_2025_estimated",
@@ -739,9 +733,6 @@
       "sanita-privata-aiop-aris/frozen_individual_seniority",
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
-    ],
-    "agreement/scuole-materne-fism.json": [
-      "scuole-materne-fism/salario_di_anzianita"
     ],
     "agreement/scuole-private-agidae.json": [
       "scuole-private-agidae/salario_di_anzianita"
