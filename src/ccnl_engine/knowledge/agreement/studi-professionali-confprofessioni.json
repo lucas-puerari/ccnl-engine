@@ -127,7 +127,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the availability allowance."
+          "remediation": "Resolved on 2026-11-28: work_rules.intermittent_availability, paid by IntermittentAvailabilityEvent.",
+          "status": "resolved"
         }
       },
       {
@@ -2382,7 +2383,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "08ae7a09aa547c53ca91c9d72d0c7508ff44f01f3a93431d8fe0f3ea87d25f74",
+    "source_hash": "ad1e61dfd7369d9d349a1c844564f182beb6e804605022b1e1f79e6396357a40",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3961,6 +3962,36 @@
           }
         }
       }
+    },
+    "intermittent_availability": {
+      "rate": "0.30",
+      "with_extra_months": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-ccnl-2026-04-10",
+            "title": "CCNL Studi professionali, testo completo del 10 aprile 2026 (Confprofessioni)",
+            "kind": "associazione",
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          },
+          "page": "81",
+          "section": "Art. 58 - Lavoro intermittente, Indennità di disponibilità",
+          "quote": "Il valore minimo dell’indennità di disponibilità viene determinata nella misura del 30% della retribuzione. La base di calcolo è costituita dalla normale retribuzione di cui all’art. 135 del presente CCNL e dai ratei di mensilità aggiuntive."
+        },
+        "transformation": "30% of the monthly normale retribuzione of art. 135 (minimum, seniority, ad personam and other continuous elements: the cash pay of the regular month), times the 14 monthly payments over 12 for the ratei, for the share of the month the worker was available. The text says no divisor for the allowance: the share is the caller's.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-04-10",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-studi-intermittent"
+        }
+      }
     }
   },
   "verification": {
@@ -4670,6 +4701,27 @@
           "work_rules.insured_absence.maternity",
           "work_rules.sickness_rules.holiday",
           "work_rules.insured_absence.injury.holiday"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-studi-intermittent",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 58 of the text of 10 April 2026 (PDF p. 81) by sha256, against D.Lgs. 81/2015 art. 16.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "Modelled the availability allowance of the lavoro intermittente: 30% of the normale retribuzione and the ratei."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.intermittent_availability"
         ]
       }
     ],

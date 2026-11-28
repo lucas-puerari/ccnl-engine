@@ -44,6 +44,7 @@ from ccnl_engine.events import (
     ExtraordinaryLeaveEvent,
     FlexibilityWeekEvent,
     HourlyParentalLeaveEvent,
+    IntermittentAvailabilityEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
     MealIndennityEvent,
@@ -332,6 +333,7 @@ def test_report_leaves_out_declared_amounts() -> None:
 #: records its own decision.
 _FACTS_ONLY = frozenset({
     StandbyEvent,
+    IntermittentAvailabilityEvent,
     SicknessEpisode,
     MaternityLeaveEvent,
     PaternityLeaveEvent,

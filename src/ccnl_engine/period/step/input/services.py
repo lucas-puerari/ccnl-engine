@@ -32,17 +32,19 @@ from ccnl_engine.irpef.prior.rules import conguaglio_intake
 from ccnl_engine.leave.services import leave_terms
 from ccnl_engine.pay_item.services import _hours_value
 from ccnl_engine.pension_fund.decision.services import pension_terms
+from ccnl_engine.period.step.input.terms import (
+    availability_terms,
+    standby_terms,
+    travel_terms,
+)
 from ccnl_engine.regime.requirement.rules import worker_facts_of
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.severance.provision.services import tfr_treasury_fund
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.termination.notice.services import notice_terms
 from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
-from ccnl_engine.variable_pay.travel.terms import TravelTerms
-from ccnl_engine.working_time.hourly.components import cash_pay
 from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
-from ccnl_engine.working_time.standby.handlers import StandbyTerms
 
 if TYPE_CHECKING:
     from ccnl_engine.event.total.handlers import _EventTotals
@@ -98,34 +100,11 @@ def variable_events(
         sickness=sickness_terms(ctx),
         insured=insured_terms(ctx),
         travel_allowance=var_pay.travel_allowance,
-        standby=_standby_terms(ctx),
-        ccnl_travel=_travel_terms(ctx),
+        standby=standby_terms(ctx),
+        availability=availability_terms(ctx),
+        ccnl_travel=travel_terms(ctx),
         leave=leave_terms(ctx),
         notice=notice_terms(ctx),
-    )
-
-
-def _travel_terms(ctx: RunContext) -> TravelTerms:
-    ccnl = ctx.contract.ccnl
-    bands = CCNLOvertimeBands.of(ccnl, ctx.contract.tctx.competence.year)
-    return TravelTerms(
-        None if ccnl.work_rules is None else ccnl.work_rules.travel_allowance,
-        bands.ruleset,
-        ctx.regular_chain.base,
-        cash_pay(ctx.regular_chain),
-        ctx.regular_chain.base + ctx.regular_chain.seniority,
-    )
-
-
-def _standby_terms(ctx: RunContext) -> StandbyTerms:
-    ccnl = ctx.contract.ccnl
-    work = ccnl.work_rules
-    bands = CCNLOvertimeBands.of(ccnl, ctx.contract.tctx.competence.year)
-    return StandbyTerms(
-        None if work is None else work.standby_rules,
-        ctx.request.level_code,
-        bands.ruleset,
-        bands.version,
     )
 
 

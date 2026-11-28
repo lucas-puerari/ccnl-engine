@@ -215,6 +215,20 @@
     "legal_basis": "Art. 51 TUIR; TFR as the CCNL sets (art. 2120 c. 2 c.c.), read from its standby rules"
   },
   {
+    "policy_id": "it/earning/intermittent_availability",
+    "policy_version": "2026.1",
+    "kinds": [
+      "availability_earning"
+    ],
+    "effective_from": "2000-01-01",
+    "effective_until": null,
+    "tax": "ordinary",
+    "contribution": "included",
+    "tfr": "excluded",
+    "cost": "employee_cash",
+    "legal_basis": "D.Lgs. 81/2015 art. 16: the indennità di disponibilità is excluded from every institute of law or contract (no TFR) and bears contributions on its actual amount; art. 51 TUIR"
+  },
+  {
     "policy_id": "it/tfr/accrual",
     "policy_version": "2026.1",
     "kinds": [
