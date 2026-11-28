@@ -184,6 +184,8 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     series = band.abroad if event.abroad else band.italy
     with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
         daily = series.value_at(event.event_date)
+    if rules.bands_divisor is not None:
+        daily = money(daily * terms.monthly("pay") / rules.bands_divisor)
     return _discounted_daily(event, rules, daily)
 
 
