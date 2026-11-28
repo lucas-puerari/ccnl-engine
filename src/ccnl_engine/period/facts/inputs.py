@@ -45,6 +45,11 @@ class PeriodFacts:
             operatori di vendita art. 15); the engine pays its twelfths
             with those of the fixed part.  ``None`` is unknown, zero
             confirms a fixed-only worker.
+        commission_fixed_part: Monthly fixed part, full time, agreed in
+            writing with a worker paid by commission (Commercio art. 217);
+            it replaces the paga base of the level, and a regular run tops
+            it and the commissions of the month up to the CCNL minimum.
+            ``None`` is unknown: a month with commissions is then blocked.
         hourly_pay_elements: Sum of additional hourly remuneration elements
             applicable to contractual hourly pay, excluding monthly elements
             already in monthly pay. ``None`` means unknown, zero confirms none.
@@ -93,6 +98,7 @@ class PeriodFacts:
     paid_holiday_days: PaidHolidayDays | None = None
     hourly_pay_elements: Decimal | None = None
     commission_average: Decimal | None = None
+    commission_fixed_part: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
     events: tuple[WorkEvent, ...] = ()
@@ -135,13 +141,14 @@ class PeriodFacts:
             feature=feature,
             optional=True,
         )
-        require_decimal(
-            self.commission_average,
-            "PeriodFacts.commission_average",
-            feature=feature,
-            minimum=Decimal(0),
-            optional=True,
-        )
+        for name in ("commission_average", "commission_fixed_part"):
+            require_decimal(
+                getattr(self, name),
+                f"PeriodFacts.{name}",
+                feature=feature,
+                minimum=Decimal(0),
+                optional=True,
+            )
         require_decimal(
             self.hourly_pay_elements,
             "PeriodFacts.hourly_pay_elements",
