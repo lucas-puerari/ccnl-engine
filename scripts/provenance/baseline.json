@@ -541,8 +541,7 @@
       "farmacie-municipalizzate-assofarm/terziario_rates_proxy"
     ],
     "agreement/federcasa.json": [
-      "federcasa/ivc_renewal_gap",
-      "federcasa/terziario_rates_proxy"
+      "federcasa/ivc_renewal_gap"
     ],
     "agreement/fiori-recisi-ancef.json": [
       "fiori-recisi-ancef/apprentice_seniority"
