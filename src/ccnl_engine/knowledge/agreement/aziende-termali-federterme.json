@@ -132,7 +132,20 @@
               "apprentice"
             ]
           },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note."
+          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5",
+              "title": "CCNL 2024-2027: art. 13 (pp. 21-23) refers what it does not rule to the staff with a qualifica only 'in quanto applicabile'; art. 36 (pp. 45-47) gives the increments to 'le lavoratrici/i lavoratori' without naming the apprentices."
+            },
+            {
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
+              "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db",
+              "title": "PDF p. 28 (stampata p. 24), d.lgs. 81/2015, art. 42, comma 5 e lett. b. Nessun importo di scatto è previsto in questa disposizione."
+            }
+          ]
         }
       },
       {
@@ -2876,7 +2889,7 @@
     "effective_until": null,
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "935fae09af0e1041658768510ffd24b049bf307a9a148c87f8b51a0c5b8be271",
+    "source_hash": "6c93c50432ebe316abb68a8b376caf342d9340bcf139e4bd7c53ad0d5ae2809b",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3507,6 +3520,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-aziende-termali-federterme-apprentice-seniority",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether apprentices accrue seniority increments.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Arts. 13 and 36 do not settle whether apprentices accrue the increments (a conditional reference only): apprentice_seniority declared an unsourced residual."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
         ]
       }
     ]

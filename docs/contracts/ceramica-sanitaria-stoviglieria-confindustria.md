@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -61,6 +61,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the OCR of the source. | corrected | Added the comporto window of the CCNL. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The holidays falling on a Sunday and the ex festività of 4 November. | corrected | PDF p. 102 (scanned, OCR): a holiday of letters b) and c) on a Sunday is paid a day of retribuzione di fatto; 4 November is paid 8/173 with the August pay.<br>The patron saint and the turnisti of the semicontinuous night shift (rest days in place of the pay) are not modelled. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Accordo apprendistato 17 luglio 2012, art. 7 (PDF p. 7): the apprentice is paid 95% of the livello salariale (minimo di categoria and IPO) for the whole contract, with no increment; on confirmation the seniority runs from the start of the apprenticeship. |
 
 ## Salary table
 
@@ -119,13 +120,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `seniority` applies; contract type in apprentice.
 
     **Remediation:** Resolved as a duplicate of ceramica-industria-confindustria/apprentice_seniority, which stays open (review of 2026-10-30): both track the missing parameters.seniority_increments.apprentice_amount, which makes seniority_first_cadence pay apprentices no increment.
-
-!!! warning "ceramica-sanitaria-stoviglieria-confindustria/apprentice_seniority · seniority · impact unknown · open"
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
-
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -304,6 +298,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICESHIP: 95% of destination level (base + IPO) for full contract duration. Confirmed by ISFOL official monitoring report (old.isfol.it, citing the ceramica apprendistato agreement of 17/07/2012): 'La retribuzione dell’apprendista per tutta la durata del contratto formativo di qualificazione è fissata nella misura del 95% del livello salariale (minimo di categoria più indennità di posizione)'. The 22/07/2024 renewal modifies Arts. 75 and 80-82 but independent sources confirm no change to apprenticeship structure. Maximum legal duration per D.Lgs 81/2015 Art. 44.
     
     SUB-SECTOR: CERAMICA SANITARIA E STOVIGLIERIA of CCNL B122 (table on p. 3 of the 2024 renewal tables): a lower minimum and a higher IPO than Piastrelle and Refrattari, which the sibling ceramica-industria-confindustria models, and a level E3 they do not have. The other rules are copied from that sibling.
+    
+    APPRENTICE SENIORITY (accordo apprendistato 17 luglio 2012, art. 7, PDF p. 7): 'Il trattamento retributivo dell’apprendista, per tutta la durata del contratto formativo di qualificazione, viene fissato nella misura del 95% del livello salariale (minimo di categoria più indennità di posizione organizzativa)': no increment during the apprenticeship (apprentice_amount 0); 'L’anzianità di servizio sarà computata, in caso di conferma del rapporto a tempo indeterminato, dalla data di instaurazione dell’apprendistato' (apprenticeship_credit_share 1).
     
     LEVEL E3: the seniority increment of E3 is the one of the other E levels (8.78), the increments being set by category letter; the level description and the apprenticeship track are those of E2.
     

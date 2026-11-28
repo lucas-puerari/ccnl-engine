@@ -397,7 +397,6 @@
       "autostrade-trafori/sickness_pay_bands"
     ],
     "agreement/aziende-termali-federterme.json": [
-      "aziende-termali-federterme/apprentice_seniority",
       "aziende-termali-federterme/ebiterme_fontur_funds",
       "aziende-termali-federterme/terziario_inps_rates_unverified"
     ],
@@ -419,12 +418,6 @@
       "ced-assoced/maternity_holiday_scope",
       "ced-assoced/shift_allowances",
       "ced-assoced/terziario_inps_rates_unverified"
-    ],
-    "agreement/cemento-calce-gesso-industria.json": [
-      "cemento-calce-gesso-industria/apprentice_seniority"
-    ],
-    "agreement/ceramica-sanitaria-stoviglieria-confindustria.json": [
-      "ceramica-sanitaria-stoviglieria-confindustria/apprentice_seniority"
     ],
     "agreement/chimica-farmaceutica-federchimica.json": [
       "chimica-farmaceutica-federchimica/absence_hours",
