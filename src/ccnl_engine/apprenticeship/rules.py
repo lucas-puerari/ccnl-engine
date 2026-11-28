@@ -10,13 +10,13 @@ from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
 )
+from ccnl_engine.apprenticeship.period import period_index
 from ccnl_engine.compensation.element.rules import _allowance_active, _level_chain
 from ccnl_engine.compensation.ladder.rules import level_below
 from ccnl_engine.errors import OutOfScopeError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
         ApprenticeshipTrack,
         ApprenticeshipUnderClassification,
     )
-    from ccnl_engine.compensation.element.types import MonthlyPayChain, MonthPeriod
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.inputs import Apprentice
@@ -40,22 +40,6 @@ PCT_UNDECLARED = "apprenticeship_pct_undeclared_components"
 #: Variant of the CCNL limitation of a midpoint period whose components the
 #: CCNL text read for the ruleset does not settle.
 MIDPOINT_VARIANT = "apprenticeship_midpoint_components"
-
-
-def _find_period_index(periods: Sequence[MonthPeriod], months_elapsed: int) -> int:
-    for i, period in enumerate(periods):
-        if period.months_from <= months_elapsed and (
-            period.months_until is None or months_elapsed < period.months_until
-        ):
-            return i
-    msg = f"no apprenticeship period covers months_elapsed={months_elapsed}"
-    remediation = "Verify that months_elapsed is within the range covered by the track."
-    raise OutOfScopeError(
-        msg,
-        reason="no_period",
-        feature="apprenticeship",
-        remediation=remediation,
-    )
 
 
 def _eligible_destination_levels(ccnl: CCNL) -> list[str]:
@@ -264,16 +248,13 @@ def _apprentice_chain(
     seniority_months: int | None = None,
 ) -> tuple[MonthlyPayChain, Decimal | None, str | None]:
     track = _select_track(ccnl, level, employment)
-    period_index = _find_period_index(
-        track.periods,  # type: ignore[arg-type]
-        employment.months_elapsed,
-    )
+    index = period_index(ccnl, track, employment)
     if isinstance(track, ApprenticeshipPercentage):
         return _percentage_track_chain(
             ccnl,
             level,
             track,
-            period_index,
+            index,
             count,
             roles,
             as_of,
@@ -284,7 +265,7 @@ def _apprentice_chain(
         ccnl,
         level,
         track,
-        period_index,
+        index,
         count,
         roles,
         as_of,
