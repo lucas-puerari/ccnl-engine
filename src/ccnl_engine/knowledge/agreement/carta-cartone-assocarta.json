@@ -75,7 +75,7 @@
       },
       {
         "kind": "simplification",
-        "text": "EMC CHECK: aggregators and a payroll firm print 2026 minimi without the EMC (C1 1960.11 = 1835.11 + 125), but none cites a clause removing it; the signed 2026 ipotesi keeps Art. 100 bis and Art. 49. The Assocarta 'nota illustrativa e tabella nuovi minimi' of 24/02/2026 is members-only and was not read: if it shows the EMC absorbed, the 2026-2028 values are EUR 13-33 too high.",
+        "text": "EMC CHECK: art. 49 of the CCNL of 2021 defines the stipendio as 'i valori del TEM e dell'Elemento di Modernizzazione Contrattuale dei minimi tabellari' (CNEL 138131, p. 44), and art. 100 bis keeps the EMC as a voce of the minimi. The signed ipotesi of 10/02/2026 (CNEL 246200, read in full, 8 pages by OCR) sets increments of the minimi and amends neither article; its only 'assorbono' is the coverage of the months of vacanza contrattuale. The unitary union communiqué of 10/02/2026 gives 275 of the 291 euro to the minimi tabellari. The 2026-2028 minimi are the minimi of 2024, EMC included, plus those increments: the model holds.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -84,25 +84,8 @@
             "trigger": "run",
             "effective_from": "2026-04-01"
           },
-          "remediation": "Read the Assocarta nota illustrativa of 24/02/2026 (or a signed table) and settle whether the EMC is in the 2026-2028 minimi; correct base_salary if absorbed.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
-              "sha256": "0f5fed9944514d7364253221b29fee9c45c621897309f8f4e748f30adb6690c7",
-              "title": "PDF p. 44, art. 49."
-            },
-            {
-              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200",
-              "sha256": "6568c6dfcab1f25d26ad8659399fbc6db25068588ad0649674dbbed38a37b26c",
-              "title": "PDF p. 8, «PARTE ECONOMICA» (scansione controllata sull'immagine; righe e decorrenze separate nella tabella sopra)."
-            },
-            {
-              "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
-              "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77",
-              "title": "riproduzione 2021; non chiarisce la composizione dei minimi 2026."
-            }
-          ]
+          "remediation": "Resolved on 2026-11-28: the signed renewal read in full has no clause absorbing or abolishing the EMC (sources in review 2026-11-28-ai-carta-emc).",
+          "status": "resolved"
         }
       },
       {
@@ -246,6 +229,40 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-carta-emc",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 49 and 100 bis of the CCNL of 2021 (CNEL 138131) against the signed ipotesi of 10/02/2026 (CNEL 246200), read in full by sha256, and the unitary communiqué.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200",
+            "sha256": "6568c6dfcab1f25d26ad8659399fbc6db25068588ad0649674dbbed38a37b26c"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
+            "sha256": "0f5fed9944514d7364253221b29fee9c45c621897309f8f4e748f30adb6690c7"
+          },
+          {
+            "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+            "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/02/20260210-Comunicato-unitario_CARTAI-CARTOTECNICI-RAGGIUNT.pdf",
+            "sha256": "b799ae1bc4634a3bd05cc4ed2c9ee777bdb24e94d9cc750c521f8d85ea15f001"
+          }
+        ],
+        "findings": [
+          "The EMC stays in the minimi: no clause of the renewal absorbs it. The residual is resolved."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "levels"
         ]
       }
     ]
@@ -2938,7 +2955,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
     "verification_status": "unverified",
-    "source_hash": "d7a93a3bc8b08ee84b5f1292f22d64620ceb2d2118a20fd61b188746f7e81c6c",
+    "source_hash": "307ccc0a85ee15d6062dbf589849500c66c86b251fe7e2f2bf83bb4ef0e9d61f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
