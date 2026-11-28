@@ -388,7 +388,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cemento-calce-gesso-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "18b1b35cc24c1d6cc4f5045d4ee0e73bc63d1adf8d2a3a5d3aaa98a5110d8003",
+      "source_hash": "023f4702635a46e3f081ceba106e0a0ec8e49328e2a61c2386acf6271f891581",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/cemento-calce-gesso-industria.json.gz"

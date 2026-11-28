@@ -233,6 +233,29 @@
           "parameters.seniority_increments",
           "coverage.notes"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, supplements, overtime by category, shifts and trasferta.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+            "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+          }
+        ],
+        "findings": [
+          "Art. 71 (PDF pp. 173-174): the table from 2023, operai / intermedi / impiegati; the overtime bands held the impiegati column for everyone and now split operai (60%, 60%, 70%) and impiegati (75%, 75%, 100%); 30% to the night guardiania.",
+          "Art. 70 (PDF p. 116): shifts, night 42%, day 5.5% to 7% by date; art. 75 (PDF pp. 181-182): trasferta 22% / 10% of 8/175 of the monthly pay."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -3735,13 +3758,13 @@
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
     "verification_status": "verified",
-    "source_hash": "18b1b35cc24c1d6cc4f5045d4ee0e73bc63d1adf8d2a3a5d3aaa98a5110d8003",
+    "source_hash": "023f4702635a46e3f081ceba106e0a0ec8e49328e2a61c2386acf6271f891581",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -3761,26 +3784,81 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cemento-calce-gesso-industria",
-                "title": "CCNL Cemento, Calce e Gesso — Industria",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/calce-e-gesso---industria"
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
               },
-              "section": "Art. 71 — 30% diurno feriale"
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario diurno 30% 30% 30%"
             },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "Straordinario notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.60",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario notturno 60% 60% 75%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "OT_NOTTURNO_IMPIEGATI",
           "description": "Straordinario notturno",
           "kind": "percentage",
           "rate": {
@@ -3797,26 +3875,85 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cemento-calce-gesso-industria",
-                "title": "CCNL Cemento, Calce e Gesso — Industria",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/calce-e-gesso---industria"
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
               },
-              "section": "Art. 71 — 75% notturno"
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario notturno 60% 60% 75%"
             },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
             }
-          }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
-          "code": "OT_FESTIVO",
+          "code": "OT_FESTIVO_OPERAI",
+          "description": "Straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.60",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario festivo 60% 60% 75%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "OT_FESTIVO_IMPIEGATI",
           "description": "Straordinario festivo",
           "kind": "percentage",
           "rate": {
@@ -3833,26 +3970,85 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cemento-calce-gesso-industria",
-                "title": "CCNL Cemento, Calce e Gesso — Industria",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/calce-e-gesso---industria"
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
               },
-              "section": "Art. 71 — 75% festivo"
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario festivo 60% 60% 75%"
             },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
             }
-          }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
-          "code": "OT_NOTTURNO_FESTIVO",
+          "code": "OT_NOTTURNO_FESTIVO_OPERAI",
+          "description": "Straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.70",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario festivo notturno 70% 70% 100%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_IMPIEGATI",
           "description": "Straordinario notturno festivo",
           "kind": "percentage",
           "rate": {
@@ -3869,21 +4065,648 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cemento-calce-gesso-industria",
-                "title": "CCNL Cemento, Calce e Gesso — Industria",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/calce-e-gesso---industria"
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
               },
-              "section": "Art. 71 — 100% notturno festivo"
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario festivo notturno 70% 70% 100%"
             },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fenealuil-ccnl-cemento-2025",
+            "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+            "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+          },
+          "page": "173",
+          "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+          "quote": "Le sotto indicate percentuali di maggiorazione, saranno applicate sulla retribuzione oraria ottenuta dividendo la retribuzione mensile del lavoratore (minimo tabellare, eventuale superminimo, ex indennità di contingenza, EDR, eventuali aumenti periodici di anzianità) per il numero fisso 175."
+        },
+        "transformation": "The hourly base of every supplement: minimo, superminimo, contingenza, EDR and scatti over 175.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "CEM_NOTTURNO_OPERAI",
+          "description": "Notturno ordinario fuori turni, operai e intermedi",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro notturno non compreso in turni avvicendati 50% 50% 55%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_NOTTURNO_IMPIEGATI",
+          "description": "Notturno ordinario fuori turni, impiegati",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro notturno non compreso in turni avvicendati 50% 50% 55%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_NOTTURNO_GUARDIANIA",
+          "description": "Notturno continuativo di guardiania, custodia, pulizia locali",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "role": "guardiano",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro notturno a carattere continuativo (guardiania, custodia, pulizia locali) 30%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_FESTIVO_OPERAI",
+          "description": "Festivo ordinario, operai e intermedi",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro ordinario festivo 50% 50% 55%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_FESTIVO_IMPIEGATI",
+          "description": "Festivo ordinario, impiegati",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro ordinario festivo 50% 50% 55%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_FESTIVO_NOTTURNO_OPERAI",
+          "description": "Festivo notturno ordinario, operai e intermedi",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro ordinario festivo notturno 60% 60% 75%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_FESTIVO_NOTTURNO_IMPIEGATI",
+          "description": "Festivo notturno ordinario, impiegati",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro ordinario festivo notturno 60% 60% 75%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_DOMENICA_RIPOSO_OPERAI",
+          "description": "Domenica con riposo compensativo, operai e intermedi",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro ordinario festivo 50% 50% 55%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_DOMENICA_RIPOSO_IMPIEGATI",
+          "description": "Domenica con riposo compensativo, impiegati",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro ordinario festivo 50% 50% 55%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_RIPOSO_OPERAI",
+          "description": "Lavoro nel riposo assegnato in sostituzione della domenica, operai e intermedi",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario festivo 60% 60% 75%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_RIPOSO_IMPIEGATI",
+          "description": "Lavoro nel riposo assegnato in sostituzione della domenica, impiegati",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "174",
+              "section": "Art. 71 - Lavoro straordinario, festivo e notturno",
+              "quote": "lavoro straordinario festivo 60% 60% 75%"
+            },
+            "transformation": "Table from 1 January 2023 (PDF pp. 173-174): operai, intermedi, impiegati. The intermedi have the operai rates and state the category operaio; quadri take the impiegati column.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_TURNO_NOTTURNO",
+          "description": "Ore di notte in regolari turni periodici",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "valid_until": null,
+                "value": "0.42"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "116",
+              "section": "Art. 70 - Lavoro a turni",
+              "quote": "40 per cento per le ore lavorate di notte; 41 per cento per le ore lavorate di notte a decorrere dal 1° gennaio 2016; 42 per cento per le ore lavorate di notte a decorrere dal 1° gennaio 2017;"
+            },
+            "transformation": "42% from 2017 for the night hours of regular periodic shifts, on minimo, superminimo, contingenza, EDR and scatti.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CEM_TURNO_DIURNO",
+          "description": "Ore di giorno in turni (due o tre turni)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "0.055"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2026-07-01",
+                "value": "0.06"
+              },
+              {
+                "valid_from": "2026-07-01",
+                "valid_until": "2027-07-01",
+                "value": "0.065"
+              },
+              {
+                "valid_from": "2027-07-01",
+                "valid_until": null,
+                "value": "0.07"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fenealuil-ccnl-cemento-2025",
+                "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "116",
+              "section": "Art. 70 - Lavoro a turni",
+              "quote": "5,5 per cento per le ore lavorate di giorno (sia nel caso di tre turni, sia nel caso di due turni) a decorrere dal 1° gennaio 2023; 6 per cento per le ore lavorate di giorno (sia nel caso di tre turni, sia nel caso di due turni) a decorrere dal 1° gennaio 2024; 6,5 per cento per le ore lavorate di giorno (sia nel caso di tre turni, sia nel caso di due turni) a decorrere dal 1° luglio 2026; 7 per cento per le ore lavorate di giorno (sia nel caso di tre turni, sia nel caso di due turni) a decorrere dal 1° luglio 2027;"
+            },
+            "transformation": "Day hours of two or three shifts: 5.5% from 2023, 6% from 2024, 6.5% from July 2026, 7% from July 2027. Not modelled: 40% for the day hours of a Sunday on shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
             }
           }
         }
@@ -4178,6 +5001,42 @@
           "quote": "Il congedo parentale su base oraria potrà essere fruito, sia dal personale\n                a tempo pieno che dal personale a tempo parziale, nei primi 12 anni del\n                figlio fino ad un massimo di metà dell’orario medio giornaliero previsto\n                in azienda.\n\n                Per i lavoratori non turnisti il congedo parentale potrà essere fruito, sia\n                dal personale a tempo pieno che dal personale a tempo parziale, per\n                periodi minimi di due ore giornaliere."
         },
         "transformation": "La metà dell’orario medio giornaliero è un limite massimo alla fruizione oraria, non l’equiparazione di una giornata a un numero di ore. Le due ore sono un periodo minimo per i non turnisti, non un equivalente giornaliero: day_hours = null. Il testo ammette il part-time ma non prescrive un riproporzionamento delle ore: part_time_scaled = false. Nessuna decorrenza specifica è indicata per questa clausola: effective_from = null."
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.22",
+        "base": "pay",
+        "divisor": "21.875",
+        "no_overnight_discount": "0.5454545455",
+        "partial_from_hours": "8",
+        "partial_rate": "0.22"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fenealuil-ccnl-cemento-2025",
+            "title": "CCNL Cemento, calce, gesso industria, 8 maggio 2025 (FENEAL UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+            "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+          },
+          "page": "181-182",
+          "section": "Art. 75 - Trasferte",
+          "quote": "verrà corrisposta una indennità in ragione del 22 per cento della retribuzione giornaliera (8/175 dei seguenti elementi: minimo tabellare, eventuale superminimo, ex indennità di contingenza, EDR, eventuali aumenti periodici di anzianità, nonché l’ex premio di produzione) qualora la trasferta richieda il pernottamento e del 10 per cento se la trasferta, pur non comportando pernottamento, richieda una permanenza fuori sede per una durata superiore all’orario normale di lavoro."
+        },
+        "transformation": "22% of the daily pay (8/175 of the monthly elements, a divisor of 21.875) for each day with an overnight stay; 10% without it when the time away exceeds the normal 8-hour day (discount 1 - 10/22), nothing within it. The CCNL states no TFR rule: the event states tfr_base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-cemento-calce-gesso-industria-supplements"
+        }
       }
     }
   }
