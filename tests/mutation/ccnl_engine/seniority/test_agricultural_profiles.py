@@ -120,7 +120,7 @@ def test_unknown_profile_is_needed_only_after_a_step_can_pay() -> None:
         ctx = cast(
             "RunContext",
             SimpleNamespace(
-                request=SimpleNamespace(roles=None),
+                request=SimpleNamespace(roles=None, employment_period=None),
                 contract=SimpleNamespace(
                     ccnl=_CCNL,
                     level=level,

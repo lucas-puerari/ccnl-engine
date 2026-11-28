@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.apprenticeship.area import of_area
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
 )
@@ -72,7 +73,7 @@ def _select_track(
                 remediation=remediation,
             )
         return track
-    candidates = ccnl.apprenticeship_tracks_for(level.code)
+    candidates = of_area(ccnl, ccnl.apprenticeship_tracks_for(level.code), employment)
     if len(candidates) == 1:
         return candidates[0]
     if not candidates:

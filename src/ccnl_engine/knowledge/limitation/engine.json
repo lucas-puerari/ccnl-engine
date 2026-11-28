@@ -1743,8 +1743,7 @@
       "status": "open",
       "rulesets": [
         "chimica-affini-pmi-unionchimica",
-        "tessile-pmi-uniontessile",
-        "vigilanza-privata-assiv"
+        "tessile-pmi-uniontessile"
       ],
       "applies_when": {
         "trigger": "path"
@@ -3337,8 +3336,7 @@
         "scuole-private-laiche-aninsei",
         "servizi-postali-appalto-fise",
         "tessile-moda-artigianato-confartigianato",
-        "vigilanza-privata-federdat-sf",
-        "vigilanza-privata-assiv-sf"
+        "vigilanza-privata-federdat-sf"
       ],
       "applies_when": {
         "trigger": "path"

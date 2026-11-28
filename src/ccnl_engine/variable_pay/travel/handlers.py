@@ -19,6 +19,7 @@ from ccnl_engine.working_time.travel.quotas import (
     night_amount,
     quota_amount,
     share_amount,
+    short_mission,
 )
 
 if TYPE_CHECKING:
@@ -115,6 +116,11 @@ class TravelAllowanceAssessment:
                     if event.mission_hours is not None
                     else {}
                 ),
+                **(
+                    {"mission_days": str(event.mission_days)}
+                    if event.mission_days is not None
+                    else {}
+                ),
                 **({"habitual_travel": "true"} if event.habitual_travel else {}),
                 **({"mission_over_month": "true"} if event.mission_over_month else {}),
                 **(
@@ -133,24 +139,29 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
 
     Returns:
         ``daily_amount``, else the CCNL amount of the span of ``hours_away``
-        (zero below the first span).
+        (zero below the first span, for a category the CCNL leaves out and
+        within the comune when it pays only a trasferta outside it).
 
     Raises:
         MissingRuleError: When the event has no amount and the CCNL none.
     """
     if event.daily_amount is not None:
         return event.daily_amount
-    rules = None if terms is None else terms.rules
+    rules = None if terms is None else terms.resolved(event.event_date)
     if terms is None or rules is None:
         msg = "the CCNL of the run has no travel allowance amounts: state daily_amount"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
-    if not terms.entitled(rules, event.event_date):
+    if (
+        not terms.entitled(rules, event.event_date)
+        or short_mission(event, rules)
+        or (rules.outside_municipality_only and not event.outside_municipality)
+    ):
         return _ZERO
     if rules.quotas is not None:
         return quota_amount(event, rules.quotas, terms.ruleset)
     if rules.daily_share is not None:
         share = rules.daily_share
-        monthly = terms.monthly(share.base)
+        monthly = terms.monthly(share.base, share.excluded)
         return _discounted_daily(event, rules, share_amount(event, share, monthly))
     hours = band_hours(event, rules)
     band = rules.band_of(hours)
@@ -203,7 +214,7 @@ def _tfr_base(event: TravelAllowanceEvent, terms: TravelTerms | None) -> str:
     """
     if event.tfr_base is not None:
         return event.tfr_base
-    rules = None if terms is None else terms.rules
+    rules = None if terms is None else terms.resolved(event.event_date)
     if rules is None or rules.tfr_base is None:
         msg = (
             "the CCNL states no TFR rule for the allowance (art. 2120 c.c. "
