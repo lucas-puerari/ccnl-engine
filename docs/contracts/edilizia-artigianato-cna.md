@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 41 verified / 45 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 42 verified / 45 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-20 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Apprentice pay (regolamento apprendistato, art. 7, PDF p. 168): the elements the percentage applies to, read in the cited file by sha256. | corrected | apprenticeship_pct_relevant CONTINGENZA = true: Contingenza inclusa espressamente; EDR e indennità quadri non compaiono fra gli elementi percentualizzati.<br>apprenticeship_pct_relevant EDR = false: Contingenza inclusa espressamente; EDR e indennità quadri non compaiono fra gli elementi percentualizzati.<br>apprenticeship_pct_relevant IND_FUN = false: Contingenza inclusa espressamente; EDR e indennità quadri non compaiono fra gli elementi percentualizzati.<br>Clause: La retribuzione dell’apprendista è determinata mediante l’applicazione delle per-
 centuali sottoindicate sul minimo di paga, indennità di contingenza, indennità
 territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore |
+| 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:night]: more night bands the engine cannot tell apart; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night]: more night bands the engine cannot tell apart; bands[6:night_holiday]: the bundle already has a night_holiday band; bands[7:sunday]: the bundle already has a sunday band; bands[8:rest_day]: the bundle already has a rest_day band; bands[9:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[10:holiday]: the bundle already has a holiday band; bands[11:night]: the bundle already has a night band; bands[12:night_shift]: the bundle already has a night_shift band; bands[13:night_holiday]: the bundle already has a night_holiday band; travel: kind share applied by hand. |
 
 ## Salary table
 

@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 38 verified / 0 derived / 24 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 44 verified / 0 derived / 24 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-02 |
-| **Last review** | 2026-11-14 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-07 | claude-opus-5-5 (ai) | Art. 6 (apprentices) and art. 34 (impiegati a tempo indeterminato) of the CCNL 2021-2024, kept by the 2025 renewal. | corrected | Added work_rules.apprentice_sickness_rules (50% for 180 days a year).<br>The impiegati and quadri rule covers only permanent contracts (permanent_only). |
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 6 (apprentices) and Art. 34 (comporto extensions) of the 2 July 2025 renewal, read on the page images of p. 4 and p. 8-9. | corrected | The renewal raises the apprentice sickness treatment of Art. 6 from 50% to 100% of the normal pay; the file kept 50% and said the renewal left it unchanged.<br>The serious-illness and L. 68/99 comporto extensions are unpaid: the sickness_rules limitation is narrowed to the life-saving therapy days. |
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 6 table of durations and the level 5 sentence, CCNL 2021-2024 p. 23, kept by the 2025 renewal. | corrected | Destination level 5 had no apprenticeship track; added the 24-month track (level 6 for 6 months, then level 5). |
+| 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:night_shift], none.shift_work.<br>Left out: travel: kind share applied by hand. |
 
 ## Salary table
 

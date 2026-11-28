@@ -3962,7 +3962,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "836621a71b2c9539554ffe5d45fe47d46985b3f0bc59c717f52b4e53af6ac9b4",
+    "source_hash": "5a0b7dd8d3284e968a012c6764226c81a7abd71f978ec4827e64f5e95c60a372",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4113,6 +4113,134 @@
               "effective_from": "2025-01-01"
             }
           }
+        }
+      ],
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Presenza notturna in turni di servizio tra le ore 22 e le ore 6; Polizia di Stato e Polizia penitenziaria.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "4.30"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-gazzettaufficiale-it-eli-gu-2022-05-31-126-so-21-sg-pdf",
+                "title": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+                "kind": "associazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+                "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+              },
+              "page": "41",
+              "section": "Art. 14 c. 1 lett. a",
+              "quote": "4,30 per ciascuna ora;"
+            },
+            "transformation": "Presenza notturna in turni di servizio tra le ore 22 e le ore 6; Polizia di Stato e Polizia penitenziaria.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-forze-polizia-ordinamento-civile-time-supplements"
+            }
+          },
+          "fixed_per_hour": true
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Indennità giornaliera per servizio in giorno festivo; non è un importo orario. Non è prevista qui una banda domenicale distinta.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "14.00"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-gazzettaufficiale-it-eli-gu-2022-05-31-126-so-21-sg-pdf",
+                "title": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+                "kind": "associazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+                "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+              },
+              "page": "41",
+              "section": "Art. 14 c. 1 lett. b",
+              "quote": "misura giornaliera di euro 14,00."
+            },
+            "transformation": "Indennità giornaliera per servizio in giorno festivo; non è un importo orario. Non è prevista qui una banda domenicale distinta.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-forze-polizia-ordinamento-civile-time-supplements"
+            }
+          },
+          "per_shift": true
+        },
+        {
+          "code": "U_REST_DAY_2",
+          "description": "Servizio ordinario nel riposo settimanale o nel festivo infrasettimanale per inderogabili esigenze; resta il diritto al recupero.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "12.00"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-gazzettaufficiale-it-eli-gu-2022-05-31-126-so-21-sg-pdf",
+                "title": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+                "kind": "associazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+                "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+              },
+              "page": "39",
+              "section": "Art. 10 c. 1",
+              "quote": "di lavoro giornaliero, è rideterminata in euro 12,00."
+            },
+            "transformation": "Servizio ordinario nel riposo settimanale o nel festivo infrasettimanale per inderogabili esigenze; resta il diritto al recupero.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-forze-polizia-ordinamento-civile-time-supplements"
+            }
+          },
+          "per_shift": true
         }
       ]
     },
@@ -4279,6 +4407,33 @@
         "checked": [
           "levels.fixed_allowances",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-forze-polizia-ordinamento-civile-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2018/05/02/100/so/21/sg/pdf",
+            "sha256": "096aeb638c20681ea0aafc9d526937a1b6be8269d282fb949946ff07622863b1"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+          }
+        ],
+        "findings": [
+          "Applied: bands[0:night], bands[1:holiday], bands[2:rest_day].",
+          "Left out: hourly_base: no method; bands[3:day_shift]: work/role/rate not applicable (Polizia di Stato: servizi di controllo del territorio indicati nell'articolo 16); bands[4:night_shift]: work/role/rate not applicable (Polizia di Stato: servizi di controllo del territorio indicati nell'articolo 16); travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

@@ -1814,13 +1814,13 @@
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "37689a75e547abeec683653a625e31a96d8cd966e33b21a9281692e20c0cc08d",
+    "source_hash": "3d8ce6e6dbc654a4e6e9f96b743032d1bfe9de6e4a72d5f1c277ad1e915409ec",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1965,6 +1965,158 @@
               "effective_from": "2024-07-09"
             }
           }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "zie-allegato-f571390d-5db7-457d-bde1-59ed2112e1e9-ccnl-2009-07-2024-pdf-download",
+            "title": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+            "kind": "associazione",
+            "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+            "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+          },
+          "page": "128-129",
+          "section": "Art. 114, commi A-B (aree professionali); Art. 118, comma 2 (37 ore e 30 minuti)",
+          "quote": "Ai fini dell’applicazione del presente contratto, la retribuzione giornaliera e quella oraria per le lavoratrici e/o i lavoratori delle aree professionali vanno determinate come segue: A) calcolando il 90,66% di un dodicesimo dell’ammontare annuo delle seguenti competenze: − stipendio, EDR (fino al 31.12.2018), scatto di anzianità, importo ex ristrutturazione per ogni scatto di anzianità, assegno ex differenza valore scatto, assegno ex differenza tabelle, indennità per personale preposto a succursale ed eventuale beneficio economico attribuito a norma dell’art. 115; B) dividendo il risultato per divisori ottenuti: − per la retribuzione giornaliera, in ipotesi di orario di lavoro settimanale distribuito su 5 o 6 giorni, moltiplicando i giorni di lavoro settimanale per 52 e dividendo il prodotto per 12, con arrotondamento a 0,5 per difetto; − per la retribuzione oraria, moltiplicando l’orario di lavoro settimanale per 52 e dividendo il prodotto per 12, con arrotondamento a 5 per difetto."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_HOLIDAY_0",
+          "description": "Lavoro non straordinario nei giorni festivi di legge o nei giorni semifestivi oltre i limiti dell'art. 126.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-09",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zie-allegato-f571390d-5db7-457d-bde1-59ed2112e1e9-ccnl-2009-07-2024-pdf-download",
+                "title": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+                "kind": "associazione",
+                "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+                "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+              },
+              "page": "142",
+              "section": "Art. 128, comma 1, primo trattino",
+              "quote": "− 25% se il lavoro (non straordinario) è prestato nei giorni festivi previsti dalle vigenti disposizioni di legge, o nei giorni semifestivi oltre i limiti ordinati dall’art. 126, ovvero nel giorno destinato al riposo settimanale fermo restando quanto previsto, circa il riposo compensativo in altro giorno, all’art. 126;"
+            },
+            "transformation": "Lavoro non straordinario nei giorni festivi di legge o nei giorni semifestivi oltre i limiti dell'art. 126.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_1",
+          "description": "Prestazione non straordinaria nel giorno destinato al riposo settimanale, con riposo compensativo in altro giorno (anche domenica, se giorno di riposo).",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-09",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zie-allegato-f571390d-5db7-457d-bde1-59ed2112e1e9-ccnl-2009-07-2024-pdf-download",
+                "title": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+                "kind": "associazione",
+                "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+                "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+              },
+              "page": "142",
+              "section": "Art. 128, comma 1, primo trattino; Art. 126, comma 3",
+              "quote": "− 25% se il lavoro (non straordinario) è prestato nei giorni festivi previsti dalle vigenti disposizioni di legge, o nei giorni semifestivi oltre i limiti ordinati dall’art. 126, ovvero nel giorno destinato al riposo settimanale fermo restando quanto previsto, circa il riposo compensativo in altro giorno, all’art. 126;"
+            },
+            "transformation": "Prestazione non straordinaria nel giorno destinato al riposo settimanale, con riposo compensativo in altro giorno (anche domenica, se giorno di riposo).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_2",
+          "description": "Indennità di turno diurno delle aree professionali; per turni entro il nastro extra standard, orario di 37 ore anziché 36.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-09",
+                "valid_until": null,
+                "value": "4.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zie-allegato-f571390d-5db7-457d-bde1-59ed2112e1e9-ccnl-2009-07-2024-pdf-download",
+                "title": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+                "kind": "associazione",
+                "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+                "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+              },
+              "page": "136",
+              "section": "Art. 121, commi 3 e 6; Allegato A, n. 10",
+              "quote": "L’indennità di turno diurno è pari a Eeuro 4,30 l’indennità di turno notturno è pari a Euro 30,68."
+            },
+            "transformation": "Indennità di turno diurno delle aree professionali; per turni entro il nastro extra standard, orario di 37 ore anziché 36.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-09",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements"
+            }
+          },
+          "per_shift": true
         }
       ]
     },
@@ -2185,6 +2337,37 @@
         },
         "transformation": "L'accordo definisce la giornata come orario settimanale applicato diviso i giorni lavorativi, non come un numero fisso di ore per il tempo pieno: day_hours è null. La formula usa l'orario e i giorni applicati al singolo rapporto, quindi adegua la conversione anche al part-time; la decorrenza espressa è il 1° gennaio 2026."
       }
+    },
+    "capability_basis": {
+      "night_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "zie-allegato-f571390d-5db7-457d-bde1-59ed2112e1e9-ccnl-2009-07-2024-pdf-download",
+              "title": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+              "kind": "associazione",
+              "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+              "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+            },
+            "page": "142",
+            "section": "Art. 128, comma 1, quarto e quinto trattino",
+            "quote": "− 55% se il lavoro straordinario è prestato (non in turni) nelle ore notturne comprese fra le 22 e le 6; − 65% se il lavoro straordinario è prestato (non in turni) nelle ore notturne comprese fra le 22 e le 6 nei giorni festivi previsti dalle vigenti disposizioni di legge."
+          },
+          "transformation": "night_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -2296,6 +2479,29 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-bcc-credito-cooperativo-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+            "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:holiday], bands[1:rest_day], bands[2:day_shift], none.night_work.",
+          "Left out: bands[3:night_shift]: more night_shift bands the engine cannot tell apart; bands[4:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind bands applied by hand; none.sunday: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ],

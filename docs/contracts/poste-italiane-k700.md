@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 1 verified / 54 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 16 verified / 54 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-23 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | claude-opus-5-5 (ai) | Art. 41 II special comporto eligibility, rolling 48-month count and full fixed pay, PDF pp. 111–113. | confirmed | A documented listed grave pathology, certified L. 68/99 disability or certified related life-saving therapy changes the limit and full-pay days to 730; ordinary days still count in the 48-month window. |
 | 2026-11-09 | claude-opus-5-5 (ai) | RIA and promotion-only absorption, Arts. 63, 67, 68 and 78, pp. 140-142 and 148. | confirmed | — |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:night], bands[3:sunday], bands[6:night], bands[7:sunday], bands[10:night], bands[11:sunday], bands[14:night], bands[15:sunday], bands[18:night], bands[19:sunday], bands[22:night], bands[23:sunday], bands[26:night], bands[27:sunday], none.shift_work.<br>Left out: bands[0:holiday]: more holiday bands the engine cannot tell apart; bands[1:holiday]: more holiday bands the engine cannot tell apart; bands[4:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; bands[9:holiday]: more holiday bands the engine cannot tell apart; bands[12:holiday]: more holiday bands the engine cannot tell apart; bands[13:holiday]: more holiday bands the engine cannot tell apart; bands[16:holiday]: more holiday bands the engine cannot tell apart; bands[17:holiday]: more holiday bands the engine cannot tell apart; bands[20:holiday]: more holiday bands the engine cannot tell apart; bands[21:holiday]: more holiday bands the engine cannot tell apart; bands[24:holiday]: more holiday bands the engine cannot tell apart; bands[25:holiday]: more holiday bands the engine cannot tell apart; travel: kind bands applied by hand. |
 
 ## Salary table
 

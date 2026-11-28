@@ -592,13 +592,13 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "46e6fa7fb7a461b6695ec231423b4d6b7de6525cbc4292abb8044f38e7584abc",
+    "source_hash": "1824425c005fffdcad3736c70b89c8fcff1f29ab0d75ee3bf92da06dc3e5c84a",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -673,7 +673,118 @@
           }
         }
       ],
-      "supplement_bands": []
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Servizio notturno ordinario dalle 22 alle 6; nelle guardie notturne il compenso per turno assorbe questa indennità.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "2.74"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "w-aranagenzia-it-wp-content-uploads-2024-01-2024-01-23-area-sanita-2019-2021-pdf",
+                "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "112",
+              "section": "Art. 77 c. 1",
+              "quote": "Ai dirigenti il cui servizio si svolga durante le ore notturne spetta una “indennità notturna” nella misura unica uguale per tutti di € 2,74 lordi per ogni ora di servizio prestato tra le ore 22 e le ore 6."
+            },
+            "transformation": "Servizio notturno ordinario dalle 22 alle 6; nelle guardie notturne il compenso per turno assorbe questa indennità.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-time-supplements"
+            }
+          },
+          "fixed_per_hour": true
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Servizio ordinario in giorno festivo; importo base nazionale incrementabile in sede aziendale; nelle guardie festive il compenso per turno assorbe questa indennità.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "2.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "w-aranagenzia-it-wp-content-uploads-2024-01-2024-01-23-area-sanita-2019-2021-pdf",
+                "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "112",
+              "section": "Art. 77 c. 2",
+              "quote": "Per il servizio prestato in giorno festivo compete un’indennità oraria pari a euro 2,55 lorde, incrementabile da ciascuna Azienda ed Ente in sede di contrattazione"
+            },
+            "transformation": "Servizio ordinario in giorno festivo; importo base nazionale incrementabile in sede aziendale; nelle guardie festive il compenso per turno assorbe questa indennità.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-time-supplements"
+            }
+          },
+          "fixed_per_hour": true
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "w-aranagenzia-it-wp-content-uploads-2024-01-2024-01-23-area-sanita-2019-2021-pdf",
+            "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "kind": "associazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          "page": "96",
+          "section": "Art. 59 cc. 4-5",
+          "quote": "4. La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni mensili di cui al comma 2 per 156. 5. Le clausole contrattuali indicano di volta in volta a quale base retributiva debba farsi riferimento per calcolare la retribuzione giornaliera ed oraria."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-time-supplements"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_hourly",
@@ -991,6 +1102,35 @@
             "review_id": "2026-11-16-ai-dirigenza-sanitaria-area-sanita-aran-time-supplements"
           }
         }
+      },
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "w-aranagenzia-it-wp-content-uploads-2024-01-2024-01-23-area-sanita-2019-2021-pdf",
+              "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+              "kind": "associazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+              "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+            },
+            "page": "52",
+            "section": "Art. 29 c. 5 lett. a)",
+            "quote": "La remunerazione delle guardie notturne e/o festive svolte in Azienda o Ente: a) all’interno dell’orario di lavoro, è stabilita: - in € 100,00 per ogni turno di guardia notturno e/o festivo; - in € 120,00 per i medesimi turni nei servizi di pronto soccorso. Tale compenso, che è corrisposto a decorrere dal mese successivo alla data di entrata in vigore del presente CCNL, comprende ed assorbe le indennità previste dall’art. 77, (Indennità per servizio notturno e festivo)."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-time-supplements"
+          }
+        }
       }
     }
   },
@@ -1058,6 +1198,33 @@
         "findings": [
           "Applied: travel.",
           "Left out: bands[0:night]: quote skipped; bands[1:holiday]: quote skipped; none.shift_work: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+            "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], none.shift_work.",
+          "Left out: travel: kind expenses_only applied by hand."
         ],
         "independence": "separate_model",
         "checked": [

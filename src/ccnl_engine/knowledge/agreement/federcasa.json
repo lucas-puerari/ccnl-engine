@@ -209,6 +209,29 @@
         "checked": [
           "work_rules.sunday_holidays"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-federcasa-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, none.shift_work.",
+          "Left out: travel: kind delegated applied by hand; none.night_work: skipped; none.ordinary_holiday_and_sunday_work: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -1275,13 +1298,13 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "93aa7705a307eac120a158d99fcc754545e1a3caeb180d81f1dbea4f6eddc57e",
+    "source_hash": "dbb6e9e9ca251a3b70264f8ddfdbc384e927a628d11b8c97e569dfce8c7ff9bd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "minimo_e_anzianita",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1427,7 +1450,34 @@
             }
           }
         }
-      ]
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+            "title": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "kind": "associazione",
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+          },
+          "page": "64",
+          "section": "Art. 71 c. 5",
+          "quote": "5. Agli effetti di quanto previsto dal presente Contratto per “retribuzione oraria” si intende convenzionalmente un importo pari ad 1/156 della “retribuzione individuale” mensile, maggiorata delle quote di tredicesima e quattordicesima."
+        },
+        "transformation": "The supplements are measured on minimo_e_anzianita over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-federcasa-time-supplements"
+        }
+      },
+      "supplement_bands": []
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -1566,6 +1616,37 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2024-11-06",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+              "title": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "kind": "associazione",
+              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+            },
+            "page": "42",
+            "section": "Art. 44 c. 12",
+            "quote": "12. Le Parti concordano che la disciplina della turnazione e delle corrispondenti indennità dovrà essere definitiva a livello aziendale in sede di contrattazione di 2° livello stante la peculiarità dell'istituto contrattuale e le differenti esigenze operative delle Aziende, in stretta correlazione con le esigenze di servizio."
+          },
+          "transformation": "shift_work: delegated to second level.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-federcasa-time-supplements"
+          }
         }
       }
     }

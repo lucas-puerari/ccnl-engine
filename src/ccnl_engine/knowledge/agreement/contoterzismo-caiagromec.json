@@ -175,6 +175,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-contoterzismo-caiagromec-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+            "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:night_holiday], none.shift_work.",
+          "Left out: travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2362,13 +2385,13 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "3a09d389d63eb81e1c60c35af210ce1dd263cc71b57cb16c61ae5eebd168f610",
+    "source_hash": "3cd286c75a7bc24ccd1b3bc02ba6b69ec58d278929f84014d32b2e88cae75c8a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2478,6 +2501,198 @@
             }
           }
         }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-redigo-info-wp-content-uploads-2024-07-ccnl-a051-pdf",
+            "title": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+            "kind": "associazione",
+            "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+            "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac"
+          },
+          "page": "19",
+          "section": "Art. 19, punto 1, commi 1-3",
+          "quote": "La retribuzione dei lavoratori con rapporto di lavoro a tempo indeterminato (allegato 1) è costituita da: a) retribuzione nazionale conglobata mensile, distinta per livello; b) stipendio o salario di II livello contrattuale. Agli effetti del computo dei vari istituti economici contrattuali la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26, mentre la quota di retribuzione oraria si ottiene dividendo l'importo mensile per 169. Il calcolo degli istituti economici contrattuali, quali, ad esempio, le mensilità aggiuntive, il lavoro straordinario, etc., si dovrà effettuare sugli elementi della retribuzione indicati al 1% comma del presente articolo"
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-contoterzismo-caiagromec-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario, dalle 22 alle 6.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-redigo-info-wp-content-uploads-2024-07-ccnl-a051-pdf",
+                "title": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+                "kind": "associazione",
+                "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+                "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac"
+              },
+              "page": "15",
+              "section": "Art. 11, commi 1 e 3, lett. b",
+              "quote": "b) lavoro notturno 40%"
+            },
+            "transformation": "Lavoro notturno ordinario, dalle 22 alle 6.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-contoterzismo-caiagromec-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro nelle festività nazionali e infrasettimanali: seconda retribuzione delle ore lavorate maggiorata del 40%.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-redigo-info-wp-content-uploads-2024-07-ccnl-a051-pdf",
+                "title": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+                "kind": "associazione",
+                "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+                "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac"
+              },
+              "page": "16",
+              "section": "Art. 13, comma sul trattamento delle festività, lett. b (percentuale 40%: Art. 11, p. 15)",
+              "quote": "b) se lavorano è dovuta, oltre alla retribuzione di cui al punto a), una seconda retribuzione per le ore di lavoro effettivamente prestato, maggiorata della percentuale per il lavoro festivo."
+            },
+            "transformation": "Lavoro nelle festività nazionali e infrasettimanali: seconda retribuzione delle ore lavorate maggiorata del 40%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-contoterzismo-caiagromec-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_2",
+          "description": "Domenica lavorata con riposo compensativo in altro giorno; la domenica è giorno festivo.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-redigo-info-wp-content-uploads-2024-07-ccnl-a051-pdf",
+                "title": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+                "kind": "associazione",
+                "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+                "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac"
+              },
+              "page": "15",
+              "section": "Artt. 11 (lavoro festivo 40%), 12, commi 1-2, 13, comma 1",
+              "quote": "Il riposo settimanale cade normalmente di domenica e non può avere una durata inferiore a 24 ore consecutive, salvo le eccezioni previste dalla legge. Nei casi in cui, in relazione a quanto previsto dalle leggi sul riposo settimanale, i lavoratori siano chiamati al lavoro di domenica, gli stessi devono inderogabilmente godere del riposo compensativo in altro giorno della settimana. Art. 13 FESTIVITA' Sono considerati giorni festivi tutte le domeniche ed i seguenti:"
+            },
+            "transformation": "Domenica lavorata con riposo compensativo in altro giorno; la domenica è giorno festivo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-contoterzismo-caiagromec-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_3",
+          "description": "Lavoro notturno festivo ordinario.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-redigo-info-wp-content-uploads-2024-07-ccnl-a051-pdf",
+                "title": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+                "kind": "associazione",
+                "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+                "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac"
+              },
+              "page": "15",
+              "section": "Art. 11, comma 3, lett. e",
+              "quote": "Le percentuali di maggiorazione da applicare sugli elementi della retribuzione sono le seguenti: a) lavoro straordinario 29% b) lavoro notturno 40% c) lavoro festivo 40% d) lavoro straordinario festivo 50% e) lavoro notturno festivo 60%"
+            },
+            "transformation": "Lavoro notturno festivo ordinario.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-contoterzismo-caiagromec-time-supplements"
+            }
+          }
+        }
       ]
     },
     "absence_rules": {
@@ -2569,6 +2784,37 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022)."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-redigo-info-wp-content-uploads-2024-07-ccnl-a051-pdf",
+              "title": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+              "kind": "associazione",
+              "url": "https://www.redigo.info/wp-content/uploads/2024/07/CCNL-A051.pdf",
+              "sha256": "6b4bd864174b6e3b0ab5b4aee0b01f3d17a02c0fa3279376c18ad37c610642ac"
+            },
+            "page": "14",
+            "section": "Art. 10, comma 4",
+            "quote": "L'articolazione dell'orario settimanale di lavoro è demandata alla contrattazione integrativa."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-contoterzismo-caiagromec-time-supplements"
+          }
+        }
       }
     }
   }

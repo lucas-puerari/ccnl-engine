@@ -422,6 +422,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-legno-lapidei-artigianato-confartigianato-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night_shift]: more night_shift bands the engine cannot tell apart; bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night_shift]: more night_shift bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -3862,7 +3885,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "1ade75b5ec084b1114e5800b5bef0b03e64f0a67c974b039fb083ba8e5cbb3c7",
+    "source_hash": "caa24fe07f4fd61632099b2d2f3b52bc2fba2742a3fc18cdb2332f859c16edff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3984,25 +4007,25 @@
         "location": {
           "source_document": {
             "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
-            "title": "2014 CcnlLegnoLapideiArtigiani",
+            "title": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
             "kind": "associazione",
             "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
             "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
           },
           "page": "37",
-          "section": "Art. 42; base di fatto: artt. 29 e 29 bis; orario settimanale: artt. 27 e 27 bis",
+          "section": "Artt. 42-43; per la base delle maggiorazioni, art. 29 (pag. 32) e art. 29 bis (pag. 32)",
           "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 174."
         },
         "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-15T00:00:00Z",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
+          "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-legno-lapidei-artigianato-confartigianato-time-supplements"
+          "review_id": "2026-11-28-ai-legno-lapidei-artigianato-confartigianato-time-supplements"
         }
       },
       "supplement_bands": [

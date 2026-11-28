@@ -250,6 +250,29 @@
         "checked": [
           "apprenticeship"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-tabacco-apti-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+            "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:night_shift], none.shift_work.",
+          "Left out: travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2613,7 +2636,7 @@
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "e615b1f1a751e1a27d2b6e804ed6547be9af4c1c577d92e10992aafb5818de07"
+    "source_hash": "89eccf8f1cef85ebf4367fc0dcf51bf43f12a16fe331bc9693512263ab4075a9"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -2892,6 +2915,273 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3)."
+      }
+    },
+    "time_supplements": {
+      "hourly_base_method": "minimo_e_anzianita",
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "razione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto-pdf",
+            "title": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+            "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+          },
+          "page": "29",
+          "section": "Art. 23",
+          "quote": "Gli elementi costitutivi della retribuzione sono: a)     minimo contrattuale; b)     quote di indennità di contingenza; c)     aumenti periodici di anzianità."
+        },
+        "transformation": "The supplements are measured on minimo_e_anzianita over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario fuori dai turni, dalle 22 alle 6; maggiorazioni non cumulabili.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "razione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto-pdf",
+                "title": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16, comma 6",
+              "quote": "   lavoro notturno non compreso in turni                             35%"
+            },
+            "transformation": "Lavoro notturno ordinario fuori dai turni, dalle 22 alle 6; maggiorazioni non cumulabili.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Festività nazionale, infrasettimanale o del Santo Patrono lavorata; ore retribuite oltre la paga mensile.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "razione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto-pdf",
+                "title": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16, comma 6",
+              "quote": "   lavoro festivo (domenica o giorno di riposo compensativo)         45%"
+            },
+            "transformation": "Festività nazionale, infrasettimanale o del Santo Patrono lavorata; ore retribuite oltre la paga mensile.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_2",
+          "description": "Domenica quale giorno di riposo, o giorno di riposo compensativo lavorato.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "razione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto-pdf",
+                "title": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16, comma 6",
+              "quote": "   lavoro festivo (domenica o giorno di riposo compensativo)         45%"
+            },
+            "transformation": "Domenica quale giorno di riposo, o giorno di riposo compensativo lavorato.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Domenica lavorativa ordinaria con riposo compensativo in altro giorno: non festiva.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "razione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto-pdf",
+                "title": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16, comma 5",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana a norma di legge."
+            },
+            "transformation": "Domenica lavorativa ordinaria con riposo compensativo in altro giorno: non festiva.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_4",
+          "description": "Lavoro notturno in turni (22–6); non cumulabile con altre maggiorazioni.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "razione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto-pdf",
+                "title": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16, comma 6",
+              "quote": "   lavoro notturno in turni                                          20%"
+            },
+            "transformation": "Lavoro notturno in turni (22–6); non cumulabile con altre maggiorazioni.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
+            }
+          }
+        }
+      ]
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "razione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto-pdf",
+              "title": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+              "kind": "associazione",
+              "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+              "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+            },
+            "page": "27",
+            "section": "Art. 16, comma 6 (solo turno diurno)",
+            "quote": "   lavoro notturno in turni                                          20%"
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
+          }
+        }
       }
     }
   }

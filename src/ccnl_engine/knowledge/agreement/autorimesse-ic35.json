@@ -4287,13 +4287,13 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae9fa08042e9523795f9760019d4cbacca715362dbb61463367db0e9515d62e7",
+    "source_hash": "ef3d18708993a2c62b9700d4d6a03d88a98f85dfada0b82adedf5d03bf41015b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "minimo_e_anzianita",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -4670,8 +4670,157 @@
             }
           },
           "per_shift": true
+        },
+        {
+          "code": "U_NIGHT_EARLY_1",
+          "description": "Maggiorazione notturna riconosciuta anche dalle ore 22 alle 24; esclusi i guardiani notturni.",
+          "work": "night_early",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-filtcgil-it-images-contratti-contratto-aniasa-a-stampa-2025-2027-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+                "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+              },
+              "page": "48",
+              "section": "Art. 21, nota a verbale",
+              "quote": "Le Parti concordano nel riconoscere le maggiorazioni per lavoro notturno di cui sopra a decorrere dalle ore 22."
+            },
+            "transformation": "Maggiorazione notturna riconosciuta anche dalle ore 22 alle 24; esclusi i guardiani notturni.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-autorimesse-ic35-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_5",
+          "description": "Indennità del 6% del minimo tabellare, non maggiorazione oraria: per personale normalmente in turni avvicendati nel settore autorimesse/parcheggi; vale anche per i turni notturni, non si somma due volte.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.06"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-filtcgil-it-images-contratti-contratto-aniasa-a-stampa-2025-2027-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+                "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+              },
+              "page": "93",
+              "section": "Art. 45, Indennità lavori in turni avvicendanti; nota a verbale",
+              "quote": "Indennità lavori in turni avvicendanti per il settore delle imprese esercenti autorimesse/parcheggi Al personale che normalmente presta servizio in turni avvicendati sarà corrisposta un'indennità in percentuale pari al 6% del minimo tabellare. NOTA A VERBALE: Al fine del riconoscimento dell’indennità di turno di cui sopra, si specifica che per “turni avvicendati” si intendono tutti quei regimi di orari nei quali il lavoratore, pur mantenendo il proprio orario di lavoro individuale, svolge la propria attività lavorativa secondo l’alternanza di diversi orari di lavoro su base giornaliera/settimanale/mensile/annuale."
+            },
+            "transformation": "Indennità del 6% del minimo tabellare, non maggiorazione oraria: per personale normalmente in turni avvicendati nel settore autorimesse/parcheggi; vale anche per i turni notturni, non si somma due volte.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-autorimesse-ic35-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_6",
+          "description": "Stessa indennità del 6% del minimo tabellare per turni avvicendati, anche notturni: non è una seconda indennità da cumulare con day_shift e non è una maggiorazione per ogni ora.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.06"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-filtcgil-it-images-contratti-contratto-aniasa-a-stampa-2025-2027-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+                "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+              },
+              "page": "93",
+              "section": "Art. 45, Indennità lavori in turni avvicendanti",
+              "quote": "Al personale che normalmente presta servizio in turni avvicendati sarà corrisposta un'indennità in percentuale pari al 6% del minimo tabellare."
+            },
+            "transformation": "Stessa indennità del 6% del minimo tabellare per turni avvicendati, anche notturni: non è una seconda indennità da cumulare con day_shift e non è una maggiorazione per ogni ora.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-autorimesse-ic35-time-supplements"
+            }
+          }
         }
-      ]
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-filtcgil-it-images-contratti-contratto-aniasa-a-stampa-2025-2027-pdf",
+            "title": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+            "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+          },
+          "page": "87",
+          "section": "Art. 40, definizioni e divisori (base delle maggiorazioni: Art. 21; orario: Art. 19)",
+          "quote": "- Retribuzione base: è costituita dalla retribuzione tabellare, dall'indennità di contingenza, dall’E.D.R. (indennità di contingenza del 31.07.1992) e dall’E.A.R. (accordo di rinnovo del CCNL del 23.10.2019). - Retribuzione individuale: è costituita dalla retribuzione base e dagli aumenti periodici di anzianità. - Retribuzione globale: è costituita dalla retribuzione individuale, dagli eventuali altri aumenti comunque denominati, dall'indennità di mensa nelle località ove esiste e da ogni altra indennità corrisposta a carattere fisso e continuativo, con esclusione di quanto erogato a titolo di rimborso spese e a carattere risarcitorio. La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali."
+        },
+        "transformation": "The supplements are measured on minimo_e_anzianita over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-autorimesse-ic35-time-supplements"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -5158,6 +5307,29 @@
         "independence": "separate_model",
         "checked": [
           "parameters.accrual_rule"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-autorimesse-ic35-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+            "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[1:night_early], bands[5:day_shift], bands[6:night_shift].",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; travel: kind quotas applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
