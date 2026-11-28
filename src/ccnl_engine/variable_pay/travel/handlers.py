@@ -19,6 +19,7 @@ from ccnl_engine.working_time.travel.quotas import (
     night_amount,
     quota_amount,
     share_amount,
+    short_mission,
 )
 
 if TYPE_CHECKING:
@@ -115,6 +116,11 @@ class TravelAllowanceAssessment:
                     if event.mission_hours is not None
                     else {}
                 ),
+                **(
+                    {"mission_days": str(event.mission_days)}
+                    if event.mission_days is not None
+                    else {}
+                ),
                 **({"habitual_travel": "true"} if event.habitual_travel else {}),
                 **({"mission_over_month": "true"} if event.mission_over_month else {}),
                 **(
@@ -145,8 +151,10 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if terms is None or rules is None:
         msg = "the CCNL of the run has no travel allowance amounts: state daily_amount"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
-    if not terms.entitled(rules, event.event_date) or (
-        rules.outside_municipality_only and not event.outside_municipality
+    if (
+        not terms.entitled(rules, event.event_date)
+        or short_mission(event, rules)
+        or (rules.outside_municipality_only and not event.outside_municipality)
     ):
         return _ZERO
     if rules.quotas is not None:

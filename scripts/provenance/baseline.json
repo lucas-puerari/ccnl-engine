@@ -722,9 +722,6 @@
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
     ],
-    "agreement/scuole-private-agidae.json": [
-      "scuole-private-agidae/salario_di_anzianita"
-    ],
     "agreement/scuole-private-laiche-aninsei.json": [
       "scuole-private-laiche-aninsei/salario_di_anzianita"
     ],

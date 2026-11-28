@@ -208,6 +208,10 @@ class CcnlTravelAllowance(BaseModel):
             impiegati agricoli art. 38: "in caso di trasferta al di fuori
             dal territorio comunale sede di lavoro"); one within it is
             refunded its costs and paid none.
+        mission_days_from: Calendar days the whole mission must span for the
+            allowance (AGIDAE Scuola art. 36 c. 2: the staff "impegnato per
+            più giorni", 2); a shorter one is paid none.  ``None`` for every
+            mission.
         provenance: Source and status of the amounts.
     """
 
@@ -231,6 +235,7 @@ class CcnlTravelAllowance(BaseModel):
     roles: tuple[str, ...] = ()
     legacy_section: CcnlTravelAllowance | None = None
     outside_municipality_only: bool = False
+    mission_days_from: int | None = Field(default=None, ge=2)
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
