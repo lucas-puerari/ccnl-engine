@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "agenzie-marittime-i481",
-  "requirements": [
-    {
-      "id": "function_allowance_on_fourteenth",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SIMPLIFICATION: Whether indennita' di funzione rides the quattordicesima is unconfirmed. Modeled as a standard fixed_allowance (paid 14 mensilita'). If Art. 5 excludes it from the quattordicesima calculation, the annual figure is overstated by ~51.65 EUR/year.",
-      "calculation": "ccnl/agenzie-marittime-i481:coverage.notes",
-      "state": "unverified",
-      "remediation": "Confirm from Art. 5 whether the indennita di funzione is paid in the quattordicesima.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "agenzie-marittime-i481/function_allowance_on_fourteenth"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
