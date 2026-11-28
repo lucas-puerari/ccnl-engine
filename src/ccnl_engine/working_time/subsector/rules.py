@@ -34,35 +34,49 @@ __all__ = ["subsectors_of", "with_subsector"]
 
 
 def subsectors_of(ccnl: CCNL) -> frozenset[str]:
-    """Return the sub-sectors the time bands and permits of ``ccnl`` name.
+    """Return the sub-sectors the rules of ``ccnl`` name.
 
     Returns:
         Every sub-sector code of the overtime and supplement bands, of the
-        week absorptions and yearly hours of the permits and of the pay
-        tables and sub-sector levels, empty when none names one.
+        week absorptions and yearly hours of the permits, of the travel
+        allowance and of the pay tables and sub-sector levels, empty when
+        none names one.
     """
     rules = ccnl.work_rules
-    supplements = None if rules is None else rules.time_supplements
-    bands: tuple[OvertimeBand | SupplementBand, ...] = (
-        ()
-        if supplements is None
-        else (*supplements.overtime_bands, *supplements.supplement_bands)
-    )
-    leave = None if rules is None else rules.leave_rules
-    permits = () if leave is None else leave.permits
-    absorbed = {
-        code for p in permits for a in p.week_absorption for code in a.subsectors
-    }
-    tiers = {code for p in permits for h in p.annual_hours for code in h.subsectors}
-    named = {code for band in bands for code in band.subsectors}
-    named |= set(() if rules is None else rules.subsector_rules)
+    named = set() if rules is None else _work_subsectors(rules)
     named.update(getattr(ccnl.parameters.loyalty_premium, "subsectors", ()))
     tables = {
         code
         for level in ccnl.levels
         for code in (*level.base_salary_by_subsector, *level.subsectors)
     }
-    return frozenset(named | absorbed | tiers | tables)
+    return frozenset(named | tables)
+
+
+def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
+    """Return the sub-sectors the work rules name.
+
+    Returns:
+        The codes of the time bands, of the permits, of the sub-sector
+        rules and of the travel allowance.
+    """
+    supplements = rules.time_supplements
+    bands: tuple[OvertimeBand | SupplementBand, ...] = (
+        ()
+        if supplements is None
+        else (*supplements.overtime_bands, *supplements.supplement_bands)
+    )
+    leave = rules.leave_rules
+    permits = () if leave is None else leave.permits
+    named = {code for band in bands for code in band.subsectors}
+    named.update(
+        code for p in permits for a in p.week_absorption for code in a.subsectors
+    )
+    named.update(code for p in permits for h in p.annual_hours for code in h.subsectors)
+    named.update(rules.subsector_rules)
+    travel = rules.travel_allowance
+    named.update(() if travel is None else travel.subsectors)
+    return named
 
 
 def with_subsector(

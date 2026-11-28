@@ -115,6 +115,10 @@ class TravelDailyShare(BaseModel):
             (Occhiali art. 96: not due "nel caso che l'assenza dalla sede per
             missione non superi le 24 ore").  ``None`` pays every day whole.
         partial_rate: Share of such a day.
+        habitual_rate: Share of every day paid of a worker whose job is
+            habitual travel, in place of the other rates (Industria
+            turistica art. 196: "in ogni caso pari al dieci per cento");
+            ``None`` without one (``habitual_discount`` may lower it).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -131,6 +135,7 @@ class TravelDailyShare(BaseModel):
         default=None, ge=Decimal(0), le=Decimal(24)
     )
     partial_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    habitual_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
 
     @model_validator(mode="after")
     def _partial_pair(self) -> Self:
@@ -170,6 +175,10 @@ class CcnlTravelAllowance(BaseModel):
         categories: The worker categories the allowance is for; the others
             are refunded their costs and paid none (Occhiali art. 96: the
             impiegati only).  Empty for every category.
+        subsectors: The sub-sectors (``EmployerProfile.subsector``) the
+            allowance is for; the employers of the others refund the costs
+            and pay none (Industria turistica art. 196: the imprese di viaggi
+            only).  Empty for every employer.
         provenance: Source and status of the amounts.
     """
 
@@ -190,6 +199,7 @@ class CcnlTravelAllowance(BaseModel):
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
+    subsectors: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

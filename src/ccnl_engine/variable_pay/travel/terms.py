@@ -32,6 +32,8 @@ class TravelTerms:
             normale retribuzione of a share of it.
         category: Category of the worker, for an allowance of some
             categories only; ``None`` when unknown.
+        subsector: Sub-sector of the employer, for an allowance of some
+            sub-sectors only; ``None`` when not stated.
     """
 
     rules: CcnlTravelAllowance | None
@@ -40,6 +42,7 @@ class TravelTerms:
     monthly_pay: Decimal = _ZERO
     monthly_normal: Decimal = _ZERO
     category: WorkerCategory | None = None
+    subsector: str | None = None
 
     def monthly(self, base: str) -> Decimal:
         """Return the monthly pay a share of the daily pay is taken of.
@@ -52,15 +55,26 @@ class TravelTerms:
         return self.monthly_normal if base == "normal" else self.monthly_pay
 
     def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
-        """Return whether the worker has the CCNL allowance by category.
+        """Return whether the worker has the CCNL allowance.
 
         Returns:
-            ``True`` without categories, else whether the worker's is one.
+            ``True`` when the employer's sub-sector and the worker's
+            category are among those the allowance names (any, when it
+            names none).
 
         Raises:
-            MissingRuleError: When the allowance is of some categories and
-                the worker's is unknown.
+            MissingRuleError: When the allowance is of some sub-sectors or
+                categories and the employer's or the worker's is unknown.
         """
+        if rules.subsectors:
+            if self.subsector is None:
+                msg = (
+                    "the CCNL pays the trasferta to the employers of some "
+                    "sub-sectors only: state EmployerProfile.subsector"
+                )
+                raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+            if self.subsector not in rules.subsectors:
+                return False
         if not rules.categories:
             return True
         if self.category is None:
