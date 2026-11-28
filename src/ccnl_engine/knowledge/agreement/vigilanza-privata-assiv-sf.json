@@ -1622,9 +1622,31 @@
           "valid_until": "2024-01-01",
           "value": "13",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                "kind": "associazione",
+                "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+              },
+              "page": "112",
+              "section": "Sezione Servizi Fiduciari, Art. 26 - Mensilità supplementare (13ma)",
+              "quote": "Ogni anno, entro il 20 dicembre ai lavoratori deve essere corrisposto un importo pari ad una mensilità della normale retribuzione di cui all'art. 23 p. sez."
+            },
+            "transformation": "Thirteen monthly payments: the tredicesima of art. 26 of the section, the only extra month until 31 December 2023.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
           }
         },
         {
@@ -1632,9 +1654,31 @@
           "valid_until": null,
           "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+                "title": "IPOTESI CCNL VIGILANZA PRIVATA 16.02.2024",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2024/07/IPOTESI-CCNL-VIGILANZA-PRIVATA-16.02.2024.pdf",
+                "sha256": "96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee"
+              },
+              "page": "2",
+              "section": "Mensilità supplementare per gli Operatori di Sicurezza, nuovo Art. 26 Sezione Servizi Fiduciari",
+              "quote": "Conseguentemente, con effetto a decorrere dal 1 gennaio 2024, l’art. 26 della Sezione Servizi Fiduciari del CCNL per Dipendenti da Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari del 2013 è sostituito dal seguente: “Art. 26 - Mensilità supplementari (13ma e 14ma) Ogni anno, entro il 20 dicembre ai lavoratori deve essere corrisposto un importo pari ad una mensilità della normale retribuzione di cui all'art. 23 della presente sezione. Ogni anno, entro il 15 Luglio, deve essere corrisposto al lavoratore un importo pari ad una mensilità della normale retribuzione di cui all’art. 23 della presente sezione."
+            },
+            "transformation": "Fourteen monthly payments from 1 January 2024: the new art. 26 adds the quattordicesima, paid by 15 July.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
           }
         }
       ]
@@ -1785,7 +1829,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "e079b67a5d81d7e800e082361e7f015b8eb5c0b2bdf20af63c44020a28cb6891",
+    "source_hash": "8cc72f322fa1e3121c191136f860cdb4a610422af4ecffbd920dbca41b6175b1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1794,16 +1838,15 @@
       "hourly_base_method": "minimo_e_anzianita",
       "overtime_bands": [
         {
-          "code": "OT_DIURNO",
-          "description": "Straordinario feriale oltre 40h settimanali",
+          "code": "OT_FERIALE_DIURNO",
+          "description": "Straordinario feriale diurno fino alla 48a ora settimanale (art. 11)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-02-16",
-                "value": 0.3,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.25"
               }
             ]
           },
@@ -1811,71 +1854,177 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-vigilanza-privata-assiv-sf-2024",
-                "title": "CCNL Vigilanza Privata FEDERDAT (Servizi Fiduciari) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf"
+                "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                "kind": "associazione",
+                "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "107",
+              "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+              "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
             },
+            "transformation": "Straordinario feriale diurno: 25% up to the 48th weekly hour.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-02-16"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
           }
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario in giorno di riposo settimanale",
+          "code": "OT_FERIALE_DIURNO_OLTRE_48",
+          "description": "Straordinario feriale diurno dalla 49a ora settimanale (art. 11)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-02-16",
-                "value": 0.35,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.30"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-vigilanza-privata-assiv-sf-2024",
-                "title": "CCNL Vigilanza Privata FEDERDAT (Servizi Fiduciari) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf"
+                "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                "kind": "associazione",
+                "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "107",
+              "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+              "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
             },
+            "transformation": "Straordinario feriale diurno 'dalla 49a ora 30%': the hours worked in the week after the first 48 (threshold 48 weekly hours).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-02-16"
-            }
-          }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
+          },
+          "hour_threshold_per_week": "48"
         },
         {
-          "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario festivo nazionali",
+          "code": "OT_FERIALE_NOTTURNO",
+          "description": "Straordinario feriale notturno, ore 22-6 (art. 11)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-02-16",
-                "value": 0.4,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                "kind": "associazione",
+                "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+              },
+              "page": "107",
+              "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+              "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
+            },
+            "transformation": "Straordinario feriale notturno: 35%; night is 22 to 6 (same article).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
+          }
+        },
+        {
+          "code": "OT_DOMENICALE_FESTIVO",
+          "description": "Straordinario domenicale o festivo diurno (art. 11)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                "kind": "associazione",
+                "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+              },
+              "page": "107",
+              "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+              "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
+            },
+            "transformation": "Straordinario domenicale festivo diurno: 50%, on Sundays and public holidays. The agreement of 16 February 2024 replaces only the rows of ordinary Sunday work.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
+          }
+        },
+        {
+          "code": "OT_DOMENICALE_FESTIVO_NOTTURNO",
+          "description": "Straordinario domenicale o festivo notturno (art. 11)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.60"
               }
             ]
           },
@@ -1883,22 +2032,31 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-vigilanza-privata-assiv-sf-2024",
-                "title": "CCNL Vigilanza Privata FEDERDAT (Servizi Fiduciari) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf"
+                "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                "kind": "associazione",
+                "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "107",
+              "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+              "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
             },
+            "transformation": "Straordinario domenicale festivo notturno: 60%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-02-16"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
           }
         }
       ],
@@ -1914,7 +2072,7 @@
           },
           "page": "106",
           "section": "Sezione Servizi Fiduciari, Art. 10, comma 1; Art. 23",
-          "quote": "La durata dell'orario normale di lavoro è fissata ai fini contrattuali in 40 ore settimanali di effettivo lavoro distribuite su 5 o 6 giornate lavorative. | divisori convenzionali mensili vengono stabiliti in 173 per la determinazione della retribuzione oraria e 22 o 26 per la determinazione della retribuzione giornaliera."
+          "quote": "La durata dell'orario normale di lavoro è fissata ai fini contrattuali in 40 ore settimanali di effettivo lavoro distribuite su 5 o 6 giornate lavorative. I divisori convenzionali mensili vengono stabiliti in 173 per la determinazione della retribuzione oraria e 22 o 26 per la determinazione della retribuzione giornaliera."
         },
         "transformation": "The supplements are measured on minimo_e_anzianita over the hourly divisor of the CCNL.",
         "extraction": {
@@ -1926,15 +2084,31 @@
           "verified_at": "2026-11-15T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-vigilanza-privata-assiv-sf-time-supplements"
-        }
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page."
       },
       "supplement_bands": [
         {
-          "code": "U_SUNDAY_0",
-          "description": "Lavoro domenicale diurno ordinario; aliquota finale dell'accordo 16 febbraio 2024.",
+          "code": "SF_DOMENICALE_DIURNO",
+          "description": "Lavoro ordinario domenicale diurno (art. 11, accordo 16 febbraio 2024)",
           "work": "sunday",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": "2024-01-01",
+                "value": "0.40"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2024-07-01",
+                "value": "0.25"
+              },
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": "2025-01-01",
+                "value": "0.20"
+              },
               {
                 "valid_from": "2025-01-01",
                 "valid_until": null,
@@ -1942,7 +2116,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1955,19 +2129,161 @@
               },
               "page": "3",
               "section": "Maggiorazioni per gli Operatori di Sicurezza, modifica Art. 11 Sezione Servizi Fiduciari",
-              "quote": "Con effetto a decorrere dal 1 gennaio 2024, all’art. 11 della Sezione Servizi Fiduciari del CCNL per Dipendenti da Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari del 2013, le seguenti maggiorazioni sono sostituite come indicato nella tabella che segue. Maggiorazione % dal TIPO DI MAGGIORAZIONE 01/01/2024| 01/07/2024| 01/01/2025 Lavoro Domenicale Diurno 25,0% 20,0% 15,0%"
+              "quote": "Con effetto a decorrere dal 1 gennaio 2024, all’art. 11 della Sezione Servizi Fiduciari del CCNL per Dipendenti da Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari del 2013, le seguenti maggiorazioni sono sostituite come indicato nella tabella che segue. TIPO DI MAGGIORAZIONE Maggiorazione % dal 01/01/2024 01/07/2024 01/01/2025 Lavoro Domenicale Diurno 25,0% 20,0% 15,0% Lavoro Domenicale Notturno 30,0% 25,0% 20,0%"
             },
-            "transformation": "Lavoro domenicale diurno ordinario; aliquota finale dell'accordo 16 febbraio 2024.",
+            "transformation": "Ordinary Sunday work: 40% (2013 art. 11, row 'lavoro domenicale/festivo diurno') until 31 December 2023; from 1 January 2024 the agreement of 16 February 2024 (PDF p. 3, sha256 96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee) replaces the Sunday rows of art. 11: 25%, 20% from 1 July 2024, 15% from 1 January 2025. The weekly rest of the operating staff may fall on another day (art. 14, PDF p. 107: 'Per il personale operativo, potrà cadere, in un giorno diverso dalla domenica.'), so the Sunday hours are ordinary hours of the 40-hour week of art. 10, paid in the monthly pay: only the maggiorazione is due (hours_paid_apart false).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2025-01-01",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-vigilanza-privata-assiv-sf-time-supplements"
-            }
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
+          }
+        },
+        {
+          "code": "SF_DOMENICALE_NOTTURNO",
+          "description": "Lavoro ordinario domenicale notturno (art. 11, accordo 16 febbraio 2024)",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": "2024-01-01",
+                "value": "0.50"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2024-07-01",
+                "value": "0.30"
+              },
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": "2025-01-01",
+                "value": "0.25"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tucs-it-wp-content-uploads-2024-07-ipotesi-ccnl-vigilanza-privata-16-02-2024-pdf",
+                "title": "IPOTESI CCNL VIGILANZA PRIVATA 16.02.2024",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2024/07/IPOTESI-CCNL-VIGILANZA-PRIVATA-16.02.2024.pdf",
+                "sha256": "96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee"
+              },
+              "page": "3",
+              "section": "Maggiorazioni per gli Operatori di Sicurezza, modifica Art. 11 Sezione Servizi Fiduciari",
+              "quote": "Con effetto a decorrere dal 1 gennaio 2024, all’art. 11 della Sezione Servizi Fiduciari del CCNL per Dipendenti da Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari del 2013, le seguenti maggiorazioni sono sostituite come indicato nella tabella che segue. TIPO DI MAGGIORAZIONE Maggiorazione % dal 01/01/2024 01/07/2024 01/01/2025 Lavoro Domenicale Diurno 25,0% 20,0% 15,0% Lavoro Domenicale Notturno 30,0% 25,0% 20,0%"
+            },
+            "transformation": "Ordinary Sunday work at night (22 to 6, art. 11): 50% (2013 art. 11, row 'lavoro domenicale/festivo notturno') until 31 December 2023, then 30%, 25% from 1 July 2024 and 20% from 1 January 2025 (agreement of 16 February 2024, PDF p. 3, sha256 96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee). Ordinary hours of the week as the Sunday day hours (art. 14): only the maggiorazione is due.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
+          }
+        },
+        {
+          "code": "SF_FESTIVO_DIURNO",
+          "description": "Lavoro ordinario festivo diurno (art. 11)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                "kind": "associazione",
+                "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+              },
+              "page": "107",
+              "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+              "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
+            },
+            "transformation": "Ordinary work on a public holiday of art. 17: 40% by day, 50% at night (art. 11, row 'lavoro domenicale/festivo'); the agreement of 16 February 2024 replaces only the Sunday rows. Art. 17 (PDF p. 109) applies L. 260/1949 to the holidays: 'Per le festività nazionali ed infrasettimanali si applicano le disposizioni delle Leggi 27 maggio 1949 n. 260 e 31 marzo 1954 n. 90 e successive modificazioni.' Its art. 5 pays the hours worked on a holiday on top of the monthly pay, so the hours are paid apart (hours_paid_apart true).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
+          }
+        },
+        {
+          "code": "SF_FESTIVO_NOTTURNO",
+          "description": "Lavoro ordinario festivo notturno (art. 11)",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                "kind": "associazione",
+                "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+              },
+              "page": "107",
+              "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+              "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
+            },
+            "transformation": "Ordinary work on a public holiday of art. 17: 40% by day, 50% at night (art. 11, row 'lavoro domenicale/festivo'); the agreement of 16 February 2024 replaces only the Sunday rows. Art. 17 (PDF p. 109) applies L. 260/1949 to the holidays: 'Per le festività nazionali ed infrasettimanali si applicano le disposizioni delle Leggi 27 maggio 1949 n. 260 e 31 marzo 1954 n. 90 e successive modificazioni.' Its art. 5 pays the hours worked on a holiday on top of the monthly pay, so the hours are paid apart (hours_paid_apart true).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
           }
         }
       ]
@@ -2099,6 +2415,120 @@
             "review_id": "2026-11-16-ai-vigilanza-privata-assiv-sf-time-supplements"
           }
         }
+      },
+      "night_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+              "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+              "kind": "associazione",
+              "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+              "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+            },
+            "page": "107",
+            "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+            "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10% Si intende per lavoro notturno, ai fini di quanto sopra previsto, quello compreso fra le ore 22 e le ore 6 del mattino."
+          },
+          "transformation": "The servizi fiduciari section sets a night rate only for overtime (35%) and for Sunday and holiday work (art. 11, PDF p. 107); art. 15 (PDF p. 108) defines night work, 22 to 6, with no premium, and ordinary weekday night hours take none. The economic part of the section is exhaustive (art. 33, PDF p. 114: 'Con esclusione della parte economica, esaustivamente definita in questa sezione, e della specifica normativa prevista per il personale addetto ai servizi fiduciari, allo stesso personale si applicano per il resto le norme della parte generale del Contratto, in quanto applicabili'), so the night allowances of the GPG part (art. 108) do not reach it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2023-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page."
+        }
+      },
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+              "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+              "kind": "associazione",
+              "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+              "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+            },
+            "page": "106",
+            "section": "Sezione Servizi Fiduciari, Art. 10 - Orario di lavoro",
+            "quote": "Il lavoratore del turno smontante non potrà lasciare il posto di lavoro senza prima aver avuto la sostituzione del lavoratore del turno montante, ferma restando la competenza delle quote orarie stabilite dall'art. 11 per il lavoro straordinario."
+          },
+          "transformation": "The section names the shifts (art. 10, PDF p. 106: 'Il lavoratore del turno smontante non potrà lasciare il posto di lavoro senza prima aver avuto la sostituzione del lavoratore del turno montante, ferma restando la competenza delle quote orarie stabilite dall'art. 11 per il lavoro straordinario.'; art. 13: 'turnazione ordinaria') and sets no premium for them: art. 11 lists the only maggiorazioni, and the economic part of the section is exhaustive (art. 33, PDF p. 114: 'Con esclusione della parte economica, esaustivamente definita in questa sezione, e della specifica normativa prevista per il personale addetto ai servizi fiduciari, allo stesso personale si applicano per il resto le norme della parte generale del Contratto, in quanto applicabili'). A night or Sunday hour in a shift takes the band of its work.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2023-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page."
+        }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26"
+      ],
+      "divisor": "26",
+      "on_rest_day": true,
+      "week_days_divisors": [
+        {
+          "days": 5,
+          "divisor": "22"
+        },
+        {
+          "days": 6,
+          "divisor": "26"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+            "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+            "kind": "associazione",
+            "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+            "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+          },
+          "page": "109",
+          "section": "Sezione Servizi Fiduciari, Art. 17 - Festività nazionali e infrasettimanali; Art. 18 - Retribuzione delle festività",
+          "quote": "In caso di coincidenza di una festività nazionale ed infrasettimanale di cui al precedente articolo con il giorno di riposo settimanale di cui alla Legge n. 370/1934 e qualora non si proceda a sostituire la festività con il godimento di un’altra giornata di riposo, spetterà al lavoratore, in aggiunta alla normale retribuzione mensile, un ulteriore importo pari alla quota giornaliera di tale retribuzione."
+        },
+        "transformation": "Art. 18 c. 2 pays a further daily quota when a holiday of art. 17 falls on the weekly rest day of L. 370/1934 and is not replaced by another rest day; the rest of the operating staff may fall on a day other than Sunday (art. 14), so on_rest_day is true. Art. 17 (PDF p. 109) lists eleven holidays: 25 April, 1 May, 2 June, 1 January, 6 January, Easter Monday, 15 August, 1 November, 8 December, 25 and 26 December. The ex festività (4 November included) and the patron are permessi annuali (art. 16, PDF p. 108: 'le cinque ex festività religiose e nazionali di cui alla Legge 5 marzo 1977, n. 54 e successive modificazioni e la festa del Santo Patrono sono trasformate in permessi annuali.'): no 11-04 and no patron. Daily quota: the monthly pay over 22 on a five-day week and 26 on a six-day week (art. 10, PDF p. 106: 'La durata dell'orario normale di lavoro è fissata ai fini contrattuali in 40 ore settimanali di effettivo lavoro distribuite su 5 o 6 giornate lavorative. I divisori convenzionali mensili vengono stabiliti in 173 per la determinazione della retribuzione oraria e 22 o 26 per la determinazione della retribuzione giornaliera.'); 26 when the week is not stated.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
     }
   },
@@ -2248,6 +2678,39 @@
         "independence": "separate_model",
         "checked": [
           "parameters.accrual_rule"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sezione Servizi Fiduciari of the CCNL 2013-2015 (ANIVP copy, PDF pp. 106-114, OCR at 300 dpi checked on the page images) and the agreement of 16 February 2024 (PDF pp. 2-3); the shared texts of 30 May 2023 (40 pages, OCR) change no clause read here.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+            "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/IPOTESI-CCNL-VIGILANZA-PRIVATA-16.02.2024.pdf",
+            "sha256": "96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee"
+          }
+        ],
+        "findings": [
+          "Overtime re-sourced from art. 11: weekday 25% up to the 48th weekly hour and 30% after, night 35%, Sunday and holiday 50%, at night 60%; the old bands (30/35/40) cited a table PDF of no such clause.",
+          "Sunday work by day and at night with the full timeline of the agreement of 16 February 2024 (40/50% until 2023, then 25/30, 20/25, 15/20); the Sunday night rate needs the new work night_sunday.",
+          "Holiday work 40% by day and 50% at night, hours paid apart by L. 260/1949 to which art. 17 refers.",
+          "Night and shift work: no premium for ordinary weekday night or shift hours (artt. 10, 11, 15, 33).",
+          "Holidays on the weekly rest day: art. 18, the eleven holidays of art. 17, daily quota over 22 or 26 (art. 10).",
+          "Monthly payments: 13 (art. 26) and 14 from 1 January 2024 (new art. 26)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis",
+          "work_rules.sunday_holidays",
+          "parameters.additional_months"
         ]
       }
     ]

@@ -378,6 +378,7 @@ _SUPPLEMENT_CAPABILITIES: Final = {
     "holiday": "holiday_work",
     "holiday_compensatory_rest": "holiday_work",
     "sunday": "holiday_work",
+    "night_sunday": "holiday_work",
     "rest_day": "holiday_work",
     "day_shift": "shift_work",
     "night_shift": "shift_work",

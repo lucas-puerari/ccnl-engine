@@ -62,6 +62,7 @@ _HOLIDAY = frozenset({
     SupplementWork.HOLIDAY,
     SupplementWork.HOLIDAY_COMPENSATORY_REST,
     SupplementWork.SUNDAY,
+    SupplementWork.NIGHT_SUNDAY,
     SupplementWork.REST_DAY,
     SupplementWork.NIGHT_HOLIDAY,
     SupplementWork.NIGHT_HOLIDAY_COMPENSATORY_REST,

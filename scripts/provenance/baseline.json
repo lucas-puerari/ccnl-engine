@@ -232,10 +232,6 @@
       "levels[F].base_salary[2025-04-01]": "assumed",
       "levels[F].base_salary[2026-01-01]": "assumed"
     },
-    "agreement/vigilanza-privata-assiv-sf.json": {
-      "additional_months[2023-06-01]": "assumed",
-      "additional_months[2024-01-01]": "assumed"
-    },
     "contribution/2027/agricoltura.json": {
       "apprentice": "assumed",
       "inps": "assumed",
