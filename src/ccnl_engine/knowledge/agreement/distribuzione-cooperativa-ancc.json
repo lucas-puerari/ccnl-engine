@@ -199,6 +199,10 @@
         "kind": "info",
         "text": "FUNDS: Coopersalute (renewal 2024, art. 16): 14 EUR a month paid by the employer from January 2025 for the permanent workers, full or part time, and the apprentices, quadri excluded, with the 10% INPS solidarity contribution (the 30 EUR one-off enrolment fee is not modelled as a monthly charge); quadri (art. 58): 1,000 EUR a year by the employer and 100 EUR by the quadro; Previcooper: employer 1,55% and worker at least 0,55% of the TFR base for the enrolled worker (Employment.pension_fund). The employer names the health funds it pays (EmployerProfile.contractual_funds); none has an element in its place (Coopersalute is compulsory).",
         "capability": "contractual_funds"
+      },
+      {
+        "kind": "info",
+        "text": "SICKNESS WINDOW (art. 162 c. 1 III, CCNL 2011 PDF p. 182, confirmed by the renewal of 29 March 2024, CNEL 183889 p. 61): 'il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione'. The 180 paid days are counted over the calendar year across episodes (sickness_rules.comporto_calendar_year); beyond them the job is kept unpaid until recovery."
       }
     ]
   },
@@ -591,6 +595,33 @@
         "checked": [
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-distribuzione-cooperativa-ancc-sickness-year",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The window the paid sick days are counted over, and the number of monthly payments.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          }
+        ],
+        "findings": [
+          "Art. 162 c. 1 III: the 180 paid days are per calendar year; the renewal of 2024 (scanned, p. 61) restates the article and adds a further month for oncological illness past the comporto (c. 3, not modelled here).",
+          "Art. 190 cc. 1 and 4 (PDF pp. 202-203): a 13th at Christmas and a 14th by 30 June: additional_months 14 verified."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "parameters.additional_months"
+        ]
       }
     ]
   },
@@ -611,9 +642,30 @@
           "valid_until": null,
           "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperazione-consumo-2011",
+                "title": "CCNL Distribuzione Cooperativa 2011 (UILTuCS)",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+                "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+              },
+              "page": "202-203",
+              "section": "Art. 190 - Mensilità supplementari (13a e 14a)",
+              "quote": "Entro il 30 giugno di ogni anno le imprese cooperative dovranno corrispondere al personale dipendente una 14a mensilità con le stesse norme e modalità previste per la 13a mensilità"
+            },
+            "transformation": "Twelve monthly payments, the 13th at Christmas (c. 1) and the 14th by 30 June (c. 4): 14.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2011-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-distribuzione-cooperativa-ancc-sickness-year"
+            }
           }
         }
       ]
@@ -3440,7 +3492,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "5ca187995abd684587f4f2f13561c748a58bcf36108c3333fdf9339f6f28a3f8",
+    "source_hash": "d46c1f6fe7b1883c314c76112e647f6d9d8394601278c72897865e827827a6fe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4411,6 +4463,7 @@
       "carenza_integration_rate": "0.50",
       "full_pay_integration_rate": "1",
       "max_duration_days": 180,
+      "comporto_calendar_year": true,
       "provenance": {
         "status": "derived",
         "location": {
