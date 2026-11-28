@@ -227,6 +227,36 @@
         }
       },
       "apprentice_level_amount": true
+    },
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "funivie-anef-testo-unico-coordinato",
+            "title": "CCNL Impianti a fune, testo unico coordinato (Fit-Cisl, 2025)",
+            "kind": "associazione",
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
+            "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
+          },
+          "page": "28",
+          "section": "Art. 20, comma 2 (tredicesima); art. 21, comma 2 (quattordicesima)",
+          "quote": "La frazione di mese superiore a 15 giorni di calendario viene considerata come mese intero."
+        },
+        "transformation": "A month counts whole with more than 15 calendar days; the quattordicesima (art. 21 c. 2) counts 'la frazione di mese superiore a 15 giorni di calendario' alike.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-funivie"
+        }
+      }
     }
   },
   "apprenticeship": [
@@ -2036,7 +2066,7 @@
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
     "verification_status": "unverified",
-    "source_hash": "ff5761eadbefb34db82a92c129f3508b9cb5929733dbc278433137eba941283f",
+    "source_hash": "1631e85723b0456ae799444a7c65810eb287b34c26878265cd369bb56c60ce67",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2203,7 +2233,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2218,7 +2248,7 @@
               "section": "Art. 14 cc. 1 lett. b, 2",
               "quote": "Il lavoratore ha diritto per ogni ora di lavoro straordinario, notturno e festivo ad un compenso pari alla quota oraria di retribuzione ordinaria di cui al successivo art.18, maggiorata delle seguenti percentuali: a. lavoro straordinario diurno 20 % b. lavoro notturno 25 % c. lavoro nel giorno di riposo compensativo e nelle festività infrasettimanali e nazionali 50 % d. lavoro straordinario notturno 50 % e. lavoro straordinario festivo 50 % f. lavoro straordinario festivo notturno 50 % 2. Sono considerate ore di lavoro notturno quelle eseguite tra le 22 e le 6"
             },
-            "transformation": "Lavoro notturno ordinario, dalle 22 alle 6; maggiorazioni non cumulabili.",
+            "transformation": "Lavoro notturno ordinario, dalle 22 alle 6; maggiorazioni non cumulabili. Ordinary night hours sit in the monthly pay: the band adds the 25% alone.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2244,7 +2274,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2259,7 +2289,7 @@
               "section": "Art. 14 c. 1 lett. c",
               "quote": "c. lavoro nel giorno di riposo compensativo e nelle festività infrasettimanali e nazionali 50 %"
             },
-            "transformation": "Lavoro ordinario nelle festività infrasettimanali e nazionali.",
+            "transformation": "Lavoro ordinario nelle festività infrasettimanali e nazionali. Art. 14 pays each holiday hour 'la quota oraria [...] maggiorata': the hours on top of the month, which already holds the holiday.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2500,6 +2530,81 @@
           }
         }
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "04-25",
+        "easter_monday",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": "26",
+      "on_rest_day": true,
+      "ex_november_fourth": {
+        "month": 11,
+        "hours": "1",
+        "hourly_divisor": "26",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "funivie-anef-ccnl-2019-cnel-105982",
+              "title": "CCNL impianti di trasporto a fune (ANEF), 6 giugno 2019 (CNEL 105982)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105982",
+              "sha256": "d20eb8268311fb67a0b63fc06e7a44c295ca21fc1c98d5af3ef0d5a1d2b49208"
+            },
+            "page": "24",
+            "section": "Art. 26 - Ricorrenze festive",
+            "quote": "In relazione alla festività nazionale del 4 novembre, la cui celebrazione è stata spostata dalla citata legge, ai lavoratori per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/26 della retribuzione stessa."
+          },
+          "transformation": "4 November pays 1/26 of the monthly pay in November, whatever day it falls on: one unit of a divisor of 26. The renewal of 19 July 2022 (CNEL 153559) amends neither article.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2019-06-06",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-funivie"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "funivie-anef-ccnl-2019-cnel-105982",
+            "title": "CCNL impianti di trasporto a fune (ANEF), 6 giugno 2019 (CNEL 105982)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105982",
+            "sha256": "d20eb8268311fb67a0b63fc06e7a44c295ca21fc1c98d5af3ef0d5a1d2b49208"
+          },
+          "page": "24",
+          "section": "Art. 26 - Ricorrenze festive",
+          "quote": "Nel solo caso in cui le festività coincidono con il giorno di riposo ai lavoratori è dovuto, in aggiunta alla retribuzione mensile, l’importo di una quota giornaliera della retribuzione pari ad una giornata lavorativa della ordinaria retribuzione."
+        },
+        "transformation": "A listed holiday falling on the worker's weekly rest day, whatever day it is, pays one daily quota (monthly over 26, art. 18 c. 3) on top of the month. The renewal of 19 July 2022 (CNEL 153559) amends neither article.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2019-06-06",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-funivie"
+        }
+      }
     }
   },
   "verification": {
@@ -2666,6 +2771,37 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-funivie",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 14, 18 and 26 of the CCNL of 6 June 2019 (CNEL 105982, text layer) by sha256; the renewal of 19 July 2022 (CNEL 153559, OCR) does not amend them.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105982",
+            "sha256": "d20eb8268311fb67a0b63fc06e7a44c295ca21fc1c98d5af3ef0d5a1d2b49208"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/153559",
+            "sha256": "4e50dfd57eadbe352b50c2a212391eefce46faa28490f7adf5c61bc2056cf0ec"
+          },
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
+            "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
+          }
+        ],
+        "findings": [
+          "Night and holiday bands computed; the holidays on the rest day and 4 November."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.sunday_holidays",
+          "parameters.accrual_rule"
         ]
       }
     ]

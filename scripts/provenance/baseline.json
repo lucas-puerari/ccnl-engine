@@ -52,9 +52,6 @@
       "accrual_rule": "missing",
       "additional_months[2022-04-01]": "assumed"
     },
-    "agreement/funivie-anef.json": {
-      "accrual_rule": "missing"
-    },
     "agreement/gomma-plastica-federazione-gomma-plastica.json": {
       "accrual_rule": "missing"
     },
