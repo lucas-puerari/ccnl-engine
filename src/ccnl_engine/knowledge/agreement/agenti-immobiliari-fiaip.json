@@ -488,6 +488,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-travel-batch",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta clause of the research proposal, its quote found in the cited file by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "Applied the trasferta rule."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -2122,7 +2143,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "383bf8444615135a66a1bc56801f40b4f0a60738f8e2d8a45e9e1f0e17b923a3"
+    "source_hash": "66d3b9ac1af2fc53faa757f55e645466b504b65ea48ad8170c99b69839b2666b"
   },
   "work_rules": {
     "notice": {
@@ -2930,6 +2951,85 @@
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-agenti-immobiliari-fiaip-time-supplements"
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "8",
+          "hours_from_exclusive": true,
+          "hours_until": "24",
+          "hours_until_inclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "13.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "13.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "24",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "26.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "26.00"
+              }
+            ]
+          }
+        }
+      ],
+      "mission_duration": true,
+      "habitual_discount": "0.10",
+      "long_mission_discount": "0.10",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "load-aspx-file-public-ccnl-1-ccnl-contratto-collettivo-nazionale-lavoro-2025-pdf",
+            "title": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          },
+          "page": "83",
+          "section": "Art. 131, punti 4 e commi successivi",
+          "quote": "4. una diaria di € 13,00 (tredici,00) giornaliere per missioni eccedenti le 8 (otto) ore e fino alle 24 (ventiquattro) ore e di € 26,00 (ventisei,00) giornaliere per missioni eccedenti le 24 (ventiquattro) ore. Per le missioni di durata superiore al mese verrà corrisposta una diaria ridotta del 10% (dieci per cento). Analogamente si procederà quando le mansioni attribuite al lavoratore comportino viaggi abituali. Per missioni o trasferte di durata inferiore alle 8 (otto) ore compete il rimborso di cui al punto 3) del presente articolo."
+        },
+        "transformation": "EUR 13 a day for a mission over 8 and up to 24 hours, EUR 26 over 24 hours, read on the hours of the whole mission; 10% less past a month or for habitual travel. The clause makes no difference abroad: the same amounts. Under 8 hours only the refund of point 3. It states no TFR rule: the event states it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-agenti-immobiliari-fiaip-time-supplements"
         }
       }
     }

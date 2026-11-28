@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause proposed by a separate model from the targeted research, its quote checked on the downloaded text. | confirmed | work_rules.sunday_holidays: 01-01, 01-06, easter, easter_monday, 04-25, 05-01, 06-02, 08-15, 11-01, 11-04, 12-08, 12-25, 12-26, patron; divisor 22 |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[1:night_shift], bands[3:sunday], bands[4:night_holiday_compensatory_rest], bands[5:holiday].<br>Left out: bands[0:night]: work/role/rate not applicable (guardiano); bands[2:night]: more night bands the engine cannot tell apart; travel: kind bands applied by hand; none.day_shift: skipped. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The trasferta clause of the research proposal, its quote found in the cited file by sha256. | corrected | Applied the trasferta rule. |
 
 ## Salary table
 

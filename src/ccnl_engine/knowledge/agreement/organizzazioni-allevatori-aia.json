@@ -237,6 +237,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-travel-batch",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta clause of the research proposal, its quote found in the cited file by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+            "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+          }
+        ],
+        "findings": [
+          "Applied the trasferta rule."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -2203,7 +2224,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "610727dc01a5326a4e6092833040fbc1bf3239f6c296a2b0e8b72ba5a33e909b",
+    "source_hash": "8c80bd077e91d18786c794de64203a62c60ef88b27d18029f3c498d7a3cef9dd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2702,6 +2723,82 @@
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements"
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "6",
+          "hours_from_exclusive": true,
+          "hours_until": "12",
+          "hours_until_inclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "9.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "18.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "12",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "18.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "36.00"
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-170287",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+            "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+          },
+          "page": "27",
+          "section": "Art. 25, commi 1-2",
+          "quote": "Al dipendente inviato in missione fuori della località sede dell’ufficio spetta il rimborso a piè di lista delle spese di alloggio in albergo di 2ª categoria, di viaggio in treno e le spese di vitto limitatamente alla prima colazione, quando non sia già compresa nel prezzo della camera, alla colazione e alla cena, oltre ad una indennità di € 18,00 per missioni della durata di 24 ore o frazione proporzionale della stessa. Per l’estero la diaria sarà del valore di L. € 36,00."
+        },
+        "transformation": "EUR 18 (abroad 36) for each 24 hours away or fraction over 12 hours; half for a fraction over 6 and up to 12 hours; besides the refund of lodging, travel and meals. It states no TFR rule: the event states it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements"
         }
       }
     }

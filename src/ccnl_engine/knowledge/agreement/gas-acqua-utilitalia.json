@@ -2363,7 +2363,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "73496e280376244a92fb8e29b226b60b38aa3390ba5bb96005f6810883750dc0",
+    "source_hash": "e1d1cdb968f65dfd867a02e6b9fba1df15d7f6e45bcd9108589077344f9c197d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2810,6 +2810,38 @@
         },
         "transformation": "La clausola indica un minimo di un'ora e un massimo pari all'orario giornaliero aziendale, ma non stabilisce quante ore equivalgano a UNA giornata per un tempo pieno: day_hours = null. Si applica anche al tempo parziale senza prescrivere un riproporzionamento: part_time_scaled = false. Il rinnovo è sottoscritto l'8 maggio 2025 (pagina 1); il mese successivo è giugno 2025, quindi effective_from = 2025-06-01 per la formulazione del rinnovo."
       }
+    },
+    "capability_basis": {
+      "travel_allowance": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "s-download-contratti-gas-acqua-170518-gasacqua-rinnovo-20ccnl-20-202016-2018-pdf",
+              "title": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/170518_GASACQUA_RINNOVO%20CCNL%20%202016-2018.pdf",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/170518_GASACQUA_RINNOVO%20CCNL%20%202016-2018.pdf",
+              "sha256": "719eef598f0c6e1e3bee1bbec7c18fc58325d80035d23944b49f25d4430c82f2"
+            },
+            "page": "43",
+            "section": "Art. 42, commi 1–2",
+            "quote": "AI dipendente che per motivi di servizio debba sostenere spese di viaggio, vitto e pernottamento, verrà riconosciuto il rimborso delle stesse ed eventuali altri compensi nei limiti e con le modalità contrattate in sede aziendale; resta fermo che le ore di viaggio non coincidenti con l'orario di lavoro non danno luogo alle maggiorazioni contrattuali. Per permanenze prolungate nella località dove il lavoratore viene transitoriamente dislocato per ragioni di servizio possono essere definite condizioni particolari con il lavoratore interessato. Per le aziende associate ad ANFIDA, ANIGAS e ASSOGAS/IGAS continuano ad applicarsi rispettivamente le normative disposte dagli art. 42 lettera c) CCNL ANFIDA 1996, l'art. 42 del CCNL ANIG 1995, l'art. 31 CCNL ASSOGAS/FEDERESTRATTIVA 1995 sino alla definizione delle nuove normative aziendali e fatti salvi gli accordi aziendali già esistenti."
+          },
+          "transformation": "The refund of the travel costs and any other allowance are left to the company agreements (art. 42): the CCNL sets no amount.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-gas-acqua-utilitalia-time-supplements"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page."
+        }
+      }
     }
   },
   "verification": {
@@ -2998,6 +3030,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-travel-batch",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta clause of the research proposal, its quote found in the cited file by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/170518_GASACQUA_RINNOVO%20CCNL%20%202016-2018.pdf",
+            "sha256": "719eef598f0c6e1e3bee1bbec7c18fc58325d80035d23944b49f25d4430c82f2"
+          }
+        ],
+        "findings": [
+          "Applied the trasferta rule."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]
