@@ -216,6 +216,31 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:night_early], bands[8:night_shift], bands[9:night_early].",
+          "Left out: bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:holiday]: more holiday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:rest_day]: more rest_day bands the engine cannot tell apart; bands[7:rest_day]: more rest_day bands the engine cannot tell apart.",
+          "Sector agreements as EmployerProfile.subsector: distribuzione, produzione, doppiaggio, sviluppo_stampa, teatri_di_posa. Holiday, Sunday with moved rest and rest-day work 60% in the other sectors and 50% in the doppiaggio; the night from 21 in distribuzione, produzione and doppiaggio (from 22 in sviluppo e stampa); the 30% periodic night shift of the impiegati in the teatri di posa only. Hours paid apart: holiday and rest day; night, early night, night shift and Sunday with moved rest pay the premium only.",
+          "Art. 48 lett. d (PDF p. 34): trasferta 10% of the daily pay for a mission from 12 to 24 hours, times the days beyond."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2469,13 +2494,13 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "7f436535aaf9a892fd2594f41148890f365cefeb58371dae418f144ecfedf4d1",
+    "source_hash": "6fa88828e913f175882e60320e183ec6ed7918a22660cdc4855269666f9961b3",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2618,6 +2643,488 @@
               "extraction_timestamp": "2026-09-18T12:00:00",
               "verification_status": "unverified",
               "effective_from": "2025-07-23"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+            "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "kind": "associazione",
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          },
+          "page": "22",
+          "section": "Artt. 24-25; art. 14 (orario di 40 ore, p. 10); art. 18 (esclusione E.A.R., p. 13)",
+          "quote": "Gli elementi della retribuzione mensile sono i seguenti: 1) stipendio o paga mensile; 2) aumenti periodici di anzianità; 3) eventuali superminimi e compensi corrisposti a carattere continuativo. Nota a verbale Le parti hanno convenuto di effettuare con decorrenza 30 giugno 2009 il conglobamento nei minimi contrattuali (fermi restando gli attuali parametri) degli importi relativi all'indennità di contingenza, all'E.D.R. e all'E.A.R. contrattuali. Art. 25 Retribuzione oraria La retribuzione oraria si ottiene dividendo per 173 la retribuzione mensile di cui all'art. 24 del presente CCNL."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Notturno ordinario: distribuzione film e produzione cinematografica (21-06); doppiaggio (21-06); sviluppo e stampa (22-06), anche in turni avvicendati. Per i teatri di posa è esplicitato soltanto il turno periodico notturno al 30%. Guardiani notturni dello sviluppo e stampa esclusi.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche, Percentuali di maggiorazione; cfr. accordi Distribuzione film p. 51, Doppiaggio film p. 51, Produzione cinematografica p. 52",
+              "quote": "Lavoro notturno compreso o non compreso in turni avvicendati 25%"
+            },
+            "transformation": "Notturno ordinario: distribuzione film e produzione cinematografica (21-06); doppiaggio (21-06); sviluppo e stampa (22-06), anche in turni avvicendati. Per i teatri di posa è esplicitato soltanto il turno periodico notturno al 30%. Guardiani notturni dello sviluppo e stampa esclusi.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_EARLY_1",
+          "description": "21:00-22:00: lavoro notturno ordinario nei soli accordi Distribuzione film, Produzione cinematografica e Doppiaggio film (25%). L’accordo Sviluppo e stampa dispone invece 22:00-06:00; parte generale art. 18 dispone 22:00-06:00.",
+          "work": "night_early",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Distribuzione film, Percentuali di maggiorazione; Produzione cinematografica p. 52; Doppiaggio film p. 54",
+              "quote": "E da considerare lavoro notturno quello compiuto tra le ore 21 e le ore 6 del mattino."
+            },
+            "transformation": "21:00-22:00: lavoro notturno ordinario nei soli accordi Distribuzione film, Produzione cinematografica e Doppiaggio film (25%). L’accordo Sviluppo e stampa dispone invece 22:00-06:00; parte generale art. 18 dispone 22:00-06:00.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          },
+          "subsectors": [
+            "distribuzione",
+            "produzione",
+            "doppiaggio"
+          ]
+        },
+        {
+          "code": "U_NIGHT_SHIFT_8",
+          "description": "Solo impiegati delle aziende esercenti teatri di posa, regolari turni periodici notturni (21-06). Negli altri settori il turno notturno è compreso nella voce lavoro notturno al 25%.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "53",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo; Ambito di applicazione (p. 54)",
+              "quote": "Lavoro in regolari turni periodici notturni 30%,"
+            },
+            "transformation": "Solo impiegati delle aziende esercenti teatri di posa, regolari turni periodici notturni (21-06). Negli altri settori il turno notturno è compreso nella voce lavoro notturno al 25%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ]
+        },
+        {
+          "code": "U_NIGHT_EARLY_9",
+          "description": "21:00-22:00 per il solo turno periodico notturno degli impiegati dei teatri di posa (30%).",
+          "work": "night_early",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "54",
+              "section": "Accordo particolare di settore Teatri di posa, Lavoro straordinario, notturno e festivo; Ambito di applicazione",
+              "quote": "Si intende per lavoro notturno il lavoro ordinario compiuto nelle ore comprese fra le 21 e le 6am."
+            },
+            "transformation": "21:00-22:00 per il solo turno periodico notturno degli impiegati dei teatri di posa (30%).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ],
+          "subsectors": [
+            "teatri_di_posa"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_SETTORI",
+          "description": "Festivo ordinario: distribuzione, produzione, sviluppo e stampa, teatri di posa; per doppiaggio vale il 50%.",
+          "work": "holiday",
+          "subsectors": [
+            "distribuzione",
+            "produzione",
+            "sviluppo_stampa",
+            "teatri_di_posa"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-07-23",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "52",
+              "section": "Accordo particolare di settore Sviluppo e stampa di pellicole cinematografiche, Percentuali di maggiorazione; art. 28 (pagamento in aggiunta, p. 23)",
+              "quote": "Lavoro festivo ordinario 60%"
+            },
+            "transformation": "Festivo ordinario: distribuzione, produzione, sviluppo e stampa, teatri di posa; per doppiaggio vale il 50%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_DOPPIAGGIO",
+          "description": "Solo stabilimenti di doppiaggio film; lavoro festivo ordinario.",
+          "work": "holiday",
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-07-23",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film, Percentuali di maggiorazione; art. 28 (pagamento in aggiunta, p. 23)",
+              "quote": "Lavoro festivo normale 50%"
+            },
+            "transformation": "Solo stabilimenti di doppiaggio film; lavoro festivo ordinario.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_SETTORI",
+          "description": "Domenica lavorata con riposo spostato: come lavoro festivo ordinario 60% in distribuzione, produzione, sviluppo/stampa, teatri di posa; nel doppiaggio 50%.",
+          "work": "sunday",
+          "subsectors": [
+            "distribuzione",
+            "produzione",
+            "sviluppo_stampa",
+            "teatri_di_posa"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-07-23",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "4",
+              "section": "Art. 7, c. 3; art. 18 (domenica festiva, p. 13); accordi particolari pp. 51-53",
+              "quote": "Il lavoro prestato nelle domeniche verrà retribuito secondo la disposizione dell'art. 14 del Testo Unificato e degli articoli sulle percentuali di maggiorazione per lavoro straordinario, notturno e festivo di cui ai singoli accordi particolari di settore."
+            },
+            "transformation": "Domenica lavorata con riposo spostato: come lavoro festivo ordinario 60% in distribuzione, produzione, sviluppo/stampa, teatri di posa; nel doppiaggio 50%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_DOPPIAGGIO",
+          "description": "Solo doppiaggio film: domenica lavorata con riposo in altro giorno, equiparata al festivo ordinario.",
+          "work": "sunday",
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-07-23",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film, Percentuali di maggiorazione; art. 18 c. 4 (domenica festiva, p. 13)",
+              "quote": "Lavoro festivo normale 50%"
+            },
+            "transformation": "Solo doppiaggio film: domenica lavorata con riposo in altro giorno, equiparata al festivo ordinario.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_SETTORI",
+          "description": "Giorno di riposo settimanale diverso dalla domenica considerato festivo; 60% in tutti i settori salvo doppiaggio (50%).",
+          "work": "rest_day",
+          "subsectors": [
+            "distribuzione",
+            "produzione",
+            "sviluppo_stampa",
+            "teatri_di_posa"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-07-23",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "22",
+              "section": "Art. 28, c. 1; accordi particolari pp. 51-53",
+              "quote": "Agli effetti della legge 22 febbraio 1934, n.370 sono considerati giorni festivi le domeniche o i giorni di riposo settimanale diversi dalla domenica."
+            },
+            "transformation": "Giorno di riposo settimanale diverso dalla domenica considerato festivo; 60% in tutti i settori salvo doppiaggio (50%).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_DOPPIAGGIO",
+          "description": "Solo doppiaggio: giorno di riposo settimanale diverso dalla domenica, festivo ai sensi dell'art. 28.",
+          "work": "rest_day",
+          "subsectors": [
+            "doppiaggio"
+          ],
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-07-23",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "es-allegati-ccnl-20cineaudiovisivo-2023-20luglio-202025-20testo-20definitivo-pdf",
+                "title": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "page": "51",
+              "section": "Accordo particolare di settore Doppiaggio film, Percentuali di maggiorazione; art. 28 c. 1 (p. 22)",
+              "quote": "Lavoro festivo normale 50%"
+            },
+            "transformation": "Solo doppiaggio: giorno di riposo settimanale diverso dalla domenica, festivo ai sensi dell'art. 28.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
             }
           }
         }
@@ -2809,6 +3316,42 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 04cc8516569fb71baf9aa5165fc4d0c83ff1018fe00ee98feaf546de93c7d02e)."
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": null,
+      "daily_share": {
+        "rate": "0.10",
+        "base": "pay",
+        "divisor": "26",
+        "partial_from_hours": "11.99",
+        "partial_rate": "0.10"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "anica-ccnl-cineaudiovisivo-2025",
+            "title": "CCNL Industrie Cineaudiovisive, 23 luglio 2025, testo definitivo (ANICA)",
+            "kind": "associazione",
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          },
+          "page": "34",
+          "section": "Art. 48, lettere a)-d) e comma successivo",
+          "quote": "un'indennità pari al 10% della retribuzione giornaliera di cui ai punti 1), 2) e 3) dell'art. 24, se la missione dura dalle ore 12 alle ore 24."
+        },
+        "transformation": "10% of the daily pay (stipendio, scatti and continuative superminimi of art. 24 over 26) for each day of a mission from 12 hours; nothing below 12 hours (partial_from_hours 11.99 so that a mission of exactly 12 hours is paid). The CCNL states no TFR rule for it: the event states tfr_base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2025-07-23",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-cinema-audiovisivi-industria-time-supplements"
+        }
       }
     }
   }

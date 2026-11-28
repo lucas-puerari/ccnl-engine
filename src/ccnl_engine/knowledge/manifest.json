@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "7f436535aaf9a892fd2594f41148890f365cefeb58371dae418f144ecfedf4d1",
+      "source_hash": "6fa88828e913f175882e60320e183ec6ed7918a22660cdc4855269666f9961b3",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
