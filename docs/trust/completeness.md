@@ -128,7 +128,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [farmacie-private-h121](../contracts/farmacie-private-h121.md) | `farmacie` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [farmacie-rurali-sussidiate-h121](../contracts/farmacie-rurali-sussidiate-h121.md) | `farmacie` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability; 1 declared residual |
-| [fiori-recisi-ancef](../contracts/fiori-recisi-ancef.md) | `commercio` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 2 non-native capabilities |
+| [fiori-recisi-ancef](../contracts/fiori-recisi-ancef.md) | `commercio` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |
 | [formazione-professionale](../contracts/formazione-professionale.md) | `istruzione-formazione` | exploratory | — | 3 rows | 3 open requirements; 1 weak rule; 1 monetary limitation; 1 outside_input limitation; 6 non-native capabilities |
 | [forze-polizia-ordinamento-civile](../contracts/forze-polizia-ordinamento-civile.md) | `forze-polizia` | exploratory | — | 5 rows | 5 open requirements; 2 weak rules; 3 monetary limitations; 7 non-native capabilities |
 | [funivie-anef](../contracts/funivie-anef.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

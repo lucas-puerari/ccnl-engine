@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-03-30 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 54 of the CCNL 2023-2026. | corrected | The file had no fund: added Fondo EST and its element in place. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: none.night_work, none.shift_work.<br>Left out: travel: kind bands applied by hand. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Travel allowance of art. 39. | corrected | Art. 39 lett. d (PDF p. 24): percentages of the daily retribuzione globale by mission hours, Italy and abroad; the allowance is compensatory within the IRPEF exempt values and pay above them (TFR above the exempt amount). |
 
 ## Salary table
 

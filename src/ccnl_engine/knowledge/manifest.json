@@ -986,7 +986,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/fiori-recisi-ancef",
       "ruleset_version": "2026.2",
-      "source_hash": "bd4694d742386b9ad3d75f5c952b5148869dd4b40565f7f9f41a715694e0e288",
+      "source_hash": "7925a1877952840ca4b836f34987525312c915f2b4cb61dbf140a7493adeb648",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/fiori-recisi-ancef.json.gz"

@@ -359,6 +359,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-fiori-recisi-ancef-travel",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Travel allowance of art. 39.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167753",
+            "sha256": "92b68a0106e1bb74abb3c405b51e89cdc6ad6eb935ac63909a8894d7d8a12463"
+          }
+        ],
+        "findings": [
+          "Art. 39 lett. d (PDF p. 24): percentages of the daily retribuzione globale by mission hours, Italy and abroad; the allowance is compensatory within the IRPEF exempt values and pay above them (TFR above the exempt amount)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -1836,7 +1857,7 @@
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
     "verification_status": "unverified",
-    "source_hash": "bd4694d742386b9ad3d75f5c952b5148869dd4b40565f7f9f41a715694e0e288",
+    "source_hash": "7925a1877952840ca4b836f34987525312c915f2b4cb61dbf140a7493adeb648",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2539,6 +2560,108 @@
             "verification_status": "verified",
             "review_id": "2026-11-16-ai-fiori-recisi-ancef-time-supplements"
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": "above_exempt",
+      "mission_duration": true,
+      "bands_divisor": "26",
+      "bands": [
+        {
+          "hours_from": "6",
+          "hours_until": "12",
+          "hours_until_inclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "12",
+          "hours_from_exclusive": true,
+          "hours_until": "24",
+          "hours_until_inclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "24",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.70"
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-167753-fiori-recisi",
+            "title": "CCNL Fiori recisi ANCEF 2023, testo depositato al CNEL (accordo 167753)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167753",
+            "sha256": "92b68a0106e1bb74abb3c405b51e89cdc6ad6eb935ac63909a8894d7d8a12463"
+          },
+          "page": "24",
+          "section": "Articolo 39 - Missioni e Trasferte, lett. d",
+          "quote": "un’indennità di diaria o trasferta per il rimborso delle spese non documentabili, diverse da quelle di cui alla lettera c), pari alla percentuale della retribuzione globale (1/26) di cui all'art.45 , così come stabilita nella sotto riportata tabella:"
+        },
+        "transformation": "A share of the daily retribuzione globale (monthly pay over 26) by the length of the mission: 6 to 12 hours 20% (30% abroad), 13 to 24 hours 40% (50%), over 24 hours 60% (70%) for each day. Out of the pay 'a nessun effetto', compensatory within the IRPEF exempt daily values and pay above them: TFR on the part above the exempt amount.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-fiori-recisi-ancef-travel"
         }
       }
     }
