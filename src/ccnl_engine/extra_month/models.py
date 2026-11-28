@@ -21,7 +21,8 @@ from the number of payroll runs already closed:
   (``days_365``) or 360ths (``days_360``) of the year, or its days from
   Monday to Friday over those of the month (``weekdays_share``); under
   ``service_days_365`` no month qualifies and every accruing day adds a
-  365th of the year.
+  365th of the year; under ``whole_month`` a month qualifies only served
+  whole and a month served in part adds nothing.
 """
 
 from __future__ import annotations
@@ -241,7 +242,7 @@ class MonthAccrualRule:
         mode = self.comparison
         if mode is AccrualComparison.SERVICE_DAYS_365:
             return days * Decimal(_MONTHS_PER_WINDOW) / _YEAR_DAYS
-        if not 0 < days < length:
+        if not 0 < days < length or mode is AccrualComparison.WHOLE_MONTH:
             return Decimal(0)
         if mode is AccrualComparison.WORKING_DAYS_26:
             worked = week_days(first, last, excluded)

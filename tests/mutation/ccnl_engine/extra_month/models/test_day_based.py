@@ -132,3 +132,25 @@ def test_weekday_share_leaves_out_suspended_weekdays() -> None:
     accrual = _accrual(AccrualComparison.WEEKDAYS_SHARE, non_accruing_days=suspended)
 
     assert accrual.day_units == Decimal(9) / 21
+
+
+def test_whole_month_leaves_a_partial_month_out() -> None:
+    """``whole_month``: CCNL Sport 2024, only months served whole accrue.
+
+    Hired 17 November: December accrues, the 14 days of November nothing.
+    """
+    accrual = _accrual(AccrualComparison.WHOLE_MONTH)
+
+    assert (accrual.months, accrual.day_units) == (1, Decimal(0))
+    assert accrual.fraction == 1 / _TWELVE
+
+
+def test_whole_month_counts_a_month_served_in_full() -> None:
+    """Hired 1 March: March to December are ten whole months."""
+    rule = MonthAccrualRule(min_days=None, comparison=AccrualComparison.WHOLE_MONTH)
+
+    accrual = ExtraMonthAccrual.of(
+        _TREDICESIMA, 2026, EmploymentPeriod(date(2026, 3, 1)), rule=rule
+    )
+
+    assert (accrual.months, accrual.day_units) == (10, Decimal(0))
