@@ -112,6 +112,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     "fringe_benefit_item": frozenset({"fringe_benefit"}),
     "travel_allowance_item": frozenset({"travel_allowance"}),
     "standby_earning": frozenset({"standby"}),
+    "availability_earning": frozenset({"standby"}),
     "welfare_item": frozenset({"welfare", "contractual_funds"}),
     "leave_settlement_item": frozenset({"termination_residual_leave", "leave"}),
     "notice_indemnity_item": frozenset({"termination_notice"}),

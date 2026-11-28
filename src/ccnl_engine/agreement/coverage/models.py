@@ -37,6 +37,7 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import CommissionLevels
+from ccnl_engine.working_time.availability.models import IntermittentAvailability
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
@@ -140,6 +141,8 @@ class CCNLWorkRules(BaseModel):
     place of ``sickness_rules`` (:mod:`ccnl_engine.sickness.variant`).
     ``commission_levels`` names the levels paid partly by commission, whose
     extra months hold the average of the commissions.
+    ``intermittent_availability`` sets the availability allowance of the
+    lavoro intermittente.
     ``capability_basis`` names the capabilities whose amount the CCNL hands
     to the employer (:mod:`ccnl_engine.agreement.coverage.basis`).
     """
@@ -164,6 +167,7 @@ class CCNLWorkRules(BaseModel):
     legacy_holiday_payment: LegacyHolidayPayment | None = None
     capability_basis: dict[str, CapabilityBasis] = Field(default_factory=dict)
     commission_levels: CommissionLevels | None = None
+    intermittent_availability: IntermittentAvailability | None = None
 
 
 class CCNLCoverage(BaseModel):
