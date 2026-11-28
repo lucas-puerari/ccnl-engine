@@ -1743,8 +1743,7 @@
       "status": "open",
       "rulesets": [
         "chimica-affini-pmi-unionchimica",
-        "tessile-pmi-uniontessile",
-        "vigilanza-privata-assiv"
+        "tessile-pmi-uniontessile"
       ],
       "applies_when": {
         "trigger": "path"
