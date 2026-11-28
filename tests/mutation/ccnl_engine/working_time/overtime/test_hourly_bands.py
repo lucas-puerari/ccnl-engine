@@ -75,13 +75,35 @@ def test_the_caller_multiplier_prevails() -> None:
     assert rate.paid(event).hourly_rate == Decimal("99.00")
 
 
-def test_dirigenza_hourly_band_is_paid() -> None:
-    """A CCNL-wide band in EUR per hour applies to every level."""
+@pytest.mark.parametrize(
+    ("day", "kind", "amount"),
+    [
+        (date(2026, 2, 27), OvertimeKind.WEEKDAY, "28.72"),
+        (date(2026, 2, 27), OvertimeKind.NIGHT, "32.33"),
+        (date(2026, 2, 27), OvertimeKind.HOLIDAY, "32.33"),
+        (date(2026, 2, 27), OvertimeKind.NIGHT_HOLIDAY, "37.14"),
+        (_DAY, OvertimeKind.WEEKDAY, "30.72"),
+        (_DAY, OvertimeKind.NIGHT, "34.73"),
+        (_DAY, OvertimeKind.HOLIDAY, "34.73"),
+        (_DAY, OvertimeKind.NIGHT_HOLIDAY, "40.07"),
+    ],
+)
+def test_dirigenza_hourly_band_is_paid(
+    day: date, kind: OvertimeKind, amount: str
+) -> None:
+    """Area Sanità: art. 31 c. 3 CCNL 23.1.2024, then art. 8 c. 3 CCNL 27.2.2026.
+
+    Each applies from the month after its signature: diurno / notturno o
+    festivo / notturno-festivo 28.72 / 32.33 / 37.14 from 1 February 2024,
+    30.72 / 34.73 / 40.07 from 1 March 2026.
+    """
     ccnl = load_ccnl("dirigenza-sanitaria-area-sanita-aran")
-    rate = resolve_overtime_rate(
-        _event(OvertimeKind.WEEKDAY), CCNLOvertimeBands.of(ccnl, 2026)
-    )
-    assert rate.hourly_amount == Decimal("30.72")
+    event = OvertimeEvent(day, Decimal(3), Decimal("99.00"), None, kind)
+    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(ccnl, 2026))
+    paid = rate.paid(event)
+
+    assert rate.hourly_amount == Decimal(amount)
+    assert (paid.hourly_rate, paid.multiplier) == (Decimal(amount), Decimal(1))
 
 
 def _band(code: str, levels: tuple[str, ...]) -> dict[str, object]:
