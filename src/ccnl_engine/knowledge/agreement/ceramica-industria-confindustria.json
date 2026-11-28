@@ -2823,9 +2823,30 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "58",
+              "section": "Art. 45 - Tredicesima mensilità",
+              "quote": "In occasione della ricorrenza del S. Natale, l'azienda corrisponderà ai lavoratori una tredicesima mensilità di importo pari alla retribuzione di fatto."
+            },
+            "transformation": "Scanned PDF: read on the page image. Thirteen monthly payments: the tredicesima of art. 45. Art. 44 adds in July a gratifica feriale of 12% of the minimum and the IPO, not a fourteenth month (not modelled here).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
           }
         }
       ]
@@ -2962,7 +2983,37 @@
         }
       }
     },
-    "employer_funds": []
+    "employer_funds": [],
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordi-482",
+            "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+            "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+          },
+          "page": "58",
+          "section": "Art. 45 - Tredicesima mensilità",
+          "quote": "L'eventuale frazione di mese superiore a 15 giorni sarà considerata come mese intero."
+        },
+        "transformation": "Scanned PDF: read on the page image. A month of service counts for the ratei when more than 15 days of it are served.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2014-03-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -2998,25 +3049,25 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "e15bfbc086aa8ad5e427b850ad778cc301f340ec736d7876879435d438bd26da",
+    "source_hash": "5e89932f4877db1c83fc0147cecfa77d7aef15a25236ac47579c79033c520509",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "description": "ot diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-07-22",
-                "value": "0.15",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.26",
+                "provenance": null
               }
             ]
           },
@@ -3024,93 +3075,638 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ceramica-industria-confindustria",
-                "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
               },
-              "section": "Straordinario diurno feriale (standard industria manifatturiera)"
+              "page": "48",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "1) lavoro straordinario diurno 26%"
             },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-22"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "code": "OT_DIURNO_OLTRE_48_IMPIEGATI",
+          "description": "ot diurno oltre 48 impiegati",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-07-22",
+                "valid_from": "2014-03-18",
+                "valid_until": null,
                 "value": "0.30",
-                "provenance": null,
-                "valid_until": null
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "hour_threshold_per_week": "48",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "49",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "2) lavoro straordinario diurno se eccedente la 48esima ora nell'arco della settimana (lunedì - domenica) 30%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "ot notturno operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.57",
+                "provenance": null
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ceramica-industria-confindustria",
-                "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
               },
-              "section": "Straordinario notturno"
+              "page": "48",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "2) lavoro straordinario notturno 57%"
             },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-22"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
             }
           }
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "code": "OT_NOTTURNO_IMPIEGATI",
+          "description": "ot notturno impiegati",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-07-22",
-                "value": "0.40",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.72",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "49",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "3) lavoro straordinario notturno 72%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_OPERAI",
+          "description": "ot festivo operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.57",
+                "provenance": null
               }
             ]
           },
           "applies_to_kinds": [
             "holiday"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ceramica-industria-confindustria",
-                "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
               },
-              "section": "Straordinario festivo"
+              "page": "48",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "4) lavoro straordinario festivo (oltre le 8 ore) 57%"
             },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-22"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_IMPIEGATI",
+          "description": "ot festivo impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.72",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "49",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "5) lavoro straordinario festivo (oltre le 8 ore) 72%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordi-482",
+            "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+            "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+          },
+          "page": "49",
+          "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+          "quote": "Tutte le maggiorazioni di cui ai precedenti punti A) e B) sono da computarsi sulla retribuzione di fatto."
+        },
+        "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Every supplement on the retribuzione di fatto over the hourly divisor of the bundle.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2014-03-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "CER_NOTTURNO_OPERAI",
+          "description": "Lavoro notturno non compreso in turni, operai",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.42"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "48",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "6) lavoro notturno non compreso in turni 42%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Column A) operai, B) qualifiche speciali and impiegati (the qualifiche speciali state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CER_NOTTURNO_IMPIEGATI",
+          "description": "Lavoro notturno non compreso in turni, impiegati e qualifiche speciali",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.47"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "49",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "7) lavoro notturno non compreso in turni 47%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Column A) operai, B) qualifiche speciali and impiegati (the qualifiche speciali state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CER_FESTIVO",
+          "description": "Lavoro festivo",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.52"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "48",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "3) lavoro festivo 52%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Column A) operai, B) qualifiche speciali and impiegati (the qualifiche speciali state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CER_DOMENICA_RIPOSO",
+          "description": "Lavoro domenicale non in turni con riposo compensativo, operai",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "48",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "5) lavoro domenicale, non in turni, con riposo compensativo 15%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Column A) operai, B) qualifiche speciali and impiegati (the qualifiche speciali state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CER_TURNI_DUE",
+          "description": "Lavoro notturno in due turni avvicendati",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.22"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "due_turni",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "48",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "7) lavoro notturno compreso in due turni avvicendati 22%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Column A) operai, B) qualifiche speciali and impiegati (the qualifiche speciali state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CER_TURNI_TRE",
+          "description": "Lavoro notturno in tre turni avvicendati",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "tre_turni",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "49",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "8) lavoro notturno compreso in tre turni avvicendati 38%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Column A) operai, B) qualifiche speciali and impiegati (the qualifiche speciali state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CER_TURNI_CHIUSI",
+          "description": "Lavoro notturno in turni chiusi non a ciclo continuo",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.42"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "turni_chiusi",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "49",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "9) lavoro notturno compreso in turni non a ciclo continuo che ricoprano le intere 24 ore (turni chiusi) 42%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Column A) operai, B) qualifiche speciali and impiegati (the qualifiche speciali state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CER_CICLO_CONTINUO",
+          "description": "Lavoro notturno, feriale e domenicale, in turni a ciclo continuo",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.53"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "ciclo_continuo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "49",
+              "section": "Art. 25 - Lavoro straordinario, notturno, festivo e in turni",
+              "quote": "10) lavoro notturno (feriale e domenicale) compreso in turni avvicendati a ciclo continuo 53%"
+            },
+            "transformation": "Scanned PDF: values read on the page image (300-600 dpi), the OCR being unreliable on the table. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Column A) operai, B) qualifiche speciali and impiegati (the qualifiche speciali state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
             }
           }
         }
@@ -3295,6 +3891,113 @@
           "review_id": "2026-11-28-ai-ceramica-industria-confindustria-sunday-holidays"
         }
       }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.25",
+        "base": "pay",
+        "divisor": "26"
+      },
+      "mission_days_from": 2,
+      "long_mission_discount": "0.2",
+      "by_category": {
+        "impiegato": {
+          "daily_share": {
+            "rate": "0.15",
+            "base": "pay",
+            "divisor": "26"
+          },
+          "mission_days_from": 2,
+          "habitual_discount": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "58",
+              "section": "Art. 42 - Trasferte",
+              "quote": "al lavoratore inviato in missione per esigenze di servizio spetterà un'indennità pari al 15% della retribuzione giornaliera calcolata su minimo ed IPO."
+            },
+            "transformation": "Scanned PDF: read on the page image. Impiegati and qualifiche speciali: 15% of the daily pay of minimo and IPO (the monthly pay over 26) when the absence exceeds 24 hours, read as a mission of two calendar days or more; none to a worker whose job is mainly away from the seat (habitual travel). The CCNL states no TFR rule: the event states tfr_base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        },
+        "quadro": {
+          "daily_share": {
+            "rate": "0.15",
+            "base": "pay",
+            "divisor": "26"
+          },
+          "mission_days_from": 2,
+          "habitual_discount": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-482",
+                "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+              },
+              "page": "58",
+              "section": "Art. 42 - Trasferte",
+              "quote": "al lavoratore inviato in missione per esigenze di servizio spetterà un'indennità pari al 15% della retribuzione giornaliera calcolata su minimo ed IPO."
+            },
+            "transformation": "Scanned PDF: read on the page image. Impiegati and qualifiche speciali: 15% of the daily pay of minimo and IPO (the monthly pay over 26) when the absence exceeds 24 hours, read as a mission of two calendar days or more; none to a worker whose job is mainly away from the seat (habitual travel). The CCNL states no TFR rule: the event states tfr_base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordi-482",
+            "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+            "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+          },
+          "page": "57",
+          "section": "Art. 42 - Trasferte",
+          "quote": "d) un'indennità pari al 25% della retribuzione di fatto giornaliera. Tale indennità non sarà dovuta nel caso che l'assenza in trasferta per servizio non superi le 24 ore."
+        },
+        "transformation": "Scanned PDF: read on the page image. Operai: 25% of the daily retribuzione di fatto (the monthly pay over 26) when the absence exceeds 24 hours, read as a mission of two calendar days or more; 20% after a month away (discount 0.2). Not modelled: the 50% of the hourly pay for the travel hours outside the schedule (c). The CCNL states no TFR rule: the event states tfr_base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2014-03-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-ceramica-industria-confindustria-supplements"
+        }
+      }
     }
   },
   "verification": {
@@ -3445,6 +4148,31 @@
         "independence": "separate_model",
         "checked": [
           "levels.fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-ceramica-industria-confindustria-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, supplements, shifts and overtime of art. 25.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+            "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+          }
+        ],
+        "findings": [
+          "Art. 25 (CCNL 2014, scanned, PDF pp. 48-49, read on the page image): A) operai and B) impiegati/qualifiche speciali; the overtime bands held 15/30/40% against 26% by day, 57% / 72% at night and on a holiday beyond 8 hours: corrected by category.",
+          "Not modelled: the 20% of the Sunday day shifts of the continuous cycle, the 12% of the multi-week schedule, the 30% of the first 120 hours over 2024 a year, and the 1.5% of minimo and IPO of the two daily shifts (letter C).",
+          "Art. 45 (PDF p. 58): a tredicesima of the retribuzione di fatto, ratei by months with more than 15 days: additional_months 13 and accrual_rule verified. Art. 44: a gratifica feriale in July of 12% of minimo and IPO, not modelled. Art. 42: trasferta 25% (20% after a month) of the daily pay for the operai and 15% of minimo and IPO for the impiegati, over 24 hours: needs an allowance by category."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "parameters.accrual_rule",
+          "parameters.additional_months"
         ]
       }
     ]

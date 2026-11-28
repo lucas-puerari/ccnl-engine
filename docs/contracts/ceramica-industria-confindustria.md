@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 48 verified / 12 derived / 1 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 64 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -63,6 +63,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The holidays falling on a Sunday and the ex festività of 4 November. | corrected | PDF p. 53 (scanned, OCR): a holiday of letters b) and c) on a Sunday is paid a day of retribuzione di fatto; 4 November is paid 8/173 with the August pay.<br>The patron saint and the turnisti of the semicontinuous night shift (rest days in place of the pay) are not modelled. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether apprentices accrue seniority increments. | confirmed | The signed texts read are silent on the seniority of apprentices and the law sets no amount: apprentice_seniority declared an unsourced residual (SILENT criterion). |
 | 2026-11-28 | claude-opus-5-5 (ai) | The elements the apprenticeship percentage applies to. | corrected | Accordo apprendistato 17 luglio 2012, art. 7 (PDF p. 7): 95% of the minimo di categoria and the indennità di posizione organizzativa: IPO apprenticeship_pct_relevant true on every level. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, supplements, shifts and overtime of art. 25. | corrected | Art. 25 (CCNL 2014, scanned, PDF pp. 48-49, read on the page image): A) operai and B) impiegati/qualifiche speciali; the overtime bands held 15/30/40% against 26% by day, 57% / 72% at night and on a holiday beyond 8 hours: corrected by category.<br>Not modelled: the 20% of the Sunday day shifts of the continuous cycle, the 12% of the multi-week schedule, the 30% of the first 120 hours over 2024 a year, and the 1.5% of minimo and IPO of the two daily shifts (letter C).<br>Art. 45 (PDF p. 58): a tredicesima of the retribuzione di fatto, ratei by months with more than 15 days: additional_months 13 and accrual_rule verified. Art. 44: a gratifica feriale in July of 12% of minimo and IPO, not modelled. Art. 42: trasferta 25% (20% after a month) of the daily pay for the operai and 15% of minimo and IPO for the impiegati, over 24 hours: needs an allowance by category. |
 
 ## Salary table
 
