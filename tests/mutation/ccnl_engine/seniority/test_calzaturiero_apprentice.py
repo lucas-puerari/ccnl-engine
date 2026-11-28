@@ -4,8 +4,8 @@ Art. 23 (p. 52 of the CCNL 17 July 2024): "L'anzianità durante il rapporto di
 apprendistato è utile per la maturazione e per la corresponsione degli
 aumenti periodici di anzianità. Gli aumenti saranno commisurati alle stesse
 percentuali del minimo contrattuale."  Level 6: 9.94 a triennio; 40 months
-of seniority, one triennio: 80% in months 0-9 (7.95), 90% in months 10-19
-(8.946 -> 8.95), 100% from month 20 (9.94).
+of seniority, one triennio: 80% in months 0-10 (7.95), 90% in months 11-21
+(8.946 -> 8.95), 100% from month 22 (9.94), outside the Objective 1 areas.
 """
 
 from __future__ import annotations
@@ -40,7 +40,9 @@ def _seniority(months_elapsed: int) -> Decimal:
             employment=Employment(
                 ccnl_id="calzaturiero-assocalzaturifici",
                 level_code="6",
-                contract_type=Apprentice(months_elapsed=months_elapsed),
+                contract_type=Apprentice(
+                    months_elapsed=months_elapsed, objective_one_area=False
+                ),
                 employment_period=EmploymentPeriod(date(2022, 11, 1), None),
                 seniority=SeniorityFact(
                     40, date(2026, 3, 1), SenioritySource.EMPLOYER_RECORDS

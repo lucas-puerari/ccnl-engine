@@ -115,6 +115,11 @@ class Apprentice:
             one may (D.Lgs. 81/2015 art. 44 c. 5); an apprenticeship is
             otherwise permanent (art. 41 c. 1).  A CCNL that keeps the
             seniority increments to permanent workers pays none to it.
+        objective_one_area: Whether the workplace is in an Objective 1
+            area of Regulation (EEC) 2081/93, for a CCNL that pays its
+            apprentices there by other percentages (Calzaturiero 2024 art.
+            23: "Nelle aree di cui all'obiettivo 1 [...] 70% [...] 80% [...]
+            90%"); ``None`` when not stated.
 
     Raises:
         InvalidInputError: When a field has the wrong type or range.
@@ -129,6 +134,7 @@ class Apprentice:
     ratei_hours: DualHours | None = None
     failed_title_extension_start_month: int | None = None
     fixed_term: bool = False
+    objective_one_area: bool | None = None
     type: Literal["apprentice"] = field(default="apprentice", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -181,3 +187,9 @@ class Apprentice:
         require_bool(
             self.fixed_term, "Apprentice.fixed_term", feature=_CONTRACT_FEATURE
         )
+        if self.objective_one_area is not None:
+            require_bool(
+                self.objective_one_area,
+                "Apprentice.objective_one_area",
+                feature=_CONTRACT_FEATURE,
+            )

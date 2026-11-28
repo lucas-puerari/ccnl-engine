@@ -10,9 +10,6 @@
       "accrual_rule": "missing",
       "seniority_increments": "assumed"
     },
-    "agreement/calzaturiero-assocalzaturifici.json": {
-      "accrual_rule": "missing"
-    },
     "agreement/ceramica-industria-confindustria.json": {
       "accrual_rule": "missing",
       "additional_months[2024-09-01]": "assumed"
@@ -431,9 +428,6 @@
       "bcc-credito-cooperativo/inps_sector_rates_unsourced",
       "bcc-credito-cooperativo/movement_loyalty_award",
       "bcc-credito-cooperativo/pre_1998_cohort_scatti"
-    ],
-    "agreement/calzaturiero-assocalzaturifici.json": [
-      "calzaturiero-assocalzaturifici/objective_one_apprentice_rates"
     ],
     "agreement/ced-assoced.json": [
       "ced-assoced/conditional_allowances_title_xxiii",

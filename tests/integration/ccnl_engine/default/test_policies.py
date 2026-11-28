@@ -183,6 +183,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "a dual track paying by the half or length of the programme raises "
         "MissingRequiredFactError without it: no result to compare"
     ),
+    "Apprentice.objective_one_area": (
+        "a CCNL paying the apprentices of the Objective 1 areas apart raises "
+        "MissingRequiredFactError without it: no result to compare; "
+        "tests/mutation/ccnl_engine/apprenticeship/"
+        "test_calzaturiero_objective_one.py shows it"
+    ),
     "Apprentice.hours": (
         "a first- or third-level apprentice raises MissingRequiredFactError "
         "without it; a professionalising one does not read it"
