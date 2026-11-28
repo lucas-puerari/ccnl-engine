@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "58e45e039db69335ec8bb2059e57aadd9c66394f183cea07862c80ca5e89f8d5",
+      "source_hash": "d0c699d411f3cf6b06157bc2b1ff0a1ec88093ba867d1d58265f1e862bfeb69b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -3021,7 +3021,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "63e2e28acdca22c2a61187001cbe24620dd9e9b6a6a82f647ba20c94521f9aa5",
+      "source_hash": "795c912160f6411d46bb286d5b3d29269c654195f2fe519433e187d03c3cec7c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/concia-unic.json.gz",

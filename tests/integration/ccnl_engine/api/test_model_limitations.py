@@ -37,7 +37,7 @@ from ccnl_engine.results import BlockerCode
 _ENGINE = PayrollEngine.bundled()
 _MIDPOINT = "legno-arredamento-federlegno/apprenticeship_midpoint_components"
 _APPRENTICE_SENIORITY = "apprentice_seniority"
-_CONCIA_OVERTIME = "concia-unic/higher_overtime_bands"
+_PULIZIA_OVERTIME = "pulizia-artigianato-confartigianato/overtime_weekly_threshold"
 
 
 def _run(
@@ -198,10 +198,10 @@ def test_declared_flags_record_no_reduction_limitation(
 
 def test_overtime_limitation_needs_overtime() -> None:
     """A work-rule limitation concerns only the runs that execute the capability."""
-    ordinary = _run("concia-unic", "C1", Permanent())
+    ordinary = _run("pulizia-artigianato-confartigianato", "3", Permanent())
     overtime = _run(
-        "concia-unic",
-        "C1",
+        "pulizia-artigianato-confartigianato",
+        "3",
         Permanent(),
         facts=PeriodFacts(
             events=(
@@ -213,5 +213,5 @@ def test_overtime_limitation_needs_overtime() -> None:
             )
         ),
     )
-    assert _CONCIA_OVERTIME not in _ids(ordinary)
-    assert _CONCIA_OVERTIME in _ids(overtime)
+    assert _PULIZIA_OVERTIME not in _ids(ordinary)
+    assert _PULIZIA_OVERTIME in _ids(overtime)
