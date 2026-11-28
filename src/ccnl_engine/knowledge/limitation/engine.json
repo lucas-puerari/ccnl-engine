@@ -144,8 +144,6 @@
       "status": "open",
       "rulesets": [
         "autostrade-trafori",
-        "ceramica-industria-confindustria",
-        "ceramica-sanitaria-stoviglieria-confindustria",
         "lapidei-industria"
       ],
       "applies_when": {
