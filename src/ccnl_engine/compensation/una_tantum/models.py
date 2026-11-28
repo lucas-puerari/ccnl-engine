@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["UnaTantum", "UnaTantumInstallment"]
+__all__ = ["UnaTantum", "UnaTantumInstallment", "UnaTantumReadings"]
 
 
 class UnaTantumInstallment(BaseModel):
@@ -36,6 +36,30 @@ class UnaTantumInstallment(BaseModel):
             msg = "an installment has an amount above zero for each level it pays"
             raise ValueError(msg)
         return self
+
+
+class UnaTantumReadings(BaseModel):
+    """The clauses that settle how the engine pays an una tantum.
+
+    The engine counts a month of the covered period from
+    :attr:`UnaTantum.month_min_days` days of service, whatever the absences;
+    reduces a part time by its hours; and taxes the share of the covered
+    months of earlier years apart, as arrears.  An una tantum that states
+    the clause of each reading is paid without the engine limitation
+    :data:`~ccnl_engine.compensation.una_tantum.rules.UNA_TANTUM`.
+
+    Attributes:
+        months: The counting of the months of service.
+        part_time: The share of a part-time worker.
+        taxation: The months the una tantum pays for, which make it arrears
+            of the earlier years they belong to.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    months: RuleProvenance
+    part_time: RuleProvenance
+    taxation: RuleProvenance
 
 
 class UnaTantum(BaseModel):
@@ -66,6 +90,8 @@ class UnaTantum(BaseModel):
             indeterminato").
         installments: Its payments, in date order.
         provenance: The clause.
+        readings: The clauses of the readings the engine pays it with,
+            ``None`` while they are the open engine limitation.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -79,6 +105,7 @@ class UnaTantum(BaseModel):
     permanent_only: bool = False
     installments: tuple[UnaTantumInstallment, ...] = Field(min_length=1)
     provenance: RuleProvenance
+    readings: UnaTantumReadings | None = None
 
     @model_validator(mode="after")
     def _check(self) -> Self:

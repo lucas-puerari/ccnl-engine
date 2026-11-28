@@ -3295,7 +3295,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "agenti-immobiliari-fiaip",
         "legno-arredamento-federlegno",
         "noleggio-autobus-conducente-anav",
         "poste-italiane-k700",
