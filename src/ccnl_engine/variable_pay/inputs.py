@@ -207,6 +207,9 @@ class TravelAllowanceEvent:
             relativo obbligo fosse stato contrattualmente previsto nella
             lettera di assunzione"); ``None`` when not stated, which such a
             CCNL rejects.
+        mission_days: Calendar days of the whole mission, read by a CCNL that
+            pays only a mission of several days (AGIDAE Scuola art. 36 c. 2),
+            which rejects ``None``.
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -230,6 +233,7 @@ class TravelAllowanceEvent:
     meals: int | None = None
     overnight: bool | None = None
     agreed_at_hiring: bool | None = None
+    mission_days: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -258,14 +262,15 @@ class TravelAllowanceEvent:
             minimum=_ZERO,
             optional=True,
         )
-        require_int(
-            self.meals,
-            f"{name}.meals",
-            feature=feature,
-            minimum=0,
-            maximum=2,
-            optional=True,
-        )
+        for count, low, high in (("meals", 0, 2), ("mission_days", 1, None)):
+            require_int(
+                getattr(self, count),
+                f"{name}.{count}",
+                feature=feature,
+                minimum=low,
+                maximum=high,
+                optional=True,
+            )
         for fact in ("overnight", "agreed_at_hiring"):
             if getattr(self, fact) is not None:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)

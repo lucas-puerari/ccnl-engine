@@ -170,6 +170,10 @@ class CcnlTravelAllowance(BaseModel):
         categories: The worker categories the allowance is for; the others
             are refunded their costs and paid none (Occhiali art. 96: the
             impiegati only).  Empty for every category.
+        mission_days_from: Calendar days the whole mission must span for the
+            allowance (AGIDAE Scuola art. 36 c. 2: the staff "impegnato per
+            più giorni", 2); a shorter one is paid none.  ``None`` for every
+            mission.
         provenance: Source and status of the amounts.
     """
 
@@ -190,6 +194,7 @@ class CcnlTravelAllowance(BaseModel):
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
+    mission_days_from: int | None = Field(default=None, ge=2)
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

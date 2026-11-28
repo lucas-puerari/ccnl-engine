@@ -59,6 +59,11 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "domestico art. 33): there, unstated, the event without daily_amount "
         "is rejected"
     ),
+    "TravelAllowanceEvent.mission_days": absence_is_fact(
+        "read only by a CCNL that pays a mission of several days only "
+        "(AGIDAE Scuola art. 36 c. 2): there, unstated, the event without "
+        "daily_amount is rejected"
+    ),
     "TravelAllowanceEvent.overnight": absence_is_fact(
         "read with meals: unstated, the event of such a CCNL without "
         "daily_amount is rejected"

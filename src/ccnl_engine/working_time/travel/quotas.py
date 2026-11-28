@@ -17,7 +17,13 @@ if TYPE_CHECKING:
         TravelQuotas,
     )
 
-__all__ = ["band_hours", "night_amount", "quota_amount", "share_amount"]
+__all__ = [
+    "band_hours",
+    "night_amount",
+    "quota_amount",
+    "share_amount",
+    "short_mission",
+]
 
 _FEATURE = "travel_allowance"
 _ZERO = Decimal(0)
@@ -112,6 +118,23 @@ def _require(event: TravelAllowanceEvent, field: str, what: str) -> None:
             feature=_FEATURE,
             remediation=f"Pass TravelAllowanceEvent.{field}.",
         )
+
+
+def short_mission(event: TravelAllowanceEvent, rules: CcnlTravelAllowance) -> bool:
+    """Return whether the mission is shorter than the days the CCNL pays.
+
+    AGIDAE Scuola art. 36 c. 2 pays the staff "impegnato per più giorni";
+    c. 3 sends a one-day outing to the hours of art. 49.
+
+    Returns:
+        ``True`` when the CCNL pays only missions of ``mission_days_from``
+        days and the event's spans fewer, else ``False``.  An event that
+        does not state ``mission_days`` there is rejected by :func:`_require`.
+    """
+    if rules.mission_days_from is None:
+        return False
+    _require(event, "mission_days", "the calendar days of the whole mission")
+    return (event.mission_days or 0) < rules.mission_days_from
 
 
 def night_amount(
