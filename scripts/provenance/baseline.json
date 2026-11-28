@@ -1,8 +1,5 @@
 {
   "weak_rules": {
-    "agreement/alimentaristi-cooperative-e016.json": {
-      "additional_months[2023-12-01]": "assumed"
-    },
     "agreement/assicurazioni-ania.json": {
       "accrual_rule": "missing"
     },
