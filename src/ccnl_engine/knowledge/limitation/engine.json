@@ -144,8 +144,7 @@
       "status": "open",
       "rulesets": [
         "autostrade-trafori",
-        "lapidei-industria",
-        "noleggio-autobus-conducente-anav"
+        "lapidei-industria"
       ],
       "applies_when": {
         "trigger": "path",
