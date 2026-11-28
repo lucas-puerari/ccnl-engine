@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 41/136 CCNLs**; complete except declared residuals: 11. Bundle: 157 weak rules, 235 open limitations (235 with a monetary impact), 35 declared residuals.
+**Complete: 41/136 CCNLs**; complete except declared residuals: 11. Bundle: 157 weak rules, 234 open limitations (234 with a monetary impact), 36 declared residuals.
 
 ## Declared window
 
@@ -127,7 +127,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [farmacie-municipalizzate-assofarm](../contracts/farmacie-municipalizzate-assofarm.md) | `farmacie` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 5 non-native capabilities |
 | [farmacie-private-h121](../contracts/farmacie-private-h121.md) | `farmacie` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [farmacie-rurali-sussidiate-h121](../contracts/farmacie-rurali-sussidiate-h121.md) | `farmacie` | exploratory | — | 0 rows | complete except 1 declared residual |
-| [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 5 non-native capabilities |
+| [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability; 1 declared residual |
 | [fiori-recisi-ancef](../contracts/fiori-recisi-ancef.md) | `commercio` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 2 non-native capabilities |
 | [formazione-professionale](../contracts/formazione-professionale.md) | `istruzione-formazione` | exploratory | — | 3 rows | 3 open requirements; 1 weak rule; 1 monetary limitation; 1 outside_input limitation; 6 non-native capabilities |
 | [forze-polizia-ordinamento-civile](../contracts/forze-polizia-ordinamento-civile.md) | `forze-polizia` | exploratory | — | 5 rows | 5 open requirements; 2 weak rules; 3 monetary limitations; 7 non-native capabilities |
