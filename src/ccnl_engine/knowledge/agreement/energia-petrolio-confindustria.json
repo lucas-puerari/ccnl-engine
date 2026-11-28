@@ -7262,7 +7262,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "f5dd01e00cc6a9ebf9944d7c91b68ce184f53fddd88975ccc34af3f623040838",
+    "source_hash": "cecb1298dcbe680597e1e1263f5ac6e114f87b22e5c69ff12c67d7cc525810d6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7565,6 +7565,257 @@
               "review_id": "2026-11-15-ai-energia-petrolio-confindustria-time-supplements"
             }
           }
+        },
+        {
+          "code": "EN_NOTTURNO",
+          "description": "Lavoro notturno ordinario dei non turnisti",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-energia-petrolio-2017",
+                "title": "CCNL Energia e Petrolio 2017 (FULC)",
+                "kind": "associazione",
+                "url": "https://www.fulcservizi.it/wp-content/uploads/2019/04/CCNL-energia-petrolio-2017.pdf",
+                "sha256": "58eddbf8641977f58812356400ca0f89b6d1ce69d17c23c8d7d4f60c6da21aeb"
+              },
+              "page": "62",
+              "section": "Art. 28 - Compensi per lavoro notturno, festivo e straordinario",
+              "quote": "lavoro notturno: 35% per i lavoratori la cui attività si svolge normalmente e sistematicamente di notte; 50% per tutti gli altri lavoratori;"
+            },
+            "transformation": "The ordinary night hours of the workers not on shifts: 50%, the premium only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2017-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-energia-petrolio-confindustria-night-shifts"
+            }
+          }
+        },
+        {
+          "code": "EN_NOTTURNO_SISTEMATICO",
+          "description": "Lavoro notturno dei non turnisti con attività normalmente e sistematicamente notturna",
+          "work": "night",
+          "role": "notturno_sistematico",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-energia-petrolio-2017",
+                "title": "CCNL Energia e Petrolio 2017 (FULC)",
+                "kind": "associazione",
+                "url": "https://www.fulcservizi.it/wp-content/uploads/2019/04/CCNL-energia-petrolio-2017.pdf",
+                "sha256": "58eddbf8641977f58812356400ca0f89b6d1ce69d17c23c8d7d4f60c6da21aeb"
+              },
+              "page": "62",
+              "section": "Art. 28 - Compensi per lavoro notturno, festivo e straordinario",
+              "quote": "lavoro notturno: 35% per i lavoratori la cui attività si svolge normalmente e sistematicamente di notte; 50% per tutti gli altri lavoratori;"
+            },
+            "transformation": "The worker whose activity is normally and systematically at night (Employment.roles: notturno_sistematico): 35%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2017-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-energia-petrolio-confindustria-night-shifts"
+            }
+          }
+        },
+        {
+          "code": "EN_TURNO_A_DIURNO",
+          "description": "Turno di tipo A, feriale diurno",
+          "work": "day_shift",
+          "service": "turno_a",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "valid_until": null,
+                "value": "0.22"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-energia-petrolio-2017",
+                "title": "CCNL Energia e Petrolio 2017 (FULC)",
+                "kind": "associazione",
+                "url": "https://www.fulcservizi.it/wp-content/uploads/2019/04/CCNL-energia-petrolio-2017.pdf",
+                "sha256": "58eddbf8641977f58812356400ca0f89b6d1ce69d17c23c8d7d4f60c6da21aeb"
+              },
+              "page": "59",
+              "section": "Art. 27 - Lavoro in turno",
+              "quote": "maggiorazione feriale diurna 22%"
+            },
+            "transformation": "Shift of type A (continuous h24): 22% on the hourly quota of art. 33 for each weekday day hour worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2017-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-energia-petrolio-confindustria-night-shifts"
+            }
+          }
+        },
+        {
+          "code": "EN_TURNO_A_NOTTURNO",
+          "description": "Turno di tipo A, feriale notturno",
+          "work": "night_shift",
+          "service": "turno_a",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-energia-petrolio-2017",
+                "title": "CCNL Energia e Petrolio 2017 (FULC)",
+                "kind": "associazione",
+                "url": "https://www.fulcservizi.it/wp-content/uploads/2019/04/CCNL-energia-petrolio-2017.pdf",
+                "sha256": "58eddbf8641977f58812356400ca0f89b6d1ce69d17c23c8d7d4f60c6da21aeb"
+              },
+              "page": "59",
+              "section": "Art. 27 - Lavoro in turno",
+              "quote": "maggiorazione feriale notturna 55%"
+            },
+            "transformation": "Shift of type A: 55% for each weekday night hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2017-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-energia-petrolio-confindustria-night-shifts"
+            }
+          }
+        },
+        {
+          "code": "EN_TURNO_A_FESTIVO_NOTTURNO",
+          "description": "Turno di tipo A, domenicale e festivo notturno",
+          "work": "night_holiday_shift",
+          "service": "turno_a",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "valid_until": null,
+                "value": "0.70"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-energia-petrolio-2017",
+                "title": "CCNL Energia e Petrolio 2017 (FULC)",
+                "kind": "associazione",
+                "url": "https://www.fulcservizi.it/wp-content/uploads/2019/04/CCNL-energia-petrolio-2017.pdf",
+                "sha256": "58eddbf8641977f58812356400ca0f89b6d1ce69d17c23c8d7d4f60c6da21aeb"
+              },
+              "page": "59",
+              "section": "Art. 27 - Lavoro in turno",
+              "quote": "maggiorazione domenicale e festiva notturna 70%"
+            },
+            "transformation": "Shift of type A: 70% for a Sunday or holiday night hour, in place of the weekday rate.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2017-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-energia-petrolio-confindustria-night-shifts"
+            }
+          }
+        },
+        {
+          "code": "EN_TURNO_C_DIURNO",
+          "description": "Turno di tipo C, feriale diurno",
+          "work": "day_shift",
+          "service": "turno_c",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "valid_until": null,
+                "value": "0.173"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-energia-petrolio-2017",
+                "title": "CCNL Energia e Petrolio 2017 (FULC)",
+                "kind": "associazione",
+                "url": "https://www.fulcservizi.it/wp-content/uploads/2019/04/CCNL-energia-petrolio-2017.pdf",
+                "sha256": "58eddbf8641977f58812356400ca0f89b6d1ce69d17c23c8d7d4f60c6da21aeb"
+              },
+              "page": "59",
+              "section": "Art. 27 - Lavoro in turno",
+              "quote": "maggiorazione feriale diurna 17,3%"
+            },
+            "transformation": "Shift of type C (every day, no night shift): 17.3% for each weekday day hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2017-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-energia-petrolio-confindustria-night-shifts"
+            }
+          }
         }
       ]
     },
@@ -7820,6 +8071,28 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-energia-petrolio-confindustria-night-shifts",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night work of the workers not on shifts and the shift premiums of types A and C.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fulcservizi.it/wp-content/uploads/2019/04/CCNL-energia-petrolio-2017.pdf",
+            "sha256": "58eddbf8641977f58812356400ca0f89b6d1ce69d17c23c8d7d4f60c6da21aeb"
+          }
+        ],
+        "findings": [
+          "Art. 27 (CCNL 2017, PDF p. 59): type A 22% day, 55% night, 35% / 70% on Sundays and holidays by day / night; type C 17.3% day, 32% on Sundays and holidays; type B left to the company. Art. 28 (PDF p. 62): night of the workers not on shifts 35% when systematic, 50% otherwise.",
+          "Not modelled: the Sunday and holiday day shift premiums (35% type A, 32% type C), with no work kind for a holiday day shift; the trasferta by indivisible quotas of the 2025 agreement."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements"
         ]
       }
     ]
