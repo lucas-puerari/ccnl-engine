@@ -372,6 +372,27 @@
           "parameters.una_tantum",
           "coverage.notes"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-noleggio-autobus-conducente-anav-apprentice-access-level",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay of the apprentices: percentage or level.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          }
+        ],
+        "findings": [
+          "Art. 21 (CCNL 6 October 2022, scanned, PDF p. 32): the apprentice is hired at the access level of the profile with the full retribuzione tabellare, contingenza and EDR; the percentage periods 85/90/95% in the data had no source and are replaced by 100% for the whole apprenticeship. The renewal of 23 May 2025 does not touch art. 21."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship"
+        ]
       }
     ]
   },
@@ -781,20 +802,36 @@
       "periods": [
         {
           "months_from": 0,
-          "months_until": 12,
-          "percentage": "0.85"
-        },
-        {
-          "months_from": 12,
-          "months_until": 24,
-          "percentage": "0.90"
-        },
-        {
-          "months_from": 24,
           "months_until": null,
-          "percentage": "0.95"
+          "percentage": "1.00"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "anav-ccnl-noleggio-2022",
+            "title": "CCNL Noleggio autobus con conducente, 6 ottobre 2022 (ANAV, FILT CGIL)",
+            "kind": "associazione",
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          },
+          "page": "32",
+          "section": "Art. 21 - Apprendistato professionalizzante",
+          "quote": "L'assunzione dell'apprendista avviene al livello di accesso del profilo professionale al quale è finalizzata l'attività formativa. Agli apprendisti spettano gli istituti previsti dal presente contratto, in quanto applicabili, nonché, per quanto concerne il trattamento economico, la retribuzione tabellare, l'ex indennità di contingenza + e.d.r."
+        },
+        "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. The apprentice is hired at the access level of the profile and paid its full retribuzione tabellare, contingenza and EDR: no percentage (100% for the whole apprenticeship). The earlier 85%, 90% and 95% periods had no source in the CCNL of 2022 or the renewal of 23 May 2025.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2022-10-06",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-apprentice-access-level"
+        }
+      }
     }
   ],
   "levels": [
@@ -4232,7 +4269,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "9320fcfd7db38b507812fd2cfb2c537f4df476c11bbd1e2e3c1d443502e465a0",
+    "source_hash": "5f1a7e2de00776f1a86097d8a32256349b9d77bd8588fa853f9f243075c1c59e",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

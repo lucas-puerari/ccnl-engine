@@ -146,8 +146,7 @@
         "autostrade-trafori",
         "ceramica-industria-confindustria",
         "ceramica-sanitaria-stoviglieria-confindustria",
-        "lapidei-industria",
-        "noleggio-autobus-conducente-anav"
+        "lapidei-industria"
       ],
       "applies_when": {
         "trigger": "path",
