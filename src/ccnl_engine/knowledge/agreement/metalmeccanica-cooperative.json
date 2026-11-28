@@ -99,7 +99,7 @@
       },
       {
         "kind": "simplification",
-        "text": "INPS: employer rates from 2026-industria.json (same tax sector as C011). Cooperative employers may have different INPS addizionale rates; this is a SIMPLIFICATION — verify against INPS circular for cooperative sector if precise employer cost is critical.",
+        "text": "INPS: employer rates of contribution/2026/industria.json. INPS classifies an employer by its activity, a manufacturing one in the industria sector (L. 88/1989 art. 49 c. 1 lett. a), whatever its legal form; the CIGO contributions apply to the cooperative di produzione e lavoro doing work like the operai of industry (D.Lgs. 148/2015 art. 10 c. 1 lett. b), the DPR 602/1970 cooperatives excepted. A cooperative of the DPR 602/1970 list, or a socio paid on conventional wages, is outside this file.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
@@ -107,7 +107,8 @@
           "applies_when": {
             "trigger": "run"
           },
-          "remediation": "Check the INPS rates of the cooperative employers (circular of the sector, CSC of the cooperatives) against contribution/2026/industria.json and record any difference."
+          "remediation": "Resolved on 2026-11-28: L. 88/1989 art. 49 (normattiva, sha256 085dc633f326ca01dd65909aef9dbfab34cbb63b14174ee747e2e083993746ea) and D.Lgs. 148/2015 art. 10 (sha256 d3e317cebf7dc4fa8a683b3b1182ca0dc9616d546e518e1991744be89a668f1b): the industria rates apply.",
+          "status": "resolved"
         }
       },
       {
@@ -222,6 +223,54 @@
         "independence": "separate_model",
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+            "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night_early], bands[1:night], bands[4:holiday], bands[5:holiday_compensatory_rest], bands[6:sunday], bands[7:rest_day], bands[8:night_holiday], bands[9:night_holiday_compensatory_rest].",
+          "Left out: bands[2:night_shift]: more night_shift bands the engine cannot tell apart; bands[3:night_shift]: more night_shift bands the engine cannot tell apart; bands[10:night_holiday_shift]: more night_holiday_shift bands the engine cannot tell apart; bands[11:night_holiday_shift]: more night_holiday_shift bands the engine cannot tell apart; bands[12:night_holiday_shift_compensatory_rest]: more night_holiday_shift_compensatory_rest bands the engine cannot tell apart; bands[13:night_holiday_shift_compensatory_rest]: more night_holiday_shift_compensatory_rest bands the engine cannot tell apart; travel: kind quotas applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-metalcoop-inps",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of a metalworking cooperative di produzione e lavoro: L. 88/1989 art. 49 and D.Lgs. 148/2015 art. 10, by sha256.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1989-03-09;88~art49",
+            "sha256": "085dc633f326ca01dd65909aef9dbfab34cbb63b14174ee747e2e083993746ea"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art10",
+            "sha256": "d3e317cebf7dc4fa8a683b3b1182ca0dc9616d546e518e1991744be89a668f1b"
+          }
+        ],
+        "findings": [
+          "The industria rates apply to a manufacturing cooperative: the limitation is resolved."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
         ]
       }
     ]
@@ -1946,13 +1995,13 @@
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
     "verification_status": "unverified",
-    "source_hash": "8acf02980aaa4818f40202315829b13be50ada56541de195c60d837d187ccfca",
+    "source_hash": "4db315920a93c33478962b859e399b2d3ba83addd4e6b7f8a3050b302a24b380",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2097,6 +2146,611 @@
               "effective_from": "2024-11-01"
             }
           }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+            "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+          },
+          "page": "112",
+          "section": "Art. 3, Sezione quarta, Titolo IV, c. 2",
+          "quote": "La retribuzione oraria dei lavoratori ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito nonché gli altri compensi eventualmente fissati a mese. A tale importo si aggiungeranno gli eventuali elementi orari della retribuzione quali, ad esempio, incentivi, indennità varie, ecc."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_EARLY_0",
+          "description": "Lavoro notturno non a turni fino alle 22; inizio notturno: 12 ore dopo l’inizio del turno mattutino",
+          "work": "night_early",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "104",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "b) Notturno fino alle ore 22 20% 15%"
+            },
+            "transformation": "Lavoro notturno non a turni fino alle 22; inizio notturno: 12 ore dopo l’inizio del turno mattutino",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_1",
+          "description": "Lavoro notturno non a turni oltre le 22",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "104",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "Notturno oltre le ore 22 30% 15%"
+            },
+            "transformation": "Lavoro notturno non a turni oltre le 22",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_4",
+          "description": "Lavoro ordinario festivo senza riposo compensativo",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "104",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "c) Festivo 50% 50%"
+            },
+            "transformation": "Lavoro ordinario festivo senza riposo compensativo",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_5",
+          "description": "Lavoro festivo con riposo compensativo",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "104",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "d) Festivo con riposo compensativo 10% 10%"
+            },
+            "transformation": "Lavoro festivo con riposo compensativo",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_6",
+          "description": "Domenica lavorata con riposo settimanale prefissato in altro giorno",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "104",
+              "section": "Art. 7, Sezione quarta, Titolo III, lett. d (cfr. Art. 8)",
+              "quote": "d) Festivo con riposo compensativo 10% 10%"
+            },
+            "transformation": "Domenica lavorata con riposo settimanale prefissato in altro giorno",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_7",
+          "description": "Prestazione nel giorno di riposo prestabilito spostato eccezionalmente",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "106",
+              "section": "Art. 8, Sezione quarta, Titolo III",
+              "quote": "In caso di spostamento eccezionale del giorno di riposo prestabilito, il lavoratore avrà diritto, per il lavoro prestato nel giorno in cui avrebbe dovuto godere del riposo, alla maggiorazione stabilita - all'art. 7, del presente Titolo Ili - per il lavoro festivo."
+            },
+            "transformation": "Prestazione nel giorno di riposo prestabilito spostato eccezionalmente",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_8",
+          "description": "Notturno festivo non a turni",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "104",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "h) Notturno festivo 60% 55%"
+            },
+            "transformation": "Notturno festivo non a turni",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_COMPENSATORY_REST_9",
+          "description": "Notturno festivo non a turni con riposo compensativo",
+          "work": "night_holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "104",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "i) Notturno festivo con riposo compensati 35% 30%"
+            },
+            "transformation": "Notturno festivo non a turni con riposo compensativo",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT",
+          "description": "Lavoro notturno a turni avvicendati; salvo gestione e manutenzione impiantistica a copertura 24 ore dalle 22 alle 6",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-06-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "105",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "A decorrere dal 1° giugno 2013 per il lavoro notturno dei lavoratori turnisti di cui alle lettere b), h) e i) di cui sopra, la percentuale di maggiorazione sarà elevata alla misura onnicomprensiva rispettivamente pari al 20%, 60% e 35%. Ad esclusione delle attività di gestione e manutenzione, svolte dalle aziende impiantistiche, che richiedono una articolazione dei turni a copertura delle 24 ore, per le ore cadenti dalle 22.00 alle 6.00, le suddette percentuali sono elevate alla misura onnicomprensiva rispettivamente pari al 25%, 65% e 40%."
+            },
+            "transformation": "The night work of the rotating shift workers, outside the impianti of 24 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_IMPIANTI",
+          "description": "Solo gestione e manutenzione impiantistica con turni a copertura delle 24 ore, dalle 22 alle 6",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-06-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "105",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "A decorrere dal 1° giugno 2013 per il lavoro notturno dei lavoratori turnisti di cui alle lettere b), h) e i) di cui sopra, la percentuale di maggiorazione sarà elevata alla misura onnicomprensiva rispettivamente pari al 20%, 60% e 35%. Ad esclusione delle attività di gestione e manutenzione, svolte dalle aziende impiantistiche, che richiedono una articolazione dei turni a copertura delle 24 ore, per le ore cadenti dalle 22.00 alle 6.00, le suddette percentuali sono elevate alla misura onnicomprensiva rispettivamente pari al 25%, 65% e 40%."
+            },
+            "transformation": "Only the gestione e manutenzione of the aziende impiantistiche with shifts over the 24 hours, from 22 to 6: Employment.roles impianti_24h.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          },
+          "role": "impianti_24h"
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT",
+          "description": "Turnisti: notturno festivo, salvo gestione e manutenzione impiantistica a copertura 24 ore dalle 22 alle 6",
+          "work": "night_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-06-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "105",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "A decorrere dal 1° giugno 2013 per il lavoro notturno dei lavoratori turnisti di cui alle lettere b), h) e i) di cui sopra, la percentuale di maggiorazione sarà elevata alla misura onnicomprensiva rispettivamente pari al 20%, 60% e 35%. Ad esclusione delle attività di gestione e manutenzione, svolte dalle aziende impiantistiche, che richiedono una articolazione dei turni a copertura delle 24 ore, per le ore cadenti dalle 22.00 alle 6.00, le suddette percentuali sono elevate alla misura onnicomprensiva rispettivamente pari al 25%, 65% e 40%."
+            },
+            "transformation": "The night work of the rotating shift workers, outside the impianti of 24 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT_IMPIANTI",
+          "description": "Solo gestione e manutenzione impiantistica con turni a copertura delle 24 ore, dalle 22 alle 6",
+          "work": "night_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-06-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "105",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "A decorrere dal 1° giugno 2013 per il lavoro notturno dei lavoratori turnisti di cui alle lettere b), h) e i) di cui sopra, la percentuale di maggiorazione sarà elevata alla misura onnicomprensiva rispettivamente pari al 20%, 60% e 35%. Ad esclusione delle attività di gestione e manutenzione, svolte dalle aziende impiantistiche, che richiedono una articolazione dei turni a copertura delle 24 ore, per le ore cadenti dalle 22.00 alle 6.00, le suddette percentuali sono elevate alla misura onnicomprensiva rispettivamente pari al 25%, 65% e 40%."
+            },
+            "transformation": "Only the gestione e manutenzione of the aziende impiantistiche with shifts over the 24 hours, from 22 to 6: Employment.roles impianti_24h.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          },
+          "role": "impianti_24h"
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST",
+          "description": "Turnisti: notturno festivo con riposo compensativo, salvo gestione e manutenzione impiantistica a copertura 24 ore dalle 22 alle 6",
+          "work": "night_holiday_shift_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-06-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "105",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "A decorrere dal 1° giugno 2013 per il lavoro notturno dei lavoratori turnisti di cui alle lettere b), h) e i) di cui sopra, la percentuale di maggiorazione sarà elevata alla misura onnicomprensiva rispettivamente pari al 20%, 60% e 35%. Ad esclusione delle attività di gestione e manutenzione, svolte dalle aziende impiantistiche, che richiedono una articolazione dei turni a copertura delle 24 ore, per le ore cadenti dalle 22.00 alle 6.00, le suddette percentuali sono elevate alla misura onnicomprensiva rispettivamente pari al 25%, 65% e 40%."
+            },
+            "transformation": "The night work of the rotating shift workers, outside the impianti of 24 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST_IMPIANTI",
+          "description": "Solo gestione e manutenzione impiantistica con turni a copertura delle 24 ore, dalle 22 alle 6, con riposo compensativo",
+          "work": "night_holiday_shift_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-06-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+                "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+              },
+              "page": "105",
+              "section": "Art. 7, Sezione quarta, Titolo III",
+              "quote": "A decorrere dal 1° giugno 2013 per il lavoro notturno dei lavoratori turnisti di cui alle lettere b), h) e i) di cui sopra, la percentuale di maggiorazione sarà elevata alla misura onnicomprensiva rispettivamente pari al 20%, 60% e 35%. Ad esclusione delle attività di gestione e manutenzione, svolte dalle aziende impiantistiche, che richiedono una articolazione dei turni a copertura delle 24 ore, per le ore cadenti dalle 22.00 alle 6.00, le suddette percentuali sono elevate alla misura onnicomprensiva rispettivamente pari al 25%, 65% e 40%."
+            },
+            "transformation": "Only the gestione e manutenzione of the aziende impiantistiche with shifts over the 24 hours, from 22 to 6: Employment.roles impianti_24h.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+            }
+          },
+          "role": "impianti_24h"
         }
       ]
     },
@@ -2266,6 +2920,105 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2025-07-22",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "quotas": {
+        "whole": {
+          "periods": [
+            {
+              "valid_from": "2023-06-01",
+              "valid_until": "2024-06-01",
+              "value": "46.47"
+            },
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "49.68"
+            }
+          ]
+        },
+        "meal": {
+          "periods": [
+            {
+              "valid_from": "2023-06-01",
+              "valid_until": "2024-06-01",
+              "value": "12.41"
+            },
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "12.89"
+            }
+          ]
+        },
+        "overnight": {
+          "periods": [
+            {
+              "valid_from": "2023-06-01",
+              "valid_until": "2024-06-01",
+              "value": "21.65"
+            },
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": null,
+              "value": "23.90"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+              "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+              "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+            },
+            "page": "43",
+            "section": "Art. 7, Sezione quarta, Titolo I, lett. B",
+            "quote": "B) In alternativa al rimborso delle spese come sopra specificato, è possibile sostituire, anche in modo parziale, il rimborso con un'indennità di trasferta forfettaria per ciascun pasto, meridiano o serale e per il pernottamento i cui importi sono pari a: Misura Dal 1/0612023 Dal I/06/2024 deff'i11de1111ità Trasfc11a intera 49,68 46,47 Quota per il pasto 12,89 12,41 meridiano o serale Q11C1la per ii 23,90 21,65 pcmotlamcnto"
+          },
+          "transformation": "The forfait quotas of the trasferta (art. 7 lett. B), in place of the refund of the costs, from 1 June 2023 and 1 June 2024; outside every institute, so outside the TFR. The 10% more in high mountains or underground is not modelled: the caller states it as daily_amount.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-211353",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/211353",
+            "sha256": "70006b8e470df859f33161b44b031c83af878027094de34a0fcf7a9226c6e2ae"
+          },
+          "page": "43",
+          "section": "Art. 7, Sezione quarta, Titolo I, lett. B",
+          "quote": "B) In alternativa al rimborso delle spese come sopra specificato, è possibile sostituire, anche in modo parziale, il rimborso con un'indennità di trasferta forfettaria per ciascun pasto, meridiano o serale e per il pernottamento i cui importi sono pari a: Misura Dal 1/0612023 Dal I/06/2024 deff'i11de1111ità Trasfc11a intera 49,68 46,47 Quota per il pasto 12,89 12,41 meridiano o serale Q11C1la per ii 23,90 21,65 pcmotlamcnto"
+        },
+        "transformation": "The forfait quotas of the trasferta (art. 7 lett. B), in place of the refund of the costs, from 1 June 2023 and 1 June 2024; outside every institute, so outside the TFR. The 10% more in high mountains or underground is not modelled: the caller states it as daily_amount.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-metalmeccanica-cooperative-time-supplements"
         }
       }
     }

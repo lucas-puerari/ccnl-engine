@@ -650,9 +650,6 @@
       "materiali-costruzione-lapidei-confapi/contractual_fund_partial",
       "materiali-costruzione-lapidei-confapi/parental_top_up_scope"
     ],
-    "agreement/metalmeccanica-cooperative.json": [
-      "metalmeccanica-cooperative/cooperative_inps_rates_unverified"
-    ],
     "agreement/metalmeccanico-artigianato.json": [
       "metalmeccanico-artigianato/dual_apprenticeship_prorogation",
       "metalmeccanico-artigianato/inps_sector_rates_unsourced"
