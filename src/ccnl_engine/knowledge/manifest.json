@@ -847,7 +847,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/energia-petrolio-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "f5dd01e00cc6a9ebf9944d7c91b68ce184f53fddd88975ccc34af3f623040838",
+      "source_hash": "cecb1298dcbe680597e1e1263f5ac6e114f87b22e5c69ff12c67d7cc525810d6",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/energia-petrolio-confindustria.json.gz"

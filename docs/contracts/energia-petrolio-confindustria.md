@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 119 verified / 57 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 125 verified / 57 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-16 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -61,6 +61,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | gpt-6-sol (ai) | CCNL top-ups of maternity and work injury, read from the signed text by a separate model session; every quote found on the PDF text layer. | confirmed | Added work_rules.insured_absence.maternity.<br>Added work_rules.insured_absence.injury. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:holiday_compensatory_rest], bands[5:rest_day], bands[13:saturday_sixth_day].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[3:holiday]: more holiday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[6:day_shift]: more day_shift bands the engine cannot tell apart; bands[7:night_shift]: quote skipped; bands[8:sunday]: more sunday bands the engine cannot tell apart; bands[9:night_holiday_shift]: quote skipped; bands[10:day_shift]: more day_shift bands the engine cannot tell apart; bands[11:sunday]: more sunday bands the engine cannot tell apart; bands[12:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand; none.shift_B: skipped. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Night work of the workers not on shifts and the shift premiums of types A and C. | corrected | Art. 27 (CCNL 2017, PDF p. 59): type A 22% day, 55% night, 35% / 70% on Sundays and holidays by day / night; type C 17.3% day, 32% on Sundays and holidays; type B left to the company. Art. 28 (PDF p. 62): night of the workers not on shifts 35% when systematic, 50% otherwise.<br>Not modelled: the Sunday and holiday day shift premiums (35% type A, 32% type C), with no work kind for a holiday day shift; the trasferta by indivisible quotas of the 2025 agreement. |
 
 ## Salary table
 
