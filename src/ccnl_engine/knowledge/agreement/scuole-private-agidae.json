@@ -256,6 +256,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-scuole-private-agidae-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+            "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+          }
+        ],
+        "findings": [
+          "Applied: bands[0:holiday], bands[1:sunday], bands[2:holiday_compensatory_rest].",
+          "Left out: travel: kind quotas applied by hand; none.rest_day: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -1495,7 +1518,7 @@
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "42d48c05e82862b87bbe71d740f71e8749162e76efeffe400a17c974b7ca8cd1",
+    "source_hash": "e0200d867a39e742e8091115e828a1fc48f31bea5239a2f43b81ba7ffd2f42e0",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1713,6 +1736,129 @@
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-scuole-private-agidae-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_0",
+          "description": "Festività infrasettimanale lavorata: un ventiseiesimo della retribuzione globale MENSILE per giornata, non una maggiorazione percentuale oraria. Il campo rate rappresenta il 100% della quota giornaliera, non della quota oraria.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-agidae-it-wp-content-uploads-2024-07-2024-ccnl-scuola-2024-2027-firmato-pdf",
+                "title": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+                "kind": "associazione",
+                "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+                "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+              },
+              "page": "33",
+              "section": "Art. 52 cc. 3-4",
+              "quote": "È considerato festivo il lavoro prestato nelle domeniche e nei giorni delle festività infrasettimanali: 1° gennaio, 6 gennaio, lunedì di Pasqua, 25 aprile, 1° maggio, 2 giugno, 15 agosto, 1° novembre, 8 dicembre, 25/26 dicembre, Santo Patrono. Il lavoro prestato nei suddetti giorni viene retribuito con un 26.mo della retribuzione globale."
+            },
+            "transformation": "Festività infrasettimanale lavorata: un ventiseiesimo della retribuzione globale MENSILE per giornata, non una maggiorazione percentuale oraria. Il campo rate rappresenta il 100% della quota giornaliera, non della quota oraria.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-scuole-private-agidae-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_1",
+          "description": "Domenica lavorata, anche se il riposo settimanale è fruito in altro giorno: un ventiseiesimo della retribuzione globale MENSILE per giornata, non una percentuale oraria; non cumulabile automaticamente con la banda turnisti.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-agidae-it-wp-content-uploads-2024-07-2024-ccnl-scuola-2024-2027-firmato-pdf",
+                "title": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+                "kind": "associazione",
+                "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+                "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+              },
+              "page": "33",
+              "section": "Art. 52 cc. 3-4; Art. 54",
+              "quote": "È considerato festivo il lavoro prestato nelle domeniche e nei giorni delle festività infrasettimanali: 1° gennaio, 6 gennaio, lunedì di Pasqua, 25 aprile, 1° maggio, 2 giugno, 15 agosto, 1° novembre, 8 dicembre, 25/26 dicembre, Santo Patrono. Il lavoro prestato nei suddetti giorni viene retribuito con un 26.mo della retribuzione globale."
+            },
+            "transformation": "Domenica lavorata, anche se il riposo settimanale è fruito in altro giorno: un ventiseiesimo della retribuzione globale MENSILE per giornata, non una percentuale oraria; non cumulabile automaticamente con la banda turnisti.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-scuole-private-agidae-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_2",
+          "description": "Solo lavoratori turnisti: lavoro festivo con riposo compensativo; il testo non specifica se il 15% si cumuli con il ventiseiesimo.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-agidae-it-wp-content-uploads-2024-07-2024-ccnl-scuola-2024-2027-firmato-pdf",
+                "title": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+                "kind": "associazione",
+                "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+                "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+              },
+              "page": "33",
+              "section": "Art. 52 c. 5",
+              "quote": "Ai lavoratori turnisti verrà corrisposta la maggiorazione per lavoro festivo nella misura del 15% della retribuzione globale, con riposo compensativo."
+            },
+            "transformation": "Solo lavoratori turnisti: lavoro festivo con riposo compensativo; il testo non specifica se il 15% si cumuli con il ventiseiesimo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-scuole-private-agidae-time-supplements"
             }
           }
         }

@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-11-20 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2025-10-01 |
 
 ## Review history
@@ -77,6 +77,7 @@ sottoindicate percentuali sul minimo contrattuale conglobato mensile, come
 previsto dall’articolo 76 del CCNL, relativo alle posizioni economiche in cui è
 inquadrata la mansione professionale da conseguire, per la quale è svolto l’ap-
 prendistato, con le seguenti progressioni: |
+| 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[2:night]: work/role/rate not applicable (addette e addetti ai servizi di sorveglianza e custodia non soggetti a turni, attività esclusivamente notturna); bands[3:holiday]: the bundle already has a holiday band; bands[4:sunday]: the bundle already has a sunday band; bands[5:day_shift]: the bundle already has a day_shift band; bands[6:night_shift]: the bundle already has a night_shift band; travel: kind expenses_only applied by hand. |
 
 ## Salary table
 

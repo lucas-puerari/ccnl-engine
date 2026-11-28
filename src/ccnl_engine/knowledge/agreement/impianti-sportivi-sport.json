@@ -2234,7 +2234,7 @@
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "6412f77462804bdf9b4fd2a5c651d71727615402a206dbe23ec124769dd874eb",
+    "source_hash": "1fd6efc5e1e5ec09eb90b71cc0e0e374efcdce14bb0868b4dcbd2f9145e80d84",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2473,7 +2473,7 @@
         "location": {
           "source_document": {
             "document_id": "https-www-cusi-it-wp-content-uploads-2024-02-ccnl-sport-2024-2026-pdf",
-            "title": "CCNL Sport 2024 2026",
+            "title": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
             "kind": "associazione",
             "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
             "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
@@ -2486,12 +2486,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-15T00:00:00Z",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
+          "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-impianti-sportivi-sport-time-supplements"
+          "review_id": "2026-11-28-ai-impianti-sportivi-sport-time-supplements"
         }
       },
       "supplement_bands": [
@@ -3527,6 +3527,29 @@
         "independence": "separate_model",
         "checked": [
           "work_rules"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-impianti-sportivi-sport-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:sunday]: the bundle already has a sunday band; bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; travel: kind share applied by hand; none.shift_work: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

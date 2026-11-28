@@ -477,6 +477,29 @@
         "checked": [
           "work_rules.parental_hourly"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-ortofrutticoli-agrumari-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "Applied: bands[0:night_shift].",
+          "Left out: travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2838,7 +2861,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "8ab0883c6eea5f363f9bcb972bfac698cb0ac7ee6103f5a92a309ef29ec5fbd2",
+    "source_hash": "1921cd85a5251b837a17420c5ae64d66c84616c5ec9103ed0d83ed5fe728a08a",
     "source_type": "contracting_party"
   },
   "work_rules": {
@@ -3180,6 +3203,47 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-ordinary-premiums"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_0",
+          "description": "Ore notturne dalle 22 alle 6 prestate nei normali turni di lavoro avvicendati; nessuna maggiorazione specifica prevista per il turno diurno.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-210360",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+                "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+              },
+              "page": "42",
+              "section": "Art. 48, commi 10-11",
+              "quote": "Per turnista si intende chi presta la propria attività lavorativa in un sistema di orario che prevede due o tre turni avvicendati nell’arco di 24 ore. Si precisa che in caso di soli due turni avvicendati gli stessi si dovranno svolgere in orario diurno. Le ore di lavoro notturne prestate in normali turni di lavoro saranno compensate con una maggiorazione del 15% (quindici per cento). Per ore notturne si intendono quelle prestate dalle 22 alle 6 del mattino."
+            },
+            "transformation": "Ore notturne dalle 22 alle 6 prestate nei normali turni di lavoro avvicendati; nessuna maggiorazione specifica prevista per il turno diurno.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ortofrutticoli-agrumari-time-supplements"
             }
           }
         }

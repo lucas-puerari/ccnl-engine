@@ -329,6 +329,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-esercizi-cinematografici-anec-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[6:sunday], none.shift_work.",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:holiday]: more holiday bands the engine cannot tell apart; bands[4:rest_day]: more rest_day bands the engine cannot tell apart; bands[5:rest_day]: more rest_day bands the engine cannot tell apart; travel: kind delegated applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2925,13 +2948,13 @@
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "5af28c670b7419934b55c0e95f0a87b985c39fc35227616c273140370a7eb163",
+    "source_hash": "91d924449baf26e6055c9350b6a0745f7599bf1b150b867376e68b14b90dc608",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -3074,6 +3097,75 @@
               "extraction_timestamp": "2026-09-08T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2023-01-01"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "elcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026-pdf",
+            "title": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          },
+          "page": "49",
+          "section": "Art. 63, commi sulla definizione della retribuzione e dichiarazione a verbale",
+          "quote": "Ai fini del presente contratto per retribuzione si intende: a) il minimo tabellare previsto per il livello cui il lavoratore è assegnato; b) gli aumenti periodici di anzianità; c) gli eventuali aumenti di merito e terzi elementi; d) Superminimi. Dichiarazione a verbale Per il personale - sia esso occupato per un orario normale di lavoro giornaliero e settimanale corrispondente a quello normale e contrattuale, sia esso occupato per un orario normale di lavoro giornaliero e settimanale inferiore a quello normale contrattuale - dipendente da aziende che effettuano attività di durata non inferiore al normale orario di lavoro contrattuale la retribuzione oraria si ottiene dividendo quella mensile per il coefficiente 173."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-esercizi-cinematografici-anec-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_SUNDAY_6",
+          "description": "Domenica ordinaria con riposo settimanale in altro giorno; 10% calcolato sul solo minimo tabellare (non sull'intera retribuzione oraria dell'art. 63). Escluse le ricorrenze indicate all'art. 61, commi 2 e 9.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "1990-05-09",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "elcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "26",
+              "section": "Art. 18, comma 5",
+              "quote": "A tal fine resta stabilito che a decorrere dal 9 maggio 1990 per ciascuna ora di lavoro effettivamente prestata in giornata di domenica, salvo che la domenica coincida con una delle ricorrenze di cui al 2° ed al 9° comma dell'art. 61, verrà corrisposto al lavoratore un importo pari alla maggiorazione del 10% del solo minimo tabellare."
+            },
+            "transformation": "Domenica ordinaria con riposo settimanale in altro giorno; 10% calcolato sul solo minimo tabellare (non sull'intera retribuzione oraria dell'art. 63). Escluse le ricorrenze indicate all'art. 61, commi 2 e 9.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "1990-05-09",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-esercizi-cinematografici-anec-time-supplements"
             }
           }
         }
@@ -3586,6 +3678,37 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382; https://a, sha256 e6522a5586305ef79acc58d62615c19efb013abf640f7c8573cc0885aaca49cf)."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "elcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026-pdf",
+              "title": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+              "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+            },
+            "page": "46",
+            "section": "Art. 60, commi 7–8",
+            "quote": "Il lavoro straordinario, notturno e festivo è retribuito con le maggiorazioni appresso stabilite da applicarsi sulle retribuzioni orarie: a) lavoro straordinario 30% b) lavoro supplementare 20%-24% c) lavoro notturno fino ad 8 ore giornaliere 20% d) lavoro notturno oltre le 8 ore giornaliere 40% e) lavoro festivo fino ad 8 ore giornaliere 80% f) lavoro festivo oltre le 8 ore giornaliere 100% g) lavoro festivo compiuto nelle giornate di cui all'art. 61 fino ad 8 ore giornaliere 55% h) lavoro festivo compiuto nelle giornate di cui all'art. 61 oltre le 8 ore giornaliere 65% Le maggiorazioni suddette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-esercizi-cinematografici-anec-time-supplements"
+          }
+        }
       }
     }
   }

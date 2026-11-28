@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -84,6 +84,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | gpt-6-sol (ai) | EDR of the renewal of 18 May 2021 and its place in the testo unico, read by a separate model session. | confirmed | Confirmed: the EDR of 18 May 2021 is paid for 13 months and 'non avrà incidenza su alcun istituto contrattuale'; the testo unico keeps it. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Apprentice pay (art. 50 apprendistato, PDF p. 73): the elements the percentage applies to, read in the cited file by sha256. | corrected | apprenticeship_pct_relevant EDR_2011 = false: Percentuale sul solo minimo contrattuale; EDR 2011 riservato ai lavoratori già in servizio nel 2011; EDR 2021 è elemento distinto, non minimo.<br>apprenticeship_pct_relevant EDR_2021 = false: Percentuale sul solo minimo contrattuale; EDR 2011 riservato ai lavoratori già in servizio nel 2011; EDR 2021 è elemento distinto, non minimo.<br>Clause: inquadramento, definendo altresì per ciascuno di essi il trattamento retributivo da calcolarsi in percentuale sul
 minimo contrattuale. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: none.shift_work.<br>Left out: bands[0:night]: work/role/rate not applicable (personale viaggiante cui spetta l'indennità di trasferta). |
 
 ## Salary table
 

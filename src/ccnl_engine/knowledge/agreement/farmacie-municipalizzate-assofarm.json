@@ -270,6 +270,33 @@
         "checked": [
           "work_rules.sunday_holidays"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-farmacie-municipalizzate-assofarm-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+            "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, none.shift_work.",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti aperti); bands[2:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti chiusi); bands[3:night_holiday_compensatory_rest]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[4:night_holiday]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:sunday]: more sunday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -3454,13 +3481,13 @@
     "effective_until": null,
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "6c1e1dd2a956fdd1b0b0d926090a9e8a9936050f537d1eb9164f2145693b61d3",
+    "source_hash": "cdc51df72b78f6b5470355b78990face5671b83651b4a08adbb36c71ec499e93",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -3606,7 +3633,34 @@
             }
           }
         }
-      ]
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+            "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "kind": "associazione",
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          "page": "19",
+          "section": "Art. 17 lett. b",
+          "quote": "b) “Retribuzione individuale”: è costituita dalla retribuzione di base, dagli aumenti periodici di anzianità, e da altri elementi riconosciuti ad personam a carattere aziendale e/o di merito;"
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-farmacie-municipalizzate-assofarm-time-supplements"
+        }
+      },
+      "supplement_bands": []
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3773,6 +3827,37 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2026-09-15",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+              "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+              "kind": "associazione",
+              "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+              "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+            },
+            "page": "15",
+            "section": "Art. 12 c. 1",
+            "quote": "A questo proposito fermo restando quanto disciplinato dal presente articolo allo scopo di individuare idonee soluzioni sotto il profilo delle esigenze aziendali e di quelle dei lavoratori/rici le parti nell’ambito del secondo livello di contrattazione terranno incontri preventivi finalizzati alla condivisione in ordine alla organizzazione di turni, nastri orari, e distribuzione dell'orario di lavoro."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-farmacie-municipalizzate-assofarm-time-supplements"
+          }
         }
       }
     }

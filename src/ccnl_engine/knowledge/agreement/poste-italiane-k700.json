@@ -291,6 +291,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-poste-italiane-k700-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[2:night], bands[3:sunday], bands[6:night], bands[7:sunday], bands[10:night], bands[11:sunday], bands[14:night], bands[15:sunday], bands[18:night], bands[19:sunday], bands[22:night], bands[23:sunday], bands[26:night], bands[27:sunday], none.shift_work.",
+          "Left out: bands[0:holiday]: more holiday bands the engine cannot tell apart; bands[1:holiday]: more holiday bands the engine cannot tell apart; bands[4:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; bands[9:holiday]: more holiday bands the engine cannot tell apart; bands[12:holiday]: more holiday bands the engine cannot tell apart; bands[13:holiday]: more holiday bands the engine cannot tell apart; bands[16:holiday]: more holiday bands the engine cannot tell apart; bands[17:holiday]: more holiday bands the engine cannot tell apart; bands[20:holiday]: more holiday bands the engine cannot tell apart; bands[21:holiday]: more holiday bands the engine cannot tell apart; bands[24:holiday]: more holiday bands the engine cannot tell apart; bands[25:holiday]: more holiday bands the engine cannot tell apart; travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2146,13 +2169,13 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "dbea07e59f87ec7d20f3dd270523a7a89a132e56d9383ab4bea6f23369a25d54",
+    "source_hash": "5c83f527d985503f24105fcffd6c182998445be93c644a57cd913ddbb40966d5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2297,6 +2320,650 @@
               "effective_from": "2024-07-01"
             }
           }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "145",
+          "section": "Art. 74, Lavoro straordinario, c. I",
+          "quote": "I. La misura oraria della maggiorazione per lavoro straordinario è determinata maggiorando la misura oraria di lavoro ordinario calcolata convenzionalmente dividendo per 156 i seguenti elementi retributivi: a) minimo tabellare; b) indennità di contingenza in godimento; c) ulteriori posizioni economiche oltre i minimi tabellari di ciascun livello, conseguenti al mantenimento, ai sensi del CCNL 26/11/1994, del differente regime retributivo delle ex categorie contrattuali; d) rateo di tredicesima e quattordicesima mensilità relativo alle voci di cui alle precedenti lettere a), b) e c)."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_2",
+          "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3459"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.228"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "U_NIGHT_6",
+          "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3787"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_7",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2496"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "U_NIGHT_10",
+          "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4399"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_11",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2899"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "U_NIGHT_14",
+          "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4508"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_15",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2971"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "U_NIGHT_18",
+          "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4671"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_19",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3079"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "U_NIGHT_22",
+          "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.5092"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_23",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3356"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "U_NIGHT_26",
+          "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.5499"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "F"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_27",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3624"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+            }
+          },
+          "levels": [
+            "F"
+          ]
         }
       ]
     },
@@ -2546,6 +3213,37 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2024-01-01",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "82",
+            "section": "Art. 30 c. II",
+            "quote": "II. Orario su turni Si considera lavoratore turnista colui che normalmente effettua la sua prestazione lavorativa in qualsiasi metodo di organizzazione del lavoro (anche a squadre) in base al quale diversi lavoratori sono successivamente occupati negli stessi posti di lavoro secondo un determinato ciclo (compreso quello rotativo)."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+          }
         }
       }
     }

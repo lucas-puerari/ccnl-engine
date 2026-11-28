@@ -322,6 +322,29 @@
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-scuole-materne-fism-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday_compensatory_rest], bands[2:sunday], none.shift_work.",
+          "Left out: travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2606,13 +2629,13 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "1ef5cd902dee909d394d7cb7b63f64c606e245b5a2f4a7839646cbd47acbd471",
+    "source_hash": "d82c5b87532eebd0b2c2fb986da9a4b1970763b88d98dbe088eca9158668491e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2755,6 +2778,157 @@
               "extraction_timestamp": "2026-09-08T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fism-net-wp-content-uploads-2026-06-28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "title": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "kind": "associazione",
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          },
+          "page": "38",
+          "section": "Art. 51",
+          "quote": "La quota giornaliera viene determinata dividendo la retribuzione globale mensile in godimento per 26, La quota oraria mensile viene determinata come segue: - peri dipendenti a 37 ore settimanali: retribuzione mensile diviso 160; - peri dipendenti a 35 ore settimanali: retribuzione mensile diviso 152; - peri dipendenti a 32 ore settimanali: retribuzione mensile diviso 139."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-scuole-materne-fism-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro ordinario notturno, dopo le 22 e fino alle 6; maggiorazione nei casi in cui la legge consente il riposo compensativo.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-net-wp-content-uploads-2026-06-28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+                "title": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "42",
+              "section": "Art. 61 lett. a e d",
+              "quote": "Per ciascuna ora di lavoro ordinario, prestato in ore notturne ovvero nei giorni festivi, nei casi in cui la legge consente il riposo compensativo viene corrisposta la maggiorazione della quota oraria di retribuzione del 25%."
+            },
+            "transformation": "Lavoro ordinario notturno, dopo le 22 e fino alle 6; maggiorazione nei casi in cui la legge consente il riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-scuole-materne-fism-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_1",
+          "description": "Lavoro ordinario festivo nei casi in cui la legge consente il riposo compensativo.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-net-wp-content-uploads-2026-06-28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+                "title": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "42",
+              "section": "Art. 61 lett. b e d",
+              "quote": "Per ciascuna ora di lavoro ordinario, prestato in ore notturne ovvero nei giorni festivi, nei casi in cui la legge consente il riposo compensativo viene corrisposta la maggiorazione della quota oraria di retribuzione del 25%."
+            },
+            "transformation": "Lavoro ordinario festivo nei casi in cui la legge consente il riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-scuole-materne-fism-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_2",
+          "description": "Domenica lavorata ordinaria con riposo settimanale in altro giorno concordato; la domenica è festiva ai sensi dell'art. 61 lett. b.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-net-wp-content-uploads-2026-06-28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+                "title": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "42",
+              "section": "Art. 61 lett. b e d; art. 62",
+              "quote": "Per ciascuna ora di lavoro ordinario, prestato in ore notturne ovvero nei giorni festivi, nei casi in cui la legge consente il riposo compensativo viene corrisposta la maggiorazione della quota oraria di retribuzione del 25%."
+            },
+            "transformation": "Domenica lavorata ordinaria con riposo settimanale in altro giorno concordato; la domenica è festiva ai sensi dell'art. 61 lett. b.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-scuole-materne-fism-time-supplements"
             }
           }
         }
@@ -2901,6 +3075,37 @@
         },
         "transformation": "La metà dell'orario medio giornaliero del mese precedente è la modalità/frazione di fruizione per il personale non docente, non l'equivalenza in ore di una giornata intera: nessun valore day_hours espresso. Non è previsto un riproporzionamento esplicito per il part-time. La decorrenza 2024-01-01 è indicata per il CCNL nell'art. 2, non specificamente nell'art. 74.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fism-net-wp-content-uploads-2026-06-28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+              "title": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+              "kind": "associazione",
+              "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+              "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+            },
+            "page": "42",
+            "section": "Art. 61 lett. d",
+            "quote": "d) Maggiorazione oraria. Per ciascuna ora di lavoro ordinario, prestato in ore notturne ovvero nei giorni festivi, nei casi in cui la legge consente il riposo compensativo viene corrisposta la maggiorazione della quota oraria di retribuzione del 25%."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-scuole-materne-fism-time-supplements"
+          }
+        }
       }
     }
   }
