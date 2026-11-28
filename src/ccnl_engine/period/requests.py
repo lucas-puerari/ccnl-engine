@@ -130,6 +130,7 @@ class PeriodCalculationRequest:
             monthly elements already counted in monthly pay; ``None`` is unknown.
         commission_average: Monthly average of the commissions an extra
             month of a commission level pays; ``None`` is unknown.
+        commission_fixed_part: Agreed fixed part of a commission worker.
         category: Worker category declared on the employment.  ``None``
             takes the category fixed by the level, if any.  Must match the
             level's category when the level fixes one, and is required when
@@ -200,6 +201,7 @@ class PeriodCalculationRequest:
     paid_holiday_days: PaidHolidayDays | None = None
     hourly_pay_elements: Decimal | None = None
     commission_average: Decimal | None = None
+    commission_fixed_part: Decimal | None = None
     full_time_weekly_hours: WeeklyHours | None = None
     full_time_week_days: int | None = None
     rota: Rota | None = None

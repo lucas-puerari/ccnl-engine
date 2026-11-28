@@ -87,6 +87,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Travel allowance of Art. 179 cc. 2-5, quote located in the cited file by sha256 and read against the model. | corrected | The diaria is a share (twice) of the daily retribuzione di fatto, a third less without overnight stay, 10% less for long missions or habitual travel. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Shift work of the Testo Unico 2019: every mention of turni read in the text (artt. 12, 146, 151). | corrected | No national shift supplement: art. 12 leaves shifts to the company agreement; night hours in shifts take the ordinary night 15% of art. 151. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 2 holiday clauses that name the festività without a closed list. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Art. 217 minimum of the staff paid by commission and its fixed part; the note that held it met by construction. | corrected | Art. 217 cc. 2-3 (PDF pp. 199-200): the minimum is 105% of the paga base of art. 212 and is paid monthly when the fixed part and the commissions fall short; the earlier note counted the contingenza towards it, which art. 206 lists apart. The protocol for the operatori di vendita reads 'paga base' as their fixed monthly.<br>Modelled as work_rules.commission_guarantee with the caller-stated PeriodFacts.commission_fixed_part; the year-end conguaglio is not modelled, the clause states no recovery. |
 
 ## Salary table
 
@@ -173,11 +174,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Source the reading of the hospital indemnity of the apprentice (a joint interpretation of the parties or a ruling) and apply it; then resolve this limitation.
 
 !!! note "commercio-confcommercio/sales_operators_commissions · base_salary · impact yes · resolved"
-    Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base; the tredicesima and quattordicesima hold the monthly average of the commissions stated as PeriodFacts.commission_average (artt. 220-221, protocol art. 15). The guarantee of art. 217 (a monthly average at least 5% above the paga base nazionale conglobata) is met by construction: the fixed part of an operatore is the table of art. 15, and with the contingenza it exceeds 105% of the paga base on every date.
+    Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base; the tredicesima and quattordicesima hold the monthly average of the commissions stated as PeriodFacts.commission_average (artt. 220-221, protocol art. 15). The minimum of art. 217 (105% of the paga base, for an operatore of its fixed monthly) is paid as work_rules.commission_guarantee: a month with commissions states PeriodFacts.commission_fixed_part (the table for an operatore paid the table), and the run tops the fixed part and the commissions up to it. The contingenza does not count towards the minimum.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Resolved: commissions as BonusEvent kind 'commission'; the commission average in the extra months; the art. 217 guarantee met by the art. 15 table (review of 2026-11-16).
+    **Remediation:** Resolved: commissions as BonusEvent kind 'commission'; the commission average in the extra months; the art. 217 minimum as work_rules.commission_guarantee with PeriodFacts.commission_fixed_part (review of 2026-11-28).
 
 !!! note "commercio-confcommercio/notice_daily_quota · termination_notice · impact yes · resolved"
     NOTICE INDEMNITY BY THE DAY: a notice in calendar days is paid at the monthly pay over 30 for each day, the default of the engine (decision of 2026-11-15). Art. 209 of the Testo Unico 30 July 2019 refers the monthly pay to all the days of the calendar month, but art. 210 sets the daily quota at 1/26 'in tutti i casi': which of them measures a day of notice is not settled, so the indemnity of a notice not worked in full may be understated.
@@ -193,12 +194,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Source the minimi garantiti of art. 38 of the CCNL of 5 March 1975 and pay 10% of them to the operatori of a firm with more than seven.
 
-!!! warning "commercio-confcommercio/commission_fixed_part · base_salary · impact yes · open"
-    Art. 217 c. 1: the fixed part of the staff paid by commission is set by the employer case by case, with a monthly average at least 5% above the paga base nazionale conglobata. The engine pays the table of the level as the fixed part, so a fixed part agreed below the table, outside the operatori di vendita of the protocol, is not modelled.
+!!! note "commercio-confcommercio/commission_fixed_part · base_salary · impact yes · resolved"
+    Art. 217 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as PeriodFacts.commission_fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the fixed part agreed under art. 217 as an input, settle whether the contingenza stays owed on it, and pay the monthly guarantee with its year-end conguaglio.
+    **Remediation:** Resolved: PeriodFacts.commission_fixed_part and work_rules.commission_guarantee (review of 2026-11-28).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
