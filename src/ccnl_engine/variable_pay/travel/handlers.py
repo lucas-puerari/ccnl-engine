@@ -133,7 +133,8 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
 
     Returns:
         ``daily_amount``, else the CCNL amount of the span of ``hours_away``
-        (zero below the first span).
+        (zero below the first span, for a category the CCNL leaves out and
+        within the comune when it pays only a trasferta outside it).
 
     Raises:
         MissingRuleError: When the event has no amount and the CCNL none.
@@ -144,7 +145,9 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if terms is None or rules is None:
         msg = "the CCNL of the run has no travel allowance amounts: state daily_amount"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
-    if not terms.entitled(rules, event.event_date):
+    if not terms.entitled(rules, event.event_date) or (
+        rules.outside_municipality_only and not event.outside_municipality
+    ):
         return _ZERO
     if rules.quotas is not None:
         return quota_amount(event, rules.quotas, terms.ruleset)

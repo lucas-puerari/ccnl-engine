@@ -603,8 +603,8 @@
       "impianti-sportivi-sport/overtime_weekly_hours_not_stated"
     ],
     "agreement/impiegati-tecnici-agricoli.json": [
-      "impiegati-tecnici-agricoli/dual_apprenticeship_school_year",
-      "impiegati-tecnici-agricoli/eban_agrifondo_missing"
+      "impiegati-tecnici-agricoli/contractual_fund_partial",
+      "impiegati-tecnici-agricoli/fia_sanitario_missing"
     ],
     "agreement/industria-turistica-federturismo.json": [
       "industria-turistica-federturismo/federturismo_legacy_awards"
