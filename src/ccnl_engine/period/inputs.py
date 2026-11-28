@@ -194,6 +194,7 @@ class PeriodInput:
             erc_amount=employment.erc_amount,
             prior_extra_month_amount=employment.prior_extra_month_amount,
             holiday_company_offset=employment.holiday_company_offset,
+            una_tantum_reduced_months=employment.una_tantum_reduced_months,
             public_end_of_service=employment.public_end_of_service,
             personal_withholdings=employment.personal_withholdings,
             tax_returns=employment.tax_returns,

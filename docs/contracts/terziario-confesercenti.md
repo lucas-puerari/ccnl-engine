@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | sickness, una_tantum |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | sickness |
 
-8 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+7 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -83,6 +83,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Weekly threshold of the overtime band beyond the 48th hour. | corrected | OvertimeEvent.weekly_hours_before counts all the hours worked in the week: the 20% band 'eccedenti la 48a ora settimanale' starts at 48, not at 8 (which paid the 41st-48th hours at 20% instead of 15% when the caller stated the hours before). |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: none.shift_work. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 2 holiday clauses that name the festività without a closed list. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The una tantum 2024-2025 of the renewal of 22 March 2024 (amounts, operatori di vendita, apprentices, readings of the months, the part time and the taxation) and the diaria of art. 179 of the Testo Unico. | corrected | The una tantum table read on the page image of p. 50 (300 dpi): the per-level amounts confirmed, the rows of the operatori di vendita (I categoria 165.20, II categoria 138.69) added for OV1 and OV2.<br>The apprentices take the amount 'riproporzionata in base al trattamento economico' of the CCNL of 12 December 2019: the amount of the level art. 53 pays them, read in the run of the installment.<br>The clause reduces the una tantum for the unpaid absences, the part time and the agreed reductions of the covered period: the engine took off none and reduced by the hours of the run; it now takes the full-time months lost from the caller and pays none while they are not stated.<br>The una tantum was derived and unverified: verified, with the readings of art. 204 (15 days make a month) and of p. 50.<br>Travel: art. 179 sets twice the daily quota of the retribuzione di fatto (art. 210: over 26), a third less without the overnight stay, 10% less over a month or for habitual travel; not amended by the 2024 texts.<br>Left as stated in the provenance: the absorption of the advances paid from 1 January 2022 'a titolo di futuri aumenti contrattuali', an amount of the employer the engine has no input for. |
 
 ## Salary table
 
@@ -136,13 +137,6 @@ Destination levels: `IV`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "terziario-confesercenti/una_tantum_apprentices_sales · una_tantum · impact yes · open"
-    UNA TANTUM 2024-2025, apprentices and operatori di vendita: the apprentices take the una tantum 'riproporzionata in base al trattamento economico' and the operatori di vendita of the I and II categoria 165.20 and 138.69 per installment (p. 50); the engine pays them the amount of the level.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Reproportion the una tantum of the apprentices and pay the operatori di vendita their row.
 
 !!! warning "terziario-confesercenti/sickness_net_basis · sickness · impact yes · unsourced"
     SICKNESS (Art. 187): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate and tops it up to the measure of the gross daily quota, as for the Commercio file. The events exempt from the carenza reduction are an input (SicknessEpisode.short_absence_exempt, read with carenza_by_event) (review of 2026-10-30).
@@ -326,13 +320,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
 
-!!! warning "una_tantum_readings · base_salary · impact unknown · open"
-    The una tantum of a renewal is paid from the CCNL data with readings no text read settles in full: a month of service in the covered period counts with the days of the una tantum (15 when the text is silent), over the months of the period; the absences of a month do not reduce it, though a text may pay the months 'di effettiva prestazione'; a part time is paid in proportion to its hours; a run without the employment period is paid none; the share of the covered months of earlier years is taxed apart as arrears.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Source the counting of the months, the part time and the taxation of each una tantum from its agreement, then resolve this limitation.
-
 !!! note "dual_apprenticeship_contributions · inps_employer · impact unknown · resolved"
     A first- or third-level apprentice (D.Lgs. 81/2015 artt. 43 and 45) is paid by the CCNL dual_apprenticeship tracks. The INPS contributions of a third-level apprentice are those of the professionalising one (L. 296/2006 art. 1 c. 773); a first-level one pays the employer 5% (D.Lgs. 150/2015 art. 32 c. 1 lett. b, made structural by L. 205/2017 art. 1 c. 110), the 1.5% and 3% of a firm with up to nine employees staying in the first two years, with no NASpI, no 0.30% (lett. c) and no dismissal contribution (lett. a): INPS circ. 108/2018 par. 3.4 (HTML sha256 6704846f...).
 
@@ -372,7 +359,9 @@ Each simplification below is a model limitation of the registry. An open limitat
 | Protocollo straordinario 12 dicembre 2022 (CNEL 19967): acconto EUR 30 at level IV from 1 April 2023 (first 2023-2027 tranche) and una tantum EUR 350 at level IV (January and March 2023), not modelled. | altro | 2022-12-12 | [↗](https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2022//19967.pdf) |
 
 ??? note "Coverage notes"
-    UNA TANTUM 2024-2025 (renewal of 22/03/2024, CNEL 20260, pp. 49-50): EUR 350 at level IV, two installments with the July 2024 and July 2025 pay (per installment Q 303.81 to VII 121.53), to the workers in force on 22/03/2024, in proportion to the months served from 1/1/2022 to 31/3/2023, outside the TFR: una tantum UT_2024_2025.
+    UNA TANTUM 2024-2025 (renewal of 22/03/2024, CNEL 20260, pp. 49-50): EUR 350 at level IV, two installments with the July 2024 and July 2025 pay (per installment Q 303.81 to VII 121.53, operatori di vendita 165.20 and 138.69), to the workers in force on 22/03/2024, in proportion to the months served from 1/1/2022 to 31/3/2023 less those lost to unpaid absences, part time and agreed reductions, outside the TFR: una tantum UT_2024_2025.
+    
+    UNA TANTUM 2024-2025, apprentices and operatori di vendita (renewal of 22/03/2024, p. 50): the operatori di vendita of the I and II categoria are owed their rows, 165.20 and 138.69 per installment (OV1, OV2); an apprentice the amount of the level the apprenticeship pays in the run of the installment (UnaTantum.apprentice_pay_level). The unpaid absences, part time and agreed reductions of hours of 1/1/2022-31/3/2023 come off the months served (Employment.una_tantum_reduced_months).
     
     Apprenticeship type b (professionalizzante). Durations (Art. 64): II-V 36 months, VI 24 months; half-period 18 and 12 months. The 42 and 48 month profiles of Art. 68 Tabella B are in the unmodelled note.
     

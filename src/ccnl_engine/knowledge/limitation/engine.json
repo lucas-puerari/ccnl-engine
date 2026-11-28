@@ -3296,8 +3296,7 @@
       "rulesets": [
         "legno-arredamento-federlegno",
         "noleggio-autobus-conducente-anav",
-        "poste-italiane-k700",
-        "terziario-confesercenti"
+        "poste-italiane-k700"
       ],
       "applies_when": {
         "trigger": "path"

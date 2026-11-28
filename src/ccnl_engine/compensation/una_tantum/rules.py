@@ -20,6 +20,14 @@ months "di effettiva prestazione"; a run whose employment period is not
 stated is paid none.  These readings are the engine limitation
 :data:`UNA_TANTUM`, unless the una tantum states the clause of each
 (:class:`~.models.UnaTantumReadings`).
+
+A clause that reduces the una tantum for the unpaid absences, the part
+time and the agreed reductions of hours of the covered period
+(``period_reductions``) takes off the months the worker lost to them
+(``Employment.una_tantum_reduced_months``) in place of the hours of the
+run, and pays none while they are not stated.  A clause that pays the
+apprentices by their economic treatment (``apprentice_pay_level``) reads
+the amount of the level the apprenticeship pays in the run.
 """
 
 from __future__ import annotations
@@ -30,7 +38,9 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.apprenticeship.rules import apprentice_pay_level
+from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
@@ -42,12 +52,18 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["UNA_TANTUM", "una_tantum_events", "unsourced"]
+__all__ = ["UNA_TANTUM", "reductions_missing", "una_tantum_events", "unsourced"]
 
 #: Engine limitation of a run that pays, or would pay, an una tantum.
 UNA_TANTUM = "una_tantum_readings"
 _PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 _HALF_MONTH = 15
+_ZERO = Decimal(0)
+#: The programmes paid on the hours of training, not by a level.
+_DUAL = frozenset({
+    ApprenticeshipProgramme.FIRST_LEVEL,
+    ApprenticeshipProgramme.THIRD_LEVEL,
+})
 
 
 def _months(first: date, last: date, days: int = _HALF_MONTH) -> list[tuple[int, int]]:
@@ -70,6 +86,11 @@ def _months(first: date, last: date, days: int = _HALF_MONTH) -> list[tuple[int,
 
 
 def _ratio(request: PeriodCalculationRequest) -> Decimal:
+    """Return the part-time share of the hours of the run.
+
+    Returns:
+        The weekly hours over the full time, 1 when not part time.
+    """
     weekly, full = request.weekly_hours, request.full_time_weekly_hours
     if weekly is None or full is None or weekly.value >= full.value:
         return Decimal(1)
@@ -149,10 +170,29 @@ def _installment(
     served = _months(first, last, days) if first <= last else []
     if not served:
         return ()
-    amount = money(
-        base * len(served) / (una.accrual_denominator or len(covered)) * _ratio(request)
-    )
-    return _arrears(paid, amount, served, request)
+    months, ratio = Decimal(len(served)), _ratio(request)
+    if una.period_reductions:
+        lost = request.una_tantum_reduced_months
+        if lost is None:
+            return ()
+        months, ratio = max(_ZERO, months - lost), Decimal(1)
+    amount = money(base * months / (una.accrual_denominator or len(covered)) * ratio)
+    return _arrears(paid, amount, served, request) if amount else ()
+
+
+def _level(request: PeriodCalculationRequest, ccnl: CCNL, una: UnaTantum) -> str:
+    """Return the level whose amount of ``una`` the worker is owed.
+
+    Returns:
+        The level the apprenticeship pays when ``una`` pays the apprentices
+        by their economic treatment, the level of the request otherwise.
+    """
+    if not una.apprentice_pay_level:
+        return request.level_code
+    employment = request.contract_type
+    if isinstance(employment, Apprentice) and employment.programme not in _DUAL:
+        return apprentice_pay_level(ccnl, request.level_code, employment)
+    return request.level_code
 
 
 def una_tantum_events(
@@ -171,12 +211,26 @@ def una_tantum_events(
     for una in ccnl.parameters.una_tantum if run_kind in _PAYING else ():
         for installment in una.installments:
             paid = installment.paid_in
-            base = installment.amounts.get(request.level_code)
+            base = installment.amounts.get(_level(request, ccnl, una))
             if (paid.year, paid.month) != (month.year, month.month) or base is None:
                 continue
             met.append(una)
             events.extend(_installment(request, una, paid, base))
     return tuple(events), tuple(met)
+
+
+def reductions_missing(
+    request: PeriodCalculationRequest, met: tuple[UnaTantum, ...]
+) -> bool:
+    """Return whether the run lacks the reduced months an una tantum needs.
+
+    Returns:
+        ``True`` when a met una tantum reduces for the covered period and
+        ``Employment.una_tantum_reduced_months`` is not stated.
+    """
+    return request.una_tantum_reduced_months is None and any(
+        una.period_reductions for una in met
+    )
 
 
 def unsourced(met: tuple[UnaTantum, ...]) -> bool:
