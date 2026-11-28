@@ -112,10 +112,14 @@ def test_part_time_in_proportion() -> None:
 
 
 def test_the_assistance_contribution_is_split_in_half() -> None:
-    """1.72 a month: 0.86 from the employer, 0.86 withheld from the worker."""
+    """The C.A.C. 0.86 each side, with the FIA twelfths of 520 and 100 a year.
+
+    Employer 0.86 + 520 / 12 = 0.86 + 43.33 = 44.19; worker 0.86 + 100 / 12 =
+    0.86 + 8.33 = 9.19.
+    """
     result = _january(NoPensionFund())
-    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("0.86")
-    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("0.86")
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("44.19")
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("9.19")
 
 
 def test_the_tredicesima_owes_the_ten_euros_not_the_assistance() -> None:
