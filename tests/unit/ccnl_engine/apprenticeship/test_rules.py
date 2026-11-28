@@ -10,9 +10,9 @@ from typing import Any
 import pytest
 
 from ccnl_engine.agreement.models import CCNL
+from ccnl_engine.apprenticeship.period import _find_period_index
 from ccnl_engine.apprenticeship.rules import (
     _apprentice_chain,
-    _find_period_index,
     _select_track,
 )
 from ccnl_engine.employment.inputs import Apprentice
