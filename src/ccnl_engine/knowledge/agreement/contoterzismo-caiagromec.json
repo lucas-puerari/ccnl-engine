@@ -220,6 +220,29 @@
         "checked": [
           "work_rules.sunday_holidays"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-contoterzismo-caiagromec-sickness",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness pay and comporto of operai and impiegati, and the trasferta by distance.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          }
+        ],
+        "findings": [
+          "Art. 27 (scanned, PDF pp. 27-28): the bundle integrated nothing; operai 90% for the carenza and 100% to the 180th day with a comporto of 180 days in the calendar year; impiegati full salary 3/5/6 months and half 3/5/6 months by seniority, comporto 6/10/12 months, periods summed over 12 months.",
+          "Art. 25 (scanned, PDF p. 26): a daily allowance by the kilometres of the trip, 16 / 28 / 38 / 44 euro."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules_by_category",
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -2407,7 +2430,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "baee1495447ccbd2dd6158fd8c335b16b00432dd95953c09e3b7c1a6b7892978",
+    "source_hash": "4962da0a5dcdf01953684e94c7f9963365de5b93501ef58ee9682d14ea63ba7b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2767,25 +2790,34 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0",
-      "full_pay_integration_rate": "0",
+      "carenza_integration_rate": "0.9",
+      "full_pay_integration_rate": "1",
+      "comporto_calendar_year": true,
       "max_duration_days": 180,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "contoterzismo-caiagromec",
-            "title": "CCNL Contoterzismo in Agricoltura (CAIAgromec)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/agricoltura---contoterzisti"
+            "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+            "title": "CCNL Contoterzismo 2024-2027 (FAI CISL, scansione)",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
           },
-          "section": "Malattia — norme di legge INPS; nessuna integrazione datoriale esplicita nel CCNL"
+          "page": "27",
+          "section": "Art. 27 - Malattia e infortunio",
+          "quote": "il datore di lavoro, all'operaio assente per malattia, è tenuto a corrispondere un’indennità pari al 90% della normale retribuzione giornaliera per i tre giorni di carenza. A decorrere dal primo giorno successivo al periodo di carenza e fino al 180° giorno il datore di lavoro deve corrispondere, all'operaio a tempo indeterminato assente per malattia, un’integrazione dell'indennità corrisposta dall' INPS fino a raggiungere il 100% della retribuzione giornaliera effettivamente percepita."
         },
+        "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. Operai: 90% of the daily pay for the three days of carenza, then the INPS indemnity topped up to 100% until the 180th day; the job is kept for 180 days in the calendar year (1 January - 31 December), counted over the year across episodes. Not modelled: the fixed-term operai, integrated only for an illness over 6 days, and the unpaid extensions for a serious illness.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-06-19"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-contoterzismo-caiagromec-sickness"
         }
       }
     },
@@ -2868,6 +2900,266 @@
           "quote": "nella ricorrenza delle feste nazionali ed infrasettimanali di cui al presente articolo, anche se cadono\ndi domenica, sarà usato ai lavoratori il seguente trattamento:\n\na) se non lavorano sarà corrisposta una giornata normale di paga compreso ogni accessorio;"
         },
         "transformation": "Se una festività fissa elencata all'art. 13 coincide con la domenica, riconoscere una giornata normale di paga oltre alla normale paga mensile; quota giornaliera mensile / 26 secondo l'art. 19 (pagina PDF 21). Non estendere la coincidenza domenicale al sabato o ad altro giorno di riposo. Esclusi dall'elenco: lunedì di Pasqua (mai domenica), patrono (riposo compensativo specifico), 4 novembre (trattamento speciale nella prima domenica di novembre, da implementare separatamente). Per i tempi determinati coordinare con l'indennità festività dell'art. 19."
+      }
+    },
+    "sickness_rules_by_category": {
+      "operaio": {
+        "carenza_integration_rate": "0.9",
+        "full_pay_integration_rate": "1",
+        "comporto_calendar_year": true,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+              "title": "CCNL Contoterzismo 2024-2027 (FAI CISL, scansione)",
+              "kind": "associazione",
+              "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+              "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+            },
+            "page": "27",
+            "section": "Art. 27 - Malattia e infortunio",
+            "quote": "il datore di lavoro, all'operaio assente per malattia, è tenuto a corrispondere un’indennità pari al 90% della normale retribuzione giornaliera per i tre giorni di carenza. A decorrere dal primo giorno successivo al periodo di carenza e fino al 180° giorno il datore di lavoro deve corrispondere, all'operaio a tempo indeterminato assente per malattia, un’integrazione dell'indennità corrisposta dall' INPS fino a raggiungere il 100% della retribuzione giornaliera effettivamente percepita."
+          },
+          "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. Operai: 90% of the daily pay for the three days of carenza, then the INPS indemnity topped up to 100% until the 180th day; the job is kept for 180 days in the calendar year (1 January - 31 December), counted over the year across episodes. Not modelled: the fixed-term operai, integrated only for an illness over 6 days, and the unpaid extensions for a serious illness.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2024-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-contoterzismo-caiagromec-sickness"
+          }
+        }
+      },
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0.5",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 91,
+              "comporto_days": 183
+            },
+            {
+              "seniority_months_from": 60,
+              "full_pay_days": 152,
+              "comporto_days": 304
+            },
+            {
+              "seniority_months_from": 121,
+              "full_pay_days": 183,
+              "comporto_days": 365
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+              "title": "CCNL Contoterzismo 2024-2027 (FAI CISL, scansione)",
+              "kind": "associazione",
+              "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+              "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+            },
+            "page": "28",
+            "section": "Art. 27 - Malattia e infortunio",
+            "quote": "L'impiegato in stato di malattia avrà diritto al seguente trattamento economico."
+          },
+          "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. Impiegati: full monthly salary for 3, 5 or 6 months and half for as many more, by seniority under 5, 5 to 10 and over 10 years, the comporto of 6, 10 and 12 months (p. 27; months of 30.4 days); the periods summed over 12 months, the clause reading 'malattia professionale' in section A) Malattia, taken as the illness of the section.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2024-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-contoterzismo-caiagromec-sickness"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0.5",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 91,
+              "comporto_days": 183
+            },
+            {
+              "seniority_months_from": 60,
+              "full_pay_days": 152,
+              "comporto_days": 304
+            },
+            {
+              "seniority_months_from": 121,
+              "full_pay_days": 183,
+              "comporto_days": 365
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+              "title": "CCNL Contoterzismo 2024-2027 (FAI CISL, scansione)",
+              "kind": "associazione",
+              "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+              "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+            },
+            "page": "28",
+            "section": "Art. 27 - Malattia e infortunio",
+            "quote": "L'impiegato in stato di malattia avrà diritto al seguente trattamento economico."
+          },
+          "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. Impiegati: full monthly salary for 3, 5 or 6 months and half for as many more, by seniority under 5, 5 to 10 and over 10 years, the comporto of 6, 10 and 12 months (p. 27; months of 30.4 days); the periods summed over 12 months, the clause reading 'malattia professionale' in section A) Malattia, taken as the illness of the section.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2024-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-contoterzismo-caiagromec-sickness"
+          }
+        }
+      }
+    },
+    "travel_allowance": {
+      "bands_by_distance": true,
+      "bands": [
+        {
+          "hours_from": "0",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "16.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "16.00"
+              }
+            ]
+          },
+          "hours_until": "5",
+          "hours_until_inclusive": true
+        },
+        {
+          "hours_from": "5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "28.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "28.00"
+              }
+            ]
+          },
+          "hours_from_exclusive": true,
+          "hours_until": "30",
+          "hours_until_inclusive": true
+        },
+        {
+          "hours_from": "30",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "38.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "38.00"
+              }
+            ]
+          },
+          "hours_from_exclusive": true,
+          "hours_until": "50",
+          "hours_until_inclusive": true
+        },
+        {
+          "hours_from": "50",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "44.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "44.00"
+              }
+            ]
+          },
+          "hours_from_exclusive": true
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+            "title": "CCNL Contoterzismo 2024-2027 (FAI CISL, scansione)",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          },
+          "page": "26",
+          "section": "Art. 25 - Trasferte",
+          "quote": "Il viaggio dalla sede aziendale al fondo/terreno dove si svolge l’attività lavorativa e ritorno, darà diritto ad una indennità forfettaria di trasferta, per ogni giornata di prestazione effettiva, non inferiore alle seguenti misure:"
+        },
+        "transformation": "Scanned PDF: quote from the OCR of the page. A daily allowance by the kilometres of the trip (TravelAllowanceEvent.distance_km): up to 5 km 16.00, 6 to 30 km 28.00, 31 to 50 km 38.00, over 50 km 44.00, for each day of effective work; in metropolitan areas the distance runs from the firm's seat. The CCNL states no TFR rule: the event states tfr_base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-contoterzismo-caiagromec-sickness"
+        }
       }
     }
   }

@@ -20,6 +20,12 @@ if TYPE_CHECKING:
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
+_TRAVEL_SPANS = (
+    ("hours_away", Decimal(24)),
+    ("mission_hours", None),
+    ("distance_km", None),
+)
+_TRAVEL_FLAGS = ("outside_municipality", "abroad", "trasfertista", "habitual_travel")
 _BONUS_KINDS = ("bonus", "productivity_bonus", "contract_renewal", "commission")
 _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
@@ -210,6 +216,8 @@ class TravelAllowanceEvent:
         mission_days: Calendar days of the whole mission, read by a CCNL that
             pays only a mission of several days (AGIDAE Scuola art. 36 c. 2),
             which rejects ``None``.
+        distance_km: Kilometres of the trip, read by a CCNL with bands by
+            distance (Contoterzismo art. 25), which rejects ``None``.
         board_in_kind: Whether board and lodging are agreed in kind, at par
             with those of the travellers, read by a CCNL that then pays
             bands of hours away in place of its quotas (Autorimesse art.
@@ -238,6 +246,7 @@ class TravelAllowanceEvent:
     overnight: bool | None = None
     agreed_at_hiring: bool | None = None
     mission_days: int | None = None
+    distance_km: Decimal | None = None
     board_in_kind: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -252,7 +261,7 @@ class TravelAllowanceEvent:
             positive=True,
             optional=True,
         )
-        for hours, most in (("hours_away", Decimal(24)), ("mission_hours", None)):
+        for hours, most in _TRAVEL_SPANS:
             require_decimal(
                 getattr(self, hours),
                 f"{name}.{hours}",
@@ -273,14 +282,7 @@ class TravelAllowanceEvent:
         for fact in ("overnight", "agreed_at_hiring", "board_in_kind"):
             if getattr(self, fact) is not None:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)
-        for flag in (
-            "outside_municipality",
-            "abroad",
-            "trasfertista",
-            "habitual_travel",
-            "mission_over_month",
-            "mission_over_two_months",
-        ):
+        for flag in (*_TRAVEL_FLAGS, "mission_over_month", "mission_over_two_months"):
             require_bool(getattr(self, flag), f"{name}.{flag}", feature=feature)
         require_choice(
             self.meals_lodging, _MEALS_LODGING, f"{name}.meals_lodging", feature=feature

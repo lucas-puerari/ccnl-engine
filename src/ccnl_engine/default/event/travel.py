@@ -64,6 +64,11 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "(AGIDAE Scuola art. 36 c. 2): there, unstated, the event without "
         "daily_amount is rejected"
     ),
+    "TravelAllowanceEvent.distance_km": absence_is_fact(
+        "read only by a CCNL that pays bands by the kilometres of the trip "
+        "(Contoterzismo art. 25): there, unstated, the event without "
+        "daily_amount is rejected"
+    ),
     "TravelAllowanceEvent.board_in_kind": absence_is_fact(
         "read only by a CCNL that pays bands of hours away when board and "
         "lodging are agreed in kind (Autorimesse art. 22): there, unstated, "

@@ -185,6 +185,9 @@ class CcnlTravelAllowance(BaseModel):
         mission_duration: Whether the bands are read on the hours of the
             whole mission (``TravelAllowanceEvent.mission_hours``) instead of
             the hours away of a day.
+        bands_by_distance: Whether the bands are read on the kilometres of
+            the trip (``TravelAllowanceEvent.distance_km``, Contoterzismo art.
+            25) instead of on hours.
         bands_divisor: The divisor of the monthly pay whose share the bands
             state, in place of amounts (Fiori recisi art. 39: a percentage of
             the retribuzione globale over 26); ``None`` for bands in EUR.
@@ -233,6 +236,7 @@ class CcnlTravelAllowance(BaseModel):
     tfr_base: Literal["none", "whole", "above_exempt"] | None = None
     mission_duration: bool = False
     bands_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
+    bands_by_distance: bool = False
     habitual_discount: Decimal = Field(default=Decimal(0), ge=Decimal(0), le=Decimal(1))
     long_mission_discount: Decimal = Field(
         default=Decimal(0), ge=Decimal(0), le=Decimal(1)

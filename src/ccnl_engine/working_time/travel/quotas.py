@@ -218,6 +218,9 @@ def band_hours(event: TravelAllowanceEvent, rules: CcnlTravelAllowance) -> Decim
     Raises:
         MissingRuleError: When the event does not state them.
     """
+    if rules.bands_by_distance:
+        _require(event, "distance_km", "the kilometres of the trip")
+        return event.distance_km or _ZERO
     hours = event.mission_hours if rules.mission_duration else event.hours_away
     if hours is None and rules.any_hours:
         return _ZERO
