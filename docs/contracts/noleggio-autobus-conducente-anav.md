@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | seniority, una_tantum |
+| **Limits of this contract** | seniority |
 
 3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256, read from the OCR of the page where the PDF is scanned. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:holiday], bands[3:rest_day], bands[4:sunday], bands[5:night_shift].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (guardiano notturno); travel: kind bands applied by hand. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The una tantum of the renewal of 23 May 2025: months, part time, taxation. | corrected | Renewal of 23 May 2025 (scanned, PDF p. 1): 600 euro at C2 by the 100-200 scale, two installments in June 2025 and January 2026, in proportion to the months of effective work from January 2024 to May 2025 and to the part-time hours of the individual contract; outside every institute, the TFR and the Fondo Priamo. |
 
 ## Salary table
 
@@ -115,12 +116,12 @@ percentage: 0.95
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "noleggio-autobus-conducente-anav/una_tantum_effective_work_months · una_tantum · impact yes · open"
-    The two una tantum installments are paid, but the agreement counts months of effective work; the engine counts months of employment, without reducing for months with no effective work. An absence spanning a covered month can overstate the payment.
+!!! note "noleggio-autobus-conducente-anav/una_tantum_effective_work_months · una_tantum · impact yes · resolved"
+    UNA TANTUM 2025: the agreement counts months of effective work and re-proportions part time on the individual contract; the caller states the months lost as Employment.una_tantum_reduced_months (UnaTantum.period_reductions). Unstated, the installment is not paid and the decision is incomplete.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Provide the covered months of effective work for this payment and count only those months when prorating each installment.
+    **Remediation:** Resolved: UnaTantum.period_reductions with Employment.una_tantum_reduced_months (review of 2026-11-28).
 
 !!! warning "noleggio-autobus-conducente-anav/seniority_month_and_promotion · seniority · impact yes · open"
     Art. 47 c. 3 and 5: an increment is paid from the first day of the month in which the biennium is completed when more than 15 days of that month remain, and on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza'. The engine pays from the month after the biennium and prices all the increments at the current level.
@@ -275,13 +276,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `contract_renewal_arrears` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
-
-!!! warning "una_tantum_readings · base_salary · impact unknown · open"
-    The una tantum of a renewal is paid from the CCNL data with readings no text read settles in full: a month of service in the covered period counts with the days of the una tantum (15 when the text is silent), over the months of the period; the absences of a month do not reduce it, though a text may pay the months 'di effettiva prestazione'; a part time is paid in proportion to its hours; a run without the employment period is paid none; the share of the covered months of earlier years is taxed apart as arrears.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Source the counting of the months, the part time and the taxation of each una tantum from its agreement, then resolve this limitation.
 
 !!! warning "sunday_holiday_ccnl_clause · sunday_holiday · impact yes · open"
     L. 260/1949 art. 5 pays the workers with a fixed salary a further daily quota only for the civil holidays (25 April, 1 May, 2 June) falling on a Sunday; the other holidays of art. 2 (1 January, 6 January, Easter Monday, 15 August, 4 October, 1 November, 8 December, 25 and 26 December) give it only by CCNL clause, and the payment of 4 November is a CCNL institute. A run of a month with such a holiday on a Sunday, in a CCNL whose clause is not sourced (work_rules.sunday_holidays), pays the statutory holidays only; a public employment is paid as a private one (art. 5 names the "Stato, enti pubblici e datori privati").

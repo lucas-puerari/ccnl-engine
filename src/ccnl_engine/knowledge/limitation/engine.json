@@ -3292,8 +3292,7 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "legno-arredamento-federlegno",
-        "noleggio-autobus-conducente-anav"
+        "legno-arredamento-federlegno"
       ],
       "applies_when": {
         "trigger": "path"

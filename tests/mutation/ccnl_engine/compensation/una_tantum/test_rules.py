@@ -199,6 +199,7 @@ def _january_2026(hired: date) -> PeriodCalculationRequest:
             weekly_hours=None,
             full_time_weekly_hours=None,
             prior_year=PriorYearTaxFacts(),
+            una_tantum_reduced_months=Decimal(0),
         ),
     )
 

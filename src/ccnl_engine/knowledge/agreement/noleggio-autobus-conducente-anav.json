@@ -89,7 +89,7 @@
       },
       {
         "kind": "simplification",
-        "text": "The two una tantum installments are paid, but the agreement counts months of effective work; the engine counts months of employment, without reducing for months with no effective work. An absence spanning a covered month can overstate the payment.",
+        "text": "UNA TANTUM 2025: the agreement counts months of effective work and re-proportions part time on the individual contract; the caller states the months lost as Employment.una_tantum_reduced_months (UnaTantum.period_reductions). Unstated, the installment is not paid and the decision is incomplete.",
         "capability": "una_tantum",
         "monetary_impact": "yes",
         "limitation": {
@@ -97,7 +97,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Provide the covered months of effective work for this payment and count only those months when prorating each installment."
+          "remediation": "Resolved: UnaTantum.period_reductions with Employment.una_tantum_reduced_months (review of 2026-11-28).",
+          "status": "resolved"
         }
       },
       {
@@ -348,6 +349,28 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-noleggio-autobus-conducente-anav-una-tantum",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum of the renewal of 23 May 2025: months, part time, taxation.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
+            "sha256": "a66db54eb020e05893f2685b5beb4b279fde605e0213ca48b7aa0b9c590cc093"
+          }
+        ],
+        "findings": [
+          "Renewal of 23 May 2025 (scanned, PDF p. 1): 600 euro at C2 by the 100-200 scale, two installments in June 2025 and January 2026, in proportion to the months of effective work from January 2024 to May 2025 and to the part-time hours of the individual contract; outside every institute, the TFR and the Fondo Priamo."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.una_tantum",
+          "coverage.notes"
         ]
       }
     ]
@@ -652,6 +675,87 @@
             "verified_at": "2026-11-09T20:45:48Z",
             "verification_status": "verified",
             "review_id": "2026-11-09-ai-una-tantum-scope"
+          }
+        },
+        "period_reductions": true,
+        "readings": {
+          "months": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "anav-accordo-rinnovo-2025-05-23",
+                "title": "Accordo nazionale di rinnovo del CCNL noleggio autobus con conducente, 23 maggio 2025 (scansione firmata, copia ANAV)",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
+                "sha256": "a66db54eb020e05893f2685b5beb4b279fde605e0213ca48b7aa0b9c590cc093"
+              },
+              "page": "1",
+              "section": "Una tantum",
+              "quote": "verrà rapportata ai mesi di effettiva prestazione (computando come mese intero la frazione superiore ai 15 giorni e non tenendo conto delle frazioni inferiori) svolta nel periodo dall’1° gennaio 2024 al 31 maggio 2025"
+            },
+            "transformation": "Scanned PDF: quote from the OCR of the page image. Months of effective work over the 17 months from 1 January 2024 to 31 May 2025, a fraction over 15 days counting whole: the caller states the months lost to absences without work and to part time as Employment.una_tantum_reduced_months (period_reductions).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-05-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-una-tantum"
+            }
+          },
+          "part_time": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "anav-accordo-rinnovo-2025-05-23",
+                "title": "Accordo nazionale di rinnovo del CCNL noleggio autobus con conducente, 23 maggio 2025 (scansione firmata, copia ANAV)",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
+                "sha256": "a66db54eb020e05893f2685b5beb4b279fde605e0213ca48b7aa0b9c590cc093"
+              },
+              "page": "1",
+              "section": "Una tantum",
+              "quote": "sarà riproporzionata nei casi di lavoro part-time, sulla base dell’orario stabilito nel contratto individuale"
+            },
+            "transformation": "Scanned PDF: quote from the OCR of the page image. In proportion to the hours of the individual contract over the covered period: counted in the reduced months the caller states, not on the hours of the run of each installment.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-05-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-una-tantum"
+            }
+          },
+          "taxation": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "anav-accordo-rinnovo-2025-05-23",
+                "title": "Accordo nazionale di rinnovo del CCNL noleggio autobus con conducente, 23 maggio 2025 (scansione firmata, copia ANAV)",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
+                "sha256": "a66db54eb020e05893f2685b5beb4b279fde605e0213ca48b7aa0b9c590cc093"
+              },
+              "page": "1",
+              "section": "Una tantum",
+              "quote": "non ha alcun effetto essendo comprensiva di ogni incidenza su tutti gli istituti contrattuali e di legge e non rientra nella base di computo del T.F.R e della contribuzione al Fondo Priamo."
+            },
+            "transformation": "Scanned PDF: quote from the OCR of the page image. It covers the months from January 2024 to May 2025 before the new tables: arrears of those months, the share of a year before the payment taxed apart (art. 17 c. 1 lett. b TUIR); outside every institute, the TFR base and the Priamo contribution.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2025-05-23",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-una-tantum"
+            }
           }
         }
       }
@@ -4128,7 +4232,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "32d93c92b8b44bdb21d272e34db6cbe44399df31ccf08ad06e8ca68e742a7e73",
+    "source_hash": "9320fcfd7db38b507812fd2cfb2c537f4df476c11bbd1e2e3c1d443502e465a0",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
