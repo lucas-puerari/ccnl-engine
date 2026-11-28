@@ -88,7 +88,15 @@
               "V"
             ]
           },
-          "remediation": "Pay the first semester of the level V track at the contractual level once the classification allows it."
+          "remediation": "Find a price for the VII level of the apprentices (an agreement or a table of the parties), then model the first half of the destination V track.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+              "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca",
+              "title": "CCNL 12 January 2024, art. 30 (PDF p. 41): the first half of the apprenticeship two levels below the destination; for destination V that is VII, which the 2024 table (stopping at VI) does not price. The engine pays VI for the whole track."
+            }
+          ]
         }
       },
       {
@@ -106,7 +114,15 @@
               "VI"
             ]
           },
-          "remediation": "Confirm the level VI track after the 2024 renewal and model its first semester."
+          "remediation": "Find a price for the VII level of the apprentices, then model the first half of the destination VI track.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+              "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca",
+              "title": "CCNL 12 January 2024, art. 30 (PDF p. 41): the first half of the apprenticeship of destination VI at the VII level, which the 2024 table does not price; the engine pays VI for the whole track."
+            }
+          ]
         }
       },
       {
@@ -173,42 +189,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Art. 83 pays 15% for weekly hours 41-48 and 20% beyond hour 48. Both bands are present; the engine resolves weekly tiers when the event supplies weekly_hours_before. Without that worker fact, the caller must supply the multiplier for each tier.",
-        "capability": "overtime",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "overtime_weekly_hours_not_stated",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Supply OvertimeEvent.weekly_hours_before, or separate the hours and supply each tier's multiplier."
-        },
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "ccnl-cusi-sport-2024",
-              "title": "CCNL Impianti e Attività Sportive 2024–2026 (CUSI)",
-              "kind": "altro",
-              "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
-              "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
-            },
-            "page": "76",
-            "section": "Art. 83 - Maggiorazione lavoro straordinario",
-            "quote": "- 15% per le prestazioni di lavoro dalla 41ª alla 48ª ora settimanale; - 20% per le prestazioni di lavoro eccedenti la 48ª ora settimanale."
-          },
-          "transformation": "Weekly hours before the event select and split the 15% and 20% non-cumulative overtime bands. Without that worker-specific hour count the applicable tier cannot be determined.",
-          "extraction": {
-            "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-09T20:46:09Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-09T20:46:09Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-09-ai-weekly-overtime"
-          }
-        }
+        "kind": "info",
+        "text": "OVERTIME (art. 83): 15% for the weekly hours 41 to 48 and 20% beyond the 48th; both bands are present and the engine splits them from OvertimeEvent.weekly_hours_before, flagging overtime_tier_not_applied when the position is unstated, as for every CCNL with weekly tiers."
       },
       {
         "kind": "info",
@@ -2234,7 +2216,7 @@
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "1fd6efc5e1e5ec09eb90b71cc0e0e374efcdce14bb0868b4dcbd2f9145e80d84",
+    "source_hash": "2d5007506d772d671db27e9691a4921ab887fd65d13dd5932c1110c8037e4a26",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -3141,6 +3123,42 @@
           }
         }
       }
+    },
+    "travel_allowance": {
+      "habitual_discount": "0.10",
+      "long_mission_discount": "0.10",
+      "daily_share": {
+        "rate": "2",
+        "base": "pay",
+        "divisor": "26",
+        "no_overnight_discount": "0.3333333333"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cusi-ccnl-sport-2024-2026",
+            "title": "CCNL per i lavoratori dello sport 2024-2026",
+            "kind": "associazione",
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          },
+          "page": "80",
+          "section": "Art. 97 - Missioni",
+          "quote": "d) una diaria non inferiore al doppio della quota giornaliera della retribuzione di fatto di cui all'art. 117; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo."
+        },
+        "transformation": "As Commercio: twice the daily quota of the retribuzione di fatto (monthly over the divisor 26 of art. 119, PDF p. 89), a third less without an overnight stay, 10% less for a mission over a month or habitual travel. The CCNL states no TFR rule: the event states tfr_base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-impianti-sportivi-sport-residuals"
+        }
+      }
     }
   },
   "verification": {
@@ -3550,6 +3568,30 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-impianti-sportivi-sport-residuals",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The apprenticeship tracks of destinations V and VI and the weekly overtime tiers. The trasferta of art. 97.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          }
+        ],
+        "findings": [
+          "Art. 30 (PDF p. 41) places the first half of the V and VI apprenticeships at a VII level the 2024 table does not price (research of 13 November 2026): both declared unsourced residuals, the engine paying VI.",
+          "Art. 83 weekly tiers: the engine's weekly split with overtime_tier_not_applied, as for Concia (#1936): an info note.",
+          "Art. 97 (PDF p. 80): diaria of twice the daily quota (art. 119: monthly / 26), a third less without an overnight stay, 10% less over a month or habitual travel. The ratei of art. 89 and the tredicesima count 'mesi interi di servizio', without a day threshold: accrual_rule left open."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "work_rules.travel_allowance"
         ]
       }
     ]
