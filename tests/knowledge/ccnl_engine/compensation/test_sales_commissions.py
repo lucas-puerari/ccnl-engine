@@ -35,7 +35,10 @@ _ENGINE = PayrollEngine.bundled()
 
 
 def _run(
-    run: PayrollRun, *events: BonusEvent, average: Decimal | None = None
+    run: PayrollRun,
+    *events: BonusEvent,
+    average: Decimal | None = None,
+    fixed: Decimal | None = None,
 ) -> PeriodResult:
     return _ENGINE.calculate_period(
         PeriodInput(
@@ -47,7 +50,9 @@ def _run(
                 contract_type=Permanent(),
             ),
             employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(events=events, commission_average=average),
+            facts=PeriodFacts(
+                events=events, commission_average=average, commission_fixed_part=fixed
+            ),
         )
     )
 
@@ -62,7 +67,8 @@ def _earning(result: PeriodResult, kind: str) -> Decimal:
 def test_a_commission_is_pay_of_the_period_in_the_tfr_base() -> None:
     """300 of commissions: a commission earning, and more TFR."""
     month = PayrollRun.regular(year=2026, month=3)
-    paid = _run(month, BonusEvent(date(2026, 3, 10), Decimal(300), kind="commission"))
+    sale = BonusEvent(date(2026, 3, 10), Decimal(300), kind="commission")
+    paid = _run(month, sale, fixed=Decimal("1187.00"))
     base = _run(month)
     assert _earning(paid, "commission_earning") == Decimal(300)
     assert _earning(paid, "tfr_accrual_item") > _earning(base, "tfr_accrual_item")
@@ -99,3 +105,15 @@ def test_the_table_meets_the_guarantee_of_art_217(code: str) -> None:
         assert period.value + contingenza.monthly.value_at(
             day
         ) >= period.value * Decimal("1.05")
+
+
+def test_a_fixed_part_below_the_table_is_topped_up_to_105_percent() -> None:
+    """March 2026: 1000 fixed and 30 of commissions, 216.35 up to 1246.35."""
+    month = PayrollRun.regular(year=2026, month=3)
+    sale = BonusEvent(date(2026, 3, 10), Decimal(30), kind="commission")
+    result = _run(month, sale, fixed=Decimal(1000))
+    assert _earning(result, "base_salary_earning") == Decimal(1000)
+    contingenza = Decimal("530.04")
+    assert _earning(result, "fixed_allowance_earning") - contingenza == Decimal(
+        "216.35"
+    )

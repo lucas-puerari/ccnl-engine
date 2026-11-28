@@ -170,6 +170,7 @@ class PeriodInput:
             paid_holiday_days=facts.paid_holiday_days,
             hourly_pay_elements=facts.hourly_pay_elements,
             commission_average=facts.commission_average,
+            commission_fixed_part=facts.commission_fixed_part,
             full_time_weekly_hours=employment.full_time_weekly_hours,
             full_time_week_days=employment.full_time_week_days,
             rota=employment.rota,

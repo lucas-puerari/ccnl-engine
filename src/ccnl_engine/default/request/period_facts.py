@@ -28,6 +28,14 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "MissingRequiredFactError without it; zero confirms a fixed-only "
         "worker; other levels and runs do not read it",
     ),
+    "PeriodFacts.commission_fixed_part": requires_fact(
+        "base_salary",
+        "facts.commission_fixed_part",
+        _PERIOD_REPORTED,
+        "a month with commissions of a CCNL with a commission minimum (Commercio "
+        "art. 217) raises MissingRequiredFactError without it; other CCNLs "
+        "reject it",
+    ),
     "PeriodFacts.hourly_pay_elements": requires_fact(
         "leave",
         "facts.hourly_pay_elements",

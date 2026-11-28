@@ -2363,7 +2363,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "e1d1cdb968f65dfd867a02e6b9fba1df15d7f6e45bcd9108589077344f9c197d",
+    "source_hash": "1a35999124abe666badf9f9a229e3e5f06f0c86dd64c8dd88c9193a4250fed5b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2709,6 +2709,47 @@
               "review_id": "2026-11-28-ai-gas-acqua-utilitalia-time-supplements"
             }
           }
+        },
+        {
+          "code": "GA_NOTTURNO_ORDINARIO",
+          "description": "Lavoro ordinario notturno dalle 22 alle 6, personale non a turni",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-gas-acqua-2023",
+                "title": "CCNL Gas-Acqua 30 settembre 2022 (edizione 2023)",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2024/06/CCNL-GAS-ACQUA-2023-WEB.pdf",
+                "sha256": "39d5127aa6c8f888cc245925eb91373619d18e7d9ec6d1b94992eb9a040d0d1c"
+              },
+              "page": "102-103",
+              "section": "Art. 26 c. 4 - Lavoro notturno",
+              "quote": "Le ore di lavoro ordinario notturno (dalle ore 22 alle ore 6) prestate dal lavoratore non addetto a turni, nei limiti del normale orario giornaliero della sua prestazione di lavoro vengono compensate con la maggiorazione del 25% calcolata sulla quota oraria della retribuzione mensile individuale."
+            },
+            "transformation": "Ordinary hours within the normal daily schedule, already in the monthly pay: only the 25% premium, on the hourly quota of the individual monthly pay (art. 35: divisor 167). Art. 26 unchanged by the renewal of 8 May 2025.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-gas-acqua-utilitalia-night"
+            }
+          }
         }
       ]
     },
@@ -3051,6 +3092,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-gas-acqua-utilitalia-night",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Ordinary night work of the staff not on shifts (art. 26 c. 4).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.smatorino.it/wp-content/uploads/2024/06/CCNL-GAS-ACQUA-2023-WEB.pdf",
+            "sha256": "39d5127aa6c8f888cc245925eb91373619d18e7d9ec6d1b94992eb9a040d0d1c"
+          }
+        ],
+        "findings": [
+          "Art. 26 c. 4 (PDF pp. 102-103): 25% on the hourly quota of the individual monthly pay for the ordinary night hours, 22 to 6, of the staff not on shifts; the renewal of 8 May 2025 marks art. 26 'invariato'.",
+          "Not changed here: the holiday band of 31% is the shift compensation of art. 25; the staff not on shifts has 35% on holiday (art. 26, lavoro festivo c. 1), and the bands carry no shift column for holiday work."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements"
         ]
       }
     ]

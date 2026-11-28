@@ -173,6 +173,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/knowledge/ccnl_engine/compensation/test_sales_commissions.py "
         "shows it"
     ),
+    "PeriodFacts.commission_fixed_part": (
+        "a month with commissions of Commercio raises MissingRequiredFactError "
+        "without it: no result to compare; "
+        "tests/mutation/ccnl_engine/variable_pay/commission/test_guarantee.py "
+        "shows it"
+    ),
     "PeriodFacts.contributable_hours": (
         "a domestic CCNL raises MissingRequiredFactError without it: the "
         "default yields no result to compare; other CCNLs do not read it"
