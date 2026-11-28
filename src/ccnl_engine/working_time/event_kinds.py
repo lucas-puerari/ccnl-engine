@@ -82,6 +82,10 @@ class HolidayWorkKind(StrEnum):
             compensatory rest day (row i, shift column).
         SATURDAY_SIXTH_DAY: Ordinary hours worked on Saturday or the sixth
             day of the week (Alimentari art. 31).
+        NIGHT_SUNDAY: Ordinary hours worked on a Sunday at night, where the
+            CCNL pays them at a rate of its own (Vigilanza ASSIV, servizi
+            fiduciari, art. 11: lavoro domenicale notturno); the Sunday
+            hours before 22:00 are ``SUNDAY``.
     """
 
     HOLIDAY = "holiday"
@@ -93,6 +97,7 @@ class HolidayWorkKind(StrEnum):
     NIGHT_HOLIDAY_SHIFT = "night_holiday_shift"
     NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST = "night_holiday_shift_compensatory_rest"
     SATURDAY_SIXTH_DAY = "saturday_sixth_day"
+    NIGHT_SUNDAY = "night_sunday"
 
 
 class ShiftKind(StrEnum):

@@ -90,6 +90,7 @@ class SupplementWork(StrEnum):
         NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST: The same with a compensatory
             rest.
         SATURDAY_SIXTH_DAY: Ordinary hours worked on Saturday or the sixth day.
+        NIGHT_SUNDAY: Ordinary hours worked on a Sunday at night.
         DAY_SHIFT: Hours of a rotating day shift.
         NIGHT_SHIFT: Hours of a rotating night shift.
     """
@@ -105,6 +106,7 @@ class SupplementWork(StrEnum):
     NIGHT_HOLIDAY_SHIFT = "night_holiday_shift"
     NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST = "night_holiday_shift_compensatory_rest"
     SATURDAY_SIXTH_DAY = "saturday_sixth_day"
+    NIGHT_SUNDAY = "night_sunday"
     DAY_SHIFT = "day_shift"
     NIGHT_SHIFT = "night_shift"
 
