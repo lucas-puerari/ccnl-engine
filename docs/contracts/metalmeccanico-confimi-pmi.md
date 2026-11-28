@@ -30,7 +30,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | overtime, sickness |
+| **Limits of this contract** | sickness |
 
 3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -40,7 +40,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 28 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 35 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-28 |
-| **Last review** | 2026-11-15 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -61,6 +61,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | gpt-6-sol (ai) | Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value. | confirmed | 24 values read identically by both readings and equal to the file. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the source. | corrected | Replaced the flat 60%/75% rates with the treatment chain of art. 48: 100% then 80% by seniority, comporto breve over three years, 61-day restart, short-absence cuts and the hospital top-up. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night_early], bands[1:night].<br>Left out: bands[2:night_shift]: quote quote_not_in_file; travel: kind quotas applied by hand; none.shift_work: skipped. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Travel allowance of art. 7 and the shift column of art. 27: night shift and night holiday bands. | corrected | Art. 7 (CCNL 2021, PDF pp. 62-63): 45,16 / 12,37 / 20,43 from 1 June 2021; agreement of 14 June 2024 (p. 3): 46,47 / 13,28 / 24,15; agreement of 28 October 2025 (scanned, p. 2): 52,00 / 13,89 / 25,26 from 1 June 2026.<br>The allowance is out of every institute (p. 62): tfr_base none. The ipotesi of 6 August 2026 announces IPCA-NEI updates of the allowance, not yet amounts.<br>Art. 27 (CCNL 2021, PDF p. 135): the column a turni pays the ordinary night 25% before and after 22 (night_shift); notturno e festivo 60% / 55% a turni, with riposo compensativo 35% / 30% a turni.<br>Art. 27 overtime, column a turni: night 40% for the first two hours and 45% after, holiday night beyond 8 hours 65% (PDF pp. 135-136); the existing night and holiday-night overtime bands now apply to the workers not on shifts. |
 
 ## Salary table
 
@@ -101,12 +102,12 @@ Latest effective values per level (monthly gross, EUR).
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "metalmeccanico-confimi-pmi/overtime_shift_column · overtime · impact unknown · open"
-    WORK RULES (Art. 27, CCNL 2016 p. 104, unchanged by the renewals of 2021 and 2025): overtime 20% by day, 50% at night, 55% on a holiday and 75% on a holiday night beyond 8 hours, holiday work 55% and 10% with a compensatory rest day, for the workers not on shifts. Not modelled: the shift column (night overtime 40% for the first two hours and 45% after, holiday night 55% and 65%), the overtime with a compensatory rest day (35%, 55%), and the ordinary night work (25% to 22 o'clock, 35% after for the workers not on shifts).
+!!! note "metalmeccanico-confimi-pmi/overtime_shift_column · overtime · impact unknown · resolved"
+    WORK RULES (Art. 27, CCNL 2021 PDF pp. 135-136): overtime 20% by day, night 50% (shift workers 40% for the first two hours and 45% after), holiday 55%, holiday night beyond 8 hours 75% (shift workers 65%); OvertimeEvent.in_periodic_shift chooses the column. Ordinary night 25% until 22 and 35% after (shift workers 25%), holiday 55% and 10% with a compensatory rest day, night holiday 60% / 55% on shifts, 35% / 30% with a compensatory rest day. The overtime with a compensatory rest day (letters f and m: 35%, 55% / 50% on shifts) has no work kind of its own: the caller states it as OvertimeEvent.multiplier.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add a shift fact to the overtime event and the shift column of Art. 27, the compensatory-rest overtime and the ordinary night hours by the hour.
+    **Remediation:** Resolved: the shift column as overtime bands with shift_workers and the night shift supplements (review of 2026-11-28); the compensatory-rest overtime by OvertimeEvent.multiplier.
 
 !!! warning "metalmeccanico-confimi-pmi/comporto_prolungato · sickness · impact yes · open"
     COMPORTO PROLUNGATO (art. 48): 274/411/548 days by seniority after one long continuous illness, two illnesses of 91 days or more, or an illness of 91 days or more running at the end of the comporto breve; the engine ends the comporto at the breve limit.
