@@ -68,26 +68,33 @@ class TravelTerms:
         return self.monthly_pay - sum(left_out, _ZERO)
 
     def resolved(self, day: date) -> CcnlTravelAllowance | None:
-        """Return the CCNL allowance of the employer's section.
+        """Return the CCNL allowance of the employer's section and the category.
 
         Returns:
             The legacy-section allowance for an employer of that section,
-            else :attr:`rules`.
+            else :attr:`rules`; then the allowance of the worker's category
+            when the CCNL sets one apart.
 
         Raises:
             MissingRuleError: When the CCNL has a legacy-section allowance
-                and whether the employer belongs to it is unknown.
+                and whether the employer belongs to it is unknown, or
+                allowances by category and the worker's is unknown.
         """
         rules = self.rules
-        if rules is None or rules.legacy_section is None:
+        if rules is not None and rules.legacy_section is not None:
+            if self.legacy is None:
+                msg = (
+                    "the CCNL pays the trasferta of its legacy section apart: "
+                    "state EmployerProfile.legacy_section_applicable"
+                )
+                raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+            rules = rules.legacy_section if self.legacy else rules
+        if rules is None or not rules.by_category:
             return rules
-        if self.legacy is None:
-            msg = (
-                "the CCNL pays the trasferta of its legacy section apart: state "
-                "EmployerProfile.legacy_section_applicable"
-            )
+        if self.category is None:
+            msg = "the CCNL pays the trasferta by category: state the category"
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
-        return rules.legacy_section if self.legacy else rules
+        return rules.by_category.get(self.category, rules)
 
     def in_subsector(self, rules: CcnlTravelAllowance, day: date) -> bool:
         """Return whether the employer's sub-sector has the CCNL allowance.

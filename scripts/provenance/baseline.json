@@ -7,10 +7,6 @@
       "accrual_rule": "missing",
       "seniority_increments": "assumed"
     },
-    "agreement/ceramica-industria-confindustria.json": {
-      "accrual_rule": "missing",
-      "additional_months[2024-09-01]": "assumed"
-    },
     "agreement/ceramica-sanitaria-stoviglieria-confindustria.json": {
       "accrual_rule": "missing"
     },

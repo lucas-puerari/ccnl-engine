@@ -214,6 +214,8 @@ class CcnlTravelAllowance(BaseModel):
         legacy_section: The allowance of an employer of the legacy section
             (``EmployerProfile.legacy_section_applicable``) in place of this
             one (Logistica art. 79); ``None`` without one.
+        by_category: The allowance of a worker category in place of this
+            one (Ceramica art. 42: operai and impiegati apart).
         outside_municipality_only: Whether only a trasferta outside the
             comune of the place of work is paid the allowance (Quadri e
             impiegati agricoli art. 38: "in caso di trasferta al di fuori
@@ -251,6 +253,7 @@ class CcnlTravelAllowance(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     roles: tuple[str, ...] = ()
     legacy_section: CcnlTravelAllowance | None = None
+    by_category: dict[WorkerCategory, CcnlTravelAllowance] = Field(default_factory=dict)
     outside_municipality_only: bool = False
     mission_days_from: int | None = Field(default=None, ge=2)
     subsectors: tuple[str, ...] = ()
