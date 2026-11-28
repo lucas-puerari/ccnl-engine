@@ -80,12 +80,13 @@
       },
       {
         "kind": "simplification",
-        "text": "INPS: reuses 2026-industria.json. Gas and water utilities (aziende private del settore gas-acqua) are classified under 'attività industriali' for INPS contribution purposes. Employer associations Utilitalia and Proxigas are Confindustria-aligned. SIMPLIFICATION: exact INPS circular for this sector not verified; 2026-industria.json rates used as proxy.",
+        "text": "INPS: employer rates of contribution/2026/industria.json. INPS classifies an employer by its activity, the production and distribution of gas and water in the industria sector (L. 88/1989 art. 49 c. 1 lett. a), whatever the CCNL or a municipal origin; the CIGO covers the firms producing and distributing energy, water and gas (D.Lgs. 148/2015 art. 10 c. 1 lett. a), and the CIGS those above 15 employees (art. 20). Outside this file: the industrial firms of public bodies with wholly public capital (art. 10 lett. l), whose position the caller checks.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "industria_rates_proxy",
-          "remediation": "Verify the INPS rates of the gas-water sector against the annual INPS circular."
+          "remediation": "Resolved on 2026-11-28: L. 88/1989 art. 49 (normattiva, sha256 085dc633f326ca01dd65909aef9dbfab34cbb63b14174ee747e2e083993746ea) and D.Lgs. 148/2015 art. 10 (sha256 d3e317cebf7dc4fa8a683b3b1182ca0dc9616d546e518e1991744be89a668f1b): the industria rates apply.",
+          "status": "resolved"
         }
       },
       {
@@ -2363,7 +2364,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "1a35999124abe666badf9f9a229e3e5f06f0c86dd64c8dd88c9193a4250fed5b",
+    "source_hash": "6d8ed628256c7024f82b15ca595547837ddc66175cfd8826658484cd38ab7139",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2883,6 +2884,60 @@
           "note": "Scanned PDF: the quote is read from the OCR of the page."
         }
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "11-04"
+      ],
+      "on_rest_day": true,
+      "fourth_november_on_sunday": true,
+      "week_days_divisors": [
+        {
+          "days": 5,
+          "divisor": "21.9737"
+        },
+        {
+          "days": 6,
+          "divisor": "26.3684"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-gas-acqua-2023",
+            "title": "CCNL Gas-Acqua 30 settembre 2022 (edizione 2023)",
+            "kind": "associazione",
+            "url": "https://www.smatorino.it/wp-content/uploads/2024/06/CCNL-GAS-ACQUA-2023-WEB.pdf",
+            "sha256": "39d5127aa6c8f888cc245925eb91373619d18e7d9ec6d1b94992eb9a040d0d1c"
+          },
+          "page": "108",
+          "section": "Art. 29 c. 4-5",
+          "quote": "Qualora uno dei giorni festivi sopra indicati cada di domenica (o nel giorno di riposo settimanale fissato) al lavoratore sarà dovuto, in aggiunta al normale trattamento economico, una quota giornaliera di retribuzione globale."
+        },
+        "transformation": "The holidays of art. 29 c. 1 (the patron saint, local, left out) falling on a Sunday or on the fixed weekly rest day are paid a daily quota of the retribuzione globale; 4 November is paid the same amount (c. 5). The daily quota of art. 35 c. 5 (PDF p. 117) is the monthly pay over 167 times the weekly hours over the working days of the week: with the 38 weekly hours from 1 January 2026 (renewal of 8 May 2025), 167 x 5 / 38 = 21.9737 on a five-day week and 167 x 6 / 38 = 26.3684 on a six-day week. A run of 2025 (38.5 hours) is paid on the 2026 divisor.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-gas-acqua-utilitalia-inps-sector"
+        }
+      }
     }
   },
   "verification": {
@@ -3114,6 +3169,37 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-gas-acqua-utilitalia-inps-sector",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of the gas and water firms, and the holidays falling on a Sunday.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1989-03-09;88~art49",
+            "sha256": "085dc633f326ca01dd65909aef9dbfab34cbb63b14174ee747e2e083993746ea"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art10",
+            "sha256": "d3e317cebf7dc4fa8a683b3b1182ca0dc9616d546e518e1991744be89a668f1b"
+          },
+          {
+            "url": "https://www.smatorino.it/wp-content/uploads/2024/06/CCNL-GAS-ACQUA-2023-WEB.pdf",
+            "sha256": "39d5127aa6c8f888cc245925eb91373619d18e7d9ec6d1b94992eb9a040d0d1c"
+          }
+        ],
+        "findings": [
+          "L. 88/1989 art. 49 c. 1 lett. a: the industria sector by activity; D.Lgs. 148/2015 art. 10 c. 1 lett. a names the production and distribution of energy, water and gas for the CIGO: the industria rates are the law's, not a proxy. The firms of public bodies with wholly public capital (art. 10 lett. l) are outside.",
+          "Art. 29 c. 4-5 (PDF p. 108) and art. 35 c. 5 (p. 117): a daily quota of the retribuzione globale for a holiday on a Sunday or the fixed rest day, the same for 4 November; daily quota = monthly / 167 x weekly hours / working days."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "work_rules.sunday_holidays"
         ]
       }
     ]
