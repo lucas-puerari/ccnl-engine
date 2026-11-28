@@ -4130,7 +4130,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "543e5257bf83940a314235fa1e170ef0448cba8b5020417bd05e2001e094df12",
+    "source_hash": "69a6b9520c545871ca0b11e3d3a4a94e29562e4ef5c8163a05914f5336dc27c7",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -4355,6 +4355,78 @@
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 9b93ef29503bb26488f68cfeaa5959552022692f9906703398a87d05244010c5; https://a, sha256 6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154)."
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26"
+      ],
+      "ex_november_fourth": {
+        "month": 8,
+        "hours": "8",
+        "hourly_divisor": "173",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2014",
+              "title": "CCNL ceramica sanitaria e stoviglieria, testo definitivo 2014",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+              "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+            },
+            "page": "102",
+            "section": "Riposi e ex festività",
+            "quote": "Inoltre, a partire dall'anno 2003, in occasione del pagamento della retribuzione del mese di agosto a fronte della ex festività del 4 novembre e in sostituzione del trattamento per detta festività previsto dal precitato Accordo interconfederale verrà erogato un trattamento aggiuntivo pari a 8/173 (otto centosettantatreesimi) della retribuzione di fatto."
+          },
+          "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. 8/173 of the retribuzione di fatto with the August pay, in place of the treatment of 4 November.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2014-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-sunday-holidays"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-2014",
+            "title": "CCNL ceramica sanitaria e stoviglieria, testo definitivo 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          "page": "102",
+          "section": "cap. VII, art. 34",
+          "quote": "Qualora una festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore una giornata di retribuzione di fatto calcolata secondo le norme di cui alla legge 31 marzo 1954, n. 90."
+        },
+        "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. The holidays of letters b) and c) falling on a Sunday are paid a day of retribuzione di fatto (L. 90/1954); the divisor is the CCNL absence divisor. Left out: the patron saint, whose date is local (no code of the national calendar), and the turnisti of the semicontinuous night shift, who take rest days instead.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2014-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-sunday-holidays"
+        }
+      }
     }
   },
   "verification": {
@@ -4421,6 +4493,28 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-sunday-holidays",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The holidays falling on a Sunday and the ex festività of 4 November.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          }
+        ],
+        "findings": [
+          "PDF p. 102 (scanned, OCR): a holiday of letters b) and c) on a Sunday is paid a day of retribuzione di fatto; 4 November is paid 8/173 with the August pay.",
+          "The patron saint and the turnisti of the semicontinuous night shift (rest days in place of the pay) are not modelled."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]
