@@ -77,7 +77,7 @@
       },
       {
         "kind": "simplification",
-        "text": "The cached collective agreement, Art. 182 (PDF p. 160), abolishes the seniority prize from 31 May 1986 but preserves rights of workers then in service. Annex 9 (PDF p. 316) prints hotel-sector awards of 1, 1.5, 2 and 3 monthly pays after 10, 15, 20 and 30 continuous years, plus further accrued fractions on departure after year 10. A continuously employed 2026 worker in the grandfathered cohort has at least 40 years of service: the 30-year milestone has already passed, but settlement or accrued rights cannot be ruled out. Continued force in the current renewal, historical settlement, and the basis and treatment of departure fractions are not established here. An annual loyalty award would incorrectly recur and cover new hires.",
+        "text": "PREMIO DI ANZIANITÀ of the hotels (Titolo X): art. 182 (PDF p. 160) abolishes the prize from 31 May 1986 and keeps it for the workers then in service; Allegato 9 (PDF p. 316) pays 1, 1.5, 2 and 3 monthly pays (the pay of art. 109) after 10, 15, 20 and 30 years of continuous service and, on a termination after the tenth year, \"i ratei ulteriori maturati in frazione di anni\". The renewal of 21 December 2024 leaves art. 182 and Allegato 9 untouched and keeps the agreement in force to 31 December 2027 (art. 152, PDF p. 37 of the renewal, scanned: \"L’articolo 152 del CCNL Industria Turistica 14 novembre 2016 è sostituito dal seguente: “Il presente CCNL decorre dal 1° gennaio 2025 e, fatte salve le specifiche decorrenze espressamente previste per i singoli istituti, avrà termine il 31 dicembre 2027\"; the quote is read from the OCR of the page). Every milestone of the protected cohort fell on or before 31 May 2016 (30 years from 31 May 1986 at the latest): no award falls due in the window of the engine. What can still arise is (a) an award of an earlier year left unpaid, a fact of the payroll history (ArrearsEvent, with the reference period of the year it fell due), and (b) the ratei on a termination, a sum paid once because of the termination (art. 17 c. 1 lett. a TUIR, taxed at the TFR rate of art. 19 c. 2). The text does not settle whether ratei accrue after the 30th year. The engine has no input for a caller-stated one-off termination sum taxed apart with its INPS and TFR treatment: IndividualElement recurs every month, BonusEvent takes the ordinary IRPEF and ArrearsEvent the art. 17 c. 1 lett. b TUIR.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -85,7 +85,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Confirm continued force in the current renewal and determine whether a worker in service on 31 May 1986 has unpaid awards or departure fractions; source settlement history and the Art. 109 pay basis before modelling one-off entitlements. Do not pay new hires or recur milestones annually."
+          "remediation": "Add an input for a caller-stated one-off sum paid on termination (art. 17 c. 1 lett. a TUIR, at the TFR rate of art. 19 c. 2), in the INPS base and with its TFR treatment stated, for the Allegato 9 ratei the employer reckons from the worker's history (hired by 31 May 1986, hotel comparto). Do not pay new hires or recur the milestones."
         },
         "provenance": {
           "status": "verified",
@@ -101,17 +101,21 @@
             "section": "Art. 182 - Premio di anzianità; Allegato 9 - Premio di anzianità aziende alberghiere",
             "quote": "Vengono fatti salvi i diritti acquisiti da lavoratori in servizio al 31 maggio 1986 per i quali l’istituto continua a produrre i suoi effetti (vedi Allegato 9)."
           },
-          "transformation": "In 2026 the protected continuously employed cohort exceeds 30 years; past awards and departure fractions may still require individual settlement, but this text does not establish continued force in the current renewal.",
+          "transformation": "Hotels only, workers in service on 31 May 1986; every milestone fell by 31 May 2016. Allegato 9 (PDF p. 316): \"Dopo il decimo anno di anzianità, in caso di risoluzione del rapporto di lavoro, il dipen- dente avrà diritto ai ratei ulteriori maturati in frazione di anni.\" The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "verified_by": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-10T00:20:26Z",
-            "verified_at": "2026-11-10T00:20:26Z",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "verified_at": "2026-11-28T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-10-ai-legacy-awards"
+            "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "COMPARTI (artt. 81, 83, 86 of the parte generale hand the night and holiday rates to each special part): state EmployerProfile.subsector. strutture_alberghiere (Titolo X) and porti_turistici (Titolo XIII, which takes the hotel rules): night 24-6 25%, 12% for the role qualifica_notturna (Employment.roles must be stated), festività 20% (artt. 174, 176); imprese_viaggi_turismo (Titolo XI): festività 40% (art. 194), no ordinary night rate, and the only comparto with a trasferta allowance (art. 196); stabilimenti_balneari (Titolo XIV): festività 20% (art. 237), no ordinary night rate; pubblici_esercizi (Titolo XVI): night 25% and festività 20% for the staff paid a fixed pay (artt. 263, 265), the staff paid by the service percentage is not modelled; aria_aperta (Titolo XVII): night 25%, festività 20% (artt. 337, 339). The parchi (Titolo XII) set no night or holiday rate, and the aziende di intrattenimento (Titolo XV, PDF p. 212) count the hours from 20 to 6 as normal hours paid inside their table: no band, so the caller states the amount; so does a run that states no sub-sector. The Sunday allowance of art. 85 (10% of the hourly paga base nazionale conglobata) is of every comparto. Shift work: no allowance in the CCNL."
       }
     ]
   },
@@ -245,6 +249,38 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.parental_hourly"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-industria-turistica-federturismo-close",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 85, 106, 116-117, 174, 176, 182, 194, 196, 237, 263, 265, 337, 339, the porti catch-all and Allegato 9 of the testo definitivo of 14 November 2016 (text layer) by sha256; the renewal of 21 December 2024 (scanned, OCR) for what it amends.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          },
+          {
+            "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+            "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696"
+          }
+        ],
+        "findings": [
+          "Added the night and holiday supplement bands of each comparto by EmployerProfile.subsector, the Sunday allowance of art. 85 and the trasferta of the imprese di viaggi (art. 196, habitual travel 10% in every case).",
+          "Shift work: the CCNL organises shifts and pays no allowance (none_in_ccnl).",
+          "additional_months 14 sourced on artt. 116-117; the renewal replaces only their last comma.",
+          "Premio di anzianità (art. 182, Allegato 9): still in force for the cohort in service on 31 May 1986; left open for the input of a one-off termination sum."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.additional_months",
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "work_rules.capability_basis",
+          "coverage.notes"
         ]
       }
     ]
@@ -1729,9 +1765,30 @@
           "valid_until": null,
           "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "123",
+              "section": "Art. 116 - Tredicesima mensilità; Art. 117 - Quattordicesima mensilità",
+              "quote": "in occasione delle ricorrenze natalizie a tutto il personale verrà corrisposta una gratifica pari ad una mensilità di retribuzione in atto [...] a tutto il personale sarà corrisposta una mensilità della retribuzione in atto al 30 giugno di ciascun anno"
+            },
+            "transformation": "Fourteen monthly payments: the tredicesima of art. 116 and the quattordicesima of art. 117. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, PDF p. 26) replaces only their last comma, on the maternity, paternity and parental leave periods: \"Articolo 116 - TREDICESIMA MENSILITÀ L’ultimo comma è sostituito come segue:\". Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
           }
         }
       ]
@@ -1976,7 +2033,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "172f2e8b7930e1d4bae1a8bd1f6df46415c995e27ff21ff2ace272a0e95d803b",
+    "source_hash": "37710f0e2760d66e76e1892e431c3dc3da757644868236e8d8db0b5c2c8a9a2a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2155,7 +2212,450 @@
           "review_id": "2026-11-15-ai-industria-turistica-federturismo-time-supplements"
         }
       },
-      "supplement_bands": []
+      "supplement_bands": [
+        {
+          "code": "FT_NOTTURNO_ALBERGHI",
+          "description": "Lavoro ordinario notturno dalle 24 alle 6, strutture alberghiere e portuali (art. 174 c. 1)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "subsectors": [
+            "strutture_alberghiere",
+            "porti_turistici"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "158",
+              "section": "Art. 174 c. 1 - Lavoro notturno (Titolo X, strutture alberghiere)",
+              "quote": "Le ore di lavoro notturno svolto dalle ore ventiquattro alle ore sei verranno retribuite con la retribuzione oraria maggiorata del 25 per cento, fatte salve le condizioni di miglior favore."
+            },
+            "transformation": "Ordinary night hours from 24:00 to 6:00 of the hotel comparto: 25% of the hourly pay of art. 109 (the monthly pay over 172), the maggiorazione only: the hours are inside the monthly pay. The substitute of a worker with qualifica notturna takes the same 25% (c. 3). The strutture portuali per la nautica da diporto (Titolo XIII) set no night or holiday rate and take those of the hotels: dichiarazione a verbale, PDF p. 193, \"e) che per tutto quanto non espressamente stabilito dal presente capo, si applicano le disposizioni previste per le strutture Alberghiere;\" The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_NOTTURNO_QUALIFICA",
+          "description": "Lavoro notturno del personale con qualifica notturna, strutture alberghiere (art. 174 c. 2)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.12"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "qualifica_notturna",
+          "subsectors": [
+            "strutture_alberghiere",
+            "porti_turistici"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "158",
+              "section": "Art. 174 c. 2 - Lavoro notturno (Titolo X, strutture alberghiere)",
+              "quote": "A decorrere dal 1° giugno 1990, al personale con qualifica notturna la maggiorazione di cui sopra compete nella misura del 12 per cento in quanto della specificità delle loro presta- zioni si è già tenuto conto ai fini dell’inquadramento e dei relativi livelli retributivi."
+            },
+            "transformation": "Reserved to the role qualifica_notturna of Employment.roles: 12% in place of 25%, from 1 June 1990. The strutture portuali per la nautica da diporto (Titolo XIII) set no night or holiday rate and take those of the hotels: dichiarazione a verbale, PDF p. 193, \"e) che per tutto quanto non espressamente stabilito dal presente capo, si applicano le disposizioni previste per le strutture Alberghiere;\" The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "1990-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_NOTTURNO_PUBBLICI_ESERCIZI",
+          "description": "Lavoro ordinario notturno dalle 24 alle 6, pubblici esercizi (art. 263)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "subsectors": [
+            "pubblici_esercizi"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "225",
+              "section": "Art. 263 - Lavoro notturno (Titolo XVI, pubblici esercizi)",
+              "quote": "Le ore di lavoro notturno svolto dalle ore ventiquattro alle ore sei verranno retribuite con la retribuzione oraria maggiorata del venticinque per cento, fatte salve le condizioni di miglior favore."
+            },
+            "transformation": "Ordinary night hours from 24:00 to 6:00 of the pubblici esercizi: 25% of the hourly pay of art. 109, the maggiorazione only. The tavoleggianti of the locali notturni paid by the service percentage have the night inside it (art. 293); that pay is not modelled. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_NOTTURNO_ARIA_APERTA",
+          "description": "Lavoro ordinario notturno dalle 24 alle 6, aziende turistiche all’aria aperta (art. 337)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "subsectors": [
+            "aria_aperta"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "254",
+              "section": "Art. 337 - Lavoro notturno (Titolo XVII, aziende turistiche all’aria aperta)",
+              "quote": "Le ore di lavoro notturno svolto dalle ore ventiquattro alle ore sei verranno retribuite con la retribuzione oraria maggiorata del venticinque per cento."
+            },
+            "transformation": "Ordinary night hours from 24:00 to 6:00 of the campsites and holiday villages: 25% of the hourly pay of art. 109, the maggiorazione only. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_FESTIVO_ALBERGHI",
+          "description": "Ore lavorate nelle festività dell’art. 86, strutture alberghiere e portuali (art. 176)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "subsectors": [
+            "strutture_alberghiere",
+            "porti_turistici"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "159",
+              "section": "Art. 176 - Retribuzione delle festività (Titolo X, strutture alberghiere)",
+              "quote": "Al personale che presta la propria opera nelle festività di cui all’articolo 86 è dovuta, oltre alla normale retribuzione giornaliera, la retribuzione per le ore di servizio effettiva- mente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
+            },
+            "transformation": "The hours worked on a festività of art. 86 are paid on top of the monthly pay with 20% more: the engine posts the 20% of the hourly pay of art. 109. The strutture portuali per la nautica da diporto (Titolo XIII) set no night or holiday rate and take those of the hotels: dichiarazione a verbale, PDF p. 193, \"e) che per tutto quanto non espressamente stabilito dal presente capo, si applicano le disposizioni previste per le strutture Alberghiere;\" The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_FESTIVO_VIAGGI",
+          "description": "Ore lavorate nelle festività dell’art. 86, imprese di viaggi e turismo e congressi (art. 194)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "subsectors": [
+            "imprese_viaggi_turismo"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "173",
+              "section": "Art. 194 - Festività (Titolo XI, imprese di viaggi e turismo e congressi)",
+              "quote": "Al personale che presta la propria opera nella festività di cui all’articolo 86, è dovuta oltre alla normale retribuzione, anche quella per le ore di servizio effettivamente prestate, con la maggiorazione del quaranta per cento per lavoro festivo."
+            },
+            "transformation": "The hours worked on a festività of art. 86 are paid on top of the monthly pay with 40% more: the engine posts the 40% of the hourly pay of art. 109. The imprese di viaggi set no ordinary night rate (art. 193 prices only the night overtime). The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_FESTIVO_BALNEARI",
+          "description": "Ore lavorate nelle festività dell’art. 86, stabilimenti balneari (art. 237)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "subsectors": [
+            "stabilimenti_balneari"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "201",
+              "section": "Art. 237 - Festività (Titolo XIV, stabilimenti balneari)",
+              "quote": "Al personale che presta la propria opera nelle festività di cui all’articolo 86, è dovuta oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
+            },
+            "transformation": "The hours worked on a festività of art. 86 are paid on top of the monthly pay with 20% more: the engine posts the 20% of the hourly pay of art. 109. The stabilimenti balneari set no ordinary night rate. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_FESTIVO_PUBBLICI_ESERCIZI",
+          "description": "Ore lavorate nelle festività dell’art. 86, pubblici esercizi, personale a retribuzione fissa (art. 265 c. 1)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "subsectors": [
+            "pubblici_esercizi"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "225",
+              "section": "Art. 265 c. 1 - Festività (Titolo XVI, pubblici esercizi)",
+              "quote": "Al personale retribuito in misura fissa che presta la propria opera nelle festività di cui all’articolo 86 è dovuta oltre alla normale retribuzione quella per le ore di servizio effetti- vamente prestate con la maggiorazione del venti per cento."
+            },
+            "transformation": "The hours worked on a festività of art. 86 by the staff paid a fixed pay are paid on top of the monthly pay with 20% more: the engine posts the 20% of the hourly pay of art. 109. The staff paid by the service percentage (cc. 2-3, art. 285) is not modelled. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_FESTIVO_ARIA_APERTA",
+          "description": "Ore lavorate nelle festività dell’art. 86, aziende turistiche all’aria aperta (art. 339)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "subsectors": [
+            "aria_aperta"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "255",
+              "section": "Art. 339 - Festività (Titolo XVII, aziende turistiche all’aria aperta)",
+              "quote": "Al personale che presta la propria opera nelle festività di cui all’articolo 86 è dovuta, oltre la normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento del lavoro festivo."
+            },
+            "transformation": "The hours worked on a festività of art. 86 are paid on top of the monthly pay with 20% more: the engine posts the 20% of the hourly pay of art. 109. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2016-11-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        },
+        {
+          "code": "FT_DOMENICA",
+          "description": "Ore ordinarie di domenica con riposo settimanale in altro giorno (art. 85 c. 1)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2016-11-14",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "base": "minimo_tabellare",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+                "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+                "kind": "associazione",
+                "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+                "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+              },
+              "page": "103-104",
+              "section": "Art. 85 c. 1 - Lavoro domenicale (parte generale)",
+              "quote": "A partire dal 1° gennaio 1991, ai lavoratori che, ai sensi della legge 22 febbraio 1934, n. 370, godano del riposo settimanale in giornata diversa dalla domenica, verrà corrisposta una indennità in cifra fissa pari al 10 per cento della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
+            },
+            "transformation": "Every comparto (parte generale): 10% of the quota oraria of the paga base and the contingenza for each ordinary hour worked on a Sunday by a worker whose weekly rest falls on another day. The base_salary is the paga base nazionale conglobata, which holds the contingenza (art. 106 a, PDF p. 117: \"paga base nazionale conglobata di cui all’articolo 110, comprensiva dell’indennità di caro pane prevista dalla legge e dall’indennità di contingenza ex art. 111 CCNL Industria Turistica 9 luglio 2010;\"): minimo_tabellare over the divisor of art. 109. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "1991-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+            }
+          }
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -2290,6 +2790,77 @@
           "quote": "Il diritto di assentarsi dal lavoro, trascorso il periodo di astensione obbligatoria della lavoratrice madre, per un periodo di sei mesi entro il primo anno di età del bambino ed il relativo trattamento economico, previsti rispettivamente dagli articoli 34 e 35 del decreto legislativo 26 marzo 2001,n. 151 e successive modifiche ed integrazioni., nonché il diritto"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies."
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.15",
+        "base": "pay",
+        "divisor": "26",
+        "abroad_rate": "0.20",
+        "partial_from_hours": "6",
+        "partial_rate": "0.10",
+        "habitual_rate": "0.10"
+      },
+      "subsectors": [
+        "imprese_viaggi_turismo"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+            "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+            "kind": "associazione",
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          },
+          "page": "174",
+          "section": "Art. 196 - Missioni (Titolo XI, imprese di viaggi e turismo e congressi)",
+          "quote": "L’impresa ha facoltà di inviare il personale in missione temporanea fuori dalla propria sede. In tal caso al personale compete oltre alle normali spettanze: a) il rimborso delle spese di viaggio effettivamente sostenute; b) il rimborso delle spese di vitto e di alloggio a pié di lista, quando la durata della trasferta obblighi il dipendente a sostenere tali spese; c) il rimborso di eventuali altre spese sostenute in stretta relazione all’espletamento della missione sempre che autorizzate e comprovate (postali, telefoniche e simili); d) un’indennità di trasferta pari al quindici per cento di un ventiseiesimo della retribu- zione mensile per ogni giornata intera di assenza; per le assenze inferiori alle venti- quattro ore, ma superiori alle sei ore, spetterà il dieci per cento di un ventiseiesimo della retribuzione mensile. Nei confronti del personale le cui mansioni comportino viaggi abituali, la misura dell’indennità di trasferta sarà in ogni caso pari al dieci per cento calcolato come sopra. [...] In caso di trasferta fuori del territorio nazionale, fermo restando il rimborso di cui ai precedenti punti a), b) e c) per quanto riguarda l’indennità prevista al punto d), la stessa resta stabilita nel venti per cento calcolato come sopra."
+        },
+        "transformation": "Imprese di viaggi e turismo e congressi only (Titolo XI): d) 15% of a twenty-sixth of the monthly pay for each whole day away (rate 0.15, divisor 26, base the pay of art. 106); a day under 24 hours but over 6 pays 10% (partial_from_hours 6, partial_rate 0.10), none at or below 6 hours; habitual travel 10% \"in ogni caso\" (habitual_rate), on a whole or partial day and abroad too; abroad 20% (abroad_rate). The other comparti set no travel allowance (the text has no other clause on trasferta or missione): their employers refund the costs and pay none. Not modelled: the company diaria for tour escorts and the option for better treatments in force, which are the caller's daily_amount. The TFR treatment is not stated: the event states it. The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2016-11-14",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+        }
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+              "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+              "kind": "associazione",
+              "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+              "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+            },
+            "page": "104",
+            "section": "Art. 85 ultimo comma - Lavoro domenicale (parte generale)",
+            "quote": "Ai sensi e per gli effetti del 1° comma dell’articolo 17 del D.Lgs n. 66 dell’8 aprile 2003, nelle attività di lavoro organizzate in turni settimanali o plurisettimanali, ogni volta che il lavoratore cambi squadra e non possa usufruire, tra la fine del servizio di una squadra e l’inizio di quello della squadra successiva del periodo di riposo giornaliero, lo stesso po- trà essere goduto in forma frazionata, fermo restando che i due turni di lavoro non potranno in alcun caso essere consecutivi."
+          },
+          "transformation": "shift_work: none in the CCNL. The agreement organises work in shifts (art. 85; art. 192 of the imprese di viaggi: \"I turni di lavoro devono essere fissati dal datore di lavoro\") but pays no shift allowance: read artt. 70, 76, 81-87, 106-109, 171-176, 191-196, 219, 235-237, 247, 261-265 and 335-339 and every special part (Titoli X-XVII). The renewal of 21 December 2024 (https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html, sha256 907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696, scanned) does not amend artt. 81, 85, 86, 106-109, 174, 176, 182, 192-196, 237, 263, 265, 337, 339 or Allegato 9: its OCR, read page by page, was searched for these article numbers and for the night, holiday, Sunday and travel keywords.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2016-11-14",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
+          }
+        }
       }
     }
   }

@@ -55,9 +55,6 @@
     "agreement/impiegati-tecnici-agricoli.json": {
       "accrual_rule": "missing"
     },
-    "agreement/industria-turistica-federturismo.json": {
-      "additional_months[2025-01-01]": "assumed"
-    },
     "agreement/lapidei-industria.json": {
       "accrual_rule": "missing",
       "additional_months[2022-12-31]": "assumed"

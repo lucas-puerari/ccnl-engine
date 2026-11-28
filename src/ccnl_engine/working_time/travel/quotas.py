@@ -137,20 +137,25 @@ def _rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal:
     """Return the share of the daily pay a day of ``event`` is paid.
 
     Returns:
+        ``habitual_rate`` for habitual travel when the CCNL sets one, else
         ``abroad_rate`` abroad, else ``rate``; for a day of fewer than 24
-        hours away, ``partial_rate`` past ``partial_from_hours`` and zero
-        at or below them.
+        hours away, ``partial_rate`` (``habitual_rate`` for habitual
+        travel) past ``partial_from_hours`` and zero at or below them.
     """
+    habitual = share.habitual_rate if event.habitual_travel else None
     rate = share.rate
     if event.abroad and share.abroad_rate is not None:
         rate = share.abroad_rate
+    rate = habitual or rate
     if share.partial_from_hours is None or share.partial_rate is None:
         return rate
     _require(event, "hours_away", "the hours away of each day")
     hours = event.hours_away or _ZERO
     if hours >= _DAY_HOURS:
         return rate
-    return share.partial_rate if hours > share.partial_from_hours else _ZERO
+    if hours <= share.partial_from_hours:
+        return _ZERO
+    return habitual or share.partial_rate
 
 
 def _require(event: TravelAllowanceEvent, field: str, what: str) -> None:

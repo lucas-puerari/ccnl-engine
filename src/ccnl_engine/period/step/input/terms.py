@@ -38,6 +38,7 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
         ctx.request.roles,
         ctx.request.employer.legacy_section_applicable,
         parts,
+        ctx.request.employer.subsector,
     )
 
 

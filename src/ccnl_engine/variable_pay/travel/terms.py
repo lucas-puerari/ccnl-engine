@@ -38,6 +38,8 @@ class TravelTerms:
             CCNL with an allowance of its own; ``None`` when unknown.
         pay_parts: Elements of ``monthly_pay`` by code, for a share that
             leaves some out.
+        subsector: Sub-sector of the employer, for an allowance of some
+            sub-sectors only; ``None`` when not stated.
     """
 
     rules: CcnlTravelAllowance | None
@@ -49,6 +51,7 @@ class TravelTerms:
     roles: frozenset[str] | None = None
     legacy: bool | None = None
     pay_parts: tuple[tuple[str, Decimal], ...] = ()
+    subsector: str | None = None
 
     def monthly(self, base: str, excluded: tuple[str, ...] = ()) -> Decimal:
         """Return the monthly pay a share of the daily pay is taken of.
@@ -86,17 +89,40 @@ class TravelTerms:
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
         return rules.legacy_section if self.legacy else rules
 
-    def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
-        """Return whether the worker has the CCNL allowance by category and role.
+    def in_subsector(self, rules: CcnlTravelAllowance, day: date) -> bool:
+        """Return whether the employer's sub-sector has the CCNL allowance.
 
         Returns:
-            ``True`` without categories and roles, else whether the
-            worker's category is one and the worker holds one of the roles.
+            ``True`` without sub-sectors, else whether the employer's is one.
 
         Raises:
-            MissingRuleError: When the allowance is of some categories or
-                roles and the worker's are unknown.
+            MissingRuleError: When the allowance is of some sub-sectors and
+                the employer's is unknown.
         """
+        if not rules.subsectors:
+            return True
+        if self.subsector is None:
+            msg = (
+                "the CCNL pays the trasferta to the employers of some "
+                "sub-sectors only: state EmployerProfile.subsector"
+            )
+            raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+        return self.subsector in rules.subsectors
+
+    def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
+        """Return whether the worker has the CCNL allowance by sector, category, role.
+
+        Returns:
+            ``True`` without sub-sectors, categories and roles, else whether
+            the employer's sub-sector and the worker's category are among
+            them and the worker holds one of the roles.
+
+        Raises:
+            MissingRuleError: When the allowance is of some sub-sectors,
+                categories or roles and the employer's or worker's is unknown.
+        """
+        if not self.in_subsector(rules, day):
+            return False
         if rules.categories and self.category is None:
             msg = "the CCNL pays the trasferta to some categories only: state it"
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")

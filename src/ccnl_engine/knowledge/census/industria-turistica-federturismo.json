@@ -7,29 +7,14 @@
       "institute": "base_salary",
       "variant": "all",
       "discriminant": "applies_when.trigger = outside_input",
-      "rule": "The cached collective agreement, Art. 182 (PDF p. 160), abolishes the seniority prize from 31 May 1986 but preserves rights of workers then in service. Annex 9 (PDF p. 316) prints hotel-sector awards of 1, 1.5, 2 and 3 monthly pays after 10, 15, 20 and 30 continuous years, plus further accrued fractions on departure after year 10. A continuously employed 2026 worker in the grandfathered cohort has at least 40 years of service: the 30-year milestone has already passed, but settlement or accrued rights cannot be ruled out. Continued force in the current renewal, historical settlement, and the basis and treatment of departure fractions are not established here. An annual loyalty award would incorrectly recur and cover new hires.",
+      "rule": "PREMIO DI ANZIANITÀ of the hotels (Titolo X): art. 182 (PDF p. 160) abolishes the prize from 31 May 1986 and keeps it for the workers then in service; Allegato 9 (PDF p. 316) pays 1, 1.5, 2 and 3 monthly pays (the pay of art. 109) after 10, 15, 20 and 30 years of continuous service and, on a termination after the tenth year, \"i ratei ulteriori maturati in frazione di anni\". The renewal of 21 December 2024 leaves art. 182 and Allegato 9 untouched and keeps the agreement in force to 31 December 2027 (art. 152, PDF p. 37 of the renewal, scanned: \"L’articolo 152 del CCNL Industria Turistica 14 novembre 2016 è sostituito dal seguente: “Il presente CCNL decorre dal 1° gennaio 2025 e, fatte salve le specifiche decorrenze espressamente previste per i singoli istituti, avrà termine il 31 dicembre 2027\"; the quote is read from the OCR of the page). Every milestone of the protected cohort fell on or before 31 May 2016 (30 years from 31 May 1986 at the latest): no award falls due in the window of the engine. What can still arise is (a) an award of an earlier year left unpaid, a fact of the payroll history (ArrearsEvent, with the reference period of the year it fell due), and (b) the ratei on a termination, a sum paid once because of the termination (art. 17 c. 1 lett. a TUIR, taxed at the TFR rate of art. 19 c. 2). The text does not settle whether ratei accrue after the 30th year. The engine has no input for a caller-stated one-off termination sum taxed apart with its INPS and TFR treatment: IndividualElement recurs every month, BonusEvent takes the ordinary IRPEF and ArrearsEvent the art. 17 c. 1 lett. b TUIR.",
       "calculation": "ccnl/industria-turistica-federturismo:coverage.notes",
       "state": "absent",
-      "remediation": "Confirm continued force in the current renewal and determine whether a worker in service on 31 May 1986 has unpaid awards or departure fractions; source settlement history and the Art. 109 pay basis before modelling one-off entitlements. Do not pay new hires or recur milestones annually.",
+      "remediation": "Add an input for a caller-stated one-off sum paid on termination (art. 17 c. 1 lett. a TUIR, at the TFR rate of art. 19 c. 2), in the INPS base and with its TFR treatment stated, for the Allegato 9 ratei the employer reckons from the worker's history (hired by 31 May 1986, hotel comparto). Do not pay new hires or recur the milestones.",
       "origin": "seeded",
       "links": {
         "limitations": [
           "industria-turistica-federturismo/federturismo_legacy_awards"
-        ]
-      }
-    },
-    {
-      "id": "rule_additional_months_2025_01_01",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/industria-turistica-federturismo.json#additional_months[2025-01-01]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/industria-turistica-federturismo.json#additional_months[2025-01-01]"
         ]
       }
     }

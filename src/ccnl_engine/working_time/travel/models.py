@@ -141,6 +141,10 @@ class TravelDailyShare(BaseModel):
         excluded: Codes of the allowances the monthly pay of ``base`` leaves
             out (Logistica art. 79: the EDR of 2021, without effect on any
             institute); empty for none.
+        habitual_rate: Share of every day paid of a worker whose job is
+            habitual travel, in place of the other rates (Industria
+            turistica art. 196: "in ogni caso pari al dieci per cento");
+            ``None`` without one (``habitual_discount`` may lower it).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -158,6 +162,7 @@ class TravelDailyShare(BaseModel):
     )
     partial_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
     excluded: tuple[str, ...] = ()
+    habitual_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
 
     @model_validator(mode="after")
     def _partial_pair(self) -> Self:
@@ -212,6 +217,10 @@ class CcnlTravelAllowance(BaseModel):
             allowance (AGIDAE Scuola art. 36 c. 2: the staff "impegnato per
             più giorni", 2); a shorter one is paid none.  ``None`` for every
             mission.
+        subsectors: The sub-sectors (``EmployerProfile.subsector``) the
+            allowance is for; the employers of the others refund the costs
+            and pay none (Industria turistica art. 196: the imprese di viaggi
+            only).  Empty for every employer.
         provenance: Source and status of the amounts.
     """
 
@@ -236,6 +245,7 @@ class CcnlTravelAllowance(BaseModel):
     legacy_section: CcnlTravelAllowance | None = None
     outside_municipality_only: bool = False
     mission_days_from: int | None = Field(default=None, ge=2)
+    subsectors: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
