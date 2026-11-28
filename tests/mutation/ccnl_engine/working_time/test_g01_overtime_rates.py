@@ -128,6 +128,7 @@ def test_ortofrutticoli_rates_of_articles_48_to_55() -> None:
         "ORTO_DOMENICA": ("0.30", None),
         "ORTO_RIPOSO": ("0.30", None),
         "ORTO_FESTIVO": ("0.30", None),
+        "U_NIGHT_SHIFT_0": ("0.15", None),
     }
 
 

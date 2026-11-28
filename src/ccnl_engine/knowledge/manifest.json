@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "a5223d56ef376bc5201626a808f98ae370bccd1669a818e79a079c53d0daa872",
+      "source_hash": "7f436535aaf9a892fd2594f41148890f365cefeb58371dae418f144ecfedf4d1",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "1940cf69c094eb6aa64cf8600ee026c80fbe5019957c2e1d8d8ab7899e1b038c",
+      "source_hash": "5e653d6967ef3160633793e5d129000e88ef6fe49c562e7a49036a674f5f58db",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -1462,7 +1462,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanica-cooperative",
       "ruleset_version": "2026.2",
-      "source_hash": "2e57bb2a3c6b4b99a8e2591c66c1f603fd16e6da540493417694dc1d3597db9f",
+      "source_hash": "4db315920a93c33478962b859e399b2d3ba83addd4e6b7f8a3050b302a24b380",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/metalmeccanica-cooperative.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "b6a49e6ccd6774bd8f3e291908a594e28afa1a1d8df54cb1946016d42998b5a3",
+      "source_hash": "ae0cb18f33ad4c6f9cf9fefca9725e4bf5ca906f53dfef10b4b660192dd9c375",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -4101,7 +4101,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "82de8e7eac7f3717f65aec316c98292b722f959b23dda8e449303ad1394d64bb",
+      "source_hash": "5884690ea1cdca88829a292d92ee3111978826b3a6e92f4dea6c98ee41a0d2ba",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanica-cooperative.json.gz",
