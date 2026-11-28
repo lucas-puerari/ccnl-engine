@@ -30,8 +30,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
 2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 65 verified / 0 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 66 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night_shift].<br>Left out: travel: kind share applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The trasferta clause of the research proposal, its quote found in the cited file by sha256. | corrected | Applied the trasferta rule. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Arts. 42 and 70 of the CCNL 2024-2027 (CNEL 210360) by sha256: the halves of the apprenticeship of levels 5 and 4, and the daily quota. | corrected | Replaced the fixed 24 and 36 month tracks with one track by the half of the programme. |
 
 ## Salary table
 
@@ -108,11 +109,9 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**professionalizzante_36_mesi** (type: `under_classification`)  
-Destination levels: `5`, `4`
-
-**professionalizzante_24_mesi** (type: `under_classification`)  
-Destination levels: `5`, `4`
+**professionalizzante_meta** (type: `under_classification`)  
+Destination levels: `5`, `4`  
+under-level: `1`
 
 **professionalizzante_2_sotto** (type: `under_classification`)  
 Destination levels: `3`, `2`, `1`  
@@ -136,12 +135,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: QuAS rules 2025 and 2026 read on 2026-11-15.
 
-!!! warning "ortofrutticoli-agrumari/apprenticeship_other_durations · base_salary · impact yes · open"
-    APPRENTICESHIP DURATION: the halves of Art. 42 for levels 5 and 4 are encoded for apprenticeships of 36 and 24 months; another duration (6 months to 3 years) has its half elsewhere.
+!!! note "ortofrutticoli-agrumari/apprenticeship_other_durations · base_salary · impact yes · resolved"
+    APPRENTICESHIP DURATION: levels 5 and 4 are paid two levels below for the first half of the stated duration (6 months to 3 years) and one level below for the second half (Art. 42): Apprentice.programme_months.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Derive the half of the apprenticeship from its stated duration (Apprentice duration) instead of fixed 24 and 36 month tracks.
+    **Remediation:** Resolved on 2026-11-28: track professionalizzante_meta pays the first and second half of Apprentice.programme_months.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -323,7 +322,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     FUNDS: Fondo EST (art. 23) 10 EUR a month by the employer for the permanent workers and the fixed terms and seasonal workers of at least 5 months, 13 EUR from 1 May 2027; an employer that does not enrol pays the benefits itself (no element). Fon.Te. (art. 16) 1% by the employer and 1% by the enrolled worker of the TFR base. The Ente Bilaterale Ortofrutta contribution of art. 6 is suspended (nota a verbale).
     
-    APPRENTICESHIP (CCNL 2024-2027, artt. 39-42, PDF pp. 27-29): the professionalizzante for levels 5, 4, 3, 2 and 1 (coordination duties excluded), 6 months to 3 years as the individual contract states (Allegato 8, p. 86). The apprentice 'può essere inquadrato fino a due livelli inferiori'; for level 5 'al sesto livello per la prima metà del periodo e al sesto super per la seconda metà', for level 4 'al sesto super per la prima metà [...] e al quinto per la seconda metà': tracks professionalizzante_36_mesi and _24_mesi; for levels 3-1 the individual contract sets the level, tracks _2_sotto, _1_sotto, _0_sotto. The caller states the track (Apprentice.track). Seniority: the whole apprenticeship counts and the increments are paid 'nelle misure previste dal livello di appartenenza' (apprentice_level_amount).
+    APPRENTICESHIP (CCNL 2024-2027, artt. 39-42, PDF pp. 27-29): the professionalizzante for levels 5, 4, 3, 2 and 1 (coordination duties excluded), 6 months to 3 years as the individual contract states (Allegato 8, p. 86). The apprentice 'può essere inquadrato fino a due livelli inferiori'; for level 5 'al sesto livello per la prima metà del periodo e al sesto super per la seconda metà', for level 4 'al sesto super per la prima metà [...] e al quinto per la seconda metà': track professionalizzante_meta, by the half of Apprentice.programme_months; for levels 3-1 the individual contract sets the level, tracks _2_sotto, _1_sotto, _0_sotto. The caller states the track (Apprentice.track). Seniority: the whole apprenticeship counts and the increments are paid 'nelle misure previste dal livello di appartenenza' (apprentice_level_amount).
     
     Salary model: conglobato. ilccnl.it Sept 2024 table shows Contingenza=0.00 e EDR=0.00 per tutti i livelli. Divisore orario 173 confermato da lavoro-economia.it c=72 (CNEL H341) quota diretta: 'L'importo della retribuzione oraria si ottiene dividendo l'importo della retribuzione mensile per il divisore convenzionale 173'. Verifica aritmetica su 4 livelli: 1 (2286.83/13.22=173), 2 (2020.70/11.68=173), 3 (1932.23/11.17=173), 6 (1599.53/9.25=173).
     
