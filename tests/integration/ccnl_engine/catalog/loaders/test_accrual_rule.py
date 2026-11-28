@@ -35,7 +35,7 @@ _MORE_THAN = re.compile(r"superior[ei]\s+a|superino", re.IGNORECASE)
 #: How a clause states its threshold: in days, in weeks, or any fraction.
 _THRESHOLDS = {
     1: r"eventuale frazione",
-    14: r"\b(14|quattordici)\)?\s+giorni|\b2 settimane",
+    14: r"\b(14|quattordici)\)?\s+giorni|\b(2|due) settimane",
     15: r"\b(15|quindici)\)?\s+giorni",
 }
 #: The words of a clause that accrues days instead of comparing a threshold.

@@ -241,6 +241,36 @@
         }
       },
       "apprentice_level_amount": true
+    },
+    "accrual_rule": {
+      "min_days": 14,
+      "comparison": "at_least",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "97",
+          "section": "Art. 93 (operai); art. 100 and art. 109 (intermedi, impiegati) alike",
+          "quote": "La frazione di mese non inferiore a due settimane verrà considerata come mese intero."
+        },
+        "transformation": "A month counts whole with at least two weeks (14 days); the renewal of 2024 repeats it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2022-01-31",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-tessile-smi"
+        }
+      }
     }
   },
   "levels": [
@@ -1961,25 +1991,24 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "0915b1b4ccb28d2716cd8b834022cf6b2d209657f07c648678668da7c483a1c8",
+    "source_hash": "777edb8c74e0cdc3b3391c3cc8a95c0eb17e31d9373d7d008b0e2ad12b6c00ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno, prime 5 ore settimanali",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.25,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.35"
               }
             ]
           },
@@ -1987,21 +2016,73 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-tessile-smi-industria",
-                "title": "CCNL Tessile-Abbigliamento-Moda Industria (SMI)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.sistemamodaitalia.com/"
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "La quota oraria sarà maggiorata delle seguenti percentuali: – lavoro straordinario diurno: prime 5 ore settimanali"
             },
+            "transformation": "Daytime overtime, the first 5 weekly hours: 35%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_EXTRA",
+          "description": "Straordinario diurno oltre le prime 5 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "5",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "La quota oraria sarà maggiorata delle seguenti percentuali: – lavoro straordinario diurno: prime 5 ore settimanali"
+            },
+            "transformation": "Daytime overtime past the first 5 weekly hours: 45%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
             }
           }
         },
@@ -2013,9 +2094,8 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.56"
               }
             ]
           },
@@ -2023,35 +2103,42 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-tessile-smi-industria",
-                "title": "CCNL Tessile-Abbigliamento-Moda Industria (SMI)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.sistemamodaitalia.com/"
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "La quota oraria sarà maggiorata delle seguenti percentuali: – lavoro straordinario diurno: prime 5 ore settimanali"
             },
+            "transformation": "Night overtime: 56%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario festivo diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.61"
               }
             ]
           },
@@ -2059,21 +2146,417 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-tessile-smi-industria",
-                "title": "CCNL Tessile-Abbigliamento-Moda Industria (SMI)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.sistemamodaitalia.com/"
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "La quota oraria sarà maggiorata delle seguenti percentuali: – lavoro straordinario diurno: prime 5 ore settimanali"
             },
+            "transformation": "Daytime holiday overtime: 61%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.66"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "La quota oraria sarà maggiorata delle seguenti percentuali: – lavoro straordinario diurno: prime 5 ore settimanali"
+            },
+            "transformation": "Night holiday overtime: 66%. The half hours of the shift workers of art. 38 (40/61/67/72%) are not modelled apart.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "56",
+          "section": "Art. 36 - Lavoro straordinario",
+          "quote": "Per ogni ora straordinaria, l’azienda corrisponderà al lavoratore una quota oraria di retribuzione determinata utilizzando il divisore 173, ai sensi dell’art. 45 del presente contratto. Gli elementi retributivi da utilizzare per il calcolo di cui sopra sono quelli individuati all’art. 44 del presente contratto al punto 1. e, limitatamente alle somme corrisposte mensilmente e fatte salve diverse pattuizioni aziendali, al punto 2.2."
+        },
+        "transformation": "The national pay of art. 44 punto 1 and the monthly company elements of punto 2.2 over 173.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2022-01-31",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-tessile-smi"
+        }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "56",
+            "section": "Art. 36 - Lavoro straordinario",
+            "quote": "Per ogni ora straordinaria, l’azienda corrisponderà al lavoratore una quota oraria di retribuzione determinata utilizzando il divisore 173, ai sensi dell’art. 45 del presente contratto. Gli elementi retributivi da utilizzare per il calcolo di cui sopra sono quelli individuati all’art. 44 del presente contratto al punto 1. e, limitatamente alle somme corrisposte mensilmente e fatte salve diverse pattuizioni aziendali, al punto 2.2."
+          },
+          "transformation": "The monthly company elements (punto 2.2) enter the hourly rate and the base of every supplement.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2022-01-31",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-tessile-smi"
+          }
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "TESS_NOTTE",
+          "description": "Lavoro notturno in genere",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.44"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "59",
+              "section": "Art. 39 - Lavoro notturno, domenicale e festivo",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno, domenicale e festivo, sono le seguenti:"
+            },
+            "transformation": "Night work in general: 44% on the hours in the monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        },
+        {
+          "code": "TESS_NOTTE_FISSA",
+          "description": "Lavoratore stabilmente assegnato in via continuativa al turno di notte",
+          "work": "night",
+          "role": "permanent_night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.455"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "59",
+              "section": "Art. 39 - Lavoro notturno, domenicale e festivo",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno, domenicale e festivo, sono le seguenti:"
+            },
+            "transformation": "A worker stably assigned to the night shift: 45.5% (Employment.roles permanent_night).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        },
+        {
+          "code": "TESS_NOTTE_TURNI",
+          "description": "Lavoro notturno per turni 6 x 6 a rotazione",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "59",
+              "section": "Art. 39 - Lavoro notturno, domenicale e festivo",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno, domenicale e festivo, sono le seguenti:"
+            },
+            "transformation": "Night work in rotating 6 x 6 shifts: 38%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        },
+        {
+          "code": "TESS_SQUADRE",
+          "description": "Lavoro a squadre (turni avvicendati entro le 24 ore)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.0138"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "58",
+              "section": "Art. 38 - Lavoro a squadre",
+              "quote": "Per le ore di lavoro a squadre, ivi compresa la mezzora di riposo, verrà corrisposta una maggiorazione pari all’1,38% della retribuzione contrattuale nazionale e degli elementi aggiuntivi della retribuzione stabiliti a livello aziendale e corrisposti a cadenza mensile, salvo diverse pattuizioni."
+            },
+            "transformation": "1.38% of the monthly national pay and company elements for each hour of team (rotating) work, the half hour of rest included.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        },
+        {
+          "code": "TESS_FESTIVO",
+          "description": "Lavoro domenicale e festivo diurno: festività",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "59",
+              "section": "Art. 39 - Lavoro notturno, domenicale e festivo",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno, domenicale e festivo, sono le seguenti:"
+            },
+            "transformation": "Holiday work by day: the hours on top of the month, which already holds the holiday, with 38%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        },
+        {
+          "code": "TESS_DOMENICA",
+          "description": "Lavoro domenicale diurno",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "59",
+              "section": "Art. 39 - Lavoro notturno, domenicale e festivo",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno, domenicale e festivo, sono le seguenti:"
+            },
+            "transformation": "Sunday work by day of a worker resting another day: 38% on the hours in the monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        },
+        {
+          "code": "TESS_FESTIVO_NOTTE",
+          "description": "Lavoro domenicale e festivo notturno",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.54"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "59",
+              "section": "Art. 39 - Lavoro notturno, domenicale e festivo",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno, domenicale e festivo, sono le seguenti:"
+            },
+            "transformation": "Night holiday work: the hours on top of the month with 54%. The rates do not cumulate: the larger absorbs the smaller.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-smi"
             }
           }
         }
@@ -2291,6 +2774,37 @@
         },
         "transformation": "Le 4 ore sono il gruppo minimo giornaliero, non l'equivalenza di una giornata. I divisori 173 e 156 sono mensili e non fissano le ore di una giornata: day_hours = null. La clausola riproporziona esplicitamente i gruppi di ore per i contratti a tempo parziale: part_time_scaled = true. Non indica una data di applicazione della clausola: effective_from = null."
       }
+    },
+    "capability_basis": {
+      "travel_allowance": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "69",
+            "section": "Art. 48 - Trasferte",
+            "quote": "I lavoratori che, per ragioni di lavoro, siano inviati fuori dai limiti del Comune in cui svolgono normalmente la loro attività, avranno diritto al rimborso delle spese di viaggio, vitto ed alloggio, in base a nota documentata e comunque nei limiti della normalità, oppure in misura da convenirsi preventivamente fra le parti o in difetto con l’intervento della Rappresentanza sindacale unitaria o delle Organizzazioni territoriali competenti."
+          },
+          "transformation": "The CCNL refunds the documented travel, meal and lodging costs, or a measure the parties agree beforehand: it sets no daily allowance. The travel hours past the schedule are paid at 100% of the ERN as hours.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2022-01-31",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-tessile-smi"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -2423,6 +2937,29 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-tessile-smi",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 36, 38, 39, 44-45, 48, 93, 100 and 109 of the testo coordinato of 31 January 2022 (CNEL 187819) by sha256; the renewal of 11 November 2024 leaves them in force until its new chapters of 2028.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Replaced the unsourced overtime rates (25/50/50%) with art. 36 (35/45/56/61/66%); added the art. 38 and 39 supplements, the trasferta refund and the ratei rule."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis.travel_allowance",
+          "parameters.accrual_rule"
         ]
       }
     ]

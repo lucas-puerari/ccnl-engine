@@ -208,9 +208,6 @@
       "levels[8].fixed_allowances[IND_FUN]": "assumed",
       "seniority_increments": "assumed"
     },
-    "agreement/tessile-smi.json": {
-      "accrual_rule": "missing"
-    },
     "agreement/vetro-meccanizzato-assovetro.json": {
       "additional_months[2023-03-01]": "assumed",
       "employer_funds[FONCHIM].employee_min_rate[2026-01-01]": "assumed",
