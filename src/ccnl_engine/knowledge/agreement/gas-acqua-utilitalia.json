@@ -2363,7 +2363,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "a62020bc2cb166d78592328f435cae7d43856f26ed3ac5c5be57c6adf3ff950a",
+    "source_hash": "73496e280376244a92fb8e29b226b60b38aa3390ba5bb96005f6810883750dc0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2524,7 +2524,7 @@
         "location": {
           "source_document": {
             "document_id": "s-download-contratti-gas-acqua-170518-gasacqua-rinnovo-20ccnl-20-202016-2018-pdf",
-            "title": "170518 GASACQUA RINNOVO%20CCNL%20%202016 2018",
+            "title": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/170518_GASACQUA_RINNOVO%20CCNL%20%202016-2018.pdf",
             "kind": "associazione",
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/170518_GASACQUA_RINNOVO%20CCNL%20%202016-2018.pdf",
             "sha256": "719eef598f0c6e1e3bee1bbec7c18fc58325d80035d23944b49f25d4430c82f2"
@@ -2537,12 +2537,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-15T00:00:00Z",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
+          "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-gas-acqua-utilitalia-time-supplements"
+          "review_id": "2026-11-28-ai-gas-acqua-utilitalia-time-supplements"
         }
       },
       "supplement_bands": [
@@ -2666,6 +2666,47 @@
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-gas-acqua-utilitalia-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Esclusivamente turno ordinario festivo diurno, comprese le domeniche; non è l'aliquota del lavoratore non turnista.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.31"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "contratti-gas-acqua-220930-gasacqua-rinnovo-20ccnl-20-202022-2024-parte-202-pdf",
+                "title": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/220930__GASACQUA_RINNOVO%20CCNL%20%202022-2024_Parte%202.pdf",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/220930__GASACQUA_RINNOVO%20CCNL%20%202022-2024_Parte%202.pdf",
+                "sha256": "1d4f57d16cc9626decf0ceb828a24c4469733e7d05d02efe73513541d64f8278"
+              },
+              "page": "9",
+              "section": "Art. 24, maggiorazioni e definizione giorni festivi",
+              "quote": "- per ogni ora di effettivo lavoro in giorno festivo, escluso l’orario notturno: 31%; - per ogni ora di effettivo lavoro in giorno festivo, durante l'orario notturno: 51%. Ai soli fini del calcolo dei compensi orari di cui sopra, per giorni festivi si intendono quelli individuati nell'articolo 2 incluse le domeniche e per orario notturno il periodo intercorrente tra le ore 21.00 e leore 6.00."
+            },
+            "transformation": "Esclusivamente turno ordinario festivo diurno, comprese le domeniche; non è l'aliquota del lavoratore non turnista.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-gas-acqua-utilitalia-time-supplements"
             }
           }
         }
@@ -2930,6 +2971,33 @@
         "independence": "separate_model",
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-gas-acqua-utilitalia-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/170518_GASACQUA_RINNOVO%20CCNL%20%202016-2018.pdf",
+            "sha256": "719eef598f0c6e1e3bee1bbec7c18fc58325d80035d23944b49f25d4430c82f2"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/220930__GASACQUA_RINNOVO%20CCNL%20%202022-2024_Parte%202.pdf",
+            "sha256": "1d4f57d16cc9626decf0ceb828a24c4469733e7d05d02efe73513541d64f8278"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[2:holiday].",
+          "Left out: bands[0:day_shift]: the bundle already has a day_shift band; bands[1:night_shift]: the bundle already has a night_shift band; bands[3:night_holiday_shift]: the bundle already has a night_holiday_shift band; travel: kind delegated applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

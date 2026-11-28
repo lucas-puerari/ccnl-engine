@@ -375,6 +375,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-tessile-moda-artigianato-confartigianato-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
+            "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[10:rest_day].",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; bands[3:day_shift]: the bundle already has a day_shift band; bands[4:night_shift]: the bundle already has a night_shift band; bands[5:night]: the bundle already has a night band; bands[6:night_shift]: the bundle already has a night_shift band; bands[7:holiday]: the bundle already has a holiday band; bands[8:sunday]: the bundle already has a sunday band; bands[9:night_holiday_shift]: the bundle already has a night_holiday_shift band; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -4873,7 +4896,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae0cb18f33ad4c6f9cf9fefca9725e4bf5ca906f53dfef10b4b660192dd9c375",
+    "source_hash": "b6a49e6ccd6774bd8f3e291908a594e28afa1a1d8df54cb1946016d42998b5a3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5068,25 +5091,25 @@
         "location": {
           "source_document": {
             "document_id": "ww-cna-it-wp-content-uploads-2021-01-ccnl-area-tessile-moda-chimica-ceramica-pdf",
-            "title": "CCNL Area Tessile Moda Chimica Ceramica",
+            "title": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
             "kind": "associazione",
             "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
             "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
           },
           "page": "66",
-          "section": "Artt. 37-38; per la composizione della retribuzione di fatto, art. 33 c. 2, p. 65",
-          "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173. In caso di orario settimanale di 36 ore di cui all'art. 46 “Lavoro a squadre” la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156. Art. 38 Orario di lavoro L’orario di lavoro contrattuale è, di norma, di 40 ore settimanali e di norma, di 8 ore giornaliere"
+          "section": "Art. 37",
+          "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173. In caso di orario settimanale di 36 ore di cui all'art. 46 “Lavoro a squadre” la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156."
         },
         "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-15T00:00:00Z",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
+          "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-tessile-moda-artigianato-confartigianato-time-supplements"
+          "review_id": "2026-11-28-ai-tessile-moda-artigianato-confartigianato-time-supplements"
         }
       },
       "supplement_bands": [
@@ -5567,6 +5590,53 @@
               "review_id": "2026-11-15-ai-tessile-moda-artigianato-confartigianato-time-supplements"
             }
           },
+          "subsectors": [
+            "ceramica"
+          ]
+        },
+        {
+          "code": "U_REST_DAY_10",
+          "description": "Prestazione nel riposo settimanale; inoltre altro giorno di riposo.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ww-cna-it-wp-content-uploads-2021-01-ccnl-area-tessile-moda-chimica-ceramica-pdf",
+                "title": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
+                "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+              },
+              "page": "73",
+              "section": "Art. 49, Area Chimica/Ceramica",
+              "quote": "Ai soli lavoratori impiegati del Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle, per il lavoro eventualmente prestato nel giorno destinato al riposo settimanale, sarà corrisposta, in aggiunta alla normale retribuzione, la maggiorazione prevista per il lavoro festivo e la concessione al lavoratore di un'altra giornata di riposo nel corso della settimana."
+            },
+            "transformation": "Prestazione nel riposo settimanale; inoltre altro giorno di riposo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2017-12-14",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-tessile-moda-artigianato-confartigianato-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ],
           "subsectors": [
             "ceramica"
           ]

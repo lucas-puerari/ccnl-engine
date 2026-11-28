@@ -214,6 +214,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+            "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:holiday], bands[1:holiday_compensatory_rest], bands[2:sunday], none.shift_work, none.night_work.",
+          "Left out: travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2180,13 +2203,13 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "af19016449cfe4ae5088e5fd93a35eb779ca495179b2452e3b98850ab7841617",
+    "source_hash": "610727dc01a5326a4e6092833040fbc1bf3239f6c296a2b0e8b72ba5a33e909b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2332,6 +2355,157 @@
             }
           }
         }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-170287",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+            "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+          },
+          "page": "21",
+          "section": "Art. 15, comma sulle maggiorazioni",
+          "quote": "Le maggiorazioni percentuali di cui sopra vanno calcolate sulla retribuzione oraria che si ottiene dividendo l’importo della retribuzione mensile per il numero medio di ore di lavoro che il dipendente è tenuto ad eseguire mensilmente."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_HOLIDAY_0",
+          "description": "Festività nazionale o infrasettimanale lavorata: retribuzione per le ore prestate oltre alla maggiorazione festiva.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-170287",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+                "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+              },
+              "page": "21",
+              "section": "Art. 14, festività nazionali e infrasettimanali; percentuale art. 15, comma 5",
+              "quote": "altre festività di cui al punto c) è dovuta, oltre alla normale retribuzione globale giornaliera compreso ogni elemento accessorio per le ore di lavoro effettivamente prestate, la maggiorazione per il lavoro festivo."
+            },
+            "transformation": "Festività nazionale o infrasettimanale lavorata: retribuzione per le ore prestate oltre alla maggiorazione festiva.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_1",
+          "description": "Lavoro festivo con riposo compensativo; il contratto indica le sole maggiorazioni.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-170287",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+                "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+              },
+              "page": "21",
+              "section": "Art. 15, ultimo comma (maggiorazione festiva 50% al comma 5)",
+              "quote": "I dipendenti che prestano la propria opera nei giorni festivi sia in sede che in trasferta avranno diritto alle sole maggiorazioni di cui al 5° comma e al giorno di riposo compensativo."
+            },
+            "transformation": "Lavoro festivo con riposo compensativo; il contratto indica le sole maggiorazioni.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_2",
+          "description": "Domenica lavorata, con riposo compensativo; la domenica è giorno festivo ai sensi dell'art. 14.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-170287",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+                "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+              },
+              "page": "21",
+              "section": "Art. 15, comma 1, lett. c; maggiorazione festiva 50% al comma 5 e riposo all'ultimo comma",
+              "quote": "c) festivo, quello eseguito nelle domeniche e negli altri giorni di cui all’art. 14."
+            },
+            "transformation": "Domenica lavorata, con riposo compensativo; la domenica è giorno festivo ai sensi dell'art. 14.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements"
+            }
+          }
+        }
       ]
     },
     "absence_rules": {
@@ -2469,6 +2643,66 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 fb04d8d5574ccf022d9c2e21eceb822a3d1ac31d4afed27bece2e423f5da06f2)."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-170287",
+              "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+              "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+            },
+            "page": "40",
+            "section": "Art. 44, punto 5",
+            "quote": "determinazione dell’orario di lavoro dei Tecnici di gestione aziendale, con particolare riguardo alla regolazione dei seguenti istituti: tempo di viaggio, turni di lavoro, straordinari, intervallo tra i turni di lavoro, recupero psico-fisico; informative sull’organizzazione del lavoro e per eventuali necessità di turnazioni."
+          },
+          "transformation": "shift_work: delegated to second level.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements"
+          }
+        }
+      },
+      "night_work": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-170287",
+              "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+              "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
+            },
+            "page": "40",
+            "section": "Art. 44, punto 6",
+            "quote": "possibilità di definire l’erogazione di un’indennità per le ore di lavoro svolte dai Tecnici di gestione aziendale nella fascia oraria notturna;"
+          },
+          "transformation": "night_work: delegated to second level.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-organizzazioni-allevatori-aia-time-supplements"
+          }
+        }
       }
     }
   }

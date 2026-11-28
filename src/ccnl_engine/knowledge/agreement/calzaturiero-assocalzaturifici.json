@@ -1797,7 +1797,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "51f912d0d0c89a9863b0bdcb660af90a61e3c8bcc0c68c67623b59e0c2cc14ba",
+    "source_hash": "85f8cbae29d6576ebd48ea5a988f6e32f11f030ee76744b435f562c5006f82f3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1919,7 +1919,7 @@
         "location": {
           "source_document": {
             "document_id": "download-contratti-calzaturiero-170427-calzature-rinnovo-20ccnl-202016-2019-pdf",
-            "title": "170427 CALZATURE RINNOVO%20CCNL%202016 2019",
+            "title": "https://www.filctemcgil.it/images/download/CONTRATTI/calzaturiero/170427_CALZATURE_RINNOVO%20CCNL%202016-2019.pdf",
             "kind": "associazione",
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/calzaturiero/170427_CALZATURE_RINNOVO%20CCNL%202016-2019.pdf",
             "sha256": "a67d1a651e1ae714747c9d584d0d2ed5c8779a6a6b9063aef92959836b868c9b"
@@ -1932,12 +1932,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-15T00:00:00Z",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
+          "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-calzaturiero-assocalzaturifici-time-supplements"
+          "review_id": "2026-11-28-ai-calzaturiero-assocalzaturifici-time-supplements"
         }
       },
       "supplement_bands": [
@@ -2471,6 +2471,33 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-calzaturiero-assocalzaturifici-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/calzaturiero/131129_CALZATURE%20RINNOVO%20CCNL%202013-2016.pdf",
+            "sha256": "879032c4fba0d884e396b21ffdc367aeff9374c8577c2bbc167cf85d61940bab"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/calzaturiero/170427_CALZATURE_RINNOVO%20CCNL%202016-2019.pdf",
+            "sha256": "a67d1a651e1ae714747c9d584d0d2ed5c8779a6a6b9063aef92959836b868c9b"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:sunday]: the bundle already has a sunday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:night_holiday]: the bundle already has a night_holiday band; bands[5:night_holiday_compensatory_rest]: the bundle already has a night_holiday_compensatory_rest band; bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:night_shift]: more night_shift bands the engine cannot tell apart."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

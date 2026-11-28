@@ -1212,13 +1212,13 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
     "verification_status": "unverified",
-    "source_hash": "2931e94b16338e41f6e3ffb03102ff86e8e23bd2d6589b68c6c32da42339b3e0",
+    "source_hash": "fdfb4eb193d5b7d19bf9e7988fd371337388d13cc2dec6290bb985e8a078e0d9",
     "published_at": "2026-11-06",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "minimo_e_anzianita",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1572,7 +1572,33 @@
             }
           }
         }
-      ]
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245848",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          },
+          "page": "76",
+          "section": "Art. 155; art. 156",
+          "quote": "Per normale retribuzione si intende a tutti gli effetti previsti dal presente Contratto quella costituita dai seguenti elementi: -paga base tabellare conglobata -eventuali scatti di anzianità Art. 156 Paga tabellare conglobata"
+        },
+        "transformation": "The supplements are measured on minimo_e_anzianita over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-vigilanza-privata-federdat-sf-time-supplements"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -1799,6 +1825,64 @@
             "review_id": "2026-11-16-ai-vigilanza-privata-federdat-sf-time-supplements"
           }
         }
+      },
+      "night_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245848",
+              "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+              "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+            },
+            "page": "72",
+            "section": "Art. 143",
+            "quote": "lavoro straordinario: - diurno fino alla 48a ora 25%, - dalla 49a ora 30% - notturno 35% lavoro domenicale/festivo : - diurno 40% - notturno 50% lavoro starordinario domenicale/festivo: -  diurno 50% -  notturno 60% indennita sesto giorno: diurno/notturno 10% Si intende per lavoro notturno, ai fini di quanto sopra previsto, quello compreso fra le ore 22 e le ore 6 del mattino."
+          },
+          "transformation": "night_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-vigilanza-privata-federdat-sf-time-supplements"
+          }
+        }
+      },
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245848",
+              "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+              "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+            },
+            "page": "72",
+            "section": "Art. 143",
+            "quote": "Alle prestazioni di lavoro sotto elencate si applicheranno le seguenti maggiorazioni: lavoro straordinario: - diurno fino alla 48a ora 25%, - dalla 49a ora 30% - notturno 35% lavoro domenicale/festivo : - diurno 40% - notturno 50% lavoro starordinario domenicale/festivo: -  diurno 50% -  notturno 60% indennita sesto giorno: diurno/notturno 10%"
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-vigilanza-privata-federdat-sf-time-supplements"
+          }
+        }
       }
     }
   },
@@ -1968,6 +2052,29 @@
         "independence": "separate_model",
         "checked": [
           "parameters.accrual_rule"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-vigilanza-privata-federdat-sf-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, none.night_work, none.shift_work.",
+          "Left out: travel: kind expenses_only applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

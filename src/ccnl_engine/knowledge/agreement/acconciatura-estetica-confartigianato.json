@@ -1250,7 +1250,7 @@
     "effective_until": null,
     "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
     "verification_status": "unverified",
-    "source_hash": "51c775cf696a8651381c8f39f274c4cbd0a9158c8c5bd37274d0e284332cb0d4",
+    "source_hash": "64f15c8cdaf1812f9b3fc355165134c2be0e76cc87a630ec076dcf57f36d538e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1372,7 +1372,7 @@
         "location": {
           "source_document": {
             "document_id": "atura-estetica-tricologia-non-curativa-tatuaggio-piercing-e-centri-benessere-pdf",
-            "title": "CCNL Acconciatura Estetica Tricologia non curativa Tatuaggio Piercing e Centri Benessere",
+            "title": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
             "kind": "associazione",
             "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
             "sha256": "916b03a4d5c4d7eb2638a639e1019dc6ee3ab3ac2b841e8cbdd231184fd7df2a"
@@ -1385,12 +1385,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-15T00:00:00Z",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
+          "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-acconciatura-estetica-confartigianato-time-supplements"
+          "review_id": "2026-11-28-ai-acconciatura-estetica-confartigianato-time-supplements"
         }
       },
       "supplement_bands": [
@@ -1967,6 +1967,29 @@
         "independence": "separate_model",
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-acconciatura-estetica-confartigianato-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Acconciatura-Estetica-Tricologia-non-curativa-Tatuaggio-Piercing-e-Centri-Benessere.pdf",
+            "sha256": "916b03a4d5c4d7eb2638a639e1019dc6ee3ab3ac2b841e8cbdd231184fd7df2a"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:rest_day]: the bundle already has a rest_day band; bands[3:sunday]: the bundle already has a sunday band; travel: kind none applied by hand; none.shift_work: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

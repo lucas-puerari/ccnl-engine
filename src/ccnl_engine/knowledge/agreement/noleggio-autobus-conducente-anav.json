@@ -326,6 +326,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-noleggio-autobus-conducente-anav-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[2:holiday], bands[3:rest_day], bands[4:sunday], bands[5:night_shift].",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (guardiano notturno); travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -4105,7 +4128,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "4222616fb65894f5cae490ef2d6755b82b567b5d5e5e521403b1050d9f0a4bea",
+    "source_hash": "32d93c92b8b44bdb21d272e34db6cbe44399df31ccf08ad06e8ca68e742a7e73",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4129,6 +4152,202 @@
         "transformation": "Mobile workers covered by the cited regulations take whole days; other staff take hourly multiples of at least two hours. The daily duration is determined by the distribution of contractual weekly hours (article 36(a), PDF page 62), not a fixed full-time day-hour number. No explicit part-time scaling or effective date is stated.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
+    },
+    "time_supplements": {
+      "hourly_base_method": "gross_incl_allowances",
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+            "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "kind": "associazione",
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          },
+          "page": "62",
+          "section": "Art. 46, Retribuzione, commi 1-2",
+          "quote": "Retribuzione base: è costituita dalla retribuzione tabellare e dall’indennità di contingenza. Retribuzione individuale: è costituita dalla retribuzione base e dagli aumenti periodici di anzianità. Retribuzione globale: è costituita dalla retribuzione individuale, dagli eventuali altri aumenti comunque denominati, dall'indennità di mensa nelle località ove esiste e da ogni altra indennità corrisposta a carattere fisso e continuativo, con esclusione di quanto erogato a titolo di rimborso spese e a carattere risarcitorio La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; = 173 per il personale a 40 ore settimanali."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Ore lavorate nelle festività nazionali e infrasettimanali; retribuzione delle ore effettive più maggiorazione.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28, comma 4, punto 5",
+              "quote": "5) lavoro compiuto nei giorni considerati festivi 50%"
+            },
+            "transformation": "Ore lavorate nelle festività nazionali e infrasettimanali; retribuzione delle ore effettive più maggiorazione.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-10-06",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_3",
+          "description": "Lavoro nel giorno di riposo settimanale o nel riposo compensativo in luogo della domenica: lavoro festivo.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28, commi 3-4, punto 5",
+              "quote": "È considerato lavoro festivo quello eseguito nei giorni festivi di cui all'art. 29 nonché quello eseguito la domenica, salvo il caso dei lavoratori per i quali, ai sensi di legge, il riposo compensativo cade in altro giorno; nel qual caso è lavoro festivo quello eventualmente compiuto nel giorno di riposo compensativo"
+            },
+            "transformation": "Lavoro nel giorno di riposo settimanale o nel riposo compensativo in luogo della domenica: lavoro festivo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-10-06",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_4",
+          "description": "Indennità fissa per ogni domenica lavorata con riposo compensativo in altra giornata; non è maggiorazione percentuale oraria.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "4.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "64",
+              "section": "Art. 50, Indennità lavoro domenicale, comma 1",
+              "quote": "Per il lavoro prestato nelle domeniche con riposo compensativo in altro giorno della settimana, verrà corrisposta un'indennità di € 4 euro per ogni domenica lavorata, comprensiva dell'incidenza di tutti gli istituti contrattuali che non entra a far parte del trattamento di fine rapporto."
+            },
+            "transformation": "Indennità fissa per ogni domenica lavorata con riposo compensativo in altra giornata; non è maggiorazione percentuale oraria.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-10-06",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          },
+          "per_shift": true
+        },
+        {
+          "code": "U_NIGHT_SHIFT_5",
+          "description": "Turni avvicendati notturni (stessa maggiorazione del lavoro notturno ordinario, non cumulabile con essa).",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28, commi 2, 4-5",
+              "quote": "6) lavoro notturno in turni avvicendati e non 25%. Le suddette percentuali non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Turni avvicendati notturni (stessa maggiorazione del lavoro notturno ordinario, non cumulabile con essa).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2022-10-06",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        }
+      ]
     }
   }
 }

@@ -2876,7 +2876,7 @@
     "effective_until": null,
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "94a16654c4e82e234e5c9cb09a8916a5c46c5468ed2059a1ca84929baa79cce2",
+    "source_hash": "935fae09af0e1041658768510ffd24b049bf307a9a148c87f8b51a0c5b8be271",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -2902,7 +2902,334 @@
       }
     },
     "time_supplements": {
-      "supplement_bands": []
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario dalle 22 alle 6 non compreso in turno; operai e intermedi.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40",
+              "section": "Art. 24, VII e tabella delle maggiorazioni, riga 5",
+              "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in turno                                         45%            50%"
+            },
+            "transformation": "Lavoro notturno ordinario dalle 22 alle 6 non compreso in turno; operai e intermedi.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_NIGHT_1",
+          "description": "Lavoro notturno ordinario dalle 22 alle 6 non compreso in turno; impiegati.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40",
+              "section": "Art. 24, tabella delle maggiorazioni, riga 5",
+              "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in turno                                         45%            50%"
+            },
+            "transformation": "Lavoro notturno ordinario dalle 22 alle 6 non compreso in turno; impiegati.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_REST_DAY_2",
+          "description": "Lavoro nella domenica destinata al riposo settimanale o nel giorno di riposo compensativo; operai e intermedi.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40",
+              "section": "Art. 24, IX e tabella delle maggiorazioni, riga 2",
+              "quote": "2) Lavoro festivo (domenica o giorno di riposo compensativo)                                       50%            65%"
+            },
+            "transformation": "Lavoro nella domenica destinata al riposo settimanale o nel giorno di riposo compensativo; operai e intermedi.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_REST_DAY_3",
+          "description": "Lavoro nella domenica destinata al riposo settimanale o nel giorno di riposo compensativo; impiegati.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40",
+              "section": "Art. 24, tabella delle maggiorazioni, riga 2",
+              "quote": "2) Lavoro festivo (domenica o giorno di riposo compensativo)                                       50%            65%"
+            },
+            "transformation": "Lavoro nella domenica destinata al riposo settimanale o nel giorno di riposo compensativo; impiegati.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_4",
+          "description": "Domenica ordinaria con riposo settimanale compensativo in altro giorno: indennità per ogni ora lavorata, calcolata solo su paga base e contingenza.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40",
+              "section": "Art. 24, X",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. A tali lavoratrici/lavoratori sarà corrisposta una indennità in cifra fissa pari al 10% della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
+            },
+            "transformation": "Domenica ordinaria con riposo settimanale compensativo in altro giorno: indennità per ogni ora lavorata, calcolata solo su paga base e contingenza.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_5",
+          "description": "Lavoro a turni notturni (22–6); 15% per operai/intermedi e impiegati.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40",
+              "section": "Art. 24, tabella delle maggiorazioni, riga 8",
+              "quote": "8) Lavoro a turni notturni                                                                         15%            15%"
+            },
+            "transformation": "Lavoro a turni notturni (22–6); 15% per operai/intermedi e impiegati.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_6",
+          "description": "Turni diurni avvicendati con orario continuativo tra le 6 e le 22; spettante anche per prestazioni continuative non avvicendate. Maggiorazione sulla retribuzione, non espressamente sulla quota oraria.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.065"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "41",
+              "section": "Art. 25, II–III",
+              "quote": "A detto personale verrà corrisposta una maggiorazione del 6,50% sulla retribuzione. III. La suddetta percentuale sarà corrisposta anche agli uomini che effettuano tra le ore 6 e le ore 22 lavoro tanto in turni avvicendati con orario continuativo quanto in prestazioni non avvicendate ma sempre con orario continuativo."
+            },
+            "transformation": "Turni diurni avvicendati con orario continuativo tra le 6 e le 22; spettante anche per prestazioni continuative non avvicendate. Maggiorazione sulla retribuzione, non espressamente sulla quota oraria.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+            }
+          }
+        }
+      ],
+      "hourly_base_method": "gross_incl_allowances",
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "41",
+          "section": "Art. 24, XII; orario settimanale: art. 18, punto 1 (p. 32)",
+          "quote": "Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile (e cioè minimo tabellare, eventuale superminimo, eventuali scatti di anzianità ed eventuale terzo elemento) più la contingenza."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+        }
+      }
     },
     "capability_basis": {
       "travel_allowance": {
@@ -3157,6 +3484,29 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-aziende-termali-federterme-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:night], bands[2:rest_day], bands[3:rest_day], bands[4:sunday], bands[5:night_shift], bands[6:day_shift].",
+          "Left out: travel: kind expenses_only applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

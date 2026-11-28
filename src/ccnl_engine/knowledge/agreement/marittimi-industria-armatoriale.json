@@ -301,6 +301,29 @@
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-marittimi-industria-armatoriale-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:sunday], bands[1:holiday_compensatory_rest], none.shift_work.",
+          "Left out: travel: kind bands applied by hand; none.night_work: skipped; none.rest_day: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2739,13 +2762,13 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
     "verification_status": "verified",
-    "source_hash": "08b67c6fbe716d52cc8028ebea18dc64f55088f722c7c26f58f381c38400dc13",
+    "source_hash": "f00a85d87be0d79b9d3843777e2785fbda261db17f1d51bb718c120f27dca700",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2891,6 +2914,135 @@
             }
           }
         }
+      ],
+      "hourly_base_excluded": [
+        "EAR"
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-filtcgil-it-images-contratti-mare-15-sezione-personale-di-terra-pdf",
+            "title": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+          },
+          "page": "12",
+          "section": "Art. 10 c. 8",
+          "quote": "8 - A tale effetto, per la determinazione della retribuzione oraria, si divide la retribuzione mensile per 173. Per retribuzione mensile dovrà intendersi: - minimo contrattuale; - eventuale superminimo; - aumenti periodici di anzianità."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-marittimi-industria-armatoriale-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_SUNDAY_0",
+          "description": "Prestazione domenicale con riposo compensativo; importo aggiuntivo pari al 50% della quota oraria, non maggiorazione del 50% della retribuzione oraria ordinaria. Per i quadri spetta solo il riposo compensativo.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-filtcgil-it-images-contratti-mare-15-sezione-personale-di-terra-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+                "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+              },
+              "page": "12",
+              "section": "Art. 10 c. 11",
+              "quote": "11 - Al lavoratore, chiamato a prestare la propria opera nella giornata di domenica e negli altri giorni festivi o semifestivi di cui all'art. 12, sarà riconosciuto il riposo compensativo nella misura di mezza giornata qualora la prestazione d'opera sia di durata inferiore a 4 ore e di una intera giornata qualora la prestazione dell'opera superi le 4 ore: oltre al riposo compensativo, al lavoratore che presti la propria opera in tali giornate, sarà corrisposto un importo pari al 50% della quota oraria di retribuzione (com'è indicato al punto 8) - senza maggiorazione - per ogni ora di effettivo lavoro."
+            },
+            "transformation": "Prestazione domenicale con riposo compensativo; importo aggiuntivo pari al 50% della quota oraria, non maggiorazione del 50% della retribuzione oraria ordinaria. Per i quadri spetta solo il riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-marittimi-industria-armatoriale-time-supplements"
+            }
+          },
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_1",
+          "description": "Prestazione in giorno festivo o semifestivo con riposo compensativo; per i quadri spetta solo il riposo compensativo.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-filtcgil-it-images-contratti-mare-15-sezione-personale-di-terra-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+                "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+              },
+              "page": "12",
+              "section": "Art. 10 c. 11",
+              "quote": "11 - Al lavoratore, chiamato a prestare la propria opera nella giornata di domenica e negli altri giorni festivi o semifestivi di cui all'art. 12, sarà riconosciuto il riposo compensativo nella misura di mezza giornata qualora la prestazione d'opera sia di durata inferiore a 4 ore e di una intera giornata qualora la prestazione dell'opera superi le 4 ore: oltre al riposo compensativo, al lavoratore che presti la propria opera in tali giornate, sarà corrisposto un importo pari al 50% della quota oraria di retribuzione (com'è indicato al punto 8) - senza maggiorazione - per ogni ora di effettivo lavoro."
+            },
+            "transformation": "Prestazione in giorno festivo o semifestivo con riposo compensativo; per i quadri spetta solo il riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-marittimi-industria-armatoriale-time-supplements"
+            }
+          },
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        }
       ]
     },
     "absence_rules": {
@@ -3009,6 +3161,37 @@
           "quote": "1 - Ai fini e per gli effetti dell’art. 32 del Decreto legislativo n. 151 del 26 marzo 2001, il padre\nlavoratore e la madre lavoratrice, per ogni bambino nei primi suoi dodici anni di vita hanno diritto\nal congedo parentale che può essere utilizzato sia su base giornaliera, che oraria; quest’ultima\nin misura pari alla metà dell’orario medio giornaliero del periodo di paga mensile\nimmediatamente precedente a quello nel corso del quale ha inizio il congedo parentale. La\nrichiesta per la loro fruizione, sia giornaliera che oraria, deve pervenire alla Società con un\npreavviso non inferiore a 5 giorni di calendario, indicando l’inizio e la fine del periodo di congedo\ne allegando il certificato di nascita, ovvero la dichiarazione sostitutiva."
         },
         "transformation": "La metà dell'orario medio giornaliero del mese precedente determina la misura della fruizione oraria, non il numero di ore equiparato a una giornata: nessuna equivalenza espressa, quindi day_hours = null."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-filtcgil-it-images-contratti-mare-15-sezione-personale-di-terra-pdf",
+              "title": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+              "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+            },
+            "page": "11",
+            "section": "Art. 10 c. 2",
+            "quote": "2 - L’organizzazione del lavoro in turni e i relativi trattamenti economici potranno essere definiti in sede di contrattazione integrativa aziendale."
+          },
+          "transformation": "shift_work: delegated to second level.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-marittimi-industria-armatoriale-time-supplements"
+          }
+        }
       }
     }
   }

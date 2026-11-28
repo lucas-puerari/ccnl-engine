@@ -465,6 +465,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-agenti-immobiliari-fiaip-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "Applied: none.night_work, none.shift_work.",
+          "Left out: travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2099,7 +2122,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "8ddfed7d12afb09e6b7b6afe167f796557dc08ff68241039d6984abafc443cb4"
+    "source_hash": "383bf8444615135a66a1bc56801f40b4f0a60738f8e2d8a45e9e1f0e17b923a3"
   },
   "work_rules": {
     "notice": {
@@ -2848,6 +2871,66 @@
           "quote": "un minimo di due ore al giorno e potrà essere abbinato agli ulteriori permessi retribuiti previsti sia"
         },
         "transformation": "The provision sets a two-hour daily minimum for hourly parental leave, not an equivalence between a full-time day of leave and a fixed number of hours. No explicit part-time scaling or date of first introduction is established."
+      }
+    },
+    "capability_basis": {
+      "night_work": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "load-aspx-file-public-ccnl-1-ccnl-contratto-collettivo-nazionale-lavoro-2025-pdf",
+              "title": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+              "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+            },
+            "page": "72",
+            "section": "Art. 107",
+            "quote": "Le parti, tenuto conto delle caratteristiche strutturali del Settore, concordano sull’opportunità che tale materia venga disciplinata a livello di singola struttura sulla base di quanto previsto dalle disposizioni di legge vigenti."
+          },
+          "transformation": "night_work: delegated to second level.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-agenti-immobiliari-fiaip-time-supplements"
+          }
+        }
+      },
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "load-aspx-file-public-ccnl-1-ccnl-contratto-collettivo-nazionale-lavoro-2025-pdf",
+              "title": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+              "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+            },
+            "page": "70",
+            "section": "Art. 105, lettera A",
+            "quote": "In relazione alle peculiari esigenze del settore, al fine di migliorare il servizio all'utenza, i datori di lavoro potranno ricorrere, con le procedure di seguito indicate alle seguenti forme di articolazione dell'orario settimanale di lavoro: A) Orario settimanale su 5 giorni"
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-agenti-immobiliari-fiaip-time-supplements"
+          }
+        }
       }
     }
   }
