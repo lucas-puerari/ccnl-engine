@@ -775,9 +775,6 @@
       "sistemazioni-idraulico-forestali-operai/apprentice_seniority",
       "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping"
     ],
-    "agreement/studi-professionali-confprofessioni.json": [
-      "studi-professionali-confprofessioni/maternity_holiday_scope"
-    ],
     "agreement/tabacco-apti.json": [
       "tabacco-apti/sickness_rules"
     ],

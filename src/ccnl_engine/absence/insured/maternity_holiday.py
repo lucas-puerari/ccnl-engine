@@ -25,6 +25,8 @@ class MaternityHoliday(BaseModel):
             does not cover, e.g. ``10-04``, a holiday from 2026.
         includes_patron_saint: Whether the employer's local patron saint day
             belongs to the holiday target when the employer states its date.
+        includes_sundays: Whether a holiday on a Sunday is topped up too, to
+            one daily quota (Studi art. 110 c. 8: "le festività").
         provenance: The clause.
     """
 
@@ -33,6 +35,7 @@ class MaternityHoliday(BaseModel):
     rate: Decimal = Field(gt=Decimal(0), le=Decimal(1))
     excluded_days: tuple[str, ...] = ()
     includes_patron_saint: bool = False
+    includes_sundays: bool = False
     provenance: RuleProvenance
 
     def holidays(
@@ -69,17 +72,32 @@ def holiday_top_up(
     integration: Decimal,
     covered: int,
     covered_end: date,
+    *,
+    sundays: bool = False,
 ) -> Decimal:
     """Return additional holiday pay after allocating monthly integration.
 
     Returns:
-        The employer share still due on the covered weekday holidays.
+        The employer share still due on the covered weekday holidays, and on
+        the Sunday ones when ``sundays``: a Sunday, with no payable day of its
+        own, is worth one daily quota of the monthly pay.
     """
     covered_pay = integration / Decimal(covered) if covered else Decimal(0)
     extra = Decimal(0)
     for day in holidays:
-        if first <= day <= last and day.weekday() != 6:
+        sunday = day.weekday() == 6
+        if first <= day <= last and (sundays or not sunday):
             paid = covered_pay if day <= covered_end else Decimal(0)
-            daily_pay = pay.deducted(day, day)[1]
+            daily_pay = _day_quota(pay) if sunday else pay.deducted(day, day)[1]
             extra += money(max(rate * daily_pay - inps_daily - paid, Decimal(0)))
     return extra
+
+
+def _day_quota(pay: MonthPay) -> Decimal:
+    """Return one daily quota of the monthly pay: the pay over its divisor.
+
+    Returns:
+        The base, seniority and absence elements of one payable day.
+    """
+    part = pay.chain.prorated(pay.quota.daily_hours or Decimal(1), pay.quota.divisor)
+    return part.base + part.seniority + part.absence_total

@@ -39,10 +39,10 @@
       "institute": "maternity_leave",
       "variant": "all",
       "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 157 (p. 102) covers holidays during compulsory and optional absence. A Sunday holiday is paid by its own quota rather than topped up; 4 October, introduced after this text, remains excluded. Optional leave without an INPS indemnity is not topped up.",
+      "rule": "Art. 157 (p. 102) covers holidays during compulsory and optional absence. A Sunday holiday is paid by its own quota rather than topped up; 4 October is covered from 2026 as a holiday by law (decision of 2026-11-17). Optional leave without an INPS indemnity is not topped up.",
       "calculation": "ccnl/ced-assoced:coverage.notes",
       "state": "absent",
-      "remediation": "Resolve the Sunday holiday's separate quota and whether 4 October and unindemnified optional leave qualify.",
+      "remediation": "Resolve the Sunday holiday's separate quota and whether unindemnified optional leave qualifies.",
       "origin": "seeded",
       "links": {
         "limitations": [

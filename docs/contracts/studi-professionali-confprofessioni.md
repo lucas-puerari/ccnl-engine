@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | maternity_leave |
+| **Limits of this contract** | — |
 
 4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -91,6 +91,7 @@ Derived from the capability registry. The scenario features and the ones outside
 tualizzata rispetto ai parametri retributivi previsti al Titolo XXVIII, art. 140, così
 come indicata nell’allegato B del presente CCNL, tenuto conto del monte ore
 formativo e dell’anzianità di servizio. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Arts. 93, 95, 97, 110 c. 8 and 124 of the texts of 16 February 2024 and 10 April 2026, by sha256, against L. 260/1949 as amended by L. 151/2025. | corrected | shift_work: none in the CCNL.<br>4 October covered from 2026 by the holiday clauses; Sunday holidays topped up during compulsory maternity. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 58 of the text of 10 April 2026 (PDF p. 81) by sha256, against D.Lgs. 81/2015 art. 16. | corrected | Modelled the availability allowance of the lavoro intermittente: 30% of the normale retribuzione and the ratei. |
 
 ## Salary table
@@ -167,12 +168,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: rol entry_ramp of art. 91 c.4 for the contratto di reimpiego (Permanent.entry_pay), read on 2026-11-06.
 
-!!! warning "studi-professionali-confprofessioni/maternity_holiday_scope · maternity_leave · impact yes · open"
+!!! note "studi-professionali-confprofessioni/maternity_holiday_scope · maternity_leave · impact yes · resolved"
     A holiday on a Sunday (paid by its own quota) and 4 October (a holiday from 2026, which the text, signed before, does not list) are not topped up.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Resolve the Sunday and 4 October scope against the applicable law.
+    **Remediation:** Resolved on 2026-11-28: 4 October is covered from 2026 and a Sunday holiday is topped up to one daily quota (work_rules.insured_absence.maternity.holiday), as decided on 2026-11-17.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

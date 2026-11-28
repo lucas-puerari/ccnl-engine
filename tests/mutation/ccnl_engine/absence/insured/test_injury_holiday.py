@@ -249,7 +249,7 @@ def test_confetra_legacy_injury_holiday_reaches_daily_pay(name: str) -> None:
 
 
 def test_confcommercio_injury_holiday_reaches_gross_quota() -> None:
-    """Jan 6: 100 gross = 60 INAIL + 40 employer, despite net ordinary bands."""
+    """Jan 6: 100 gross = 60 INAIL + 40 employer; 4 October covered by law."""
     paid = _paid(
         "commercio-confcommercio",
         date(2026, 1, 6),
@@ -262,7 +262,7 @@ def test_confcommercio_injury_holiday_reaches_gross_quota() -> None:
     assert work.insured_absence is not None
     injury = work.insured_absence.injury
     assert injury is not None
-    assert date(2027, 10, 4) not in covered_target_holidays(
+    assert date(2027, 10, 4) in covered_target_holidays(
         injury.holiday, load_national_holidays(), 2027
     )
 
@@ -302,15 +302,21 @@ def test_banded_integration_is_netted_on_the_holiday() -> None:
 def test_sunday_and_excluded_code_are_not_topped_up() -> None:
     """No extra is due on Sundays or excluded holiday codes.
 
-    Nov 1, 2026 is Sunday; Oct 4, 2027 is excluded by the clause:
-    neither increases the ordinary integration due on those days.
+    Nov 1, 2026 is Sunday under CED; Oct 4, 2027 is left out of the closed
+    list of Federmeccanica: neither increases the ordinary integration due
+    on those days.
     """
-    for first, last, injury_on in [
-        (date(2026, 11, 1), date(2026, 11, 2), date(2026, 10, 28)),
-        (date(2027, 10, 4), date(2027, 10, 5), date(2027, 9, 30)),
+    for slug, first, last, injury_on in [
+        ("ced-assoced", date(2026, 11, 1), date(2026, 11, 2), date(2026, 10, 28)),
+        (
+            "metalmeccanico-federmeccanica",
+            date(2027, 10, 4),
+            date(2027, 10, 5),
+            date(2027, 9, 30),
+        ),
     ]:
-        paid = _paid("ced-assoced", first, last, injury_on)
-        rules = load_ccnl("ced-assoced").work_rules
+        paid = _paid(slug, first, last, injury_on)
+        rules = load_ccnl(slug).work_rules
         assert rules is not None
         assert rules.insured_absence is not None
         injury = rules.insured_absence.injury

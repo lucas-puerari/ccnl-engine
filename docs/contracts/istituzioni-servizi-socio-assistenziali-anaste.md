@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-23 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 conglobato previsto dall’art. 68 del presente CCNL, con riferimento al livello di inquadramento della qualifica da
 conseguire, secondo le seguenti progressioni: |
 | 2026-11-16 | claude-opus-5-5 (ai) | Art. 45 c. 23 and art. 55 cc. 1 and 5, read in the 2025 text by sha256 and checked against the text signed on 9 October 2026 (sha256 e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381, PDF pp. 51, 55). | corrected | Applied: the 13th of the compulsory maternity leave at 20% (decision of the maintainer of 2026-11-16: a share only where the CCNL states it).<br>The Sunday holiday is paid by art. 55 c. 5 and 4 October is not a holiday of the CCNL: the existing model holds. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 1 holiday clauses that name the festività without a closed list. |
 
 ## Salary table
 
@@ -307,7 +308,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Art. 70 c. 2 (p. 55): the indennità professionale of the infermieri, 155 EUR a month on 12 payments, is a fixed allowance of levels 6 and 7 with the role 'infermiere'. The allowance is offset up to its full amount against paid Employment.individual_elements above the minimum. The TFR counts it: art. 99 does not exclude it.
     
-    Art. 45 c. 23 (PDF p. 43): the holidays of the compulsory leave are topped up to 100% of the daily pay, a stated weekday patron day included; the 13th of the compulsory leave is paid 'limitatamente all'aliquota corrispondente al 20%' (extra_month_share 0.20, the months only the leave makes accrue counted at that share). A holiday falling on a Sunday is paid by its own amount of art. 55 c. 5, not by this top-up. 4 October is not among the holidays of art. 55 c. 1, nor in the text signed on 9 October 2026, so the CCNL top-up does not cover it.
+    Art. 45 c. 23 (PDF p. 43): the holidays of the compulsory leave are topped up to 100% of the daily pay, a stated weekday patron day included; the 13th of the compulsory leave is paid 'limitatamente all'aliquota corrispondente al 20%' (extra_month_share 0.20, the months only the leave makes accrue counted at that share). A holiday falling on a Sunday is paid by its own amount of art. 55 c. 5, not by this top-up. 4 October is not among the holidays of art. 55 c. 1, but c. 23 names the festività without that list: from 2026 the top-up covers it as a holiday by law (L. 151/2025, decision of 2026-11-17).
     
 
 ## Raw data
