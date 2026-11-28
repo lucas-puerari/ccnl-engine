@@ -163,7 +163,7 @@ def test_a_promotion_on_the_first_or_in_another_month_splits_nothing() -> None:
 @pytest.mark.parametrize(
     ("ccnl", "reason"),
     [
-        ("agenti-immobiliari-fiaip", "no daily quota"),
+        ("radiotelevisive-radiofonico", "no daily quota"),
         ("edilizia-ance", "by the hour"),
     ],
 )

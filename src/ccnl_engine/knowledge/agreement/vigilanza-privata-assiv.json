@@ -357,6 +357,44 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 100, 105, 108, 115 and 116 of the CCNL 2013-2015 (UNIV PDF, OCR) by sha256; the parental leave by the hour of the shared texts of 30 May 2023 (OCR); the renewal of 30 May 2023 and the agreement of 16 February 2024 do not amend the GPG articles.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+            "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+            "sha256": "629fdc8b61bc21746e7a36e0e97242b8256aa3d7dd478bf6e06d4de8f94f7232"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+            "sha256": "44f75506c6c1dcba8b4018f473fdfca8da52d770c64009be6931499c2a2745e2"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          }
+        ],
+        "findings": [
+          "Overtime re-sourced from art. 116: rest day 35% and holidays 40% (the old bands cited another CCNL and mapped them to holiday and night holiday).",
+          "Hourly base: the normale retribuzione of art. 105 over 173.",
+          "Night: the daily allowance by service of art. 108; trasferta: 30% of the daily normale retribuzione over 26.",
+          "Parental leave by the hour regulated by the CCNL, no hours to a day of leave."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "work_rules.parental_hourly"
+        ]
       }
     ]
   },
@@ -2040,119 +2078,145 @@
     "effective_until": null,
     "source": "https://lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-n.-50-dell8",
     "verification_status": "unverified",
-    "source_hash": "1a79c2009b1b2ec1bec20a40da4f11afe0eef0e9f92f6f090c7eb9b938b73845",
+    "source_hash": "44ec11749415f4fdfbe204e8469d71d0f49b7dffb98778ac8a771b4153e8ec96",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "minimo_e_anzianita",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario feriale (ruolo tecnico-operativo; amministrativo oltre la 40a ora)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-05-04",
-                "value": 0.3,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2013-02-01",
+                "valid_until": null,
+                "value": "0.30"
               }
             ]
           },
           "applies_to_kinds": [
-            "weekday"
+            "weekday",
+            "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-vigilanza-privata-assiv-2023",
-                "title": "CCNL Vigilanza Privata e Servizi Fiduciari ASSIV 2023",
-                "kind": "tabella_retributiva",
-                "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+                "document_id": "c-ccnl-ccnl-vigilanza-privata-e-servizi-fiduciari-filcams-fisascat-2013-2015-pdf",
+                "title": "CCNL Vigilanza Privata e Servizi Fiduciari Filcams Fisascat 2013 2015",
+                "kind": "associazione",
+                "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+                "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "77",
+              "section": "Art. 116 lett. c",
+              "quote": "Le maggiorazioni per lavoro festivo e lavoro straordinario si calcolano sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105, con le seguenti percentuali: c) 30% dal primo aprile 2006 per le ore prestate in giorni feriali, secondo quanto previsto dall'art. 79, dal personale del ruolo tecnico-operativo e oltre la 40ma ora settimanale, dal personale del ruolo amministrativo;"
             },
+            "transformation": "30% of the hourly normale retribuzione for overtime on a weekday, at night too: art. 75 c. 1 (p. 55) grants no maggiorazione for night work but the daily allowance of art. 108. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-05-04"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+            }
+          }
+        },
+        {
+          "code": "OT_RIPOSO",
+          "description": "Straordinario nel giorno di riposo settimanale con diritto al recupero",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-02-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "c-ccnl-ccnl-vigilanza-privata-e-servizi-fiduciari-filcams-fisascat-2013-2015-pdf",
+                "title": "CCNL Vigilanza Privata e Servizi Fiduciari Filcams Fisascat 2013 2015",
+                "kind": "associazione",
+                "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+                "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
+              },
+              "page": "77",
+              "section": "Art. 116 lett. d",
+              "quote": "Le maggiorazioni per lavoro festivo e lavoro straordinario si calcolano sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105, con le seguenti percentuali: d) 35% per tutte le ore prestate, oltre i limiti dell'orario giornaliero contrattuale, nel giorno di riposo settimanale con diritto al recupero;"
+            },
+            "transformation": "35% for the hours beyond the daily schedule on the weekly rest day, with the right to the compensatory rest. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo (nazionali e infraset.)",
+          "description": "Straordinario nelle festività nazionali e infrasettimanali",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-05-04",
-                "value": 0.35,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2013-02-01",
+                "valid_until": null,
+                "value": "0.40"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-vigilanza-privata-assiv-2023",
-                "title": "CCNL Vigilanza Privata e Servizi Fiduciari ASSIV 2023",
-                "kind": "tabella_retributiva",
-                "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
-              },
-              "section": "Art. lavoro straordinario"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-05-04"
-            }
-          }
-        },
-        {
-          "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario festivo oltre orario giorn.",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2023-05-04",
-                "value": 0.4,
-                "provenance": null,
-                "valid_until": null
-              }
-            ]
-          },
-          "applies_to_kinds": [
+            "holiday",
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-vigilanza-privata-assiv-2023",
-                "title": "CCNL Vigilanza Privata e Servizi Fiduciari ASSIV 2023",
-                "kind": "tabella_retributiva",
-                "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+                "document_id": "c-ccnl-ccnl-vigilanza-privata-e-servizi-fiduciari-filcams-fisascat-2013-2015-pdf",
+                "title": "CCNL Vigilanza Privata e Servizi Fiduciari Filcams Fisascat 2013 2015",
+                "kind": "associazione",
+                "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+                "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "77",
+              "section": "Art. 116 lett. e",
+              "quote": "Le maggiorazioni per lavoro festivo e lavoro straordinario si calcolano sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105, con le seguenti percentuali: e) 40% per tutte le ore prestate, oltre i limiti dell'orario giornaliero contrattuale, nei giorni di festività nazionali ed infrasettimanali di cui al precedente art. 88. Tutte le maggiorazioni previste dal presente Contratto non sono cumulabili tra loro, nel senso che la percentuale maggiore assorbe la minore."
             },
+            "transformation": "40% for all the hours beyond the daily schedule on a national or weekday holiday, at night too; the higher maggiorazione absorbs the lower. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-05-04"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
             }
           }
         }
@@ -2240,8 +2304,123 @@
             }
           },
           "fixed_per_hour": true
+        },
+        {
+          "code": "NOTTE_ROAD_ZONE_ESCORT",
+          "description": "Indennità lavoro notturno giornaliera: zona stradale e trasporto scorta valori",
+          "work": "night",
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "road_zone_escort",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-02-01",
+                "valid_until": null,
+                "value": "5.61"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "c-ccnl-ccnl-vigilanza-privata-e-servizi-fiduciari-filcams-fisascat-2013-2015-pdf",
+                "title": "CCNL Vigilanza Privata e Servizi Fiduciari Filcams Fisascat 2013 2015",
+                "kind": "associazione",
+                "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+                "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
+              },
+              "page": "73",
+              "section": "Art. 108 Indennità relative ai servizi prestati, tabella punto 1",
+              "quote": "Pertanto le indennità giornaliere a valere su tutto il territorio nazionale saranno le seguenti: Tabella RUOLO TECNICO OPERATIVO Importo al 1 febbraio 2013 INDENNITA' PER LAVORO NOTTRURNO (giornaliera) Indennità per lavoro notturno (giornaliera) Zona stradale e trasporto-scorta valori Euro 5,61 Piantonamento fisso, sala conta e centrale operativa Euro 4,18"
+            },
+            "transformation": "EUR 5.61 for each night of the zona stradale e trasporto-scorta valori service. The allowances 'sono corrisposte per ogni giornata di effettiva presenza, non sono tra loro cumulabili e sono utili ai soli fini del computo della 13.ma mensilità' (same page); art. 75 c. 1 (p. 55) grants no other maggiorazione for night work. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+            }
+          }
+        },
+        {
+          "code": "NOTTE_FIXED_WATCH_COUNT_ROOM",
+          "description": "Indennità lavoro notturno giornaliera: piantonamento fisso, sala conta e centrale operativa",
+          "work": "night",
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "fixed_watch_count_room",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-02-01",
+                "valid_until": null,
+                "value": "4.18"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "c-ccnl-ccnl-vigilanza-privata-e-servizi-fiduciari-filcams-fisascat-2013-2015-pdf",
+                "title": "CCNL Vigilanza Privata e Servizi Fiduciari Filcams Fisascat 2013 2015",
+                "kind": "associazione",
+                "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+                "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
+              },
+              "page": "73",
+              "section": "Art. 108 Indennità relative ai servizi prestati, tabella punto 1",
+              "quote": "Pertanto le indennità giornaliere a valere su tutto il territorio nazionale saranno le seguenti: Tabella RUOLO TECNICO OPERATIVO Importo al 1 febbraio 2013 INDENNITA' PER LAVORO NOTTRURNO (giornaliera) Indennità per lavoro notturno (giornaliera) Zona stradale e trasporto-scorta valori Euro 5,61 Piantonamento fisso, sala conta e centrale operativa Euro 4,18"
+            },
+            "transformation": "EUR 4.18 for each night of the piantonamento fisso, sala conta e centrale operativa service. The allowances 'sono corrisposte per ogni giornata di effettiva presenza, non sono tra loro cumulabili e sono utili ai soli fini del computo della 13.ma mensilità' (same page); art. 75 c. 1 (p. 55) grants no other maggiorazione for night work. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2013-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+            }
+          }
         }
-      ]
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "c-ccnl-ccnl-vigilanza-privata-e-servizi-fiduciari-filcams-fisascat-2013-2015-pdf",
+            "title": "CCNL Vigilanza Privata e Servizi Fiduciari Filcams Fisascat 2013 2015",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+            "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
+          },
+          "page": "71",
+          "section": "Art. 105 Retribuzione normale; art. 115 divisore; art. 116 base",
+          "quote": "Per normale retribuzione si intende a tutti gli effetti previsti dal presente Contratto quella costituita dai seguenti elementi: 1. salario unico nazionale (paga base tabellare conglobata) di cui al successivo art. 106; 2. eventuali terzi elementi di cui al successivo art. 110; 3. eventuali scatti di anzianità di cui al successivo art. 111."
+        },
+        "transformation": "The supplements are measured on the normale retribuzione (paga conglobata and scatti, minimo_e_anzianita) over 173: art. 115 (p. 77) 'si ottiene dividendo convenzionalmente la retribuzione stessa per 173'; art. 116 (p. 77) computes the holiday and overtime maggiorazioni 'sulla quota giornaliera od oraria della normale retribuzione di cui all'art. 105'. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+        "note": "Scanned PDF: the quote is read from the OCR of the page.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2013-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -2429,6 +2608,70 @@
             "verification_status": "verified",
             "review_id": "2026-11-15-ai-vigilanza-privata-assiv-time-supplements"
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.30",
+        "base": "normal",
+        "divisor": "26"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "c-ccnl-ccnl-vigilanza-privata-e-servizi-fiduciari-filcams-fisascat-2013-2015-pdf",
+            "title": "CCNL Vigilanza Privata e Servizi Fiduciari Filcams Fisascat 2013 2015",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+            "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
+          },
+          "page": "68",
+          "section": "Art. 100 Rimborso spese, commi 4-5",
+          "quote": "indennità di trasferta pari al 30% della quota giornaliera della normale retribuzione mensile di cui all'art. 105 se la missione dura oltre l'orario contrattuale giornaliero di lavoro e sino alle 24 ore."
+        },
+        "transformation": "30% of the daily normale retribuzione (paga conglobata and scatti, art. 105) over 26 (art. 115, p. 77) for each day of a mission beyond the jurisdiction of the Istituto, without return within three hours and not wholly paid as work; over 24 hours 'moltiplicando il trenta per cento della quota giornaliera della normale retribuzione mensile di cui all'art. 105 per il numero dei giorni di missione'. The documented expenses are reimbursed apart. It states no TFR rule: the event states it. The renewal of 30 May 2023 (sha256 44f75506...) and the agreement of 16 February 2024 (sha256 fd68b159...) amend the minima, the una tantum and the servizi fiduciari section, not this article.",
+        "note": "Scanned PDF: the quote is read from the OCR of the page.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2013-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+        }
+      }
+    },
+    "parental_hourly": {
+      "regulated": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "univ-testi-condivisi-2023-05-30",
+            "title": "Ipotesi di accordo 30 maggio 2023, tabelle e testi condivisi (UNIV)",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+            "sha256": "629fdc8b61bc21746e7a36e0e97242b8256aa3d7dd478bf6e06d4de8f94f7232"
+          },
+          "page": "38",
+          "section": "Articolo ... - Congedo parentale, comma (2)",
+          "quote": "(2) Il congedo parentale può essere frazionato, anche a ore, secondo quanto previsto dalle vigenti disposizioni di legge, in misura pari alla metà dell'orario giornaliero e, comunque, non inferiore a quattro ore giornaliere. Il predetto congedo può essere cumulato con il riposo giornaliero di cui articolo ... e con permessi retribuiti di cui all'articolo ... , fino a concorrenza dell'orario giornaliero."
+        },
+        "transformation": "The CCNL regulates the leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): half the daily hours, at least four hours a day, cumulable with the daily rests and the paid permits up to the daily hours, against the ban on cumulation of the general criterion of c. 1-ter: regulated = true. It sets no hours equal to a day of leave: day_hours = null, a day of leave is the average daily hours. No part-time scaling. The shared texts are part of the renewal of 30 May 2023 (sha256 44f75506...), in force from 1 June 2023 with the ruleset.",
+        "note": "Scanned PDF: the quote is read from the OCR of the page.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
         }
       }
     }

@@ -105,12 +105,12 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "vigilanza-privata-assiv-sf/apprenticeship_rule_unsourced · base_salary · impact unknown · open"
+!!! warning "vigilanza-privata-assiv-sf/apprenticeship_rule_unsourced · base_salary · impact unknown · unsourced"
     APPRENTICESHIP: modelled as 100% of the destination level. The art. 86 quoted before is of the FEDERDAT CCNL (CNEL HV51), not of this one; the apprenticeship clause of HV17 was not read.
 
     **Applies when:** `base_salary` applies; contract type in apprentice.
 
-    **Remediation:** Read the apprenticeship clause of the HV17 text for the servizi fiduciari and model its track.
+    **Remediation:** Find the annex 'Riordino della disciplina del rapporto di apprendistato' the HV17 text refers to, model its track, then resolve this limitation.
 
 !!! warning "vigilanza-privata-assiv-sf/apprentice_seniority · seniority · impact unknown · unsourced"
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.

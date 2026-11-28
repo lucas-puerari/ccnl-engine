@@ -64,7 +64,30 @@
               "apprentice"
             ]
           },
-          "remediation": "Read the apprenticeship clause of the HV17 text for the servizi fiduciari and model its track."
+          "remediation": "Find the annex 'Riordino della disciplina del rapporto di apprendistato' the HV17 text refers to, model its track, then resolve this limitation.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/149",
+              "sha256": "81a955e90c3bc3d991eff2c2095dd60506475f5e9553dfe8e94a767fce7738cd",
+              "title": "CNEL accordo 149, CCNL HV17: p. 46 refers the apprenticeship (artt. 35-51) to an annex, p. 121 promises to file it by 30/6/2013; the annex is not in the deposit."
+            },
+            {
+              "url": "https://migr.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf",
+              "sha256": "49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab",
+              "title": "ASSIV copy of the signed CCNL (2018 upload): no apprenticeship annex."
+            },
+            {
+              "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+              "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef",
+              "title": "ANIVP copy 2013-2015: the index lists 'Capo 1 - Apprendistato' only, no text."
+            },
+            {
+              "url": "https://uiltucs.it/wp-content/uploads/2024/07/IPOTESI-CCNL-VIGILANZA-PRIVATA-16.02.2024.pdf",
+              "sha256": "96a2d7ffc954a3da46969d05eec9bd25e20f8743800b58e268d145daad271cee",
+              "title": "Ipotesi of 16/2/2024: no apprenticeship pay clause; d.lgs. 81/2015 art. 42 c. 5 lett. b sets no default pay either."
+            }
+          ]
         }
       },
       {
@@ -1829,7 +1852,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "05e8ceb3e80bab69e90aaed269a7e825c426f819a59e374578b66c2ec858668f",
+    "source_hash": "ca63a731dc2a6305cdf870dc4630fa01f0491ba47ebd94b9ab8bb2cb229bd257",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

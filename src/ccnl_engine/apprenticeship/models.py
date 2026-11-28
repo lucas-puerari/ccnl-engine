@@ -104,7 +104,10 @@ class ApprenticeshipPercentage(BaseModel):
 
     ``reference_level`` is the level whose pay the percentages apply to when
     it is not the destination level itself (e.g. CCNL Edilizia Artigianato
-    pays every group as a percentage of level 2 or 3).
+    pays every group as a percentage of level 2 or 3).  ``objective_one``
+    marks the track of the apprentices working in an Objective 1 area
+    (``Apprentice.objective_one_area``): a CCNL with such a track pays its
+    other tracks outside those areas.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -115,6 +118,7 @@ class ApprenticeshipPercentage(BaseModel):
     periods: tuple[ApprenticeshipPeriod, ...]
     reference_level: str | None = None
     subsectors: tuple[str, ...] = ()
+    objective_one: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

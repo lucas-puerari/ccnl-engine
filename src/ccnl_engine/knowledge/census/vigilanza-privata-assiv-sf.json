@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "vigilanza-privata-assiv-sf",
-  "requirements": [
-    {
-      "id": "apprenticeship_rule_unsourced",
-      "institute": "base_salary",
-      "variant": "apprentice",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "APPRENTICESHIP: modelled as 100% of the destination level. The art. 86 quoted before is of the FEDERDAT CCNL (CNEL HV51), not of this one; the apprenticeship clause of HV17 was not read.",
-      "calculation": "ccnl/vigilanza-privata-assiv-sf:coverage.notes",
-      "state": "unverified",
-      "remediation": "Read the apprenticeship clause of the HV17 text for the servizi fiduciari and model its track.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "vigilanza-privata-assiv-sf/apprenticeship_rule_unsourced"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

@@ -509,6 +509,32 @@
         "checked": [
           "work_rules.travel_allowance"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-fiaip-close",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The readings of the una tantum of art. 163, the daily quota of art. 160 and the scatti of art. 157 of the official edition of the CCNL of 19 May 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "Una tantum readings: the months of service from art. 163 and art. 152 (p. 93, a fraction of at least 15 days is a month); the part time from art. 64 (p. 61); the covered months, January 2024 to April 2025, as arrears from art. 193 (p. 107) with art. 158 and art. 178 keeping it out of the retribuzione and the TFR base. The una tantum leaves the engine limitation una_tantum_readings.",
+          "The signed ipotesi of 19 May 2025 published by FIAIP (p. 8, scan) prints other eligibility dates for the una tantum (hire before 1 January 2025; pro rata from 1 January 2023 to 1 September 2025); the official edition of the signatory unions prints 1 January 2024 and 1 May 2025, consistent with the end of the previous contract on 30 April 2025 (art. 193). The file keeps the official edition.",
+          "Absence: art. 160 (p. 96) sets the daily quota at the monthly pay over 26 for deductions and payments: work_rules.absence_rules by_26.",
+          "Seniority: art. 157 (p. 95) verified: ten scatti every 36 months, the per-level amounts unchanged; the apprentice is paid the amounts of the level of art. 40 (p. 41)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum[UT_2025].readings",
+          "work_rules.absence_rules",
+          "parameters.seniority_increments"
+        ]
       }
     ]
   },
@@ -560,23 +586,31 @@
       "cadence_months": 36,
       "maximum_count": 10,
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-agenti-immobiliari-fiaip-2025-pdf",
-            "title": "CCNL Agenti Immobiliari Professionali FIAIP 19/05/2025",
-            "kind": "associazione",
-            "url": "https://www.ebnaip.it/"
+            "document_id": "agenti-immobiliari-fiaip-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso - Codice CNEL H0B1 - 19 maggio 2025 - Testo ufficiale",
+            "kind": "altro",
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "published_on": "2025-05-19",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
           },
-          "section": "Art. 157 — Aumenti Periodici di Anzianità"
+          "page": "95",
+          "section": "Art. 157 Aumenti periodici di anzianità",
+          "quote": "Per l'anzianità di servizio maturata presso lo stesso datore di lavoro, il personale ha diritto a dieci scatti triennali. Gli importi degli aumenti periodici, in cifra lorda fissa mensile, sono determinati per ciascun livello di inquadramento, nelle seguenti misure e con le seguenti decorrenze: Livello € Q 33,05 I 30,99 II 28,41 III 25,31 IV 23,24 V 22,21 VI 21,17"
         },
+        "transformation": "Ten increments every 36 months, the per-level amounts of the table. Each is paid from the first day of the month after the triennio ('con decorrenza dal primo giorno del mese immediatamente successivo a quello in cui si compie il triennio'), and on a new increment or a change of level all are priced at the table of the current level (on_promotion unset). 'Il personale' includes the apprentice, whose 'livelli di inquadramento professionale e il conseguente trattamento economico' are those of art. 40 (p. 41): the amounts of the level he is classified at (apprentice_level_amount).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T12:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T12:00:00Z",
           "verification_status": "verified",
-          "effective_from": "2025-05-01"
-        },
-        "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+          "review_id": "2026-11-28-ai-fiaip-close"
+        }
       },
       "amount_by_level": {
         "Q": {
@@ -729,6 +763,89 @@
             "verified_at": "2026-11-09T20:45:48Z",
             "verification_status": "verified",
             "review_id": "2026-11-09-ai-una-tantum-quote"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "agenti-immobiliari-fiaip-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso - Codice CNEL H0B1 - 19 maggio 2025 - Testo ufficiale",
+                "kind": "altro",
+                "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+                "published_on": "2025-05-19",
+                "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+              },
+              "page": "93",
+              "section": "Art. 152 Computo frazione annua anzianità",
+              "quote": "Ad eccezione degli effetti derivanti dalla normativa sugli scatti di anzianità, le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
+            },
+            "transformation": "Art. 163 pays a hire within the vacancy 'proporzionalmente ai mesi lavorati tra la data di assunzione e il 1° maggio 2025': the months of service from the hire, not the days of presence, so an absence does not reduce them. Art. 152 counts a fraction of a month of at least 15 days as a whole month for every contractual effect but the scatti: month_min_days 15. The share is the months served over the 16 months from 1 January 2024 to 30 April 2025, the period a hire before it is paid in full for.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fiaip-close"
+            }
+          },
+          "part_time": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "agenti-immobiliari-fiaip-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso - Codice CNEL H0B1 - 19 maggio 2025 - Testo ufficiale",
+                "kind": "altro",
+                "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+                "published_on": "2025-05-19",
+                "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+              },
+              "page": "61",
+              "section": "Art. 64 Principio di non discriminazione e riproporzionamento",
+              "quote": "Il riproporzionamento del trattamento economico e normativo del lavoratore assunto a tempo parziale si determina sulla base del rapporto fra orario settimanale o mensile ridotto ed il corrispettivo orario intero previsto dal presente CCNL, fatte salve le integrazioni di cui alle specifiche normative, così come definite ai successivi articoli."
+            },
+            "transformation": "A part-time worker is paid the una tantum in proportion to the weekly hours over the full-time 40 of art. 103: the hours stated for the run of the installment, the only ones the run holds; Art. 163 sets no other part-time rule.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fiaip-close"
+            }
+          },
+          "taxation": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "agenti-immobiliari-fiaip-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso - Codice CNEL H0B1 - 19 maggio 2025 - Testo ufficiale",
+                "kind": "altro",
+                "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+                "published_on": "2025-05-19",
+                "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+              },
+              "page": "107",
+              "section": "Art. 193 Decorrenza e durata",
+              "quote": "Le parti, alla luce del principio di ultra-vigenza condiviso nei precedenti rinnovi e preso atto, che il precedente contratto cessa la sua vigenza in data 30 aprile 2025, concordano che il presente contratto decorre dal 1° maggio 2025 e avrà vigore fino a tutto il 31 dicembre 2027."
+            },
+            "transformation": "The una tantum of art. 163 pays the months from 1 January 2024 to the end of the previous contract on 30 April 2025, before the new tables from 1 May 2025: it is the arrears of those months. The share of the months of a year before the payment is taxed apart (art. 17 c. 1 lett. b TUIR), the rest with the run. As an una tantum it is outside the retribuzione of art. 158 and the TFR base of art. 178 ('le somme concesse occasionalmente a titolo di \"una tantum\"').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fiaip-close"
+            }
           }
         }
       }
@@ -2143,7 +2260,7 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "66d3b9ac1af2fc53faa757f55e645466b504b65ea48ad8170c99b69839b2666b"
+    "source_hash": "7c5343697516df7da4601fe17f58e65f2d254e869010aab288a308f2deb485fe"
   },
   "work_rules": {
     "notice": {
@@ -2312,6 +2429,37 @@
           "verified_at": "2026-11-01T12:51:22Z",
           "verification_status": "verified",
           "review_id": "2026-11-01-ai-notice"
+        }
+      }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_26",
+      "daily_hours": null,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "agenti-immobiliari-fiaip-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso - Codice CNEL H0B1 - 19 maggio 2025 - Testo ufficiale",
+            "kind": "altro",
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "published_on": "2025-05-19",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          },
+          "page": "96",
+          "section": "Art. 160 Quota giornaliera",
+          "quote": "La quota giornaliera della retribuzione si ottiene, in tutti i casi, dividendo l'importo mensile per il divisore convenzionale 26, fatto salvo quanto previsto dall'art.137. Il divisore convenzionale di cui al presente articolo stabilisce l'equivalenza di trattamento sia per le trattenute che per il pagamento delle giornate lavorative."
+        },
+        "transformation": "An unpaid day is deducted at the monthly pay over 26, for deductions and payments alike; the exception of art. 137 is the sickness integration only.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T12:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-fiaip-close"
         }
       }
     },

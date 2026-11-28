@@ -1743,8 +1743,7 @@
       "status": "open",
       "rulesets": [
         "chimica-affini-pmi-unionchimica",
-        "tessile-pmi-uniontessile",
-        "vigilanza-privata-assiv"
+        "tessile-pmi-uniontessile"
       ],
       "applies_when": {
         "trigger": "path"
@@ -3295,7 +3294,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "agenti-immobiliari-fiaip",
         "legno-arredamento-federlegno",
         "noleggio-autobus-conducente-anav",
         "poste-italiane-k700",
