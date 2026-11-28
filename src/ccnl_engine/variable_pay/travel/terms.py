@@ -6,7 +6,12 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.errors import MissingRuleError
+
 if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["TravelTerms"]
@@ -25,6 +30,8 @@ class TravelTerms:
         monthly_pay: Monthly retribuzione di fatto, for a share of it.
         monthly_normal: Monthly minimum and seniority increments, the
             normale retribuzione of a share of it.
+        category: Category of the worker, for an allowance of some
+            categories only; ``None`` when unknown.
     """
 
     rules: CcnlTravelAllowance | None
@@ -32,6 +39,7 @@ class TravelTerms:
     monthly_minimum: Decimal = _ZERO
     monthly_pay: Decimal = _ZERO
     monthly_normal: Decimal = _ZERO
+    category: WorkerCategory | None = None
 
     def monthly(self, base: str) -> Decimal:
         """Return the monthly pay a share of the daily pay is taken of.
@@ -42,3 +50,20 @@ class TravelTerms:
         if base == "minimum":
             return self.monthly_minimum
         return self.monthly_normal if base == "normal" else self.monthly_pay
+
+    def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
+        """Return whether the worker has the CCNL allowance by category.
+
+        Returns:
+            ``True`` without categories, else whether the worker's is one.
+
+        Raises:
+            MissingRuleError: When the allowance is of some categories and
+                the worker's is unknown.
+        """
+        if not rules.categories:
+            return True
+        if self.category is None:
+            msg = "the CCNL pays the trasferta to some categories only: state it"
+            raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+        return self.category in rules.categories

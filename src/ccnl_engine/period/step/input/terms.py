@@ -30,6 +30,7 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
         ctx.regular_chain.base,
         cash_pay(ctx.regular_chain),
         ctx.regular_chain.base + ctx.regular_chain.seniority,
+        ctx.worker_category,
     )
 
 
