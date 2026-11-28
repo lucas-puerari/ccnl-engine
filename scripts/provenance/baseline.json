@@ -573,7 +573,6 @@
       "lapidei-industria/sickness_pay_cap_across_episodes"
     ],
     "agreement/laterizi-industria-f021.json": [
-      "laterizi-industria-f021/apprentice_seniority",
       "laterizi-industria-f021/asq_seniority_from_as"
     ],
     "agreement/legno-arredamento-federlegno.json": [
@@ -627,7 +626,6 @@
       "noleggio-autobus-conducente-anav/una_tantum_effective_work_months"
     ],
     "agreement/ooss-unsic-confsal.json": [
-      "ooss-unsic-confsal/apprentice_seniority",
       "ooss-unsic-confsal/level_5_apprentice_one_level_below"
     ],
     "agreement/operai-agricoli-florovivaisti.json": [
@@ -678,7 +676,6 @@
       "radiotelevisive-televisivo/inps_rates_reused_unverified"
     ],
     "agreement/rsa-aiop.json": [
-      "rsa-aiop/apprentice_seniority",
       "rsa-aiop/apprenticeship_under_classification",
       "rsa-aiop/seniority_premium_2023"
     ],
@@ -700,7 +697,6 @@
     ],
     "agreement/sistemazioni-idraulico-forestali-operai.json": [
       "sistemazioni-idraulico-forestali-operai/apprentice_inps_rates_unsourced",
-      "sistemazioni-idraulico-forestali-operai/apprentice_seniority",
       "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping"
     ],
     "agreement/tabacco-apti.json": [
