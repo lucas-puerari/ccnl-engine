@@ -115,20 +115,8 @@
         "text": "ARCO FUND: employer complementary pension contribution from 01/07/2026 = 1.90%, from 01/01/2028 = 2.00% (2025 renewal Art. 55). The ARCO base is: paga tabellare + contingenza + EDR + indennita funzione quadri (where applicable). Not modelled: parameters.employer_funds holds no ARCO fund, so a PensionFundEnrolment in ARCO is rejected; the schema holds CCNL pension funds on enrolment (employer_funds), as other CCNLs do (review of 2026-10-30)"
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note."
-        }
+        "kind": "info",
+        "text": "APPRENTICE SENIORITY (art. 9, PDF p. 25): during the apprenticeship the pay is the minimum of the level of each period (minimo, ex contingenza, EDR), without increments (apprentice_amount 0); for a worker kept on, the whole apprenticeship counts in the seniority for every institute (apprenticeship_credit_share 1)."
       },
       {
         "kind": "info",
@@ -250,6 +238,29 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-laterizi-industria-f021-apprentice-seniority",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether and how apprentices accrue seniority increments.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "Art. 9 - Apprendistato (PDF p. 25): il periodo di apprendistato, per il lavoratore confermato a tempo indeterminato, verrà computato nell’anzianità di servizio, oltre che ai fini previsti dalla legge, ai fini di tutti gli istituti disciplinati dal contratto collettivo nazionale di lavoro.",
+          "The apprentice_seniority limitation is replaced by the rule the text gives."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.seniority_increments",
+          "coverage.notes"
         ]
       }
     ]
@@ -392,7 +403,17 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2020-02-12",
+            "valid_until": null,
+            "value": "0"
+          }
+        ]
+      },
+      "apprenticeship_credit_share": "1"
     },
     "accrual_rule": {
       "min_days": 15,
@@ -3737,7 +3758,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "e8097a9e7a53d3d1ce26d9886679015456c0bc3e8fad762a91cb7ffe5f68a401",
+    "source_hash": "7af587534650e927aaccb7b1faffe0f176d68c52e03bcbd265f578a592a9e58d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -86,20 +86,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note."
-        }
+        "kind": "info",
+        "text": "APPRENTICE SENIORITY (art. 23, PDF p. 11): what the apprenticeship article does not rule follows the rules of the staff hired without a term, so an apprentice accrues the seniority award of art. 48 of the level (40 euro after five years in the same firm and level), which a 36- or 42-month apprenticeship does not reach on its own."
       },
       {
         "kind": "simplification",
@@ -286,7 +274,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -2100,7 +2089,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "848c041f84a2931a9c0c603e1160ecdb33afcebce982b80e3e2fd837cebf0858",
+    "source_hash": "ba98332d4533597adc043c25997f7030e1e19dc1df0bab7cd39b0a3537784b74",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2486,6 +2475,29 @@
         "independence": "separate_model",
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-rsa-aiop-apprentice-seniority",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether and how apprentices accrue seniority increments.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          }
+        ],
+        "findings": [
+          "Articolo 23 - Apprendistato (PDF p. 11): Per quanto non espressamente contemplato dalle disposizioni normative, valgono le norme previste dal presente articolo contrattuale o, in carenza, quelle relative al personale assunto a tempo indeterminato.",
+          "The apprentice_seniority limitation is replaced by the rule the text gives."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.seniority_increments",
+          "coverage.notes"
         ]
       }
     ]

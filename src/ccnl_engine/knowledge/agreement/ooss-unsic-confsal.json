@@ -113,20 +113,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note."
-        }
+        "kind": "info",
+        "text": "APPRENTICE SENIORITY (PDF p. 34; Appendice n. 1, pp. 41 and 46): the apprenticeship is a subordinate contract without a term and the increments are due to every employee, 1% of the minimum of the level applied for each three years; the CCNL sets no apprentice amount of its own, so the apprentice accrues those of the level applied."
       },
       {
         "kind": "info",
@@ -281,6 +269,29 @@
         "checked": [
           "work_rules.sunday_holidays"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-ooss-unsic-confsal-apprentice-seniority",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether and how apprentices accrue seniority increments.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
+            "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
+          }
+        ],
+        "findings": [
+          "Scatti di anzianità (PDF p. 34): Ai lavoratori dipendenti sono riconosciuti aumenti periodici di anzianità (“scatti di anzianità”) con periodicità triennale, nella misura dell’ 1% del minimo retributivo mensile previsto per il livello di inquadramento applicato.",
+          "The apprentice_seniority limitation is replaced by the rule the text gives."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.seniority_increments",
+          "coverage.notes"
+        ]
       }
     ]
   },
@@ -426,7 +437,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -1406,7 +1418,7 @@
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
     "verification_status": "unverified",
-    "source_hash": "d7454be75942099bcafb4ef5dec6f81fd0a88d1d00696b3ec4793a9ef6ed8d24",
+    "source_hash": "b7b6866aecf05745bc5ce097b3316c54ab268e83fc9c785ac8e8a86528da7c63",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
