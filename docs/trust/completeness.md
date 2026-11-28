@@ -102,7 +102,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [cinema-audiovisivi-industria](../contracts/cinema-audiovisivi-industria.md) | `spettacolo-media` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 6 non-native capabilities |
 | [commercio-confcommercio](../contracts/commercio-confcommercio.md) | `commercio` | production | 2027-03-31 | 0 rows | complete except 3 declared residuals |
 | [comunicazione-artigianato-confartigianato](../contracts/comunicazione-artigianato-confartigianato.md) | `carta-grafica` | exploratory | — | 5 rows | 5 open requirements; 3 monetary limitations; 2 outside_input limitations; 8 non-native capabilities |
-| [concia-unic](../contracts/concia-unic.md) | `pelli-calzature` | reviewed | — | 1 rows | 1 open requirement; 1 monetary limitation; 5 non-native capabilities |
+| [concia-unic](../contracts/concia-unic.md) | `pelli-calzature` | reviewed | — | 1 rows | 1 open requirement; 1 monetary limitation |
 | [consorzi-agrari-assocap](../contracts/consorzi-agrari-assocap.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 6 non-native capabilities |
 | [consorzi-di-bonifica-snebi](../contracts/consorzi-di-bonifica-snebi.md) | `bonifica-forestazione` | exploratory | — | 2 rows | 2 open requirements; 1 weak rule; 1 monetary limitation; 6 non-native capabilities |
 | [contoterzismo-caiagromec](../contracts/contoterzismo-caiagromec.md) | `agricoltura` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |

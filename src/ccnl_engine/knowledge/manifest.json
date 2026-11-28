@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "5e653d6967ef3160633793e5d129000e88ef6fe49c562e7a49036a674f5f58db",
+      "source_hash": "58e45e039db69335ec8bb2059e57aadd9c66394f183cea07862c80ca5e89f8d5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
