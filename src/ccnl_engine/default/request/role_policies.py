@@ -42,7 +42,8 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.fund_opt_ins",
         FactEnforcement.REPORTED,
         "unknown choice of a fund that covers only the worker paying its "
-        "worker share (Alimentari FASA from 1 June 2029): nothing is posted "
+        "worker share (Alimentari FASA from 1 June 2029) or that the worker "
+        "may waive in writing (FIA, impiegati agricoli): nothing is posted "
         "for it, with a missing_fact fund_opt_ins blocker; an empty set "
         "states that the worker pays none",
     ),

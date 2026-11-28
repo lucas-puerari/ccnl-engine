@@ -112,13 +112,20 @@ class ContractualFund(BaseModel):
         charged_in_month: Month of the year the yearly amounts are charged
             whole, by year (a value 1-12 from each ``valid_from``); ``None``
             charges them a twelfth a month.
+        charged_in_months: Months of the year the yearly amounts are
+            charged in equal instalments (FIA, impiegati agricoli art. 42:
+            January and June); empty charges them as ``charged_in_month``
+            says.
         welfare: Whether the employer amount is a welfare benefit made
             available to the worker (goods and services, outside the pay)
             rather than a contribution to a fund.
         opt_in_from: Day from which the fund covers only the worker who
             chose to pay its worker share (``Employment.fund_opt_ins``); one
             who does not leaves it, the employer share with it (Alimentari
-            art. 74 quater, FASA from 1 June 2029).
+            art. 74 quater, FASA from 1 June 2029).  It also states a fund
+            every worker joins unless waiving it in writing (FIA,
+            impiegati agricoli art. 42, "salvo rinuncia scritta"): the
+            worker who has not waived it is named.
         provenance: Source of the clause.
     """
 
@@ -151,9 +158,42 @@ class ContractualFund(BaseModel):
     alternative_tfr: bool = False
     alternative_scaled: bool = True
     charged_in_month: TimeSeries | None = None
+    charged_in_months: frozenset[int] = frozenset()
     welfare: bool = False
     opt_in_from: date | None = None
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _check_instalments(self) -> Self:
+        if self.charged_in_months and self.charged_in_month is not None:
+            msg = f"{self.code}: state charged_in_month or charged_in_months"
+            raise ValueError(msg)
+        if not self.charged_in_months <= frozenset(range(1, 13)):
+            msg = f"{self.code}: charged_in_months are months 1-12"
+            raise ValueError(msg)
+        return self
+
+    @property
+    def yearly_parts(self) -> Decimal:
+        """Parts the yearly amounts are split in: one per month charged."""
+        if self.charged_in_months:
+            return Decimal(len(self.charged_in_months))
+        return Decimal(1 if self.charged_in_month is not None else 12)
+
+    def charged_on(self, day: date) -> bool | None:
+        """Whether the yearly amounts are charged in the month of ``day``.
+
+        Returns:
+            ``None`` for a fund charged every month; otherwise whether the
+            month is one charged, false before the first year
+            ``charged_in_month`` names.
+        """
+        if self.charged_in_months:
+            return day.month in self.charged_in_months
+        if self.charged_in_month is None:
+            return None
+        period = self.charged_in_month.period_at(day)
+        return period is not None and period.value == day.month
 
     def excludes_contract(self, contract_type: object) -> bool:
         """Whether ``permanent_only`` leaves out a worker on ``contract_type``.

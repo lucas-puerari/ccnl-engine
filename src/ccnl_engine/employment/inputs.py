@@ -162,8 +162,8 @@ class Employment:
             employer, each a :class:`~ccnl_engine.personal_withholding.inputs.
             PersonalWithholding` with its own id; a list is stored as a tuple.
         fund_opt_ins: Codes of the contractual funds whose optional worker share
-            the worker chose to pay (Alimentari FASA from 1 June 2029); an empty
-            set for none.  ``None`` means not known.
+            the worker pays (Alimentari FASA from 2029; FIA unless waived in
+            writing); an empty set for none.  ``None`` means not known.
         tax_returns: The 730-4 statements the employer received, which the
             payslips settle (:mod:`~ccnl_engine.withholding.assistance`).
         contribution_exemption: The exemption of the employer contributions

@@ -119,7 +119,8 @@ class PeriodCalculationRequest:
         seniority: Recognised seniority, aged to the competence month; ``None``
             unknown, a ``missing_fact`` blocker when the level pays on seniority.
         roles: Role codes of allowances and former-worker pay; ``None`` unknown.
-        fund_opt_ins: Funds whose optional worker share the worker pays.
+        fund_opt_ins: Funds whose optional worker share the worker pays, or
+            that the worker joins and has not waived in writing.
         presence_days: Count of days actually present at work in the month.
         site_presence_days: Subset of those days present at the work site.
             ``None`` means the count is missing, not zero.
