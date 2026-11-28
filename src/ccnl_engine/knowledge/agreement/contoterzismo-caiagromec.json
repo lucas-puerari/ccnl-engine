@@ -198,6 +198,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-sunday-holidays",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ]
       }
     ]
   },
@@ -2385,7 +2406,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "3cd286c75a7bc24ccd1b3bc02ba6b69ec58d278929f84014d32b2e88cae75c8a",
+    "source_hash": "93d4918e3d4cde04ca14e7171fea980e86465a2054587e394fb2f3f57e48db45",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2815,6 +2836,37 @@
             "review_id": "2026-11-28-ai-contoterzismo-caiagromec-time-supplements"
           }
         }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26"
+      ],
+      "divisor": "26",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "CCNL-CONTOTERZISMO-2024-2027-FAICISL",
+            "title": "Contratto collettivo nazionale di lavoro per i lavoratori dipendenti dalle imprese che esercitano attività agromeccaniche (contoterzismo in agricoltura), 2024–2027",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          },
+          "page": "18",
+          "section": "Art. 13, FESTIVITA' (OCR pdftoppm -r 300 + tesseract -l ita); divisore: art. 19, pagina PDF 21",
+          "quote": "nella ricorrenza delle feste nazionali ed infrasettimanali di cui al presente articolo, anche se cadono\ndi domenica, sarà usato ai lavoratori il seguente trattamento:\n\na) se non lavorano sarà corrisposta una giornata normale di paga compreso ogni accessorio;"
+        },
+        "transformation": "Se una festività fissa elencata all'art. 13 coincide con la domenica, riconoscere una giornata normale di paga oltre alla normale paga mensile; quota giornaliera mensile / 26 secondo l'art. 19 (pagina PDF 21). Non estendere la coincidenza domenicale al sabato o ad altro giorno di riposo. Esclusi dall'elenco: lunedì di Pasqua (mai domenica), patrono (riposo compensativo specifico), 4 novembre (trattamento speciale nella prima domenica di novembre, da implementare separatamente). Per i tempi determinati coordinare con l'indennità festività dell'art. 19."
       }
     }
   }

@@ -13,6 +13,10 @@ months: 12 of 2024 and 4 of 2025.
   with the run.
 - Hired 1 October 2024: 7 of the 16 months, 43.75.
 - Half time: 50.00.
+
+The readings are sourced (art. 152 p. 93, art. 64 p. 61, art. 193 p. 107):
+the run carries no engine limitation and its decision is final, or
+incomplete without the employment period.
 """
 
 from __future__ import annotations
@@ -35,8 +39,13 @@ from ccnl_engine import (
     PeriodResult,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.una_tantum.rules import UNA_TANTUM, una_tantum_events
-from ccnl_engine.decision.models import DecisionOrigin
+from ccnl_engine.compensation.una_tantum.decisions import _status
+from ccnl_engine.compensation.una_tantum.rules import (
+    UNA_TANTUM,
+    una_tantum_events,
+    unsourced,
+)
+from ccnl_engine.decision.models import CalculationStatus, DecisionOrigin
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     Permanent,
@@ -94,7 +103,7 @@ def test_may_2026_pays_the_whole_installment_apart() -> None:
     """Every covered month is of an earlier year."""
     result = _run(2026, 5)
     assert _arrears(result) == [("2025-04", "separate_taxation", Decimal("100.00"))]
-    assert UNA_TANTUM in {lim.id for lim in result.limitations}
+    assert UNA_TANTUM not in {lim.id for lim in result.limitations}
 
 
 def test_september_2025_splits_2024_from_2025() -> None:
@@ -121,7 +130,7 @@ def test_september_2025_splits_2024_from_2025() -> None:
     ]
     assert una_tantum_events(
         request, load_ccnl("agenti-immobiliari-fiaip"), RunKind.THIRTEENTH
-    ) == ((), False)
+    ) == ((), ())
 
 
 def test_a_hire_within_the_vacancy_is_paid_its_months() -> None:
@@ -138,14 +147,23 @@ def test_a_half_time_is_paid_half() -> None:
     ]
 
 
-@pytest.mark.parametrize("hired", [date(2025, 6, 1), None])
+@pytest.mark.parametrize(
+    ("hired", "status", "reason"),
+    [
+        (date(2025, 6, 1), "final", "una_tantum_not_owed"),
+        (None, "incomplete", "una_tantum_employment_period_missing"),
+    ],
+)
 def test_no_payment_after_the_vacancy_or_without_the_period(
-    hired: date | None,
+    hired: date | None, status: str, reason: str
 ) -> None:
-    """Hired after April 2025, or not stated: nothing, the path reported."""
+    """Hired after April 2025: owed nothing; not stated: incomplete, not zero."""
     result = _run(2026, 5, hired)
     assert _arrears(result) == []
-    assert UNA_TANTUM in {lim.id for lim in result.limitations}
+    assert UNA_TANTUM not in {lim.id for lim in result.limitations}
+    (decision,) = (d for d in result.decisions if d.capability == "una_tantum")
+    assert (decision.status.value, decision.reason_code) == (status, reason)
+    assert decision.amount == Decimal(0)
 
 
 def test_a_month_without_an_installment_pays_none() -> None:
@@ -156,13 +174,27 @@ def test_a_month_without_an_installment_pays_none() -> None:
 
 
 def test_the_run_traces_the_una_tantum_it_pays() -> None:
-    """A provisional una_tantum decision with the amount paid as arrears."""
+    """A final una_tantum decision with the amount paid as arrears."""
     result = _run(2026, 5)
 
     (decision,) = (d for d in result.decisions if d.capability == "una_tantum")
-    assert decision.status.value == "provisional"
+    assert decision.status.value == "final"
     assert decision.reason_code == "contractual_una_tantum"
     assert decision.amount == Decimal("100.00")
     code = str(decision.inputs["una_tantum"])
     assert decision.rule.endswith(f"parameters.una_tantum[{code}]")
     assert decision.source is not None
+
+
+def test_an_una_tantum_without_its_readings_stays_provisional() -> None:
+    """The same una tantum without its readings is the path, provisional."""
+    una = load_ccnl("agenti-immobiliari-fiaip").parameters.una_tantum[0]
+    unread = una.model_copy(update={"readings": None})
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(employment_period=None),
+    )
+
+    assert _status(request, (una, unread)) == (CalculationStatus.PROVISIONAL, None)
+    assert unsourced((una, unread))
+    assert not unsourced((una,))

@@ -34,6 +34,10 @@ class TravelTerms:
             categories only; ``None`` when unknown.
         roles: Role codes of the worker (``Employment.roles``), for an
             allowance of some roles only; ``None`` when unknown.
+        legacy: Whether the employer belongs to the legacy section, for a
+            CCNL with an allowance of its own; ``None`` when unknown.
+        pay_parts: Elements of ``monthly_pay`` by code, for a share that
+            leaves some out.
     """
 
     rules: CcnlTravelAllowance | None
@@ -43,16 +47,44 @@ class TravelTerms:
     monthly_normal: Decimal = _ZERO
     category: WorkerCategory | None = None
     roles: frozenset[str] | None = None
+    legacy: bool | None = None
+    pay_parts: tuple[tuple[str, Decimal], ...] = ()
 
-    def monthly(self, base: str) -> Decimal:
+    def monthly(self, base: str, excluded: tuple[str, ...] = ()) -> Decimal:
         """Return the monthly pay a share of the daily pay is taken of.
 
         Returns:
-            The minimum, the normale retribuzione or the retribuzione di fatto.
+            The minimum, the normale retribuzione or the retribuzione di
+            fatto, less the ``excluded`` elements of the latter.
         """
         if base == "minimum":
             return self.monthly_minimum
-        return self.monthly_normal if base == "normal" else self.monthly_pay
+        if base == "normal":
+            return self.monthly_normal
+        left_out = (v for code, v in self.pay_parts if code in excluded)
+        return self.monthly_pay - sum(left_out, _ZERO)
+
+    def resolved(self, day: date) -> CcnlTravelAllowance | None:
+        """Return the CCNL allowance of the employer's section.
+
+        Returns:
+            The legacy-section allowance for an employer of that section,
+            else :attr:`rules`.
+
+        Raises:
+            MissingRuleError: When the CCNL has a legacy-section allowance
+                and whether the employer belongs to it is unknown.
+        """
+        rules = self.rules
+        if rules is None or rules.legacy_section is None:
+            return rules
+        if self.legacy is None:
+            msg = (
+                "the CCNL pays the trasferta of its legacy section apart: state "
+                "EmployerProfile.legacy_section_applicable"
+            )
+            raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+        return rules.legacy_section if self.legacy else rules
 
     def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
         """Return whether the worker has the CCNL allowance by category and role.

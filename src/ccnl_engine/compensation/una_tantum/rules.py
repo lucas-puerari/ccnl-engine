@@ -18,7 +18,8 @@ denominator); a part time is reduced by its
 hours; the absences of a month do not reduce it, though a text may pay the
 months "di effettiva prestazione"; a run whose employment period is not
 stated is paid none.  These readings are the engine limitation
-:data:`UNA_TANTUM`.
+:data:`UNA_TANTUM`, unless the una tantum states the clause of each
+(:class:`~.models.UnaTantumReadings`).
 """
 
 from __future__ import annotations
@@ -41,7 +42,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["UNA_TANTUM", "una_tantum_events"]
+__all__ = ["UNA_TANTUM", "una_tantum_events", "unsourced"]
 
 #: Engine limitation of a run that pays, or would pay, an una tantum.
 UNA_TANTUM = "una_tantum_readings"
@@ -156,22 +157,32 @@ def _installment(
 
 def una_tantum_events(
     request: PeriodCalculationRequest, ccnl: CCNL, run_kind: RunKind
-) -> tuple[tuple[ArrearsEvent, ...], bool]:
+) -> tuple[tuple[ArrearsEvent, ...], tuple[UnaTantum, ...]]:
     """Return the arrears of the una tantum the run pays.
 
     Returns:
-        The arrears events and whether the run met an una tantum, paid or
-        not for want of the employment period (the path of :data:`UNA_TANTUM`).
+        The arrears events and the una tantum the run met, paid or not for
+        want of the employment period; one without its readings is the
+        path of :data:`UNA_TANTUM`.
     """
     month = request.period_id
     events: list[ArrearsEvent] = []
-    met = False
+    met: list[UnaTantum] = []
     for una in ccnl.parameters.una_tantum if run_kind in _PAYING else ():
         for installment in una.installments:
             paid = installment.paid_in
             base = installment.amounts.get(request.level_code)
             if (paid.year, paid.month) != (month.year, month.month) or base is None:
                 continue
-            met = True
+            met.append(una)
             events.extend(_installment(request, una, paid, base))
-    return tuple(events), met
+    return tuple(events), tuple(met)
+
+
+def unsourced(met: tuple[UnaTantum, ...]) -> bool:
+    """Return whether the run met an una tantum without its readings.
+
+    Returns:
+        ``True`` when the run takes the path of :data:`UNA_TANTUM`.
+    """
+    return any(una.readings is None for una in met)
