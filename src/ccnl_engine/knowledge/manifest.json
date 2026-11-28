@@ -354,7 +354,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/carta-cartone-assocarta",
       "ruleset_version": "2026.2",
-      "source_hash": "d7a93a3bc8b08ee84b5f1292f22d64620ceb2d2118a20fd61b188746f7e81c6c",
+      "source_hash": "307ccc0a85ee15d6062dbf589849500c66c86b251fe7e2f2bf83bb4ef0e9d61f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/carta-cartone-assocarta.json.gz"

@@ -32,8 +32,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
 1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:day_shift], bands[5:night_shift].<br>Left out: travel: kind expenses_only applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Arts. 49 and 100 bis of the CCNL of 2021 (CNEL 138131) against the signed ipotesi of 10/02/2026 (CNEL 246200), read in full by sha256, and the unitary communiqué. | confirmed | The EMC stays in the minimi: no clause of the renewal absorbs it. The residual is resolved. |
 
 ## Salary table
 
@@ -120,12 +121,12 @@ percentage: 0.95
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "carta-cartone-assocarta/emc_absorption_unconfirmed · base_salary · impact unknown · unsourced"
-    EMC CHECK: aggregators and a payroll firm print 2026 minimi without the EMC (C1 1960.11 = 1835.11 + 125), but none cites a clause removing it; the signed 2026 ipotesi keeps Art. 100 bis and Art. 49. The Assocarta 'nota illustrativa e tabella nuovi minimi' of 24/02/2026 is members-only and was not read: if it shows the EMC absorbed, the 2026-2028 values are EUR 13-33 too high.
+!!! note "carta-cartone-assocarta/emc_absorption_unconfirmed · base_salary · impact unknown · resolved"
+    EMC CHECK: art. 49 of the CCNL of 2021 defines the stipendio as 'i valori del TEM e dell'Elemento di Modernizzazione Contrattuale dei minimi tabellari' (CNEL 138131, p. 44), and art. 100 bis keeps the EMC as a voce of the minimi. The signed ipotesi of 10/02/2026 (CNEL 246200, read in full, 8 pages by OCR) sets increments of the minimi and amends neither article; its only 'assorbono' is the coverage of the months of vacanza contrattuale. The unitary union communiqué of 10/02/2026 gives 275 of the 291 euro to the minimi tabellari. The 2026-2028 minimi are the minimi of 2024, EMC included, plus those increments: the model holds.
 
     **Applies when:** `base_salary` applies; from 2026-04-01.
 
-    **Remediation:** Read the Assocarta nota illustrativa of 24/02/2026 (or a signed table) and settle whether the EMC is in the 2026-2028 minimi; correct base_salary if absorbed.
+    **Remediation:** Resolved on 2026-11-28: the signed renewal read in full has no clause absorbing or abolishing the EMC (sources in review 2026-11-28-ai-carta-emc).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
