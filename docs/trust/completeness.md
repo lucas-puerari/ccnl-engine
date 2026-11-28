@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 45/136 CCNLs**; complete except declared residuals: 13. Bundle: 155 weak rules, 217 open limitations (217 with a monetary impact), 43 declared residuals.
+**Complete: 46/136 CCNLs**; complete except declared residuals: 13. Bundle: 154 weak rules, 217 open limitations (217 with a monetary impact), 43 declared residuals.
 
 ## Declared window
 
@@ -96,7 +96,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [ced-assoced](../contracts/ced-assoced.md) | `servizi-professionali` | exploratory | — | 5 rows | 5 open requirements; 1 monetary limitation; 4 outside_input limitations; 7 non-native capabilities |
 | [cemento-calce-gesso-industria](../contracts/cemento-calce-gesso-industria.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ceramica-industria-confindustria](../contracts/ceramica-industria-confindustria.md) | `chimica` | exploratory | — | 0 rows | complete except 1 declared residual |
-| [ceramica-sanitaria-stoviglieria-confindustria](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | `chimica` | exploratory | — | 1 rows | 1 open requirement; 1 weak rule; 5 non-native capabilities |
+| [ceramica-sanitaria-stoviglieria-confindustria](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [chimica-affini-pmi-unionchimica](../contracts/chimica-affini-pmi-unionchimica.md) | `chimica` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 5 non-native capabilities |
 | [chimica-farmaceutica-federchimica](../contracts/chimica-farmaceutica-federchimica.md) | `chimica` | reviewed | — | 13 rows | 13 open requirements; 1 monetary limitation; 12 outside_input limitations; 5 non-native capabilities |
 | [cinema-audiovisivi-industria](../contracts/cinema-audiovisivi-industria.md) | `spettacolo-media` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |

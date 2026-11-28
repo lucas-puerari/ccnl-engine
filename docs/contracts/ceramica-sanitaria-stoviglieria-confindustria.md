@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 52 verified / 19 derived / 0 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 65 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -63,6 +63,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The holidays falling on a Sunday and the ex festività of 4 November. | corrected | PDF p. 102 (scanned, OCR): a holiday of letters b) and c) on a Sunday is paid a day of retribuzione di fatto; 4 November is paid 8/173 with the August pay.<br>The patron saint and the turnisti of the semicontinuous night shift (rest days in place of the pay) are not modelled. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Accordo apprendistato 17 luglio 2012, art. 7 (PDF p. 7): the apprentice is paid 95% of the livello salariale (minimo di categoria and IPO) for the whole contract, with no increment; on confirmation the seniority runs from the start of the apprenticeship. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The elements the apprenticeship percentage applies to. | corrected | Accordo apprendistato 17 luglio 2012, art. 7 (PDF p. 7): 95% of the minimo di categoria and the indennità di posizione organizzativa: IPO apprenticeship_pct_relevant true on every level. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, supplements, shifts and overtime. | corrected | Maggiorazioni A) and B) (CCNL 2014, scanned, PDF p. 101, read on the page image): the overtime bands held 15/30/40% against 26% (30% beyond 48 hours for the operai, 44 for the impiegati), 55% / 70% at night and on a holiday by category: corrected.<br>Not modelled: the 5% of the hours from 38 to 40, the Sunday day shifts (20%), the multi-period schedules and Saturday (10%), the first 120 hours over 2024 a year (30%), and the 1.5% of minimo and IPO of two daily shifts.<br>Art. 42 (PDF p. 63) and art. 45 (p. 64): the trasferta by category as for the Ceramica industria (operai 25%, 20% after a month; impiegati 15% of minimo and IPO; over 24 hours) and the ratei by months of more than 15 days. |
 
 ## Salary table
 
