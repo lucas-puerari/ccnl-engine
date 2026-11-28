@@ -75,20 +75,8 @@
         "text": "HOURLY DIVISOR: 175."
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note."
-        }
+        "kind": "info",
+        "text": "APPRENTICE SENIORITY (art. 25, CCNL 8 May 2025, PDF p. 62): in each period the apprentice is paid the 'retribuzione corrispondente a quella minima contrattuale (minimo tabellare, ex indennità di contingenza e EDR)' of the level, without increments (apprentice_amount 0); 'il periodo di apprendistato, per il lavoratore confermato a tempo indeterminato, verrà computato nell’anzianità di servizio [...] ai fini di tutti gli istituti' (apprenticeship_credit_share 1)."
       },
       {
         "kind": "info",
@@ -222,6 +210,28 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-cemento-calce-gesso-industria-apprentice-seniority",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether and how apprentices accrue seniority increments.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+            "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+          }
+        ],
+        "findings": [
+          "Art. 25 (CCNL 8 May 2025, PDF p. 62): the apprentice is paid the minimum (minimo tabellare, ex contingenza, EDR) of the level of each period, without increments; for a worker kept on, the apprenticeship counts in the seniority for every institute."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.seniority_increments",
+          "coverage.notes"
         ]
       }
     ]
@@ -391,7 +401,17 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2024-12-31",
+            "valid_until": null,
+            "value": "0"
+          }
+        ]
+      },
+      "apprenticeship_credit_share": "1"
     },
     "accrual_rule": {
       "min_days": 15,
@@ -3715,7 +3735,7 @@
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
     "verification_status": "verified",
-    "source_hash": "12fb9efc415e9870dc8603b6b17edf4c8cbfffc8eabeea5a46cf459778b51b17",
+    "source_hash": "18b1b35cc24c1d6cc4f5045d4ee0e73bc63d1adf8d2a3a5d3aaa98a5110d8003",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

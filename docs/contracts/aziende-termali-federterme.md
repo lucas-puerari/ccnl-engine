@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night], bands[2:rest_day], bands[3:rest_day], bands[4:sunday], bands[5:night_shift], bands[6:day_shift].<br>Left out: travel: kind expenses_only applied by hand. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Whether apprentices accrue seniority increments. | confirmed | Arts. 13 and 36 do not settle whether apprentices accrue the increments (a conditional reference only): apprentice_seniority declared an unsourced residual. |
 
 ## Salary table
 
@@ -132,7 +133,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Supply the known first-enrolment fee as a bilateral fund event; establish any separate EBITERME contribution from an official source and model enrolment timing and fixed-term opt-in before removing this limitation.
 
-!!! warning "aziende-termali-federterme/apprentice_seniority · seniority · impact unknown · open"
+!!! warning "aziende-termali-federterme/apprentice_seniority · seniority · impact unknown · unsourced"
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
 
     **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
