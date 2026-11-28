@@ -4107,7 +4107,37 @@
       },
       "apprenticeship_credit_share": "1"
     },
-    "employer_funds": []
+    "employer_funds": [],
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordi-68",
+            "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          "page": "64",
+          "section": "Art. 45 - Tredicesima mensilità",
+          "quote": "L'eventuale frazione di mese superiore a 15 giorni sarà considerata come mese intero."
+        },
+        "transformation": "Scanned PDF: read on the page image. A month of service counts for the ratei when more than 15 days of it are served.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2014-03-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -4144,25 +4174,25 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "fde9b0c9dab14d28f8890a800e8479eebbd250da7a7badecaab8dee405a1b1d2",
+    "source_hash": "70f4a0133f4482e8ba3898527389ddec3f0c70cbc8125b688531b49dc6891bd5",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "description": "ot diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-07-22",
-                "value": "0.15",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.26",
+                "provenance": null
               }
             ]
           },
@@ -4170,93 +4200,644 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ceramica-industria-confindustria",
-                "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
               },
-              "section": "Straordinario diurno feriale (standard industria manifatturiera)"
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "2) Lavoro straordinario oltre 40 ore settimanali 26%"
             },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-22"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "code": "OT_DIURNO_OLTRE_48_OPERAI",
+          "description": "ot diurno oltre 48 operai",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-07-22",
+                "valid_from": "2014-03-18",
+                "valid_until": null,
                 "value": "0.30",
-                "provenance": null,
-                "valid_until": null
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "hour_threshold_per_week": "48",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "3) Lavoro straordinario oltre le 48 ore settimanali 30%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_OLTRE_44_IMPIEGATI",
+          "description": "ot diurno oltre 44 impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.30",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "hour_threshold_per_week": "44",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "3) Lavoro straordinario ore successive 30%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "ot notturno operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.55",
+                "provenance": null
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ceramica-industria-confindustria",
-                "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
               },
-              "section": "Straordinario notturno"
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "4) Lavoro straordinario notturno 55%"
             },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-22"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
             }
           }
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "code": "OT_NOTTURNO_OLTRE_48_OPERAI",
+          "description": "ot notturno oltre 48 operai",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-07-22",
-                "value": "0.40",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.70",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "hour_threshold_per_week": "48",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "5) Lavoro straordinario notturno oltre le 48 ore settimanali 70%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_IMPIEGATI",
+          "description": "ot notturno impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.70",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "4) Lavoro straordinario notturno 70%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_OPERAI",
+          "description": "ot festivo operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.55",
+                "provenance": null
               }
             ]
           },
           "applies_to_kinds": [
             "holiday"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ceramica-industria-confindustria",
-                "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
               },
-              "section": "Straordinario festivo"
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "7) Lavoro straordinario festivo (oltre le 8 ore) 55%"
             },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-22"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_IMPIEGATI",
+          "description": "ot festivo impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.70",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "6) Lavoro straordinario festivo (oltre le 8 ore) 70%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Overtime by column A) operai and B) impiegati and qualifiche speciali.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordi-68",
+            "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          "page": "101",
+          "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+          "quote": "Tutte le maggiorazioni di cui ai precedenti punti A) e B) sono da computarsi sulla retribuzione di fatto."
+        },
+        "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Every supplement on the retribuzione di fatto over the hourly divisor of the bundle.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2014-03-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "CERS_NOTTURNO",
+          "description": "Lavoro notturno non compreso in turni",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "9) Lavoro notturno non compreso in turni 45%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Columns A) operai and B) impiegati and qualifiche speciali (who state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CERS_FESTIVO",
+          "description": "Lavoro festivo",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "6) Lavoro festivo 50%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Columns A) operai and B) impiegati and qualifiche speciali (who state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CERS_DOMENICA_RIPOSO",
+          "description": "Lavoro domenicale non in turni con riposo compensativo, operai",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.12"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "8) Lavoro domenicale, non in turni, con riposo compensativo 12%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Columns A) operai and B) impiegati and qualifiche speciali (who state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CERS_TURNI_DUE",
+          "description": "Lavoro notturno in due turni avvicendati",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "due_turni",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "11) Lavoro notturno compreso in due turni avvicendati 20%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Columns A) operai and B) impiegati and qualifiche speciali (who state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CERS_TURNI_TRE",
+          "description": "Lavoro notturno in tre turni avvicendati",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "tre_turni",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "12) Lavoro notturno compreso in tre turni avvicendati 35%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Columns A) operai and B) impiegati and qualifiche speciali (who state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        {
+          "code": "CERS_CICLO_CONTINUO",
+          "description": "Lavoro notturno feriale e domenicale a ciclo continuo",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-18",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "ciclo_continuo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "101",
+              "section": "Maggiorazioni - A) operai, B) impiegati e qualifiche speciali",
+              "quote": "10) Lavoro notturno feriale domenicale compreso in turni avvicendati a ciclo continuo 45%"
+            },
+            "transformation": "Scanned PDF: values read on the page image. The renewals of 2016, 2020 and 2023 (scanned, OCR read) do not change the percentages. Columns A) operai and B) impiegati and qualifiche speciali (who state the category impiegato).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
             }
           }
         }
@@ -4441,6 +5022,113 @@
           "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-sunday-holidays"
         }
       }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.25",
+        "base": "pay",
+        "divisor": "26"
+      },
+      "mission_days_from": 2,
+      "long_mission_discount": "0.2",
+      "by_category": {
+        "impiegato": {
+          "daily_share": {
+            "rate": "0.15",
+            "base": "pay",
+            "divisor": "26"
+          },
+          "mission_days_from": 2,
+          "habitual_discount": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "63",
+              "section": "Art. 42 - Trasferte",
+              "quote": "al lavoratore inviato in missione per esigenze di servizio spetterà un'indennità pari al 15% della retribuzione giornaliera calcolata su minimo ed IPO."
+            },
+            "transformation": "Scanned PDF: read on the page image. Impiegati and qualifiche speciali: 15% of the daily pay of minimo and IPO (the monthly pay over 26) when the absence exceeds 24 hours, read as a mission of two calendar days or more; none to a worker whose job is mainly away from the seat. The CCNL states no TFR rule: the event states tfr_base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        },
+        "quadro": {
+          "daily_share": {
+            "rate": "0.15",
+            "base": "pay",
+            "divisor": "26"
+          },
+          "mission_days_from": 2,
+          "habitual_discount": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+              },
+              "page": "63",
+              "section": "Art. 42 - Trasferte",
+              "quote": "al lavoratore inviato in missione per esigenze di servizio spetterà un'indennità pari al 15% della retribuzione giornaliera calcolata su minimo ed IPO."
+            },
+            "transformation": "Scanned PDF: read on the page image. Impiegati and qualifiche speciali: 15% of the daily pay of minimo and IPO (the monthly pay over 26) when the absence exceeds 24 hours, read as a mission of two calendar days or more; none to a worker whose job is mainly away from the seat. The CCNL states no TFR rule: the event states tfr_base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordi-68",
+            "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          "page": "63",
+          "section": "Art. 42 - Trasferte",
+          "quote": "d) un'indennità pari al 25% della retribuzione di fatto giornaliera. Tale indennità non sarà dovuta nel caso che l'assenza in trasferta per servizio non superi le 24 ore."
+        },
+        "transformation": "Scanned PDF: read on the page image. Operai: 25% of the daily retribuzione di fatto (the monthly pay over 26) when the absence exceeds 24 hours, read as a mission of two calendar days or more; 20% after a month away. Not modelled: the 50% of the hourly pay for the travel hours. The CCNL states no TFR rule: the event states tfr_base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2014-03-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+        }
+      }
     }
   },
   "verification": {
@@ -4572,6 +5260,31 @@
         "independence": "separate_model",
         "checked": [
           "levels.fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, supplements, shifts and overtime.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          }
+        ],
+        "findings": [
+          "Maggiorazioni A) and B) (CCNL 2014, scanned, PDF p. 101, read on the page image): the overtime bands held 15/30/40% against 26% (30% beyond 48 hours for the operai, 44 for the impiegati), 55% / 70% at night and on a holiday by category: corrected.",
+          "Not modelled: the 5% of the hours from 38 to 40, the Sunday day shifts (20%), the multi-period schedules and Saturday (10%), the first 120 hours over 2024 a year (30%), and the 1.5% of minimo and IPO of two daily shifts.",
+          "Art. 42 (PDF p. 63) and art. 45 (p. 64): the trasferta by category as for the Ceramica industria (operai 25%, 20% after a month; impiegati 15% of minimo and IPO; over 24 hours) and the ratei by months of more than 15 days."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "parameters.accrual_rule"
         ]
       }
     ]
