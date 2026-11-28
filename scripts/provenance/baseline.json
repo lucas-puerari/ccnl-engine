@@ -634,8 +634,7 @@
       "metalmeccanico-confapi/sunday_holiday_and_ex_operai"
     ],
     "agreement/metalmeccanico-confimi-pmi.json": [
-      "metalmeccanico-confimi-pmi/comporto_prolungato",
-      "metalmeccanico-confimi-pmi/overtime_shift_column"
+      "metalmeccanico-confimi-pmi/comporto_prolungato"
     ],
     "agreement/multiservizi-anip.json": [
       "multiservizi-anip/multiservizi_apprenticeship_destinations",

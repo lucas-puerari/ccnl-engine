@@ -89,15 +89,16 @@
       },
       {
         "kind": "simplification",
-        "text": "WORK RULES (Art. 27, CCNL 2016 p. 104, unchanged by the renewals of 2021 and 2025): overtime 20% by day, 50% at night, 55% on a holiday and 75% on a holiday night beyond 8 hours, holiday work 55% and 10% with a compensatory rest day, for the workers not on shifts. Not modelled: the shift column (night overtime 40% for the first two hours and 45% after, holiday night 55% and 65%), the overtime with a compensatory rest day (35%, 55%), and the ordinary night work (25% to 22 o'clock, 35% after for the workers not on shifts).",
+        "text": "WORK RULES (Art. 27, CCNL 2021 PDF pp. 135-136): overtime 20% by day, night 50% (shift workers 40% for the first two hours and 45% after), holiday 55%, holiday night beyond 8 hours 75% (shift workers 65%); OvertimeEvent.in_periodic_shift chooses the column. Ordinary night 25% until 22 and 35% after (shift workers 25%), holiday 55% and 10% with a compensatory rest day, night holiday 60% / 55% on shifts, 35% / 30% with a compensatory rest day. The overtime with a compensatory rest day (letters f and m: 35%, 55% / 50% on shifts) has no work kind of its own: the caller states it as OvertimeEvent.multiplier.",
         "capability": "overtime",
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "overtime_shift_column",
-          "remediation": "Add a shift fact to the overtime event and the shift column of Art. 27, the compensatory-rest overtime and the ordinary night hours by the hour.",
+          "remediation": "Resolved: the shift column as overtime bands with shift_workers and the night shift supplements (review of 2026-11-28); the compensatory-rest overtime by OvertimeEvent.multiplier.",
           "applies_when": {
             "trigger": "outside_input"
-          }
+          },
+          "status": "resolved"
         }
       },
       {
@@ -255,7 +256,7 @@
         "date": "2026-11-28",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
-        "scope": "Travel allowance of art. 7: the whole day, meal and overnight quotas and their TFR treatment.",
+        "scope": "Travel allowance of art. 7 and the shift column of art. 27: night shift and night holiday bands.",
         "outcome": "corrected",
         "sources": [
           {
@@ -273,11 +274,14 @@
         ],
         "findings": [
           "Art. 7 (CCNL 2021, PDF pp. 62-63): 45,16 / 12,37 / 20,43 from 1 June 2021; agreement of 14 June 2024 (p. 3): 46,47 / 13,28 / 24,15; agreement of 28 October 2025 (scanned, p. 2): 52,00 / 13,89 / 25,26 from 1 June 2026.",
-          "The allowance is out of every institute (p. 62): tfr_base none. The ipotesi of 6 August 2026 announces IPCA-NEI updates of the allowance, not yet amounts."
+          "The allowance is out of every institute (p. 62): tfr_base none. The ipotesi of 6 August 2026 announces IPCA-NEI updates of the allowance, not yet amounts.",
+          "Art. 27 (CCNL 2021, PDF p. 135): the column a turni pays the ordinary night 25% before and after 22 (night_shift); notturno e festivo 60% / 55% a turni, with riposo compensativo 35% / 30% a turni.",
+          "Art. 27 overtime, column a turni: night 40% for the first two hours and 45% after, holiday night beyond 8 hours 65% (PDF pp. 135-136); the existing night and holiday-night overtime bands now apply to the workers not on shifts."
         ],
         "independence": "separate_model",
         "checked": [
-          "work_rules.travel_allowance"
+          "work_rules.travel_allowance",
+          "work_rules.time_supplements"
         ]
       }
     ]
@@ -1971,7 +1975,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "f6af9db55cecb42f71a36f73cd428c0d47d6aaa0fa1e0b1069194055dc55aaec",
+    "source_hash": "696d65beeac7df309e5d45df77301a8ab90e36e16c0c7083c441a803afc3e1e5",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2063,7 +2067,8 @@
               "verification_status": "unverified",
               "effective_from": "2025-10-28"
             }
-          }
+          },
+          "shift_workers": false
         },
         {
           "code": "OT_FESTIVO",
@@ -2148,6 +2153,143 @@
               "extraction_timestamp": "2026-11-02T08:42:01Z",
               "verification_status": "unverified",
               "effective_from": "2025-10-28"
+            }
+          },
+          "shift_workers": false
+        },
+        {
+          "code": "OT_NOTTURNO_TURNI",
+          "description": "Straordinario notturno a turni, prime 2 ore",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-07",
+                "valid_until": null,
+                "value": "0.40",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27 - Lavoro straordinario, notturno e festivo",
+              "quote": "g) straordinario notturno - prime 2 ore 50% 40% - ore successive 50% 45%"
+            },
+            "transformation": "The column a turni of letter g): 40% for the first two hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_TURNI_EXTRA",
+          "description": "Straordinario notturno a turni, ore successive",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-07",
+                "valid_until": null,
+                "value": "0.45",
+                "provenance": null
+              }
+            ]
+          },
+          "hour_threshold_per_day": 2,
+          "applies_to_kinds": [
+            "night"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27 - Lavoro straordinario, notturno e festivo",
+              "quote": "g) straordinario notturno - prime 2 ore 50% 40% - ore successive 50% 45%"
+            },
+            "transformation": "The column a turni of letter g): 45% from the third hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_TURNI",
+          "description": "Straordinario notturno festivo oltre le 8 ore a turni",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-07",
+                "valid_until": null,
+                "value": "0.65",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "136",
+              "section": "Art. 27 - Lavoro straordinario, notturno e festivo",
+              "quote": "l) straordinario notturno festivo oltre le 8 ore 75% 65%"
+            },
+            "transformation": "The column a turni of letter l).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
             }
           }
         }
@@ -2314,6 +2456,211 @@
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-metalmeccanico-confimi-pmi-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "CONFIMI_NOTTURNO_TURNI",
+          "description": "Lavoro notturno a turni, fino e oltre le ore 22",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-07",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27 - Lavoro straordinario, notturno e festivo",
+              "quote": "b) lavoro notturno - fino alle ore 22 25% 25% - oltre le ore 22 35% 25%"
+            },
+            "transformation": "The shift column (a turni) of letter b): 25% before and after 22. An ordinary hour is already in the monthly pay, so only the premium is paid. Rates on the hourly quota of the retribuzione globale di fatto (monthly / 173).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+            }
+          }
+        },
+        {
+          "code": "CONFIMI_NOTTURNO_FESTIVO",
+          "description": "Lavoro notturno e festivo",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-07",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27 - Lavoro straordinario, notturno e festivo",
+              "quote": "h) notturno e festivo 60% 55%"
+            },
+            "transformation": "The column non a turni of letter h). Rates on the hourly quota of the retribuzione globale di fatto (monthly / 173).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+            }
+          }
+        },
+        {
+          "code": "CONFIMI_NOTTURNO_FESTIVO_RIPOSO",
+          "description": "Lavoro notturno festivo con riposo compensativo",
+          "work": "night_holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-07",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27 - Lavoro straordinario, notturno e festivo",
+              "quote": "i) notturno festivo con riposo compensativo 35% 30%"
+            },
+            "transformation": "The column non a turni of letter i). Rates on the hourly quota of the retribuzione globale di fatto (monthly / 173).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+            }
+          }
+        },
+        {
+          "code": "CONFIMI_NOTTURNO_FESTIVO_TURNI",
+          "description": "Lavoro notturno e festivo a turni",
+          "work": "night_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-07",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27 - Lavoro straordinario, notturno e festivo",
+              "quote": "h) notturno e festivo 60% 55%"
+            },
+            "transformation": "The column a turni of letter h). Rates on the hourly quota of the retribuzione globale di fatto (monthly / 173).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+            }
+          }
+        },
+        {
+          "code": "CONFIMI_NOTTURNO_FESTIVO_RIPOSO_TURNI",
+          "description": "Lavoro notturno festivo con riposo compensativo a turni",
+          "work": "night_holiday_shift_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-07",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "135",
+              "section": "Art. 27 - Lavoro straordinario, notturno e festivo",
+              "quote": "i) notturno festivo con riposo compensativo 35% 30%"
+            },
+            "transformation": "The column a turni of letter i). Rates on the hourly quota of the retribuzione globale di fatto (monthly / 173).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
             }
           }
         }
