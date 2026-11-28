@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "5622262cdf749ab8280ec14d3002ff958aa32243e4aded189ba99288373f59a6",
+      "source_hash": "20ddc49ada3d307a1bada024ab4f9185e4a50313c1ddc99fdfca14571bd9afe7",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "e4353bd6e15f5896fa53b76d5c6cabf1c7ad41a91bf3aecb2c33d34ff83d81de",
+      "source_hash": "66df3ee78afd4bce3b8e588d477c6c57e01ca4f75d2a814835d628dc4189b807",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "cb967bd219a8dcffd1f24bfc671d6c0b17e7efcdfde627d6d5bb2f964d81e4b2",
+      "source_hash": "6412f77462804bdf9b4fd2a5c651d71727615402a206dbe23ec124769dd874eb",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
@@ -1224,7 +1224,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/istituzioni-servizi-socio-assistenziali-anaste",
       "ruleset_version": "2026.2",
-      "source_hash": "a6a8f1b606d200d04e18dcbd11523b89500bf871654cd3291defe05dd046d67d",
+      "source_hash": "20bf79d927f9d57194acb743bbdd5e9faa91f17133fefc14144ecf495bb1ef24",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/istituzioni-servizi-socio-assistenziali-anaste.json.gz"
@@ -2023,7 +2023,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "1e5a3239b4d19244de6739f384fb7a19299db8427e336bb2ff59151a3c60cafd",
+      "source_hash": "08ae7a09aa547c53ca91c9d72d0c7508ff44f01f3a93431d8fe0f3ea87d25f74",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -2074,7 +2074,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "d9c891b32db3cb72112f4a788de63a0d1e5d378c283261a530e7242f80ce2215",
+      "source_hash": "0c6963c431f6c366f820fdfc46bad8380d4f74d6ee33ee78ba554241ec52efe4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"
@@ -2821,7 +2821,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f86327b9eebe64494f6e029fb83f38090a3d83ede798fff45632bb707d184eaf",
+      "source_hash": "5c0fe6863b4c8f1ef1f2ffcb9b2ac61a9ee12f6b62bf7aef7baddd2dad04290a",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/ced-assoced.json.gz",
@@ -4761,7 +4761,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8cb4a8ac717acaf31a0110ce5758a492ab991e7797041c29ddca9cdc2c129709",
+      "source_hash": "8e4ab4e7353cdbb32962d23e817a5ad482b8479e780fca3b618bf91ea328f296",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/studi-professionali-confprofessioni.json.gz",
