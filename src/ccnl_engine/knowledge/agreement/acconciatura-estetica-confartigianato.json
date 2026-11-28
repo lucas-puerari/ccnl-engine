@@ -1250,7 +1250,7 @@
     "effective_until": null,
     "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
     "verification_status": "unverified",
-    "source_hash": "64f15c8cdaf1812f9b3fc355165134c2be0e76cc87a630ec076dcf57f36d538e",
+    "source_hash": "830352b7b4b754fffa0355ede5f7c7a4fe6e9d80a0514e3bb0fba8f829673a2e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1407,7 +1407,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1422,7 +1422,7 @@
               "section": "Art. 16, commi 3-5",
               "quote": "Per lavoro notturno si intende quello effettuato dalle ore 22 alle ore 6 del mattino. Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo o nelle festività di cui all'art. 28. Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria: - lavoro straordinario 25%; - lavoro notturno/festivo 35%;"
             },
-            "transformation": "Lavoro ordinario notturno dalle 22 alle 6",
+            "transformation": "Lavoro ordinario notturno dalle 22 alle 6: art. 14 divides the monthly pay by 173 and pays the 40 weekly hours in it, so an ordinary hour at night is paid the 35% only, on top of the hour already in the monthly pay.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -1984,7 +1984,8 @@
         ],
         "findings": [
           "Applied: hourly_base.",
-          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:rest_day]: the bundle already has a rest_day band; bands[3:sunday]: the bundle already has a sunday band; travel: kind none applied by hand; none.shift_work: skipped."
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:rest_day]: the bundle already has a rest_day band; bands[3:sunday]: the bundle already has a sunday band; travel: kind none applied by hand; none.shift_work: skipped.",
+          "Night band U_NIGHT_0: hours_paid_apart set to false. Art. 14 (PDF p. 22) fixes 40 weekly hours and the hourly pay as the monthly pay divided by 173, so an ordinary night hour is already in the monthly pay; art. 16 (PDF p. 23) adds 35%, not a second hourly pay."
         ],
         "independence": "separate_model",
         "checked": [
