@@ -191,7 +191,8 @@
         ],
         "findings": [
           "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:night_holiday], none.shift_work.",
-          "Left out: travel: kind bands applied by hand."
+          "Left out: travel: kind bands applied by hand.",
+          "Hours paid apart set: ordinary night and Sunday with compensatory rest pay the premium only (hours within the schedule); night holiday paid apart like the holiday ('seconda retribuzione'). The trasferta by distance (art. 25: 16, 28, 38, 44 euro by km) is not held by the travel model."
         ],
         "independence": "separate_model",
         "checked": [
@@ -2406,7 +2407,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "93d4918e3d4cde04ca14e7171fea980e86465a2054587e394fb2f3f57e48db45",
+    "source_hash": "baee1495447ccbd2dd6158fd8c335b16b00432dd95953c09e3b7c1a6b7892978",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2563,7 +2564,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2645,7 +2646,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2686,7 +2687,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "verified",
             "location": {
