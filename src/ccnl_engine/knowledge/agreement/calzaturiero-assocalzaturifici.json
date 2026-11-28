@@ -83,7 +83,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (professionalizzante): 80/90/100% in three periods. Total duration 36 months per Art. apprendistato. Period splits by level group: L6-L8=10/10/16m, L3-L5=11/11/14m, L2-L2S=12/12/12m. L1 not eligible as destination. Source: CCNL 2024-07-17 Assocalzaturifici (D121), circolare apprendistato; businessonline.it article 2024; kitech.it scheda D121."
+        "text": "APPRENTICESHIP (professionalizzante, art. 23, pp. 51-52 of the text of 17 July 2024): 80/90/100% of the minimo in three periods of a 36-month programme, 11/11/14 months for levels 8-7 and 6, 12/12/12 for levels 5 to 2s; level 1 is not a destination. The earlier splits (10/10/16 and 11/11/14) came from secondary sources and are corrected."
       },
       {
         "kind": "info",
@@ -94,24 +94,16 @@
         "text": "APPRENTICESHIP PERCENTAGE (art. 23, p. 52 of the text of 17 July 2024): '80% [90%, 100%] del minimo contrattuale del livello assegnato', the increments 'commisurati alle stesse percentuali del minimo contrattuale': the percentage reduces the minimo only, so the quadri function allowance is not reduced (apprenticeship_pct_relevant false)."
       },
       {
-        "kind": "simplification",
-        "text": "OBJECTIVE 1 AREAS (art. 23, p. 52): 'Nelle aree di cui all'obiettivo 1 del regolamento 93/2081/CEE ... la retribuzione degli apprendisti è stabilita nelle seguenti misure: 70% ... 80% ... 90% del minimo contrattuale del livello assegnato'; the Protocollo sul Mezzogiorno names Basilicata, Calabria, Campania, Puglia, Sardegna and Sicilia. The request has no workplace region, so every apprentice takes 80/90/100%.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "objective_one_apprentice_rates",
-          "applies_when": {
-            "trigger": "outside_input",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "State whether the workplace is in an Objective 1 region and pay the apprentice 70/80/90% there."
-        }
+        "kind": "info",
+        "text": "OBJECTIVE 1 AREAS (art. 23, p. 52): 'Nelle aree di cui all'obiettivo 1 del regolamento 93/2081/CEE ... 70% ... 80% ... 90% del minimo contrattuale del livello assegnato'; Protocollo n. 4 (p. 156) names Basilicata, Calabria, Campania, Puglia, Sardegna and Sicilia. The caller states Apprentice.objective_one_area: True pays the 70/80/90% tracks, False the 80/90/100% ones, unstated is a missing fact."
       },
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 58 B - Malattia, conservazione del posto e chiarimento a verbale, PDF p. 16, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333, sha256 b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866): 'L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 909 giorni di calendario immediatamente precedenti. Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario' Modelled as sickness_rules.comporto_windows: 394 days within 909 days before the day, hospital stays left out. The pay bands of the operai count by day of each illness; those of the impiegati and quadri (6 months in full, then half to the end of the comporto) say nothing on several episodes and are counted per illness."
+      },
+      {
+        "kind": "info",
+        "text": "TREDICESIMA RATEI (arts. 83, 93 and 103, pp. 125, 131 and 138): 'La tredicesima mensilità matura in misura proporzionale alle ore di effettiva prestazione', with the week 'nei primi 5 giorni' (art. 29, p. 83). Modelled as weekdays_share: a month worked in part accrues its accruing days from Monday to Friday over those of the month, each weekday the same hours. A company schedule of unequal days (art. 29 leaves the distribution to the company) is not read: the share then differs by the hours of the days, at most one hour a day of the 8-hour cap."
       }
     ]
   },
@@ -431,6 +423,36 @@
           }
         }
       ]
+    },
+    "accrual_rule": {
+      "comparison": "weekdays_share",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "125",
+          "section": "Art. 83 - Tredicesima mensilità (operai); art. 93 (intermedi, p. 131) and art. 103 (impiegati, p. 138) alike",
+          "quote": "La tredicesima mensilità matura in misura proporzionale alle ore di effettiva prestazione."
+        },
+        "transformation": "No day threshold: the rateo of a month follows its hours. A month worked in full accrues a twelfth; a month worked in part the share of its Monday-to-Friday days that accrue, the week on five days of art. 29 (p. 83): \"L’orario settimanale di lavoro verrà normalmente distribuito nei primi 5 giorni della settimana, compatibilmente con le esigenze tecnico-produttive mediante esame in sede aziendale.\"; the hours of each weekday taken as equal.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+        }
+      }
     }
   },
   "levels": [
@@ -1722,33 +1744,6 @@
       "periods": [
         {
           "months_from": 0,
-          "months_until": 10,
-          "percentage": "0.80"
-        },
-        {
-          "months_from": 10,
-          "months_until": 20,
-          "percentage": "0.90"
-        },
-        {
-          "months_from": 20,
-          "months_until": null,
-          "percentage": "1.00"
-        }
-      ]
-    },
-    {
-      "type": "percentage",
-      "name": "prof_L3_L5",
-      "destination_levels": [
-        "3",
-        "3S",
-        "4",
-        "5"
-      ],
-      "periods": [
-        {
-          "months_from": 0,
           "months_until": 11,
           "percentage": "0.80"
         },
@@ -1762,14 +1757,45 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "52",
+          "section": "Art. 23 - Apprendistato",
+          "quote": "a) primo terzo del periodo: 80% del minimo contrattuale del livello assegnato; b) secondo terzo del periodo: 90% del minimo contrattuale del livello assegnato; c) ultimo terzo del periodo: 100% del minimo contrattuale del livello assegnato."
+        },
+        "transformation": "Outside the Objective 1 areas, the minimo of the level times 0.80, 0.90 and 1.00 in the three periods of the table on p. 51 (8-7 and 6: 11, 11 and 14 months): \"Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni secondo la suddivisione in periodi retributivi di seguito riportata: Livelli Durata Primo periodo Secondo periodo Terzo periodo mesi mesi mesi mesi 8-7 36 11 11 14 6 36 11 11 14 5 36 12 12 12 4 36 12 12 12 3 e 3s 36 12 12 12 2 e 2s 36 12 12 12\".",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+        }
+      }
     },
     {
       "type": "percentage",
-      "name": "prof_L2",
+      "name": "prof_L2_L5",
       "destination_levels": [
         "2",
-        "2S"
+        "2S",
+        "3",
+        "3S",
+        "4",
+        "5"
       ],
       "periods": [
         {
@@ -1787,7 +1813,145 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "52",
+          "section": "Art. 23 - Apprendistato",
+          "quote": "a) primo terzo del periodo: 80% del minimo contrattuale del livello assegnato; b) secondo terzo del periodo: 90% del minimo contrattuale del livello assegnato; c) ultimo terzo del periodo: 100% del minimo contrattuale del livello assegnato."
+        },
+        "transformation": "Outside the Objective 1 areas, the minimo of the level times 0.80, 0.90 and 1.00 in the three periods of the table on p. 51 (5, 4, 3 and 3s, 2 and 2s: 12, 12 and 12 months): \"Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni secondo la suddivisione in periodi retributivi di seguito riportata: Livelli Durata Primo periodo Secondo periodo Terzo periodo mesi mesi mesi mesi 8-7 36 11 11 14 6 36 11 11 14 5 36 12 12 12 4 36 12 12 12 3 e 3s 36 12 12 12 2 e 2s 36 12 12 12\".",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "prof_L6_L8_obiettivo_1",
+      "destination_levels": [
+        "6",
+        "7",
+        "8"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 11,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 11,
+          "months_until": 22,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 22,
+          "months_until": null,
+          "percentage": "0.90"
+        }
+      ],
+      "objective_one": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "52",
+          "section": "Art. 23 - Apprendistato",
+          "quote": "Nelle aree di cui all’obiettivo 1 del regolamento 93/2081/CEE del 20 luglio 1993 e successive modificazioni, la retribuzione degli apprendisti è stabilita nelle seguenti misure: a) primo terzo del periodo: 70% del minimo contrattuale del livello assegnato; b) secondo terzo del periodo: 80% del minimo contrattuale del livello assegnato; c) ultimo terzo del periodo: 90% del minimo contrattuale del livello assegnato."
+        },
+        "transformation": "In the Objective 1 areas (Apprentice.objective_one_area), the minimo of the level times 0.70, 0.80 and 0.90 in the three periods of the table on p. 51 (8-7 and 6: 11, 11 and 14 months): \"Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni secondo la suddivisione in periodi retributivi di seguito riportata: Livelli Durata Primo periodo Secondo periodo Terzo periodo mesi mesi mesi mesi 8-7 36 11 11 14 6 36 11 11 14 5 36 12 12 12 4 36 12 12 12 3 e 3s 36 12 12 12 2 e 2s 36 12 12 12\". The periods are those of the table: Dichiarazione a verbale n. 2 (p. 53) leaves other durations to the Protocollo sul Mezzogiorno, \"Le durate differenziate del periodo di apprendistato professionalizzante nelle aree del Mezzogiorno (obiettivo 1 del regolamento 92/2081/CE del 20 luglio 1993) saranno definite nell’ambito della stesura del Protocollo contrattuale sul Mezzogiorno e comunque in tempo utile per consentire l’utilizzo del nuovo istituto.\", and Protocollo n. 4 (p. 156) sets none, naming the areas only: \"Si specifica che per aree ad obiettivo 1 si intendono le regioni Basilicata, Calabria, Campania, Puglia, Sardegna, Sicilia\".",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "prof_L2_L5_obiettivo_1",
+      "destination_levels": [
+        "2",
+        "2S",
+        "3",
+        "3S",
+        "4",
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.90"
+        }
+      ],
+      "objective_one": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "52",
+          "section": "Art. 23 - Apprendistato",
+          "quote": "Nelle aree di cui all’obiettivo 1 del regolamento 93/2081/CEE del 20 luglio 1993 e successive modificazioni, la retribuzione degli apprendisti è stabilita nelle seguenti misure: a) primo terzo del periodo: 70% del minimo contrattuale del livello assegnato; b) secondo terzo del periodo: 80% del minimo contrattuale del livello assegnato; c) ultimo terzo del periodo: 90% del minimo contrattuale del livello assegnato."
+        },
+        "transformation": "In the Objective 1 areas (Apprentice.objective_one_area), the minimo of the level times 0.70, 0.80 and 0.90 in the three periods of the table on p. 51 (5, 4, 3 and 3s, 2 and 2s: 12, 12 and 12 months): \"Le parti convengono che la durata massima del contratto di apprendistato è di 3 anni secondo la suddivisione in periodi retributivi di seguito riportata: Livelli Durata Primo periodo Secondo periodo Terzo periodo mesi mesi mesi mesi 8-7 36 11 11 14 6 36 11 11 14 5 36 12 12 12 4 36 12 12 12 3 e 3s 36 12 12 12 2 e 2s 36 12 12 12\". The periods are those of the table: Dichiarazione a verbale n. 2 (p. 53) leaves other durations to the Protocollo sul Mezzogiorno, \"Le durate differenziate del periodo di apprendistato professionalizzante nelle aree del Mezzogiorno (obiettivo 1 del regolamento 92/2081/CE del 20 luglio 1993) saranno definite nell’ambito della stesura del Protocollo contrattuale sul Mezzogiorno e comunque in tempo utile per consentire l’utilizzo del nuovo istituto.\", and Protocollo n. 4 (p. 156) sets none, naming the areas only: \"Si specifica che per aree ad obiettivo 1 si intendono le regioni Basilicata, Calabria, Campania, Puglia, Sardegna, Sicilia\".",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -1797,7 +1961,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "85f8cbae29d6576ebd48ea5a988f6e32f11f030ee76744b435f562c5006f82f3",
+    "source_hash": "a37283ea9eb29e9cfb9e503701884f91b1588b311fc56f6e3da821f4c8a59172",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1806,16 +1970,15 @@
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
-          "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare (oltre l'orario contrattuale, fino a 40 ore)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-01-01",
-                "value": "0.15",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.24"
               }
             ]
           },
@@ -1823,35 +1986,133 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "calzaturiero-assocalzaturifici",
-                "title": "CCNL per i lavoratori addetti all'industria delle calzature",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/calzature---industria"
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
               },
-              "section": "Straordinario diurno feriale (standard industria manifatturiera)"
+              "page": "88",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per lavoro straordinario notturno e festivo sono le seguenti: – Lavoro supplementare 24%"
             },
+            "transformation": "The hours past the contractual week up to the legal 40 hours: 24%. Art. 34 (p. 87): \"È considerato straordinario contrattuale il lavoro prestato oltre l’orario contrattuale settimanale.\"; Dichiarazione a verbale (p. 89): \"Le parti si danno atto che l’istituto del lavoro straordinario contrattuale così come disciplinato dalle precedenti regolamentazioni contrattuali ha natura di lavoro supplementare secondo la definizione della presente norma.\" In a 40-hour company no hour falls here.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "code": "OT_SUPPLEMENTARE_6X6",
+          "description": "Ore tra la 37ª e la 40ª nel regime 6 x 6",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-01-01",
-                "value": "0.30",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "turni_6x6",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "89",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni, chiarimento a verbale",
+              "quote": "Non sono considerate straordinarie le ore di lavoro prestate tra la 37ª e la 40ª ora settimanale nei regimi di orario basati su turni di 6 (6 x 6); tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art. 44 del presente contratto."
+            },
+            "transformation": "A worker of the 6x6 schedule (role turni_6x6) is paid the hours from the 37th to the 40th of the week at the plain hourly quota, no maggiorazione: this band replaces the 24% one for that role.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO",
+          "description": "Lavoro straordinario",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.27"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "40",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "88",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per lavoro straordinario notturno e festivo sono le seguenti: [...] – Lavoro straordinario 27%"
+            },
+            "transformation": "Overtime past the legal 40 hours of the week (p. 87: \"È considerato straordinario, ai fini legali, il lavoro prestato oltre l’orario di legge.\"): 27%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Lavoro straordinario notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.45"
               }
             ]
           },
@@ -1859,35 +2120,43 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "calzaturiero-assocalzaturifici",
-                "title": "CCNL per i lavoratori addetti all'industria delle calzature",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/calzature---industria"
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
               },
-              "section": "Straordinario notturno (standard industria manifatturiera)"
+              "page": "88",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per lavoro straordinario notturno e festivo sono le seguenti: [...] – Lavoro straordinario notturno 45%"
             },
+            "transformation": "Night overtime, 22 to 6: 45%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Lavoro straordinario festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-01-01",
-                "value": "0.30",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -1895,21 +2164,118 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "calzaturiero-assocalzaturifici",
-                "title": "CCNL per i lavoratori addetti all'industria delle calzature",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/calzature---industria"
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
               },
-              "section": "Straordinario festivo — 30%"
+              "page": "88",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per lavoro straordinario notturno e festivo sono le seguenti: [...] – Lavoro festivo diurno 50%"
             },
+            "transformation": "The table has no rate of overtime on a holiday; the rates do not add up and the higher absorbs the lower (\"Le percentuali suddette non sono cumulabili, intendendosi che la maggiore assorbe la minore.\"): holiday work by day, 50%, over overtime, 27%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Lavoro straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "88",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per lavoro straordinario notturno e festivo sono le seguenti: [...] – Lavoro festivo notturno 60%"
+            },
+            "transformation": "Night overtime on a holiday: the night holiday rate, 60%, absorbs night overtime, 45% (\"Le percentuali suddette non sono cumulabili, intendendosi che la maggiore assorbe la minore.\").",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Lavoro supplementare a tempo parziale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.24"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "49",
+              "section": "Art. 22 - Regime di orario a tempo parziale, lett. C",
+              "quote": "Le eventuali ore di lavoro supplementare prestate saranno compensate con la quota oraria di retribuzione diretta, maggiorata forfettariamente nella misura del 24% per comprendervi l’incidenza e i riflessi degli istituti indiretti e differiti."
+            },
+            "transformation": "The supplementary hours of a part-time worker up to the full time: 24% flat, including the indirect and deferred institutes.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
             }
           }
         }
@@ -1918,67 +2284,196 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "download-contratti-calzaturiero-170427-calzature-rinnovo-20ccnl-202016-2019-pdf",
-            "title": "https://www.filctemcgil.it/images/download/CONTRATTI/calzaturiero/170427_CALZATURE_RINNOVO%20CCNL%202016-2019.pdf",
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
             "kind": "associazione",
-            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/calzaturiero/170427_CALZATURE_RINNOVO%20CCNL%202016-2019.pdf",
-            "sha256": "a67d1a651e1ae714747c9d584d0d2ed5c8779a6a6b9063aef92959836b868c9b"
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
           },
-          "page": "12",
-          "section": "Art. 35",
-          "quote": "Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto, maggiorata per i cottimisti della percentuale contrattuale di cottimo, determinata ai sensi dell'art. 45, parte generale del presente contratto maggiorata delle percentuali relative."
+          "page": "88",
+          "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni; art. 43 and art. 44 (p. 96)",
+          "quote": "Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto, maggiorata per i cottimisti della percentuale contrattuale di cottimo, determinata ai sensi dell’art. 44, parte generale del presente contratto maggiorata delle percentuali relative."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The supplements are a share of the retribuzione di fatto of art. 43 (gross_incl_allowances) over the divisor of art. 44: \"Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.\" and \"la retribuzione oraria si ottiene dividendo la retribuzione mensile per: a) 173 – nel regime di orario normale contrattuale di 40 ore settimanali; b) 169 – nel regime di orario normale contrattuale di 39 ore settimanali; c) 156 – nel regime di orario normale contrattuale basati su turni di 6 ore (6 x 6) .\"",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
+          "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-28T00:00:00Z",
-          "effective_from": "2026-01-01",
+          "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-calzaturiero-assocalzaturifici-time-supplements"
+          "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
         }
       },
       "supplement_bands": [
         {
           "code": "U_NIGHT_0",
-          "description": "Lavoro notturno ordinario (22:00–06:00)",
+          "description": "Lavoro notturno ordinario (22:00-06:00)",
           "work": "night",
           "rate": {
             "periods": [
               {
-                "valid_from": "2017-04-01",
+                "valid_from": "2024-01-01",
                 "valid_until": null,
                 "value": "0.35"
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "download-contratti-calzaturiero-170427-calzature-rinnovo-20ccnl-202016-2019-pdf",
-                "title": "170427 CALZATURE RINNOVO%20CCNL%202016 2019",
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
                 "kind": "associazione",
-                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/calzaturiero/170427_CALZATURE_RINNOVO%20CCNL%202016-2019.pdf",
-                "sha256": "a67d1a651e1ae714747c9d584d0d2ed5c8779a6a6b9063aef92959836b868c9b"
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
               },
-              "page": "12",
-              "section": "Art. 35",
-              "quote": "— Lavoro notturno                                             35%"
+              "page": "88",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per lavoro straordinario notturno e festivo sono le seguenti: [...] – Lavoro notturno 35%"
             },
-            "transformation": "Lavoro notturno ordinario (22:00–06:00)",
+            "transformation": "Ordinary night work, 22 to 6 (p. 87: \"È considerato lavoro notturno, ai soli fini retributivi, quello prestato tra le ore 22 e le ore 6.\"): 35%. Ordinary hours of the 39-hour week (art. 29, p. 83: \"La durata dell’orario normale contrattuale è di 39 ore settimanali.\"), paid by the monthly retribuzione di fatto (art. 43, p. 96: \"Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.\"): only the maggiorazione is due.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-04-01",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-calzaturiero-assocalzaturifici-time-supplements"
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT",
+          "description": "Lavoro a turni",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.0105"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "85",
+              "section": "Art. 30 - Lavoro a turni",
+              "quote": "Per le ore di lavoro a turno, ivi compresa la mezz’ora di riposo, verrà corrisposta una maggiorazione pari all’1,05% della retribuzione di fatto. Detta percentuale si intende assorbita nelle percentuali previste dall’art. 34 – parte generale – relativamente al lavoro notturno e festivo."
+            },
+            "transformation": "1.05% of the hourly retribuzione di fatto on each hour of a rotating shift, the half hour of rest included; absorbed by the night and holiday rates, so a night-shift hour takes the night-shift band alone. The monthly pay covers the turn: \"Nel lavoro a turni deve essere consentito, per ogni turno, un intervallo di mezz’ora di riposo il cui compenso è già compreso nella retribuzione mensile.\" Ordinary hours of the 39-hour week (art. 29, p. 83: \"La durata dell’orario normale contrattuale è di 39 ore settimanali.\"), paid by the monthly retribuzione di fatto (art. 43, p. 96: \"Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.\"): only the maggiorazione is due.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT",
+          "description": "Lavoro notturno a turno",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "88",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per lavoro straordinario notturno e festivo sono le seguenti: [...] – Lavoro notturno a turno 30%"
+            },
+            "transformation": "Night hours of a rotating shift outside the 6x6 schedule: 30%, which absorbs the 1.05% of art. 30. Ordinary hours of the 39-hour week (art. 29, p. 83: \"La durata dell’orario normale contrattuale è di 39 ore settimanali.\"), paid by the monthly retribuzione di fatto (art. 43, p. 96: \"Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.\"): only the maggiorazione is due.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_6X6",
+          "description": "Lavoro notturno nel regime 6 x 6",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "turni_6x6",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "88",
+              "section": "Art. 34 - Lavoro straordinario, notturno e festivo - Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per lavoro straordinario notturno e festivo sono le seguenti: [...] – Lavoro notturno nel regime 6 x 6 38%"
+            },
+            "transformation": "Night hours of a worker of the 6x6 schedule (role turni_6x6: six-hour turns on six days, art. 30, p. 85: \"l’orario viene ridotto a 36 ore settimanali per turno, a parità di retribuzione.\"): 38%. The 6x6 workers are told apart by Employment.roles, the other shift workers hold no such role. Ordinary hours of the 39-hour week (art. 29, p. 83: \"La durata dell’orario normale contrattuale è di 39 ore settimanali.\"), paid by the monthly retribuzione di fatto (art. 43, p. 96: \"Le parti specificano che per retribuzione mensile si intende la “retribuzione di fatto”.\"): only the maggiorazione is due.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
             }
           }
         },
@@ -2187,6 +2682,71 @@
             }
           }
         }
+      ],
+      "hourly_divisor_weekly_hours": "39",
+      "week_divisors": [
+        {
+          "weekly_hours": "40",
+          "divisor": "173",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "96",
+              "section": "Art. 44 - Determinazione della retribuzione oraria",
+              "quote": "la retribuzione oraria si ottiene dividendo la retribuzione mensile per: a) 173 – nel regime di orario normale contrattuale di 40 ore settimanali; b) 169 – nel regime di orario normale contrattuale di 39 ore settimanali; c) 156 – nel regime di orario normale contrattuale basati su turni di 6 ore (6 x 6) ."
+            },
+            "transformation": "173 for the 40-hour week a company agreement may set (art. 29).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        },
+        {
+          "weekly_hours": "36",
+          "divisor": "156",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "calzaturiero-ccnl-2024",
+                "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+                "published_on": "2024-07-17",
+                "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+              },
+              "page": "96",
+              "section": "Art. 44 - Determinazione della retribuzione oraria",
+              "quote": "la retribuzione oraria si ottiene dividendo la retribuzione mensile per: a) 173 – nel regime di orario normale contrattuale di 40 ore settimanali; b) 169 – nel regime di orario normale contrattuale di 39 ore settimanali; c) 156 – nel regime di orario normale contrattuale basati su turni di 6 ore (6 x 6) ."
+            },
+            "transformation": "156 for the 6x6 schedule of six-hour turns, 36 hours a week (art. 30, p. 85: \"l’orario viene ridotto a 36 ore settimanali per turno, a parità di retribuzione.\").",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+            }
+          }
+        }
       ]
     },
     "absence_rules": {
@@ -2333,6 +2893,38 @@
           "quote": "permessi sono frazionabili per gruppi di 4 ore giornaliere (riproporzionabili per i contratti\n  a tempo parziale), per un periodo complessivo non inferiore ad una giornata lavorativa\n  nel mese di utilizzo;"
         },
         "transformation": "Le 4 ore sono gruppi di frazionamento giornaliero, non l'equivalenza di una giornata di congedo: day_hours = null. La clausola prescrive il riproporzionamento per i contratti a tempo parziale: part_time_scaled = true. L'articolo non indica la data di applicazione della clausola: effective_from = null."
+      }
+    },
+    "capability_basis": {
+      "travel_allowance": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "calzaturiero-ccnl-2024",
+              "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+              "kind": "associazione",
+              "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+              "published_on": "2024-07-17",
+              "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+            },
+            "page": "98",
+            "section": "Art. 47 - Trasferte",
+            "quote": "I lavoratori che, per ragioni di lavoro, siano inviati fuori dai limiti del Comune in cui svolgono normalmente la loro attività, avranno diritto al rimborso delle spese di viaggio, vitto ed alloggio, in base a nota documentata e comunque nei limiti della normalità, oppure in misura da convenirsi preventivamente fra le parti o in difetto con l’intervento della Rappresentanza sindacale unitaria o delle Organizzazioni territoriali competenti."
+          },
+          "transformation": "The CCNL sets no travel allowance: the costs of travel, meals and lodging are refunded on a documented note, or in an amount agreed beforehand with the RSU or the territorial organisations, an employer fact. The travel hours past the normal schedule of an occasional trasferta are paid at the normal pay (\"Ai lavoratori occasionalmente inviati in trasferta le ore di viaggio eccedenti l’orario normale di lavoro verranno compensate con la normale retribuzione.\"), as ordinary hours.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2024-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83"
+          }
+        }
       }
     }
   },
@@ -2498,6 +3090,34 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-calzaturiero-arts-23-34-47-83",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "CCNL Calzaturiero, text of 17 July 2024 (text layer, by sha256): arts. 22 C, 23, 29, 30, 34, 43, 44, 47, 83, 93, 103 and Protocollo n. 4.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          }
+        ],
+        "findings": [
+          "Apprentice periods 11/11/14 (levels 6-8) and 12/12/12 (levels 2-5), not 10/10/16 and 11/11/14; added the 70/80/90% tracks of the Objective 1 areas.",
+          "Replaced the unsourced overtime rates (15%, 30%, 30%) with art. 34: 24% to 40 hours, 27% past them, night 45%, holiday 50%, night holiday 60%, 6x6 hours 37-40 plain; part-time supplementary 24%.",
+          "Night 35%, shift 1.05%, night shift 30% and 38% in the 6x6 schedule (role turni_6x6), ordinary hours in the monthly pay; divisors 173 and 156 for the 40 and 36-hour weeks.",
+          "The tredicesima accrues by the hours worked; art. 47 sets refunds only, no travel allowance."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "parameters.accrual_rule",
+          "work_rules.time_supplements",
+          "work_rules.capability_basis",
+          "coverage.notes"
         ]
       }
     ]

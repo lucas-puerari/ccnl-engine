@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 39 verified / 7 derived / 0 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 49 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:rest_day], bands[4:night_holiday], bands[5:night_holiday_compensatory_rest].<br>Left out: bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:night_shift]: more night_shift bands the engine cannot tell apart. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:sunday]: the bundle already has a sunday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:night_holiday]: the bundle already has a night_holiday band; bands[5:night_holiday_compensatory_rest]: the bundle already has a night_holiday_compensatory_rest band; bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:night_shift]: more night_shift bands the engine cannot tell apart. |
+| 2026-11-28 | claude-opus-5-5 (ai) | CCNL Calzaturiero, text of 17 July 2024 (text layer, by sha256): arts. 22 C, 23, 29, 30, 34, 43, 44, 47, 83, 93, 103 and Protocollo n. 4. | corrected | Apprentice periods 11/11/14 (levels 6-8) and 12/12/12 (levels 2-5), not 10/10/16 and 11/11/14; added the 70/80/90% tracks of the Objective 1 areas.<br>Replaced the unsourced overtime rates (15%, 30%, 30%) with art. 34: 24% to 40 hours, 27% past them, night 45%, holiday 50%, night holiday 60%, 6x6 hours 37-40 plain; part-time supplementary 24%.<br>Night 35%, shift 1.05%, night shift 30% and 38% in the 6x6 schedule (role turni_6x6), ordinary hours in the monthly pay; divisors 173 and 156 for the 40 and 36-hour weeks.<br>The tredicesima accrues by the hours worked; art. 47 sets refunds only, no travel allowance. |
 
 ## Salary table
 
@@ -93,13 +94,17 @@ Latest effective values per level (monthly gross, EUR).
 Destination levels: `6`, `7`, `8`  
 percentage: 1.00
 
-**prof_L3_L5** (type: `percentage`)  
-Destination levels: `3`, `3S`, `4`, `5`  
+**prof_L2_L5** (type: `percentage`)  
+Destination levels: `2`, `2S`, `3`, `3S`, `4`, `5`  
 percentage: 1.00
 
-**prof_L2** (type: `percentage`)  
-Destination levels: `2`, `2S`  
-percentage: 1.00
+**prof_L6_L8_obiettivo_1** (type: `percentage`)  
+Destination levels: `6`, `7`, `8`  
+percentage: 0.90
+
+**prof_L2_L5_obiettivo_1** (type: `percentage`)  
+Destination levels: `2`, `2S`, `3`, `3S`, `4`, `5`  
+percentage: 0.90
 
 ## Known simplifications
 
@@ -111,13 +116,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `seniority` applies.
 
     **Remediation:** Resolved: cadence and amounts read in art. 46 of the 2024 text on 2026-11-06.
-
-!!! warning "calzaturiero-assocalzaturifici/objective_one_apprentice_rates · base_salary · impact yes · open"
-    OBJECTIVE 1 AREAS (art. 23, p. 52): 'Nelle aree di cui all'obiettivo 1 del regolamento 93/2081/CEE ... la retribuzione degli apprendisti è stabilita nelle seguenti misure: 70% ... 80% ... 90% del minimo contrattuale del livello assegnato'; the Protocollo sul Mezzogiorno names Basilicata, Calabria, Campania, Puglia, Sardegna and Sicilia. The request has no workplace region, so every apprentice takes 80/90/100%.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** State whether the workplace is in an Objective 1 region and pay the apprentice 70/80/90% there.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -290,13 +288,17 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INPS rates from 2026-industria.json (same sector as metalmeccanico). IRPEF 2026 brackets applied (L. 199/2025).
     
-    APPRENTICESHIP (professionalizzante): 80/90/100% in three periods. Total duration 36 months per Art. apprendistato. Period splits by level group: L6-L8=10/10/16m, L3-L5=11/11/14m, L2-L2S=12/12/12m. L1 not eligible as destination. Source: CCNL 2024-07-17 Assocalzaturifici (D121), circolare apprendistato; businessonline.it article 2024; kitech.it scheda D121.
+    APPRENTICESHIP (professionalizzante, art. 23, pp. 51-52 of the text of 17 July 2024): 80/90/100% of the minimo in three periods of a 36-month programme, 11/11/14 months for levels 8-7 and 6, 12/12/12 for levels 5 to 2s; level 1 is not a destination. The earlier splits (10/10/16 and 11/11/14) came from secondary sources and are corrected.
     
     APPRENTICE SENIORITY (Art. 23 Apprendistato, p. 52 of the CCNL industria delle calzature 17 July 2024, https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf, sha256 fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf): 'L’anzianità durante il rapporto di apprendistato è utile per la maturazione e per la corresponsione degli aumenti periodici di anzianità. Gli aumenti saranno commisurati alle stesse percentuali del minimo contrattuale': the level increments, reduced by the apprenticeship percentage (seniority_increments.apprentice_level_amount and apprentice_pct_scaled).
     
     APPRENTICESHIP PERCENTAGE (art. 23, p. 52 of the text of 17 July 2024): '80% [90%, 100%] del minimo contrattuale del livello assegnato', the increments 'commisurati alle stesse percentuali del minimo contrattuale': the percentage reduces the minimo only, so the quadri function allowance is not reduced (apprenticeship_pct_relevant false).
     
+    OBJECTIVE 1 AREAS (art. 23, p. 52): 'Nelle aree di cui all'obiettivo 1 del regolamento 93/2081/CEE ... 70% ... 80% ... 90% del minimo contrattuale del livello assegnato'; Protocollo n. 4 (p. 156) names Basilicata, Calabria, Campania, Puglia, Sardegna and Sicilia. The caller states Apprentice.objective_one_area: True pays the 70/80/90% tracks, False the 80/90/100% ones, unstated is a missing fact.
+    
     COMPORTO OF SEVERAL ILLNESSES (Art. 58 B - Malattia, conservazione del posto e chiarimento a verbale, PDF p. 16, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333, sha256 b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866): 'L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 909 giorni di calendario immediatamente precedenti. Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario' Modelled as sickness_rules.comporto_windows: 394 days within 909 days before the day, hospital stays left out. The pay bands of the operai count by day of each illness; those of the impiegati and quadri (6 months in full, then half to the end of the comporto) say nothing on several episodes and are counted per illness.
+    
+    TREDICESIMA RATEI (arts. 83, 93 and 103, pp. 125, 131 and 138): 'La tredicesima mensilità matura in misura proporzionale alle ore di effettiva prestazione', with the week 'nei primi 5 giorni' (art. 29, p. 83). Modelled as weekdays_share: a month worked in part accrues its accruing days from Monday to Friday over those of the month, each weekday the same hours. A company schedule of unequal days (art. 29 leaves the distribution to the company) is not read: the share then differs by the hours of the days, at most one hour a day of the 8-hour cap.
     
 
 ## Raw data

@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "85f8cbae29d6576ebd48ea5a988f6e32f11f030ee76744b435f562c5006f82f3",
+      "source_hash": "a37283ea9eb29e9cfb9e503701884f91b1588b311fc56f6e3da821f4c8a59172",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"
@@ -2781,7 +2781,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5871a873731d6bf14a8dfdd43d7cdd1308e9410f49202de02c8224aa70aa9024",
+      "source_hash": "90a8a98f71141fb7a5a512856a68227138780871fb39fea2119b9e9ce6d4f8ee",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/calzaturiero-assocalzaturifici.json.gz",

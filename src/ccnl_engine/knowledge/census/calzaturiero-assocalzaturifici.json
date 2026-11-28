@@ -1,37 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "calzaturiero-assocalzaturifici",
-  "requirements": [
-    {
-      "id": "objective_one_apprentice_rates",
-      "institute": "base_salary",
-      "variant": "apprentice",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "OBJECTIVE 1 AREAS (art. 23, p. 52): 'Nelle aree di cui all'obiettivo 1 del regolamento 93/2081/CEE ... la retribuzione degli apprendisti è stabilita nelle seguenti misure: 70% ... 80% ... 90% del minimo contrattuale del livello assegnato'; the Protocollo sul Mezzogiorno names Basilicata, Calabria, Campania, Puglia, Sardegna and Sicilia. The request has no workplace region, so every apprentice takes 80/90/100%.",
-      "calculation": "ccnl/calzaturiero-assocalzaturifici:coverage.notes",
-      "state": "absent",
-      "remediation": "State whether the workplace is in an Objective 1 region and pay the apprentice 70/80/90% there.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "calzaturiero-assocalzaturifici/objective_one_apprentice_rates"
-        ]
-      }
-    },
-    {
-      "id": "rule_accrual_rule",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/calzaturiero-assocalzaturifici.json#accrual_rule",
-      "calculation": "base_salary",
-      "state": "absent",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/calzaturiero-assocalzaturifici.json#accrual_rule"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
