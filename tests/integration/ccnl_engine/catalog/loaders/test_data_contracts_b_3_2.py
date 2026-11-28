@@ -284,13 +284,21 @@ class TestLoadScuoleMaternieFism:
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 9, 1)) == Decimal(160)
 
     def test_fism_fixed_allowances_are_the_salario_di_anzianita(self) -> None:
-        """Conglobated pay: the only allowance is art. 46, from 1 September 2025."""
+        """Conglobated pay: the only allowances are art. 46, by the group held."""
         ccnl = load_ccnl("scuole-materne-fism")
         for lv in ccnl.levels:
-            (allowance,) = lv.fixed_allowances
-            assert allowance.code == "SALARIO_ANZIANITA_2025"
-            assert not allowance.monthly.applies_on(date(2025, 8, 31))
-            assert allowance.monthly.applies_on(date(2025, 9, 1))
+            low, high = lv.fixed_allowances
+            assert (low.code, low.role) == (
+                "SALARIO_ANZIANITA_2025_I_IV",
+                "salario_anzianita_2025_i_iv",
+            )
+            assert (high.code, high.role) == (
+                "SALARIO_ANZIANITA_2025_V_VIII",
+                "salario_anzianita_2025_v_viii",
+            )
+            for allowance in (low, high):
+                assert not allowance.monthly.applies_on(date(2025, 8, 31))
+                assert allowance.monthly.applies_on(date(2025, 9, 1))
 
     def test_fism_tax_sector(self) -> None:
         """Tax sector is terziario."""
@@ -480,11 +488,11 @@ def test_anav_apprentice_seniority_credited_on_continuation() -> None:
 def test_ortofrutticoli_apprenticeship_halves() -> None:
     """Art. 42: level 5 from the 6th (two below) to the 6S (one below)."""
     ccnl = load_ccnl("ortofrutticoli-agrumari")
-    track = ccnl.apprenticeship_track_named("professionalizzante_36_mesi")
+    track = ccnl.apprenticeship_track_named("professionalizzante_meta")
     steps = [
-        (p.months_from, p.levels_below)
+        (p.half, p.levels_below)
         for p in track.periods
         if isinstance(p, UnderClassificationPeriod)
     ]
-    assert steps == [(0, 2), (18, 1), (36, 0)]
+    assert steps == [(1, 2), (2, 1)]
     assert len(ccnl.apprenticeship_tracks_for("3")) == 3

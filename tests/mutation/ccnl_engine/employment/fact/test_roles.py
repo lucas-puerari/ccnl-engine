@@ -1,0 +1,110 @@
+"""Unknown roles block a run only when a role-gated allowance can be paid.
+
+FISM art. 46 (PDF pp. 35-36): from 1 September 2025, 15 EUR a month for
+the levels I-IV and 20 EUR for the levels V-VIII held on that day, to the
+staff with two years of uninterrupted service with the same Ente.  Each
+level carries both allowances, each restricted to the role that states the
+group held on 1 September 2025, and to the workers hired by 1 September
+2023 (``in_service_on``).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.element.services import _resolve_chain
+from ccnl_engine.employment.fact.roles import roles_issue
+from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.models import CCNL
+    from ccnl_engine.period.context.services import RunContext
+
+_FISM = load_ccnl("scuole-materne-fism")
+_AS_OF = date(2026, 1, 1)
+
+
+def _context(ccnl: CCNL, level: str, hired: date | None) -> RunContext:
+    period = None if hired is None else EmploymentPeriod(hired)
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(roles=None, employment_period=period),
+            contract=SimpleNamespace(
+                ccnl=ccnl,
+                level=ccnl.level_by_code(level),
+                tctx=SimpleNamespace(competence=_AS_OF),
+            ),
+            chain=SimpleNamespace(seniority=Decimal(0)),
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("hired", "blocked"),
+    [
+        (date(2023, 9, 1), True),
+        (date(2023, 9, 2), False),
+        (None, True),
+    ],
+    ids=["hired-on-the-day", "hired-the-day-after", "hire-unknown"],
+)
+def test_a_hire_after_the_in_service_day_needs_no_roles(
+    hired: date | None, *, blocked: bool
+) -> None:
+    """Hired by 1 September 2023 the roles decide 15 or 20 EUR; after it, 0."""
+    issue = roles_issue(_context(_FISM, "VI", hired))
+
+    assert (issue is not None) is blocked
+    if issue is not None:
+        assert (issue.code, issue.fact) == ("roles_unknown", "roles")
+        assert "SALARIO_ANZIANITA_2025_I_IV, SALARIO_ANZIANITA_2025_V_VIII" in (
+            issue.message
+        )
+
+
+def test_an_allowance_of_no_in_service_day_needs_the_roles_of_any_hire() -> None:
+    """Confesercenti IND_CASSA has no in_service_on: a 2026 hire is still gated."""
+    ccnl = load_ccnl("terziario-confesercenti")
+    level = next(
+        lv.code
+        for lv in ccnl.levels
+        if any(a.role == "cassiere" for a in lv.fixed_allowances)
+    )
+
+    issue = roles_issue(_context(ccnl, level, date(2026, 1, 1)))
+
+    assert issue is not None
+    assert issue.code == "roles_unknown"
+
+
+@pytest.mark.parametrize(
+    ("roles", "expected"),
+    [
+        (frozenset({"salario_anzianita_2025_i_iv"}), Decimal("15.00")),
+        (frozenset({"salario_anzianita_2025_v_viii"}), Decimal("20.00")),
+        (frozenset(), Decimal("0.00")),
+    ],
+    ids=["held-i-iv", "held-v-viii", "not-qualified"],
+)
+def test_the_amount_follows_the_group_held_not_the_level_of_the_run(
+    roles: frozenset[str], expected: Decimal
+) -> None:
+    """Level VI in 2026: 15 EUR if level I-IV was held on the day, else 20 or 0."""
+    chain, _ = _resolve_chain(
+        _FISM,
+        _FISM.level_by_code("VI"),
+        Permanent(),
+        _AS_OF,
+        roles=roles,
+        hired_on=date(2020, 1, 1),
+    )
+
+    assert sum((v for _, v in chain.allowances), Decimal("0.00")) == expected

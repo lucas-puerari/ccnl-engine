@@ -44,7 +44,10 @@ class UnderClassificationPeriod(BaseModel):
     ``levels_below`` is the number of classification levels (by ``order``)
     below the destination level at which the apprentice is paid; ``0`` means
     the destination level itself. ``midpoint_to_destination`` pays the
-    arithmetic mean between that level and the destination level.
+    arithmetic mean between that level and the destination level.  ``half``
+    names the half of the programme (1 or 2) the period pays, in place of
+    its months, for a CCNL that splits any length of apprenticeship in two
+    (the track then reads ``Apprentice.programme_months``).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -53,6 +56,7 @@ class UnderClassificationPeriod(BaseModel):
     months_until: int | None
     levels_below: int = Field(ge=0)
     midpoint_to_destination: bool = False
+    half: Literal[1, 2] | None = None
 
     @model_validator(mode="after")
     def _check_bounds(self) -> Self:
@@ -135,6 +139,12 @@ class ApprenticeshipUnderClassification(BaseModel):
     @model_validator(mode="after")
     def _check(self) -> Self:
         _validate_destination_levels(self.destination_levels)
+        halves = [p.half for p in self.periods]
+        if any(h is not None for h in halves):
+            if halves != [1, 2]:
+                msg = "a track by halves has the periods of half 1 and half 2"
+                raise ValueError(msg)
+            return self
         _validate_period_sequence(self.periods)
         return self
 
