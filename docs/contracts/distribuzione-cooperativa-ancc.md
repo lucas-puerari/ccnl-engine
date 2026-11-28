@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 26 verified / 48 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 27 verified / 48 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Artt. 121, 126, 128, 129 and 132 of the testo ufficiale 2011. | corrected | The overtime bands came from an aggregator (15/30/30/50%, premiums on the minimo): set the rates of Art. 126 (20/25/35/55%, highest when concurring) on the de facto hourly quota, the 48th-hour threshold, and the ordinary night, rest-day and holiday premiums. |
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 16 of the renewal of 29 March 2024; Art. 58 and the pension fund clause of the testo ufficiale 2011. | corrected | The file had no fund: added Coopersalute (14 EUR a month from 2025), the quadri health cover (1,000 + 100 EUR a year) and Previcooper (1,55% employer, 0,55% worker minimum on the TFR base). |
 | 2026-11-28 | claude-opus-5-5 (ai) | Shift work and travel allowance: whether the national CCNL pays them. | corrected | Art. 116 (PDF pp. 153-154): shifts organise the hours, with no allowance: shift_work none_in_ccnl.<br>Art. 151 c. 2 (PDF p. 176): any travel allowance is set by the company agreement: travel_allowance delegated_to_second_level.<br>The renewal of 29 March 2024 does not touch arts. 116 and 151. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The window the paid sick days are counted over, and the number of monthly payments. | corrected | Art. 162 c. 1 III: the 180 paid days are per calendar year; the renewal of 2024 (scanned, p. 61) restates the article and adds a further month for oncological illness past the comporto (c. 3, not modelled here).<br>Art. 190 cc. 1 and 4 (PDF pp. 202-203): a 13th at Christmas and a 14th by 30 June: additional_months 14 verified. |
 
 ## Salary table
 
@@ -151,13 +152,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
-
-!!! warning "sickness_cumulation_window · sickness · impact unknown · open"
-    The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.
 
 !!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
     The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
@@ -344,6 +338,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     OVERTIME AND ORDINARY PREMIUMS (testo ufficiale 2011): overtime at the hourly quota of the retribuzione di fatto with 20% up to the 48th weekly hour, 25% beyond, 35% on holidays, 55% at night, the highest when several concur (Art. 126); ordinary night work 25% (Art. 121); work on the weekly rest day the premium of 35% alone (Art. 129); work on a holiday paid as holiday overtime (Art. 132 c. 1); ordinary Sunday work in an authorised opening takes no premium (Art. 128 c. 3). The bands previously came from an aggregator at 15/30/30/50%.
     
     FUNDS: Coopersalute (renewal 2024, art. 16): 14 EUR a month paid by the employer from January 2025 for the permanent workers, full or part time, and the apprentices, quadri excluded, with the 10% INPS solidarity contribution (the 30 EUR one-off enrolment fee is not modelled as a monthly charge); quadri (art. 58): 1,000 EUR a year by the employer and 100 EUR by the quadro; Previcooper: employer 1,55% and worker at least 0,55% of the TFR base for the enrolled worker (Employment.pension_fund). The employer names the health funds it pays (EmployerProfile.contractual_funds); none has an element in its place (Coopersalute is compulsory).
+    
+    SICKNESS WINDOW (art. 162 c. 1 III, CCNL 2011 PDF p. 182, confirmed by the renewal of 29 March 2024, CNEL 183889 p. 61): 'il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione'. The 180 paid days are counted over the calendar year across episodes (sickness_rules.comporto_calendar_year); beyond them the job is kept unpaid until recovery.
     
 
 ## Raw data

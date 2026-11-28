@@ -27,9 +27,6 @@
       "accrual_rule": "missing",
       "levels[DIRIGENTE].fixed_allowances[SPECIFICITA_MEDICO_VETERINARIA]": "assumed"
     },
-    "agreement/distribuzione-cooperativa-ancc.json": {
-      "additional_months[2025-05-01]": "assumed"
-    },
     "agreement/edilizia-artigianato-cna.json": {
       "additional_months[2025-05-01]": "assumed"
     },
