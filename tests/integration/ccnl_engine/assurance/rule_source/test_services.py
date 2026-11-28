@@ -52,14 +52,31 @@ from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.facade import TaxSector
+    from ccnl_engine.agreement.facade import CCNL, TaxSector
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.sector.models import YearRules
 
 _METALMECCANICO = "metalmeccanico-federmeccanica"
-#: A CCNL whose salary table still reads assumed rules.
 _AGENTI = "agenti-immobiliari-fiaip"
 _MISSING = RuleProvenance(status=ProvenanceStatus.MISSING, note="no source")
+_ASSUMED = RuleProvenance(status=ProvenanceStatus.ASSUMED, note="no source read")
+
+
+class _AssumedSeniority(BundledKnowledgeRepository):
+    """Bundled rules whose CCNL seniority rule is recorded assumed."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Return the bundled CCNL with an ``assumed`` seniority record.
+
+        Returns:
+            The CCNL of ``ccnl_id``.
+        """
+        ccnl = super().load_ccnl(ccnl_id)
+        increments = ccnl.parameters.seniority_increments
+        assert increments is not None
+        weak = increments.model_copy(update={"provenance": _ASSUMED})
+        parameters = ccnl.parameters.model_copy(update={"seniority_increments": weak})
+        return ccnl.model_copy(update={"parameters": parameters})
 
 
 class _MissingTfrSource(BundledKnowledgeRepository):
@@ -131,6 +148,7 @@ class TestBundledRun:
         states it pays the EBNAIP funds.
         """
         result = _run(
+            _AssumedSeniority(),
             ccnl_id=_AGENTI,
             level_code="IV",
             employer=EmployerProfile(

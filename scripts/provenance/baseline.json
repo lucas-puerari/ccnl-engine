@@ -1,8 +1,5 @@
 {
   "weak_rules": {
-    "agreement/agenti-immobiliari-fiaip.json": {
-      "seniority_increments": "assumed"
-    },
     "agreement/alimentaristi-cooperative-e016.json": {
       "additional_months[2023-12-01]": "assumed"
     },
