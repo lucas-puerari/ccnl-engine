@@ -72,7 +72,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SENIORITY: frozen at 31/12/2005. Art. 29 clause 1 of the CCNL 2024 lists 'salario di anzianità maturato al 31/12/2005' as a retributive element. Art. 32 governs this frozen amount. No new scatti di anzianità accrue after 2005. The current progression mechanism is POC (Progressione Orizzontale di Carriera), calculated as 100% of the 3-year average of PAP productivity awards (Art. 38, in force from 31/08/2024), which is merit-conditioned and excluded from Layer 1. Maximum_count set to 0; amount_by_level set to 0.00 EUR for all levels. Cadence_months set to 1 (minimum legal value; maximum_count=0 so no scatti ever apply; historical quinquennial cadence noted here only). Supply the worker's actual frozen monthly balance as IndividualElement(code='frozen_seniority', monthly=<preserved monthly balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Art. 32 explicitly makes it non-revaluable and non-absorbable; Art. 29 includes it in global pay and Art. 33 includes December pay in the thirteenth. Art. 90 includes non-occasional pay in the TFR base. The PDF supplies no universal historical amount.",
+        "text": "SENIORITY (Arts. 29, 32, 33, 43, 90): the salario di anzianità is what the worker accrued on 31/12/2005, neither revalued nor absorbed (Art. 32); no scatti accrue after it, so maximum_count is 0 and amount_by_level 0.00 at every level (cadence_months 1 only because the schema needs one). The CCNL states no amount: the balance is the worker's own. Supply it as IndividualElement(code='frozen_seniority', monthly=<preserved monthly balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True); a worker hired after 31/12/2005 has none. Art. 29 lists it in the monthly pay, Art. 33 pays the thirteenth on the December pay, Art. 90 counts the non-occasional pay in the TFR. On a change of level Art. 43 sets it in proportion to what was accrued at the old and the new level: the caller restates the balance. The POC (Progressione Orizzontale di Carriera) is a merit-conditioned element, not seniority.",
         "capability": "seniority",
         "monetary_impact": "yes",
         "limitation": {
@@ -80,31 +80,34 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Supply the worker's actual preserved monthly balance as an individual element; without that fact no historical amount can be inferred."
+          "remediation": "Resolved (2026-11-28): Art. 32 sets no CCNL amount, only the balance the worker accrued on 31/12/2005; that balance, and its restatement on a change of level (Art. 43), is a worker fact stated by Employment.individual_elements (IndividualElement, not absorbable, in the extra months and the TFR).",
+          "status": "resolved"
         },
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
               "document_id": "agidae-frozen-seniority-ccnl",
-              "title": "AGIDAE school agreement 2024-2027",
+              "title": "CCNL AGIDAE Scuola 2024-2027, firmato il 3 luglio 2024",
               "kind": "associazione",
-              "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
-              "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+              "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
             },
-            "page": "20-21, 47",
-            "section": "Arts. 29, 32-33, 90",
-            "quote": "Il salario di anzianità è costituito da quanto, a questo titolo maturato alla data del 31/12/2005, non rivalutabile e non riassorbibile."
+            "page": "20-21, 28, 47",
+            "section": "Arts. 29, 32-33, 43, 90",
+            "quote": "Il salario di anzianità è costituito da quanto, a questo titolo maturato alla data del 31/12/2005, non rivalutabile\n\ne non riassorbibile."
           },
-          "transformation": "The caller supplies the frozen monthly amount as non-absorbable recurring pay; global remuneration includes it and the thirteenth follows December remuneration and Art. 90 includes non-occasional pay in TFR.",
+          "transformation": "The caller supplies the frozen monthly amount as non-absorbable recurring pay: Art. 29 c. 1 lists '- salario di anzianità maturato al 31/12/2005;' in the monthly pay, Art. 33 c. 1 pays the thirteenth 'pari alla retribuzione in atto nel mese di dicembre', Art. 43 'Il salario di anzianità sarà pari in proporzione a quanto maturato nel livello di provenienza e a quanto maturato nel nuovo livello di appartenenza.', Art. 90 c. 2 counts 'tutte le somme corrisposte in dipendenza del rapporto di lavoro, a titolo non occasionale' in the TFR.",
+          "note": "Scanned PDF: the quote is read from the OCR of the page.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-09T19:35:43Z",
-            "verified_at": "2026-11-09T19:35:43Z",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
             "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-09-ai-agidae-seniority"
+            "review_id": "2026-11-28-ai-agidae-close",
+            "effective_from": "2024-01-01"
           }
         }
       },
@@ -299,6 +302,29 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-agidae-close",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Travel allowance of art. 36 and the salario di anzianità of arts. 29, 32-33, 43, 90: clauses read on the OCR of the signed PDF located by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+            "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.travel_allowance (EUR 50 a day, missions of several days only).",
+          "Resolved: the salario_di_anzianita limitation; the balance at 31/12/2005 is a worker fact (IndividualElement), re-sourced to the signed PDF."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance",
+          "coverage.notes"
         ]
       }
     ]
@@ -1539,7 +1565,7 @@
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0a01be38746bdf6206c6889e5ed9cf7b03120a1cfb6c3de863a2de30c1b1eafd",
+    "source_hash": "71134b3ee943f7f9a80588b861df759c5f58bef39fdc7fbfbc1922205a33de70",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2036,6 +2062,59 @@
           "quote": "12. Le festività civili (25 aprile, 1° maggio, 2 giugno) coincidenti con la domenica vengono retribuite a tutti i\ndipendenti con un 26.mo della retribuzione globale oltre alla normale retribuzione."
         },
         "transformation": "OCR del PDF firmato con pdftoppm -r 300 e tesseract -l ita. Codificati i tre giorni espressamente indicati e il divisore 26 sulla retribuzione globale individuale (art. 29, comma 9). La disposizione limita il pagamento aggiuntivo alla coincidenza con la domenica: false per sabato e diverso giorno di riposo riguarda esclusivamente questo 1/26, senza escludere altri recuperi previsti dall'art. 53, comma 3, o diritti di legge."
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "0",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          }
+        }
+      ],
+      "mission_days_from": 2,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "scuole-private-agidae-ccnl-2024-2027",
+            "title": "CCNL AGIDAE Scuola 2024-2027, firmato il 3 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+            "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+          },
+          "page": "24",
+          "section": "Art. 36 - Servizio fuori sede, c. 2",
+          "quote": "Allo stesso personale, impegnato per più giorni, verrà inoltre riconosciuta un’indennità di 50,00 euro lordi\nal giorno con riposo compensativo per le domeniche e le festività infrasettimanali."
+        },
+        "transformation": "EUR 50 gross a day to the staff of c. 1 ('Il personale impegnato nell'accompagnamento e nella vigilanza fuori sede di lavoro', every category) engaged on a mission of several days (mission_days_from 2, TravelAllowanceEvent.mission_days): a one-day outing is paid none, c. 3 sending it to the hours of art. 49 punto 2. The amount does not depend on the hours away: one band from 0 hours, which the event still states (hours_away). C. 1 lists 'scambi culturali con l'estero' and draws no line between Italy and abroad: the same amount. The normal pay and the refund of the costs of c. 1 are due apart and are not pay; the compensatory rest for Sundays and weekday holidays is time, not money. The CCNL runs from 1 January 2024 (art. 16: 'il CCNL decorre dal 01/01/2024'). Art. 90 c. 2 counts in the TFR the sums of a non-occasional title and the article states no rule for this allowance, so the event states tfr_base. A trasferta that is not this accompanying service has no CCNL amount: the event states daily_amount.",
+        "note": "Scanned PDF: the quote is read from the OCR of the page.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-agidae-close",
+          "effective_from": "2024-01-01"
+        }
       }
     }
   }

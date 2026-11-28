@@ -299,7 +299,10 @@ employment dates and never from the runs already closed:
   every day served (Funzioni Locali 2022 art. 75 c. 3); `cumulated_fractions`,
   a rateo per whole month, the days of the months worked in part summed
   into a rateo for each 30 and one for a remainder of 15 or more (Pubblici
-  Esercizi art. 183 c. 2). A clause a renewal changed carries its
+  Esercizi art. 183 c. 2); `weekdays_share`, a rateo per whole month and,
+  for a month worked in part, its accruing days from Monday to Friday over
+  those of the month, the hours of a five-day week (Calzaturiero 2024 art.
+  83: "proporzionale alle ore di effettiva prestazione"). A clause a renewal changed carries its
   `valid_from` and the `previous` clause: each month of the window is counted
   with the clause in force on its first day (Turismo: cumulated fractions until
   30 June 2024, twenty-sixths from 1 July). The decision then

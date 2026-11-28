@@ -45,8 +45,8 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     # Indennità di struttura complessa before 2022 (art. 90 CCNL 2019) not read.
     ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2022, 1, 1)): 1,
     ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2022, 1, 1)): 1,
-    # Art. 46: the salario di anzianità from 1 September 2025 (8 levels).
-    ("scuole-materne-fism", _NOT_APPLICABLE, date(2025, 9, 1)): 8,
+    # Art. 46: the salario di anzianità from 1 September 2025 (8 levels, 2 groups).
+    ("scuole-materne-fism", _NOT_APPLICABLE, date(2025, 9, 1)): 16,
     # The ratified 2023 seniority premium is not in force before October (9 levels).
     ("rsa-aiop", _NOT_APPLICABLE, date(2023, 10, 1)): 9,
     # Art. 159 c. 6 CCNL 18.1.2024: the AFAM position pay from 1 May 2024.

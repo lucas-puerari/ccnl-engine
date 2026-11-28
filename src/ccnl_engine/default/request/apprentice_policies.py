@@ -44,6 +44,13 @@ APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
         "third-level apprentice liquidating extra months raises a "
         "missing-fact error",
     ),
+    "Apprentice.objective_one_area": requires_fact(
+        "base_salary",
+        "employment.contract_type.objective_one_area",
+        FactEnforcement.REPORTED,
+        "unknown area: a CCNL paying the apprentices of Objective 1 areas "
+        "apart raises a missing-fact error",
+    ),
     "Apprentice.track": requires_fact(
         "base_salary",
         "employment.contract_type.track",

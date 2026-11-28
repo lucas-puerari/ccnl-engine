@@ -100,7 +100,7 @@
       },
       {
         "kind": "simplification",
-        "text": "BILATERAL FUNDS. EBAN (Ente Bilaterale Agricolo Nazionale) and Agrifondo (supplementary pension) bilateral contributions are not modelled.",
+        "text": "BILATERAL AND PENSION FUNDS. Agrifondo (art. 43): employer 1.2% and worker 1.2% of a worker enrolled voluntarily (employer_funds AGRIFONDO), and the contributo contrattuale aggiuntivo of 10 EUR a month for every quadro and impiegato until 31/12/2027 (contractual_fund_contribution). EBAN: art. 7 funds the committee for these workers from a share of the contributo di assistenza contrattuale of art. 67, whose measure a separate agreement sets; ENPAIA collects it at 1.72 EUR a month for 12 months, half each (health_funds cac).",
         "capability": "bilateral_funds",
         "monetary_impact": "yes",
         "limitation": {
@@ -108,7 +108,8 @@
           "applies_when": {
             "trigger": "owed"
           },
-          "remediation": "Pass the EBAN and Agrifondo contributions as bilateral fund events, or model them."
+          "remediation": "Resolved: art. 7, 43 and 67 of the CCNL, the ENPAIA manual of October 2025 and the ENPAIA-Agrifondo circular of 15 June 2022 read on 2026-11-28.",
+          "status": "resolved"
         }
       },
       {
@@ -121,7 +122,7 @@
       },
       {
         "kind": "simplification",
-        "text": "FIRST-LEVEL PERIOD (All. F, p. 86): 'la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale'; the table of pp. 86-87 maps the school years of each course to the 45/55/60/70% rows. The data keys the rows by year of the contract, which differs for an apprentice hired after the first school year of the course.",
+        "text": "FIRST-LEVEL PERIOD (All. F, pp. 86-87): 'la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale'. The tracks qualifica, diploma, attivato_primo_anno, corso_integrativo and diploma_o_certificato_annuale follow the rows of the table by course and school year (Apprentice.track and Apprentice.school_year).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -132,12 +133,39 @@
               "apprentice"
             ]
           },
-          "remediation": "Key the first-level rows by the course and the school year attended (Apprentice.school_year)."
+          "remediation": "Resolved: the first-level tracks are keyed by the course and the school year attended (Apprentice.school_year), read on 2026-11-28.",
+          "status": "resolved"
         }
       },
       {
         "kind": "info",
         "text": "SICKNESS (Art. 39 A, CCNL 18 giugno 2024, PDF pp. 39-40, https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): comporto of 12 months; full pay for 3/5/6 months and half pay for 3/5/6 months by seniority (under 5 years, 5 to 10, over 10), the sick periods summed over 12 months. Modelled as sickness_rules.cumulation over a 1-year window, months of 30 days; how the comporto itself sums the episodes is not stated, and 365 days within one year end it only after a whole year of sickness."
+      },
+      {
+        "kind": "simplification",
+        "text": "The Agrifondo contributo contrattuale aggiuntivo (10 EUR a month) has no rule for a month employed in part: neither the nota a verbale of art. 43 nor the ENPAIA-Agrifondo circular of 15 June 2022 (which rules the 14 payments and the part time) says whether a month of hiring or termination owes it whole or in part. Such a month pays the full amount.",
+        "capability": "pension_fund_contribution",
+        "monetary_impact": "unknown",
+        "limitation": {
+          "variant": "contractual_fund_partial",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "remediation": "Source the rule of the separate agreement on the contributo contrattuale aggiuntivo ad Agrifondo for a partial month and model it, then remove this note."
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "FIA SANITARIO (art. 42, p. 42): every quadro and impiegato is enrolled 'salvo rinuncia scritta'; 'A decorrere dal 1° gennaio 2025 il contributo del datore di lavoro per l'iscrizione al Fondo, è di euro 520,00 annui e il dipendente contribuisce al Fondo con una quota di euro 100,00 annui', paid in two equal instalments by 10 January and 30 June, the worker's share withheld each half year. Not modelled: the worker's written waiver has no input and the half-yearly instalments no fund schedule.",
+        "capability": "bilateral_funds",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "fia_sanitario_missing",
+          "applies_when": {
+            "trigger": "owed"
+          },
+          "remediation": "Model the FIA Sanitario contributions (520 EUR employer and 100 EUR worker a year, two instalments) with the worker's waiver, or pass them as bilateral fund events."
+        }
       }
     ]
   },
@@ -320,6 +348,48 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-impiegati-tecnici-agricoli-close",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Trasferta (art. 38), Agrifondo (art. 43), the contributo di assistenza contrattuale funding EBAN (artt. 7, 67) and the first-level apprenticeship table (All. F) against the signed text; quotes checked on the text layer of each page and on the page images of the table.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          {
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          },
+          {
+            "url": "https://www.consulenzaagricola.it/files/file/vari/circolare-aziende-co_-15062022.pdf",
+            "sha256": "c798a2f3c5ac51fff4f237f0de38f7062ddc299735195f97931699877c23e7c2"
+          },
+          {
+            "url": "https://agrifondo.it/wp-content/uploads/2026/07/4-Parte-I-%E2%80%93-Scheda-I-destinatari-e-i-contributi.pdf",
+            "sha256": "d5e2e016bdb59397845635a739fddc981c3659af2eeba400f5d079a89089dd32"
+          }
+        ],
+        "findings": [
+          "Art. 38 pays 15 EUR a day of trasferta outside the comune, 25 EUR abroad: work_rules.travel_allowance, none within the comune.",
+          "Art. 43: Agrifondo 1.2% employer and 1.2% worker of the retribuzione imponibile, read on the TFR base the Agrifondo scheda states; the 10 EUR contributo aggiuntivo runs to 31/12/2027 on 14 payments, part time in proportion (ENPAIA-Agrifondo circular). A partial month has no rule: contractual_fund_partial.",
+          "Artt. 7 and 67: EBAN is funded by a share of the contributo di assistenza contrattuale, 1.72 EUR a month for 12 months, half each (ENPAIA manual, October 2025).",
+          "All. F point 4: the first level is paid by course and school year, five tracks replace the one keyed by year of the contract.",
+          "Art. 35 makes the extra months 'frazionabili in dodicesimi' with no rule for a fraction of a month: parameters.accrual_rule stays unsourced."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance",
+          "parameters.employer_funds",
+          "parameters.contractual_fund_contribution",
+          "parameters.health_funds",
+          "dual_apprenticeship",
+          "coverage.notes"
+        ]
       }
     ]
   },
@@ -445,7 +515,247 @@
           "effective_from": "2020-01-01"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "AGRIFONDO",
+        "description": "Agrifondo - Fondo pensione complementare per gli operai agricoli e florovivaisti e per i quadri e gli impiegati agricoli (art. 43)",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "42-43",
+            "section": "Art. 43 - Fondo di previdenza complementare",
+            "quote": "Il Fondo di previdenza complementare per il personale delle imprese agricole e affini è Agrifondo. [...] La contribuzione ad Agrifondo è fissata nella misura del 1,2 per cento della retribuzione imponibile a carico del datore di lavoro e del 1,2 per cento della retribuzione imponibile a carico del lavoratore (Allegato \"M\", Accordo del 25 gennaio 2010 su contribuzione Agrifondo)."
+          },
+          "transformation": "Employer 1.2% and worker minimum 1.2% of a worker enrolled voluntarily (PensionFundEnrolment). Base: the CCNL says 'retribuzione imponibile'; the Agrifondo scheda 'I destinatari e i contributi' in force from 30/07/2026 (https://agrifondo.it/wp-content/uploads/2026/07/4-Parte-I-%E2%80%93-Scheda-I-destinatari-e-i-contributi.pdf, sha256 d5e2e016bdb59397845635a739fddc981c3659af2eeba400f5d079a89089dd32, pp. 2-3) gives for the 'Lavoratori ai quali si applica il CCNL per i quadri e gli impiegati agricoli' '0%4 1,20% 1,20%10' with note '(1) In percentuale della retribuzione utile ai fini del calcolo del TFR.': the fund's TFR base is taken. Note (4): 'l'obbligo del versamento del TFR si intende assolto con il versamento presso l'ENPAIA': no TFR share goes to the fund (PensionFundEnrolment.tfr_share 0).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2024-07-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+          }
+        }
+      }
+    ],
+    "contractual_fund_contribution": {
+      "code": "AGRIFONDO",
+      "description": "Agrifondo - contributo contrattuale aggiuntivo del CCNL quadri e impiegati agricoli (art. 43, nota a verbale)",
+      "monthly_by_level": {
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2028-01-01",
+              "value": "10.00"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.00"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2028-01-01",
+              "value": "10.00"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.00"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2028-01-01",
+              "value": "10.00"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.00"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2028-01-01",
+              "value": "10.00"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.00"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2028-01-01",
+              "value": "10.00"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.00"
+            }
+          ]
+        },
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2028-01-01",
+              "value": "10.00"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.00"
+            }
+          ]
+        },
+        "1Q": {
+          "periods": [
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": "2028-01-01",
+              "value": "10.00"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "value": "0.00"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "part_time_proportional": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "43",
+          "section": "Art. 43 - Fondo di previdenza complementare, Nota a verbale",
+          "quote": "A decorrere dal 1 ° gennaio 2022 e fino alla scadenza del presente contratto (31 dicembre 2023), è istituito, in via sperimentale, un contributo aggiuntivo a carico dei datori di lavoro pari a 10 euro mensili per ciascun quadro e impiegato, da versare ad Agrifondo. [...] Gli effetti del contributo aggiuntivo sperimentale di cui alla presente nota a verbale, già prorogato per tutto il 2024 con Accordo del 16 novembre 2023 sottoscritto da tutte le Parti firmatarie del presente contratto, sono ulteriormente prorogati fino al 31/12/2027."
+        },
+        "transformation": "10 EUR a month for every quadro and impiegato, enrolled or not, from 1 January 2022 to 31 December 2027 (none from 2028, when the proroga ends), on the 14 monthly payments (an extra-month run owes it in proportion to its ratei), part time in proportion to the hours. The 14 payments and the part time are read from the ENPAIA-Agrifondo circular of 15 June 2022 (https://www.consulenzaagricola.it/files/file/vari/circolare-aziende-co_-15062022.pdf, sha256 c798a2f3c5ac51fff4f237f0de38f7062ddc299735195f97931699877c23e7c2, p. 1: 'il contributo contrattuale a carico dei datori di lavoro è pari a 10 euro mensili (da versare per 14 mensilità) per ciascun quadro e impiegato ed è dovuto sia per i lavoratori già iscritti ad Agrifondo alla data del 1° gennaio 2022, sia per i lavoratori non iscritti'; p. 2: 'il contributo contrattuale aggiuntivo è versato per 14 mensilità e non avrà incidenza sugli istituti retributivi previsti dal vigente contratto collettivo, ivi compreso il trattamento di fine rapporto. Per i lavoratori a tempo parziale il contributo contrattuale mensile deve essere riproporzionato in relazione alla percentuale di orario di lavoro ridotto').",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+        }
+      }
+    },
+    "health_funds": [
+      {
+        "code": "cac",
+        "description": "Contributo di assistenza contrattuale e per le attività bilaterali (C.A.C.), art. 67, collected by ENPAIA; it funds the EBAN committee of art. 7",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-10-01",
+                "valid_until": null,
+                "value": "0.86"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-10-01",
+                "valid_until": null,
+                "value": "0.86"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "enpaia-manuale-contributi-2025-10",
+              "title": "Fondazione ENPAIA, Manuale contributi per aziende, iscritti e consulenti, ottobre 2025",
+              "kind": "altro",
+              "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+              "published_on": "2025-11-01",
+              "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+            },
+            "page": "14",
+            "section": "22. Contributo C.A.C. (printed p. 12)",
+            "quote": "Il contributo di assistenza contrattuale è dovuto solo per il CCNL impiegati e quadri agricoli (art.67) e il CCNL dirigenti agricoli (art.35 bis); l’importo è pari ad € 1,72 per lavoratore per 12 mensilità; il contributo è suddiviso al 50% tra datore di lavoro e lavoratore."
+          },
+          "transformation": "1.72 EUR a month for each worker on the 12 monthly payments, 0.86 at the employer's charge and 0.86 withheld from the worker. The CCNL leaves the measure to a separate agreement (art. 67, p. 55: 'I datori di lavoro e gli impiegati agricoli, a titolo di assistenza contrattuale e per il finanziamento delle attività bilaterali di cui all'articolo 7, sono tenuti a versare, a favore delle rispettive Organizzazioni nazionali stipulanti il presente contratto, un contributo annuo. La quota a carico dell'impiegato sarà trattenuta dal datore di lavoro e da questi versata unitamente alla propria. Con separato accordo le Parti stabiliscono la misura e le quote della predetta contribuzione'), and art. 7 (pp. 12-13) funds the EBAN committee for these workers from a share of it: the CCNL sets no other EBAN contribution. From October 2025, the date of the manual; the amount before it is not sourced.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2025-10-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -916,7 +1226,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "850ff4a5ec91dbd64acd6aec029f706017b66eeb94ed584a0e27827fc4413923",
+    "source_hash": "56fe1b8c813976d68a7dd8749a1614c856c37e10b8f3b283560add0aa52dbb1c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1496,11 +1806,64 @@
         "transformation": "Requests for hourly parental leave below half the average daily working time are subject to employer assessment, a contractual modality distinct from the statutory default. No fixed full-time hours are expressly equated to one day.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "0",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "15.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        }
+      ],
+      "outside_municipality_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "38",
+          "section": "Art. 38 - Trasferte",
+          "quote": "Sul solo importo delle spese di vitto ed alloggio deve applicarsi una maggiorazione del 10 per cento, a titolo di rimborso delle piccole spese non documentabili, entro il limite massimo individuato dai contratti territoriali. Sono ammesse le forfetizzazioni (vedi art. 70, lett. \"L\"). Al lavoratore è inoltre riconosciuta, in caso di trasferta al di fuori dal territorio comunale sede di lavoro, una indennità giornaliera pari a 15,00 euro, elevata a 25,00 euro in caso di trasferta all'estero. Restano salvi gli accordi territoriali di miglior favore."
+        },
+        "transformation": "15 EUR a day of trasferta outside the comune of the place of work, 25 EUR abroad, whatever the hours away; none within the comune. The documented costs and the 10% on meals and lodging (capped by the territorial contracts) are refunds, not pay. The clause states no TFR rule: the event states it. Territorial agreements may pay more (TravelAllowanceEvent.daily_amount).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+        }
+      }
     }
   },
   "dual_apprenticeship": [
     {
-      "name": "primo_livello",
+      "name": "qualifica",
       "programme": "first_level",
       "destination_levels": [
         "6",
@@ -1513,22 +1876,12 @@
       ],
       "periods": [
         {
-          "work_rate": "0.45",
-          "months_until": 12
+          "school_year": 2,
+          "work_rate": "0.45"
         },
         {
-          "work_rate": "0.55",
-          "months_from": 12,
-          "months_until": 24
-        },
-        {
-          "work_rate": "0.60",
-          "months_from": 24,
-          "months_until": 36
-        },
-        {
-          "work_rate": "0.70",
-          "months_from": 36
+          "school_year": 3,
+          "work_rate": "0.55"
         }
       ],
       "company_training_rate": "0.10",
@@ -1545,19 +1898,244 @@
             "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "86-88",
-          "section": "Allegato F, punti 2-4",
-          "quote": "va attribuito un livello di inquadramento contrattuale “convenzionale” - coerente con il percorso formativo ai sensi dell'art. 4 del D.M. 12 ottobre 2015 - al solo fine di determinare la retribuzione di riferimento. [...] 1° anno 45% della retribuzione di inquadramento contrattuale convenzionale; 2° anno 55 % della retribuzione di inquadramento contrattuale convenzionale; 3° anno 60 % della retribuzione di inquadramento contrattuale convenzionale; 4° anno 70 % della retribuzione di inquadramento contrattuale convenzionale [...] Resta fermo che per le ore di formazione esterne svolte dall'apprendista nell'istituzione formativa, il datore di lavoro è esonerato da ogni obbligo retributivo (art. 43, c.7, del d.lgs. n. 81/2015), con riferimento a tutti gli istituti contrattuali e di legge diretti, indiretti e differiti. Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una retribuzione pari al 10 per cento, calcolata su quella spettante per la prestazione lavorativa."
+          "section": "Allegato F, punto 4 (table 'Apprendistato di primo livello', the rate of each row in brackets)",
+          "quote": "4. Fermo restando quanto previsto dall'art. 43, c.7, del d.lgs. n. 81/2015, per i contratti di apprendistato di primo livello (art. 43, d.lgs. n. 81/2015), la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale rispetto al livello di inquadramento contrattuale attribuito di cui al punto 2) che precede, in coerenza con il percorso formativo, secondo la seguente tabella: [...] 45% della retribuzione di inquadramento contrattuale convenzionale [...] Secondo anno (15 anni compiuti) del percorso per il conseguimento della qualifica di istruzione e formazione professionale per i contratti di apprendistato di cui all'art. 4, comma 1, lettera a) del Dm 12/10/2015 [...] 55 % della retribuzione di inquadramento contrattuale convenzionale [...] Terzo anno del percorso per il conseguimento della qualifica di istruzione e formazione professionale per i contratti di apprendistato di cui all'art. 4, comma 1, lettera a) del Dm 12/10/2015 [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una retribuzione pari al 10 per cento, calcolata su quella spettante per la prestazione lavorativa."
         },
-        "transformation": "The level of the request is the conventional level the employer attributes. Work hours by year of the apprenticeship (column 'Durata apprendistato'): 45, 55, 60, 70%; training at the employer 10% of the work pay; school hours unpaid.",
+        "transformation": "Qualifica (art. 4 c. 1 lett. a DM 12/10/2015), apprenticeship started after the first school year: school year 2 45%, 3 55%. The level of the request is the conventional level the employer attributes (point 2). Work hours at the rate of the row; training at the employer 10% of the work pay; school hours unpaid.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-gpt-impiegati-tecnici-agricoli-dual-apprenticeship"
+          "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+        },
+        "note": "The text layer of pp. 86-87 breaks some cells under the signatures and the page break: the cells are read on the page images."
+      }
+    },
+    {
+      "name": "diploma",
+      "programme": "first_level",
+      "destination_levels": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "1Q"
+      ],
+      "periods": [
+        {
+          "school_year": 2,
+          "work_rate": "0.45"
+        },
+        {
+          "school_year": 3,
+          "work_rate": "0.55"
+        },
+        {
+          "school_year": 4,
+          "work_rate": "0.60"
+        },
+        {
+          "school_year": 5,
+          "work_rate": "0.70"
         }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "work",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "86-88",
+          "section": "Allegato F, punto 4 (table 'Apprendistato di primo livello', the rate of each row in brackets)",
+          "quote": "4. Fermo restando quanto previsto dall'art. 43, c.7, del d.lgs. n. 81/2015, per i contratti di apprendistato di primo livello (art. 43, d.lgs. n. 81/2015), la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale rispetto al livello di inquadramento contrattuale attribuito di cui al punto 2) che precede, in coerenza con il percorso formativo, secondo la seguente tabella: [...] 45% della retribuzione di inquadramento contrattuale convenzionale [...] Secondo anno (15 anni compiuti) del percorso per il conseguimento del diploma di istruzione e formazione professionale o di istruzione secondaria superiore per i contratti di apprendistato di cui all'art. 4, comma 1, lettere b) e c) del Dm 12/10/2015 [...] 55 % della retribuzione di inquadramento contrattuale convenzionale [...] Terzo anno del percorso per il conseguimento del diploma di istruzione e formazione professionale o di istruzione secondaria superiore per i contratti di apprendistato di cui all'art. 4, comma 1, lettere b) e c) del Dm 12/10/2015 [...] 60 % della retribuzione di inquadramento contrattuale convenzionale [...] Quarto anno del percorso per il conseguimento del diploma di istruzione e formazione professionale o di istruzione secondaria superiore per i contratti di apprendistato di cui all'art. 4, comma 1, lettere b) e c) del Dm 12/10/2015 [...] 70 % della retribuzione di inquadramento contrattuale convenzionale [...] Quinto anno del percorso per il conseguimento del diploma di istruzione secondaria superiore per i contratti di apprendistato di cui all'art. 4, comma 1, lettera c) del Dm 12/10/2015 [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una retribuzione pari al 10 per cento, calcolata su quella spettante per la prestazione lavorativa."
+        },
+        "transformation": "Diploma professionale or di istruzione secondaria superiore (lett. b and c), apprenticeship started after the first school year: school year 2 45%, 3 55%, 4 60%, 5 70% (the fifth year is of the lett. c diploma only). The level of the request is the conventional level the employer attributes (point 2). Work hours at the rate of the row; training at the employer 10% of the work pay; school hours unpaid.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+        },
+        "note": "The text layer of pp. 86-87 breaks some cells under the signatures and the page break: the cells are read on the page images."
+      }
+    },
+    {
+      "name": "attivato_primo_anno",
+      "programme": "first_level",
+      "destination_levels": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "1Q"
+      ],
+      "periods": [
+        {
+          "school_year": 1,
+          "work_rate": "0.45"
+        },
+        {
+          "school_year": 2,
+          "work_rate": "0.55"
+        },
+        {
+          "school_year": 3,
+          "work_rate": "0.60"
+        },
+        {
+          "school_year": 4,
+          "work_rate": "0.70"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "work",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "86-88",
+          "section": "Allegato F, punto 4 (table 'Apprendistato di primo livello', the rate of each row in brackets)",
+          "quote": "4. Fermo restando quanto previsto dall'art. 43, c.7, del d.lgs. n. 81/2015, per i contratti di apprendistato di primo livello (art. 43, d.lgs. n. 81/2015), la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale rispetto al livello di inquadramento contrattuale attribuito di cui al punto 2) che precede, in coerenza con il percorso formativo, secondo la seguente tabella: [...] 45% della retribuzione di inquadramento contrattuale convenzionale [...] Primo anno dei percorsi art. 4 lettere a) e b) Dm 12/10/2015 per studenti che abbiano compiuto 15 anni [...] 55 % della retribuzione di inquadramento contrattuale convenzionale [...] Secondo anno dei percorsi art. 4 lettere a) e b) Dm 12/10/2015 (per gli studenti per i quali l'apprendistato si è attivato nel 1° anno di corso) [...] 60 % della retribuzione di inquadramento contrattuale convenzionale [...] Terzo anno dei percorsi art. 4 lettere a) e b) Dm 12/10/2015 (per gli studenti per i quali l'apprendistato si è attivato nel 1° anno di corso) [...] 70 % della retribuzione di inquadramento contrattuale convenzionale [...] Quarto anno dei percorsi art. 4 lettere a) e b) Dm 12/10/2015 (per gli studenti per i quali l'apprendistato si è attivato nel 1° anno di corso) [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una retribuzione pari al 10 per cento, calcolata su quella spettante per la prestazione lavorativa."
+        },
+        "transformation": "Qualifica or diploma professionale (lett. a and b) of an apprenticeship started in the first year of the course: school year 1 45%, 2 55%, 3 60%, 4 70%. The level of the request is the conventional level the employer attributes (point 2). Work hours at the rate of the row; training at the employer 10% of the work pay; school hours unpaid.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+        },
+        "note": "The text layer of pp. 86-87 breaks some cells under the signatures and the page break: the cells are read on the page images."
+      }
+    },
+    {
+      "name": "corso_integrativo",
+      "programme": "first_level",
+      "destination_levels": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "1Q"
+      ],
+      "periods": [
+        {
+          "school_year": 1,
+          "work_rate": "0.60"
+        },
+        {
+          "school_year": 2,
+          "work_rate": "0.70"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "work",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "86-88",
+          "section": "Allegato F, punto 4 (table 'Apprendistato di primo livello', the rate of each row in brackets)",
+          "quote": "4. Fermo restando quanto previsto dall'art. 43, c.7, del d.lgs. n. 81/2015, per i contratti di apprendistato di primo livello (art. 43, d.lgs. n. 81/2015), la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale rispetto al livello di inquadramento contrattuale attribuito di cui al punto 2) che precede, in coerenza con il percorso formativo, secondo la seguente tabella: [...] 60 % della retribuzione di inquadramento contrattuale convenzionale [...] Primo anno del corso integrativo per l'ammissione all'esame di Stato per i contratti di apprendistato di cui all'art. 4, comma 1, lettera d) del Dm 12/10/2015 [...] 70 % della retribuzione di inquadramento contrattuale convenzionale [...] Secondo anno del corso integrativo per l'ammissione all'esame di Stato per i contratti di apprendistato di cui all'art. 4, comma 1, lettera d) del Dm 12/10/2015 [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una retribuzione pari al 10 per cento, calcolata su quella spettante per la prestazione lavorativa."
+        },
+        "transformation": "Corso integrativo for the esame di Stato (lett. d): school year 1 60%, 2 70%. The level of the request is the conventional level the employer attributes (point 2). Work hours at the rate of the row; training at the employer 10% of the work pay; school hours unpaid.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+        },
+        "note": "The text layer of pp. 86-87 breaks some cells under the signatures and the page break: the cells are read on the page images."
+      }
+    },
+    {
+      "name": "diploma_o_certificato_annuale",
+      "programme": "first_level",
+      "destination_levels": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "1Q"
+      ],
+      "periods": [
+        {
+          "work_rate": "0.70"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "work",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "86-88",
+          "section": "Allegato F, punto 4 (table 'Apprendistato di primo livello', the rate of each row in brackets)",
+          "quote": "4. Fermo restando quanto previsto dall'art. 43, c.7, del d.lgs. n. 81/2015, per i contratti di apprendistato di primo livello (art. 43, d.lgs. n. 81/2015), la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale rispetto al livello di inquadramento contrattuale attribuito di cui al punto 2) che precede, in coerenza con il percorso formativo, secondo la seguente tabella: [...] 70 % della retribuzione di inquadramento contrattuale convenzionale [...] Primo e unico anno per il conseguimento del diploma di istruzione e formazione professionale o del certificato di specializzazione tecnica superiore per i contratti di apprendistato di cui all'art. 4, comma 1, lettere e) ed f) del Dm 12/10/2015 [...] Per le ore di formazione a carico del datore di lavoro è riconosciuta al lavoratore una retribuzione pari al 10 per cento, calcolata su quella spettante per la prestazione lavorativa."
+        },
+        "transformation": "One-year diploma professionale or certificato di specializzazione tecnica superiore (lett. e and f): 70%. The level of the request is the conventional level the employer attributes (point 2). Work hours at the rate of the row; training at the employer 10% of the work pay; school hours unpaid.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+        },
+        "note": "The text layer of pp. 86-87 breaks some cells under the signatures and the page break: the cells are read on the page images."
       }
     },
     {

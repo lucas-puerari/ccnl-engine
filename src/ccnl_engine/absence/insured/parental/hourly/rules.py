@@ -20,9 +20,9 @@ from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.parental.rules import (
-    _add_years,
     _Counters,
     cohort_unknown,
+    leave_limit,
 )
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
@@ -162,8 +162,9 @@ def allocate_hours(
             ends at, or the hours do not make whole days of leave.
     """
     days = [item.day for item in event.hours]
-    if days[-1] >= _add_years(event.child_born_on, rates.child_age_years):
-        msg = f"{_FIELD} must precede the child's {rates.child_age_years}th birthday"
+    limit, what = leave_limit(event, rates)
+    if days[-1] >= limit:
+        msg = f"{_FIELD} must precede {what}"
         raise InvalidInputError(msg, **_WHERE)
     counters = _Counters(event, rates)
     taken: list[Decimal | None] = []

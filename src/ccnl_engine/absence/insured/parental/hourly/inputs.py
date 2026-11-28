@@ -17,7 +17,10 @@ from datetime import date
 from decimal import Decimal
 
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
-from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from ccnl_engine.absence.insured.parental.inputs import (
+    ParentalLeaveTaken,
+    check_entry,
+)
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
 from ccnl_engine.validators import (
@@ -47,6 +50,10 @@ class HourlyParentalLeaveEvent:
             even number of days; each half of ``average_daily_hours``.
         child_born_on: Birth day of the child.
         taken: The indemnified leave taken for the child before the event.
+        entered_family_on: Day an adopted or fostered child entered the
+            family, from which the leave and its rates are counted in place
+            of the birth (art. 36 D.Lgs. 151/2001); ``None`` for a child
+            born to the parent.
         average_daily_hours: Average daily hours the contract sets in the
             pay period before the leave.  No default: an assumed day would
             take more or fewer hours of leave than the worker's.
@@ -84,13 +91,16 @@ class HourlyParentalLeaveEvent:
     topped_up_days_before: Decimal | None = None
     individual_income: Decimal | None = None
     local_hourly_agreement: bool | None = None
+    entered_family_on: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         name = "HourlyParentalLeaveEvent"
         require_date(self.child_born_on, f"{name}.child_born_on", feature=_PARENTAL)
-        if self.protection_ended_on is not None:
-            field = f"{name}.protection_ended_on"
-            require_date(self.protection_ended_on, field, feature=_PARENTAL)
+        for fact in ("protection_ended_on", "entered_family_on"):
+            if getattr(self, fact) is not None:
+                field = f"{name}.{fact}"
+                require_date(getattr(self, fact), field, feature=_PARENTAL)
+        check_entry(self.child_born_on, self.entered_family_on, name)
         require_instance(
             self.taken, ParentalLeaveTaken, f"{name}.taken", feature=_PARENTAL
         )
@@ -142,8 +152,8 @@ class HourlyParentalLeaveEvent:
         days = [item.day for item in self.hours]
         if days != sorted(set(days)):
             return f"{_FIELD} must be in order, each day once"
-        if days[0] < self.child_born_on:
-            return f"{_FIELD} must not precede child_born_on"
+        if days[0] < (self.entered_family_on or self.child_born_on):
+            return f"{_FIELD} must not precede child_born_on or entered_family_on"
         return None
 
     @property

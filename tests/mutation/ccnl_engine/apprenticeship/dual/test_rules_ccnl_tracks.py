@@ -9,7 +9,10 @@ of the period times the base salary of the level the period pays at.
 - Edilizia ANCE, art. 92 (ANCE text of 4 April 2019): first level at the
   conventional level 2 or 1, 65-90% by semester; third level 70-90% by
   semester for six semesters, nothing for the 7th and 8th.
-- Quadri e impiegati agricoli, All. F: first level 45/55/60/70% by year,
+- Quadri e impiegati agricoli, All. F: first level by course and school
+  year attended (qualifica 45/55%, diploma 45/55/60/70% from the second
+  year; 45/55/60/70% from the first year for an apprenticeship started
+  then; corso integrativo 60/70%; one-year diploma or certificate 70%),
   third level 80% up to 12 months, 70% above.
 - Metalmeccanico artigianato, accordo 1 February 2018: third level 70%
   then 80% by half, 80% up to 12 months.
@@ -70,7 +73,6 @@ def _expected(ccnl_id: str, level: str, below: int, rate: str) -> Decimal:
         ("edilizia-ance", "3", "diploma_ifts", 7, "2", "0.70"),
         ("edilizia-ance", "3", "qualifica_altri", 36, "1", "0.90"),
         ("edilizia-ance-impiegati", "6", "diploma_ifts", 30, "2", "0.90"),
-        ("impiegati-tecnici-agricoli", "3", None, 12, "3", "0.55"),
         ("metalmeccanico-artigianato", "3", None, 47, "3", "0.70"),
         ("formazione-professionale", "V", None, 0, "V", "0.50"),
     ],
@@ -81,6 +83,47 @@ def test_first_level(
     """The rate of the period at the destination or conventional level."""
     apprentice = Apprentice(months, track=track, programme=_FIRST, hours=_WORK)
     assert _base(ccnl_id, level, apprentice) == _expected(ccnl_id, paid_at, 0, rate)
+
+
+@pytest.mark.parametrize(
+    ("track", "school_year", "months", "rate"),
+    [
+        ("qualifica", 2, 0, "0.45"),
+        ("qualifica", 3, 0, "0.55"),
+        ("diploma", 3, 0, "0.55"),
+        ("diploma", 4, 0, "0.60"),
+        ("diploma", 5, 30, "0.70"),
+        ("attivato_primo_anno", 1, 0, "0.45"),
+        ("attivato_primo_anno", 2, 14, "0.55"),
+        ("corso_integrativo", 1, 0, "0.60"),
+        ("diploma_o_certificato_annuale", None, 0, "0.70"),
+    ],
+)
+def test_agricoli_first_level_by_school_year(
+    track: str, school_year: int | None, months: int, rate: str
+) -> None:
+    """All. F point 4: the row of the course and school year, not the contract year.
+
+    Level 3 in June 2026, 1417.89 a month: the third year of a diploma started
+    in the second year of the course pays 1417.89 x 55% = 779.84, the year of
+    the contract (here month 0) does not change it.
+    """
+    apprentice = Apprentice(
+        months, track=track, programme=_FIRST, school_year=school_year, hours=_WORK
+    )
+    expected = _expected("impiegati-tecnici-agricoli", "3", 0, rate)
+    assert _base("impiegati-tecnici-agricoli", "3", apprentice) == expected
+    if (track, school_year) == ("diploma", 3):
+        assert expected == Decimal("779.84")
+
+
+def test_agricoli_diploma_has_no_first_school_year() -> None:
+    """The diploma track starts at the second year: the first is not in the table."""
+    apprentice = Apprentice(
+        0, track="diploma", programme=_FIRST, school_year=1, hours=_WORK
+    )
+    with pytest.raises(OutOfScopeError, match="sets no pay"):
+        _base("impiegati-tecnici-agricoli", "3", apprentice)
 
 
 @pytest.mark.parametrize(
