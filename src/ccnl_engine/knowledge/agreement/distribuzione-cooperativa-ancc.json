@@ -564,6 +564,33 @@
           "parameters.health_funds",
           "parameters.employer_funds"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-distribuzione-cooperativa-ancc-shift-travel",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Shift work and travel allowance: whether the national CCNL pays them.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          }
+        ],
+        "findings": [
+          "Art. 116 (PDF pp. 153-154): shifts organise the hours, with no allowance: shift_work none_in_ccnl.",
+          "Art. 151 c. 2 (PDF p. 176): any travel allowance is set by the company agreement: travel_allowance delegated_to_second_level.",
+          "The renewal of 29 March 2024 does not touch arts. 116 and 151."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -3413,7 +3440,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "6fd3e4bf0afd25ad61981ad23f028d27557b892a02b5cabd45fa8ba5e313be51",
+    "source_hash": "5ca187995abd684587f4f2f13561c748a58bcf36108c3333fdf9339f6f28a3f8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4464,6 +4491,66 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://a, sha256 ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8; https://u, sha256 8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0)."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperazione-consumo-2011",
+              "title": "CCNL Distribuzione Cooperativa 2011 (UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+              "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+            },
+            "page": "154",
+            "section": "Art. 116 cc. 4-5",
+            "quote": "Il lavoratore deve prestare la sua opera nelle ore e nei turni comunicati e stabiliti ai sensi del comma 1 anche se questi siano predisposti soltanto per determinati reparti od uffici."
+          },
+          "transformation": "shift_work: art. 116 organises the hours in turni unici continuati, fasce orarie and orari spezzati and binds the worker to the shifts communicated, with no allowance or premium for shift work; the night hours are paid by art. 121. The renewal of 29 March 2024 (CNEL 183889) leaves art. 116 unchanged.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2011-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-distribuzione-cooperativa-ancc-shift-travel"
+          }
+        }
+      },
+      "travel_allowance": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperazione-consumo-2011",
+              "title": "CCNL Distribuzione Cooperativa 2011 (UILTuCS)",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+              "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+            },
+            "page": "176",
+            "section": "Art. 151 c. 2 - Trasferta",
+            "quote": "I suddetti rimborsi e le eventuali indennità di trasferta saranno stabiliti in sede aziendale a seconda dei casi specifici."
+          },
+          "transformation": "travel_allowance: the national CCNL refunds the higher costs (c. 1) and leaves any allowance to the company agreement; the caller states it. The renewal of 29 March 2024 (CNEL 183889) leaves art. 151 unchanged.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2011-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-distribuzione-cooperativa-ancc-shift-travel"
+          }
+        }
       }
     }
   }

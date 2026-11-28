@@ -711,7 +711,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/distribuzione-cooperativa-ancc",
       "ruleset_version": "2026.2",
-      "source_hash": "6fd3e4bf0afd25ad61981ad23f028d27557b892a02b5cabd45fa8ba5e313be51",
+      "source_hash": "5ca187995abd684587f4f2f13561c748a58bcf36108c3333fdf9339f6f28a3f8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/distribuzione-cooperativa-ancc.json.gz"
