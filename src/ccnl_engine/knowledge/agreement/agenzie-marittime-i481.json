@@ -106,7 +106,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: Whether indennita' di funzione rides the quattordicesima is unconfirmed. Modeled as a standard fixed_allowance (paid 14 mensilita'). If Art. 5 excludes it from the quattordicesima calculation, the annual figure is overstated by ~51.65 EUR/year.",
+        "text": "FUNCTION ALLOWANCE ON THE QUATTORDICESIMA: art. 5 (PDF p. 12) pays the quadri an indennità di funzione of 51,65 a month and names no number of payments; art. 25 pays the quattordicesima on the retribuzione globale of art. 20, whose list (paga conglobata, scatti, 'eventuali altri aumenti comunque denominati', mensa, integrative allowances) neither names nor excludes it. Modelled as a fixed allowance paid in the quattordicesima too; if it is out, the year is overstated by 51,65.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -119,7 +119,20 @@
               "fourteenth"
             ]
           },
-          "remediation": "Confirm from Art. 5 whether the indennita di funzione is paid in the quattordicesima."
+          "remediation": "Find an interpretation of the parties or a later text that says whether the indennità di funzione of art. 5 is in the retribuzione globale of art. 20, then resolve this limitation.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+              "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91",
+              "title": "CCNL 2021-2023: art. 5 (PDF p. 12), art. 20 and art. 25; the list of art. 20 neither names nor excludes the allowance."
+            },
+            {
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ipotesi_accordo_ccnl_13_settembre_2024.pdf",
+              "sha256": "03189a99a516bbe1470e9489661f6f9f286564399fd9d2b3428cefc8b4c072b2",
+              "title": "Ipotesi of 13 September 2024: does not touch arts. 5, 20 and 25."
+            }
+          ]
         }
       },
       {
@@ -299,6 +312,33 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-agenzie-marittime-i481-night",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Ordinary night work and the function allowance on the quattordicesima.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+          },
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ipotesi_accordo_ccnl_13_settembre_2024.pdf",
+            "sha256": "03189a99a516bbe1470e9489661f6f9f286564399fd9d2b3428cefc8b4c072b2"
+          }
+        ],
+        "findings": [
+          "Art. 18 (PDF p. 23): night work 22-6 not on shifts 25%, by the guardiano 15%, within the normal schedule: night bands with hours not paid apart.",
+          "Arts. 5, 20, 25: the text does not settle whether the function allowance is in the quattordicesima; two readings of 13 November 2026 disagreed. Declared an unsourced residual."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "coverage.notes"
         ]
       }
     ]
@@ -1424,7 +1464,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
     "verification_status": "unverified",
-    "source_hash": "407203806087775bc83e778f58813d5a168af62aa18813b4834a04c9253a33cb",
+    "source_hash": "95b367ba9de0332f64324f5f4f0cd3bf05c85013d2fdcaa1c1aed60038d559c0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1765,6 +1805,89 @@
               "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-agenzie-marittime-i481-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO",
+          "description": "Lavoro notturno non compreso in turni avvicendati",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filtcgil-ccnl-agenzie-marittime-2021-2023",
+                "title": "CCNL Agenzie marittime e aeree 2021-2023 (FILT CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+                "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+              },
+              "page": "23",
+              "section": "Art. 18 - Lavoro notturno",
+              "quote": "non compreso in turni avvicendati: maggiorazione 25%"
+            },
+            "transformation": "Ordinary night hours, 22 to 6, within the normal schedule ('nell'ambito del proprio orario normale'): already in the monthly pay, only the 25% premium on the retribuzione globale of art. 20.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-agenzie-marittime-i481-night"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO_GUARDIANO",
+          "description": "Lavoro notturno compiuto dal guardiano",
+          "work": "night",
+          "role": "guardiano",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filtcgil-ccnl-agenzie-marittime-2021-2023",
+                "title": "CCNL Agenzie marittime e aeree 2021-2023 (FILT CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+                "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+              },
+              "page": "23",
+              "section": "Art. 18 - Lavoro notturno",
+              "quote": "compiuto dal guardiano: maggiorazione 15%"
+            },
+            "transformation": "The night work of the guardiano (Employment.roles: guardiano): 15%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-agenzie-marittime-i481-night"
             }
           }
         }
