@@ -143,7 +143,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "autostrade-trafori",
         "lapidei-industria"
       ],
       "applies_when": {
