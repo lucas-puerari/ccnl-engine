@@ -453,9 +453,6 @@
       "comunicazione-artigianato-confartigianato/level_category_not_declared",
       "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables"
     ],
-    "agreement/concia-unic.json": [
-      "concia-unic/higher_overtime_bands"
-    ],
     "agreement/consorzi-agrari-assocap.json": [
       "consorzi-agrari-assocap/apprentice_inps_rates_unsourced",
       "consorzi-agrari-assocap/grandfathered_consorzio_award"
