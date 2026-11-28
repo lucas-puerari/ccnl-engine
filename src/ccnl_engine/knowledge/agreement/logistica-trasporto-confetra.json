@@ -3037,7 +3037,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "5ae4eb6b22d5279312d9e1fc5643b84d67315451b52f75335230c004b63f942c",
+    "source_hash": "0694fd06397fa83760b147df0256b85e6ae8ab94245e03e0e2765d19b67c35a9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3704,7 +3704,9 @@
         }
       ],
       "tfr_base": "above_exempt",
-      "role": "affiancato_viaggiante",
+      "roles": [
+        "affiancato_viaggiante"
+      ],
       "legacy_section": {
         "daily_share": {
           "rate": "0.5",

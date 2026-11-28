@@ -32,8 +32,8 @@ class TravelTerms:
             normale retribuzione of a share of it.
         category: Category of the worker, for an allowance of some
             categories only; ``None`` when unknown.
-        roles: Roles of the worker, for an allowance of one role only;
-            ``None`` when not stated.
+        roles: Role codes of the worker (``Employment.roles``), for an
+            allowance of some roles only; ``None`` when unknown.
         legacy: Whether the employer belongs to the legacy section, for a
             CCNL with an allowance of its own; ``None`` when unknown.
         pay_parts: Elements of ``monthly_pay`` by code, for a share that
@@ -87,25 +87,23 @@ class TravelTerms:
         return rules.legacy_section if self.legacy else rules
 
     def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
-        """Return whether the worker has the CCNL allowance by role and category.
+        """Return whether the worker has the CCNL allowance by category and role.
 
         Returns:
-            Whether the worker holds the role of the allowance, if any, and
-            is of one of its categories, if any.
+            ``True`` without categories and roles, else whether the
+            worker's category is one and the worker holds one of the roles.
 
         Raises:
-            MissingRuleError: When the allowance is of a role or of some
-                categories and the worker's is unknown.
+            MissingRuleError: When the allowance is of some categories or
+                roles and the worker's are unknown.
         """
-        if rules.role is not None:
-            if self.roles is None:
-                msg = "the CCNL pays the trasferta to one role only: state the roles"
-                raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
-            if rules.role not in self.roles:
-                return False
-        if not rules.categories:
-            return True
-        if self.category is None:
+        if rules.categories and self.category is None:
             msg = "the CCNL pays the trasferta to some categories only: state it"
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
-        return self.category in rules.categories
+        if rules.roles and self.roles is None:
+            msg = "the CCNL pays the trasferta to some roles only: state them"
+            raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+        by_category = not rules.categories or self.category in rules.categories
+        held = self.roles or frozenset()
+        by_role = not rules.roles or any(role in held for role in rules.roles)
+        return by_category and by_role

@@ -98,7 +98,7 @@ def test_the_first_section_pays_the_staff_beside_the_drivers(
 
 def test_the_first_section_needs_the_roles() -> None:
     """Without Employment.roles the run cannot tell the affiancato apart."""
-    with pytest.raises(MissingRuleError, match="one role only"):
+    with pytest.raises(MissingRuleError, match="some roles only"):
         _decision_inputs(None, "13")
 
 

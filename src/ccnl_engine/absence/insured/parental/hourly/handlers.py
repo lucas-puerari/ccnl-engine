@@ -44,8 +44,11 @@ from ccnl_engine.absence.insured.parental.income import income_check
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.absence.insured.parental.hourly.inputs import (
         HourlyParentalLeaveEvent,
     )
@@ -93,7 +96,7 @@ def _handle_hourly_parental(
         daily = run_daily_base(terms.pay, rates.daily_divisor)
     hours = event.hours_within(*span)
     in_span = [day for day in days.pieces if span[0] <= day <= span[1]]
-    deduction = hours_pay(event.hours, span, ctx.hourly, PARENTAL, HOURS_UNDERIVED)
+    deduction = _deduction(event, span, terms, ctx)
     rule = None if terms.rules is None else terms.rules.parental
     issues: list[CalculationIssue] = [
         *([] if rule is not None else [_not_modelled(PARENTAL)]),
@@ -196,3 +199,24 @@ def _day_hours(event: HourlyParentalLeaveEvent, terms: InsuredTerms) -> Decimal 
     if not clause.part_time_scaled or ratio is None:
         return clause.day_hours
     return clause.day_hours * ratio
+
+
+def _deduction(
+    event: HourlyParentalLeaveEvent,
+    span: tuple[date, date],
+    terms: InsuredTerms,
+    ctx: _EventHandlerCtx,
+) -> Decimal | CalculationIssue:
+    """Return the pay deducted for the hours of leave in ``span``.
+
+    Returns:
+        The hours at the CCNL daily quota over the average daily hours when
+        the CCNL says so; else each hour at the CCNL hourly base of its day,
+        or why it cannot be derived.
+    """
+    clause, pay = terms.hourly_clause, terms.pay
+    if clause is None or not clause.daily_quota_hours or pay is None:
+        return hours_pay(event.hours, span, ctx.hourly, PARENTAL, HOURS_UNDERIVED)
+    quota = pay.quota
+    daily = pay.monthly * (quota.daily_hours or 1) / quota.divisor
+    return money(daily * event.hours_within(*span) / event.average_daily_hours)

@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "ef3d18708993a2c62b9700d4d6a03d88a98f85dfada0b82adedf5d03bf41015b",
+      "source_hash": "c183e627e4eeb46bdd2594916291a33a57238c9c7912b5c648561f9038bbd038",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "5ae4eb6b22d5279312d9e1fc5643b84d67315451b52f75335230c004b63f942c",
+      "source_hash": "0694fd06397fa83760b147df0256b85e6ae8ab94245e03e0e2765d19b67c35a9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -2661,7 +2661,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d6860287292717baf7fe32de0776b2a8f2520ec2323c2c0842baeb678de73f65",
+      "source_hash": "317cc7e274d113fd469cc5934c080a8f85ae15c3b4a61508576124bf057b0af3",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/autorimesse-ic35.json.gz",
