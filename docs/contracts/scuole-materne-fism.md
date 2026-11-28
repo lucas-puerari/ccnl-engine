@@ -31,8 +31,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | seniority, sickness |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | sickness |
 
 2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 45 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 61 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -73,6 +73,8 @@ così parametrato: S
 Durata 24 mesi: QQ
 - primo semestre: 90% della  |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday_compensatory_rest], bands[2:sunday], none.shift_work.<br>Left out: travel: kind bands applied by hand. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Art. 46 (PDF pp. 35-36, OCR and page images) against the encoding of the salario di anzianità: the level held and the uninterrupted service with the same Ente on 1 September 2025. | corrected | Corrected: the amount follows the level held on 1 September 2025 ('in base al livello di inquadramento alla data del 1° settembre 2025'), not the level of the run; every level carries the 15 EUR and the 20 EUR allowance, each paid to the role that states the group of the level held on that day.<br>Corrected: the two years of 'servizio ininterrotto presso lo stesso Ente' are stated by the same role, not read from the start of the employment period; the hire by 1 September 2023 stays a condition.<br>Resolved the limitation salario_di_anzianita: the preserved balances of earlier renewals are worker facts (IndividualElement). |
+| 2026-11-28 | claude-opus-5-5 (ai) | Art. 50 (PDF p. 37) and Art. 93 (PDF p. 56), OCR and page images, for the mission allowance. | corrected | Added: EUR 10 a day for a mission over 8 and up to 24 hours, EUR 20 a day over 24 hours, read on the hours of the whole mission; no distinction between Italy and abroad.<br>Art. 50 states no TFR rule; Art. 93 excludes the refunds and includes the pay of a non-occasional title: the event states tfr_base. |
 
 ## Salary table
 
@@ -119,12 +121,12 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "scuole-materne-fism/salario_di_anzianita · seniority · impact yes · open"
-    SENIORITY (Arts. 40, 44-46): the scatti were frozen at 31/12/2015 and consolidated by the CCNL 2016-2018; those amounts and the salario di anzianità of the earlier renewals are the worker's own. Supply each preserved monthly balance as IndividualElement(code='legacy_scatti' or 'legacy_seniority_salary', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Art. 40 lists them as fixed pay, Art. 46 adds the new payment to the old amount, and Art. 49 includes gross pay in the thirteenth; Art. 93 includes recurring pay in the TFR base. No amount for an old worker is given in the current PDF. The salario di anzianità of Art. 46 from 1 September 2025 (15 EUR levels I-IV, 20 EUR levels V-VIII, 13 payments, two years of uninterrupted service on that day) is a fixed allowance of every level (in_service_on 2023-09-01). Approximated: 'servizio ininterrotto presso lo stesso Ente' is read from the start of the employment period, so an interruption or a change of Ente before 1 September 2025 is not read, and the amount follows the level of the run instead of the level held on 1 September 2025.
+!!! note "scuole-materne-fism/salario_di_anzianita · seniority · impact yes · resolved"
+    SENIORITY (Arts. 40, 44-46): the scatti were frozen at 31/12/2015 and consolidated by the CCNL 2016-2018; those amounts and the salario di anzianità of the earlier renewals are the worker's own. Supply each preserved monthly balance as IndividualElement(code='legacy_scatti' or 'legacy_seniority_salary', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Art. 40 lists them as fixed pay, Art. 46 adds the new payment to the old amount, and Art. 49 includes gross pay in the thirteenth; Art. 93 includes recurring pay in the TFR base. No amount for an old worker is given in the current PDF. The salario di anzianità of Art. 46 from 1 September 2025 (15 EUR for the levels I-IV, 20 EUR for the levels V-VIII held on that day, 13 payments, two years of uninterrupted service with the same Ente on that day) is stated by a role of Employment.roles: 'salario_anzianita_2025_i_iv' or 'salario_anzianita_2025_v_viii' for the worker who qualified on 1 September 2025 at a level of that group, none for the others. Every level carries both allowances, so a later change of level keeps the amount of the level held on that day. A worker hired after 1 September 2023 is paid none; for the others, unknown roles leave the allowance out with a missing_fact roles blocker.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Supply any actual preserved monthly balances as individual elements and, for the new allowance, the level held and whether service with the same employer was uninterrupted on 1 September 2025; absent those facts, the run cannot reconstruct the worker's historical pay or correct the milestone approximation.
+    **Remediation:** Resolved (2026-11-28): the Art. 46 entitlement and the level group held on 1 September 2025 are worker facts, stated by the roles salario_anzianita_2025_i_iv and salario_anzianita_2025_v_viii; the preserved balances of the earlier renewals are worker facts (IndividualElement).
 
 !!! warning "scuole-materne-fism/sickness_net_basis · sickness · impact unknown · unsourced"
     SICKNESS (Art. 69): the CCNL integrates up to 100% of the net monthly pay ('retribuzione mensile netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled.

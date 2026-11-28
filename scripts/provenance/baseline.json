@@ -743,9 +743,6 @@
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
     ],
-    "agreement/scuole-materne-fism.json": [
-      "scuole-materne-fism/salario_di_anzianita"
-    ],
     "agreement/scuole-private-agidae.json": [
       "scuole-private-agidae/salario_di_anzianita"
     ],

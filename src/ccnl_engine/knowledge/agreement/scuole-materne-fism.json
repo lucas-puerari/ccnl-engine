@@ -82,7 +82,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SENIORITY (Arts. 40, 44-46): the scatti were frozen at 31/12/2015 and consolidated by the CCNL 2016-2018; those amounts and the salario di anzianità of the earlier renewals are the worker's own. Supply each preserved monthly balance as IndividualElement(code='legacy_scatti' or 'legacy_seniority_salary', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Art. 40 lists them as fixed pay, Art. 46 adds the new payment to the old amount, and Art. 49 includes gross pay in the thirteenth; Art. 93 includes recurring pay in the TFR base. No amount for an old worker is given in the current PDF. The salario di anzianità of Art. 46 from 1 September 2025 (15 EUR levels I-IV, 20 EUR levels V-VIII, 13 payments, two years of uninterrupted service on that day) is a fixed allowance of every level (in_service_on 2023-09-01). Approximated: 'servizio ininterrotto presso lo stesso Ente' is read from the start of the employment period, so an interruption or a change of Ente before 1 September 2025 is not read, and the amount follows the level of the run instead of the level held on 1 September 2025.",
+        "text": "SENIORITY (Arts. 40, 44-46): the scatti were frozen at 31/12/2015 and consolidated by the CCNL 2016-2018; those amounts and the salario di anzianità of the earlier renewals are the worker's own. Supply each preserved monthly balance as IndividualElement(code='legacy_scatti' or 'legacy_seniority_salary', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Art. 40 lists them as fixed pay, Art. 46 adds the new payment to the old amount, and Art. 49 includes gross pay in the thirteenth; Art. 93 includes recurring pay in the TFR base. No amount for an old worker is given in the current PDF. The salario di anzianità of Art. 46 from 1 September 2025 (15 EUR for the levels I-IV, 20 EUR for the levels V-VIII held on that day, 13 payments, two years of uninterrupted service with the same Ente on that day) is stated by a role of Employment.roles: 'salario_anzianita_2025_i_iv' or 'salario_anzianita_2025_v_viii' for the worker who qualified on 1 September 2025 at a level of that group, none for the others. Every level carries both allowances, so a later change of level keeps the amount of the level held on that day. A worker hired after 1 September 2023 is paid none; for the others, unknown roles leave the allowance out with a missing_fact roles blocker.",
         "capability": "seniority",
         "monetary_impact": "yes",
         "limitation": {
@@ -90,7 +90,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Supply any actual preserved monthly balances as individual elements and, for the new allowance, the level held and whether service with the same employer was uninterrupted on 1 September 2025; absent those facts, the run cannot reconstruct the worker's historical pay or correct the milestone approximation."
+          "remediation": "Resolved (2026-11-28): the Art. 46 entitlement and the level group held on 1 September 2025 are worker facts, stated by the roles salario_anzianita_2025_i_iv and salario_anzianita_2025_v_viii; the preserved balances of the earlier renewals are worker facts (IndividualElement).",
+          "status": "resolved"
         },
         "provenance": {
           "status": "verified",
@@ -106,7 +107,7 @@
             "section": "Arts. 40, 44, 46, 49, 93",
             "quote": "aumenti periodici di anzianità (scatti ex art. 35 CCNL 2006-2009), maturati al 31/12/2015;"
           },
-          "transformation": "Old fixed monthly balances are supplied per worker, while the new Art. 46 amount remains in the level allowance; Art. 49 includes gross fixed pay in the thirteenth and Art. 93 includes non-occasional pay in TFR.",
+          "transformation": "Old fixed monthly balances are supplied per worker; the Art. 46 amount is paid by the role that states the entitlement and the level group held on 1 September 2025. Art. 49 includes gross fixed pay in the thirteenth and Art. 93 includes non-occasional pay in TFR.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -344,6 +345,52 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-fism-salario-anzianita-roles",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 46 (PDF pp. 35-36, OCR and page images) against the encoding of the salario di anzianità: the level held and the uninterrupted service with the same Ente on 1 September 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          }
+        ],
+        "findings": [
+          "Corrected: the amount follows the level held on 1 September 2025 ('in base al livello di inquadramento alla data del 1° settembre 2025'), not the level of the run; every level carries the 15 EUR and the 20 EUR allowance, each paid to the role that states the group of the level held on that day.",
+          "Corrected: the two years of 'servizio ininterrotto presso lo stesso Ente' are stated by the same role, not read from the start of the employment period; the hire by 1 September 2023 stays a condition.",
+          "Resolved the limitation salario_di_anzianita: the preserved balances of earlier renewals are worker facts (IndividualElement)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels[].fixed_allowances",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-fism-travel",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 50 (PDF p. 37) and Art. 93 (PDF p. 56), OCR and page images, for the mission allowance.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          }
+        ],
+        "findings": [
+          "Added: EUR 10 a day for a mission over 8 and up to 24 hours, EUR 20 a day over 24 hours, read on the hours of the whole mission; no distinction between Italy and abroad.",
+          "Art. 50 states no TFR rule; Art. 93 excludes the refunds and includes the pay of a non-occasional title: the event states tfr_base."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]
@@ -706,8 +753,8 @@
       },
       "fixed_allowances": [
         {
-          "code": "SALARIO_ANZIANITA_2025",
-          "description": "Salario di anzianità of Art. 46, from 1 September 2025",
+          "code": "SALARIO_ANZIANITA_2025_I_IV",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels I-IV on that day",
           "monthly": {
             "periods": [
               {
@@ -734,24 +781,26 @@
                     "section": "Art. 46 - Salario di anzianità",
                     "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
                   },
-                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T09:00:00Z",
-                    "effective_from": "2025-09-01",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verified_at": "2026-11-28T00:00:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-fism-salario-anzianita"
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
                   }
                 }
               }
             ]
           },
+          "role": "salario_anzianita_2025_i_iv",
           "in_service_on": "2023-09-01",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fism-ccnl-2024-2027",
@@ -765,16 +814,94 @@
               "section": "Art. 46 - Salario di anzianità",
               "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
             },
-            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
-              "effective_from": "2025-09-01",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-fism-salario-anzianita"
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SALARIO_ANZIANITA_2025_V_VIII",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels V-VIII on that day",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": "2025-09-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fism-ccnl-2024-2027",
+                      "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                      "kind": "associazione",
+                      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                      "published_on": "2025-05-28",
+                      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+                    },
+                    "page": "35-36",
+                    "section": "Art. 46 - Salario di anzianità",
+                    "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+                  },
+                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "salario_anzianita_2025_v_viii",
+          "in_service_on": "2023-09-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-ccnl-2024-2027",
+                "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "published_on": "2025-05-28",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "35-36",
+              "section": "Art. 46 - Salario di anzianità",
+              "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+            },
+            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -959,8 +1086,8 @@
       },
       "fixed_allowances": [
         {
-          "code": "SALARIO_ANZIANITA_2025",
-          "description": "Salario di anzianità of Art. 46, from 1 September 2025",
+          "code": "SALARIO_ANZIANITA_2025_I_IV",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels I-IV on that day",
           "monthly": {
             "periods": [
               {
@@ -987,24 +1114,26 @@
                     "section": "Art. 46 - Salario di anzianità",
                     "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
                   },
-                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T09:00:00Z",
-                    "effective_from": "2025-09-01",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verified_at": "2026-11-28T00:00:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-fism-salario-anzianita"
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
                   }
                 }
               }
             ]
           },
+          "role": "salario_anzianita_2025_i_iv",
           "in_service_on": "2023-09-01",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fism-ccnl-2024-2027",
@@ -1018,16 +1147,94 @@
               "section": "Art. 46 - Salario di anzianità",
               "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
             },
-            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
-              "effective_from": "2025-09-01",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-fism-salario-anzianita"
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SALARIO_ANZIANITA_2025_V_VIII",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels V-VIII on that day",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": "2025-09-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fism-ccnl-2024-2027",
+                      "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                      "kind": "associazione",
+                      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                      "published_on": "2025-05-28",
+                      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+                    },
+                    "page": "35-36",
+                    "section": "Art. 46 - Salario di anzianità",
+                    "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+                  },
+                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "salario_anzianita_2025_v_viii",
+          "in_service_on": "2023-09-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-ccnl-2024-2027",
+                "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "published_on": "2025-05-28",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "35-36",
+              "section": "Art. 46 - Salario di anzianità",
+              "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+            },
+            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -1212,8 +1419,8 @@
       },
       "fixed_allowances": [
         {
-          "code": "SALARIO_ANZIANITA_2025",
-          "description": "Salario di anzianità of Art. 46, from 1 September 2025",
+          "code": "SALARIO_ANZIANITA_2025_I_IV",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels I-IV on that day",
           "monthly": {
             "periods": [
               {
@@ -1240,24 +1447,26 @@
                     "section": "Art. 46 - Salario di anzianità",
                     "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
                   },
-                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T09:00:00Z",
-                    "effective_from": "2025-09-01",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verified_at": "2026-11-28T00:00:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-fism-salario-anzianita"
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
                   }
                 }
               }
             ]
           },
+          "role": "salario_anzianita_2025_i_iv",
           "in_service_on": "2023-09-01",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fism-ccnl-2024-2027",
@@ -1271,16 +1480,94 @@
               "section": "Art. 46 - Salario di anzianità",
               "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
             },
-            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
-              "effective_from": "2025-09-01",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-fism-salario-anzianita"
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SALARIO_ANZIANITA_2025_V_VIII",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels V-VIII on that day",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": "2025-09-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fism-ccnl-2024-2027",
+                      "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                      "kind": "associazione",
+                      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                      "published_on": "2025-05-28",
+                      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+                    },
+                    "page": "35-36",
+                    "section": "Art. 46 - Salario di anzianità",
+                    "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+                  },
+                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "salario_anzianita_2025_v_viii",
+          "in_service_on": "2023-09-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-ccnl-2024-2027",
+                "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "published_on": "2025-05-28",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "35-36",
+              "section": "Art. 46 - Salario di anzianità",
+              "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+            },
+            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -1465,8 +1752,8 @@
       },
       "fixed_allowances": [
         {
-          "code": "SALARIO_ANZIANITA_2025",
-          "description": "Salario di anzianità of Art. 46, from 1 September 2025",
+          "code": "SALARIO_ANZIANITA_2025_I_IV",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels I-IV on that day",
           "monthly": {
             "periods": [
               {
@@ -1493,24 +1780,26 @@
                     "section": "Art. 46 - Salario di anzianità",
                     "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
                   },
-                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T09:00:00Z",
-                    "effective_from": "2025-09-01",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verified_at": "2026-11-28T00:00:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-fism-salario-anzianita"
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
                   }
                 }
               }
             ]
           },
+          "role": "salario_anzianita_2025_i_iv",
           "in_service_on": "2023-09-01",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fism-ccnl-2024-2027",
@@ -1524,16 +1813,94 @@
               "section": "Art. 46 - Salario di anzianità",
               "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
             },
-            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
-              "effective_from": "2025-09-01",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-fism-salario-anzianita"
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SALARIO_ANZIANITA_2025_V_VIII",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels V-VIII on that day",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": "2025-09-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fism-ccnl-2024-2027",
+                      "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                      "kind": "associazione",
+                      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                      "published_on": "2025-05-28",
+                      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+                    },
+                    "page": "35-36",
+                    "section": "Art. 46 - Salario di anzianità",
+                    "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+                  },
+                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "salario_anzianita_2025_v_viii",
+          "in_service_on": "2023-09-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-ccnl-2024-2027",
+                "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "published_on": "2025-05-28",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "35-36",
+              "section": "Art. 46 - Salario di anzianità",
+              "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+            },
+            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -1718,8 +2085,85 @@
       },
       "fixed_allowances": [
         {
-          "code": "SALARIO_ANZIANITA_2025",
-          "description": "Salario di anzianità of Art. 46, from 1 September 2025",
+          "code": "SALARIO_ANZIANITA_2025_I_IV",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels I-IV on that day",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": "2025-09-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "15.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fism-ccnl-2024-2027",
+                      "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                      "kind": "associazione",
+                      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                      "published_on": "2025-05-28",
+                      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+                    },
+                    "page": "35-36",
+                    "section": "Art. 46 - Salario di anzianità",
+                    "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+                  },
+                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "salario_anzianita_2025_i_iv",
+          "in_service_on": "2023-09-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-ccnl-2024-2027",
+                "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "published_on": "2025-05-28",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "35-36",
+              "section": "Art. 46 - Salario di anzianità",
+              "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+            },
+            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SALARIO_ANZIANITA_2025_V_VIII",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels V-VIII on that day",
           "monthly": {
             "periods": [
               {
@@ -1746,24 +2190,26 @@
                     "section": "Art. 46 - Salario di anzianità",
                     "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
                   },
-                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T09:00:00Z",
-                    "effective_from": "2025-09-01",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verified_at": "2026-11-28T00:00:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-fism-salario-anzianita"
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
                   }
                 }
               }
             ]
           },
+          "role": "salario_anzianita_2025_v_viii",
           "in_service_on": "2023-09-01",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fism-ccnl-2024-2027",
@@ -1777,16 +2223,17 @@
               "section": "Art. 46 - Salario di anzianità",
               "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
             },
-            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
-              "effective_from": "2025-09-01",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-fism-salario-anzianita"
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -1971,8 +2418,85 @@
       },
       "fixed_allowances": [
         {
-          "code": "SALARIO_ANZIANITA_2025",
-          "description": "Salario di anzianità of Art. 46, from 1 September 2025",
+          "code": "SALARIO_ANZIANITA_2025_I_IV",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels I-IV on that day",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": "2025-09-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "15.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fism-ccnl-2024-2027",
+                      "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                      "kind": "associazione",
+                      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                      "published_on": "2025-05-28",
+                      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+                    },
+                    "page": "35-36",
+                    "section": "Art. 46 - Salario di anzianità",
+                    "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+                  },
+                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "salario_anzianita_2025_i_iv",
+          "in_service_on": "2023-09-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-ccnl-2024-2027",
+                "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "published_on": "2025-05-28",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "35-36",
+              "section": "Art. 46 - Salario di anzianità",
+              "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+            },
+            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SALARIO_ANZIANITA_2025_V_VIII",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels V-VIII on that day",
           "monthly": {
             "periods": [
               {
@@ -1999,24 +2523,26 @@
                     "section": "Art. 46 - Salario di anzianità",
                     "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
                   },
-                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T09:00:00Z",
-                    "effective_from": "2025-09-01",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verified_at": "2026-11-28T00:00:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-fism-salario-anzianita"
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
                   }
                 }
               }
             ]
           },
+          "role": "salario_anzianita_2025_v_viii",
           "in_service_on": "2023-09-01",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fism-ccnl-2024-2027",
@@ -2030,16 +2556,17 @@
               "section": "Art. 46 - Salario di anzianità",
               "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
             },
-            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
-              "effective_from": "2025-09-01",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-fism-salario-anzianita"
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2224,8 +2751,85 @@
       },
       "fixed_allowances": [
         {
-          "code": "SALARIO_ANZIANITA_2025",
-          "description": "Salario di anzianità of Art. 46, from 1 September 2025",
+          "code": "SALARIO_ANZIANITA_2025_I_IV",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels I-IV on that day",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": "2025-09-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "15.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fism-ccnl-2024-2027",
+                      "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                      "kind": "associazione",
+                      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                      "published_on": "2025-05-28",
+                      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+                    },
+                    "page": "35-36",
+                    "section": "Art. 46 - Salario di anzianità",
+                    "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+                  },
+                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "salario_anzianita_2025_i_iv",
+          "in_service_on": "2023-09-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-ccnl-2024-2027",
+                "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "published_on": "2025-05-28",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "35-36",
+              "section": "Art. 46 - Salario di anzianità",
+              "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+            },
+            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SALARIO_ANZIANITA_2025_V_VIII",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels V-VIII on that day",
           "monthly": {
             "periods": [
               {
@@ -2252,24 +2856,26 @@
                     "section": "Art. 46 - Salario di anzianità",
                     "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
                   },
-                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T09:00:00Z",
-                    "effective_from": "2025-09-01",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verified_at": "2026-11-28T00:00:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-fism-salario-anzianita"
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
                   }
                 }
               }
             ]
           },
+          "role": "salario_anzianita_2025_v_viii",
           "in_service_on": "2023-09-01",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fism-ccnl-2024-2027",
@@ -2283,16 +2889,17 @@
               "section": "Art. 46 - Salario di anzianità",
               "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
             },
-            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
-              "effective_from": "2025-09-01",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-fism-salario-anzianita"
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2477,8 +3084,85 @@
       },
       "fixed_allowances": [
         {
-          "code": "SALARIO_ANZIANITA_2025",
-          "description": "Salario di anzianità of Art. 46, from 1 September 2025",
+          "code": "SALARIO_ANZIANITA_2025_I_IV",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels I-IV on that day",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": "2025-09-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-09-01",
+                "valid_until": null,
+                "value": "15.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fism-ccnl-2024-2027",
+                      "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                      "kind": "associazione",
+                      "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                      "published_on": "2025-05-28",
+                      "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+                    },
+                    "page": "35-36",
+                    "section": "Art. 46 - Salario di anzianità",
+                    "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+                  },
+                  "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "salario_anzianita_2025_i_iv",
+          "in_service_on": "2023-09-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fism-ccnl-2024-2027",
+                "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+                "kind": "associazione",
+                "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                "published_on": "2025-05-28",
+                "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+              },
+              "page": "35-36",
+              "section": "Art. 46 - Salario di anzianità",
+              "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
+            },
+            "transformation": "EUR 15.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level I-IV and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_i_iv of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SALARIO_ANZIANITA_2025_V_VIII",
+          "description": "Salario di anzianità of Art. 46 from 1 September 2025, levels V-VIII on that day",
           "monthly": {
             "periods": [
               {
@@ -2505,24 +3189,26 @@
                     "section": "Art. 46 - Salario di anzianità",
                     "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
                   },
-                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+                  "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+                  "note": "Scanned PDF: the quote is read from the OCR of the page.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T09:00:00Z",
-                    "effective_from": "2025-09-01",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verified_at": "2026-11-28T00:00:00Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-fism-salario-anzianita"
+                    "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+                    "effective_from": "2025-09-01"
                   }
                 }
               }
             ]
           },
+          "role": "salario_anzianita_2025_v_viii",
           "in_service_on": "2023-09-01",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fism-ccnl-2024-2027",
@@ -2536,16 +3222,17 @@
               "section": "Art. 46 - Salario di anzianità",
               "quote": "Dal 1° settembre 2025 è corrisposto mensilmente, per tredici mensilità, a titolo di \"salario di anzianità\", l'importo di cui sotto a tutto il personale che a quella data abbia maturato 2 anni di servizio ininterrotto presso lo stesso Ente. Tale importo si aggiunge a quanto già maturato come salario di anzianità secondo previsione dei rinnovi contrattuali precedenti. Di seguito si riporta l'importo del salario di anzianità in base al livello di inquadramento alla data del 1° settembre 2025: - 15,00 € per i livelli I-II-III-IV - 20,00 € per i livelli V-VI-VII-VIII"
             },
-            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025 to the worker in service with the Ente since 1 September 2023 at the latest (two years of service on 1 September 2025: in_service_on), on the level of the run. Approximated: 'ininterrotto' is read from the start of the employment period; the amount follows the level of the run, where the text fixes the level held on 1 September 2025.",
+            "transformation": "EUR 20.00 a month on 13 payments from 1 September 2025, at every level, to the worker who on 1 September 2025 held a level V-VIII and had two years of uninterrupted service with the same Ente: both facts of that day are stated together by the role salario_anzianita_2025_v_viii of Employment.roles, the level of the run does not change the amount. A worker hired after 1 September 2023 (in_service_on) cannot have the two years and is paid none, whatever the roles.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
-              "effective_from": "2025-09-01",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-fism-salario-anzianita"
+              "review_id": "2026-11-28-ai-fism-salario-anzianita-roles",
+              "effective_from": "2025-09-01"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2629,7 +3316,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "d82c5b87532eebd0b2c2fb986da9a4b1970763b88d98dbe088eca9158668491e",
+    "source_hash": "e313a6ecf3861e771e8a9678303732616e96cbef42f283c2a80d6d7e661be991",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3105,6 +3792,85 @@
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-scuole-materne-fism-time-supplements"
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "8",
+          "hours_from_exclusive": true,
+          "hours_until": "24",
+          "hours_until_inclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "24",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": null,
+                "value": "20.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": null,
+                "value": "20.00"
+              }
+            ]
+          }
+        }
+      ],
+      "mission_duration": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fism-ccnl-2024-2027",
+            "title": "CCNL FISM 2024-2027, definitivo con firme, 28 maggio 2025",
+            "kind": "associazione",
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          },
+          "page": "37",
+          "section": "Art. 50 - Servizio fuori sede. Missioni",
+          "quote": "Il personale comandato nell’accompagnamento e nella vigilanza dei bambini fuori sede di lavoro si considera in missione. Esso ha diritto alla normale retribuzione, al rimborso delle eventuali spese documentate di viaggio e di trasporto sostenute e le spese di vitto e alloggio a piè di lista. Ha inoltre diritto ad una indennità di missione di €. 10,00 (dieci) giornaliere per missioni eccedenti le 8 ore e fino a 24 ore giornaliere e di € 20,00 giornaliere per prestazioni eccedenti le 24 ore."
+        },
+        "transformation": "A mission is the service of the staff sent to accompany and watch over the children away from the place of work. The hours of the whole mission select a daily rate: over 8 through 24 hours EUR 10, over 24 hours EUR 20; no amount up to 8 hours, the normal pay and the documented costs being due apart. The article draws no line between Italy and abroad: the same amounts. It states no TFR rule (Art. 93 counts the pay of a non-occasional title), so the event states tfr_base. Better company treatments are kept.",
+        "note": "Scanned PDF: the quote is read from the OCR of the page.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-fism-travel",
+          "effective_from": "2023-09-01"
         }
       }
     }
