@@ -87,6 +87,10 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 37 (CNEL 2014, scanned), PDF p. 60, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68, sha256 6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154): '1) 8 mesi per anzianità di servizio fino a 3 anni compiuti; 2) 10 mesi per anzianità di servizio oltre i 3 e fino a 6 anni compiuti; 3) 12 mesi per anzianità di servizio oltre i 6 anni compiuti. [...] In caso di più assenze i periodi di conservazione del posto suindicati si intendono riferiti ad un arco temporale pari a 36 mesi.' Modelled as sickness_rules.comporto_windows; 8, 10 and 12 months as 243, 304 and 365 days (x 365/12); the 'arco temporale' read as the 36 months before the day; the hospital stays (up to 60 days) and the life-saving therapy days (up to half the comporto) left out of the count are not modelled."
+      },
+      {
+        "kind": "info",
+        "text": "APPRENTICESHIP PERCENTAGE (accordo apprendistato 17 luglio 2012, Confindustria Ceramica, art. 7, PDF p. 7): 'Il trattamento retributivo dell’apprendista [...] viene fissato nella misura del 95% del livello salariale (minimo di categoria più indennità di posizione organizzativa)': the percentage applies to the minimum and to the IPO (apprenticeship_pct_relevant)."
       }
     ]
   },
@@ -398,7 +402,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -703,7 +708,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -1008,7 +1014,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -1313,7 +1320,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -1618,7 +1626,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -1923,7 +1932,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -2228,7 +2238,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -2533,7 +2544,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -2838,7 +2850,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -3143,7 +3156,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -3448,7 +3462,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -3753,7 +3768,8 @@
               "effective_from": "2024-09-01",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "base_salary": {
@@ -4128,7 +4144,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "7d07e0430884267cd44491a74a37d794b80d7f85c17e29a0061d23a9a3ee6a79",
+    "source_hash": "fde9b0c9dab14d28f8890a800e8479eebbd250da7a7badecaab8dee405a1b1d2",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -4535,6 +4551,27 @@
         "checked": [
           "parameters.seniority_increments",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-apprenticeship-pct",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The elements the apprenticeship percentage applies to.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/ACCORDI/ceramica_piastrelle/2013_e_precedenti/120717_CERAMICA_Confindceramica%20Filctem%20Femca%20Uiltec%20%20Accordo%20Apprendistato.pdf",
+            "sha256": "66b73a10c71b28222c10a2e7be0dd55b39b0dc6c1b205566173347be1c0044ec"
+          }
+        ],
+        "findings": [
+          "Accordo apprendistato 17 luglio 2012, art. 7 (PDF p. 7): 95% of the minimo di categoria and the indennità di posizione organizzativa: IPO apprenticeship_pct_relevant true on every level."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.fixed_allowances"
         ]
       }
     ]
