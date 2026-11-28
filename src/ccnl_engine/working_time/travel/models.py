@@ -8,6 +8,7 @@ from typing import Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
@@ -110,7 +111,9 @@ class TravelDailyShare(BaseModel):
         partial_from_hours: Hours away a day of less than 24 must exceed to
             be paid at ``partial_rate``; fewer pay nothing (Agenzie di viaggio
             art. 184 c. 2 d: 10% "per le assenze inferiori alle ventiquattro
-            ore, ma superiori alle sei ore").  ``None`` pays every day whole.
+            ore, ma superiori alle sei ore"); 24 pays no day under 24 hours
+            (Occhiali art. 96: not due "nel caso che l'assenza dalla sede per
+            missione non superi le 24 ore").  ``None`` pays every day whole.
         partial_rate: Share of such a day.
     """
 
@@ -125,7 +128,7 @@ class TravelDailyShare(BaseModel):
     hiring_letter_exempts: bool = False
     abroad_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
     partial_from_hours: Decimal | None = Field(
-        default=None, ge=Decimal(0), lt=Decimal(24)
+        default=None, ge=Decimal(0), le=Decimal(24)
     )
     partial_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
 
@@ -164,6 +167,9 @@ class CcnlTravelAllowance(BaseModel):
             (Federmeccanica); ``bands`` is then empty.
         daily_share: A share of the daily pay in place of bands and quotas
             (:class:`TravelDailyShare`); ``None`` without one.
+        categories: The worker categories the allowance is for; the others
+            are refunded their costs and paid none (Occhiali art. 96: the
+            impiegati only).  Empty for every category.
         provenance: Source and status of the amounts.
     """
 
@@ -183,6 +189,7 @@ class CcnlTravelAllowance(BaseModel):
     night_from_hours: Decimal = Decimal(18)
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
+    categories: tuple[WorkerCategory, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

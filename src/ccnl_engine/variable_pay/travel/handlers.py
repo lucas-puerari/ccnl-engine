@@ -144,6 +144,8 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if terms is None or rules is None:
         msg = "the CCNL of the run has no travel allowance amounts: state daily_amount"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    if not terms.entitled(rules, event.event_date):
+        return _ZERO
     if rules.quotas is not None:
         return quota_amount(event, rules.quotas, terms.ruleset)
     if rules.daily_share is not None:

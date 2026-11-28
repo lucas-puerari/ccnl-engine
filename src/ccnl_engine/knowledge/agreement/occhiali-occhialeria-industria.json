@@ -231,6 +231,59 @@
         "checked": [
           "parameters.accrual_rule"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+            "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
+            "sha256": "d89575d27ada28b26a5397b086ce9ca472aca6dfc66f28f70f2654e0fb82d79c"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:rest_day], bands[4:night_holiday], bands[5:night_holiday_compensatory_rest], bands[6:day_shift], bands[7:night_shift]."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-occhiali",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 35, 38 and 96 of the testo definitivo of 10 June 2021 (CNEL 152279, text layer) by sha256; the renewal of 28 April 2023 does not amend them.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+            "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/166781",
+            "sha256": "046f2fa6408d98296be851934031dff9352d198f3b1320a550a4e4a73c92fb10"
+          }
+        ],
+        "findings": [
+          "Replaced the unsourced overtime rates (night 50%, night holiday 65%) with art. 35 (45%, 70%) and added Saturday 35%; a Sunday with the rest on another day is not holiday work; added the impiegati trasferta and the holidays on a Sunday."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "work_rules.sunday_holidays"
+        ]
       }
     ]
   },
@@ -3382,25 +3435,24 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
     "verification_status": "verified",
-    "source_hash": "738a28fef551b0918f5c5daae2544b5cca2655003579313dc669479c5723f129",
+    "source_hash": "fd77da83499879839d9fbdfc03489a09994f83587f88a7dae36d183f0d7ed059",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Lavoro straordinario diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.25,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.25"
               }
             ]
           },
@@ -3408,35 +3460,85 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-occhiali-industria-2023",
-                "title": "CCNL Occhiali e Articoli Inerenti l'Occhialeria — Industria (ANFAO) 2023-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://italpaghe.ilccnl.it/ccnl/occhiali---industria/occhiali---industria/tabelleretributive"
+                "document_id": "occhiali-testo-2021-cnel-152279",
+                "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+                "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
               },
-              "section": "Art. straordinario — maggiorazione 25%"
+              "page": "57",
+              "section": "Art. 35 - Lavoro straordinario, notturno e festivo",
+              "quote": "Le percentuali di maggiorazione per le prestazioni anzidette sono le seguenti:"
             },
+            "transformation": "Daytime overtime: 25%. The renewal of 28 April 2023 (CNEL 166781) and the testo definitivo of 4 December 2023 (CNEL 176781, scanned) leave the article unchanged.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "code": "OT_SABATO",
+          "description": "Lavoro straordinario nel giorno di sabato",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "occhiali-testo-2021-cnel-152279",
+                "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+                "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+              },
+              "page": "57",
+              "section": "Art. 35 - Lavoro straordinario, notturno e festivo",
+              "quote": "Le percentuali di maggiorazione per le prestazioni anzidette sono le seguenti:"
+            },
+            "transformation": "Overtime on a Saturday: 35%. The renewal of 28 April 2023 (CNEL 166781) and the testo definitivo of 4 December 2023 (CNEL 176781, scanned) leave the article unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Lavoro straordinario notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.45"
               }
             ]
           },
@@ -3444,35 +3546,42 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-occhiali-industria-2023",
-                "title": "CCNL Occhiali e Articoli Inerenti l'Occhialeria — Industria (ANFAO) 2023-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://italpaghe.ilccnl.it/ccnl/occhiali---industria/occhiali---industria/tabelleretributive"
+                "document_id": "occhiali-testo-2021-cnel-152279",
+                "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+                "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
               },
-              "section": "Art. straordinario — notturno 50%"
+              "page": "57",
+              "section": "Art. 35 - Lavoro straordinario, notturno e festivo",
+              "quote": "Le percentuali di maggiorazione per le prestazioni anzidette sono le seguenti:"
             },
+            "transformation": "Night overtime: 45%. The renewal of 28 April 2023 (CNEL 166781) and the testo definitivo of 4 December 2023 (CNEL 176781, scanned) leave the article unchanged.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Lavoro festivo straordinario (oltre le 8 ore e 48 settimanali)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -3480,35 +3589,42 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-occhiali-industria-2023",
-                "title": "CCNL Occhiali e Articoli Inerenti l'Occhialeria — Industria (ANFAO) 2023-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://italpaghe.ilccnl.it/ccnl/occhiali---industria/occhiali---industria/tabelleretributive"
+                "document_id": "occhiali-testo-2021-cnel-152279",
+                "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+                "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
               },
-              "section": "Art. straordinario — festivo 50%"
+              "page": "57",
+              "section": "Art. 35 - Lavoro straordinario, notturno e festivo",
+              "quote": "Le percentuali di maggiorazione per le prestazioni anzidette sono le seguenti:"
             },
+            "transformation": "Holiday overtime: 50%. The renewal of 28 April 2023 (CNEL 166781) and the testo definitivo of 4 December 2023 (CNEL 176781, scanned) leave the article unchanged.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Lavoro notturno festivo straordinario",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.65,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.70"
               }
             ]
           },
@@ -3516,21 +3632,29 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-occhiali-industria-2023",
-                "title": "CCNL Occhiali e Articoli Inerenti l'Occhialeria — Industria (ANFAO) 2023-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://italpaghe.ilccnl.it/ccnl/occhiali---industria/occhiali---industria/tabelleretributive"
+                "document_id": "occhiali-testo-2021-cnel-152279",
+                "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+                "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
               },
-              "section": "Art. straordinario — notturno festivo 65%"
+              "page": "57",
+              "section": "Art. 35 - Lavoro straordinario, notturno e festivo",
+              "quote": "Le percentuali di maggiorazione per le prestazioni anzidette sono le seguenti:"
             },
+            "transformation": "Night holiday overtime: 70%. The renewal of 28 April 2023 (CNEL 166781) and the testo definitivo of 4 December 2023 (CNEL 176781, scanned) leave the article unchanged.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali"
             }
           }
         }
@@ -3561,6 +3685,362 @@
               "extraction_timestamp": "2026-11-01T15:18:35Z",
               "effective_from": "2026-01-30",
               "verification_status": "unverified"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "vio-contratti-archivio-2f2023-2fe5a59528-7634-4026-b087-0c21d247f1c7-2f20175-pdf",
+            "title": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+            "kind": "associazione",
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+            "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+          },
+          "page": "58",
+          "section": "Art. 35, commi 11-12; Art. 44; Art. 31",
+          "quote": "Per il lavoro straordinario, notturno e festivo, sono corrisposte le maggiorazioni percentuali di cui al comma successivo da calcolarsi sulla quota oraria della retribuzione normale (retribuzione di fatto), comprensiva, per i cottimisti, della percentuale contrattuale di cottimo di cui all'art. 73 — Parte Operai."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro ordinario dalle ore 22 alle ore 6; escluse le ore straordinarie.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vio-contratti-archivio-2f2023-2fe5a59528-7634-4026-b087-0c21d247f1c7-2f20175-pdf",
+                "title": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "kind": "associazione",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+              },
+              "page": "58",
+              "section": "Art. 35, tabella delle maggiorazioni; definizione del notturno a p. 57",
+              "quote": "— lavoro notturn 30%"
+            },
+            "transformation": "Lavoro ordinario dalle ore 22 alle ore 6; escluse le ore straordinarie.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Prestazione ordinaria nei giorni festivi; quote orarie oltre alla retribuzione mensile (art. 38).",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vio-contratti-archivio-2f2023-2fe5a59528-7634-4026-b087-0c21d247f1c7-2f20175-pdf",
+                "title": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "kind": "associazione",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+              },
+              "page": "58",
+              "section": "Art. 35, tabella delle maggiorazioni; Art. 38 lett. b)",
+              "quote": "— lavoro festivo . 40%"
+            },
+            "transformation": "Prestazione ordinaria nei giorni festivi; quote orarie oltre alla retribuzione mensile (art. 38).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_3",
+          "description": "Lavoro nel giorno di riposo compensativo: maggiorazione festiva.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vio-contratti-archivio-2f2023-2fe5a59528-7634-4026-b087-0c21d247f1c7-2f20175-pdf",
+                "title": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "kind": "associazione",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+              },
+              "page": "58",
+              "section": "Art. 35, definizione di lavoro festivo e tabella delle maggiorazioni",
+              "quote": "Per lavoro festivo sì intende quello effettuato nelle domeniche o nei giorni di riposo compensativo e nelle festività elencate nell'art. 38."
+            },
+            "transformation": "Lavoro nel giorno di riposo compensativo: maggiorazione festiva.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_4",
+          "description": "Festivo notturno ordinario, maggiorazione non cumulabile con quella notturna o festiva.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vio-contratti-archivio-2f2023-2fe5a59528-7634-4026-b087-0c21d247f1c7-2f20175-pdf",
+                "title": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "kind": "associazione",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+              },
+              "page": "58",
+              "section": "Art. 35, tabella delle maggiorazioni",
+              "quote": "— lavoro festivo notturno ..... 50%"
+            },
+            "transformation": "Festivo notturno ordinario, maggiorazione non cumulabile con quella notturna o festiva.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_COMPENSATORY_REST_5",
+          "description": "Notturno nel giorno di riposo compensativo: festivo notturno.",
+          "work": "night_holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vio-contratti-archivio-2f2023-2fe5a59528-7634-4026-b087-0c21d247f1c7-2f20175-pdf",
+                "title": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "kind": "associazione",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+              },
+              "page": "58",
+              "section": "Art. 35, definizione di lavoro festivo e tabella delle maggiorazioni",
+              "quote": "— lavoro festivo notturno ..... 50%"
+            },
+            "transformation": "Notturno nel giorno di riposo compensativo: festivo notturno.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_6",
+          "description": "Lavoro a squadre, inclusa la mezz'ora di riposo.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.0105"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vio-contratti-archivio-2f2023-2fe5a59528-7634-4026-b087-0c21d247f1c7-2f20175-pdf",
+                "title": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "kind": "associazione",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+              },
+              "page": "59",
+              "section": "Art. 36, comma 5",
+              "quote": "Per le ore di lavoro a squadre, ivi compresa la mezz'ora di riposo, verrà corrisposta una maggiorazione pari all'1,05% della retribuzione di fatto."
+            },
+            "transformation": "Lavoro a squadre, inclusa la mezz'ora di riposo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_7",
+          "description": "Maggiorazione per lavoro a squadre anche nel turno notturno; distinto dalla maggiorazione notturna dell'art. 35.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.0105"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vio-contratti-archivio-2f2023-2fe5a59528-7634-4026-b087-0c21d247f1c7-2f20175-pdf",
+                "title": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "kind": "associazione",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf",
+                "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+              },
+              "page": "59",
+              "section": "Art. 36, comma 5",
+              "quote": "Per le ore di lavoro a squadre, ivi compresa la mezz'ora di riposo, verrà corrisposta una maggiorazione pari all'1,05% della retribuzione di fatto."
+            },
+            "transformation": "Maggiorazione per lavoro a squadre anche nel turno notturno; distinto dalla maggiorazione notturna dell'art. 35.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali-occhialeria-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OCC_DOMENICA",
+          "description": "Domenica di chi gode del riposo compensativo in altro giorno: non è lavoro festivo",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "occhiali-testo-2021-cnel-152279",
+                "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+                "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+              },
+              "page": "57",
+              "section": "Art. 35 - Lavoro straordinario, notturno e festivo",
+              "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana, a norma di legge."
+            },
+            "transformation": "A Sunday worked by a worker resting another day is not holiday work: no supplement. The renewal of 28 April 2023 (CNEL 166781) and the testo definitivo of 4 December 2023 (CNEL 176781, scanned) leave the article unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2021-06-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-occhiali"
             }
           }
         }
@@ -3664,6 +4144,91 @@
           "quote": "i permessi sono frazionabili per gruppi di 4 ore giornaliere (riproporzionabili per i contratti a tempo parziale), per un periodo complessivo non inferiore ad una giornata lavorativa nel mese di utilizzo"
         },
         "transformation": "Le 4 ore sono gruppi di frazionamento, riproporzionabili nel part-time, non l'equivalenza espressa di una giornata: day_hours=null. Il testo richiede almeno una giornata complessiva nel mese ma non ne quantifica le ore; i divisori 173/156 ore mensili non stabiliscono ore per giornata."
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "long_mission_discount": "0.3333333333",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "daily_share": {
+        "rate": "0.30",
+        "base": "pay",
+        "divisor": "26",
+        "partial_from_hours": "24",
+        "partial_rate": "0.30"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "occhiali-testo-2021-cnel-152279",
+            "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+            "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+          },
+          "page": "99",
+          "section": "Parte impiegati, art. 96 - Trasferta",
+          "quote": "d) una indennità di trasferta pari al 30% della retribuzione giornaliera (stipendio di fatto)."
+        },
+        "transformation": "The impiegati (and quadri) get 30% of the daily stipendio di fatto (monthly over 26, the day of art. 38) for each day of a mission over 24 hours, not for a shorter absence: a day of a longer mission states 24 hours away; after the first month away overnight 20% (a third less). Outside the pay to every effect: no TFR. Operai (art. 80) and intermedi (art. 87) are refunded their costs only: no allowance. The renewal of 28 April 2023 (CNEL 166781) and the testo definitivo of 4 December 2023 (CNEL 176781, scanned) leave the article unchanged.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2021-06-10",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-occhiali"
+        }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": "26",
+      "on_saturday": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "occhiali-testo-2021-cnel-152279",
+            "title": "CCNL Occhiali e Occhialeria Industria (ANFAO), testo definitivo del 10 giugno 2021 (CNEL D271, 152279)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/152279",
+            "sha256": "abb4d8a7c8d35e84ecc4208eaea781883c15f1bee2364067113ffcd1eb61c4ff"
+          },
+          "page": "60",
+          "section": "Art. 38 - Giorni festivi, lett. c)",
+          "quote": "c) in caso di festività coincidente con la domenica o con il sabato o con il periodo feriale, verrà corrisposto un trattamento economico corrispondente ad 1/26 della retribuzione di fatto mensile ivi compresa, per coloro che nella settimana in cui cadono le suddette festività abbiano prestato lavoro a squadre, la relativa percentuale dell’1,05%;"
+        },
+        "transformation": "A listed holiday falling on a Sunday or a Saturday pays 1/26 of the monthly pay of fact on top. Its falling in the annual leave, the 1.05% of the team workers and 4 November (paid by the interconfederal agreement of 26 January 1977) are not modelled here. The renewal of 28 April 2023 (CNEL 166781) and the testo definitivo of 4 December 2023 (CNEL 176781, scanned) leave the article unchanged.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2021-06-10",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-occhiali"
+        }
       }
     }
   }
