@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 47 verified / 5 derived / 0 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 48 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-01-12 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-11-29 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -77,6 +77,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 2 holiday clauses that name the festività without a closed list. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:sunday]: the bundle already has a sunday band; bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; travel: kind share applied by hand; none.shift_work: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The apprenticeship tracks of destinations V and VI and the weekly overtime tiers. The trasferta of art. 97. | corrected | Art. 30 (PDF p. 41) places the first half of the V and VI apprenticeships at a VII level the 2024 table does not price (research of 13 November 2026): both declared unsourced residuals, the engine paying VI.<br>Art. 83 weekly tiers: the engine's weekly split with overtime_tier_not_applied, as for Concia (#1936): an info note.<br>Art. 97 (PDF p. 80): diaria of twice the daily quota (art. 119: monthly / 26), a third less without an overnight stay, 10% less over a month or habitual travel. The ratei of art. 89 and the tredicesima count 'mesi interi di servizio', without a day threshold: accrual_rule left open. |
+| 2026-11-29 | claude-opus-5-5 (ai) | Art. 125 (PDF p. 91) of the CCNL of 12 January 2024, text layer. | confirmed | Art. 125: the tredicesima accrues by whole months of service only; recorded as accrual_rule whole_month. |
 
 ## Salary table
 

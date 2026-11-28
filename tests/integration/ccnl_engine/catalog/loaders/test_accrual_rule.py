@@ -6,7 +6,8 @@ comparison the rule encodes ("superiore a 15 giorni" is ``more_than``;
 "pari o superiore", "superiore o uguale", "raggiungono o superano", "non
 inferiore" or "almeno" is ``at_least``; "l'eventuale frazione", any fraction,
 is ``at_least`` 1 day).  A clause that accrues days names them instead
-(twenty-sixths, 365ths, 360ths).
+(twenty-sixths, 365ths, 360ths), or
+accrues whole months only ("mesi interi").
 """
 
 from __future__ import annotations
@@ -46,6 +47,7 @@ _DAY_BASED = {
     AccrualComparison.SERVICE_DAYS_365: r"365esim|trecentosessantacinquesim",
     AccrualComparison.CUMULATED_FRACTIONS: r"frazioni di mese saranno cumulate",
     AccrualComparison.WEEKDAYS_SHARE: r"proporzional\w* alle ore",
+    AccrualComparison.WHOLE_MONTH: r"mesi interi",
 }
 
 

@@ -40,6 +40,10 @@ class AccrualComparison(StrEnum):
             17 July 2024 art. 83: "La tredicesima mensilità matura in misura
             proporzionale alle ore di effettiva prestazione", the week "nei
             primi 5 giorni" of art. 29).
+        WHOLE_MONTH: Only a month served whole accrues a rateo, a month
+            served in part none (CCNL Sport 2024 art. 89: "tanti dodicesimi
+            [...] quanti sono i mesi di effettivo servizio"; the tredicesima
+            "quanti sono i mesi interi di servizio prestato").
     """
 
     AT_LEAST = "at_least"
@@ -50,6 +54,7 @@ class AccrualComparison(StrEnum):
     SERVICE_DAYS_365 = "service_days_365"
     CUMULATED_FRACTIONS = "cumulated_fractions"
     WEEKDAYS_SHARE = "weekdays_share"
+    WHOLE_MONTH = "whole_month"
 
     @property
     def by_days(self) -> bool:
