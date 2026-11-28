@@ -26,9 +26,22 @@ from ccnl_engine.validators import (
     require_int,
 )
 
-__all__ = ["ParentalLeaveEvent", "ParentalLeaveTaken"]
+__all__ = ["ParentalLeaveEvent", "ParentalLeaveTaken", "check_entry"]
 
 _PARENTAL = "parental_leave"
+
+
+def check_entry(born: date, entered: date | None, name: str) -> None:
+    """Reject an entry into the family before the birth.
+
+    Raises:
+        InvalidInputError: When ``entered`` precedes ``born``.
+    """
+    if entered is not None and entered < born:
+        msg = f"{name}.entered_family_on must not precede child_born_on"
+        raise InvalidInputError(
+            msg, field=f"{name}.entered_family_on", feature=_PARENTAL
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,6 +86,10 @@ class ParentalLeaveEvent:
         ended_on: Last day of the leave.
         child_born_on: Birth day of the child.
         taken: The indemnified leave taken for the child before the event.
+        entered_family_on: Day an adopted or fostered child entered the
+            family, from which the leave and its rates are counted in place
+            of the birth (art. 36 D.Lgs. 151/2001); ``None`` for a child
+            born to the parent.
         protection_ended_on: Last day of the maternity or paternity leave of
             either parent that ended last, which sets the months paid at
             the enhanced rate; ``None`` when not stated.
@@ -104,6 +121,7 @@ class ParentalLeaveEvent:
     single_parent: bool = False
     parental_base_pay: InpsSicknessBase | None = None
     topped_up_days_before: int | None = None
+    entered_family_on: date | None = None
     individual_income: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -111,12 +129,14 @@ class ParentalLeaveEvent:
             require_date(
                 getattr(self, name), f"ParentalLeaveEvent.{name}", feature=_PARENTAL
             )
-        if self.protection_ended_on is not None:
-            require_date(
-                self.protection_ended_on,
-                "ParentalLeaveEvent.protection_ended_on",
-                feature=_PARENTAL,
-            )
+        for name in ("protection_ended_on", "entered_family_on"):
+            if getattr(self, name) is not None:
+                require_date(
+                    getattr(self, name),
+                    f"ParentalLeaveEvent.{name}",
+                    feature=_PARENTAL,
+                )
+        check_entry(self.child_born_on, self.entered_family_on, "ParentalLeaveEvent")
         require_instance(
             self.taken,
             ParentalLeaveTaken,
@@ -152,8 +172,11 @@ class ParentalLeaveEvent:
             raise InvalidInputError(
                 msg, field="ParentalLeaveEvent.ended_on", feature=_PARENTAL
             )
-        if self.started_on < self.child_born_on:
-            msg = "ParentalLeaveEvent.started_on must not precede child_born_on"
+        if self.started_on < (self.entered_family_on or self.child_born_on):
+            msg = (
+                "ParentalLeaveEvent.started_on must not precede child_born_on "
+                "or entered_family_on"
+            )
             raise InvalidInputError(
                 msg, field="ParentalLeaveEvent.started_on", feature=_PARENTAL
             )

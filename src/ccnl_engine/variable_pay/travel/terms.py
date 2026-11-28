@@ -32,6 +32,8 @@ class TravelTerms:
             normale retribuzione of a share of it.
         category: Category of the worker, for an allowance of some
             categories only; ``None`` when unknown.
+        roles: Role codes of the worker (``Employment.roles``), for an
+            allowance of some roles only; ``None`` when unknown.
     """
 
     rules: CcnlTravelAllowance | None
@@ -40,6 +42,7 @@ class TravelTerms:
     monthly_pay: Decimal = _ZERO
     monthly_normal: Decimal = _ZERO
     category: WorkerCategory | None = None
+    roles: frozenset[str] | None = None
 
     def monthly(self, base: str) -> Decimal:
         """Return the monthly pay a share of the daily pay is taken of.
@@ -52,18 +55,23 @@ class TravelTerms:
         return self.monthly_normal if base == "normal" else self.monthly_pay
 
     def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
-        """Return whether the worker has the CCNL allowance by category.
+        """Return whether the worker has the CCNL allowance by category and role.
 
         Returns:
-            ``True`` without categories, else whether the worker's is one.
+            ``True`` without categories and roles, else whether the
+            worker's category is one and the worker holds one of the roles.
 
         Raises:
-            MissingRuleError: When the allowance is of some categories and
-                the worker's is unknown.
+            MissingRuleError: When the allowance is of some categories or
+                roles and the worker's are unknown.
         """
-        if not rules.categories:
-            return True
-        if self.category is None:
+        if rules.categories and self.category is None:
             msg = "the CCNL pays the trasferta to some categories only: state it"
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
-        return self.category in rules.categories
+        if rules.roles and self.roles is None:
+            msg = "the CCNL pays the trasferta to some roles only: state them"
+            raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+        by_category = not rules.categories or self.category in rules.categories
+        held = self.roles or frozenset()
+        by_role = not rules.roles or any(role in held for role in rules.roles)
+        return by_category and by_role

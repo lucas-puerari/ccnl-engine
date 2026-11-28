@@ -61,6 +61,46 @@ class ParentalDays:
     cohort_unknown: bool = False
 
 
+#: Age past which no leave of an adopted or fostered child is taken: art. 36
+#: c. 2 D.Lgs. 151/2001, "e comunque non oltre il raggiungimento della
+#: maggiore età" (art. 2 c.c.: eighteen years).
+_MAJORITY_YEARS = 18
+
+
+def reference_day(event: ParentalLeaveEvent | HourlyParentalLeaveEvent) -> date:
+    """Return the day the leave of the child and its rates are counted from.
+
+    Art. 36 D.Lgs. 151/2001 counts the leave of an adopted or fostered
+    child "dall'ingresso del minore in famiglia"; INPS circ. 95 of 26 May
+    2025 counts from it the six years of the 80% and the cohorts ("se il
+    minore è nato o adottato, affidato/collocato dal 1° gennaio 2025").
+
+    Returns:
+        ``entered_family_on``, else the birth day.
+    """
+    return event.entered_family_on or event.child_born_on
+
+
+def leave_limit(
+    event: ParentalLeaveEvent | HourlyParentalLeaveEvent, rates: ParentalRates
+) -> tuple[date, str]:
+    """Return the first day past the leave of the child, and what it is.
+
+    Returns:
+        The child's birthday of ``child_age_years``; for an adopted or
+        fostered child the as many years from the entry into the family,
+        and not past the majority (art. 36 c. 2).
+    """
+    years = rates.child_age_years
+    if event.entered_family_on is None:
+        return _add_years(event.child_born_on, years), f"the child's {years}th birthday"
+    end = min(
+        _add_years(event.entered_family_on, years),
+        _add_years(event.child_born_on, _MAJORITY_YEARS),
+    )
+    return end, f"{years} years from entered_family_on and the child's majority"
+
+
 def _add_years(day: date, years: int) -> date:
     year = day.year + years
     return day.replace(
@@ -114,9 +154,9 @@ class _Counters:
             else event.hours[0].day
         )
         self.beyond = rates.beyond_rate(event.individual_income, first.year)
-        self.born_on = event.child_born_on
-        self.enhanced_until = _add_years(event.child_born_on, rates.enhanced_age_years)
-        self.protection = event.protection_ended_on or event.child_born_on
+        self.born_on = reference_day(event)
+        self.enhanced_until = _add_years(self.born_on, rates.enhanced_age_years)
+        self.protection = event.protection_ended_on or self.born_on
 
     def take(self, day: date) -> Decimal | None:
         """Consume one day of counter on ``day`` and return its rate.
@@ -150,11 +190,9 @@ def allocate(event: ParentalLeaveEvent, rates: ParentalRates) -> ParentalDays:
         InvalidInputError: When the leave reaches the child's age the
             leave ends at.
     """
-    if event.ended_on >= _add_years(event.child_born_on, rates.child_age_years):
-        msg = (
-            "ParentalLeaveEvent.ended_on must precede the child's "
-            f"{rates.child_age_years}th birthday"
-        )
+    limit, what = leave_limit(event, rates)
+    if event.ended_on >= limit:
+        msg = f"ParentalLeaveEvent.ended_on must precede {what}"
         raise InvalidInputError(
             msg, field="ParentalLeaveEvent.ended_on", feature="parental_leave"
         )
@@ -180,7 +218,7 @@ def cohort_unknown(
     """
     if event.protection_ended_on is not None:
         return False
-    born = event.child_born_on
+    born = reference_day(event)
     return any(
         rates.enhanced_months(day, date.max, born)
         > rates.enhanced_months(day, born, born)
