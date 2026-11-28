@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-28 |
-| **Last review** | 2026-11-15 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -61,6 +61,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | gpt-6-sol (ai) | Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value. | confirmed | 24 values read identically by both readings and equal to the file. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the source. | corrected | Replaced the flat 60%/75% rates with the treatment chain of art. 48: 100% then 80% by seniority, comporto breve over three years, 61-day restart, short-absence cuts and the hospital top-up. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night_early], bands[1:night].<br>Left out: bands[2:night_shift]: quote quote_not_in_file; travel: kind quotas applied by hand; none.shift_work: skipped. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Travel allowance of art. 7: the whole day, meal and overnight quotas and their TFR treatment. | corrected | Art. 7 (CCNL 2021, PDF pp. 62-63): 45,16 / 12,37 / 20,43 from 1 June 2021; agreement of 14 June 2024 (p. 3): 46,47 / 13,28 / 24,15; agreement of 28 October 2025 (scanned, p. 2): 52,00 / 13,89 / 25,26 from 1 June 2026.<br>The allowance is out of every institute (p. 62): tfr_base none. The ipotesi of 6 August 2026 announces IPCA-NEI updates of the allowance, not yet amounts. |
 
 ## Salary table
 

@@ -249,6 +249,36 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Travel allowance of art. 7: the whole day, meal and overnight quotas and their TFR treatment.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          {
+            "url": "https://www.confimimeccanica.it/images/circolari_doc_sindacali/2024_06_14_Accordo_14_giugno_2024_-_accordo_adeguamento_ipca_firmato.pdf",
+            "sha256": "8e8701ac24913a77bce514dc8c6f416fc632c295f37c23744e2ecb05e9ae292c"
+          },
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+            "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+          }
+        ],
+        "findings": [
+          "Art. 7 (CCNL 2021, PDF pp. 62-63): 45,16 / 12,37 / 20,43 from 1 June 2021; agreement of 14 June 2024 (p. 3): 46,47 / 13,28 / 24,15; agreement of 28 October 2025 (scanned, p. 2): 52,00 / 13,89 / 25,26 from 1 June 2026.",
+          "The allowance is out of every institute (p. 62): tfr_base none. The ipotesi of 6 August 2026 announces IPCA-NEI updates of the allowance, not yet amounts."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -1941,7 +1971,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "1089b617bba92af18e540604dbf6ef68ae8ec5ac0f872da92b2997db6614f78f",
+    "source_hash": "f6af9db55cecb42f71a36f73cd428c0d47d6aaa0fa1e0b1069194055dc55aaec",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2486,6 +2516,264 @@
           "quote": "L’utilizzo su base oraria dei periodi di congedo parentale è frazionabile fino a gruppi minimi di due ore. Esso non potrà essere programmato per un periodo inferiore ad una giornata lavorativa nel mese di utilizzo. I criteri di calcolo per la determinazione della base oraria e della equiparazione del monte ore utilizzabile relativo al normale orario settimanale di 40 ore sono i seguenti: giorni medi annui 365,25: 7 giorni in una settimana = 52,18 settimane medie annue x 40 ore settimanali = 2.087,20 ore annue: 12 mesi = 173,93 ore medie mensili"
         },
         "transformation": "Le due ore sono la frazione minima; 40 ore settimanali e 173,93 ore mensili servono a calcolare il monte ore, non l'equivalenza di una giornata. Nessun numero di ore per giornata è fissato espressamente: day_hours=null. Nessun riproporzionamento per il part-time è previsto nella clausola: part_time_scaled=false. Decorrenza generale dall'art. 83: 1° giugno 2016."
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "quotas": {
+        "whole": {
+          "periods": [
+            {
+              "valid_from": "2021-06-01",
+              "valid_until": "2024-06-01",
+              "value": "45.16",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-confimi-meccanica-2021",
+                    "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                    "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+                  },
+                  "page": "63",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Trasferta intera 45,16"
+                },
+                "transformation": "Read from the table of the CCNL text. The amount from 2021-06-01."
+              }
+            },
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2026-06-01",
+              "value": "46.47",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "confimi-meccanica-accordo-ipca-2024",
+                    "title": "Confimi Impresa Meccanica, accordo 14 giugno 2024 (adeguamento IPCA)",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/images/circolari_doc_sindacali/2024_06_14_Accordo_14_giugno_2024_-_accordo_adeguamento_ipca_firmato.pdf",
+                    "sha256": "8e8701ac24913a77bce514dc8c6f416fc632c295f37c23744e2ecb05e9ae292c"
+                  },
+                  "page": "3",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Trasferta intera 46,47"
+                },
+                "transformation": "Read from the table of the agreement. The amount from 2024-06-01."
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "52.00",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "confimi-meccanica-accordo-2025-2026",
+                    "title": "Confimi Impresa Meccanica, accordo 28 ottobre 2025",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                    "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                  },
+                  "page": "2",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Trasferta intera 52,00"
+                },
+                "transformation": "Scanned PDF: read from the OCR of the page at 300 dpi, checked on the page image. The amount from 2026-06-01."
+              }
+            }
+          ]
+        },
+        "meal": {
+          "periods": [
+            {
+              "valid_from": "2021-06-01",
+              "valid_until": "2024-06-01",
+              "value": "12.37",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-confimi-meccanica-2021",
+                    "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                    "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+                  },
+                  "page": "63",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Quota per il pasto meridiano o serale 12,37"
+                },
+                "transformation": "Read from the table of the CCNL text. The amount from 2021-06-01."
+              }
+            },
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2026-06-01",
+              "value": "13.28",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "confimi-meccanica-accordo-ipca-2024",
+                    "title": "Confimi Impresa Meccanica, accordo 14 giugno 2024 (adeguamento IPCA)",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/images/circolari_doc_sindacali/2024_06_14_Accordo_14_giugno_2024_-_accordo_adeguamento_ipca_firmato.pdf",
+                    "sha256": "8e8701ac24913a77bce514dc8c6f416fc632c295f37c23744e2ecb05e9ae292c"
+                  },
+                  "page": "3",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Quota per il pasto meridiano o serale 13,28"
+                },
+                "transformation": "Read from the table of the agreement. The amount from 2024-06-01."
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "13.89",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "confimi-meccanica-accordo-2025-2026",
+                    "title": "Confimi Impresa Meccanica, accordo 28 ottobre 2025",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                    "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                  },
+                  "page": "2",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Quota per il pasto meridiano o serale 13,89"
+                },
+                "transformation": "Scanned PDF: read from the OCR of the page at 300 dpi, checked on the page image. The amount from 2026-06-01."
+              }
+            }
+          ]
+        },
+        "overnight": {
+          "periods": [
+            {
+              "valid_from": "2021-06-01",
+              "valid_until": "2024-06-01",
+              "value": "20.43",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-confimi-meccanica-2021",
+                    "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                    "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+                  },
+                  "page": "63",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Quota per il pernottamento 20,43"
+                },
+                "transformation": "Read from the table of the CCNL text. The amount from 2021-06-01."
+              }
+            },
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2026-06-01",
+              "value": "24.15",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "confimi-meccanica-accordo-ipca-2024",
+                    "title": "Confimi Impresa Meccanica, accordo 14 giugno 2024 (adeguamento IPCA)",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/images/circolari_doc_sindacali/2024_06_14_Accordo_14_giugno_2024_-_accordo_adeguamento_ipca_firmato.pdf",
+                    "sha256": "8e8701ac24913a77bce514dc8c6f416fc632c295f37c23744e2ecb05e9ae292c"
+                  },
+                  "page": "3",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Quota per il pernottamento 24,15"
+                },
+                "transformation": "Read from the table of the agreement. The amount from 2024-06-01."
+              }
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "25.26",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "confimi-meccanica-accordo-2025-2026",
+                    "title": "Confimi Impresa Meccanica, accordo 28 ottobre 2025",
+                    "kind": "associazione",
+                    "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                    "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                  },
+                  "page": "2",
+                  "section": "Art. 7 - Trasferte",
+                  "quote": "Quota per il pernottamento 25,26"
+                },
+                "transformation": "Scanned PDF: read from the OCR of the page at 300 dpi, checked on the page image. The amount from 2026-06-01."
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-confimi-meccanica-2021",
+              "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+              "kind": "associazione",
+              "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+              "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+            },
+            "page": "62-63",
+            "section": "Art. 7 - Trasferte",
+            "quote": "Premesso che gli incrementi dell'indennità di trasferta sono ripartiti in ragione del 15 per cento per le quote relative ai pasti e per il 70 per cento per il pernottamento, la misura dell'indennità di trasferta e delle sue quote è pari a:"
+          },
+          "transformation": "The whole day, each meal (midday or evening) and the overnight stay, with the amounts of the CCNL of 2021 from 1 June 2021, of the agreement of 14 June 2024 from 1 June 2024 and of the agreement of 28 October 2025 from 1 June 2026. The whole day is a table amount of its own, not the sum of the quotas.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2021-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-confimi-meccanica-2021",
+            "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+            "kind": "associazione",
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          "page": "62",
+          "section": "Art. 7 - Trasferte",
+          "quote": "Le parti confermano che l'indennità così come disciplinata nel presente articolo continua ad essere esclusa dal calcolo della retribuzione spettante per tutti gli istituti di legge e/o di contratto."
+        },
+        "transformation": "Out of the TFR base: the allowance is left out of every institute of law or contract.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2021-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+        }
       }
     }
   }
