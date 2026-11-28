@@ -1829,7 +1829,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "8cc72f322fa1e3121c191136f860cdb4a610422af4ecffbd920dbca41b6175b1",
+    "source_hash": "05e8ceb3e80bab69e90aaed269a7e825c426f819a59e374578b66c2ec858668f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2097,7 +2097,34 @@
               {
                 "valid_from": "2023-06-01",
                 "valid_until": "2024-01-01",
-                "value": "0.40"
+                "value": "0.40",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                      "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                      "kind": "associazione",
+                      "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                      "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+                    },
+                    "page": "107",
+                    "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+                    "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
+                  },
+                  "transformation": "Until 31 December 2023 the row 'lavoro domenicale/festivo' of art. 11 applies to Sunday work: diurno 40%.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "effective_from": "2023-06-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+                  },
+                  "note": "Scanned PDF: the quote is read from the OCR of the page."
+                }
               },
               {
                 "valid_from": "2024-01-01",
@@ -2154,7 +2181,34 @@
               {
                 "valid_from": "2023-06-01",
                 "valid_until": "2024-01-01",
-                "value": "0.50"
+                "value": "0.50",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "w-anivp-it-wp-content-uploads-2019-09-ccnl-2013-2015-anivp-assvigilanza-univ-pdf",
+                      "title": "CCNL 2013 2015 ANIVP ASSVIGILANZA UNIV",
+                      "kind": "associazione",
+                      "url": "https://www.anivp.it/wp-content/uploads/2019/09/CCNL-2013-2015-ANIVP-ASSVIGILANZA-UNIV.pdf",
+                      "sha256": "609c9d2c6597fe20ea9e63b1e6160e428a8dead9db521f4f876be7f79a405cef"
+                    },
+                    "page": "107",
+                    "section": "Sezione Servizi Fiduciari, Art. 11 - Lavoro straordinario e maggiorazioni",
+                    "quote": "Alle prestazioni di lavoro sotto elencate si applicano le seguenti maggiorazioni: STRAORDINARIO FERIALE DIURNO fino 48a ora settimanale 25% - dalla 49a ora 30% NOTTURNO 35% LAVORO DOMENICALE/FESTIVO DIURNO 40% NOTTURNO 50% STRAORDINARIO DOMENICALE FESTIVO DIURNO 50% NOTTURNO 60% INDENNITA' SESTO GIORNO DIURNO/NOTTURNO 10%"
+                  },
+                  "transformation": "Until 31 December 2023 the row 'lavoro domenicale/festivo' of art. 11 applies to Sunday work: notturno 50%.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "effective_from": "2023-06-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-vigilanza-privata-assiv-sf-close"
+                  },
+                  "note": "Scanned PDF: the quote is read from the OCR of the page."
+                }
               },
               {
                 "valid_from": "2024-01-01",
