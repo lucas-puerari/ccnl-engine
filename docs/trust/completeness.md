@@ -193,7 +193,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [tabacco-apti](../contracts/tabacco-apti.md) | `alimentare` | exploratory | — | 26 rows | 26 open requirements; 24 weak rules; 1 monetary limitation; 1 outside_input limitation; 4 non-native capabilities |
 | [telecomunicazioni-asstel](../contracts/telecomunicazioni-asstel.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [terziario-confesercenti](../contracts/terziario-confesercenti.md) | `commercio` | reviewed | 2027-03-31 | 0 rows | complete except 2 declared residuals |
-| [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 6 rows | 6 open requirements; 5 monetary limitations; 1 outside_input limitation; 4 non-native capabilities |
+| [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 5 rows | 5 open requirements; 4 monetary limitations; 1 outside_input limitation; 4 non-native capabilities |
 | [tessile-pmi-uniontessile](../contracts/tessile-pmi-uniontessile.md) | `tessile-moda` | exploratory | 2027-03-31 | 11 rows | 11 open requirements; 6 weak rules; 3 monetary limitations; 2 outside_input limitations; 7 non-native capabilities; 1 declared residual |
 | [tessile-smi](../contracts/tessile-smi.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 3 rows | 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 7 non-native capabilities |
