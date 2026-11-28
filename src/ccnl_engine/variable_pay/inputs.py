@@ -207,6 +207,10 @@ class TravelAllowanceEvent:
             relativo obbligo fosse stato contrattualmente previsto nella
             lettera di assunzione"); ``None`` when not stated, which such a
             CCNL rejects.
+        board_in_kind: Whether board and lodging are agreed in kind, at par
+            with those of the travellers, read by a CCNL that then pays
+            bands of hours away in place of its quotas (Autorimesse art.
+            22); ``None`` when not stated, which such a CCNL rejects.
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -230,6 +234,7 @@ class TravelAllowanceEvent:
     meals: int | None = None
     overnight: bool | None = None
     agreed_at_hiring: bool | None = None
+    board_in_kind: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -266,7 +271,7 @@ class TravelAllowanceEvent:
             maximum=2,
             optional=True,
         )
-        for fact in ("overnight", "agreed_at_hiring"):
+        for fact in ("overnight", "agreed_at_hiring", "board_in_kind"):
             if getattr(self, fact) is not None:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)
         for flag in (

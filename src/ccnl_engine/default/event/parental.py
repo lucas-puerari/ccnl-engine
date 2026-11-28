@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import FactEnforcement, requires_fact
+from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -23,7 +23,15 @@ _AGREEMENT = (
     "missing_fact local_hourly_agreement blocker"
 )
 
+_ENTRY = (
+    "a child born to the parent, whose leave is counted from the birth; an "
+    "adopted or fostered child's entry into the family is a fact the event "
+    "records (art. 36 D.Lgs. 151/2001)"
+)
+
 PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
+    "ParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
+    "HourlyParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
     "ParentalLeaveEvent.individual_income": requires_fact(
         "parental_leave", "event.individual_income", FactEnforcement.REPORTED, _INCOME
     ),
