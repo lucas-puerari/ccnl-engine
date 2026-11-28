@@ -203,6 +203,11 @@ class CcnlTravelAllowance(BaseModel):
         legacy_section: The allowance of an employer of the legacy section
             (``EmployerProfile.legacy_section_applicable``) in place of this
             one (Logistica art. 79); ``None`` without one.
+        outside_municipality_only: Whether only a trasferta outside the
+            comune of the place of work is paid the allowance (Quadri e
+            impiegati agricoli art. 38: "in caso di trasferta al di fuori
+            dal territorio comunale sede di lavoro"); one within it is
+            refunded its costs and paid none.
         provenance: Source and status of the amounts.
     """
 
@@ -225,6 +230,7 @@ class CcnlTravelAllowance(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     roles: tuple[str, ...] = ()
     legacy_section: CcnlTravelAllowance | None = None
+    outside_municipality_only: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
@@ -249,3 +255,20 @@ class CcnlTravelAllowance(BaseModel):
             The band holding ``hours``, ``None`` below the first.
         """
         return next((b for b in self.bands if b.holds(hours)), None)
+
+    @property
+    def any_hours(self) -> bool:
+        """Whether a single band pays every day whatever the hours away.
+
+        Returns:
+            ``True`` for one daily band from zero hours with no limit, read
+            on the hours of the day: the event need not state them.
+        """
+        if self.mission_duration or len(self.bands) != 1:
+            return False
+        band = self.bands[0]
+        return (
+            band.hours_from == 0
+            and not band.hours_from_exclusive
+            and band.hours_until is None
+        )

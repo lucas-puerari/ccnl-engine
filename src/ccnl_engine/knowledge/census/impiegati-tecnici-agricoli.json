@@ -3,34 +3,34 @@
   "ccnl_id": "impiegati-tecnici-agricoli",
   "requirements": [
     {
-      "id": "dual_apprenticeship_school_year",
-      "institute": "base_salary",
-      "variant": "apprentice",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "FIRST-LEVEL PERIOD (All. F, p. 86): 'la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale'; the table of pp. 86-87 maps the school years of each course to the 45/55/60/70% rows. The data keys the rows by year of the contract, which differs for an apprentice hired after the first school year of the course.",
+      "id": "contractual_fund_partial",
+      "institute": "pension_fund_contribution",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = path",
+      "rule": "The Agrifondo contributo contrattuale aggiuntivo (10 EUR a month) has no rule for a month employed in part: neither the nota a verbale of art. 43 nor the ENPAIA-Agrifondo circular of 15 June 2022 (which rules the 14 payments and the part time) says whether a month of hiring or termination owes it whole or in part. Such a month pays the full amount.",
       "calculation": "ccnl/impiegati-tecnici-agricoli:coverage.notes",
-      "state": "absent",
-      "remediation": "Key the first-level rows by the course and the school year attended (Apprentice.school_year).",
+      "state": "unverified",
+      "remediation": "Source the rule of the separate agreement on the contributo contrattuale aggiuntivo ad Agrifondo for a partial month and model it, then remove this note.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "impiegati-tecnici-agricoli/dual_apprenticeship_school_year"
+          "impiegati-tecnici-agricoli/contractual_fund_partial"
         ]
       }
     },
     {
-      "id": "eban_agrifondo_missing",
+      "id": "fia_sanitario_missing",
       "institute": "bilateral_funds",
       "variant": "all",
       "discriminant": "applies_when.trigger = owed",
-      "rule": "BILATERAL FUNDS. EBAN (Ente Bilaterale Agricolo Nazionale) and Agrifondo (supplementary pension) bilateral contributions are not modelled.",
+      "rule": "FIA SANITARIO (art. 42, p. 42): every quadro and impiegato is enrolled 'salvo rinuncia scritta'; 'A decorrere dal 1° gennaio 2025 il contributo del datore di lavoro per l'iscrizione al Fondo, è di euro 520,00 annui e il dipendente contribuisce al Fondo con una quota di euro 100,00 annui', paid in two equal instalments by 10 January and 30 June, the worker's share withheld each half year. Not modelled: the worker's written waiver has no input and the half-yearly instalments no fund schedule.",
       "calculation": "ccnl/impiegati-tecnici-agricoli:coverage.notes",
       "state": "absent",
-      "remediation": "Pass the EBAN and Agrifondo contributions as bilateral fund events, or model them.",
+      "remediation": "Model the FIA Sanitario contributions (520 EUR employer and 100 EUR worker a year, two instalments) with the worker's waiver, or pass them as bilateral fund events.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "impiegati-tecnici-agricoli/eban_agrifondo_missing"
+          "impiegati-tecnici-agricoli/fia_sanitario_missing"
         ]
       }
     },
