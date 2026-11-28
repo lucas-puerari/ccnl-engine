@@ -33,6 +33,9 @@ from ccnl_engine.variable_pay.inputs import (
     TravelAllowanceEvent,
     WelfareEvent,
 )
+from ccnl_engine.working_time.availability.inputs import (
+    IntermittentAvailabilityEvent,
+)
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
     NightShiftEvent,
@@ -49,6 +52,7 @@ WorkEvent = (
     | HolidayWorkEvent
     | ShiftWorkEvent
     | StandbyEvent
+    | IntermittentAvailabilityEvent
     | AbsenceEvent
     | SickLeaveEvent
     | SicknessEpisode
@@ -81,6 +85,7 @@ WORK_EVENT_TYPES: tuple[type[WorkEvent], ...] = (
     HolidayWorkEvent,
     ShiftWorkEvent,
     StandbyEvent,
+    IntermittentAvailabilityEvent,
     AbsenceEvent,
     SickLeaveEvent,
     SicknessEpisode,

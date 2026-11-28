@@ -174,9 +174,9 @@ class FringeBenefitItem(_PayItemBase):
 
 
 class StandbyEarning(_PayItemBase):
-    """Standby pay (indennità di reperibilità) at the CCNL rates."""
+    """Standby pay at the CCNL rates, or an intermittent availability allowance."""
 
-    kind: Literal["standby_earning"] = "standby_earning"
+    kind: Literal["standby_earning", "availability_earning"] = "standby_earning"
 
 
 class TravelAllowanceItem(_PayItemBase):

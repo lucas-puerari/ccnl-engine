@@ -136,6 +136,9 @@ from ccnl_engine.withholding.assistance.inputs import (
     Form730Line,
     Form730Settlement,
 )
+from ccnl_engine.working_time.availability.inputs import (
+    IntermittentAvailabilityEvent,
+)
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -215,6 +218,7 @@ _EVENTS: dict[type, WorkEvent] = {
             excluded_comporto_days=(date(2026, 3, 4),),
         ),
         StandbyEvent(_DAY, next(iter(StandbyKind)), Decimal(2), calls=1),
+        IntermittentAvailabilityEvent(_DAY, Decimal("0.5")),
         TerminationTFREvent(_DAY, _AMOUNT, Decimal("0.23")),
         TravelAllowanceEvent(
             _DAY, 2, True, "one", daily_amount=Decimal("46.48"), tfr_base="whole"
