@@ -18,16 +18,26 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
     Returns:
         An incomplete issue naming ``roles`` when the roles are not stated
         and the level has an allowance restricted to a role in force on the
-        competence date, else ``None``.
+        competence date, else ``None``.  An allowance of the workers in
+        service on a day (``in_service_on``) does not need the roles of a
+        worker hired after it: the run leaves it out whatever the roles.
     """
     if ctx.request.roles is not None:
         return None
     competence = ctx.contract.tctx.competence
+    period = ctx.request.employment_period
+    hired_on = None if period is None else period.started_on
     gated = sorted(
         [
             a.code
             for a in ctx.contract.level.fixed_allowances
-            if a.role is not None and a.monthly.applies_on(competence)
+            if a.role is not None
+            and a.monthly.applies_on(competence)
+            and (
+                a.in_service_on is None
+                or hired_on is None
+                or hired_on <= a.in_service_on
+            )
         ]
         + [
             a.code

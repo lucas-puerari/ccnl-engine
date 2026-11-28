@@ -65,8 +65,8 @@ def _weak(result: PeriodResult) -> set[tuple[str | None, str]]:
 
 
 def test_an_assumed_ccnl_rule_blocks_the_capability_that_reads_it() -> None:
-    """Agenti immobiliari, level Q: its seniority rule is recorded assumed."""
-    result = regular_period(ccnl_id="agenti-immobiliari-fiaip", level_code="Q")
+    """Tessile PMI Uniontessile, level 3: its seniority rule is recorded assumed."""
+    result = regular_period(ccnl_id="tessile-pmi-uniontessile", level_code="3")
 
     assert ("seniority", "assumed") in _weak(result)
     assert not result.is_payable

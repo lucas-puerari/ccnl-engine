@@ -70,18 +70,41 @@ class TravelQuotas(BaseModel):
     each due on its own conditions (distance, return times).
 
     Attributes:
-        whole: Amount of a day with both meals and the overnight stay.
+        whole: Amount of a day with both meals and the overnight stay;
+            ``None`` when the CCNL sets none, and the day is its quotas.
         meal: Amount of each meal.
         overnight: Amount of the overnight stay.
+        abroad_meal: Amount of each meal abroad; ``None`` when the CCNL
+            sets none, and a trasferta abroad is not priced.
+        abroad_overnight: Amount of the overnight stay abroad, with
+            ``abroad_meal``.
+        above_hours: Hours of service away a day must exceed for any quota
+            (Autorimesse art. 22: none when the service "non superi nel
+            complesso le 6 ore continuative"); ``None`` for no threshold.
+        in_kind_bands: Spans of hours away paid in place of the quotas when
+            board and lodging are agreed in kind (Autorimesse art. 22: the
+            treatment "convenzionato alla pari con il trattamento di vitto e
+            alloggio dei viaggiatori"); empty without them.
         provenance: Source of the amounts.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    whole: TimeSeries
+    whole: TimeSeries | None = None
     meal: TimeSeries
     overnight: TimeSeries
+    abroad_meal: TimeSeries | None = None
+    abroad_overnight: TimeSeries | None = None
+    above_hours: Decimal | None = Field(default=None, ge=Decimal(0))
+    in_kind_bands: tuple[TravelAllowanceBand, ...] = ()
     provenance: RuleProvenance | None = None
+
+    @model_validator(mode="after")
+    def _abroad_pair(self) -> Self:
+        if (self.abroad_meal is None) != (self.abroad_overnight is None):
+            msg = "the quotas abroad need both the meal and the overnight stay"
+            raise ValueError(msg)
+        return self
 
 
 class TravelDailyShare(BaseModel):
@@ -115,6 +138,9 @@ class TravelDailyShare(BaseModel):
             (Occhiali art. 96: not due "nel caso che l'assenza dalla sede per
             missione non superi le 24 ore").  ``None`` pays every day whole.
         partial_rate: Share of such a day.
+        excluded: Codes of the allowances the monthly pay of ``base`` leaves
+            out (Logistica art. 79: the EDR of 2021, without effect on any
+            institute); empty for none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -131,6 +157,7 @@ class TravelDailyShare(BaseModel):
         default=None, ge=Decimal(0), le=Decimal(24)
     )
     partial_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    excluded: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def _partial_pair(self) -> Self:
@@ -170,6 +197,12 @@ class CcnlTravelAllowance(BaseModel):
         categories: The worker categories the allowance is for; the others
             are refunded their costs and paid none (Occhiali art. 96: the
             impiegati only).  Empty for every category.
+        roles: The role codes (``Employment.roles``) the allowance is for;
+            the others are refunded their costs and paid none (Autorimesse
+            art. 22: the "personale viaggiante").  Empty for every worker.
+        legacy_section: The allowance of an employer of the legacy section
+            (``EmployerProfile.legacy_section_applicable``) in place of this
+            one (Logistica art. 79); ``None`` without one.
         outside_municipality_only: Whether only a trasferta outside the
             comune of the place of work is paid the allowance (Quadri e
             impiegati agricoli art. 38: "in caso di trasferta al di fuori
@@ -195,6 +228,8 @@ class CcnlTravelAllowance(BaseModel):
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
+    roles: tuple[str, ...] = ()
+    legacy_section: CcnlTravelAllowance | None = None
     outside_municipality_only: bool = False
     provenance: RuleProvenance | None = None
 

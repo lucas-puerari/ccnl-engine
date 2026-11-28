@@ -1,8 +1,5 @@
 {
   "weak_rules": {
-    "agreement/agenti-immobiliari-fiaip.json": {
-      "seniority_increments": "assumed"
-    },
     "agreement/alimentaristi-cooperative-e016.json": {
       "additional_months[2023-12-01]": "assumed"
     },
@@ -12,9 +9,6 @@
     "agreement/attivita-minerarie-assorisorse.json": {
       "accrual_rule": "missing",
       "seniority_increments": "assumed"
-    },
-    "agreement/calzaturiero-assocalzaturifici.json": {
-      "accrual_rule": "missing"
     },
     "agreement/ceramica-industria-confindustria.json": {
       "accrual_rule": "missing",
@@ -415,9 +409,6 @@
     "agreement/autoferrotranvieri-internavigatori.json": [
       "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
     ],
-    "agreement/autorimesse-ic35.json": [
-      "autorimesse-ic35/parental_top_up_scope"
-    ],
     "agreement/autostrade-trafori.json": [
       "autostrade-trafori/sickness_pay_bands"
     ],
@@ -437,9 +428,6 @@
       "bcc-credito-cooperativo/inps_sector_rates_unsourced",
       "bcc-credito-cooperativo/movement_loyalty_award",
       "bcc-credito-cooperativo/pre_1998_cohort_scatti"
-    ],
-    "agreement/calzaturiero-assocalzaturifici.json": [
-      "calzaturiero-assocalzaturifici/objective_one_apprentice_rates"
     ],
     "agreement/ced-assoced.json": [
       "ced-assoced/conditional_allowances_title_xxiii",
@@ -628,9 +616,6 @@
       "logistica-trasporto-confetra-viaggiante/patron_permit_option",
       "logistica-trasporto-confetra-viaggiante/travelling_allowances"
     ],
-    "agreement/logistica-trasporto-confetra.json": [
-      "logistica-trasporto-confetra/level_6j_apprenticeship"
-    ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
@@ -736,9 +721,6 @@
       "sanita-privata-aiop-aris/frozen_individual_seniority",
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
-    ],
-    "agreement/scuole-materne-fism.json": [
-      "scuole-materne-fism/salario_di_anzianita"
     ],
     "agreement/scuole-private-agidae.json": [
       "scuole-private-agidae/salario_di_anzianita"

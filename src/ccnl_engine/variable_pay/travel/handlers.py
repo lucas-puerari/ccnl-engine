@@ -141,7 +141,7 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     """
     if event.daily_amount is not None:
         return event.daily_amount
-    rules = None if terms is None else terms.rules
+    rules = None if terms is None else terms.resolved(event.event_date)
     if terms is None or rules is None:
         msg = "the CCNL of the run has no travel allowance amounts: state daily_amount"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
@@ -153,7 +153,7 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
         return quota_amount(event, rules.quotas, terms.ruleset)
     if rules.daily_share is not None:
         share = rules.daily_share
-        monthly = terms.monthly(share.base)
+        monthly = terms.monthly(share.base, share.excluded)
         return _discounted_daily(event, rules, share_amount(event, share, monthly))
     hours = band_hours(event, rules)
     band = rules.band_of(hours)
@@ -206,7 +206,7 @@ def _tfr_base(event: TravelAllowanceEvent, terms: TravelTerms | None) -> str:
     """
     if event.tfr_base is not None:
         return event.tfr_base
-    rules = None if terms is None else terms.rules
+    rules = None if terms is None else terms.resolved(event.event_date)
     if rules is None or rules.tfr_base is None:
         msg = (
             "the CCNL states no TFR rule for the allowance (art. 2120 c.c. "

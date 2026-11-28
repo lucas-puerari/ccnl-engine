@@ -94,7 +94,7 @@ def transitioned_level(
         The effective level for this month's pay.
 
     Raises:
-        InvalidInputError: If an apprentice needs distinct progression rules.
+        InvalidInputError: If the hire cohort or its history is unknown.
     """
     target = level.transition_to
     if target is None:
@@ -102,10 +102,7 @@ def transitioned_level(
     if level.transition_by is not None and as_of >= level.transition_by:
         return ccnl.level_by_code(target)
     if isinstance(contract_type, Apprentice):
-        msg = "entry-level apprenticeship requires its own progression"
-        raise InvalidInputError(
-            msg, field="Employment.level_code", feature="base_salary"
-        )
+        return _apprentice_level(ccnl, level, target, contract_type)
     wait = level.transition_after_months
     if level.transition_hire_bands:
         if hired_on is None:
@@ -131,3 +128,27 @@ def transitioned_level(
         started_on, SenioritySource.EMPLOYER_RECORDS
     ).months_in_month(as_of.year, as_of.month)
     return ccnl.level_by_code(target) if elapsed >= wait else level
+
+
+def _apprentice_level(
+    ccnl: CCNL, level: Level, target: str, apprentice: Apprentice
+) -> Level:
+    """Return the target level once the months of apprenticeship are past.
+
+    Logistica art. 6: the 6J apprentices "saranno inquadrati al 6° livello
+    dopo 24 mesi", counted on ``Apprentice.months_elapsed``.
+
+    Returns:
+        The effective level for this month's pay.
+
+    Raises:
+        InvalidInputError: If the CCNL sets no promotion for apprentices.
+    """
+    wait = level.transition_apprentice_months
+    if wait is None:
+        msg = "entry-level apprenticeship requires its own progression"
+        raise InvalidInputError(
+            msg, field="Employment.level_code", feature="base_salary"
+        )
+    promoted = apprentice.months_elapsed >= wait
+    return ccnl.level_by_code(target) if promoted else level

@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
-from ccnl_engine.working_time.hourly.components import cash_pay
+from ccnl_engine.working_time.hourly.components import cash_pay, components
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 from ccnl_engine.working_time.standby.handlers import StandbyTerms
+from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -24,13 +26,18 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
     """
     ccnl = ctx.contract.ccnl
     bands = CCNLOvertimeBands.of(ccnl, ctx.contract.tctx.competence.year)
+    chain = ctx.regular_chain
+    parts = components(chain, HourlyBaseMethod.GROSS_INCL_ALLOWANCES, ())
     return TravelTerms(
         None if ccnl.work_rules is None else ccnl.work_rules.travel_allowance,
         bands.ruleset,
-        ctx.regular_chain.base,
-        cash_pay(ctx.regular_chain),
-        ctx.regular_chain.base + ctx.regular_chain.seniority,
+        chain.base,
+        sum((value for _, value in parts), Decimal(0)),
+        chain.base + chain.seniority,
         ctx.worker_category,
+        ctx.request.roles,
+        ctx.request.employer.legacy_section_applicable,
+        parts,
     )
 
 

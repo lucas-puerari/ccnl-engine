@@ -125,7 +125,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: percentage type from TABELLA A consolidated text September 2025. 75% year 1 (m1-12), 85% year 2 (m13-24), 100% from m25. Eligible levels: 1, 2, 3, 3S, 4, 4J, 5, 6 (level Q excluded). Maximum duration 36 months. Source: Art. 106 + TABELLA A consolidated text 09/2025 (contrattotrasporti.it)."
+        "text": "APPRENTICESHIP: percentage type from TABELLA A of art. 57 (consolidated text September 2025, p. 75): 75% year 1 (m1-12), 85% year 2 (m13-24), 100% from m25 for levels 1, 2, 3, 3S, 4, 4J, 5, 6; level 6J 75% and 85%, then level 6 after 24 months (art. 6). Level Q excluded (art. 57 c. 6: levels from 6° Junior to 1°). TABELLA B (profili artigiani): 90%, 95%, then 100%."
       },
       {
         "kind": "simplification",
@@ -180,7 +180,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Level 6J uses the 2018, 2019 and 2020 hire cohorts until the mandatory 1 January 2026 promotion. Pre-2018 hires and apprentices before the cutoff are refused without verified prior classification or apprentice progression. Promotions with matured seniority increments are refused unless the worker states earned increments at their original amounts; that fact preserves the unfinished biennium.",
+        "text": "Level 6J uses the 2018, 2019 and 2020 hire cohorts until the mandatory 1 January 2026 promotion. Pre-2018 non-apprentice hires are refused without verified prior classification. An apprentice at 6J is paid 75% and 85% of the 6J minimum in the first and second year (Table A, 6° Junior) and moves to level 6 after 24 months of apprenticeship (art. 6), or on 1 January 2026 if earlier; there it continues on the level 6 row of Table A by the same apprenticeship year (Table A: 'Dopo un biennio di apprendistato al 6° livello Junior il lavoratore prosegue l'apprendistato per un ulteriore anno al 6° livello'). Promotions with matured seniority increments are refused unless the worker states earned increments at their original amounts; that fact preserves the unfinished biennium.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -189,7 +189,8 @@
             "trigger": "outside_input",
             "effective_from": "2025-01-01"
           },
-          "remediation": "Implement the separate 24-month apprentice classification progression for level 6J."
+          "remediation": "Resolved: Level.transition_apprentice_months 24 promotes the 6J apprentice on Apprentice.months_elapsed; the standard track covers 6J (2026-11-28).",
+          "status": "resolved"
         }
       },
       {
@@ -205,6 +206,14 @@
           "remediation": "Resolved (2026-11-15): the supplementary hours without the earlier hours or the agreed annual hours have a missing_fact supplementary_hours_before or agreed_annual_hours (overtime_supplementary_share_unknown).",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "info",
+        "text": "NIGHT AND SHIFT WORK (art. 12 cc. 1-4, p. 38): ordinary night hours 22:00-6:00 (magazzini generali inside a port area 20:00-24:00 and 1:00-5:00) pay 25% outside shifts (night), 15% in shifts (night_shift) and 20% to the guardiano (Employment.roles guardiano) in or out of shifts, on the hourly base of art. 13 c. 8 (monthly pay over 168); the monthly pay covers the hours. Art. 9 cc. 10-13 (p. 28) set the shift breaks and the shorter night turn but no day-shift supplement. Art. 13 c. 7: the supplements do not cumulate, the higher absorbs the lower, except the guardiano, whose night overtime hours also take the 20%: the caller posts them as night work as well. Art. 62 c. 11: a worker on trasferta has no night supplement."
+      },
+      {
+        "kind": "info",
+        "text": "TRASFERTA (art. 62, pp. 86-87; art. 79, p. 96): a non-travelling worker on a mission is refunded its costs (c. 1) and paid no allowance; the staff sent beside the travelling staff on an extra-urban service (Employment.roles affiancato_viaggiante) has the bands of c. 3 for more than 6 hours away. An employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true) pays every worker on a mission 50% of the daily retribuzione di fatto (1/26) past 12 hours (art. 79); its event states the TFR rule, which art. 79 does not set."
       }
     ]
   },
@@ -603,6 +612,7 @@
       "description": "Level 6 junior — simple tasks requiring practical training",
       "transition_to": "6",
       "transition_by": "2026-01-01",
+      "transition_apprentice_months": 24,
       "base_salary": {
         "periods": [
           {
@@ -786,18 +796,18 @@
             "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
           },
           "page": "25",
-          "section": "Level 6 junior classification and transition",
-          "quote": "dopo 24 mesi per i lavoratori assunti dal 1.1.2018; dopo 18 mesi per i lavoratori assunti dal 1.1.2019; dopo 12 mesi per i lavoratori assunti dal 1.1.2020; Il presente profilo avrà termine inderogabilmente il 31 dicembre 2025; I lavoratori non apprendisti inquadrati al 6° livello junior entro il 31 dicembre 2017 passeranno al 6° livello dopo 30 mesi di permanenza."
+          "section": "Art. 6, 6° Livello Junior, declaratoria and norma transitoria",
+          "quote": "Tali lavoratori se apprendisti saranno inquadrati al 6° livello dopo 24 mesi. Il passaggio al 6° livello di tali lavoratori avverrà secondo la seguente tempistica: ● dopo 24 mesi per i lavoratori assunti dal 1.1.2018 ● dopo 18 mesi per i lavoratori assunti dal 1.1.2019 ● dopo 12 mesi per i lavoratori assunti dal 1.1.2020 Il presente profilo avrà termine inderogabilmente il 31 dicembre 2025. Il personale inquadrato al presente livello a tale data passerà al 6° livello indipendentemente dal tempo che residui al livello 6° junior. Norma transitoria I lavoratori non apprendisti inquadrati al 6° livello junior entro il 31 dicembre 2017 passeranno al 6° livello dopo 30 mesi di permanenza."
         },
-        "transformation": "Hire cohorts since 2018 wait 24, 18, or 12 months in level 6J respectively, capped at 1 January 2026. Earlier hires are refused pending verified 2017 classification history; apprentices are refused before the cutoff. Post-cutoff salary entries are never paid: level 6 is selected before the lookup.",
+        "transformation": "Hire cohorts since 2018 wait 24, 18, or 12 months in level 6J respectively, capped at 1 January 2026. Earlier non-apprentice hires are refused pending verified 2017 classification history. An apprentice moves to level 6 after 24 months of apprenticeship (transition_apprentice_months, counted on Apprentice.months_elapsed, not on the hire cohorts), or on 1 January 2026 if earlier. Post-cutoff salary entries are never paid: level 6 is selected before the lookup.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T14:03:35Z",
+          "extraction_timestamp": "2026-11-28T12:00:00Z",
           "verification_status": "verified",
-          "verified_at": "2026-11-08T14:03:35Z",
+          "verified_at": "2026-11-28T12:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "review_id": "2026-11-08-ai-level-6j-cohorts"
+          "review_id": "2026-11-28-ai-logistica-close"
         }
       },
       "transition_hire_bands": [
@@ -2967,7 +2977,8 @@
         "4",
         "4J",
         "5",
-        "6"
+        "6",
+        "6J"
       ],
       "periods": [
         {
@@ -3026,7 +3037,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "be91a988fb0e7d0483dcb24c28f707706558f4525ced22e445dad9f28c606acb",
+    "source_hash": "0694fd06397fa83760b147df0256b85e6ae8ab94245e03e0e2765d19b67c35a9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3407,6 +3418,180 @@
               "review_id": "2026-11-01-ai-hourly-base"
             }
           }
+        },
+        {
+          "code": "NOTTURNO_GUARDIANO",
+          "description": "Lavoro notturno ordinario del guardiano (art. 12 c. 4 a)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "guardiano",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "38",
+              "section": "Art. 12 cc. 1 and 4, lavoro notturno lett. a",
+              "quote": "Il lavoratore non può rifiutarsi, salvo giustificati motivi di impedimento, di compiere, nell'ambito del proprio orario normale, lavoro notturno [...] Per il lavoro notturno, il lavoro domenicale con riposo compensativo e il lavoro nelle festività nazionali e infrasettimanali, saranno corrisposte le seguenti maggiorazioni sulla retribuzione globale, determinata in base alle voci previste dagli artt. 61 e 74 del presente CCNL: – lavoro notturno (escluso il personale viaggiante) a) compiuto dal guardiano: maggiorazione 20%"
+            },
+            "transformation": "Role guardiano (Employment.roles): art. 12 c. 4 a) pays the night work of the guardiano 20% whether or not it falls in shifts, and by art. 13 c. 7 the guardiano alone cumulates it with the overtime supplement. Art. 12 c. 1 places the night work within the worker's normal hours ('nell'ambito del proprio orario normale'), which the monthly pay covers; c. 4 pays the maggiorazione on the retribuzione globale, priced at the hourly base of the CCNL (art. 13 c. 8: monthly pay over 168): the supplement only, hours_paid_apart false.",
+            "note": "Night hours are 22:00 to 6:00 (art. 12 c. 2); in the magazzini generali inside a port area 20:00 to 24:00 and 1:00 to 5:00: the caller states the night hours of the event by that window. Excluded: the personale viaggiante (logistica-trasporto-confetra-viaggiante) and, by art. 62 c. 11, the hours of a worker on trasferta.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T12:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T12:00:00Z",
+              "review_id": "2026-11-28-ai-logistica-close"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO_TURNO_GUARDIANO",
+          "description": "Lavoro notturno ordinario in turni del guardiano (art. 12 c. 4 a)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "guardiano",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "38",
+              "section": "Art. 12 cc. 1 and 4, lavoro notturno lett. a",
+              "quote": "Il lavoratore non può rifiutarsi, salvo giustificati motivi di impedimento, di compiere, nell'ambito del proprio orario normale, lavoro notturno [...] Per il lavoro notturno, il lavoro domenicale con riposo compensativo e il lavoro nelle festività nazionali e infrasettimanali, saranno corrisposte le seguenti maggiorazioni sulla retribuzione globale, determinata in base alle voci previste dagli artt. 61 e 74 del presente CCNL: – lavoro notturno (escluso il personale viaggiante) a) compiuto dal guardiano: maggiorazione 20%"
+            },
+            "transformation": "Role guardiano (Employment.roles): art. 12 c. 4 a) pays the night work of the guardiano 20% whether or not it falls in shifts, and by art. 13 c. 7 the guardiano alone cumulates it with the overtime supplement. Art. 12 c. 1 places the night work within the worker's normal hours ('nell'ambito del proprio orario normale'), which the monthly pay covers; c. 4 pays the maggiorazione on the retribuzione globale, priced at the hourly base of the CCNL (art. 13 c. 8: monthly pay over 168): the supplement only, hours_paid_apart false.",
+            "note": "Night hours are 22:00 to 6:00 (art. 12 c. 2); in the magazzini generali inside a port area 20:00 to 24:00 and 1:00 to 5:00: the caller states the night hours of the event by that window. Excluded: the personale viaggiante (logistica-trasporto-confetra-viaggiante) and, by art. 62 c. 11, the hours of a worker on trasferta.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T12:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T12:00:00Z",
+              "review_id": "2026-11-28-ai-logistica-close"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO_TURNO",
+          "description": "Lavoro notturno ordinario compreso in turni (art. 12 c. 4 b)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "38",
+              "section": "Art. 12 cc. 1 and 4, lavoro notturno lett. b",
+              "quote": "Il lavoratore non può rifiutarsi, salvo giustificati motivi di impedimento, di compiere, nell'ambito del proprio orario normale, lavoro notturno [...] Per il lavoro notturno, il lavoro domenicale con riposo compensativo e il lavoro nelle festività nazionali e infrasettimanali, saranno corrisposte le seguenti maggiorazioni sulla retribuzione globale, determinata in base alle voci previste dagli artt. 61 e 74 del presente CCNL: – lavoro notturno (escluso il personale viaggiante) [...] b) compreso in turni: maggiorazione 15%"
+            },
+            "transformation": "The night hours of a rotating shift (night_shift) of a worker who is not a guardiano: 15%. Art. 12 c. 1 places the night work within the worker's normal hours ('nell'ambito del proprio orario normale'), which the monthly pay covers; c. 4 pays the maggiorazione on the retribuzione globale, priced at the hourly base of the CCNL (art. 13 c. 8: monthly pay over 168): the supplement only, hours_paid_apart false.",
+            "note": "Night hours are 22:00 to 6:00 (art. 12 c. 2); in the magazzini generali inside a port area 20:00 to 24:00 and 1:00 to 5:00: the caller states the night hours of the event by that window. Excluded: the personale viaggiante (logistica-trasporto-confetra-viaggiante) and, by art. 62 c. 11, the hours of a worker on trasferta.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T12:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T12:00:00Z",
+              "review_id": "2026-11-28-ai-logistica-close"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO",
+          "description": "Lavoro notturno ordinario non compreso in turni (art. 12 c. 4 c)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "38",
+              "section": "Art. 12 cc. 1 and 4, lavoro notturno lett. c",
+              "quote": "Il lavoratore non può rifiutarsi, salvo giustificati motivi di impedimento, di compiere, nell'ambito del proprio orario normale, lavoro notturno [...] Per il lavoro notturno, il lavoro domenicale con riposo compensativo e il lavoro nelle festività nazionali e infrasettimanali, saranno corrisposte le seguenti maggiorazioni sulla retribuzione globale, determinata in base alle voci previste dagli artt. 61 e 74 del presente CCNL: – lavoro notturno (escluso il personale viaggiante) [...] c) non compreso in turni: maggiorazione 25%"
+            },
+            "transformation": "The night hours outside shifts (night) of a worker who is not a guardiano: 25%. Art. 12 c. 1 places the night work within the worker's normal hours ('nell'ambito del proprio orario normale'), which the monthly pay covers; c. 4 pays the maggiorazione on the retribuzione globale, priced at the hourly base of the CCNL (art. 13 c. 8: monthly pay over 168): the supplement only, hours_paid_apart false.",
+            "note": "Night hours are 22:00 to 6:00 (art. 12 c. 2); in the magazzini generali inside a port area 20:00 to 24:00 and 1:00 to 5:00: the caller states the night hours of the event by that window. Excluded: the personale viaggiante (logistica-trasporto-confetra-viaggiante) and, by art. 62 c. 11, the hours of a worker on trasferta.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T12:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T12:00:00Z",
+              "review_id": "2026-11-28-ai-logistica-close"
+            }
+          }
         }
       ],
       "supplementary_excess": {
@@ -3445,6 +3630,149 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-logistica-trasporto-confetra-supplementary-excess"
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "6",
+          "hours_until": "12",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "23.80"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "31.94"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "12",
+          "hours_until": "18",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "35.02"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "45.05"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "18",
+          "hours_until": null,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "43.16"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "62.49"
+              }
+            ]
+          }
+        }
+      ],
+      "tfr_base": "above_exempt",
+      "roles": [
+        "affiancato_viaggiante"
+      ],
+      "legacy_section": {
+        "daily_share": {
+          "rate": "0.5",
+          "base": "pay",
+          "divisor": "26",
+          "partial_from_hours": "12",
+          "partial_rate": "0.5",
+          "excluded": [
+            "EDR_2021"
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "92-96",
+            "section": "Parte speciale, Sezione seconda: preamble (p. 92), Art. 73 c. 5 and Art. 74 (p. 94), Art. 79 cc. 1-2 (p. 96)",
+            "quote": "Le disposizioni contenute nella presente sezione si applicano alle aziende che prima del 29.1.2005 applicavano il CCNL 7.7.2000 in oggetto. [...] La quota oraria di retribuzione è fissata nella misura di 1/168 mentre quella giornaliera è fissata nella misura di 1/26. [...] - retribuzione individuale: minimo tabellare, EDR, (4 novembre), aumenti periodici di anzianità e superminimi; - retribuzione di fatto: retribuzione individuale e compenso sostitutivo del premio di produzione; [...] d) una indennità pari al 50% della retribuzione di fatto giornaliera, se la missione dura oltre 12 ore e sino a 24 ore. 2. Se la missione dura più di 24 ore, detta indennità va calcolata moltiplicando il 50% della retribuzione di fatto per il numero dei giorni di missione."
+          },
+          "transformation": "For an employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true) art. 79 replaces the art. 62 trasferta: 50% of the daily retribuzione di fatto (monthly pay over 26, art. 73 c. 5) for a day of more than 12 hours away (partial_from_hours 12, partial_rate 0.5) and for each day of a mission of more than 24 hours (rate 0.5); 12 hours or fewer pay nothing. The retribuzione di fatto of art. 74 is the minimum (with the EPA, which 'avrà effetto su tutti gli istituti contrattuali e di Legge', p. 82), the seniority increments and the EDR; the EDR of 18 May 2021, which has no effect on any institute, is left out (excluded). Art. 79 states no TFR rule: the event states tfr_base. No allowance by role: art. 79 is for every 'dipendente in missione di servizio'.",
+          "note": "Not modelled: the compenso sostitutivo del premio di produzione and the superminimi of art. 74, not elements of the pay chain; the caller states daily_amount when the worker has them. The expenses refunded by art. 79 c. 1 a)-c) are not pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T12:00:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T12:00:00Z",
+            "review_id": "2026-11-28-ai-logistica-close"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "86-87",
+          "section": "Parte speciale, Sezione prima, Art. 62 cc. 1, 3, 7 and 8",
+          "quote": "Ai lavoratori in missione di servizio ed a quelli chiamati quali testi in causa civile o penale per motivi inerenti al servizio - fatta eccezione per il personale di cui al comma 3 - l'azienda corrisponderà: a) il rimborso delle spese effettive di viaggio [...] Il personale viaggiante di cui agli articoli 11 e 11 bis, in coerenza con la declaratoria del medesimo personale, nonché il personale ad esso affiancato comandato a prestare servizio extra urbano, oltre alla normale retribuzione globale giornaliera, ha diritto ad una indennità di trasferta in relazione al tempo trascorso in territorio extra urbano. [...] A decorrere dal 1.1.2025 le misure dell'indennità di trasferta sono le seguenti: 1 – per i servizi in territorio nazionale EURO dalle 6 alle 12 ore 23,80 dalle 12 alle 18 ore 35,02 dalle 18 alle 24 ore 43,16 2 – per i servizi in territorio estero dalle 6 alle 12 ore 31,94 dalle 12 alle 18 ore 45,05 dalle 18 alle 24 ore 62,49 [...] 7. Le differenze in più rispetto ai valori esenti dall’IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R., sempre che l'indennità sia erogata in modo non occasionale. 8. Il personale che compie servizi extraurbani, anche saltuariamente, non avrà diritto al trattamento di trasferta qualora la durata del servizio non superi nel complesso le sei ore continuative."
+        },
+        "transformation": "This ruleset is the non-travelling staff: on a mission (c. 1) it is refunded its costs and paid no allowance; only the staff sent beside the travelling staff on an extra-urban service (c. 3) has the allowance: role affiancato_viaggiante (Employment.roles), the others are paid none. Italy 23.80, 35.02, 43.16 and abroad 31.94, 45.05, 62.49 for more than 6 up to 12, 12 to 18 and 18 to 24 hours away; 6 hours or fewer pay nothing (c. 8: not due when the service 'non superi [...] le sei ore'). C. 7: the part above the IRPEF exemption enters the TFR base (above_exempt). An employer of the Sezione seconda pays art. 79 instead (legacy_section).",
+        "note": "Not modelled: the hours abroad and in Italy of one day cumulated (c. 5) and the sum of several short services (c. 9): the caller states the hours of the span. The night allowance of art. 16 is for the personale viaggiante only; by art. 62 c. 11 a worker on trasferta has no night maggiorazione of art. 12.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T12:00:00Z",
+          "verification_status": "verified",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T12:00:00Z",
+          "review_id": "2026-11-28-ai-logistica-close"
         }
       }
     },
@@ -4742,6 +5070,34 @@
         "independence": "separate_model",
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-logistica-close",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night and shift supplements (art. 12), the trasferta of the non-travelling staff by section (artt. 62 and 79) and the 6J apprentice (art. 6, art. 57 Table A), read in the cited file by sha256 (pdftotext -layout).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Added: night bands 25% (night), 15% (night_shift) and 20% for the role guardiano on both (art. 12 c. 4, p. 38); hours_paid_apart false, art. 12 c. 1 'nell'ambito del proprio orario normale'.",
+          "Added: travel_allowance with the art. 62 c. 3 bands for the role affiancato_viaggiante only, the first band above 6 hours (c. 8), TFR above the exemption (c. 7), and the art. 79 diaria of the Sezione seconda as legacy_section (50% of the daily retribuzione di fatto over 26, past 12 hours, without EDR_2021).",
+          "Corrected: the 6J apprentice was refused; art. 6 promotes it to level 6 after 24 months of apprenticeship (transition_apprentice_months) and Table A pays 6J 75% and 85% (standard track now covers 6J); the level_6j_apprenticeship limitation is resolved.",
+          "Corrected: the APPRENTICESHIP note cited art. 106; Table A belongs to art. 57 (p. 75)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.travel_allowance",
+          "levels[6J].transition_apprentice_months",
+          "apprenticeship[standard].destination_levels",
+          "coverage.notes"
         ]
       }
     ],

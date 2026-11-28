@@ -18,7 +18,8 @@ from the number of payroll runs already closed:
   (:attr:`ExtraMonthAccrual.day_units`): a month accruing every day
   qualifies and each other month adds its working days from Monday to
   Saturday in twenty-sixths (``working_days_26``) or its days as 365ths
-  (``days_365``) or 360ths (``days_360``) of the year; under
+  (``days_365``) or 360ths (``days_360``) of the year, or its days from
+  Monday to Friday over those of the month (``weekdays_share``); under
   ``service_days_365`` no month qualifies and every accruing day adds a
   365th of the year.
 """
@@ -27,11 +28,12 @@ from __future__ import annotations
 
 import calendar
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.models import AccrualComparison
+from ccnl_engine.extra_month.days import week_days
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -58,7 +60,6 @@ _SHORTEST_MONTH_DAYS = 28
 _WORKING_DAYS = Decimal(26)
 _MONTH_DAYS_360 = Decimal(30)
 _YEAR_DAYS = Decimal(365)
-_SUNDAY = 6
 _DEFAULT_MIN_DAYS = 15
 #: Rule identifier of the engine default threshold.
 DEFAULT_ACCRUAL_RULE_ID = "engine:default_month_accrual_rule"
@@ -192,7 +193,7 @@ class MonthAccrualRule:
         for first, last, length in _month_spans(window, ended_on):
             rule = self.at(_month_start(first))
             if rule.working_days:
-                total += rule.counts(_working_days(first, last, non_accruing_days))
+                total += rule.counts(week_days(first, last, non_accruing_days))
             else:
                 days = _accruing_days(first, last, non_accruing_days)
                 total += rule.counts(days, length)
@@ -232,8 +233,9 @@ class MonthAccrualRule:
         Returns:
             ``days x 12 / 365`` for every month under ``service_days_365``;
             for a month accruing part of its days, its working days over
-            26 (at most one), ``days x 12 / 365`` or ``days / 30`` (at
-            most one); zero otherwise.
+            26 (at most one), its days from Monday to Friday over those of
+            the month, ``days x 12 / 365`` or ``days / 30`` (at most one);
+            zero otherwise.
         """
         days = _accruing_days(first, last, excluded)
         mode = self.comparison
@@ -242,8 +244,12 @@ class MonthAccrualRule:
         if not 0 < days < length:
             return Decimal(0)
         if mode is AccrualComparison.WORKING_DAYS_26:
-            worked = _working_days(first, last, excluded)
+            worked = week_days(first, last, excluded)
             return min(Decimal(worked) / _WORKING_DAYS, Decimal(1))
+        if mode is AccrualComparison.WEEKDAYS_SHARE:
+            month = _month_start(first)
+            whole = week_days(month, month.replace(day=length), frozenset(), 5)
+            return Decimal(week_days(first, last, excluded, 5)) / whole
         if mode is AccrualComparison.DAYS_365:
             return days * Decimal(_MONTHS_PER_WINDOW) / _YEAR_DAYS
         return min(days / _MONTH_DAYS_360, Decimal(1))
@@ -298,18 +304,6 @@ def _month_days(
     """
     for first, last, length in _month_spans(window, ended_on):
         yield _accruing_days(first, last, excluded), length
-
-
-def _working_days(first: date, last: date, excluded: frozenset[date]) -> int:
-    """Return the days from Monday to Saturday from ``first`` to ``last``.
-
-    Returns:
-        The days not in ``excluded`` and not a Sunday; zero when ``last``
-        precedes ``first``.
-    """
-    span = max(0, (last - first).days + 1)
-    days = (first + timedelta(days=i) for i in range(span))
-    return sum(1 for d in days if d.weekday() != _SUNDAY and d not in excluded)
 
 
 def partial_months(

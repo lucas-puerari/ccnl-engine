@@ -34,7 +34,8 @@ def test_every_accepted_capability_is_caller_supplied_with_a_reason() -> None:
         ("studi-professionali-confprofessioni", True),
         ("metalmeccanico-federmeccanica", True),
         ("commercio-confcommercio", True),
-        ("logistica-trasporto-confetra", False),
+        ("logistica-trasporto-confetra", True),
+        ("anas", False),
     ],
 )
 def test_the_travel_allowance_is_a_gap_where_the_ccnl_holds_no_amounts(
@@ -61,8 +62,8 @@ def test_alimentari_holds_its_working_time_rules(feature: str) -> None:
     [("night_work", False), ("shift_work", False), ("holiday_work", True)],
 )
 def test_a_supplement_without_its_band_stays_a_gap(feature: str, holds: bool) -> None:
-    """Calzaturiero holds holiday bands, no ordinary night or shift band."""
-    assert accepted(feature, load_ccnl("calzaturiero-assocalzaturifici")) is holds
+    """CED holds holiday bands, no ordinary night or shift band."""
+    assert accepted(feature, load_ccnl("ced-assoced")) is holds
 
 
 @pytest.mark.parametrize("feature", ["night_work", "shift_work", "holiday_work"])

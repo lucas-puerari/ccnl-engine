@@ -102,7 +102,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown legacy section: a holiday during sickness or injury is not "
         "topped up under a rule restricted to employers carried forward "
         "from a previous CCNL, and the run has a missing_fact "
-        "legacy_section_applicable blocker",
+        "legacy_section_applicable blocker; a trasferta of a CCNL that pays "
+        "its legacy section apart (Logistica art. 79) is rejected naming it",
     ),
     "EmployerProfile.patron_saint_day": requires_fact(
         "sickness",

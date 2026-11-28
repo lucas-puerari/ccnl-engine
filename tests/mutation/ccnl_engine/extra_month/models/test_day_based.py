@@ -7,10 +7,13 @@
 - ``days_360``: CCNL Area I 21 April 2006 art. 63 c. 4, the same with a
   360th;
 - ``service_days_365``: CCNL Funzioni Locali 16 November 2022 art. 75 c. 3,
-  a 365th of the year for every day served.
+  a 365th of the year for every day served;
+- ``weekdays_share``: CCNL Calzaturiero 17 July 2024 art. 83, the tredicesima
+  "proporzionale alle ore di effettiva prestazione" of a five-day week.
 
 Hired on Tuesday 17 November 2026: 17-30 November is 14 days, 12 of them
-from Monday to Saturday (Sundays 22 and 29); December is whole.
+from Monday to Saturday (Sundays 22 and 29) and 10 from Monday to Friday,
+of the 21 from Monday to Friday of November; December is whole.
 """
 
 from __future__ import annotations
@@ -48,8 +51,9 @@ def _accrual(mode: AccrualComparison, **kwargs: object) -> ExtraMonthAccrual:
         (AccrualComparison.DAYS_365, 1, Decimal(14) * _TWELVE / 365),
         (AccrualComparison.DAYS_360, 1, Decimal(14) / 30),
         (AccrualComparison.SERVICE_DAYS_365, 0, Decimal(14 + 31) * _TWELVE / 365),
+        (AccrualComparison.WEEKDAYS_SHARE, 1, Decimal(10) / 21),
     ],
-    ids=["26ths", "365ths", "360ths", "service_365ths"],
+    ids=["26ths", "365ths", "360ths", "service_365ths", "weekdays"],
 )
 def test_partial_month_accrues_its_days(
     mode: AccrualComparison, months: int, units: Decimal
@@ -116,3 +120,15 @@ def test_stored_day_rule_takes_no_threshold() -> None:
         ExtraMonthAccrualRule(comparison=AccrualComparison.AT_LEAST, provenance=source)
     with pytest.raises(ValueError, match="min_days must be between"):
         MonthAccrualRule(min_days=None, comparison=AccrualComparison.AT_LEAST)
+
+
+def test_weekday_share_leaves_out_suspended_weekdays() -> None:
+    """Wednesday 18 and Sunday 22 November suspended: 9 of 21 weekdays accrue.
+
+    The Sunday is not a weekday, so only the Wednesday leaves the 10.
+    """
+    suspended = frozenset({date(2026, 11, 18), date(2026, 11, 22)})
+
+    accrual = _accrual(AccrualComparison.WEEKDAYS_SHARE, non_accruing_days=suspended)
+
+    assert accrual.day_units == Decimal(9) / 21
