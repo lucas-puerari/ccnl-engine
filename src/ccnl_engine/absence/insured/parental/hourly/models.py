@@ -37,6 +37,11 @@ class ParentalHourlyClause(BaseModel):
             2.2), with no half-day rule and no ban on cumulation.
         part_time_scaled: The CCNL scales ``day_hours`` by the part-time
             ratio.
+        daily_quota_hours: The hours of leave are deducted at the CCNL daily
+            quota over the average daily hours, not at the hourly base
+            (Autorimesse art. 79 b: "gli importi orari del trattamento
+            economico si determinano dividendo la retribuzione giornaliera
+            per la durata dell'orario giornaliero").
         effective_from: First day the CCNL rule applies, ``None`` for every
             day of the CCNL; before it the general criterion applies.
         provenance: The CCNL clause, or the law and the CCNL text searched
@@ -48,6 +53,7 @@ class ParentalHourlyClause(BaseModel):
     day_hours: Decimal | None = Field(default=None, gt=0)
     part_time_scaled: bool = False
     regulated: bool = False
+    daily_quota_hours: bool = False
     effective_from: date | None = None
     provenance: RuleProvenance
 

@@ -10,6 +10,7 @@ from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
     from ccnl_engine.working_time.travel.models import (
         CcnlTravelAllowance,
@@ -36,25 +37,73 @@ def quota_amount(
     """Return the daily amount of a CCNL that pays by meals and lodging.
 
     Returns:
-        The whole trasferta for two meals and the overnight stay, else each
-        meal and the overnight stay at their quotas.
+        Zero for a day not past ``above_hours``; the band of the hours away
+        when board and lodging are agreed in kind and the CCNL has bands
+        for it; else the whole trasferta for two meals and the overnight
+        stay in Italy, or each meal and the overnight stay at their quotas.
 
     Raises:
-        MissingRuleError: When the event does not state its meals and
-            overnight stay, or is abroad, for which the CCNL sets no amount.
+        MissingRuleError: When the event does not state a fact the amount
+            depends on, or is abroad, for which the CCNL sets no amount.
     """
+    if quotas.above_hours is not None:
+        _require(event, "hours_away", "the hours of service away")
+        if (event.hours_away or _ZERO) <= quotas.above_hours:
+            return _ZERO
+    if quotas.in_kind_bands:
+        _require(event, "board_in_kind", "whether board and lodging are in kind")
+        if event.board_in_kind:
+            return _in_kind_amount(event, quotas, ruleset)
     if event.meals is None or event.overnight is None:
         msg = "the CCNL pays the trasferta by meals and lodging: state them"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
-    if event.abroad:
-        msg = "the CCNL sets no quotas for a trasferta abroad: state daily_amount"
-        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    meal, overnight = _quota_series(event, quotas)
     day = event.event_date
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
-        if event.meals == 2 and event.overnight:
-            return quotas.whole.value_at(day)
-        overnight = quotas.overnight.value_at(day) if event.overnight else _ZERO
-        return quotas.meal.value_at(day) * event.meals + overnight
+        whole = None if event.abroad else quotas.whole
+        if whole is not None and event.meals == 2 and event.overnight:
+            return whole.value_at(day)
+        night = overnight.value_at(day) if event.overnight else _ZERO
+        return meal.value_at(day) * event.meals + night
+
+
+def _quota_series(
+    event: TravelAllowanceEvent, quotas: TravelQuotas
+) -> tuple[TimeSeries, TimeSeries]:
+    """Return the meal and overnight quotas of the place of the trasferta.
+
+    Returns:
+        Those abroad for a trasferta abroad, else those in Italy.
+
+    Raises:
+        MissingRuleError: When the trasferta is abroad and the CCNL sets no
+            quotas for it.
+    """
+    if not event.abroad:
+        return quotas.meal, quotas.overnight
+    if quotas.abroad_meal is None or quotas.abroad_overnight is None:
+        msg = "the CCNL sets no quotas for a trasferta abroad: state daily_amount"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    return quotas.abroad_meal, quotas.abroad_overnight
+
+
+def _in_kind_amount(
+    event: TravelAllowanceEvent, quotas: TravelQuotas, ruleset: str
+) -> Decimal:
+    """Return the band of the hours away paid with board and lodging in kind.
+
+    Returns:
+        The amount of the span of ``hours_away``, in Italy or abroad; zero
+        below the first span.
+    """
+    _require(event, "hours_away", "the hours away of each day")
+    hours = event.hours_away or _ZERO
+    band = next((b for b in quotas.in_kind_bands if b.holds(hours)), None)
+    if band is None:
+        return _ZERO
+    series = band.abroad if event.abroad else band.italy
+    with rule_scope(ruleset=ruleset, feature=_FEATURE):
+        return series.value_at(event.event_date)
 
 
 def share_amount(
@@ -158,12 +207,15 @@ def band_hours(event: TravelAllowanceEvent, rules: CcnlTravelAllowance) -> Decim
 
     Returns:
         The mission hours of a CCNL with mission-duration bands, else the
-        hours away of the day.
+        hours away of the day; zero when unstated for a single band that
+        pays any hours.
 
     Raises:
         MissingRuleError: When the event does not state them.
     """
     hours = event.mission_hours if rules.mission_duration else event.hours_away
+    if hours is None and rules.any_hours:
+        return _ZERO
     if hours is None:
         msg = (
             "the CCNL requires the total mission duration in mission_hours"

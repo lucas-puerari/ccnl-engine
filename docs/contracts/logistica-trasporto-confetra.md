@@ -38,8 +38,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
 7 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 71 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 75 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -103,6 +103,7 @@ stabilita dalla tabella A) riportata nel presente articolo che fissa durate diff
 inquadramento, definendo altresì per ciascuno di essi il trattamento retributivo da calcolarsi in percentuale sul
 minimo contrattuale.
            9.       In deroga a quanto previsto dal |
+| 2026-11-28 | claude-opus-5-5 (ai) | Night and shift supplements (art. 12), the trasferta of the non-travelling staff by section (artt. 62 and 79) and the 6J apprentice (art. 6, art. 57 Table A), read in the cited file by sha256 (pdftotext -layout). | corrected | Added: night bands 25% (night), 15% (night_shift) and 20% for the role guardiano on both (art. 12 c. 4, p. 38); hours_paid_apart false, art. 12 c. 1 'nell'ambito del proprio orario normale'.<br>Added: travel_allowance with the art. 62 c. 3 bands for the role affiancato_viaggiante only, the first band above 6 hours (c. 8), TFR above the exemption (c. 7), and the art. 79 diaria of the Sezione seconda as legacy_section (50% of the daily retribuzione di fatto over 26, past 12 hours, without EDR_2021).<br>Corrected: the 6J apprentice was refused; art. 6 promotes it to level 6 after 24 months of apprenticeship (transition_apprentice_months) and Table A pays 6J 75% and 85% (standard track now covers 6J); the level_6j_apprenticeship limitation is resolved.<br>Corrected: the APPRENTICESHIP note cited art. 106; Table A belongs to art. 57 (p. 75). |
 
 ## Salary table
 
@@ -142,7 +143,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **standard** (type: `percentage`)  
-Destination levels: `1`, `2`, `3`, `3S`, `4`, `4J`, `5`, `6`  
+Destination levels: `1`, `2`, `3`, `3S`, `4`, `4J`, `5`, `6`, `6J`  
 percentage: 1.00
 
 **profili_artigiani** (type: `percentage`)  
@@ -188,12 +189,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the employer states its INPS sector (EmployerProfile.inps_sector, industria or terziario by the CSC of its ATECO in the INPS manual); without it the run has a missing_fact inps_sector blocker. Tested in tests/integration/ccnl_engine/api/test_engine_modes.py.
 
-!!! warning "logistica-trasporto-confetra/level_6j_apprenticeship · base_salary · impact yes · open"
-    Level 6J uses the 2018, 2019 and 2020 hire cohorts until the mandatory 1 January 2026 promotion. Pre-2018 hires and apprentices before the cutoff are refused without verified prior classification or apprentice progression. Promotions with matured seniority increments are refused unless the worker states earned increments at their original amounts; that fact preserves the unfinished biennium.
+!!! note "logistica-trasporto-confetra/level_6j_apprenticeship · base_salary · impact yes · resolved"
+    Level 6J uses the 2018, 2019 and 2020 hire cohorts until the mandatory 1 January 2026 promotion. Pre-2018 non-apprentice hires are refused without verified prior classification. An apprentice at 6J is paid 75% and 85% of the 6J minimum in the first and second year (Table A, 6° Junior) and moves to level 6 after 24 months of apprenticeship (art. 6), or on 1 January 2026 if earlier; there it continues on the level 6 row of Table A by the same apprenticeship year (Table A: 'Dopo un biennio di apprendistato al 6° livello Junior il lavoratore prosegue l'apprendistato per un ulteriore anno al 6° livello'). Promotions with matured seniority increments are refused unless the worker states earned increments at their original amounts; that fact preserves the unfinished biennium.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Implement the separate 24-month apprentice classification progression for level 6J.
+    **Remediation:** Resolved: Level.transition_apprentice_months 24 promotes the 6J apprentice on Apprentice.months_elapsed; the standard track covers 6J (2026-11-28).
 
 !!! note "logistica-trasporto-confetra/part_time_supplementary_rate · overtime · impact yes · resolved"
     PART-TIME SUPPLEMENTARY HOURS: Art. 56 pays 18% of the global hourly pay on supplementary hours up to 30% of agreed annual hours, and 40% on the excess. The rate past the yearly share is paid when the event states the supplementary hours worked earlier in the year and the agreed annual hours (OvertimeEvent.supplementary_hours_before, agreed_annual_hours); without them the base rate is paid and the run carries this limitation. Saturday work has separate Art. 13 rates.
@@ -383,9 +384,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INPS: meta.inps_sectors lists industria (contribution/2026/industria.json) and terziario (contribution/2026/terziario.json); EmployerProfile.inps_sector chooses, and without it the run reads the industria with a missing_fact inps_sector blocker (see the INPS SECTOR OF THE EMPLOYER note) (review of 2026-10-30)
     
-    APPRENTICESHIP: percentage type from TABELLA A consolidated text September 2025. 75% year 1 (m1-12), 85% year 2 (m13-24), 100% from m25. Eligible levels: 1, 2, 3, 3S, 4, 4J, 5, 6 (level Q excluded). Maximum duration 36 months. Source: Art. 106 + TABELLA A consolidated text 09/2025 (contrattotrasporti.it).
+    APPRENTICESHIP: percentage type from TABELLA A of art. 57 (consolidated text September 2025, p. 75): 75% year 1 (m1-12), 85% year 2 (m13-24), 100% from m25 for levels 1, 2, 3, 3S, 4, 4J, 5, 6; level 6J 75% and 85%, then level 6 after 24 months (art. 6). Level Q excluded (art. 57 c. 6: levels from 6° Junior to 1°). TABELLA B (profili artigiani): 90%, 95%, then 100%.
     
     APPRENTICESHIP TABELLA B (testo unico p. 75): the profili artigiani and equivalent profiles (addetti al magazzinaggio, alla manutenzione veicoli, alla movimentazione) are paid 90% in the first year, 95% in the second and 100% after, not the 75 and 85% of Tabella A. The profile, not the level, selects the table: track 'profili_artigiani' beside 'standard'; set Apprentice.track.
+    
+    NIGHT AND SHIFT WORK (art. 12 cc. 1-4, p. 38): ordinary night hours 22:00-6:00 (magazzini generali inside a port area 20:00-24:00 and 1:00-5:00) pay 25% outside shifts (night), 15% in shifts (night_shift) and 20% to the guardiano (Employment.roles guardiano) in or out of shifts, on the hourly base of art. 13 c. 8 (monthly pay over 168); the monthly pay covers the hours. Art. 9 cc. 10-13 (p. 28) set the shift breaks and the shorter night turn but no day-shift supplement. Art. 13 c. 7: the supplements do not cumulate, the higher absorbs the lower, except the guardiano, whose night overtime hours also take the 20%: the caller posts them as night work as well. Art. 62 c. 11: a worker on trasferta has no night supplement.
+    
+    TRASFERTA (art. 62, pp. 86-87; art. 79, p. 96): a non-travelling worker on a mission is refunded its costs (c. 1) and paid no allowance; the staff sent beside the travelling staff on an extra-urban service (Employment.roles affiancato_viaggiante) has the bands of c. 3 for more than 6 hours away. An employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true) pays every worker on a mission 50% of the daily retribuzione di fatto (1/26) past 12 hours (art. 79); its event states the TFR rule, which art. 79 does not set.
     
     INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of May 2021 (ATECO 2007, PDF pp. 199-206) gives CSC 11501 (industria, trasporti) to 49.41.00 trasporto di merci su strada and 49.42.00 traslochi, 11505 (industria) to 52.24 movimento merci and 52.21.90, 11506 to 52.21.40 interporti, 11507 to 53.20.00 corrieri, and 70401 (terziario, intermediari) to 52.10.10 magazzini di custodia e deposito, 52.29.10 spedizionieri, 52.29.21 intermediari dei trasporti and 52.29.22 servizi logistici. The employers of this CCNL are therefore in the industria or in the terziario: meta.inps_sectors lists both and EmployerProfile.inps_sector chooses; without it the run reads the industria and has a missing_fact inps_sector blocker. INPS circ. 71/2025 moved the classification to ATECO 2025 from 1 April 2025 and announced a new edition of the manual, not found in this review: the CSC above are those of the 2021 edition.
     

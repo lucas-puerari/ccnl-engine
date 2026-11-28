@@ -52,7 +52,7 @@ def test_less_than_half_a_covered_month_is_no_month() -> None:
     events, met = una_tantum_events(
         _request(date(2025, 4, 20)), _FIAIP, RunKind.REGULAR
     )
-    assert (events, met) == ((), True)
+    assert (events, met) == ((), _FIAIP.parameters.una_tantum)
 
 
 def test_fifteen_days_of_a_month_make_a_month() -> None:
@@ -258,7 +258,10 @@ def test_an_employment_ended_before_the_signing_is_owed_nothing() -> None:
             "employment_period": EmploymentPeriod(date(2023, 1, 1), date(2025, 4, 30)),
         }),
     )
-    assert una_tantum_events(request, _ANAV, RunKind.REGULAR) == ((), True)
+    assert una_tantum_events(request, _ANAV, RunKind.REGULAR) == (
+        (),
+        _ANAV.parameters.una_tantum,
+    )
 
 
 def test_a_fixed_term_ended_within_the_period_counts_its_months() -> None:

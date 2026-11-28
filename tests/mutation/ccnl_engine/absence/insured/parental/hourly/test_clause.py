@@ -47,7 +47,7 @@ if TYPE_CHECKING:
 
 _RECORD = RuleProvenance(status=ProvenanceStatus.MISSING)
 _COMMERCIO = ("commercio-confcommercio", "4")
-_UNRECORDED = ("vigilanza-privata-assiv", "4")
+_UNRECORDED = ("chimica-affini-pmi-unionchimica", "D")
 
 
 @pytest.mark.parametrize(

@@ -210,6 +210,10 @@ class TravelAllowanceEvent:
         mission_days: Calendar days of the whole mission, read by a CCNL that
             pays only a mission of several days (AGIDAE Scuola art. 36 c. 2),
             which rejects ``None``.
+        board_in_kind: Whether board and lodging are agreed in kind, at par
+            with those of the travellers, read by a CCNL that then pays
+            bands of hours away in place of its quotas (Autorimesse art.
+            22); ``None`` when not stated, which such a CCNL rejects.
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -234,6 +238,7 @@ class TravelAllowanceEvent:
     overnight: bool | None = None
     agreed_at_hiring: bool | None = None
     mission_days: int | None = None
+    board_in_kind: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -247,21 +252,15 @@ class TravelAllowanceEvent:
             positive=True,
             optional=True,
         )
-        require_decimal(
-            self.hours_away,
-            f"{name}.hours_away",
-            feature=feature,
-            minimum=_ZERO,
-            maximum=Decimal(24),
-            optional=True,
-        )
-        require_decimal(
-            self.mission_hours,
-            f"{name}.mission_hours",
-            feature=feature,
-            minimum=_ZERO,
-            optional=True,
-        )
+        for hours, most in (("hours_away", Decimal(24)), ("mission_hours", None)):
+            require_decimal(
+                getattr(self, hours),
+                f"{name}.{hours}",
+                feature=feature,
+                minimum=_ZERO,
+                maximum=most,
+                optional=True,
+            )
         for count, low, high in (("meals", 0, 2), ("mission_days", 1, None)):
             require_int(
                 getattr(self, count),
@@ -271,7 +270,7 @@ class TravelAllowanceEvent:
                 maximum=high,
                 optional=True,
             )
-        for fact in ("overnight", "agreed_at_hiring"):
+        for fact in ("overnight", "agreed_at_hiring", "board_in_kind"):
             if getattr(self, fact) is not None:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)
         for flag in (

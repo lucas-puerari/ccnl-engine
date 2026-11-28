@@ -1,0 +1,110 @@
+"""Hand oracle: the Logistica 6J apprentice and its promotion to level 6.
+
+Testo unico of 25 September 2025, art. 6: the 6J workers "se apprendisti
+saranno inquadrati al 6° livello dopo 24 mesi"; the level ends on
+31 December 2025.  Art. 57 Table A: 6° Junior 75% and 85%; "Dopo un biennio
+di apprendistato al 6° livello Junior il lavoratore prosegue l'apprendistato
+per un ulteriore anno al 6° livello" (6°: 75%, 85%, 100%).  The EDR of 2021
+is not scaled (6J 7.58, 6 8.26).
+
+- June 2025, month 5: 1,464.53 x 75% = 1,098.3975 = 1,098.40;
+- June 2025, month 15: 1,464.53 x 85% = 1,244.8505 = 1,244.85;
+- November 2025, month 25: level 6, 100% of 1,615.71;
+- January 2026, month 5: level 6 by the cutoff, 1,648.74 x 75% =
+  1,236.555 = 1,236.56, + 8.26 = 1,244.82 gross.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.element.services import _resolve_chain
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fact.services import level_start_issue
+from ccnl_engine.employment.inputs import Apprentice
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
+
+
+@pytest.mark.parametrize(
+    ("month", "months", "base", "pct", "edr"),
+    [
+        (date(2025, 6, 1), 5, "1098.40", "0.75", "7.58"),
+        (date(2025, 6, 1), 15, "1244.85", "0.85", "7.58"),
+        (date(2025, 6, 1), 23, "1244.85", "0.85", "7.58"),
+        (date(2025, 11, 1), 24, "1615.71", "1.00", "8.26"),
+        (date(2025, 11, 1), 25, "1615.71", "1.00", "8.26"),
+    ],
+    ids=["year-1", "year-2", "month-23", "month-24", "month-25"],
+)
+def test_the_apprentice_moves_to_level_six_after_24_months(
+    month: date, months: int, base: str, pct: str, edr: str
+) -> None:
+    """75% and 85% of the 6J minimum, then level 6 at 100% from month 24."""
+    ccnl = load_ccnl("logistica-trasporto-confetra")
+    chain, scaling = _resolve_chain(
+        ccnl,
+        ccnl.level_by_code("6J"),
+        Apprentice(months_elapsed=months, track="standard"),
+        month,
+        seniority_months=None,
+        roles=frozenset(),
+        worker_category=WorkerCategory.OPERAIO,
+    )
+    assert chain.base == Decimal(base)
+    assert scaling is not None
+    assert scaling.percentage == Decimal(pct)
+    assert [(a.code, v) for a, v in chain.allowances] == [("EDR_2021", Decimal(edr))]
+
+
+def test_the_cutoff_keeps_the_apprenticeship_year() -> None:
+    """January 2026, month 5: 1,648.74 x 75% = 1,236.56 + 8.26 = 1,244.82."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(year=2026, month=1),
+            payment_date=date(2026, 1, 25),
+            employment=Employment(
+                ccnl_id="logistica-trasporto-confetra",
+                level_code="6J",
+                contract_type=Apprentice(months_elapsed=5, track="standard"),
+                category=WorkerCategory.OPERAIO,
+            ),
+            employer=EmployerProfile(headcount=Headcount(50)),
+            facts=PeriodFacts(regione="IT-25", comune_belfiore="F205"),
+        )
+    )
+    assert result.period_gross == Decimal("1244.82")
+
+
+def test_the_apprentice_needs_no_level_start() -> None:
+    """Its months of apprenticeship time the promotion, not the level start."""
+    ccnl = load_ccnl("logistica-trasporto-confetra")
+    context = cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(
+                level=ccnl.level_by_code("6J"),
+                tctx=SimpleNamespace(competence=date(2025, 6, 1)),
+            ),
+            request=SimpleNamespace(
+                level_started_on=None, contract_type=Apprentice(months_elapsed=5)
+            ),
+        ),
+    )
+    assert level_start_issue(context) is None

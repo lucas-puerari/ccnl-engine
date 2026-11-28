@@ -99,7 +99,7 @@ class TestLoadLogisticaTrasportoConfetra:
         assert si.maximum_count == 5
 
     def test_logistica_trasporto_confetra_apprenticeship_all_levels(self) -> None:
-        """Tabella A covers levels 1-6, 3S, 4J at 75/85/100%; Tabella B beside it."""
+        """Tabella A: levels 1-6, 3S, 4J, 6J at 75/85/100%; Tabella B beside it."""
         ccnl = load_ccnl("logistica-trasporto-confetra")
         names = [t.name for t in ccnl.apprenticeship]
         assert names == ["standard", "profili_artigiani"]
@@ -114,6 +114,7 @@ class TestLoadLogisticaTrasportoConfetra:
             "4J",
             "5",
             "6",
+            "6J",
         }
         pcts = [p.percentage for p in track.periods]  # type: ignore[union-attr]
         assert pcts[0] == Decimal("0.75")

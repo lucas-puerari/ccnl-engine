@@ -186,7 +186,9 @@ def test_engine_limitation_rulesets_are_derived_from_data(
         c.meta.ccnl_id for c in ccnls if _has_level_seniority_for_apprentices(c)
     }
     assert rulesets[UNA_TANTUM] == {
-        c.meta.ccnl_id for c in ccnls if c.parameters.una_tantum
+        c.meta.ccnl_id
+        for c in ccnls
+        if any(una.readings is None for una in c.parameters.una_tantum)
     }
 
 

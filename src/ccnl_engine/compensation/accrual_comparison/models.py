@@ -34,6 +34,12 @@ class AccrualComparison(StrEnum):
             saranno cumulate [...] un rateo mensile per ogni trenta giorni
             di calendario, nonché per la eventuale frazione residua pari o
             superiore a quindici giorni").
+        WEEKDAYS_SHARE: A whole month accrues a rateo; a month served in
+            part the share of its days from Monday to Friday that accrue,
+            the hours of a week spread evenly on five days (CCNL Calzaturiero
+            17 July 2024 art. 83: "La tredicesima mensilità matura in misura
+            proporzionale alle ore di effettiva prestazione", the week "nei
+            primi 5 giorni" of art. 29).
     """
 
     AT_LEAST = "at_least"
@@ -43,6 +49,7 @@ class AccrualComparison(StrEnum):
     DAYS_360 = "days_360"
     SERVICE_DAYS_365 = "service_days_365"
     CUMULATED_FRACTIONS = "cumulated_fractions"
+    WEEKDAYS_SHARE = "weekdays_share"
 
     @property
     def by_days(self) -> bool:
