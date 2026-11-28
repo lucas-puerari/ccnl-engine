@@ -95,7 +95,7 @@ def test_bundled_missing_notes_and_limitations() -> None:
     ("ccnl_id", "features"),
     [
         ("impianti-sportivi-sport", ("sickness",)),
-        ("impianti-sportivi-sport", ("overtime",)),
+        ("chimica-farmaceutica-federchimica", ("overtime",)),
         (
             "pulizia-artigianato-confartigianato",
             ("holiday_work", "night_work"),
