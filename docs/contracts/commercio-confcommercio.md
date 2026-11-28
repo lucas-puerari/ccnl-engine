@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | gpt-6-sol (ai) | Art. 149 (printed p. 147, PDF p. 149) of the Testo Unico 2019: the weekly threshold of the 20% overtime band, by a separate model session. | corrected | Confirmed: '15% [...] dalla 41a alla 48a ora settimanale; 20% [...] eccedenti la 48a ora settimanale'. OvertimeEvent.weekly_hours_before counts all the hours worked in the week, so the 20% band starts at 48, not at 8, which paid hours 41-48 at 20% when the caller stated the hours already worked. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Travel allowance of Art. 179 cc. 2-5, quote located in the cited file by sha256 and read against the model. | corrected | The diaria is a share (twice) of the daily retribuzione di fatto, a third less without overnight stay, 10% less for long missions or habitual travel. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Shift work of the Testo Unico 2019: every mention of turni read in the text (artt. 12, 146, 151). | corrected | No national shift supplement: art. 12 leaves shifts to the company agreement; night hours in shifts take the ordinary night 15% of art. 151. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 2 holiday clauses that name the festività without a closed list. |
 
 ## Salary table
 

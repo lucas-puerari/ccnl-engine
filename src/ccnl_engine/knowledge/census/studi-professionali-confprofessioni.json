@@ -17,22 +17,6 @@
           "studi-professionali-confprofessioni/intermittent_availability"
         ]
       }
-    },
-    {
-      "id": "maternity_holiday_scope",
-      "institute": "maternity_leave",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "A holiday on a Sunday (paid by its own quota) and 4 October (a holiday from 2026, which the text, signed before, does not list) are not topped up.",
-      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
-      "state": "absent",
-      "remediation": "Resolve the Sunday and 4 October scope against the applicable law.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/maternity_holiday_scope"
-        ]
-      }
     }
   ]
 }

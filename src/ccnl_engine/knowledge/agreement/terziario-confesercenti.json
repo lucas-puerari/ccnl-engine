@@ -4719,7 +4719,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "d9c891b32db3cb72112f4a788de63a0d1e5d378c283261a530e7242f80ce2215",
+    "source_hash": "0c6963c431f6c366f820fdfc46bad8380d4f74d6ee33ee78ba554241ec52efe4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5743,7 +5743,7 @@
             "section": "Art. 191 - Festività nel periodo di malattia o infortunio",
             "quote": "Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto ad un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 208."
           },
-          "transformation": "On a national holiday (not a Sunday) falling in a sickness within the comporto, the integration target of the day is 100% of the daily pay, the INPS share of the day netted (sickness_rules.holiday). The injury holiday target nets the INAIL indemnity and ordinary daily integration. The national calendar adds 4 October from 2026 (L. 151/2025), which this text, signed before, does not list: excluded (excluded_days 10-04). The stated local patron saint day is covered on weekdays.",
+          "transformation": "On a national holiday (not a Sunday) falling in a sickness within the comporto, the integration target of the day is 100% of the daily pay, the INPS share of the day netted (sickness_rules.holiday). The injury holiday target nets the INAIL indemnity and ordinary daily integration.151/2025), which this text, signed before, does not list: excluded (excluded_days 10-04). The stated local patron saint day is covered on weekdays. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -5754,9 +5754,6 @@
             "review_id": "2026-11-08-ai-terziario-confesercenti-patron-holiday"
           }
         },
-        "excluded_days": [
-          "10-04"
-        ],
         "includes_patron_saint": true
       }
     },
@@ -6177,7 +6174,7 @@
               "section": "Art. 191 - Festività nel periodo di malattia o infortunio",
               "quote": "Ai sensi della Legge 31 marzo 1954, n. 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto ad un’indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di fatto di cui all’art. 208."
             },
-            "transformation": "On a covered national weekday holiday during a work injury, employer integration reaches 100% of the daily pay after subtracting INAIL indemnity and the ordinary CCNL integration already due on that day; the clause also covers sickness. The stated local patron saint day is covered on weekdays.",
+            "transformation": "On a covered national weekday holiday during a work injury, employer integration reaches 100% of the daily pay after subtracting INAIL indemnity and the ordinary CCNL integration already due on that day; the clause also covers sickness. The stated local patron saint day is covered on weekdays. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -6188,9 +6185,6 @@
               "verified_by": "claude-opus-5-5"
             }
           },
-          "excluded_days": [
-            "10-04"
-          ],
           "includes_patron_saint": true
         },
         "carenza_rate": "0.60",
@@ -6801,6 +6795,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-october-fourth",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2025/10/10/236/sg/pdf",
+            "sha256": "8a28793ab75e1c7aa626cb0e1240fc91bf87c78821c7b7d6c41d3f6661ec28b59a335b9"
+          }
+        ],
+        "findings": [
+          "4 October covered from 2026 by 2 holiday clauses that name the festività without a closed list."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules"
         ]
       }
     ],

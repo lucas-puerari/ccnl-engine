@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-28 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Artt. 221, 266-269 of the stesura of 9 March 2022. | corrected | The file had no fund: added EBCE, EASI with their elements in place and the Il Mio Domani pension fund. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 4 holiday clauses that name the festività without a closed list. |
 
 ## Salary table
 
@@ -139,11 +140,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Verify the H601 sub-sector INPS rate against the annual INPS circular.
 
 !!! warning "ced-assoced/maternity_holiday_scope · maternity_leave · impact yes · open"
-    Art. 157 (p. 102) covers holidays during compulsory and optional absence. A Sunday holiday is paid by its own quota rather than topped up; 4 October, introduced after this text, remains excluded. Optional leave without an INPS indemnity is not topped up.
+    Art. 157 (p. 102) covers holidays during compulsory and optional absence. A Sunday holiday is paid by its own quota rather than topped up; 4 October is covered from 2026 as a holiday by law (decision of 2026-11-17). Optional leave without an INPS indemnity is not topped up.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Resolve the Sunday holiday's separate quota and whether 4 October and unindemnified optional leave qualify.
+    **Remediation:** Resolve the Sunday holiday's separate quota and whether unindemnified optional leave qualifies.
 
 !!! warning "ced-assoced/injury_rate_text_conflict · workplace_injury · impact yes · open"
     Art. 147 prints 75% (cento per cento) for ordinary injury integration after the waiting period. The numerical 75% is encoded; the contradictory words could indicate a 100% intended rate. Confirm with the signatories before using this target as definitive.

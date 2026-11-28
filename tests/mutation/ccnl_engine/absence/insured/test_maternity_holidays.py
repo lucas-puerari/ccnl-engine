@@ -147,8 +147,8 @@ def test_no_paternity_top_up_outside_the_leave_days() -> None:
     assert result.integration == Decimal(0)
 
 
-def _ced_holiday() -> MaternityHoliday:
-    rules = load_ccnl("ced-assoced").work_rules
+def _closed_list_holiday() -> MaternityHoliday:
+    rules = load_ccnl("metalmeccanico-federmeccanica").work_rules
     assert rules is not None
     assert rules.insured_absence is not None
     assert rules.insured_absence.maternity is not None
@@ -158,9 +158,54 @@ def _ced_holiday() -> MaternityHoliday:
 
 
 def test_the_holidays_of_the_clause_leave_out_the_excluded_codes() -> None:
-    """4 October 2027 is a Monday: in the calendar, not in CED (10-04 excluded)."""
-    ced = _ced_holiday()
-    every = ced.model_copy(update={"excluded_days": ()})
+    """4 October 2027 is a Monday: in the calendar, not in a closed list.
+
+    Federmeccanica tops up "le festività di cui ai punti b) e c)", which do
+    not list it (10-04 excluded).
+    """
+    closed = _closed_list_holiday()
+    every = closed.model_copy(update={"excluded_days": ()})
     october = (date(2027, 10, 1), date(2027, 10, 31))
     assert every.holidays(*october) == frozenset({date(2027, 10, 4)})
-    assert ced.holidays(*october) == frozenset()
+    assert closed.holidays(*october) == frozenset()
+
+
+def _october(ccnl_id: str) -> InsuredPay:
+    rules = load_ccnl(ccnl_id).work_rules
+    assert rules is not None
+    assert rules.insured_absence is not None
+    maternity = rules.insured_absence.maternity
+    assert maternity is not None
+    first, last = date(2026, 10, 1), date(2026, 10, 31)
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(3000), Decimal(0), ()),
+        DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+        0,
+        Decimal(0),
+    )
+    return maternity_pay(
+        first,
+        last,
+        first,
+        pay,
+        load_insured_absence_rates().maternity,
+        maternity,
+        Decimal(100),
+        load_national_holidays().between(first, last),
+    )
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "extra"),
+    [("studi-professionali-confprofessioni", "35.38"), ("ced-assoced", "0")],
+)
+def test_a_sunday_holiday_is_topped_up_only_where_the_clause_says_so(
+    ccnl_id: str, extra: str
+) -> None:
+    """4 October 2026, a holiday by law, falls on a Sunday.
+
+    Studi art. 110 c. 8 tops up "le festività", Sundays too: one daily quota
+    3000/26 = 115.38, less the INPS 80 = 35.38.  CED pays the Sunday by its
+    own quota: nothing.
+    """
+    assert _october(ccnl_id).integration == Decimal(extra)

@@ -216,6 +216,7 @@ def maternity_pay(
             integration,
             covered,
             end,
+            sundays=rules.holiday.includes_sundays,
         )
     return InsuredPay(units, deduction, indemnity, days, integration)
 
