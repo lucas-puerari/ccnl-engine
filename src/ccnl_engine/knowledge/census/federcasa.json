@@ -17,22 +17,6 @@
           "federcasa/ivc_renewal_gap"
         ]
       }
-    },
-    {
-      "id": "terziario_rates_proxy",
-      "institute": "inps_employer",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "tax_sector=terziario: Federcasa entities (ex-IACP/ATER/ATC) left the public-sector comparto (Art. 1.2 CCNL Federcasa). Actual INPS classification not publicly documented; terziario is the best available proxy (commercial/housing entities without industria-style CIG). Same approach as other para-public entities in the engine.",
-      "calculation": "ccnl/federcasa:coverage.notes",
-      "state": "unverified",
-      "remediation": "Source the INPS classification of the Federcasa entities and its rates.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "federcasa/terziario_rates_proxy"
-        ]
-      }
     }
   ]
 }

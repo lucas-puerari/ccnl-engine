@@ -106,7 +106,15 @@
           "applies_when": {
             "trigger": "run"
           },
-          "remediation": "Source the INPS classification of the Federcasa entities and its rates."
+          "remediation": "Find the INPS classification (CSC, CA codes) of the Federcasa entities and its rates, then resolve this limitation.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c",
+              "title": "CCNL 2022-2024 (scanned): art. 1 cc. 1-2 (scope, ex IACP), the pension articles name INPS or INPS ex-INPDAP as alternatives and leave the rates to law; no INPS classification. Also read: the CNEL T611 archive and the FP CGIL pages on the 2025-2027 renewal (13 November 2026)."
+            }
+          ]
         }
       },
       {
@@ -248,7 +256,8 @@
         ],
         "findings": [
           "Art. 44 (PDF pp. 41-42, scanned): night and holiday work are priced only as overtime (c. 5); the shifts and their allowances are left to the company (c. 12).",
-          "Art. 77 c. 1 (PDF p. 68): travel costs refunded or compensated as the company agreement sets."
+          "Art. 77 c. 1 (PDF p. 68): travel costs refunded or compensated as the company agreement sets.",
+          "INPS classification: the CCNL states none and the research of 13 November 2026 found no public source; terziario_rates_proxy declared an unsourced residual."
         ],
         "independence": "separate_model",
         "checked": [
@@ -1320,7 +1329,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e2cca2aa652e1b3ae339b2b8b690179c8047a15bbdac471e9bc92719f968fa5e",
+    "source_hash": "9157ea0fe4d75e800dc9ebdbc94ff4d75a6c3eb7a01e91c495763348cb15d1e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
