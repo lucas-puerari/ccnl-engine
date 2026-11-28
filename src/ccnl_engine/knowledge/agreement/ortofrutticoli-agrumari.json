@@ -500,6 +500,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-travel-batch",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta clause of the research proposal, its quote found in the cited file by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "Applied the trasferta rule."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -2861,7 +2882,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "1921cd85a5251b837a17420c5ae64d66c84616c5ec9103ed0d83ed5fe728a08a",
+    "source_hash": "0e30e32434b62cb13e0da5b08616d0fb92b3a1aed699c5996075d86e1aa8a1e9",
     "source_type": "contracting_party"
   },
   "work_rules": {
@@ -3743,6 +3764,42 @@
           "quote": "Ciascun genitore ha diritto di assentarsi dal lavoro, nei primi dodici anni di età del bambino ed i relativi congedi parentali non possono complessivamente superare i dieci mesi, elevabili a undici nel caso il padre lavoratore eserciti il diritto di astenersi dal lavoro per un periodo continuativo o frazionato non inferiore a tre mesi."
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies."
+      }
+    },
+    "travel_allowance": {
+      "habitual_discount": "0.10",
+      "long_mission_discount": "0.10",
+      "daily_share": {
+        "rate": "2",
+        "base": "pay",
+        "divisor": "26",
+        "no_overnight_discount": "0.3333333333"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-210360",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          },
+          "page": "65",
+          "section": "Art. 88, Missioni, commi 1-5",
+          "quote": "L’azienda ha la facoltà di inviare il personale in missione temporanea fuori della propria residenza. In tal caso al suddetto personale compete: 1) il rimborso delle spese effettive di viaggio; 2) il rimborso delle spese effettive per il trasporto del bagaglio; 3) il rimborso delle spese postali, telegrafiche ed altre, sostenute in esecuzione del mandato nell’interesse dell’azienda; 4) una diaria non inferiore al doppio della retribuzione giornaliera complessiva di fatto; qualora non vi sia pernottamento fuori sede la diaria sarà ridotta di un terzo. Per le missioni di durata superiore al mese sarà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali. In sostituzione delle diarie di cui al n. 4) del secondo comma, nonché della diaria di cui al terzo comma del presente articolo, il datore di lavoro ha facoltà di corrispondere il rimborso a piè di lista delle spese di vitto ed alloggio, con trattamento uniforme per tutto il personale. Per brevi trasferte in località vicine sarà rimborsata la spesa effettiva del viaggio e quella di soggiorno."
+        },
+        "transformation": "Twice the daily pay of fact (monthly over 26); a third less without the night away; 10% less past a month or for habitual travel. The employer may refund meals and lodging instead: the caller then states daily_amount. It states no TFR rule: the event states it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-ortofrutticoli-agrumari-time-supplements"
+        }
       }
     }
   }

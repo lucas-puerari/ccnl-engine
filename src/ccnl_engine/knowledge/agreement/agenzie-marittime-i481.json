@@ -279,6 +279,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-travel-batch",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta clause of the research proposal, its quote found in the cited file by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+          }
+        ],
+        "findings": [
+          "Applied the trasferta rule."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -1403,7 +1424,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
     "verification_status": "unverified",
-    "source_hash": "2664e94ce36b32d74d9a3519d01b32abf08de8b47bc86f5469e179b2f728c4ed",
+    "source_hash": "407203806087775bc83e778f58813d5a168af62aa18813b4834a04c9253a33cb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1923,6 +1944,58 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 a12435142586780e48cb55396bfc7a5f8884b41ff0c3c60bea913cd9e5574ed9)."
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "12",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "22.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "22.00"
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ps-www-filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+            "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+          },
+          "page": "39",
+          "section": "Art. 38, comma 1, lettere a-d",
+          "quote": "Al personale in missione per servizio, l'azienda corrisponderà: a) il rimborso delle spese effettive di viaggio, corrispondenti ai normali mezzi di trasporto; b) il rimborso delle spese di vitto e alloggio - nei limiti della normalità - quando la durata del servizio obblighi il personale ad incontrare tali spese; c) il rimborso delle altre eventuali spese vive, necessarie per l'espletamento della missione. Al personale chiamato quale teste in causa civile o penale per motivi inerenti il servizio, oltre alla retribuzione, saranno rimborsate le eventuali spese sostenute per viaggi, vitto e alloggio; d) una diaria, in aggiunta al trattamento di cui sopra, di euro 22 giornaliere nei casi in cui la missione comporti una permanenza fuori dalla sede di lavoro superiore a 12 ore."
+        },
+        "transformation": "EUR 22 a day when the mission keeps the worker away more than 12 hours, on top of the refund of travel, meals and lodging; the clause makes no difference abroad. It states no TFR rule: the event states it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-agenzie-marittime-i481-time-supplements"
+        }
       }
     }
   }

@@ -65,7 +65,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenti-immobiliari-fiaip",
       "ruleset_version": "2026.2",
-      "source_hash": "383bf8444615135a66a1bc56801f40b4f0a60738f8e2d8a45e9e1f0e17b923a3",
+      "source_hash": "66d3b9ac1af2fc53faa757f55e645466b504b65ea48ad8170c99b69839b2666b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenti-immobiliari-fiaip.json.gz"
@@ -82,7 +82,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenzie-marittime-i481",
       "ruleset_version": "2026.2",
-      "source_hash": "2664e94ce36b32d74d9a3519d01b32abf08de8b47bc86f5469e179b2f728c4ed",
+      "source_hash": "407203806087775bc83e778f58813d5a168af62aa18813b4834a04c9253a33cb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-marittime-i481.json.gz"
@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "73496e280376244a92fb8e29b226b60b38aa3390ba5bb96005f6810883750dc0",
+      "source_hash": "e1d1cdb968f65dfd867a02e6b9fba1df15d7f6e45bcd9108589077344f9c197d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"
@@ -1649,7 +1649,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "610727dc01a5326a4e6092833040fbc1bf3239f6c296a2b0e8b72ba5a33e909b",
+      "source_hash": "8c80bd077e91d18786c794de64203a62c60ef88b27d18029f3c498d7a3cef9dd",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -1666,7 +1666,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/ortofrutticoli-agrumari",
       "ruleset_version": "2024.1",
-      "source_hash": "1921cd85a5251b837a17420c5ae64d66c84616c5ec9103ed0d83ed5fe728a08a",
+      "source_hash": "0e30e32434b62cb13e0da5b08616d0fb92b3a1aed699c5996075d86e1aa8a1e9",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ortofrutticoli-agrumari.json.gz"
