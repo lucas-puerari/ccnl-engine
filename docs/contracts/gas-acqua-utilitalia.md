@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 50 verified / 19 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 51 verified / 19 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
        prevista dal CCNL per il livello di inquadramento ass |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:holiday].<br>Left out: bands[0:day_shift]: the bundle already has a day_shift band; bands[1:night_shift]: the bundle already has a night_shift band; bands[3:night_holiday_shift]: the bundle already has a night_holiday_shift band; travel: kind delegated applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The trasferta clause of the research proposal, its quote found in the cited file by sha256. | corrected | Applied the trasferta rule. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Ordinary night work of the staff not on shifts (art. 26 c. 4). | corrected | Art. 26 c. 4 (PDF pp. 102-103): 25% on the hourly quota of the individual monthly pay for the ordinary night hours, 22 to 6, of the staff not on shifts; the renewal of 8 May 2025 marks art. 26 'invariato'.<br>Not changed here: the holiday band of 31% is the shift compensation of art. 25; the staff not on shifts has 35% on holiday (art. 26, lavoro festivo c. 1), and the bands carry no shift column for holiday work. |
 
 ## Salary table
 
