@@ -114,7 +114,20 @@
               "apprentice"
             ]
           },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note."
+          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf",
+              "sha256": "371f86a796d33168137e99730c70c9df1c580d789695644fad8cef6eda69d8fd",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
+              "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db",
+              "title": "PDF p. 28 (stampata p. 24), d.lgs. 81/2015, art. 42, comma 5 e lett. b. Nessun importo di scatto è previsto in questa disposizione."
+            }
+          ]
         }
       },
       {
@@ -358,6 +371,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-fiori-recisi-ancef-apprentice-seniority",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether apprentices accrue seniority increments.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf",
+            "sha256": "371f86a796d33168137e99730c70c9df1c580d789695644fad8cef6eda69d8fd"
+          }
+        ],
+        "findings": [
+          "The signed texts read are silent on the seniority of apprentices and the law sets no amount: apprentice_seniority declared an unsourced residual (SILENT criterion)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
         ]
       },
       {
@@ -1857,7 +1891,7 @@
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
     "verification_status": "unverified",
-    "source_hash": "7925a1877952840ca4b836f34987525312c915f2b4cb61dbf140a7493adeb648",
+    "source_hash": "a01f8e05c6275547b1e894cfb84c56509df9d78e2686ecc4a01409cad386dff2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

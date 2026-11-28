@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Apprentice pay (Art. 92, apprendistato professionalizzante, PDF p. 125): the elements the percentage applies to, read in the cited file by sha256. | corrected | apprenticeship_pct_relevant CASH_HANDLING = true: Art. 50: 8% dello stipendio minimo e dell’ex contingenza; il sottoinquadramento riduce lo stipendio minimo usato per calcolare l’indennità.<br>Clause: L’inquadramento e il trattamento economico dei lavoratori in apprendistato pro-
 fessionalizzante è quello di un livello inferiore a quello della categoria per la quale
 è finalizzato il relativo contratto. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Whether apprentices accrue seniority increments. | confirmed | The signed texts read are silent on the seniority of apprentices and the law sets no amount: apprentice_seniority declared an unsourced residual (SILENT criterion). |
 
 ## Salary table
 
@@ -115,7 +116,7 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "edilizia-ance-impiegati/apprentice_seniority · seniority · impact unknown · open"
+!!! warning "edilizia-ance-impiegati/apprentice_seniority · seniority · impact unknown · unsourced"
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
 
     **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.

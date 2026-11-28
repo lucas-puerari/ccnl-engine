@@ -423,9 +423,6 @@
     "agreement/cemento-calce-gesso-industria.json": [
       "cemento-calce-gesso-industria/apprentice_seniority"
     ],
-    "agreement/ceramica-industria-confindustria.json": [
-      "ceramica-industria-confindustria/apprentice_seniority"
-    ],
     "agreement/ceramica-sanitaria-stoviglieria-confindustria.json": [
       "ceramica-sanitaria-stoviglieria-confindustria/apprentice_seniority"
     ],
@@ -481,7 +478,6 @@
       "dmo-federdistribuzione/sickness_net_basis"
     ],
     "agreement/edilizia-ance-impiegati.json": [
-      "edilizia-ance-impiegati/apprentice_seniority",
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",
       "edilizia-ance-impiegati/loyalty_premium",
       "edilizia-ance-impiegati/november_4_holiday",
@@ -539,9 +535,6 @@
     ],
     "agreement/federcasa.json": [
       "federcasa/ivc_renewal_gap"
-    ],
-    "agreement/fiori-recisi-ancef.json": [
-      "fiori-recisi-ancef/apprentice_seniority"
     ],
     "agreement/formazione-professionale.json": [
       "formazione-professionale/dual_apprenticeship_entry_floor"
@@ -679,11 +672,9 @@
       "pulizia-artigianato-confartigianato/special_collection_allowance"
     ],
     "agreement/radiotelevisive-radiofonico.json": [
-      "radiotelevisive-radiofonico/apprentice_seniority",
       "radiotelevisive-radiofonico/inps_rates_reused_unverified"
     ],
     "agreement/radiotelevisive-televisivo.json": [
-      "radiotelevisive-televisivo/apprentice_seniority",
       "radiotelevisive-televisivo/inps_rates_reused_unverified"
     ],
     "agreement/rsa-aiop.json": [

@@ -101,7 +101,40 @@
               "apprentice"
             ]
           },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note."
+          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
+              "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+              "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://ance.it/wp-content/uploads/allegati/tabelle_retributive_apprendistato__IMPIEGATI.pdf",
+              "sha256": "1f1509086f8f43ded6b9e26052f44a16ce3b897621bcfc57efc938ffbc4be8c8",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
+              "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db",
+              "title": "PDF p. 28 (stampata p. 24), d.lgs. 81/2015, art. 42, comma 5 e lett. b. Nessun importo di scatto è previsto in questa disposizione."
+            }
+          ]
         }
       },
       {
@@ -2777,7 +2810,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "16bdfb28722197de690a53240ed6e3ca5e1bc49a5ad9a86208bf480732d818da",
+    "source_hash": "c41843af4b5b537d94f2045db05f8a77993e41ed2ab20621c82798acbde82e1d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3717,6 +3750,43 @@
         "independence": "separate_model",
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-edilizia-ance-impiegati-apprentice-seniority",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether apprentices accrue seniority increments.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
+            "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/tabelle_retributive_apprendistato__IMPIEGATI.pdf",
+            "sha256": "1f1509086f8f43ded6b9e26052f44a16ce3b897621bcfc57efc938ffbc4be8c8"
+          }
+        ],
+        "findings": [
+          "The signed texts read are silent on the seniority of apprentices and the law sets no amount: apprentice_seniority declared an unsourced residual (SILENT criterion)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
         ]
       }
     ],
