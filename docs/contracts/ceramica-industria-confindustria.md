@@ -61,6 +61,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the source text. | corrected | Added the comporto window of the CCNL. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256, read from the OCR of the page where the PDF is scanned. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The holidays falling on a Sunday and the ex festività of 4 November. | corrected | PDF p. 53 (scanned, OCR): a holiday of letters b) and c) on a Sunday is paid a day of retribuzione di fatto; 4 November is paid 8/173 with the August pay.<br>The patron saint and the turnisti of the semicontinuous night shift (rest days in place of the pay) are not modelled. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Whether apprentices accrue seniority increments. | confirmed | The signed texts read are silent on the seniority of apprentices and the law sets no amount: apprentice_seniority declared an unsourced residual (SILENT criterion). |
 
 ## Salary table
 
@@ -118,7 +119,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved as a duplicate of ceramica-industria-confindustria/apprentice_seniority, which stays open (review of 2026-10-30): both track the missing parameters.seniority_increments.apprentice_amount, which makes seniority_first_cadence pay apprentices no increment.
 
-!!! warning "ceramica-industria-confindustria/apprentice_seniority · seniority · impact unknown · open"
+!!! warning "ceramica-industria-confindustria/apprentice_seniority · seniority · impact unknown · unsourced"
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
 
     **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
