@@ -232,6 +232,28 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-federcasa-capability-basis",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night, holiday and shift work and the travel allowance: whether the national CCNL pays them.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+          }
+        ],
+        "findings": [
+          "Art. 44 (PDF pp. 41-42, scanned): night and holiday work are priced only as overtime (c. 5); the shifts and their allowances are left to the company (c. 12).",
+          "Art. 77 c. 1 (PDF p. 68): travel costs refunded or compensated as the company agreement sets."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -1298,7 +1320,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "dbb6e9e9ca251a3b70264f8ddfdbc384e927a628d11b8c97e569dfce8c7ff9bd",
+    "source_hash": "e2cca2aa652e1b3ae339b2b8b690179c8047a15bbdac471e9bc92719f968fa5e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1626,8 +1648,8 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "https-cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
-              "title": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "document_id": "cislfp-ccnl-federcasa-2022-2024",
+              "title": "CCNL Federcasa 2022-2024 (CISL FP, scansione)",
               "kind": "associazione",
               "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
               "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
@@ -1636,16 +1658,103 @@
             "section": "Art. 44 c. 12",
             "quote": "12. Le Parti concordano che la disciplina della turnazione e delle corrispondenti indennità dovrà essere definitiva a livello aziendale in sede di contrattazione di 2° livello stante la peculiarità dell'istituto contrattuale e le differenti esigenze operative delle Aziende, in stretta correlazione con le esigenze di servizio."
           },
-          "transformation": "shift_work: delegated to second level.",
+          "transformation": "Scanned PDF: quote from the OCR of the page. shift_work: the shifts and their allowances are left to the company agreement.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
+            "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-28T00:00:00Z",
-            "effective_from": "2026-01-01",
+            "effective_from": "2022-01-01",
             "verified_by": "claude-opus-5-5",
             "verified_at": "2026-11-28T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-28-ai-federcasa-time-supplements"
+            "review_id": "2026-11-28-ai-federcasa-capability-basis"
+          }
+        }
+      },
+      "night_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cislfp-ccnl-federcasa-2022-2024",
+              "title": "CCNL Federcasa 2022-2024 (CISL FP, scansione)",
+              "kind": "associazione",
+              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+            },
+            "page": "41",
+            "section": "Art. 44 cc. 2 and 5",
+            "quote": "5. Il lavoro straordinario è compensato con la corresponsione dello stipendio orario, maggiorato delle seguenti percentuali:"
+          },
+          "transformation": "Scanned PDF: quote from the OCR of the page. night_work: art. 44 defines night work (c. 2: 22 to 6) and prices only overtime at night (c. 5: 30%, 50% on a holiday); no premium for ordinary night hours, and the shifts are left to the company (c. 12).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-federcasa-capability-basis"
+          }
+        }
+      },
+      "holiday_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cislfp-ccnl-federcasa-2022-2024",
+              "title": "CCNL Federcasa 2022-2024 (CISL FP, scansione)",
+              "kind": "associazione",
+              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+            },
+            "page": "41",
+            "section": "Art. 44 cc. 3 and 5",
+            "quote": "5. Il lavoro straordinario è compensato con la corresponsione dello stipendio orario, maggiorato delle seguenti percentuali:"
+          },
+          "transformation": "Scanned PDF: quote from the OCR of the page. holiday_work: art. 44 prices only overtime on a holiday (c. 5: 30%); no premium for ordinary hours on a holiday.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-federcasa-capability-basis"
+          }
+        }
+      },
+      "travel_allowance": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cislfp-ccnl-federcasa-2022-2024",
+              "title": "CCNL Federcasa 2022-2024 (CISL FP, scansione)",
+              "kind": "associazione",
+              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+            },
+            "page": "68",
+            "section": "Art. 77 c. 1",
+            "quote": "1. Quando un lavoratore, per motivi di servizio, debba sostenere spese di viaggio, di vitto o di pernottamento, queste vengono rimborsate o compensate, secondo le modalità e nei limiti che saranno definiti in sede di contrattazione aziendale."
+          },
+          "transformation": "Scanned PDF: quote from the OCR of the page. travel_allowance: the refund or compensation of the travel costs is set by the company agreement; the caller states it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-federcasa-capability-basis"
           }
         }
       }

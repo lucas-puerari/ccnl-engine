@@ -63,6 +63,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, none.shift_work.<br>Left out: travel: kind delegated applied by hand; none.night_work: skipped; none.ordinary_holiday_and_sunday_work: skipped. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Night, holiday and shift work and the travel allowance: whether the national CCNL pays them. | corrected | Art. 44 (PDF pp. 41-42, scanned): night and holiday work are priced only as overtime (c. 5); the shifts and their allowances are left to the company (c. 12).<br>Art. 77 c. 1 (PDF p. 68): travel costs refunded or compensated as the company agreement sets. |
 
 ## Salary table
 
