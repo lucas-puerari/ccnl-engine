@@ -115,6 +115,9 @@ class TravelDailyShare(BaseModel):
             (Occhiali art. 96: not due "nel caso che l'assenza dalla sede per
             missione non superi le 24 ore").  ``None`` pays every day whole.
         partial_rate: Share of such a day.
+        excluded: Codes of the allowances the monthly pay of ``base`` leaves
+            out (Logistica art. 79: the EDR of 2021, without effect on any
+            institute); empty for none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -131,6 +134,7 @@ class TravelDailyShare(BaseModel):
         default=None, ge=Decimal(0), le=Decimal(24)
     )
     partial_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    excluded: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def _partial_pair(self) -> Self:
@@ -170,6 +174,13 @@ class CcnlTravelAllowance(BaseModel):
         categories: The worker categories the allowance is for; the others
             are refunded their costs and paid none (Occhiali art. 96: the
             impiegati only).  Empty for every category.
+        role: The role (``Employment.roles``) the allowance is for; the
+            others are refunded their costs and paid none (Logistica art. 62
+            c. 3: the staff sent beside the travelling staff).  ``None`` for
+            every worker.
+        legacy_section: The allowance of an employer of the legacy section
+            (``EmployerProfile.legacy_section_applicable``) in place of this
+            one (Logistica art. 79); ``None`` without one.
         provenance: Source and status of the amounts.
     """
 
@@ -190,6 +201,8 @@ class CcnlTravelAllowance(BaseModel):
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
+    role: str | None = None
+    legacy_section: CcnlTravelAllowance | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

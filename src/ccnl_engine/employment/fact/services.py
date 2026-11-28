@@ -31,6 +31,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
 from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issue
+from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.event.facade import AbsenceEvent
 
 if TYPE_CHECKING:
@@ -70,6 +71,8 @@ def level_start_issue(ctx: RunContext) -> CalculationIssue | None:
     """
     level = ctx.contract.level
     cutoff = level.transition_by
+    if isinstance(ctx.request.contract_type, Apprentice):
+        return None  # Its months of apprenticeship time the promotion.
     if (
         (level.transition_after_months is None and not level.transition_hire_bands)
         or ctx.request.level_started_on is not None

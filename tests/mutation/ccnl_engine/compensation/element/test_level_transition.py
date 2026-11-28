@@ -75,7 +75,9 @@ def test_twelve_month_promotion_and_missing_start() -> None:
                     level=ccnl.level_by_code(level),
                     tctx=SimpleNamespace(competence=month),
                 ),
-                request=SimpleNamespace(level_started_on=None),
+                request=SimpleNamespace(
+                    level_started_on=None, contract_type=Permanent()
+                ),
             ),
         )
 
@@ -107,9 +109,11 @@ def test_period_uses_promoted_level_without_entry_date() -> None:
 
 
 def test_unsupported_apprentice_and_cutoff() -> None:
-    """The 2025 apprentice cannot receive 1464.53 without the 24-month rule."""
+    """Without its own promotion an apprentice is refused until the cutoff."""
     ccnl = load_ccnl("logistica-trasporto-confetra")
-    junior = ccnl.level_by_code("6J")
+    junior = ccnl.level_by_code("6J").model_copy(
+        update={"transition_apprentice_months": None}
+    )
     apprentice = Apprentice(months_elapsed=6)
     with pytest.raises(InvalidInputError, match="apprenticeship"):
         transitioned_level(ccnl, junior, apprentice, date(2025, 11, 1), None)
@@ -322,6 +326,14 @@ def test_transition_without_months_and_invalid_targets() -> None:
     )
     for changes, message in (
         ({"transition_to": None}, "without a target"),
+        (
+            {
+                "transition_to": None,
+                "transition_by": None,
+                "transition_hire_bands": (),
+            },
+            "without a target",
+        ),
         ({"transition_to": "unknown"}, "invalid transition target"),
         ({"transition_to": "6J"}, "invalid transition target"),
     ):
