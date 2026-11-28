@@ -314,8 +314,7 @@
         "forze-polizia-ordinamento-civile",
         "legno-lapidei-artigianato-confartigianato",
         "organizzazioni-allevatori-aia",
-        "tabacco-apti",
-        "tessile-moda-artigianato-confartigianato"
+        "tabacco-apti"
       ],
       "applies_when": {
         "trigger": "path"
