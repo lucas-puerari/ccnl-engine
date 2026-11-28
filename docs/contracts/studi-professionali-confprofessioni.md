@@ -30,8 +30,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, maternity_leave |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | maternity_leave |
 
 4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-02-16 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -91,6 +91,7 @@ Derived from the capability registry. The scenario features and the ones outside
 tualizzata rispetto ai parametri retributivi previsti al Titolo XXVIII, art. 140, così
 come indicata nell’allegato B del presente CCNL, tenuto conto del monte ore
 formativo e dell’anzianità di servizio. |
+| 2026-11-28 | claude-opus-5-5 (ai) | Art. 58 of the text of 10 April 2026 (PDF p. 81) by sha256, against D.Lgs. 81/2015 art. 16. | corrected | Modelled the availability allowance of the lavoro intermittente: 30% of the normale retribuzione and the ratei. |
 
 ## Salary table
 
@@ -152,12 +153,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: day-exact 365-day lookback (window_days), read on 2026-11-10.
 
-!!! warning "studi-professionali-confprofessioni/intermittent_availability · base_salary · impact yes · open"
+!!! note "studi-professionali-confprofessioni/intermittent_availability · base_salary · impact yes · resolved"
     Art. 58: the indennità di disponibilità of the lavoro intermittente, 30%.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the availability allowance.
+    **Remediation:** Resolved on 2026-11-28: work_rules.intermittent_availability, paid by IntermittentAvailabilityEvent.
 
 !!! note "studi-professionali-confprofessioni/rol_not_accrued · leave · impact yes · resolved"
     LEAVE, ROL (Art. 91 cc.2-3, p. 47): 40 hours a year on a five-day week, 66 on a six-day week. The file accrues the 40 hours of the five-day week and the 66 of the six-day week when Employment.full_time_week_days is 6. The hires within the 2024-2027 term accrue 50% from the twelfth month, 75% from the twenty-fourth to the thirty-sixth, 100% after; the clause states no share before the twelfth month, read as nothing, as Commercio's 'decorsi due anni' (steps 0, 11, 23, 36 completed months). The contratto di reimpiego (c.4, the entry pay of art. 56: Permanent.entry_pay) accrues 50% from the sixth month, 75% from the twelfth to the eighteenth, 100% after (permit entry_ramp).

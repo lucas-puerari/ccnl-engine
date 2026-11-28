@@ -34,6 +34,7 @@ if TYPE_CHECKING:
     from ccnl_engine.termination.notice.services import NoticeTerms
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
     from ccnl_engine.working_time.standby.handlers import StandbyTerms
 
 
@@ -83,7 +84,8 @@ class _EventHandlerCtx:
     without the caller's value are derived from; ``sickness`` the rules
     and the episodes a sickness episode is paid with, updated after each;
     ``travel_allowance`` the exempt caps a travel allowance is assessed with;
-    ``standby`` the CCNL standby rates and the worker's level; ``leave``
+    ``standby`` the CCNL standby rates and the worker's level;
+    ``availability`` the intermittent availability rule and pay; ``leave``
     the CCNL leave rules a leave taken is decided with; ``notice`` the
     CCNL notice the indemnity of a termination is computed with.
     """
@@ -107,6 +109,7 @@ class _EventHandlerCtx:
     insured: InsuredTerms | None = None
     travel_allowance: TravelAllowanceRules | None = None
     standby: StandbyTerms | None = None
+    availability: AvailabilityTerms | None = None
     ccnl_travel: TravelTerms | None = None
     leave: LeaveTerms | None = None
     notice: NoticeTerms | None = None

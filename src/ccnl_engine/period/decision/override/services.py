@@ -40,6 +40,7 @@ from ccnl_engine.event.facade import (
     FlexibilityWeekEvent,
     HolidayWorkEvent,
     HourlyParentalLeaveEvent,
+    IntermittentAvailabilityEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
     MealIndennityEvent,
@@ -191,6 +192,7 @@ def _amount(event: WorkEvent) -> Decimal | None:
         (
             SicknessEpisode,
             StandbyEvent,
+            IntermittentAvailabilityEvent,
             LeaveTakenEvent,
             FlexibilityWeekEvent,
             MaternityLeaveEvent,
