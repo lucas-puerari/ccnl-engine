@@ -1991,7 +1991,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "0915b1b4ccb28d2716cd8b834022cf6b2d209657f07c648678668da7c483a1c8",
+    "source_hash": "777edb8c74e0cdc3b3391c3cc8a95c0eb17e31d9373d7d008b0e2ad12b6c00ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2777,7 +2777,7 @@
     },
     "capability_basis": {
       "travel_allowance": {
-        "kind": "expenses_only",
+        "kind": "none_in_ccnl",
         "provenance": {
           "status": "verified",
           "location": {
