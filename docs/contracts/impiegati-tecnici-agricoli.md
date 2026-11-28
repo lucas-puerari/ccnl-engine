@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256, read from the OCR of the page where the PDF is scanned. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Trasferta (art. 38), Agrifondo (art. 43), the contributo di assistenza contrattuale funding EBAN (artt. 7, 67) and the first-level apprenticeship table (All. F) against the signed text; quotes checked on the text layer of each page and on the page images of the table. | corrected | Art. 38 pays 15 EUR a day of trasferta outside the comune, 25 EUR abroad: work_rules.travel_allowance, none within the comune.<br>Art. 43: Agrifondo 1.2% employer and 1.2% worker of the retribuzione imponibile, read on the TFR base the Agrifondo scheda states; the 10 EUR contributo aggiuntivo runs to 31/12/2027 on 14 payments, part time in proportion (ENPAIA-Agrifondo circular). A partial month has no rule: contractual_fund_partial.<br>Artt. 7 and 67: EBAN is funded by a share of the contributo di assistenza contrattuale, 1.72 EUR a month for 12 months, half each (ENPAIA manual, October 2025).<br>All. F point 4: the first level is paid by course and school year, five tracks replace the one keyed by year of the contract.<br>Art. 35 makes the extra months 'frazionabili in dodicesimi' with no rule for a fraction of a month: parameters.accrual_rule stays unsourced. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The FIA health fund and the Agrifondo additional contribution of a month in part. | corrected | Art. 42 (FLAI copy, PDF p. 36): FIA employer 520 / worker 100 euro a year from 2025 (470 / 100 until 2024): modelled as a health fund; the written waiver stays the open limitation.<br>Nota a verbale art. 43: the 10 euro Agrifondo additional contribution of a month in part is not ruled (separate agreement of 16 March 2022 not found): declared an unsourced residual. |
 
 ## Salary table
 
@@ -117,7 +118,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the first-level tracks are keyed by the course and the school year attended (Apprentice.school_year), read on 2026-11-28.
 
-!!! warning "impiegati-tecnici-agricoli/contractual_fund_partial · pension_fund_contribution · impact unknown · open"
+!!! warning "impiegati-tecnici-agricoli/contractual_fund_partial · pension_fund_contribution · impact unknown · unsourced"
     The Agrifondo contributo contrattuale aggiuntivo (10 EUR a month) has no rule for a month employed in part: neither the nota a verbale of art. 43 nor the ENPAIA-Agrifondo circular of 15 June 2022 (which rules the 14 payments and the part time) says whether a month of hiring or termination owes it whole or in part. Such a month pays the full amount.
 
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
@@ -125,11 +126,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Source the rule of the separate agreement on the contributo contrattuale aggiuntivo ad Agrifondo for a partial month and model it, then remove this note.
 
 !!! warning "impiegati-tecnici-agricoli/fia_sanitario_missing · bilateral_funds · impact yes · open"
-    FIA SANITARIO (art. 42, p. 42): every quadro and impiegato is enrolled 'salvo rinuncia scritta'; 'A decorrere dal 1° gennaio 2025 il contributo del datore di lavoro per l'iscrizione al Fondo, è di euro 520,00 annui e il dipendente contribuisce al Fondo con una quota di euro 100,00 annui', paid in two equal instalments by 10 January and 30 June, the worker's share withheld each half year. Not modelled: the worker's written waiver has no input and the half-yearly instalments no fund schedule.
+    FIA SANITARIO (art. 42): the fund is modelled (health fund fia_sanitario: employer 520.00, worker 100.00 a year from 2025, a twelfth a month). Not modelled: the worker's written waiver ('salvo rinuncia scritta'), which has no input, and the two half-yearly instalments (10 January, 30 June), charged here as twelfths.
 
     **Applies when:** `bilateral_funds` applies.
 
-    **Remediation:** Model the FIA Sanitario contributions (520 EUR employer and 100 EUR worker a year, two instalments) with the worker's waiver, or pass them as bilateral fund events.
+    **Remediation:** Add an input for the written waiver of the FIA (an opt-out of a health fund), then resolve this limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
