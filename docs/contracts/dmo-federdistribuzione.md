@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-09-29 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-28 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -81,6 +81,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Weekly threshold of the overtime band beyond the 48th hour. | corrected | OvertimeEvent.weekly_hours_before counts all the hours worked in the week: the 20% band 'eccedenti la 48a ora settimanale' starts at 48, not at 8 (which paid the 41st-48th hours at 20% instead of 15% when the caller stated the hours before). |
 | 2026-11-15 | claude-opus-5-5 (ai) | Travel allowance of Art. 162 cc. 2-5, quote located in the cited file by sha256 and read against the model. | corrected | The diaria is a share (twice) of the daily retribuzione di fatto, a third less without overnight stay, 10% less for long missions or habitual travel. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Shift work: artt. 12, 115 and 134 read in the cited file by sha256. | corrected | Applied: shift work none_in_ccnl; the night hours keep the 15% of art. 134. |
+| 2026-11-28 | claude-opus-5-5 (ai) | The minimum of the commission-paid staff, and the net basis of the sickness integration. | corrected | Art. 201 cc. 1-3 (PDF p. 59): the same clause as Commercio art. 217, 105% of the paga base of art. 195, paid monthly with a year-end conguaglio: modelled with the commission guarantee of #1924.<br>Art. 170 (PDF p. 52): the integration targets the net daily pay without a formula; no joint interpretation or INPS act found: sickness_net_basis declared an unsourced residual, as for Commercio. |
 
 ## Salary table
 
@@ -135,7 +136,7 @@ Destination levels: `IV`
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "dmo-federdistribuzione/sickness_net_basis · sickness · impact yes · open"
+!!! warning "dmo-federdistribuzione/sickness_net_basis · sickness · impact yes · unsourced"
     SICKNESS (Art. 170): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate and tops it up to the measure of the gross daily quota, as for the Commercio file. The exempt events of c. 3 are an input (SicknessEpisode.short_absence_exempt, read with carenza_by_event) (review of 2026-10-30).
 
     **Applies when:** `sickness` applies.
@@ -149,12 +150,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Model the pay of the Art. 70 contract.
 
-!!! warning "dmo-federdistribuzione/commission_guarantee · base_salary · impact yes · open"
-    Art. 201: the guarantee of the commission-paid staff. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
+!!! note "dmo-federdistribuzione/commission_guarantee · base_salary · impact yes · resolved"
+    Art. 201: the fixed part of the commission-paid staff is stated as PeriodFacts.commission_fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the guarantee of commission-paid staff.
+    **Remediation:** Resolved: work_rules.commission_guarantee with PeriodFacts.commission_fixed_part (review of 2026-11-28).
 
 !!! note "dmo-federdistribuzione/health_and_bilateral_funds · bilateral_funds · impact yes · resolved"
     HEALTH AND BILATERAL FUNDS (artt. 18-20, pp. 15-16): E.Bi.Di.M. 0.10% + 0.05% of paga base and contingenza on 14 months, Fondo EST EUR 10 (13 from April 2025) + 2 a month for the permanent non-quadri, Cassa QuAS EUR 350/370/390 + 56 a year for the quadri; the elements of an employer that does not pay them (0.30%, EUR 16 and 37 on 14 months) when it states so in EmployerProfile.contractual_funds.

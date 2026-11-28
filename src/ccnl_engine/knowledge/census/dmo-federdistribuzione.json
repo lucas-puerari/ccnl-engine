@@ -3,22 +3,6 @@
   "ccnl_id": "dmo-federdistribuzione",
   "requirements": [
     {
-      "id": "commission_guarantee",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 201: the guarantee of the commission-paid staff. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).",
-      "calculation": "ccnl/dmo-federdistribuzione:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the guarantee of commission-paid staff.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "dmo-federdistribuzione/commission_guarantee"
-        ]
-      }
-    },
-    {
       "id": "employment_support_contract",
       "institute": "base_salary",
       "variant": "all",
@@ -31,22 +15,6 @@
       "links": {
         "limitations": [
           "dmo-federdistribuzione/employment_support_contract"
-        ]
-      }
-    },
-    {
-      "id": "sickness_net_basis",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SICKNESS (Art. 170): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate and tops it up to the measure of the gross daily quota, as for the Commercio file. The exempt events of c. 3 are an input (SicknessEpisode.short_absence_exempt, read with carenza_by_event) (review of 2026-10-30).",
-      "calculation": "ccnl/dmo-federdistribuzione:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the net daily pay of Art. 170.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "dmo-federdistribuzione/sickness_net_basis"
         ]
       }
     }

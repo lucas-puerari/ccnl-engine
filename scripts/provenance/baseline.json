@@ -466,9 +466,7 @@
       "dirigenza-sanitaria-medico-veterinaria-aran/tabellare_pre_2024_estimated"
     ],
     "agreement/dmo-federdistribuzione.json": [
-      "dmo-federdistribuzione/commission_guarantee",
-      "dmo-federdistribuzione/employment_support_contract",
-      "dmo-federdistribuzione/sickness_net_basis"
+      "dmo-federdistribuzione/employment_support_contract"
     ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",

@@ -85,7 +85,20 @@
           "applies_when": {
             "trigger": "run"
           },
-          "remediation": "Model the net daily pay of Art. 170."
+          "remediation": "Model the net daily pay of Art. 170.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf",
+              "title": "Testo Unico 29 settembre 2025: art. 170 (PDF p. 52) sets the net daily pay as the target, arts. 191 and 193 (pp. 57-58) the retribuzione di fatto and the divisor 26; no formula for the net pay, which the declaration n. 3 leaves to company agreements."
+            },
+            {
+              "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Nota-FD-Testo-Unico-CCNL-DMO-29-settembre-2025.pdf",
+              "sha256": "f1f98f131ec1e62e6206d0ade270e173f41911fe77813cb95031c3b4d277c758",
+              "title": "Nota Federdistribuzione on the Testo Unico: does not treat the sickness integration."
+            }
+          ]
         }
       },
       {
@@ -103,7 +116,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 201: the guarantee of the commission-paid staff. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).",
+        "text": "Art. 201: the fixed part of the commission-paid staff is stated as PeriodFacts.commission_fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -111,7 +124,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the guarantee of commission-paid staff."
+          "remediation": "Resolved: work_rules.commission_guarantee with PeriodFacts.commission_fixed_part (review of 2026-11-28).",
+          "status": "resolved"
         }
       },
       {
@@ -4557,7 +4571,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "931fa47fe969357af302cec5b81f9b1af15fc22cdd155b30874a7bea2038a3bf",
+    "source_hash": "5a4e26ced46de3622a9876400fc1f0712d6ba0f791ca3404a70a1a08f5d7b071",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6094,6 +6108,35 @@
           }
         }
       }
+    },
+    "commission_guarantee": {
+      "share": "1.05",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "federdistribuzione-testo-unico-ccnl-dmo",
+            "title": "Testo Unico CCNL DMO (Federdistribuzione)",
+            "kind": "associazione",
+            "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          "page": "59",
+          "section": "Art. 201 c. 2",
+          "quote": "Con tale sistema dovrà essere assicurata al personale una media mensile riferita al periodo non eccedente l’anno, che sia superiore almeno del 5% (cinque per cento) alla paga base nazionale conglobata di cui all’art. 195 del presente contratto."
+        },
+        "transformation": "As Commercio art. 217: the minimum is 105% of the paga base of art. 195 of the level; c. 3 pays it monthly 'tutte le volte che tale minimo, tra stipendio e provvigione, non sia raggiunto, fermo restando il conguaglio alla fine del periodo'. The engine compares the fixed part (PeriodFacts.commission_fixed_part) and the commissions of the month with it and pays the shortfall; the contingenza and the other elements stay apart. The year-end conguaglio is not modelled.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-dmo-federdistribuzione-commission-guarantee"
+        }
+      }
     }
   },
   "verification": {
@@ -6604,6 +6647,33 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-dmo-federdistribuzione-commission-guarantee",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The minimum of the commission-paid staff, and the net basis of the sickness integration.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          {
+            "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Nota-FD-Testo-Unico-CCNL-DMO-29-settembre-2025.pdf",
+            "sha256": "f1f98f131ec1e62e6206d0ade270e173f41911fe77813cb95031c3b4d277c758"
+          }
+        ],
+        "findings": [
+          "Art. 201 cc. 1-3 (PDF p. 59): the same clause as Commercio art. 217, 105% of the paga base of art. 195, paid monthly with a year-end conguaglio: modelled with the commission guarantee of #1924.",
+          "Art. 170 (PDF p. 52): the integration targets the net daily pay without a formula; no joint interpretation or INPS act found: sickness_net_basis declared an unsourced residual, as for Commercio."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.commission_guarantee",
+          "coverage.notes"
         ]
       }
     ],

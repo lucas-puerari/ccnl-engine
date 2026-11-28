@@ -728,7 +728,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/dmo-federdistribuzione",
       "ruleset_version": "2026.2",
-      "source_hash": "931fa47fe969357af302cec5b81f9b1af15fc22cdd155b30874a7bea2038a3bf",
+      "source_hash": "5a4e26ced46de3622a9876400fc1f0712d6ba0f791ca3404a70a1a08f5d7b071",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/dmo-federdistribuzione.json.gz"
@@ -3261,7 +3261,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "aeeb2201c1c80fe84287acb23a589960a0c68f83ffc4b4ee0e8c03cbd353dd6e",
+      "source_hash": "0bbdbfd32b2e31d349976c1bdfc0d37d44e0296b33ca5b3f37fb300f2014bce8",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/dmo-federdistribuzione.json.gz",
