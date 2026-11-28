@@ -103,7 +103,7 @@
       },
       {
         "kind": "info",
-        "text": "TREDICESIMA RATEI (arts. 83, 93 and 103, pp. 125, 131 and 138): 'La tredicesima mensilità matura in misura proporzionale alle ore di effettiva prestazione', with the week 'nei primi 5 giorni' (art. 29, p. 83). Modelled as weekdays_share: a month worked in part accrues its accruing days from Monday to Friday over those of the month, each weekday the same hours. A company schedule of unequal days (art. 29 leaves the distribution to the company) is not read: the share then differs by the hours of the days, at most one hour a day of the 8-hour cap."
+        "text": "TREDICESIMA RATEI (arts. 83, 93 and 103, pp. 125, 131 and 138): 'La tredicesima mensilità matura in misura proporzionale alle ore di effettiva prestazione', with the week 'nei primi 5 giorni' (art. 29, p. 83). Modelled as weekdays_share: a month worked in part accrues its accruing days from Monday to Friday over those of the month, each weekday the same hours. A company schedule of unequal days or weeks (art. 29 lets the company distribute the hours otherwise) is not read."
       }
     ]
   },
@@ -1961,7 +1961,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "a37283ea9eb29e9cfb9e503701884f91b1588b311fc56f6e3da821f4c8a59172",
+    "source_hash": "5bee3d521ef18d15642df6b3b7ea3e5a58217e232d4f3d72943b3fecbc97f756",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

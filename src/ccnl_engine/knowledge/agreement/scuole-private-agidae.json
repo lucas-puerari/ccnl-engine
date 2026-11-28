@@ -279,6 +279,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-sunday-holidays",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+            "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ]
       }
     ]
   },
@@ -1518,7 +1539,7 @@
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e0200d867a39e742e8091115e828a1fc48f31bea5239a2f43b81ba7ffd2f42e0",
+    "source_hash": "0a01be38746bdf6206c6889e5ed9cf7b03120a1cfb6c3de863a2de30c1b1eafd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1991,6 +2012,30 @@
             "review_id": "2026-11-15-ai-scuole-private-agidae-time-supplements"
           }
         }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "04-25",
+        "05-01",
+        "06-02"
+      ],
+      "divisor": "26",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "scuole-private-agidae-ccnl-2024-2027",
+            "title": "CCNL AGIDAE Scuola 2024-2027, firmato il 3 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+            "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+          },
+          "page": "34",
+          "section": "Art. 52, comma 12",
+          "quote": "12. Le festività civili (25 aprile, 1° maggio, 2 giugno) coincidenti con la domenica vengono retribuite a tutti i\ndipendenti con un 26.mo della retribuzione globale oltre alla normale retribuzione."
+        },
+        "transformation": "OCR del PDF firmato con pdftoppm -r 300 e tesseract -l ita. Codificati i tre giorni espressamente indicati e il divisore 26 sulla retribuzione globale individuale (art. 29, comma 9). La disposizione limita il pagamento aggiuntivo alla coincidenza con la domenica: false per sabato e diverso giorno di riposo riguarda esclusivamente questo 1/26, senza escludere altri recuperi previsti dall'art. 53, comma 3, o diritti di legge."
       }
     }
   }

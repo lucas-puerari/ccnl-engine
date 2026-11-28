@@ -450,7 +450,7 @@
           },
           "role": "direttore_sc",
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -467,16 +467,18 @@
               "section": "Art. 16 - Indennità di direzione di struttura complessa",
               "quote": "A decorrere dall’1.1.2024, il valore annuo lordo per tredici mensilità dell’indennità di direzione di struttura complessa di cui all’art. 80 del CCNL 23.1.2024, è rideterminato in € 11.157,00."
             },
-            "transformation": "Paid with the role 'direttore_sc', the dirigente with an incarico di direzione di struttura complessa (art. 22 c. 1 par. I lett. a CCNL 23.1.2024), on 13 payments; TFR relevance as the indennità di specificità of the same ruleset.",
+            "transformation": "Paid with the role 'direttore_sc', the dirigente with an incarico di direzione di struttura complessa (art. 22 c. 1 par. I lett. a CCNL 23.1.2024), on 13 payments; in the TFR base and in the end-of-service base: the INPDAP nota operativa n. 32 of 5 November 2008 lists the same indennità (then art. 41 c. 1 CCNL 8.6.2000) among the 'elementi retributivi' 'utili ai fini IPS' and adds 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
               "effective_from": "2022-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
-              "verification_status": "verified"
-            }
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
+            },
+            "note": "TFR relevance read from https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf (sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172), PDF p. 3: 'indennità di incarico di direzione di struttura complessa nelle misure previste dall’art. 41–comma 1- CCNL 8.06.2000 [...] per 13 mensilità.'"
           }
         }
       ],
@@ -520,17 +522,9 @@
         "text": "Campo di applicazione: Art. 1 CCNL 27.02.2026. Questo file modella la componente non medico-veterinaria (psicologi, farmacisti, biologi, fisici, chimici, dirigenti professioni sanitarie)."
       },
       {
-        "kind": "simplification",
-        "text": "Retribuzione di posizione (Art. 14): obbligatoria ma variabile per tipo incarico. Non modellata — out_of_scope.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "position_pay_missing",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Take the retribuzione di posizione (Art. 14) as a worker fact by type of incarico, or document IndividualElement as its channel."
-        }
+        "text": "RETRIBUZIONE DI POSIZIONE (CCNL Area Sanità 2022-2024 of 27 February 2026, art. 14, PDF p. 19-22, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf, sha256 78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a): 'Ad ogni dirigente è riconosciuta una retribuzione di posizione correlata a ciascuna delle tipologie d’incarico di cui all’art. 22 (Tipologie d’incarico) del CCNL 23.1.2024. Essa è fissa e ricorrente ed è corrisposta, con oneri a carico del fondo di cui all’art. 18, comma 1 (Fondi aziendali) per tredici mensilità.' It is a parte fissa by type of incarico (c. 3, from 1.1.2024, a year for 13 months: direzione di struttura complessa of the dirigenza sanitaria and of the professioni sanitarie 20.312,00; struttura semplice dipartimentale 14.935,00; struttura semplice 13.143,00; altissima professionalità 14.935,00 or 13.143,00; alta specializzazione 8.034,00; consulenza, studio, ricerca 6.798,00; incarico professionale iniziale 2.511,00) plus a parte variabile the Azienda grades within the maxima of c. 4 (c. 6-8); a dirigente with a non-exclusive relationship gets 65% of the parte fissa only (c. 9); art. 17 guarantees a minimum complessiva by seniority (6.798,00, 7.600,00, 9.100,00). The amount in godimento is therefore a fact of the employer: the caller states it as a non-absorbable individual element (Employment.individual_elements, monthly = complessiva annua / 13, extra_months true, tfr_relevant true), which the engine pays like the stipendio tabellare: in the gross, the INPS and IRPEF bases, the tredicesima, the TFR base, the 80% end-of-service base and the Perseo Sirio base. TFS and TFR (INPDAP nota operativa n. 32 of 5 November 2008, Allegato n. 3 to the INPS messaggio n. 1281 of 29 March 2019, PDF p. 3, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf, sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172): 'Si rammenta che sono utili ai fini IPS i seguenti elementi retributivi: [...] - retribuzione di posizione nelle componenti minima unificata e variabile in godimento (per 13 mensilità)' and 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'."
       },
       {
         "kind": "info",
@@ -592,7 +586,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "1824425c005fffdcad3736c70b89c8fcff1f29ab0d75ee3bf92da06dc3e5c84a",
+    "source_hash": "6a98b48a75073ea0ba230e5fa0548c09dca1fe67d7d702dc79625e84ad6b8404",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -607,10 +601,68 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "28.72",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "published_on": "2024-01-23",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31 c. 3 - Lavoro straordinario (printed p. 53)",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "transformation": "EUR 28.72 an hour for the straordinario diurno, from 1 February 2024. Signed on 23 January 2024 (frontispiece, PDF p. 1: 'Il giorno 23 gennaio 2024 alle ore 11.00, ha avuto luogo, presso la sede dell’Aran'): the month after is February 2024.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
+                  }
+                }
+              },
+              {
                 "valid_from": "2026-03-01",
+                "valid_until": null,
                 "value": "30.72",
-                "provenance": null,
-                "valid_until": null
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-area-sanita-2022-2024",
+                      "title": "CCNL Area Sanità 2022-2024, sottoscritto il 27 febbraio 2026 (ARAN)",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "published_on": "2026-02-27",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "transformation": "EUR 30.72 an hour for the straordinario diurno, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
+                  }
+                }
               }
             ]
           },
@@ -618,35 +670,206 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-area-sanita-2022-2024",
-                "title": "CCNL Area Sanità 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf"
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto il 27 febbraio 2026 (ARAN)",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "published_on": "2026-02-27",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
               },
-              "section": "Art. 8 CCNL 27.02.2026 — Lavoro straordinario"
+              "page": "13",
+              "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
+            "transformation": "EUR 30.72 an hour for the straordinario diurno, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2026-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO_FESTIVO",
+          "code": "OT_NOTTURNO_O_FESTIVO",
           "description": "Straordinario notturno o festivo",
           "kind": "indennita_per_hour",
           "rate": {
             "periods": [
               {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "32.33",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "published_on": "2024-01-23",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31 c. 3 - Lavoro straordinario (printed p. 53)",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "transformation": "EUR 32.33 an hour for the straordinario notturno o festivo, from 1 February 2024. Signed on 23 January 2024 (frontispiece, PDF p. 1: 'Il giorno 23 gennaio 2024 alle ore 11.00, ha avuto luogo, presso la sede dell’Aran'): the month after is February 2024.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
+                  }
+                }
+              },
+              {
                 "valid_from": "2026-03-01",
+                "valid_until": null,
                 "value": "34.73",
-                "provenance": null,
-                "valid_until": null
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-area-sanita-2022-2024",
+                      "title": "CCNL Area Sanità 2022-2024, sottoscritto il 27 febbraio 2026 (ARAN)",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "published_on": "2026-02-27",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "transformation": "EUR 34.73 an hour for the straordinario notturno o festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
+                  }
+                }
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night",
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto il 27 febbraio 2026 (ARAN)",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "published_on": "2026-02-27",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "13",
+              "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+            },
+            "transformation": "EUR 34.73 an hour for the straordinario notturno o festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno-festivo",
+          "kind": "indennita_per_hour",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "37.14",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN)",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "published_on": "2024-01-23",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31 c. 3 - Lavoro straordinario (printed p. 53)",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "transformation": "EUR 37.14 an hour for the straordinario notturno-festivo, from 1 February 2024. Signed on 23 January 2024 (frontispiece, PDF p. 1: 'Il giorno 23 gennaio 2024 alle ore 11.00, ha avuto luogo, presso la sede dell’Aran'): the month after is February 2024.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-03-01",
+                "valid_until": null,
+                "value": "40.07",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-area-sanita-2022-2024",
+                      "title": "CCNL Area Sanità 2022-2024, sottoscritto il 27 febbraio 2026 (ARAN)",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "published_on": "2026-02-27",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "transformation": "EUR 40.07 an hour for the straordinario notturno-festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-28T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-28T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
+                  }
+                }
               }
             ]
           },
@@ -654,21 +877,30 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-area-sanita-2022-2024",
-                "title": "CCNL Area Sanità 2022-2024",
-                "kind": "tabella_retributiva",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf"
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto il 27 febbraio 2026 (ARAN)",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "published_on": "2026-02-27",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
               },
-              "section": "Art. 8 CCNL 27.02.2026 — Lavoro straordinario"
+              "page": "13",
+              "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
+            "transformation": "EUR 40.07 an hour for the straordinario notturno-festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2026-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
             }
           }
         }
@@ -1230,6 +1462,40 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Retribuzione di posizione (art. 14 and 17 CCNL 27.2.2026) and its TFS/TFR relevance; overtime rates of art. 31 CCNL 23.1.2024 and art. 8 CCNL 27.2.2026; TFR relevance of the indennità di direzione di struttura complessa.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+            "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+          },
+          {
+            "url": "https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf",
+            "sha256": "0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172"
+          }
+        ],
+        "findings": [
+          "The overtime rate of 34.73 (notturno o festivo) was bound to night_holiday only: night and holiday overtime had no band and the notturno-festivo rate of 40.07 was missing. Three bands now, as art. 8 c. 3.",
+          "The overtime rates started on 2026-03-01 without provenance: the rates of art. 31 c. 3 CCNL 23.1.2024 (28.72, 32.33, 37.14) apply from 1 February 2024, the month after its signature.",
+          "The retribuzione di posizione is graded by the Azienda within the ranges of art. 14: the caller states the amount in godimento as a non-absorbable individual element on 13 months in the TFR base (INPDAP nota operativa n. 32/2008).",
+          "The indennità di direzione di struttura complessa was out of the TFR base; INPDAP nota operativa n. 32/2008 lists it as utile ai fini IPS and TFR."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "coverage.notes",
+          "levels.DIRIGENTE.fixed_allowances.IND_DIREZIONE_STRUTTURA_COMPLESSA"
         ]
       }
     ]
