@@ -187,6 +187,10 @@
           },
           "remediation": "Model the impiegati amministrativi track by category and the allowances of the sub-sector levels."
         }
+      },
+      {
+        "kind": "info",
+        "text": "SICKNESS WINDOW (Area Tessile/Moda, art. 97, PDF p. 99): the job is kept for 12 months, and the obligation ends 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months). The pay bands of arts. 109 and 118 name no window across episodes: they are counted on the episode and its relapses. The chimica and ceramica sub-sectors of the same CCNL have comporto rules of their own, not modelled (see the sub-sector note)."
       }
     ]
   },
@@ -374,6 +378,27 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-tessile-moda-artigianato-confartigianato-comporto-window",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The window the comporto is counted over.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
+            "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+          }
+        ],
+        "findings": [
+          "Art. 97 (PDF p. 99): 12 months of comporto, summed over 21 months across illnesses; arts. 109 (pp. 108-109) and 118 (p. 114) set the pay bands without a window across episodes."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules"
         ]
       }
     ]
@@ -4873,7 +4898,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae0cb18f33ad4c6f9cf9fefca9725e4bf5ca906f53dfef10b4b660192dd9c375",
+    "source_hash": "1a9bdeef7ecbe3a0100b765c84d768de369dd8d6d7df96878ad4f2b63733248b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5653,6 +5678,13 @@
       ],
       "net_basis": true,
       "max_duration_days": 365,
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 21,
+          "comporto_days": 365
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
