@@ -3,21 +3,6 @@
   "ccnl_id": "alimentaristi-cooperative-e016",
   "requirements": [
     {
-      "id": "rule_additional_months_2023_12_01",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/alimentaristi-cooperative-e016.json#additional_months[2023-12-01]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/alimentaristi-cooperative-e016.json#additional_months[2023-12-01]"
-        ]
-      }
-    },
-    {
       "id": "travelling_salesmen_protocol",
       "institute": "base_salary",
       "variant": "all",

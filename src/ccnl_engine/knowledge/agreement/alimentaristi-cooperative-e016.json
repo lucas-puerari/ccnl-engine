@@ -196,6 +196,35 @@
         "checked": [
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+            "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+          }
+        ],
+        "findings": [
+          "Applied: bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:night_shift], bands[5:night_holiday], bands[6:day_shift].",
+          "Left out: travel: kind delegated applied by hand.",
+          "Left out: the day-shift band of 5%, of the alimenti zootecnici only (seconda nota a verbale), which the bundle has no sub-sector for.",
+          "Left out: the day-shift band of 5%, of the alimenti zootecnici only (seconda nota a verbale), which the bundle has no sub-sector for. Hours paid apart: holiday, rest day and night holiday ('oltre alla normale retribuzione' for work outside the schedule); ordinary night, night shift and Sunday with compensatory rest pay the premium only.",
+          "Overtime corrected on the table of art. 29 (PDF p. 41): by day 45% (was 40%), on a holiday beyond 8 hours 60% (was 50%), at night 50%; hourly base verified (p. 40: retribuzione mensile di fatto / 173).",
+          "Art. 47 (PDF p. 52): a tredicesima at Christmas and a quattordicesima in June: additional_months 14 verified."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.additional_months"
+        ]
       }
     ]
   },
@@ -3331,9 +3360,30 @@
           "valid_until": null,
           "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-cooperazione-alimentare-2023",
+                "title": "CCNL cooperative di trasformazione di prodotti agricoli e zootecnici e lavorazione prodotti alimentari (FLAI, 2023)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "52",
+              "section": "Art. 47 - Tredicesima e quattordicesima mensilità",
+              "quote": "Una quattordicesima mensilità pari alla retribuzione mensile di fatto verrà corrisposta, di norma, con la retribuzione del mese di giugno."
+            },
+            "transformation": "A tredicesima at Christmas and a quattordicesima in June: 14 payments.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
+            }
           }
         }
       ]
@@ -3698,13 +3748,13 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
     "verification_status": "unverified",
-    "source_hash": "7e595285a4f07eb98f082063e19e774af981b6a5744ea5baa81e74221c823dff",
+    "source_hash": "d4d5f6f004c853053f81436441428eb0316f4a72a05d414a2c6d68de5e0004b1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -3714,7 +3764,7 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
-                "value": "0.40",
+                "value": "0.45",
                 "provenance": null,
                 "valid_until": null
               }
@@ -3724,21 +3774,29 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "alimentaristi-cooperative-e016",
-                "title": "CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/alimentari---cooperative"
+                "document_id": "flai-ccnl-cooperazione-alimentare-2023",
+                "title": "CCNL cooperative di trasformazione di prodotti agricoli e zootecnici e lavorazione prodotti alimentari (FLAI, 2023)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
               },
-              "section": "Straordinario — overtime feriale"
+              "page": "41",
+              "section": "Art. 29 - Lavoro straordinario, festivo, notturno",
+              "quote": "1) Lavoro oltre le 40 ore settimanali diurno 45%"
             },
+            "transformation": "The overtime rate of the table of art. 29.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
             }
           }
         },
@@ -3760,21 +3818,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "alimentaristi-cooperative-e016",
-                "title": "CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/alimentari---cooperative"
+                "document_id": "flai-ccnl-cooperazione-alimentare-2023",
+                "title": "CCNL cooperative di trasformazione di prodotti agricoli e zootecnici e lavorazione prodotti alimentari (FLAI, 2023)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
               },
-              "section": "Straordinario notturno"
+              "page": "41",
+              "section": "Art. 29 - Lavoro straordinario, festivo, notturno",
+              "quote": "6) Lavoro oltre le 40 ore settimanali feriale notturno 50%"
             },
+            "transformation": "The overtime rate of the table of art. 29.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
             }
           }
         },
@@ -3786,7 +3852,7 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
-                "value": "0.50",
+                "value": "0.60",
                 "provenance": null,
                 "valid_until": null
               }
@@ -3796,25 +3862,307 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "alimentaristi-cooperative-e016",
-                "title": "CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/alimentari---cooperative"
+                "document_id": "flai-ccnl-cooperazione-alimentare-2023",
+                "title": "CCNL cooperative di trasformazione di prodotti agricoli e zootecnici e lavorazione prodotti alimentari (FLAI, 2023)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
               },
-              "section": "Straordinario — 50% festivo e settori macellazione/pollame"
+              "page": "41",
+              "section": "Art. 29 - Lavoro straordinario, festivo, notturno",
+              "quote": "3) Lavoro oltre le 40 ore settimanali festivo (oltre 8 ore) 60%"
             },
+            "transformation": "The overtime rate of the table of art. 29.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
             }
           }
         }
-      ]
+      ],
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario non compreso in turni, dalle 22 alle 6",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tps-www-flai-it-wp-content-uploads-2023-07-ccnl-cooperazione-alimentare-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "41",
+              "section": "Art. 29, tabella delle maggiorazioni, n. 5",
+              "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in turni 40%"
+            },
+            "transformation": "Lavoro notturno ordinario non compreso in turni, dalle 22 alle 6",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro ordinario nelle festività",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tps-www-flai-it-wp-content-uploads-2023-07-ccnl-cooperazione-alimentare-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "41",
+              "section": "Art. 29, tabella delle maggiorazioni, n. 4",
+              "quote": "4) Lavoro eseguito nelle festività 50%"
+            },
+            "transformation": "Lavoro ordinario nelle festività",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_2",
+          "description": "Lavoro nel giorno di riposo settimanale, domenica ordinaria o giorno di riposo compensativo",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tps-www-flai-it-wp-content-uploads-2023-07-ccnl-cooperazione-alimentare-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "41",
+              "section": "Art. 29, tabella delle maggiorazioni, n. 2",
+              "quote": "2) Lavoro festivo (domenica o giorno di riposo compensativo) 50%"
+            },
+            "transformation": "Lavoro nel giorno di riposo settimanale, domenica ordinaria o giorno di riposo compensativo",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Lavoro domenicale con riposo compensativo in altro giorno della settimana; non è lavoro festivo ai sensi dell'art. 29",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tps-www-flai-it-wp-content-uploads-2023-07-ccnl-cooperazione-alimentare-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "41",
+              "section": "Art. 29, tabella delle maggiorazioni, riga finale",
+              "quote": "dal 1.1.1993 lavoro domenicale con riposo compensativo (*) 10%"
+            },
+            "transformation": "Lavoro domenicale con riposo compensativo in altro giorno della settimana; non è lavoro festivo ai sensi dell'art. 29",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_4",
+          "description": "Turno notturno ordinario: 30% dal 1° gennaio 1993, in luogo del precedente 20%; non cumulabile con migliori trattamenti aziendali",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tps-www-flai-it-wp-content-uploads-2023-07-ccnl-cooperazione-alimentare-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "41",
+              "section": "Art. 29, tabella delle maggiorazioni, riga successiva al n. 9",
+              "quote": "dal 1.1.1993 lavoro a turni notturni (*) 30%"
+            },
+            "transformation": "Turno notturno ordinario: 30% dal 1° gennaio 1993, in luogo del precedente 20%; non cumulabile con migliori trattamenti aziendali",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_5",
+          "description": "Lavoro notturno festivo non a turni",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tps-www-flai-it-wp-content-uploads-2023-07-ccnl-cooperazione-alimentare-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "41",
+              "section": "Art. 29, tabella delle maggiorazioni, n. 9",
+              "quote": "9) Lavoro notturno festivo 50%"
+            },
+            "transformation": "Lavoro notturno festivo non a turni",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-cooperazione-alimentare-2023",
+            "title": "CCNL cooperative di trasformazione di prodotti agricoli e zootecnici e lavorazione prodotti alimentari (FLAI, 2023)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+            "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+          },
+          "page": "40",
+          "section": "Art. 29 - Lavoro straordinario, festivo, notturno",
+          "quote": "Dette maggiorazioni debbono essere applicate sulla quota oraria di retribuzione ottenuta dividendo per 173 la retribuzione mensile di fatto (e cioè minimo tabellare, ex indennità di contingenza, eventuali scatti di anzianità, eventuale superminimo, eventuale aumento individuale)."
+        },
+        "transformation": "The hourly base of every supplement is the retribuzione mensile di fatto (minimo, ex contingenza, scatti, superminimo, individual increases) over 173.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "effective_from": "2019-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3983,26 +4331,26 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "tps-www-flai-it-wp-content-uploads-2023-07-ccnl-cooperazione-alimentare-2023-pdf",
-              "title": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+              "document_id": "flai-ccnl-cooperazione-alimentare-2023",
+              "title": "CCNL cooperative di trasformazione di prodotti agricoli e zootecnici e lavorazione prodotti alimentari (FLAI, 2023)",
               "kind": "associazione",
               "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
               "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
             },
             "page": "45",
-            "section": "Art. 39 - Trasferte",
+            "section": "Art. 39 - Trasferte (testo sostituito dal rinnovo 2023)",
             "quote": "Le parti in sede aziendale potranno definire, in alternativa a quanto stabilito dal presente articolo, l’istituzione di una indennità di trasferta a copertura dei costi e del maggiore disagio che il lavoratore sostiene."
           },
-          "transformation": "The CCNL leaves the daily travel allowance to company or territorial bargaining: its amount is the employer's fact (TravelAllowanceEvent.daily_amount).",
+          "transformation": "travel_allowance: the CCNL refunds the travel, board and lodging costs and pays the travel hours; any allowance is set by the company agreement, and the caller states it.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-16T00:00:00Z",
-            "effective_from": "2026-01-01",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2023-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-16T00:00:00Z",
+            "verified_at": "2026-11-28T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-16-ai-alimentaristi-cooperative-e016-time-supplements"
+            "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
           }
         }
       }
