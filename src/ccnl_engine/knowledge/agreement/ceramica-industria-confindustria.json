@@ -89,7 +89,45 @@
               "apprentice"
             ]
           },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note."
+          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.filctemcgil.it/images/download/ACCORDI/ceramica_piastrelle/2013_e_precedenti/120717_CERAMICA_Confindceramica%20Filctem%20Femca%20Uiltec%20%20Accordo%20Apprendistato.pdf",
+              "sha256": "66b73a10c71b28222c10a2e7be0dd55b39b0dc6c1b205566173347be1c0044ec",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+              "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/201126_CERAMICA_RINNOVO%20CCNL%202020-2023.pdf",
+              "sha256": "6f931d1fe75ba974637eb4e3c6f2a4571864c56e05aff913f3c417e7b3b4d820",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/161116_CERAMICA_RINNOVO%20CCNL%202016-2019.pdf",
+              "sha256": "dbf86daec6db507ed410ce1f6163876802a7e95806d96313a605ef38d6b79236",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/140318_CERAMICA_RINNOVO%20CCNL%202013-2016.pdf",
+              "sha256": "3c78e20d1a05972267a7018c77dd8f5c1ab1cc5e374671ae4c1df24d3022d74b",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
+              "sha256": "9b93ef29503bb26488f68cfeaa5959552022692f9906703398a87d05244010c5",
+              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
+            },
+            {
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
+              "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db",
+              "title": "PDF p. 28 (stampata p. 24), d.lgs. 81/2015, art. 42, comma 5 e lett. b. Nessun importo di scatto è previsto in questa disposizione."
+            }
+          ]
         }
       },
       {
@@ -2950,7 +2988,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "12b8a3162c308b4af40fec8c9a281147fa13d09fbbdd6ec01312e8f146fc32fa",
+    "source_hash": "2ff3a533d4ae9a86d5da112eb56173b441ee77b1e16134f9409beb50a3e0c6af",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3335,6 +3373,47 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-ceramica-industria-confindustria-apprentice-seniority",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether apprentices accrue seniority increments.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/ACCORDI/ceramica_piastrelle/2013_e_precedenti/120717_CERAMICA_Confindceramica%20Filctem%20Femca%20Uiltec%20%20Accordo%20Apprendistato.pdf",
+            "sha256": "66b73a10c71b28222c10a2e7be0dd55b39b0dc6c1b205566173347be1c0044ec"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+            "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/201126_CERAMICA_RINNOVO%20CCNL%202020-2023.pdf",
+            "sha256": "6f931d1fe75ba974637eb4e3c6f2a4571864c56e05aff913f3c417e7b3b4d820"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/161116_CERAMICA_RINNOVO%20CCNL%202016-2019.pdf",
+            "sha256": "dbf86daec6db507ed410ce1f6163876802a7e95806d96313a605ef38d6b79236"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/140318_CERAMICA_RINNOVO%20CCNL%202013-2016.pdf",
+            "sha256": "3c78e20d1a05972267a7018c77dd8f5c1ab1cc5e374671ae4c1df24d3022d74b"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
+            "sha256": "9b93ef29503bb26488f68cfeaa5959552022692f9906703398a87d05244010c5"
+          }
+        ],
+        "findings": [
+          "The signed texts read are silent on the seniority of apprentices and the law sets no amount: apprentice_seniority declared an unsourced residual (SILENT criterion)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
         ]
       }
     ]
