@@ -28,6 +28,15 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "with an eligible weekday holiday or weekend Epiphany has a "
         "missing_fact holiday_company_offset blocker; zero states none",
     ),
+    "Employment.una_tantum_reduced_months": requires_fact(
+        "una_tantum",
+        "employment.una_tantum_reduced_months",
+        FactEnforcement.REPORTED,
+        "unknown months of the covered period lost to unpaid absences, part "
+        "time and agreed reductions of hours: an una tantum whose clause "
+        "reduces for them is not paid and its decision is incomplete with "
+        "una_tantum_reduced_months_missing; zero states none",
+    ),
     "Employment.fund_opt_ins": requires_fact(
         "contractual_funds",
         "employment.fund_opt_ins",

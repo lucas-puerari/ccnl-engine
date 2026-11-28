@@ -273,3 +273,22 @@ def _apprentice_chain(
         seniority_months=seniority_months,
     )
     return chain, pct, code
+
+
+def apprentice_pay_level(ccnl: CCNL, level_code: str, employment: Apprentice) -> str:
+    """Return the level an apprentice to ``level_code`` is paid at.
+
+    An under-classification track pays the level its period sets below
+    the destination (Terziario Confesercenti art. 53: "2 livelli inferiori
+    [...] per la prima metà del periodo di apprendistato"); a percentage
+    track pays a share of the destination, which stays the level.
+
+    Returns:
+        The code of the level of the period the apprentice is in.
+    """
+    level = ccnl.level_by_code(level_code)
+    track = _select_track(ccnl, level, employment)
+    if isinstance(track, ApprenticeshipPercentage):
+        return level_code
+    period = track.periods[period_index(ccnl, track, employment)]
+    return level_below(ccnl.levels, level, period.levels_below).code

@@ -85,8 +85,7 @@ class Employment:
         level_started_on: Entry date for time-limited levels (Confetra 6J).
         weekly_hours: Contracted weekly hours, required for domestic CCNLs (INPS
             bracket); below ``full_time_weekly_hours`` it scales the pay.
-        full_time_weekly_hours: Full-time weekly hours of the contract. ``weekly_hours``
-            must not exceed it.
+        full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``.
         full_time_week_days: Working days of the full-time week, 5 or 6; a CCNL
             that sets the daily pay by the week (Pulizia art. 34: 22 or 26) uses
             it.  ``None`` keeps the CCNL default divisor.
@@ -97,28 +96,24 @@ class Employment:
             that sets the ferie by rota (FEDERDAT art. 89: 25, 23 or 22 days)
             uses it.  ``None`` keeps the CCNL default days.
         work_pattern: Vertical or mixed part time: the hours of each day of the week,
-            whose sum must equal ``weekly_hours``, and the months of the year the worker
-            works.  A month not worked pays no monthly pay and accrues no extra-month
-            rateo.  ``None`` for a horizontal part time or a full time worked every
-            month.
+            summing to ``weekly_hours``, and the months of the year the worker works.
+            A month not worked pays no monthly pay and accrues no extra-month rateo.
+            ``None`` for a horizontal part time or a full time worked every month.
         weekly_rest_day: Day of the week of the weekly rest, Sunday unless stated
             (L. 370/1934 art. 3); a CCNL that pays a holiday falling on the rest day
             pays it on this day.  A rest day that rotates is not modelled.
         seniority: Recognised seniority, aged by the engine to each run. ``None`` means
             not known: a run whose level pays seniority increments or service-gated
-            allowances then has a ``missing_fact`` blocker, and its amounts leave them
-            out.
+            allowances then has a ``missing_fact`` blocker and leaves them out.
         roles: Role codes for contractual allowances and legacy holiday clauses
-            (``former_legal_operaio`` or ``former_part_one_2008``), each a
-            non-blank string.  A set is accepted and stored as a frozenset; an empty set
-            states that the worker holds no role. ``None`` means not known: a run whose
-            level has an allowance restricted to a role then has a ``missing_fact``
-            blocker, and its amounts leave the allowance out.
+            (``former_legal_operaio`` or ``former_part_one_2008``), each a non-blank
+            string, stored as a frozenset; an empty set states that the worker holds no
+            role. ``None`` means not known: a run whose level has a role-restricted
+            allowance then has a ``missing_fact`` blocker and leaves the allowance out.
         contribution_history: First enrolment in a mandatory pension scheme and
-            contributory option, from which the engine derives whether the IVS massimale
-            applies.  ``None`` means not known: a run whose INPS base crosses the
-            massimale then has an undetermined contribution and a ``missing_fact``
-            blocker.
+            contributory option, which set whether the IVS massimale applies.  ``None``
+            means not known: a run whose INPS base crosses the massimale then has an
+            undetermined contribution and a ``missing_fact`` blocker.
         sector: Private or public sector of the employment, for the regimes restricted
             to one sector.  ``None`` means not known: those regimes are then ``unknown``
             and the result provisional.  It is not derived from the CCNL: a public
@@ -144,6 +139,9 @@ class Employment:
         holiday_company_offset: Company holiday compensation already paid for the
             eligible former-worker holidays of this month. Zero states no offset;
             ``None`` means the company arrangement is unknown.
+        una_tantum_reduced_months: Full-time months of the period of an una tantum
+            lost to unpaid absences, part time and agreed reductions of hours; zero
+            states none, ``None`` unknown (``UnaTantum.period_reductions``).
         prior_extra_month_amount: Annual extra remuneration month(s) already received
             beyond the thirteenth at the contract's entry, excluding merit bonuses,
             as a full monthly amount before accrual proration; zero for none,
@@ -206,6 +204,7 @@ class Employment:
     erc_amount: Decimal | None = None
     prior_extra_month_amount: Decimal | None = None
     holiday_company_offset: Decimal | None = None
+    una_tantum_reduced_months: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
@@ -263,6 +262,7 @@ class Employment:
         object.__setattr__(self, "personal_withholdings", withholdings)
         for name in (
             "holiday_company_offset",
+            "una_tantum_reduced_months",
             "prior_extra_month_amount",
             "erc_amount",
         ):

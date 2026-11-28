@@ -724,6 +724,8 @@
         "covers_from": "2022-01-01",
         "covers_until": "2023-03-31",
         "in_service_on": "2024-03-22",
+        "apprentice_pay_level": true,
+        "period_reductions": true,
         "installments": [
           {
             "paid_in": "2024-07-01",
@@ -735,7 +737,9 @@
               "IV": "175.00",
               "V": "158.11",
               "VI": "141.95",
-              "VII": "121.53"
+              "VII": "121.53",
+              "OV1": "165.20",
+              "OV2": "138.69"
             }
           },
           {
@@ -748,12 +752,14 @@
               "IV": "175.00",
               "V": "158.11",
               "VI": "141.95",
-              "VII": "121.53"
+              "VII": "121.53",
+              "OV1": "165.20",
+              "OV2": "138.69"
             }
           }
         ],
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "cnel-20260-terziario-confesercenti-2024",
@@ -763,18 +769,106 @@
               "published_on": "2024-03-22",
               "sha256": "3b40cf4b51935290efb18c1ff22b3d1a51f7cd09720dc204c0f4295d3cf26cd9"
             },
-            "page": "49-50",
-            "section": "Una tantum",
-            "quote": "Ai soli fini del computo tale importo, suddivisibile in 15 quote mensili, o frazioni, verrà determinato in proporzione alla durata del rapporto ed all'effettivo servizio prestato nel periodo che va dal 1° gennaio 2022 al 31 marzo 2023. L'importo forfettario aggiuntivo \"una tantum\" di cui sopra verrà erogato in due rate, la prima rata di 175 euro con la retribuzione di luglio 2024, la seconda rata di 175 euro con la retribuzione di luglio 2025. [...] Quadro € 303,81 I € 273,67 II € 236,73 III € 202,34 IV € 175,00 V € 158,11 VI € 141,95 VII € 121,53"
+            "page": "50",
+            "section": "Importo forfettario aggiuntivo \"una tantum\", after Art. 213",
+            "quote": "Ai soli fini del computo tale importo, suddivisibile in 15 quote mensili, o frazioni, verrà determinato in proporzione alla durata del rapporto ed all'effettivo servizio prestato nel periodo che va dal 1° gennaio 2022 al 31 marzo 2023. L'importo forfettario aggiuntivo \"una tantum\" di cui sopra verrà erogato in due rate, la prima rata di 175 euro con la retribuzione di luglio 2024, la seconda rata di 175 euro con la retribuzione di luglio 2025. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di [...] l'importo di cui sopra in misura riproporzionata in base al trattamento economico [...] dicembre 2019 con le medesime decorrenze sopra stabilite [...] Livello 01/07/2024 01/07/2025 Quadro €303,81 € 303,81 I €273,67 € 273,67 [...] € 175,00 € 175,00 [...] VI € 141,95 € 141,95 [...] € 121,53 € 121,53 [...] I categoria € 165,20 [...] 138,69 € 138,69"
           },
-          "transformation": "Two installments of the table, each in proportion to the months served in the 15 months of 2022-2023, to the workers in force on 22 March 2024, the day of signature; part-time in proportion to the hours.",
-          "note": "The text counts the months 'o frazioni' without a day threshold: the model's 15 days make a month. The table also prints 165.20 and 138.69 for the operatori di vendita of the I and II categoria, and the apprentices take the amount 'riproporzionata in base al trattamento economico': neither is modelled apart.",
+          "transformation": "Two installments, with the pay of July 2024 and of July 2025, of the per-level amounts of the table (IV 175.00), the operatori di vendita of I and II categoria (OV1, OV2) by their own rows 165.20 and 138.69, to the workers in force on 22 March 2024, the day of signature (p. 1). Each is owed by the months served in the 15 months from 1 January 2022 to 31 March 2023 over 15, less the months the worker lost to the reductions of the clause (period_reductions). An apprentice is owed the amount of the level the under-classification of art. 53 of the CCNL of 12 December 2019 pays in the run of the installment (two levels below the destination in the first half, one in the second; level VII in the first half of a level VI apprenticeship): the table is reparametrated by level, so the amount of the level paid is the una tantum 'riproporzionata in base al trattamento economico' (apprentice_pay_level).",
+          "note": "Scanned PDF: the quote is read from the OCR of the page. The amounts were read on the page image at 300 dpi; the quote keeps the table fragments the tesseract OCR reads verbatim (it misreads rows II, III, V, VII and the II categoria). The amounts the employer paid from 1 January 2022 'a titolo di futuri aumenti contrattuali' are absorbed by the una tantum up to its amount: an employer advance is not an engine input.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-01T23:52:20Z",
-            "verification_status": "unverified",
-            "effective_from": "2024-07-01"
+            "extraction_timestamp": "2026-11-28T15:00:00Z",
+            "effective_from": "2024-07-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-confesercenti-close"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confesercenti-tu2019",
+                "title": "CCNL Terziario, Distribuzione e Servizi Confesercenti, Testo Unico 12 dicembre 2019",
+                "kind": "associazione",
+                "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+                "published_on": "2019-12-12",
+                "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+              },
+              "page": "152",
+              "section": "Art. 204 - Computo anzianità frazione annua",
+              "quote": "Ad eccezione degli effetti derivanti dalla normativa sugli scatti di anzianità, le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
+            },
+            "transformation": "The renewal splits the una tantum in '15 quote mensili, o frazioni' of the service from 1 January 2022 to 31 March 2023; art. 204 counts a fraction of a month of at least 15 days as a whole month for every contractual effect but the scatti: month_min_days 15, over the 15 months of the period. A hire or a termination within the period is read on the employment period. The unpaid absences, leaves, suspensions and union-agreed reductions of hours of the period reduce it in proportion (p. 50): the caller states the full-time months they took (Employment.una_tantum_reduced_months), which come off the months served.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T15:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-confesercenti-close"
+            }
+          },
+          "part_time": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-20260-terziario-confesercenti-2024",
+                "title": "Accordo di rinnovo del CCNL Terziario, distribuzione e servizi Confesercenti, 22 marzo 2024 (archivio CNEL 20260)",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20260.pdf",
+                "published_on": "2024-03-22",
+                "sha256": "3b40cf4b51935290efb18c1ff22b3d1a51f7cd09720dc204c0f4295d3cf26cd9"
+              },
+              "page": "50",
+              "section": "Importo forfettario aggiuntivo \"una tantum\", after Art. 213",
+              "quote": "sarà inoltre ridotto proporzionalmente per i casi di assenze [...] retribuite, part-time, sospensioni e/o riduzioni dell'orario di lavoro concordate con accordo sindacale, instaurazioni e cessazioni di rapporti di lavoro durante il periodo di cui al comma 2 del presente articolo."
+            },
+            "transformation": "The part time reduces the una tantum by its share of the hours in the months of the covered period, not by the hours of the run of the installment: the caller states it with the other reductions as full-time months lost (half of a month at half time is 0.5), and the engine does not apply the ratio of the hours of the run (period_reductions).",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T15:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-confesercenti-close"
+            }
+          },
+          "taxation": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-20260-terziario-confesercenti-2024",
+                "title": "Accordo di rinnovo del CCNL Terziario, distribuzione e servizi Confesercenti, 22 marzo 2024 (archivio CNEL 20260)",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20260.pdf",
+                "published_on": "2024-03-22",
+                "sha256": "3b40cf4b51935290efb18c1ff22b3d1a51f7cd09720dc204c0f4295d3cf26cd9"
+              },
+              "page": "50",
+              "section": "Importo forfettario aggiuntivo \"una tantum\", after Art. 213",
+              "quote": "Ai soli fini del computo tale importo, suddivisibile in 15 quote mensili, o frazioni, verrà determinato in proporzione alla durata del rapporto ed all'effettivo servizio prestato nel periodo che va dal 1° gennaio 2022 al 31 marzo 2023. [...] sopra indicato non sarà utile ai fini del computo di alcun istituto contrattuale [...] le parti dichiarano definitivamente assolta ogni spettanza economica riferita o comunque riferibile all'intero periodo di carenza contrattuale"
+            },
+            "transformation": "The una tantum settles the pay of the vacancy, measured on the months from 1 January 2022 to 31 March 2023: it is the arrears of those months, all of years before the payments of 2024 and 2025, taxed apart (art. 17 c. 1 lett. b TUIR). It enters no contractual institute, the TFR included.",
+            "note": "Scanned PDF: the quote is read from the OCR of the page.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-28T15:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-confesercenti-close"
+            }
           }
         }
       }
@@ -4537,22 +4631,12 @@
       },
       {
         "kind": "info",
-        "text": "UNA TANTUM 2024-2025 (renewal of 22/03/2024, CNEL 20260, pp. 49-50): EUR 350 at level IV, two installments with the July 2024 and July 2025 pay (per installment Q 303.81 to VII 121.53), to the workers in force on 22/03/2024, in proportion to the months served from 1/1/2022 to 31/3/2023, outside the TFR: una tantum UT_2024_2025."
+        "text": "UNA TANTUM 2024-2025 (renewal of 22/03/2024, CNEL 20260, pp. 49-50): EUR 350 at level IV, two installments with the July 2024 and July 2025 pay (per installment Q 303.81 to VII 121.53, operatori di vendita 165.20 and 138.69), to the workers in force on 22/03/2024, in proportion to the months served from 1/1/2022 to 31/3/2023 less those lost to unpaid absences, part time and agreed reductions, outside the TFR: una tantum UT_2024_2025."
       },
       {
-        "kind": "simplification",
-        "text": "UNA TANTUM 2024-2025, apprentices and operatori di vendita: the apprentices take the una tantum 'riproporzionata in base al trattamento economico' and the operatori di vendita of the I and II categoria 165.20 and 138.69 per installment (p. 50); the engine pays them the amount of the level.",
-        "capability": "una_tantum",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "una_tantum_apprentices_sales",
-          "applies_when": {
-            "trigger": "outside_input",
-            "effective_from": "2024-07-01",
-            "effective_until": "2025-08-01"
-          },
-          "remediation": "Reproportion the una tantum of the apprentices and pay the operatori di vendita their row."
-        }
+        "kind": "info",
+        "text": "UNA TANTUM 2024-2025, apprentices and operatori di vendita (renewal of 22/03/2024, p. 50): the operatori di vendita of the I and II categoria are owed their rows, 165.20 and 138.69 per installment (OV1, OV2); an apprentice the amount of the level the apprenticeship pays in the run of the installment (UnaTantum.apprentice_pay_level). The unpaid absences, part time and agreed reductions of hours of 1/1/2022-31/3/2023 come off the months served (Employment.una_tantum_reduced_months).",
+        "capability": "una_tantum"
       },
       {
         "kind": "simplification",
@@ -4719,7 +4803,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "0c6963c431f6c366f820fdfc46bad8380d4f74d6ee33ee78ba554241ec52efe4",
+    "source_hash": "6b1e51a756e6e8500cef13871dd2b431791128d5b2251c299a616f8869b94692",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6230,6 +6314,43 @@
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0; https://c, sha256 31788db6977a060829e19b5f4a6f2ed5528d774a62c14be677e55cf2076b7870)."
       }
     },
+    "travel_allowance": {
+      "habitual_discount": "0.10",
+      "long_mission_discount": "0.10",
+      "daily_share": {
+        "rate": "2",
+        "base": "pay",
+        "divisor": "26",
+        "no_overnight_discount": "0.3333333333"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confesercenti-tu2019",
+            "title": "CCNL Terziario, Distribuzione e Servizi Confesercenti, Testo Unico 12 dicembre 2019",
+            "kind": "associazione",
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "published_on": "2019-12-12",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          },
+          "page": "138",
+          "section": "Art. 179 - Missioni, commi 2-5",
+          "quote": "In tal caso al personale - fatta eccezione per gli operatori di vendita - compete: [...] 4) una diaria non inferiore al doppio della quota giornaliera della retribuzione di fatto di cui all’art. 208; qualora non vi sia pernottamento fuori sede la diaria verrà [...] di un terzo. Per le missioni di durata superiore al mese verrà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali. In luogo delle diarie di cui al n. 4) del secondo comma, nonché della diaria di cui al terzo comma del presente articolo, il datore di lavoro ha facoltà di corrispondere il [...] a piè di lista delle spese di vitto e alloggio, con trattamento uniforme per tutto il personale."
+        },
+        "transformation": "Each day of missione is paid at least twice the daily quota of the retribuzione di fatto of art. 208, the monthly pay over the divisore convenzionale 26 of art. 210 (p. 155): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated; nor for the operatori di vendita, whom art. 179 leaves out, nor for the flat travel pay of the movers and the drivers of arts. 180-181, which replaces it. Art. 249 (p. 171) leaves a non-continuative diaria out of the TFR and a continuative one only for its IRPEF-exempt share: the event states it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-28T15:00:00Z",
+          "effective_from": "2019-12-12",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-28T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-28-ai-confesercenti-close"
+        }
+      }
+    },
     "capability_basis": {
       "shift_work": {
         "kind": "none_in_ccnl",
@@ -6816,6 +6937,38 @@
         "independence": "separate_model",
         "checked": [
           "work_rules"
+        ]
+      },
+      {
+        "id": "2026-11-28-ai-confesercenti-close",
+        "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum 2024-2025 of the renewal of 22 March 2024 (amounts, operatori di vendita, apprentices, readings of the months, the part time and the taxation) and the diaria of art. 179 of the Testo Unico.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          },
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20260.pdf",
+            "sha256": "3b40cf4b51935290efb18c1ff22b3d1a51f7cd09720dc204c0f4295d3cf26cd9"
+          }
+        ],
+        "findings": [
+          "The una tantum table read on the page image of p. 50 (300 dpi): the per-level amounts confirmed, the rows of the operatori di vendita (I categoria 165.20, II categoria 138.69) added for OV1 and OV2.",
+          "The apprentices take the amount 'riproporzionata in base al trattamento economico' of the CCNL of 12 December 2019: the amount of the level art. 53 pays them, read in the run of the installment.",
+          "The clause reduces the una tantum for the unpaid absences, the part time and the agreed reductions of the covered period: the engine took off none and reduced by the hours of the run; it now takes the full-time months lost from the caller and pays none while they are not stated.",
+          "The una tantum was derived and unverified: verified, with the readings of art. 204 (15 days make a month) and of p. 50.",
+          "Travel: art. 179 sets twice the daily quota of the retribuzione di fatto (art. 210: over 26), a third less without the overnight stay, 10% less over a month or for habitual travel; not amended by the 2024 texts.",
+          "Left as stated in the provenance: the absorption of the advances paid from 1 January 2022 'a titolo di futuri aumenti contrattuali', an amount of the employer the engine has no input for."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.una_tantum",
+          "coverage.notes",
+          "work_rules.travel_allowance"
         ]
       }
     ],

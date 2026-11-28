@@ -44,6 +44,12 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "Employment.una_tantum_reduced_months": (
+        "read only by the una tantum of the Terziario Confesercenti, paid in "
+        "July 2024 and July 2025, years the bundle has no tax tables for; "
+        "tests/mutation/ccnl_engine/compensation/test_terziario_una_tantum.py "
+        "exercises the stated and the missing fact"
+    ),
     "Employment.weekly_shifts": (
         "read only by the Federmeccanica PAR hours of 18 and 21 weekly shifts, "
         "from 2027, which no registry pair reaches; tests/mutation/ccnl_engine/"

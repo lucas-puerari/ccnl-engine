@@ -88,6 +88,16 @@ class UnaTantum(BaseModel):
         permanent_only: Whether only a permanent worker is owed it (Poste
             Allegato 10: "esclusivamente al personale con contratto a tempo
             indeterminato").
+        apprentice_pay_level: Whether an apprentice on a track below the
+            destination level is owed the amount of the level the
+            apprenticeship pays in the run of the installment, not that of
+            the destination (Terziario Confesercenti 22 March 2024: "in
+            misura riproporzionata in base al trattamento economico").
+        period_reductions: Whether the clause reduces it for the unpaid
+            absences, the part time and the agreed reductions of hours of
+            the covered period: the months the worker lost to them are
+            :attr:`~ccnl_engine.employment.inputs.Employment.una_tantum_reduced_months`,
+            and the hours of the run do not reduce it.
         installments: Its payments, in date order.
         provenance: The clause.
         readings: The clauses of the readings the engine pays it with,
@@ -103,6 +113,8 @@ class UnaTantum(BaseModel):
     accrual_denominator: int | None = Field(default=None, ge=1)
     in_service_on: date | None = None
     permanent_only: bool = False
+    apprentice_pay_level: bool = False
+    period_reductions: bool = False
     installments: tuple[UnaTantumInstallment, ...] = Field(min_length=1)
     provenance: RuleProvenance
     readings: UnaTantumReadings | None = None

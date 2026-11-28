@@ -80,4 +80,10 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("erc_amount", request.erc_amount, Decimal, True),
         ("prior_extra_month_amount", request.prior_extra_month_amount, Decimal, True),
         ("holiday_company_offset", request.holiday_company_offset, Decimal, True),
+        (
+            "una_tantum_reduced_months",
+            request.una_tantum_reduced_months,
+            Decimal,
+            True,
+        ),
     )

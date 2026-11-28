@@ -261,7 +261,7 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     page = report.render(built)
 
     assert f"**Complete: 37/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 4." in page
+    assert "complete except declared residuals: 5." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
@@ -412,7 +412,7 @@ def test_the_provisional_limitations_are_not_gaps() -> None:
     assert "disability_permit_tfr" not in met
     assert "una_tantum_readings" not in met
     assert "sickness_cumulation_window" not in {*met, *outside}
-    paying, _ = report.ccnl_limitations(load_ccnl("terziario-confesercenti"), engine)
+    paying, _ = report.ccnl_limitations(load_ccnl("poste-italiane-k700"), engine)
     assert "una_tantum_readings" in paying
 
 

@@ -166,6 +166,9 @@ class PeriodCalculationRequest:
             ``tfr_treasury_fund`` whether the TFR goes to the Fondo Tesoreria.
         holiday_company_offset: Company compensation already paid for eligible
             former-worker holiday supplements of this month; zero means none.
+        una_tantum_reduced_months: Full-time months of the period of an una
+            tantum lost to unpaid absences, part time and agreed reductions of
+            hours; zero means none, ``None`` unknown.
         prior_extra_month_amount: Full extra monthly remuneration already
             received beyond the thirteenth at contract entry, excluding merit
             bonuses; zero states none, ``None`` is unknown.
@@ -228,6 +231,7 @@ class PeriodCalculationRequest:
     erc_amount: Decimal | None = None
     prior_extra_month_amount: Decimal | None = None
     holiday_company_offset: Decimal | None = None
+    una_tantum_reduced_months: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
     tax_returns: tuple[Form730Settlement, ...] = ()
@@ -247,20 +251,18 @@ class PeriodCalculationRequest:
         require_instances(
             "PeriodCalculationRequest", self._field_specs(), feature="period_request"
         )
-        require_decimal(
-            self.hourly_pay_elements,
-            "PeriodCalculationRequest.hourly_pay_elements",
-            feature="period_request",
-            minimum=Decimal(0),
-            optional=True,
-        )
-        require_decimal(
-            self.holiday_company_offset,
-            "PeriodCalculationRequest.holiday_company_offset",
-            feature="period_request",
-            minimum=Decimal(0),
-            optional=True,
-        )
+        for name in (
+            "hourly_pay_elements",
+            "holiday_company_offset",
+            "una_tantum_reduced_months",
+        ):
+            require_decimal(
+                getattr(self, name),
+                f"PeriodCalculationRequest.{name}",
+                feature="period_request",
+                minimum=Decimal(0),
+                optional=True,
+            )
         check_level_start(
             self.level_started_on,
             self.employment_period,

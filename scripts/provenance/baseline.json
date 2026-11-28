@@ -757,9 +757,6 @@
     "agreement/tabacco-apti.json": [
       "tabacco-apti/sickness_rules"
     ],
-    "agreement/terziario-confesercenti.json": [
-      "terziario-confesercenti/una_tantum_apprentices_sales"
-    ],
     "agreement/tessile-moda-artigianato-confartigianato.json": [
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors",
