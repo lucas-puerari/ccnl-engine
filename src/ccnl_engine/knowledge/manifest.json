@@ -969,7 +969,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/federcasa",
       "ruleset_version": "2026.2",
-      "source_hash": "9157ea0fe4d75e800dc9ebdbc94ff4d75a6c3eb7a01e91c495763348cb15d1e5",
+      "source_hash": "f2ed84c7acd9c831a58beeb20c84bae4f377aeadc31bda0c983a325942efe938",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/federcasa.json.gz"
@@ -3521,7 +3521,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "77cbd843d0bbef68dbaadeba827c6254d4109389e559f9576382a7db0a183f78",
+      "source_hash": "c9f9bee64fa01484d70e90504474de180916ddbe63b32ad82c91dbbc44a7db06",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/federcasa.json.gz",

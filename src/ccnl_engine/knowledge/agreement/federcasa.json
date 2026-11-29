@@ -119,16 +119,30 @@
       },
       {
         "kind": "simplification",
-        "text": "CCNL expired 31/12/2024. Art. 4 B.5-8 mandates IVC (Indennità Vacanza Contrattuale) at 30% of IPCA (~Mar 2025) and 50% (~Sep 2025) during the renewal gap. Engine models tabellare only; IVC during the gap is not included. This is a structural out-of-scope element (ultrattività compensation, not a tabellare change).",
+        "text": "IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "ivc_renewal_gap",
           "applies_when": {
             "trigger": "owed",
-            "effective_from": "2025-01-01"
+            "effective_from": "2025-04-01",
+            "effective_until": "2025-07-01"
           },
-          "remediation": "Source the IVC dates and amounts of Art. 4 B.5-8 (30% then 50% of IPCA) and add them as a time-bound allowance, or close the gap when the renewal is modelled."
+          "remediation": "Find the date the 2025-2027 platform was presented to Federcasa, or a company circular, and model the 30% IVC of art. 4 B c. 6 before July 2025 if it was owed.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c",
+              "title": "CCNL 2022-2024 art. 4 B cc. 5-8 (p. 10): the 30% starts three months after the expiry or after the platform if later; no date."
+            },
+            {
+              "url": "https://www.uilfp.it/wp-content/uploads/2025/07/542federcasa.pdf",
+              "sha256": "81393e66dee716cf26662bb58174ccd9af28a7fa7382b63ed6c1a71430e1bc64",
+              "title": "UIL FPL circular 542/25 of 10/07/2025: the IVC 'verrà corrisposta dalle Aziende ... a partire dal corrente mese di luglio' (art. 4 cc. 6 e 7); no amounts, no platform date. Also read: the CNEL T611 archive, FP CGIL pages of 03/02/2025 and 25/09/2025 (platform shared with workers on 30/01/2025, shown to Federcasa on 24/09/2025) on 2026-11-29."
+            }
+          ]
         }
       }
     ]
@@ -536,7 +550,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "34.83",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "3483.40 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 34.83, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "3483.40 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 34.83, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -587,7 +666,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "30.02",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "3001.82 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 30.02, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "3001.82 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 30.02, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -638,7 +782,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "27.74",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "2773.72 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 27.74, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "2773.72 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 27.74, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -689,7 +898,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "25.43",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "2542.96 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 25.43, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "2542.96 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 25.43, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -740,7 +1014,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "23.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "2358.35 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 23.58, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "2358.35 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 23.58, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -791,7 +1130,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "21.69",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "2169.12 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 21.69, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "2169.12 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 21.69, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -842,7 +1246,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "21.44",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "2143.87 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 21.44, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "2143.87 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 21.44, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -893,7 +1362,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "20.84",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "2084.39 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 20.84, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "2084.39 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 20.84, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -944,7 +1478,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "19.79",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "1979.16 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 19.79, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "1979.16 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 19.79, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -995,7 +1594,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "18.75",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "1874.51 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 18.75, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "1874.51 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 18.75, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1046,7 +1710,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "18.30",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "1829.95 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 18.30, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "1829.95 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 18.30, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1097,7 +1826,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "17.62",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "1762.49 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 17.62, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "1762.49 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 17.62, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1148,7 +1942,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "17.07",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "1706.87 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 17.07, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "1706.87 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 17.07, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1199,7 +2058,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "16.99",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "1699.39 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 16.99, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "1699.39 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 16.99, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1250,7 +2174,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "16.02",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "1601.65 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 16.02, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "1601.65 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 16.02, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1301,7 +2290,72 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IVC",
+          "description": "Indennità di vacanza contrattuale (art. 4 B c. 7): 50% of the ISTAT IPCA-NEI forecast for 2025 (2.0%) on the stipendio, from July 2025 until the renewal absorbs it",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-01",
+                "valid_until": "2025-07-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "15.48",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-federcasa-2022-2024-pdf",
+                      "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                      "kind": "associazione",
+                      "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                      "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+                    },
+                    "page": "10",
+                    "section": "Art. 4 B c. 7 (scanned, OCR)",
+                    "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-29T10:00:00Z",
+                    "effective_from": "2025-07-01",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "1548.03 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 15.48, rounded half up to cents."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-federcasa-2022-2024-pdf",
+                "title": "CCNL Federcasa 2022-2024, art. 4 B cc. 5-8",
+                "kind": "associazione",
+                "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+                "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+              },
+              "page": "10",
+              "section": "Art. 4 B c. 7 (scanned, OCR)",
+              "quote": "Dopo sei mesi di vacanza contrattuale, detto importo è pari al 50% della previsione Istat dell'inflazione, misurata dall'ultimo indice IPCA disponibile al netto della dinamica dei prezzi dei beni energetici importati, applicata agli stipendi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T10:00:00Z",
+              "effective_from": "2025-07-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "1548.03 x 2.0% (ISTAT IPCA-NEI forecast for 2025 of 12/06/2025, https://www.istat.it/wp-content/uploads/2025/06/Comunicazione-Ipca.pdf sha256 95eff5eb362207e27ade6c349c22270873df22a5cba5ed1521166331992faf5f, p. 1) x 50% = 15.48, rounded half up to cents."
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1329,7 +2383,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "9157ea0fe4d75e800dc9ebdbc94ff4d75a6c3eb7a01e91c495763348cb15d1e5",
+    "source_hash": "f2ed84c7acd9c831a58beeb20c84bae4f377aeadc31bda0c983a325942efe938",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

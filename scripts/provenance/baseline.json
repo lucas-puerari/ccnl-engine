@@ -497,9 +497,6 @@
       "farmacie-municipalizzate-assofarm/renewal_2027_2029",
       "farmacie-municipalizzate-assofarm/terziario_rates_proxy"
     ],
-    "agreement/federcasa.json": [
-      "federcasa/ivc_renewal_gap"
-    ],
     "agreement/formazione-professionale.json": [
       "formazione-professionale/dual_apprenticeship_entry_floor"
     ],
