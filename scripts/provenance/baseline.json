@@ -403,6 +403,9 @@
     "agreement/consorzi-agrari-assocap.json": [
       "consorzi-agrari-assocap/grandfathered_consorzio_award"
     ],
+    "agreement/consorzi-di-bonifica-snebi.json": [
+      "consorzi-di-bonifica-snebi/allegato_b_trasferte"
+    ],
     "agreement/cooperative-consorzi-agricoli.json": [
       "cooperative-consorzi-agricoli/apprenticeship_passthrough",
       "cooperative-consorzi-agricoli/otd_terzo_elemento_missing"
