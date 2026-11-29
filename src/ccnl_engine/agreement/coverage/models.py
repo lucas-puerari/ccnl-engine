@@ -131,6 +131,7 @@ class CoverageNote(BaseModel):
             source=source,
             remediation=spec.remediation,
             searched=spec.searched,
+            covers=tuple(f"agreement/{ccnl_id}.json#{path}" for path in spec.covers),
             awaited=spec.awaited,
         )
 

@@ -14,9 +14,9 @@ from ccnl_engine.limitation.models import (
     ModelLimitation,
     MonetaryImpact,
     NoteLimitation,
-    SearchedDocument,
 )
 from ccnl_engine.limitation.scope.models import LimitationFacts, LimitationScope
+from ccnl_engine.limitation.search.models import SearchedDocument
 from ccnl_engine.limitation.types import ResultTotal
 
 _FACTS = LimitationFacts(
@@ -213,3 +213,15 @@ def test_a_searched_document_is_traceable(field: str, value: str) -> None:
     fields = {"url": "https://x.it/a.pdf", "sha256": "a" * 64, "title": "a"}
     with pytest.raises(ValidationError):
         SearchedDocument(**(fields | {field: value}))
+
+
+def test_only_an_unsourced_limitation_covers_rules() -> None:
+    """A rule whose source is missing is covered by a declared residual only."""
+    with pytest.raises(ValidationError, match="only an unsourced limitation covers"):
+        _limitation(covers=("agreement/x.json#accrual_rule",))
+    covered = _limitation(
+        status=LimitationStatus.UNSOURCED,
+        searched=_SEARCHED,
+        covers=("agreement/x.json#accrual_rule",),
+    )
+    assert covered.covers == ("agreement/x.json#accrual_rule",)

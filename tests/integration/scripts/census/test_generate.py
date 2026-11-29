@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
 import pytest
@@ -13,8 +14,8 @@ from ccnl_engine.limitation.loaders import load_engine_limitations
 from ccnl_engine.limitation.models import (
     LimitationStatus,
     ModelLimitation,
-    SearchedDocument,
 )
+from ccnl_engine.limitation.search.models import SearchedDocument
 from scripts.census import generate
 from scripts.completeness import report
 from scripts.provenance.evidence.check import snapshot
@@ -164,3 +165,22 @@ def _ccnl_limitations() -> list[ModelLimitation]:
         for summary in list_contracts()
         for lim in load_ccnl(summary.ccnl_id).limitations
     ]
+
+
+def test_a_rule_a_residual_covers_seeds_no_row() -> None:
+    """The missing clause a declared residual covers is not open work."""
+    rule = PayableRule("agreement/x.json", "accrual_rule", ("base_salary",), "missing")
+    residual = load_engine_limitations()[0].model_copy(
+        update={
+            "status": LimitationStatus.UNSOURCED,
+            "searched": (
+                SearchedDocument(url="https://x.it/a.pdf", sha256="e" * 64, title="a"),
+            ),
+            "covers": ("agreement/x.json#accrual_rule",),
+        }
+    )
+    ccnl = SimpleNamespace(meta=SimpleNamespace(ccnl_id="x"), limitations=(residual,))
+
+    assert generate.seeded_rows(ccnl, (), (rule,)) == []  # type: ignore[arg-type]
+    bare = SimpleNamespace(meta=SimpleNamespace(ccnl_id="x"), limitations=())
+    assert len(generate.seeded_rows(bare, (), (rule,))) == 1  # type: ignore[arg-type]

@@ -16,8 +16,8 @@ from ccnl_engine.limitation.models import (
     LimitationStatus,
     ModelLimitation,
     MonetaryImpact,
-    SearchedDocument,
 )
+from ccnl_engine.limitation.search.models import SearchedDocument
 from scripts.completeness import report
 from scripts.provenance.evidence.check import snapshot
 from scripts.provenance.rules import PayableRule
@@ -457,3 +457,18 @@ def test_the_page_lists_the_awaited_publications() -> None:
     assert "awaiting publication" in page
     assert "`provisional_inps_ruleset`:" in page
     assert "by 2027-02-28" in page
+
+
+def test_a_residual_covers_only_as_unsourced() -> None:
+    """The rules an unsourced limitation covers leave the weak rules."""
+    searched = (SearchedDocument(url="https://x.it/a.pdf", sha256="c" * 64, title="a"),)
+    base = load_engine_limitations()[0]
+    residual = base.model_copy(
+        update={
+            "status": LimitationStatus.UNSOURCED,
+            "searched": searched,
+            "covers": ("agreement/x.json#accrual_rule",),
+        }
+    )
+
+    assert report.covered_rules((base, residual)) == {"agreement/x.json#accrual_rule"}

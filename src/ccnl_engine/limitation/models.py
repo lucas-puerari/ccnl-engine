@@ -39,6 +39,7 @@ from ccnl_engine.limitation.scope.models import (
     LimitationScope,
     LimitationTrigger,
 )
+from ccnl_engine.limitation.search.models import SearchedDocument
 from ccnl_engine.limitation.types import ALL_TOTALS, ResultTotal
 
 __all__ = [
@@ -50,7 +51,6 @@ __all__ = [
     "ModelLimitation",
     "MonetaryImpact",
     "NoteLimitation",
-    "SearchedDocument",
 ]
 
 #: Lower snake case identifier of a variant.
@@ -138,32 +138,22 @@ def _require_awaited(
         raise ValueError(msg)
 
 
-class SearchedDocument(BaseModel):
-    """A document read without finding the source of a declared residual.
-
-    Attributes:
-        url: Where the document was downloaded from.
-        sha256: Lowercase hex sha256 of the file read.
-        title: What the document is, for a human reader.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    url: str = Field(pattern=r"^https?://")
-    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    title: str = Field(min_length=1)
-
-
 def _require_search(
-    status: LimitationStatus, searched: tuple[SearchedDocument, ...], name: str
+    status: LimitationStatus,
+    searched: tuple[SearchedDocument, ...],
+    name: str,
+    covers: tuple[str, ...] = (),
 ) -> None:
     """Require the search evidence on a declared residual, and only there.
 
     Raises:
         ValueError: When an unsourced limitation lists no document read, or
-            another status lists some.
+            another status lists some or covers rules.
     """
     unsourced = status is LimitationStatus.UNSOURCED
+    if covers and not unsourced:
+        msg = f"limitation {name}: only an unsourced limitation covers rules"
+        raise ValueError(msg)
     if unsourced and not searched:
         msg = f"limitation {name}: an unsourced limitation lists the documents searched"
         raise ValueError(msg)
@@ -187,6 +177,8 @@ class NoteLimitation(BaseModel):
         status: Whether it still holds.
         remediation: What closes it, for a human reader.
         searched: The documents read, for an unsourced limitation only.
+        covers: Paths of the payable rules of the CCNL file whose missing
+            source the residual declares (``accrual_rule``).
         awaited: The publication due, for an awaiting limitation only.
     """
 
@@ -198,11 +190,12 @@ class NoteLimitation(BaseModel):
     status: LimitationStatus = LimitationStatus.OPEN
     remediation: str = Field(min_length=1)
     searched: tuple[SearchedDocument, ...] = ()
+    covers: tuple[str, ...] = ()
     awaited: AwaitedPublication | None = None
 
     @model_validator(mode="after")
     def _check_searched(self) -> Self:
-        _require_search(self.status, self.searched, self.variant)
+        _require_search(self.status, self.searched, self.variant, self.covers)
         _require_awaited(self.status, self.awaited, self.variant)
         return self
 
@@ -225,6 +218,8 @@ class ModelLimitation(BaseModel):
         source: Where it is declared: the CCNL file or the engine module.
         remediation: What closes it.
         searched: The documents read, for an unsourced limitation only.
+        covers: The payable rules (``<file>#<path>``) whose missing source
+            the residual declares.
         awaited: The publication due, for an awaiting limitation only.
     """
 
@@ -242,11 +237,12 @@ class ModelLimitation(BaseModel):
     source: str = Field(min_length=1)
     remediation: str = Field(min_length=1)
     searched: tuple[SearchedDocument, ...] = ()
+    covers: tuple[str, ...] = ()
     awaited: AwaitedPublication | None = None
 
     @model_validator(mode="after")
     def _check_searched(self) -> Self:
-        _require_search(self.status, self.searched, self.id)
+        _require_search(self.status, self.searched, self.id, self.covers)
         _require_awaited(self.status, self.awaited, self.id)
         return self
 
