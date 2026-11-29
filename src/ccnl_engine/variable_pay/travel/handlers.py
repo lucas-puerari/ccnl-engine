@@ -17,9 +17,8 @@ from ccnl_engine.pay_item.services import _ZERO, _require_resolution
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
     band_series,
+    fixed_amount,
     night_amount,
-    overnight_amount,
-    quota_amount,
     share_amount,
     short_mission,
 )
@@ -159,9 +158,7 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
         or (rules.outside_municipality_only and not event.outside_municipality)
     ):
         return _ZERO
-    special = overnight_amount(event, rules, terms.ruleset)
-    if special is None and rules.quotas is not None:
-        special = quota_amount(event, rules.quotas, terms.ruleset)
+    special = fixed_amount(event, rules, terms.ruleset)
     if special is not None:
         return special
     if rules.daily_share is not None:

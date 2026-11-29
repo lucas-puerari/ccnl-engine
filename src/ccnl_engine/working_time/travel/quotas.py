@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.travel.share.rules import mission_quotas
+from ccnl_engine.working_time.travel.share.rules import expense_amount, mission_quotas
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 __all__ = [
     "band_hours",
     "band_series",
+    "fixed_amount",
     "night_amount",
     "overnight_amount",
     "quota_amount",
@@ -277,3 +278,21 @@ def band_series(band: TravelAllowanceBand, event: TravelAllowanceEvent) -> TimeS
         msg = "the CCNL sets no amount for a trasferta abroad: state daily_amount"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
     return band.abroad
+
+
+def fixed_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, ruleset: str
+) -> Decimal | None:
+    """Return the amount of a day that bands and shares do not price.
+
+    Returns:
+        The overnight amount, else the share of the documented expenses,
+        else the quotas by meals and lodging; ``None`` when the CCNL has
+        none of them, and the day is read on its bands or daily share.
+    """
+    amount = overnight_amount(event, rules, ruleset)
+    if amount is None:
+        amount = expense_amount(event, rules)
+    if amount is None and rules.quotas is not None:
+        amount = quota_amount(event, rules.quotas, ruleset)
+    return amount

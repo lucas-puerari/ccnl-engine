@@ -134,30 +134,15 @@
       "seniority_increments": "assumed"
     },
     "agreement/tabacco-apti.json": {
-      "additional_months[2025-01-01]": "assumed",
-      "employer_funds[ALIFOND].employee_min_rate[2025-01-01]": "assumed",
-      "employer_funds[ALIFOND].employee_min_rate[2025-07-01]": "assumed",
-      "employer_funds[ALIFOND].rate[2025-01-01]": "assumed",
-      "employer_funds[ALIFOND].rate[2025-07-01]": "assumed",
-      "levels[1S].fixed_allowances[CONTINGENZA]": "assumed",
       "levels[1S].fixed_allowances[EDR]": "assumed",
-      "levels[1].fixed_allowances[CONTINGENZA]": "assumed",
       "levels[1].fixed_allowances[EDR]": "assumed",
-      "levels[2].fixed_allowances[CONTINGENZA]": "assumed",
       "levels[2].fixed_allowances[EDR]": "assumed",
-      "levels[3A].fixed_allowances[CONTINGENZA]": "assumed",
       "levels[3A].fixed_allowances[EDR]": "assumed",
-      "levels[3B].fixed_allowances[CONTINGENZA]": "assumed",
       "levels[3B].fixed_allowances[EDR]": "assumed",
-      "levels[4A].fixed_allowances[CONTINGENZA]": "assumed",
       "levels[4A].fixed_allowances[EDR]": "assumed",
-      "levels[4B].fixed_allowances[CONTINGENZA]": "assumed",
       "levels[4B].fixed_allowances[EDR]": "assumed",
-      "levels[5].fixed_allowances[CONTINGENZA]": "assumed",
       "levels[5].fixed_allowances[EDR]": "assumed",
-      "levels[6].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[6].fixed_allowances[EDR]": "assumed",
-      "seniority_increments": "assumed"
+      "levels[6].fixed_allowances[EDR]": "assumed"
     },
     "agreement/tessile-pmi-uniontessile.json": {
       "additional_months[2024-04-01]": "assumed",
@@ -629,9 +614,6 @@
     "agreement/sistemazioni-idraulico-forestali-operai.json": [
       "sistemazioni-idraulico-forestali-operai/apprentice_inps_rates_unsourced",
       "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping"
-    ],
-    "agreement/tabacco-apti.json": [
-      "tabacco-apti/sickness_rules"
     ],
     "agreement/tessile-moda-artigianato-confartigianato.json": [
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",

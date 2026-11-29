@@ -138,6 +138,9 @@ class CcnlTravelAllowance(BaseModel):
         night_from_hours: Hours away from which the night allowance is due.
         overnight: Amount of a day with an overnight stay away, which absorbs
             the bands (Autostrade art. 80 c. 1 lett. c: 30 euro); ``None``.
+        expense_share: Share of the documented board and lodging of a day
+            with an overnight stay, in place of bands (Tabacco art. 36: "più
+            il 20% delle spese documentate"); ``None`` without one.
         quotas: Amounts by meals and lodging in place of the bands of hours
             (Federmeccanica); ``bands`` is then empty.
         daily_share: A share of the daily pay in place of bands and quotas
@@ -186,6 +189,7 @@ class CcnlTravelAllowance(BaseModel):
     night_allowance: TimeSeries | None = None
     night_from_hours: Decimal = Decimal(18)
     overnight: TimeSeries | None = None
+    expense_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
@@ -203,9 +207,10 @@ class CcnlTravelAllowance(BaseModel):
             bool(self.bands),
             self.quotas is not None,
             self.daily_share is not None,
+            self.expense_share is not None,
         )
         if sum(kinds) != 1:
-            msg = "a travel allowance has bands, quotas or a daily share, exactly one"
+            msg = "bands, quotas, a daily or an expense share: exactly one"
             raise ValueError(msg)
         return self
 

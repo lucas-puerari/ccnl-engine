@@ -1,4 +1,4 @@
-"""The whole quotas of the diaria the hours of a mission count."""
+"""The quotas of a mission, and the share of the documented expenses."""
 
 from __future__ import annotations
 
@@ -7,12 +7,14 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
     from ccnl_engine.working_time.travel.share.models import MissionQuotas
 
-__all__ = ["mission_quotas"]
+__all__ = ["expense_amount", "mission_quotas"]
 
 _ZERO = Decimal(0)
 
@@ -59,3 +61,23 @@ def mission_quotas(event: TravelAllowanceEvent, quotas: MissionQuotas) -> Decima
         _require(event, "rest_day_part", "whether it covers part of a day off")
         count += 1 if event.rest_day_part else 0
     return count
+
+
+def expense_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance
+) -> Decimal | None:
+    """Return the share of the documented expenses of the day, if the CCNL pays one.
+
+    Returns:
+        ``expense_share`` of ``documented_expenses`` for a day with an
+        overnight stay, zero without one (Tabacco art. 36: "Qualora il
+        servizio richieda il pernottamento fuori sede [...] più il 20% delle
+        spese documentate"); ``None`` when the CCNL pays no such share.
+    """
+    if rules.expense_share is None:
+        return None
+    _require(event, "overnight", "whether the day has an overnight stay away")
+    if not event.overnight:
+        return _ZERO
+    _require(event, "documented_expenses", "the documented board and lodging")
+    return money((event.documented_expenses or _ZERO) * rules.expense_share)

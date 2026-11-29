@@ -307,8 +307,7 @@
         "edilizia-pmi-confapi-aniem",
         "forze-polizia-ordinamento-civile",
         "legno-lapidei-artigianato-confartigianato",
-        "organizzazioni-allevatori-aia",
-        "tabacco-apti"
+        "organizzazioni-allevatori-aia"
       ],
       "applies_when": {
         "trigger": "path"
@@ -324,7 +323,8 @@
       "monetary_impact": "unknown",
       "status": "unsourced",
       "rulesets": [
-        "operai-agricoli-florovivaisti"
+        "operai-agricoli-florovivaisti",
+        "tabacco-apti"
       ],
       "applies_when": {
         "trigger": "path"
@@ -336,6 +336,11 @@
           "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
           "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c",
           "title": "CCNL operai agricoli e florovivaisti 2022-2025, arts. 61-63 (PDF pp. 60-62): 180 days of conservazione del posto, no window."
+        },
+        {
+          "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
+          "sha256": "8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3",
+          "title": "Tabacco sciolto, renewal of 02/07/2025, art. 34 (PDF pp. 8-9), and CCNL 2017-2020 art. 34: the operai keep the job 180 days and are paid to the 180th day of the illness, no window over separate episodes (the impiegati sum their interruptions unless one year apart, modelled)."
         },
         {
           "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",

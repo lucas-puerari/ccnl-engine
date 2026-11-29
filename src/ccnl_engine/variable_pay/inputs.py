@@ -24,6 +24,7 @@ _TRAVEL_SPANS = (
     ("hours_away", Decimal(24)),
     ("mission_hours", None),
     ("distance_km", None),
+    ("documented_expenses", None),
 )
 _TRAVEL_FLAGS = ("outside_municipality", "abroad", "trasfertista", "habitual_travel")
 _BONUS_KINDS = ("bonus", "productivity_bonus", "contract_renewal", "commission")
@@ -187,18 +188,15 @@ class TravelAllowanceEvent:
             ``"none"`` gives the largest exemption.
         daily_amount: Allowance paid for each day in EUR, above 0; ``None``
             takes the CCNL amount for :attr:`hours_away`.
-        hours_away: Hours away of each day, read with ``daily_amount``
-            ``None`` to select the CCNL span.
+        hours_away: Hours away of each day, for the CCNL span.
         tfr_base: What enters the TFR base: ``"none"``, ``"whole"``, or
             ``"above_exempt"`` (the part above the exemption); ``None``
             takes the CCNL rule, required without one.
         abroad: Whether the trasferta is abroad, with the higher cap.
-        trasfertista: Whether the worker is bound by contract to work in
-            places always different (art. 51 c. 6 TUIR, 50% exempt):
-            not supported, the event is rejected.
+        trasfertista: A worker bound to always different places (art. 51 c. 6
+            TUIR, 50% exempt): not supported, the event is rejected.
         mission_hours: Total hours of a mission (mission bands or quotas).
-        habitual_travel: Whether duties require habitual travel for CCNL rates;
-            distinct from the fiscal status ``trasfertista``.
+        habitual_travel: Whether the duties require habitual travel (CCNL rates).
         mission_over_month: Whether the mission exceeds one calendar month.
         mission_over_two_months: Whether it exceeds two calendar months.
         meals: Meals of each day the CCNL quota is due for (0 to 2), for a
@@ -213,14 +211,15 @@ class TravelAllowanceEvent:
         mission_days: Calendar days of the whole mission, read by a CCNL that
             pays only a mission of several days (AGIDAE Scuola art. 36 c. 2),
             which rejects ``None``.
-        distance_km: Kilometres of the trip, read by a CCNL with bands by
-            distance (Contoterzismo art. 25), which rejects ``None``.
+        distance_km: Kilometres of the trip (Contoterzismo art. 25 bands).
         board_in_kind: Whether board and lodging are agreed in kind, at par
             with those of the travellers, read by a CCNL that then pays
             bands of hours away in place of its quotas (Autorimesse art.
             22); ``None`` when not stated, which such a CCNL rejects.
         rest_day_part: Whether the mission starts before 18.00 or ends after
             13.00 on a non-working day (Energia art. 42: one more quota).
+        documented_expenses: Documented board and lodging of each day, of
+            which a CCNL pays a share (Tabacco art. 36: 20%).
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -248,6 +247,7 @@ class TravelAllowanceEvent:
     distance_km: Decimal | None = None
     board_in_kind: bool | None = None
     rest_day_part: bool | None = None
+    documented_expenses: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
