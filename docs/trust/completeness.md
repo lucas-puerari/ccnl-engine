@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 46/136 CCNLs**; complete except declared residuals: 14. Bundle: 142 weak rules, 213 open limitations (213 with a monetary impact), 52 declared residuals.
+**Complete: 46/136 CCNLs**; complete except declared residuals: 14. Bundle: 142 weak rules, 208 open limitations (208 with a monetary impact), 52 declared residuals.
 
 ## Declared window
 
@@ -112,7 +112,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [dirigenza-funzioni-locali-aran](../contracts/dirigenza-funzioni-locali-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [dirigenza-istruzione-ricerca-aran](../contracts/dirigenza-istruzione-ricerca-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete except 1 declared residual |
 | [dirigenza-sanitaria-area-sanita-aran](../contracts/dirigenza-sanitaria-area-sanita-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
-| [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 4 rows | tables from 2026-03-01; 4 open requirements; 1 weak rule; 2 monetary limitations; 1 outside_input limitation; 2 non-native capabilities |
+| [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 2 rows | tables from 2026-03-01; 2 open requirements; 1 weak rule; 1 outside_input limitation; 2 non-native capabilities |
 | [distribuzione-cooperativa-ancc](../contracts/distribuzione-cooperativa-ancc.md) | `commercio` | exploratory | — | 0 rows | complete except 2 declared residuals |
 | [dmo-federdistribuzione](../contracts/dmo-federdistribuzione.md) | `commercio` | reviewed | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability; 2 declared residuals |
 | [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 13 rows | 13 open requirements; 4 monetary limitations; 9 outside_input limitations; 3 non-native capabilities |
@@ -154,7 +154,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [legno-lapidei-artigianato-confartigianato](../contracts/legno-lapidei-artigianato-confartigianato.md) | `legno-arredamento` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 4 non-native capabilities |
 | [logistica-trasporto-confetra](../contracts/logistica-trasporto-confetra.md) | `trasporti-logistica` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [logistica-trasporto-confetra-viaggiante](../contracts/logistica-trasporto-confetra-viaggiante.md) | `trasporti-logistica` | reviewed | — | 2 rows | 2 open requirements; 2 outside_input limitations; 3 non-native capabilities |
-| [marittimi-industria-armatoriale](../contracts/marittimi-industria-armatoriale.md) | `trasporti-logistica` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 3 non-native capabilities |
+| [marittimi-industria-armatoriale](../contracts/marittimi-industria-armatoriale.md) | `trasporti-logistica` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 3 non-native capabilities |
 | [materiali-costruzione-lapidei-confapi](../contracts/materiali-costruzione-lapidei-confapi.md) | `materiali-estrattive` | exploratory | — | 22 rows | 22 open requirements; 20 weak rules; 1 monetary limitation; 1 outside_input limitation; 7 non-native capabilities |
 | [metalmeccanica-cooperative](../contracts/metalmeccanica-cooperative.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [metalmeccanico-artigianato](../contracts/metalmeccanico-artigianato.md) | `metalmeccanica` | exploratory | 2026-12-31 | 3 rows | 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 7 non-native capabilities |
@@ -169,7 +169,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [orafi-argentieri-industria-federorafi](../contracts/orafi-argentieri-industria-federorafi.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [organizzazioni-allevatori-aia](../contracts/organizzazioni-allevatori-aia.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 1 non-native capability |
 | [ortofrutticoli-agrumari](../contracts/ortofrutticoli-agrumari.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [panificazione-artigianato-confartigianato](../contracts/panificazione-artigianato-confartigianato.md) | `alimentare` | exploratory | — | 3 rows | 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 2 non-native capabilities; 1 declared residual |
+| [panificazione-artigianato-confartigianato](../contracts/panificazione-artigianato-confartigianato.md) | `alimentare` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 2 non-native capabilities; 1 declared residual |
 | [panificazione-assipan](../contracts/panificazione-assipan.md) | `alimentare` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [pelli-cuoio-industria-assopellettieri](../contracts/pelli-cuoio-industria-assopellettieri.md) | `pelli-calzature` | exploratory | — | 5 rows | 5 open requirements; 3 weak rules; 2 monetary limitations; 6 non-native capabilities |
 | [portieri-fabbricati-confedilizia](../contracts/portieri-fabbricati-confedilizia.md) | `servizi-immobiliari` | exploratory | — | 3 rows | 3 open requirements; 1 monetary limitation; 2 outside_input limitations; 6 non-native capabilities |
@@ -200,7 +200,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [trasporto-ferroviario-agens](../contracts/trasporto-ferroviario-agens.md) | `trasporti-logistica` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 6 non-native capabilities |
 | [turismo-federalberghi](../contracts/turismo-federalberghi.md) | `turismo` | production | — | 6 rows | 6 open requirements; 2 monetary limitations; 4 outside_input limitations; 2 non-native capabilities; 2 declared residuals |
-| [turismo-federalberghi-alberghi-minori](../contracts/turismo-federalberghi-alberghi-minori.md) | `turismo` | exploratory | — | 8 rows | 8 open requirements; 3 monetary limitations; 5 outside_input limitations; 2 non-native capabilities; 1 declared residual |
+| [turismo-federalberghi-alberghi-minori](../contracts/turismo-federalberghi-alberghi-minori.md) | `turismo` | exploratory | — | 7 rows | 7 open requirements; 3 monetary limitations; 4 outside_input limitations; 2 non-native capabilities; 1 declared residual |
 | [uneba-uneba](../contracts/uneba-uneba.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [universita-aran](../contracts/universita-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [universita-tecnologi-aran](../contracts/universita-tecnologi-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

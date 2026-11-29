@@ -152,7 +152,12 @@ def test_every_weak_rule_and_open_limitation_has_a_row() -> None:
         for lim in (*load_engine_limitations(), *_ccnl_limitations())
         if lim.awaited_on(report._today())
     }
-    assert linked == opened - awaiting
+    before = {
+        lim.id
+        for lim in (*load_engine_limitations(), *_ccnl_limitations())
+        if report.before_window(lim)
+    }
+    assert linked == opened - awaiting - before
     assert all(row.remediation for c in censuses for row in c.requirements)
 
 
