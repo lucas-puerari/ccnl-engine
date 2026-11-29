@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 46/136 CCNLs**; complete except declared residuals: 14. Bundle: 145 weak rules, 208 open limitations (208 with a monetary impact), 50 declared residuals.
+**Complete: 46/136 CCNLs**; complete except declared residuals: 14. Bundle: 145 weak rules, 209 open limitations (209 with a monetary impact), 50 declared residuals.
 
 ## Declared window
 
@@ -154,7 +154,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [legno-lapidei-artigianato-confartigianato](../contracts/legno-lapidei-artigianato-confartigianato.md) | `legno-arredamento` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 4 non-native capabilities |
 | [logistica-trasporto-confetra](../contracts/logistica-trasporto-confetra.md) | `trasporti-logistica` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [logistica-trasporto-confetra-viaggiante](../contracts/logistica-trasporto-confetra-viaggiante.md) | `trasporti-logistica` | reviewed | — | 2 rows | 2 open requirements; 2 outside_input limitations; 3 non-native capabilities |
-| [marittimi-industria-armatoriale](../contracts/marittimi-industria-armatoriale.md) | `trasporti-logistica` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 3 non-native capabilities |
+| [marittimi-industria-armatoriale](../contracts/marittimi-industria-armatoriale.md) | `trasporti-logistica` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |
 | [materiali-costruzione-lapidei-confapi](../contracts/materiali-costruzione-lapidei-confapi.md) | `materiali-estrattive` | exploratory | — | 22 rows | 22 open requirements; 20 weak rules; 1 monetary limitation; 1 outside_input limitation; 7 non-native capabilities |
 | [metalmeccanica-cooperative](../contracts/metalmeccanica-cooperative.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [metalmeccanico-artigianato](../contracts/metalmeccanico-artigianato.md) | `metalmeccanica` | exploratory | 2026-12-31 | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 7 non-native capabilities |
