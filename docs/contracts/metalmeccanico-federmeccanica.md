@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-11-22 |
-| **Last review** | 2026-11-15 |
+| **Last review** | 2026-11-29 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | gpt-6-sol (ai) | Art. 7 quote esenti of the ipotesi of 22 November 2025 (PDF p. 35) and art. 2 decorrenza (PDF p. 4), read on the rendered scans by a separate model session. | confirmed | Confirmed: 8% more per overtime hour of the quote esenti past 40 hours a year (shift workers, firms above 200 employees) or 48 (non-shift workers in firms up to 200), absorbing better company terms; no separate decorrenza from the contract's 22 November 2025. |
 | 2026-11-14 | gpt-6-sol (ai) | Part-time supplementary work clause, read by a separate model session. | confirmed | Confirmed: 10% up to 50% of the normal annual part-time hours, 20% past it (CCNL 2021 PDF p. 58); the 2025 ipotesi does not change the clause. |
 | 2026-11-15 | gpt-6-sol (ai) | Shift column of the overtime table of art. 7, read by a separate model session on the 2021 text and the 2025 ipotesi. | confirmed | Confirmed: night overtime 50% non a turni, 40% for two hours and 45% after a turni; night holiday overtime 75% and 65%; the 2025 ipotesi leaves the table (Omissis). |
+| 2026-11-29 | gpt-6-sol (ai) | Sez. Quarta Titolo VI art. 2 of the CCNL of 5 February 2021 (PDF pp. 199-203) and of the ipotesi of 22 November 2025 (p. 40). | confirmed | Confirmed on the signed text (sha256 checked): comporto breve 183/274/365 (PDF p. 200), prolungato 274/411/548 (p. 201), the three triggers (61-day single return, two illnesses of 91 days, a running illness of 91 days with its prognosis, p. 200), the three-year window (p. 201), full pay 122/153/214 days and 80% within the comporto (p. 202). |
 
 ## Salary table
 
@@ -371,6 +372,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     LEAVE, CONTO ORE: the hourly elements of Tit. IV art. 3 are included in the PAR payout at expiry when the caller states hourly_pay_elements (zero confirms none; missing blocks payment). The PAR and the ferie left when the employment ends before the expiry are paid at the termination (work_rules.leave_rules.termination).
     
     Art. 9 (Sez. IV Tit. III): the holidays of letters b and c in a sickness, a work injury or the compulsory maternity leave reach 100% (sickness_rules.holiday, insured_absence.injury.holiday, insured_absence.maternity.holiday). Letter c) is the patron saint of the workplace or the festivity agreed locally in its place, and for Rome SS. Pietro e Paolo (29 June, letter b point 4): the request states that date as EmployerProfile.patron_saint_day.
+    
+    COMPORTO PROLUNGATO (Sez. Quarta Titolo VI art. 2, CCNL 5 febbraio 2021 PDF pp. 200-201, https://www.uilmnazionale.it/wp-content/uploads/2022/11/CCNL-140x206-DEF-Fim-Fiom-Uilm-1.pdf, sha256 620e18590c0ebe3a4cdc36c367a4005b9775eae60b359914e8b6f286a2479147; kept by the ipotesi of 22 November 2025): 'Il lavoratore ha diritto ad un periodo di conservazione del posto, definito comporto prolungato, nei seguenti casi: – evento morboso continuativo con assenza ininterrotta o interrotta da un'unica ripresa del lavoro per un periodo non superiore a 61 giorni di calendario; – quando si siano verificate almeno due malattie comportanti, ciascuna, una assenza continuativa pari o superiore a 91 giorni di calendario; – quando alla scadenza del periodo di comporto breve sia in corso una malattia, compresa la prognosi prevista nell'ultimo certificato medico, pari o superiore a 91 giorni di calendario.' 274/411/548 days by seniority over the absences of the three years before the last episode (sickness_rules.cumulation.prolonged); the 80% runs to the end of the comporto reached. The 30/45/60 days of a certified disability from 2026 stay unmodelled.
     
 
 ## Raw data
