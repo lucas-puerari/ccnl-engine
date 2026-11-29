@@ -259,6 +259,27 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-29-ai-gomma-plastica-ratei",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 25 (PDF p. 79) of the testo definitivo of 8 January 2014, OCR; renewals 2020, 2023, 2025 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1386",
+            "sha256": "443bb2ce38326db5fcef0e00fbf21a227ce9e687774c34405c94915cebd16ef0"
+          }
+        ],
+        "findings": [
+          "Art. 25 c. 3: a fraction of a month over 15 days counts whole; recorded as accrual_rule."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule"
+        ]
       }
     ]
   },
@@ -445,6 +466,37 @@
             }
           }
         ]
+      }
+    },
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-1386-gomma-plastica-2014",
+            "title": "CCNL gomma, cavi elettrici e plastica, testo definitivo 8 gennaio 2014 (CNEL accordo 1386, scansione)",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1386",
+            "sha256": "443bb2ce38326db5fcef0e00fbf21a227ce9e687774c34405c94915cebd16ef0"
+          },
+          "page": "79",
+          "section": "Art. 25 c. 3 (tredicesima mensilità)",
+          "quote": "il lavoratore non in prova, ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di servizio prestati presso l'azienda, computando come mese intero la frazione di mese superiore a 15 giorni."
+        },
+        "transformation": "A fraction of a month of more than 15 days counts as a whole month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2014-01-08",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-gomma-plastica-ratei"
+        },
+        "note": "Text read by OCR. The renewals of 2020, 2023 and 2025 (FILCTEM) do not amend the article."
       }
     }
   },
@@ -3042,7 +3094,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "1f6fbab4077456deebbbd9c7bd613fa185c954cf9ca8077274c9454008b8c4b4",
+    "source_hash": "b97e2c753c315c88a3e953fadcf3f9d6f087844aed56b92c272ea5327268e1e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

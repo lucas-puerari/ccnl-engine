@@ -174,6 +174,11 @@ class ContractualFund(BaseModel):
         return self
 
     @property
+    def charged_yearly(self) -> bool:
+        """Whether the yearly amounts are charged in named months only."""
+        return bool(self.charged_in_months) or self.charged_in_month is not None
+
+    @property
     def yearly_parts(self) -> Decimal:
         """Parts the yearly amounts are split in: one per month charged."""
         if self.charged_in_months:
