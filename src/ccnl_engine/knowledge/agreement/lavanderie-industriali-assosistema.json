@@ -299,6 +299,69 @@
         }
       },
       "apprentice_level_amount": true
+    },
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-245795-lavanderie-2023",
+            "title": "Testo coordinato CCNL lavanderie industriali 28 marzo 2023 (CNEL 245795)",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "section": "Art. 120 (tredicesima, impiegati)",
+          "quote": "l'impiegato non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di anzianità di servizio presso l'azienda. La frazione di mese superiore a 15 giorni va considerata, a questi effetti, come mese intero.",
+          "page": "139"
+        },
+        "transformation": "Impiegati and quadri (the categories other than operai): a fraction of a month of more than 15 days counts whole.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2023-03-28",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-lavanderie-ratei"
+        },
+        "note": "The renewal of 19 May 2026 does not rewrite arts. 111 and 120."
+      }
+    },
+    "accrual_rule_by_category": {
+      "operaio": {
+        "min_days": 14,
+        "comparison": "at_least",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-245795-lavanderie-2023",
+              "title": "Testo coordinato CCNL lavanderie industriali 28 marzo 2023 (CNEL 245795)",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+              "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+            },
+            "section": "Art. 111 (tredicesima, operai)",
+            "quote": "saranno corrisposti tanti dodicesimi della tredicesima mensilità per quanti sono i mesi di anzianità di servizio nell'azienda. La frazione di mese non inferiore a due settimane verrà considerata come un mese intero.",
+            "page": "132"
+          },
+          "transformation": "Operai: a fraction of a month of at least two weeks (14 days) counts whole.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-29T00:00:00Z",
+            "effective_from": "2023-03-28",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-29T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-29-ai-lavanderie-ratei"
+          }
+        }
+      }
     }
   },
   "apprenticeship": [
@@ -2042,7 +2105,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "37c9c19cdc395264bfb35991010f948540c897e2be04271fed1be191ddbe8e35",
+    "source_hash": "a9f68cd7e82d37381de06604af7d4ad093b06c9ce89c98b75a9dd28cbb084ac5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2361,6 +2424,28 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-lavanderie-ratei",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 111 (PDF p. 132) and 120 (p. 139) of the testo coordinato of 28 March 2023; renewal of 19 May 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "Art. 111: operai, a fraction of at least two weeks counts whole; art. 120: impiegati, a fraction over 15 days. Recorded as accrual_rule_by_category[operaio] and accrual_rule."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "parameters.accrual_rule_by_category"
         ]
       }
     ]

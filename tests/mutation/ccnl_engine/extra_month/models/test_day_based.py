@@ -23,7 +23,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.compensation.models import AccrualComparison, ExtraMonthAccrualRule
+from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
+from ccnl_engine.compensation.models import AccrualComparison
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.extra_month.models import ExtraMonthAccrual, MonthAccrualRule
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule

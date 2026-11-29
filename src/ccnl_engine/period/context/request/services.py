@@ -119,7 +119,7 @@ def build_context(
         chain,
         withholding.upcoming,
         request.employment_period,
-        month_accrual_rule(contract.ccnl),
+        month_accrual_rule(contract.ccnl, worker_category),
         request.work_pattern,
         contract.ccnl.parameters.fourteenth_prior_extra_offset,
         request.prior_extra_month_amount,
