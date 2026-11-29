@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer |
+| **Limits of this contract** | base_salary, inps_employer, travel_allowance |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 50 verified / 11 derived / 0 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 61 verified / 8 derived / 0 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-21 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-29 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Sick pay and comporto against the research of a separate model session; quotes checked on the source. | corrected | Replaced the per-episode tiers with the chain of art. 98 reset after three months, 10 months in full and 5 at half pay. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Amounts of the later seniority increments of art. 72, from the research of a separate model session. | confirmed | Art. 72 gives each of the ten increments the unit amount of its comma 4 or 5: the tiers already pay it. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
+| 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, overtime, night and shift supplements: each quote checked against the text of the signed CCNL of 21/05/2025 (pdftotext of the file at the sha256 below). | confirmed | Art. 80 (p. 84): overtime 25% day, 50% holiday or night, 75% holiday night, on 'il valore orario della retribuzione mensile' = monthly pay over the monthly ordinary hours (38 x 52 / 12 = 164.67, the bundle divisor); art. 65: the retribuzione mensile is minimo and scatti.<br>Art. 82 (p. 86): ordinary night work 15% for at least 20 nights a month (role notturno_abituale), else 10%.<br>Art. 83 (p. 86): shifts within the normal hours 10% holiday or Sunday by day (role turnista), 15% weekday night, 20% holiday or Sunday night.<br>Not modelled: the seasonal avventizi supplements of art. 137 (the engine has no seasonal contract type) and the trasferte of Allegato B (limitation allegato_b_trasferte). |
 
 ## Salary table
 
@@ -134,6 +135,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies; the run takes the engine code path.
 
     **Remediation:** Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.
+
+!!! warning "consorzi-di-bonifica-snebi/allegato_b_trasferte · travel_allowance · impact yes · open"
+    TRASFERTE (art. 84, Allegato B arts. 5-6, PDF pp. 163-164): 1.50 for a half day and 2.00 for a whole day of trasferta, the whole day when the meal is taken away and the work goes on after it; a meal refund or 5.16 forfait after 7 hours or after 14.00; a mission with an overnight stay is refunded on documents or, at the worker's choice, 41.32 a day (61.97 abroad), in 24ths past the first 24 hours. The engine has no rule that reads the meal taken away or the worker's choice of the forfait: the event states daily_amount. Ordinary work on a holiday outside shifts follows L. 90/1954 (art. 80), which the CCNL does not price.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Add a trasferta rule by half and whole day and the mission forfait, with the meal and the worker's choice as facts.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
