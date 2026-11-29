@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | una_tantum |
+| **Limits of this contract** | sunday_holiday, una_tantum |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 29 verified / 20 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 34 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-11 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-11-29 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ della retribuzione, la percentuale si applica esclusivamente sul minimo contratt
 lavoratore non apprendista avente inquadramento corrispondente a quello al cui conseguimento
 è finalizzato il contratto: |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:sunday], bands[1:holiday_compensatory_rest], none.shift_work.<br>Left out: travel: kind bands applied by hand; none.night_work: skipped; none.rest_day: skipped. |
+| 2026-11-29 | claude-opus-5-5 (ai) | Arts. 10, 12, 13, 24 and 33 of the Sezione 15 Personale di Terra of 11 July 2024 (PDF pp. 11-13, 19, 27), text layer. | corrected | Art. 10 c. 7: holiday overtime 50% and night holiday overtime 60%, not 65% and 75% (unsourced); Saturday daytime overtime 35% was missing.<br>Art. 12: holidays on a Sunday, or Saturday on a five-day week, owe a 26th of minimo, superminimo, scatti and indennità di funzione; recorded as work_rules.sunday_holidays.<br>Art. 24 c. 4: 15.00 a day for a trasferta over 4 hours, out of the TFR base (art. 33); recorded as work_rules.travel_allowance.<br>Art. 10: no premium for ordinary night hours; night_work none_in_ccnl. |
 
 ## Salary table
 
@@ -119,6 +120,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `una_tantum` applies; from 2024-07-01; before 2025-02-01.
 
     **Remediation:** Encode the una tantum (EUR 200 in July 2024, EUR 180 in January 2025) when the bundle computes those years.
+
+!!! warning "marittimi-industria-armatoriale/semifestive_and_august_16 · sunday_holiday · impact yes · open"
+    SUNDAY AND SATURDAY HOLIDAYS, art. 12 (PDF p. 13): 16 August (letter c) and the semifestive days (Good Friday, 2 November, 24 and 31 December), whose Sunday, or Saturday on a Monday-to-Friday week, owes half a daily quota (cc. 4-5), are not national holiday codes the engine finds: the run pays neither.
+
+    **Applies when:** `sunday_holiday` applies.
+
+    **Remediation:** Let the Sunday holiday clause list CCNL days outside the national calendar (16 August) and half-quota days (the semifestive), then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -266,13 +274,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `contract_renewal_arrears` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
-
-!!! warning "sunday_holiday_ccnl_clause · sunday_holiday · impact yes · open"
-    L. 260/1949 art. 5 pays the workers with a fixed salary a further daily quota only for the civil holidays (25 April, 1 May, 2 June) falling on a Sunday; the other holidays of art. 2 (1 January, 6 January, Easter Monday, 15 August, 4 October, 1 November, 8 December, 25 and 26 December) give it only by CCNL clause, and the payment of 4 November is a CCNL institute. A run of a month with such a holiday on a Sunday, in a CCNL whose clause is not sourced (work_rules.sunday_holidays), pays the statutory holidays only; a public employment is paid as a private one (art. 5 names the "Stato, enti pubblici e datori privati").
-
-    **Applies when:** `sunday_holiday` applies; the run takes the engine code path.
-
-    **Remediation:** Source the CCNL clause on the holidays falling on a Sunday and record it as work_rules.sunday_holidays.
 
 !!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
     A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
