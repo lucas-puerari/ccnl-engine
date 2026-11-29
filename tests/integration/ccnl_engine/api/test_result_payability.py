@@ -10,6 +10,7 @@ pinned to the assertion they break today.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -71,7 +72,11 @@ def _january(employment: Employment, facts: PeriodFacts | None = None) -> Period
             run=PayrollRun.regular(2026, 1),
             payment_date=date(2026, 1, 27),
             employment=employment,
-            employer=_EMPLOYER,
+            employer=(
+                replace(_EMPLOYER, second_level_premium=False)
+                if employment.ccnl_id == _POSTAL_FISE
+                else _EMPLOYER
+            ),
             facts=facts or PeriodFacts(),
             opening_state=fresh_tax_year(2026),
             prior_year=RENEWAL_WAIVED,

@@ -1972,7 +1972,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/servizi-postali-appalto-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "5f0996ca7bac1e51b53abb96584fc74ab98f3dff2fb3ac1aeb1d52a43478552d",
+      "source_hash": "4b6d438f6d3c4eb3dd05e53b09e2e7b1f422e509faae4da3a0baba4dc5c4f48e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/servizi-postali-appalto-fise.json.gz"
@@ -4701,7 +4701,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "66fea6cf453480fad59cd8834084e4605ba583fd75f651d4ddb939357f52b20e",
+      "source_hash": "ae3915824d1e65d77b13b38bed780f3989cea7c02d6234beb7b20cc2e21ad465",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/servizi-postali-appalto-fise.json.gz",

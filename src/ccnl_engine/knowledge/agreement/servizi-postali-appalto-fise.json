@@ -70,17 +70,9 @@
         "text": "Apprenticeship (Allegato 10, 15/01/2013 accord, p.132-133): under_classification. Dest 1°: first 18mo at 3° (lb=3), next 18mo at 2° (lb=1). Dest 2°: first 18mo at 4° (lb=4), next 18mo at 3° (lb=2). Dest 3°: first 18mo at 5° (lb=3), next 18mo at 4° (lb=2). Dest 4°: whole period at 5° (lb=1). Non-uniform lb due to S levels interspersed."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: indennità integrativa Art. 34 modelled as unconditional fixed allowance. Art. 34 restricts it to companies without second-level bargaining that don't pay other economic treatments verified over 4 years. Kitech totals confirm its inclusion in the national contractual floor.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "conditional_integrative_allowance",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the Art. 34 condition on second-level bargaining with an employer input."
-        }
+        "kind": "info",
+        "text": "INDENNITÀ INTEGRATIVA (art. 34 c. 3, PDF p. 50-51): the 'elemento di garanzia retributiva' of the permanent workers of employers 'prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici individuali o collettivi', checked on the last four years: paid when EmployerProfile.second_level_premium is false (the employer states whether it has second-level bargaining or other treatments) and never on a fixed-term contract (permanent_only); it enters ferie, festività, 13th, 14th, notice and TFR (c. 4).",
+        "capability": "base_salary"
       },
       {
         "kind": "info",
@@ -252,6 +244,29 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-servizi-postali-appalto-fise-time-supplements",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:night], bands[2:night_shift], bands[3:holiday], bands[4:rest_day], bands[5:sunday].",
+          "Left out: travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
@@ -770,7 +785,9 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "replaced_by": "second_level_premium",
+          "permanent_only": true
         },
         {
           "code": "EDR",
@@ -999,7 +1016,9 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "replaced_by": "second_level_premium",
+          "permanent_only": true
         },
         {
           "code": "EDR",
@@ -1228,7 +1247,9 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "replaced_by": "second_level_premium",
+          "permanent_only": true
         },
         {
           "code": "EDR",
@@ -1457,7 +1478,9 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "replaced_by": "second_level_premium",
+          "permanent_only": true
         },
         {
           "code": "EDR",
@@ -1686,7 +1709,9 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "replaced_by": "second_level_premium",
+          "permanent_only": true
         },
         {
           "code": "EDR",
@@ -1915,7 +1940,9 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "replaced_by": "second_level_premium",
+          "permanent_only": true
         },
         {
           "code": "EDR",
@@ -2144,7 +2171,9 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "replaced_by": "second_level_premium",
+          "permanent_only": true
         },
         {
           "code": "EDR",
@@ -2205,13 +2234,13 @@
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
     "verification_status": "unverified",
-    "source_hash": "5f0996ca7bac1e51b53abb96584fc74ab98f3dff2fb3ac1aeb1d52a43478552d",
+    "source_hash": "4b6d438f6d3c4eb3dd05e53b09e2e7b1f422e509faae4da3a0baba4dc5c4f48e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "minimo_e_contingenza",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2356,6 +2385,293 @@
               "effective_from": "2024-06-23"
             }
           }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "sl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-250624-pdf",
+            "title": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "kind": "associazione",
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          },
+          "page": "50",
+          "section": "Artt. 32 cc. 1-2, 33; Art. 17 c. 10 (p. 34); Art. 14 c. 1 (p. 29)",
+          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173."
+        },
+        "transformation": "The supplements are measured on minimo_e_contingenza over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-servizi-postali-appalto-fise-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro ordinario notturno 22:00–06:00; importo orario comprensivo dell’incidenza su ferie, festività, tredicesima e quattordicesima.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "1.81"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "sl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-250624-pdf",
+                "title": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 cc. 2, 6; Art. 18 c. 1 (p. 34)",
+              "quote": "6. Per gli operai il lavoro notturno è compensato con una maggiorazione di € 1,81 per ogni ora di prestazione comprensivo dell’incidenza nel trattamento per ferie, festività, 13ª mensilità e 14ª mensilità."
+            },
+            "transformation": "Lavoro ordinario notturno 22:00–06:00; importo orario comprensivo dell’incidenza su ferie, festività, tredicesima e quattordicesima.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-servizi-postali-appalto-fise-time-supplements"
+            }
+          },
+          "fixed_per_hour": true,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_NIGHT_1",
+          "description": "Lavoro ordinario notturno 22:00–06:00 non in turni avvicendati; maggiorazione sulla retribuzione globale oraria.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "sl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-250624-pdf",
+                "title": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 c. 8 n. 2; Art. 18 c. 1 (p. 34)",
+              "quote": "2) lavoro notturno non in turni avvicendati 25%"
+            },
+            "transformation": "Lavoro ordinario notturno 22:00–06:00 non in turni avvicendati; maggiorazione sulla retribuzione globale oraria.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-servizi-postali-appalto-fise-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_NIGHT_SHIFT_2",
+          "description": "Lavoro ordinario notturno 22:00–06:00 compreso in turni avvicendati; maggiorazione sulla retribuzione globale oraria.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "sl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-250624-pdf",
+                "title": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 c. 8 n. 1; Art. 18 c. 1 (p. 34)",
+              "quote": "1) lavoro notturno compreso in turni avvicendati 20%"
+            },
+            "transformation": "Lavoro ordinario notturno 22:00–06:00 compreso in turni avvicendati; maggiorazione sulla retribuzione globale oraria.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-servizi-postali-appalto-fise-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_3",
+          "description": "Prestazione ordinaria nelle festività nazionali e infrasettimanali; retribuzione delle ore effettivamente svolte oltre alla maggiorazione.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "sl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-250624-pdf",
+                "title": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "36",
+              "section": "Art. 20 A c. 4; Art. 17 c. 5 n. 4 (p. 33)",
+              "quote": "4. Ai lavoratori che nelle festività di cui alle lettere b) e c) prestano la loro opera è dovuta la retribuzione per le ore effettivamente svolte, con la maggiorazione per il lavoro festivo."
+            },
+            "transformation": "Prestazione ordinaria nelle festività nazionali e infrasettimanali; retribuzione delle ore effettivamente svolte oltre alla maggiorazione.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-servizi-postali-appalto-fise-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_4",
+          "description": "Lavoro ordinario nel giorno di riposo settimanale, anche compensativo, considerato festivo; non è la semplice domenica con riposo in altro giorno.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "sl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-250624-pdf",
+                "title": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 cc. 4-5; Art. 20 A c. 1 lett. a (p. 36)",
+              "quote": "4. È considerato lavoro festivo quello eseguito nei giorni festivi di cui ai punti a), b), c) dell’art. 20, primo comma. 5. Il lavoro oltre i limiti contrattuali e quello compiuto nei giorni festivi e in ore notturne deve essere compensato con le seguenti percentuali di maggiorazione: 1) lavoro straordinario feriale 30% 2) lavoro straordinario notturno 50% 3) lavoro straordinario festivo 65% 4) lavoro compiuto nei giorni considerati festivi 50%"
+            },
+            "transformation": "Lavoro ordinario nel giorno di riposo settimanale, anche compensativo, considerato festivo; non è la semplice domenica con riposo in altro giorno.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-servizi-postali-appalto-fise-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_5",
+          "description": "Ore ordinarie della domenica con riposo compensativo in altro giorno; per gli operai non è prevista una maggiorazione domenicale distinta.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "sl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-250624-pdf",
+                "title": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "kind": "associazione",
+                "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+                "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+              },
+              "page": "33",
+              "section": "Art. 17 c. 8 n. 3 lett. a; Art. 19 c. 1 (p. 35)",
+              "quote": "3) lavoro domenicale con riposo compensativo: a) per le ore normali di lavoro 20%"
+            },
+            "transformation": "Ore ordinarie della domenica con riposo compensativo in altro giorno; per gli operai non è prevista una maggiorazione domenicale distinta.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-servizi-postali-appalto-fise-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
         }
       ]
     },
@@ -2514,6 +2830,76 @@
           "verification_status": "verified",
           "review_id": "2026-11-29-ai-servizi-postali-sunday-holidays"
         }
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "6",
+          "hours_from_exclusive": true,
+          "hours_until": "9",
+          "hours_until_inclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "9.66"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "9",
+          "hours_from_exclusive": true,
+          "hours_until": "15",
+          "hours_until_inclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "14.20"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "15",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "19.32"
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-servizi-postali-2023",
+            "title": "CCNL imprese esercenti servizi postali in appalto 21/12/2023",
+            "kind": "associazione",
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          },
+          "page": "55-56",
+          "section": "Art. 41 - Indennità di trasferta, cc. 1, 3",
+          "quote": "1. Il personale viaggiante comandato a prestare il servizio extraurbano, oltre alla normale retribuzione, ha diritto ad una indennità di trasferta nelle seguenti misure: a) per prestazione effettiva dalle 6 alle 9 ore: € 9,66; b) per prestazione effettiva dalle 9 alle 15 ore: € 14,20; c) per prestazione effettiva dalle 15 alle 24 ore: € 19,32. [...] 3. Il personale che compie servizi extraurbani, anche saltuariamente, avrà diritto al trattamento di trasferta qualora la durata della prestazione effettiva superi nel complesso le sei ore continuative e si allontani di oltre 20 chilometri dal luogo di inizio della prestazione."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T21:00:00Z",
+          "effective_from": "2022-01-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "Bands on the hours of effective work outside the comune of departure (hours_away), past 6 to 9, past 9 to 15, past 15; every worker on an extra-urban service, not only the travelling staff (c. 3); none abroad in the text: the event states daily_amount. The CCNL says nothing on the TFR: the event states tfr_base."
       }
     }
   }

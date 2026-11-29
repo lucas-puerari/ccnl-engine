@@ -50,6 +50,10 @@ _SUBSTITUTE_TAX = "substitute_tax"
 
 #: Employer of 50 employees, the headcount the scenarios assume.
 EMPLOYER = EmployerProfile(provincial_pay_element=False, headcount=Headcount(50))
+#: A Servizi postali employer without second-level bargaining (art. 34 c. 3).
+POSTAL_EMPLOYER = EmployerProfile(
+    provincial_pay_element=False, headcount=Headcount(50), second_level_premium=False
+)
 
 
 def regular_period(
