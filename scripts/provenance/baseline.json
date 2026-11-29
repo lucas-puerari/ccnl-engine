@@ -134,8 +134,6 @@
       "seniority_increments": "assumed"
     },
     "agreement/tabacco-apti.json": {
-      "employer_funds[ALIFOND].employee_min_rate[2025-01-01]": "assumed",
-      "employer_funds[ALIFOND].rate[2025-01-01]": "assumed",
       "levels[1S].fixed_allowances[EDR]": "assumed",
       "levels[1].fixed_allowances[EDR]": "assumed",
       "levels[2].fixed_allowances[EDR]": "assumed",
