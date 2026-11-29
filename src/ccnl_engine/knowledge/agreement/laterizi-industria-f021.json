@@ -111,19 +111,6 @@
       {
         "kind": "info",
         "text": "TAX SECTOR: industria. Brick and tile makers are classified in the industria, class 11 'Lavorazione dei minerali non metalliferi' (category 08 'Produzione di materiali da costruzione in laterizio'; ATECO 23.32.00 'Fabbricazione di mattoni, tegole ed altri prodotti per l'edilizia in terracotta' takes CSC 11108), and concrete products in category 11, not in the class 13 of the edilizia: INPS, Manuale di classificazione dei datori di lavoro ai fini previdenziali e assistenziali, maggio 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), pp. 29 and 96. Their CIGO is the 1.70% / 2.00% of the industrial firms (D.Lgs. 148/2015 art. 13 c. 1 (Normattiva, text in force on 2026-10-14, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art13!vig=2026-10-14, snapshot sha256 3f7019a244e01d36ac8e7c9e25bcf058c777c8ed758418ba261d83867672c46a), lett. a-b), not the 4.70% of the 'operai delle imprese dell'industria e artigianato edile' (lett. c) the edilizia table carries."
-      },
-      {
-        "kind": "simplification",
-        "text": "TRAVEL HOURS (art. 89 lett. a): the impiegati are paid 35% of the normal hourly pay (art. 23, divisor 174) for the hours of travel outside the working hours of a mission; the engine has no input for those hours and pays none.",
-        "capability": "travel_allowance",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "travel_hours_allowance",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Add the hours of travel outside the working hours to the trasferta event and pay them at 35% of the hourly base."
-        }
       }
     ]
   },
@@ -3784,7 +3771,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "e196d97645671521ff65358957391d7ee2047da8729029547d560ff20cc8885e",
+    "source_hash": "d40d0a5a162dcd1a25e45e00f28d0fda94d51d3b47bb28bb35960e0f355bc57b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4764,7 +4751,7 @@
           },
           "page": "79-80",
           "section": "Art. 89 (impiegati); art. 76 (operai); art. 15 (1/26)",
-          "quote": "b) un’indennità pari al 15% della normale retribuzione giornaliera nel caso che la missione si protragga oltre le 12 ore. [...] esse non fanno parte della retribuzione a nessun effetto contrattuale. [...] I trattamenti previsti dai punti a) e b) non competono al lavoratore comandato a prestare la propria opera entro i confini territoriali del Comune in cui ha sede lo stabilimento o l’azienda."
+          "quote": "a) un’indennità pari al 35% della retribuzione oraria normale calcolata ai sensi dell’art. 23 per le ore di viaggio effettivamente compiute oltre l’orario di lavoro contrattuale; b) un’indennità pari al 15% della normale retribuzione giornaliera nel caso che la missione si protragga oltre le 12 ore. [...] esse non fanno parte della retribuzione a nessun effetto contrattuale. [...] I trattamenti previsti dai punti a) e b) non competono al lavoratore comandato a prestare la propria opera entro i confini territoriali del Comune in cui ha sede lo stabilimento o l’azienda."
         },
         "extraction": {
           "method": "ai",
@@ -4773,8 +4760,9 @@
           "effective_from": "2020-02-12",
           "verification_status": "unverified"
         },
-        "transformation": "Impiegati and quadri (art. 7): 15% of the normal daily pay, the monthly pay over 26 (the daily treatment of art. 15, 'pari ad 1/26 della retribuzione mensile'), for a day past 12 hours away outside the comune; not pay, no TFR. Operai (art. 76): documented expenses only, the overnight diaria left to company agreements: none."
-      }
+        "transformation": "Impiegati and quadri (art. 7): 15% of the normal daily pay, the monthly pay over 26 (the daily treatment of art. 15, 'pari ad 1/26 della retribuzione mensile'), for a day past 12 hours away outside the comune; not pay, no TFR. Operai (art. 76): documented expenses only, the overnight diaria left to company agreements: none. The hours of travel outside the working hours (TravelAllowanceEvent.travel_hours) are paid 35% of the hourly base of art. 23 (monthly over 174)."
+      },
+      "travel_hours_share": "0.35"
     }
   }
 }

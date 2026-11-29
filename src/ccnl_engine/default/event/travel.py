@@ -83,6 +83,11 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "lodging (Tabacco art. 36): there, unstated on a day with an "
         "overnight stay, the event without daily_amount is rejected"
     ),
+    "TravelAllowanceEvent.travel_hours": absence_is_fact(
+        "read only by a CCNL that pays the hours of travel outside the "
+        "working hours (Laterizi art. 89): there, unstated, the event "
+        "without daily_amount is rejected"
+    ),
     "TravelAllowanceEvent.rest_day_part": absence_is_fact(
         "read only by a CCNL that pays one more quota of a mission on a "
         "non-working day (Energia art. 42): there, unstated, the event "
