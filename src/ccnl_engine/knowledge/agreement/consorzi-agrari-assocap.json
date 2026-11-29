@@ -391,6 +391,29 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+            "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[3:rest_day], bands[4:night_shift], bands[6:sunday].",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale continuativamente e esclusivamente addetto al lavoro notturno); bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; travel: kind delegated applied by hand; none.day_shift: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2513,13 +2536,13 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "e449122e1a728254ef53f589148ecf79c31862768caccd1947903a3d9227129c",
+    "source_hash": "a583504e0637e9786eb9dd20dce6c955a89065f6ac966742ba75d0539db5cd0f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2628,6 +2651,324 @@
               "effective_from": "2024-01-01"
             }
           }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "t-wp-content-uploads-2018-11-flai-cgil-ccnl-dipendenti-consorzi-agrari-24-27-pdf",
+            "title": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+            "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+          },
+          "page": "25",
+          "section": "Art. 23 c. 13 (v. Art. 33 c. 1 e Art. 22 c. 1)",
+          "quote": "La retribuzione oraria sarà calcolata dividendo la retribuzione mensile composta dagli elementi di cui alle lettere a), b), c), dell’art. 33, primo comma, del presente contratto per 169."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario dalle 22 alle 6, esclusi gli addetti continuativamente ed esclusivamente al lavoro notturno e i turni regolari periodici.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "t-wp-content-uploads-2018-11-flai-cgil-ccnl-dipendenti-consorzi-agrari-24-27-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+              },
+              "page": "25",
+              "section": "Art. 23 c. 9",
+              "quote": "Il lavoro compiuto di notte, tra le ore 22 e le ore 6, nei limiti dell’orario di lavoro, verrà compensato con la sola maggiorazione del 40%, detta maggiorazione non compete al personale continuativamente e esclusivamente addetto al lavoro notturno, che avrà comunque diritto a una maggiorazione del 10%, rispetto alla retribuzione che sarebbe spettata per l’esplicazione, in ore diurne, di mansioni corrispondenti."
+            },
+            "transformation": "Lavoro notturno ordinario dalle 22 alle 6, esclusi gli addetti continuativamente ed esclusivamente al lavoro notturno e i turni regolari periodici.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_EXCLUSIVE_1",
+          "description": "Personale continuativamente ed esclusivamente notturno: 10% in luogo del 40% (ruolo notturno_esclusivo)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "t-wp-content-uploads-2018-11-flai-cgil-ccnl-dipendenti-consorzi-agrari-24-27-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+              },
+              "page": "25",
+              "section": "Art. 23 c. 9",
+              "quote": "detta maggiorazione non compete al personale continuativamente e esclusivamente addetto al lavoro notturno, che avrà comunque diritto a una maggiorazione del 10%, rispetto alla retribuzione che sarebbe spettata per l’esplicazione, in ore diurne, di mansioni corrispondenti."
+            },
+            "transformation": "Personale continuativamente ed esclusivamente notturno: 10% in luogo del 40% (ruolo notturno_esclusivo)",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements"
+            }
+          },
+          "role": "notturno_esclusivo"
+        },
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Lavoro in giorni festivi per legge o contratto, fuori dai turni regolari periodici; retribuzione oraria maggiorata.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "t-wp-content-uploads-2018-11-flai-cgil-ccnl-dipendenti-consorzi-agrari-24-27-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+              },
+              "page": "25",
+              "section": "Art. 23 c. 10",
+              "quote": "Il lavoro compiuto di notte, tra le ore 22 e le ore 6, oltre le normali prestazioni e quello compiuto nei giorni festivi per legge o per contratto, verrà compensato con la retribuzione oraria maggiorata del 50%, salvo che si tratti di lavoro compiuto, nei limiti dell’orario normale, nel giorno di riposo settimanale, nel qual caso valgono le disposizioni di cui all’art. 24."
+            },
+            "transformation": "Lavoro in giorni festivi per legge o contratto, fuori dai turni regolari periodici; retribuzione oraria maggiorata.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_SHIFT_5",
+          "description": "Ore diurne festive in turno regolare periodico (ruolo turnista)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "t-wp-content-uploads-2018-11-flai-cgil-ccnl-dipendenti-consorzi-agrari-24-27-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+              },
+              "page": "25",
+              "section": "Art. 23 c. 12, secondo trattino",
+              "quote": "Le prestazioni effettuate in turni regolari periodici, nei limiti del normale orario di lavoro, saranno compensate come segue: - ore di lavoro in turno notturno, dalle 22 alle 6: maggiorazione del 20%; - ore di lavoro diurno in giorni festivi: maggiorazione del 20%;"
+            },
+            "transformation": "Ore diurne festive in turno regolare periodico (ruolo turnista)",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements"
+            }
+          },
+          "role": "turnista"
+        },
+        {
+          "code": "U_REST_DAY_3",
+          "description": "Prestazione occasionale nel riposo settimanale entro l'orario normale, con riposo compensativo: sola maggiorazione festiva (50% ex art. 23 c. 10).",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "t-wp-content-uploads-2018-11-flai-cgil-ccnl-dipendenti-consorzi-agrari-24-27-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+              },
+              "page": "25",
+              "section": "Art. 24 c. 4; Art. 23 c. 10",
+              "quote": "Quando il lavoratore, nei casi consentiti dalla legge, è occasionalmente chiamato a prestare la sua opera nel giorno di riposo settimanale, avrà diritto, oltre che al riposo compensativo, alla sola maggiorazione di lavoro festivo per le ore di servizio prestato, ove tale servizio venga contenuto nei limiti dell’orario normale."
+            },
+            "transformation": "Prestazione occasionale nel riposo settimanale entro l'orario normale, con riposo compensativo: sola maggiorazione festiva (50% ex art. 23 c. 10).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_4",
+          "description": "Turno regolare periodico notturno dalle 22 alle 6, nei limiti dell'orario normale.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "t-wp-content-uploads-2018-11-flai-cgil-ccnl-dipendenti-consorzi-agrari-24-27-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+              },
+              "page": "25",
+              "section": "Art. 23 c. 12, primo trattino",
+              "quote": "Le prestazioni effettuate in turni regolari periodici, nei limiti del normale orario di lavoro, saranno compensate come segue: - ore di lavoro in turno notturno, dalle 22 alle 6: maggiorazione del 20%;"
+            },
+            "transformation": "Turno regolare periodico notturno dalle 22 alle 6, nei limiti dell'orario normale.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_6",
+          "description": "Ore diurne domenicali in turno regolare periodico, con riposo compensativo. (ruolo turnista)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "t-wp-content-uploads-2018-11-flai-cgil-ccnl-dipendenti-consorzi-agrari-24-27-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/FLAI-CGIL-CCNL-Dipendenti-consorzi-agrari-24-27.pdf",
+                "sha256": "641d470a1dfee87467d192b34d2b2bd8c13f3b42faa2365d45eb37175179c207"
+              },
+              "page": "25",
+              "section": "Art. 23 c. 12, terzo trattino",
+              "quote": "Le prestazioni effettuate in turni regolari periodici, nei limiti del normale orario di lavoro, saranno compensate come segue: - ore di lavoro in turno notturno, dalle 22 alle 6: maggiorazione del 20%; - ore di lavoro diurno in giorni festivi: maggiorazione del 20%; - ore di lavoro diurno domenicale con riposo compensativo: sola maggiorazione del 20%."
+            },
+            "transformation": "Ore diurne domenicali in turno regolare periodico, con riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-consorzi-agrari-assocap-time-supplements"
+            }
+          },
+          "role": "turnista"
         }
       ]
     },
