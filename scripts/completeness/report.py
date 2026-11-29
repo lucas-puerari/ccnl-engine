@@ -377,13 +377,29 @@ def ccnl_awaiting(
     return (*own, *shared)
 
 
+def before_window(limitation: ModelLimitation) -> bool:
+    """Whether *limitation* concerns only days before the declared window.
+
+    The engine refuses a run of a tax year the bundle has no tables for, so
+    a limitation whose scope ends by 1 January of the first supported year
+    concerns no run it computes (an una tantum paid in 2024).
+
+    Returns:
+        ``True`` when its ``effective_until`` is on or before that day.
+    """
+    until = limitation.applies_when.effective_until
+    return until is not None and until <= date(min(supported_tax_years()), 1, 1)
+
+
 def still_open(limitation: ModelLimitation, today: date) -> bool:
     """Whether *limitation* is open work on *today*: open, or overdue.
 
     Returns:
         ``True`` for an open limitation, and for an awaiting one past its
-        ``expected_by``.
+        ``expected_by``; ``False`` for one before the declared window.
     """
+    if before_window(limitation):
+        return False
     status = limitation.status
     overdue = (
         status is LimitationStatus.AWAITING_PUBLICATION
