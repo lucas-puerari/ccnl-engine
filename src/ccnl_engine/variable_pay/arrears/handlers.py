@@ -48,6 +48,8 @@ _CAPABILITY = "contract_renewal_arrears"
 SEPARATE_TAXATION = "separate_taxation"
 #: Reason of arrears of the tax year of the run: ordinary IRPEF.
 ORDINARY_TAXATION = "ordinary_taxation"
+#: Reason of a sum paid once because of the termination (art. 17 c. 1 lett. a).
+TERMINATION_AWARD = "termination_award"
 #: Reason of arrears whose reference period is not stated.
 REFERENCE_PERIOD_UNKNOWN = "reference_period_unknown"
 #: Engine limitation of a rate the engine computes without the deductions of
@@ -152,6 +154,61 @@ def _unused_issue(index: str) -> CalculationIssue:
     )
 
 
+def _termination_award(
+    event: ArrearsEvent,
+    ctx: _EventHandlerCtx,
+    item: ContractRenewalArrears,
+    intents: list[PostingIntent],
+) -> EventEffect:
+    """Return a sum paid once because of the termination, taxed apart.
+
+    Returns:
+        The sum in the INPS and TFR bases, taxed at the caller's rate of the
+        TFR; without the rate, an incomplete decision and issue.
+    """
+    rate, gross, tax_year = event.separate_tax_rate, event.amount, ctx.tax_year
+    if rate is None:
+        issue = CalculationIssue(
+            code="termination_award_rate_unknown",
+            capability=_CAPABILITY,
+            message=(
+                f"ArrearsEvent {ctx.evt_id} is paid once because of the "
+                "termination (art. 17 c. 1 lett. a TUIR), taxed at the rate of "
+                "the TFR (art. 19 c. 2): state ArrearsEvent.separate_tax_rate"
+            ),
+            status=CalculationStatus.INCOMPLETE,
+            cause=IssueCause.CONDITION,
+        )
+        return EventEffect(
+            items=[item],
+            intents=intents,
+            inps_delta=gross,
+            tfr_delta=gross,
+            decisions=[_decision(TERMINATION_AWARD, event, tax_year, None)],
+            issues=[issue],
+        )
+    sep_tax = money(gross * rate)
+    resolution = _require_resolution(ctx.resolver, _CAPABILITY, ctx.context)
+    tax = PostingIntent(
+        entry_id=f"sep_tax_{ctx.evt_id}",
+        source_item_id=ctx.evt_id,
+        pay_item_kind=_CAPABILITY,
+        account=AccountKind.SEPARATE_TAX,
+        amount=sep_tax,
+        policy_decision_id=resolution.policy_id,
+        remittance_code=ARREARS_WITHHOLDING,
+    )
+    decision = _decision(TERMINATION_AWARD, event, tax_year, sep_tax)
+    inputs = {**decision.inputs, "separate_tax_rate": rate, "rate_source": "caller"}
+    return EventEffect(
+        items=[item],
+        intents=[*intents, tax],
+        inps_delta=gross,
+        tfr_delta=gross,
+        decisions=[replace(decision, inputs=inputs)],
+    )
+
+
 def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
     """Handle contract-renewal arrears.
 
@@ -167,7 +224,11 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
     """
     gross = event.amount
     tax_year = ctx.tax_year
-    reason = _reason(event.reference_period, tax_year, ctx.evt_id)
+    reason = (
+        TERMINATION_AWARD
+        if event.on_termination
+        else _reason(event.reference_period, tax_year, ctx.evt_id)
+    )
     arrears_resolution = _require_resolution(ctx.resolver, _CAPABILITY, ctx.context)
     item = ContractRenewalArrears(
         item_id=ctx.evt_id,
@@ -186,6 +247,8 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
             policy_decision_id=arrears_resolution.policy_id,
         )
     ]
+    if reason == TERMINATION_AWARD:
+        return _termination_award(event, ctx, item, intents)
     if reason == ORDINARY_TAXATION:
         return EventEffect(
             items=[item],
