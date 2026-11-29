@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import ArrearsEvent
 from ccnl_engine.ledger.models import AccountKind
@@ -63,7 +64,12 @@ def test_the_award_is_taxed_apart_and_enters_inps_and_tfr() -> None:
     (decision,) = (d for d in award.decisions if d.reason_code == "termination_award")
     assert decision.reason_code == "termination_award"
     assert decision.amount == Decimal("460.00")
-    assert _account(award, AccountKind.SEPARATE_TAX) == Decimal("460.00")
+    assert decision.inputs["separate_tax_rate"] == Decimal("0.23")
+    assert decision.inputs["rate_source"] == "caller"
+    (tax,) = (e for e in award.ledger_entries if e.account == AccountKind.SEPARATE_TAX)
+    assert tax.amount == Decimal("460.00")
+    assert tax.policy_decision_id is not None
+    assert len(award.pay_items) == len(base.pay_items) + 1
     assert _account(award, AccountKind.EMPLOYEE_CONTRIBUTIONS) > _account(
         base, AccountKind.EMPLOYEE_CONTRIBUTIONS
     )
@@ -77,11 +83,16 @@ def test_the_award_is_taxed_apart_and_enters_inps_and_tfr() -> None:
 
 def test_without_the_rate_the_award_is_incomplete() -> None:
     """No rate: no separate tax, an incomplete decision and issue."""
-    award = _run(_award(None))
+    base, award = _run(), _run(_award(None))
     (decision,) = (d for d in award.decisions if d.reason_code == "termination_award")
     assert decision.amount is None
-    assert "termination_award_rate_unknown" in {i.code for i in award.issues}
+    (issue,) = (i for i in award.issues if i.code == "termination_award_rate_unknown")
+    assert issue.capability == decision.capability
+    assert issue.status == CalculationStatus.INCOMPLETE
     assert _account(award, AccountKind.SEPARATE_TAX) == 0
+    assert len(award.pay_items) == len(base.pay_items) + 1
+    for account in (AccountKind.EMPLOYEE_CONTRIBUTIONS, AccountKind.TFR_ACCRUAL):
+        assert _account(award, account) > _account(base, account)
 
 
 def test_on_termination_is_a_bool() -> None:
