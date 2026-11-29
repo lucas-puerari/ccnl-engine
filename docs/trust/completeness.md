@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 47/136 CCNLs**; complete except declared residuals: 16. Bundle: 141 weak rules, 206 open limitations (206 with a monetary impact), 53 declared residuals.
+**Complete: 47/136 CCNLs**; complete except declared residuals: 16. Bundle: 140 weak rules, 206 open limitations (206 with a monetary impact), 53 declared residuals.
 
 ## Declared window
 
@@ -83,7 +83,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [alimentaristi-cooperative-e016](../contracts/alimentaristi-cooperative-e016.md) | `alimentare` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability |
 | [anas](../contracts/anas.md) | `trasporti-logistica` | exploratory | — | 2 rows | tables from 2026-03-01; 2 open requirements; 2 monetary limitations; 5 non-native capabilities |
 | [assicurazioni-ania](../contracts/assicurazioni-ania.md) | `assicurazioni` | exploratory | — | 3 rows | 3 open requirements; 1 monetary limitation; 2 outside_input limitations; 7 non-native capabilities; 1 declared residual |
-| [attivita-minerarie-assorisorse](../contracts/attivita-minerarie-assorisorse.md) | `materiali-estrattive` | exploratory | — | 1 rows | 1 open requirement; 1 weak rule; 6 non-native capabilities; 1 declared residual |
+| [attivita-minerarie-assorisorse](../contracts/attivita-minerarie-assorisorse.md) | `materiali-estrattive` | exploratory | — | 0 rows | 6 non-native capabilities; 1 declared residual |
 | [autoferrotranvieri-internavigatori](../contracts/autoferrotranvieri-internavigatori.md) | `trasporti-logistica` | exploratory | — | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 6 non-native capabilities |
 | [autorimesse-ic35](../contracts/autorimesse-ic35.md) | `servizi-automobilistici` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [autoscuole-unasca](../contracts/autoscuole-unasca.md) | `servizi-automobilistici` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

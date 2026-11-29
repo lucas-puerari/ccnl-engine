@@ -230,6 +230,27 @@
           "parameters.accrual_rule",
           "parameters.accrual_rule_by_category"
         ]
+      },
+      {
+        "id": "2026-11-29-ai-attivita-minerarie-scatti",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The scatti di anzianità across the texts of 2000 and 2004 and the renewals of 2002-2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/170215_MINIERE_RINNOVO%20CCNL%202016-2019.pdf",
+            "sha256": "fce64a969e6b787339585e45dd451523990ba61178adfaba12193a8fef68683c"
+          }
+        ],
+        "findings": [
+          "Renewal of 15 February 2017, p. 16: the scatti are abolished from 1 April 2017; no later renewal restores them. seniority_increments (none) is now sourced."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.seniority_increments"
+        ]
       }
     ]
   },
@@ -273,23 +294,31 @@
       "maximum_count": 0,
       "amount_by_level": {},
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "filctem-b282-ccnl-attivita-minerarie-2022-2025",
-            "title": "Rinnovo CCNL Attivita Minerarie 2022-2025 (ASSORISORSE + FILCTEM/FEMCA/UILTEC)",
+            "document_id": "filctem-minerarie-rinnovo-2017",
+            "title": "Rinnovo CCNL Attività minerarie 15 febbraio 2017 (FILCTEM, scansione)",
             "kind": "associazione",
-            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf"
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/170215_MINIERE_RINNOVO%20CCNL%202016-2019.pdf",
+            "sha256": "fce64a969e6b787339585e45dd451523990ba61178adfaba12193a8fef68683c"
           },
-          "section": "Art. anzianita - not modeled (scanned PDF, amounts not extracted)"
+          "page": "16",
+          "section": "Scatti di anzianità",
+          "quote": "L'istituto degli scatti di anzianità è abolito a far data dal 1 aprile 2017. Contestualmente i minimi di retribuzione verranno aumentati di Euro 25 lordi non parametrati assorbibili dal monte scatti individuale a equivalenza di costo per coloro che hanno maturato l'intero istituto."
         },
+        "transformation": "No seniority increment matures from 1 April 2017 (maximum_count 0). The scatti matured before stay an individual amount the request states; the renewals of 2019, 2022 and 2025 do not restore the institute.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-04-01"
-        }
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2017-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-attivita-minerarie-scatti"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
     },
     "accrual_rule_by_category": {
@@ -1781,7 +1810,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "2e78583f7a4fb3bc459a57388c96f1c0807cd5e6cac745eb6a1c1759aff97799",
+    "source_hash": "1b0c2e45ca5eb72cd6fe0038ad5806cfa9ffdaf7974ce90b7de8d47fcfebd043",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
