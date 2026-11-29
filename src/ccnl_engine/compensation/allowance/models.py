@@ -68,6 +68,8 @@ class Allowance(BaseModel):
     ``level_service`` gates on completed months since
     ``Employment.level_started_on``; an unknown date never qualifies.
 
+    ``permanent_only`` leaves the allowance out of a fixed-term contract
+    (Servizi postali art. 34 c. 3: "ai lavoratori a tempo indeterminato").
     ``part_time_proportionable=False`` marks allowances paid at their full
     contractual value whatever the part-time fraction (fixed welfare
     contributions, presence-based indennità the CCNL do not reduce).
@@ -123,6 +125,7 @@ class Allowance(BaseModel):
     career_service: bool = False
     level_service: bool = False
     in_service_on: date | None = None
+    permanent_only: bool = False
     below_weekly_hours: Decimal | None = Field(default=None, gt=0)
     individual: bool = False
     territorial: bool = False

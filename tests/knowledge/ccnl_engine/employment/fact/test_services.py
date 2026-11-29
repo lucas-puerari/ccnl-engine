@@ -30,6 +30,7 @@ from tests.knowledge.ccnl_engine.support import (
     DOMESTIC,
     EMPLOYER,
     ENGINE,
+    POSTAL_EMPLOYER,
     POSTAL_FISE,
     regular_period,
 )
@@ -212,7 +213,8 @@ def test_worker_category_selects_the_seniority_increment(
             seniority=_SIXTY_MONTHS,
             category=category,
             contract_type=Permanent(),
-        )
+        ),
+        employer=POSTAL_EMPLOYER,
     )
 
     assert result.period_gross == _FISE_BASE_GROSS + increment

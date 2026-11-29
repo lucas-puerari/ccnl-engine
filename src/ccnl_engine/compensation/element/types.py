@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Protocol
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from datetime import date
 
     from ccnl_engine.compensation.models import Allowance
@@ -171,20 +172,11 @@ class MonthlyPayChain:
             The chain without the allowances whose ``in_service_on`` is
             before ``hired_on``, or set when ``hired_on`` is unknown.
         """
-        kept = tuple(
-            (a, v)
-            for a, v in self.allowances
-            if a.in_service_on is None
-            or (hired_on is not None and hired_on <= a.in_service_on)
-        )
-        if len(kept) == len(self.allowances):
-            return self
-        return MonthlyPayChain(
-            base=self.base,
-            seniority=self.seniority,
-            allowances=kept,
-            limitations=self.limitations,
-            seniority_excluded_from=self.seniority_excluded_from,
+        return self._keeping(
+            lambda a: (
+                a.in_service_on is None
+                or (hired_on is not None and hired_on <= a.in_service_on)
+            )
         )
 
     def for_weekly_hours(self, weekly_hours: Decimal | None) -> MonthlyPayChain:
@@ -194,12 +186,24 @@ class MonthlyPayChain:
             The chain without the allowances whose ``below_weekly_hours`` is
             not above ``weekly_hours``, or set when the hours are not stated.
         """
-        kept = tuple(
-            (a, v)
-            for a, v in self.allowances
-            if a.below_weekly_hours is None
-            or (weekly_hours is not None and weekly_hours < a.below_weekly_hours)
+        return self._keeping(
+            lambda a: (
+                a.below_weekly_hours is None
+                or (weekly_hours is not None and weekly_hours < a.below_weekly_hours)
+            )
         )
+
+    def for_fixed_term(self, fixed_term: bool) -> MonthlyPayChain:
+        """Drop the allowances of the permanent workers from a fixed term.
+
+        Returns:
+            The chain without the ``permanent_only`` allowances for a
+            fixed-term worker (Servizi postali art. 34 c. 3).
+        """
+        return self._keeping(lambda a: not (fixed_term and a.permanent_only))
+
+    def _keeping(self, keep: Callable[[Allowance], bool]) -> MonthlyPayChain:
+        kept = tuple((a, v) for a, v in self.allowances if keep(a))
         if len(kept) == len(self.allowances):
             return self
         return MonthlyPayChain(

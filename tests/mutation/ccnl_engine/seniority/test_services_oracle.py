@@ -40,6 +40,7 @@ from tests.knowledge.ccnl_engine.support import (
     EMPLOYER,
     ENGINE,
     PA_FUNZIONI_CENTRALI,
+    POSTAL_EMPLOYER,
     POSTAL_FISE,
     regular_period,
 )
@@ -61,7 +62,8 @@ def _months(months: int) -> SeniorityFact:
 
 
 def _june(employment: Employment) -> PeriodResult:
-    return regular_period(employment=employment, month=6)
+    employer = POSTAL_EMPLOYER if employment.ccnl_id == POSTAL_FISE else EMPLOYER
+    return regular_period(employment=employment, month=6, employer=employer)
 
 
 def _postal(category: WorkerCategory, seniority: SeniorityFact | None) -> PeriodResult:
@@ -146,7 +148,7 @@ def test_seniority_ages_to_each_run_of_the_year() -> None:
         contract_type=Permanent(),
     )
     year = ENGINE.calculate_competence_year(
-        CompetenceYearPlan(year=2026, employment=employment, employer=EMPLOYER)
+        CompetenceYearPlan(year=2026, employment=employment, employer=POSTAL_EMPLOYER)
     )
     gross = {
         result.run.month: result.period_gross
@@ -173,7 +175,7 @@ def test_seniority_from_a_mid_month_hire_counts_zero_in_the_hire_month() -> None
         contract_type=Permanent(),
     )
     year = ENGINE.calculate_competence_year(
-        CompetenceYearPlan(year=2026, employment=employment, employer=EMPLOYER)
+        CompetenceYearPlan(year=2026, employment=employment, employer=POSTAL_EMPLOYER)
     )
     reasons = {
         (result.period_id.month, _seniority(result)[0])
