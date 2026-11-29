@@ -181,7 +181,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (review of 2026-10-30): a level without category takes the category the employment declares (employment/category/rules.py resolve_worker_category), and contribution/rate/rules.py inps_employer_rate applies employer_rate_by_category to it; a run that declares none gets the provisional issue employer_rate_category_assumed. Tests: tests/mutation/ccnl_engine/contribution/rate/test_rules_wiring.py::test_declared_category_needs_no_issue, ::test_level_without_category_gets_a_provisional_issue.
 
-!!! warning "legno-lapidei-artigianato-confartigianato/inps_sector_rates_unsourced · inps_employer · impact unknown · open"
+!!! warning "legno-lapidei-artigianato-confartigianato/inps_sector_rates_unsourced · inps_employer · impact unknown · unsourced"
     INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.
 
     **Applies when:** `inps_employer` applies.

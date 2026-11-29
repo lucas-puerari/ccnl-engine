@@ -17,22 +17,6 @@
           "metalmeccanico-artigianato/dual_apprenticeship_prorogation"
         ]
       }
-    },
-    {
-      "id": "inps_sector_rates_unsourced",
-      "institute": "inps_employer",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.",
-      "calculation": "ccnl/metalmeccanico-artigianato:coverage.notes",
-      "state": "unverified",
-      "remediation": "Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-artigianato/inps_sector_rates_unsourced"
-        ]
-      }
     }
   ]
 }

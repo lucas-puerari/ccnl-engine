@@ -71,21 +71,9 @@
         "text": "APPRENTICE SENIORITY (Art. 6, p. 23 of the CCNL 2021-2024): a third of the apprenticeship counts for the aumenti periodici of the confirmed apprentice; no increment during it (seniority_increments.apprentice_amount 0.00)."
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (Art. 34, renewal 2 July 2025 p. 8-9, CCNL 2021-2024 p. 44-45): modelled the operai rule (100% of the retribuzione normale from day 1 to day 180, comporto 180 days), the permanent impiegati and quadri rule (12 months, full and half stipendio 4+4, 5+5 or 6+6 months by seniority, interruptions summed unless one year apart) and the apprentices' 100% of the normal pay for at most 6 months a year (art. 6 as amended by the renewal). The serious-illness extension of the fixed operai to 12 months and the +90 days for certified disability (L. 68/99) keep the job 'senza corresponsione della retribuzione': they change no amount of the payslip. The certified life-saving therapy days are left out of the comporto ('non sono considerati ed inclusi ... ai fini del computo dei periodi di comporto', CCNL 2021-2024 p. 45): the operai are paid 'fino al termine massimo del 180° giorno di malattia', a count of sick days the clause does not touch, so for them it keeps the job without pay. Not modelled: whether those days move the full and half stipendio months of the impiegati, on which the text is silent. The sentence 'per le malattie che superano i sei giorni ... 100% della retribuzione normale netta anche per i giorni di carenza' was left unchanged by the renewal, while the main clause dropped 'netta': the gross basis of the main clause is used.",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "sickness_rules",
-          "applies_when": {
-            "trigger": "outside_input",
-            "worker_categories": [
-              "impiegato",
-              "quadro"
-            ]
-          },
-          "remediation": "Decide whether the certified life-saving therapy days move the full and half stipendio months of the impiegati (Art. 34)."
-        }
+        "kind": "info",
+        "text": "SICKNESS (Art. 34, renewal 2 July 2025 p. 8-9, CCNL 2021-2024 p. 44-45): modelled the operai rule (100% of the retribuzione normale from day 1 to day 180, comporto 180 days), the permanent impiegati and quadri rule (12 months, full and half stipendio 4+4, 5+5 or 6+6 months by seniority, interruptions summed unless one year apart) and the apprentices' 100% of the normal pay for at most 6 months a year (art. 6 as amended by the renewal). The serious-illness extension of the fixed operai to 12 months and the +90 days for certified disability (L. 68/99) keep the job 'senza corresponsione della retribuzione': they change no amount of the payslip. The certified life-saving therapy days are left out of the comporto ('non sono considerati ed inclusi ... ai fini del computo dei periodi di comporto', CCNL 2021-2024 p. 45): the operai are paid 'fino al termine massimo del 180° giorno di malattia', a count of sick days the clause does not touch, so for them it keeps the job without pay. For the impiegati those days leave the comporto only: the full and half stipendio months count every sick day, therapy included, as the clause speaks of the comporto alone (maintainer's decision of 2026-11-29). The sentence 'per le malattie che superano i sei giorni ... 100% della retribuzione normale netta anche per i giorni di carenza' was left unchanged by the renewal, while the main clause dropped 'netta': the gross basis of the main clause is used.",
+        "capability": "sickness"
       }
     ]
   },
@@ -473,7 +461,30 @@
             {
               "valid_from": "2025-07-01",
               "valid_until": null,
-              "value": "0.0150"
+              "value": "0.0150",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "tabacco-8e1bf94e",
+                    "title": "Accordo di rinnovo CCNL tabacco sciolto 02/07/2025",
+                    "kind": "associazione",
+                    "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
+                    "sha256": "8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3"
+                  },
+                  "page": "9-10",
+                  "section": "Art. 47 - Previdenza complementare volontaria",
+                  "quote": "Le contribuzioni dovute al Fondo, da parte del lavoratore aderente e dell’azienda nella quale presta la propria attività, saranno costituite da: [...] l’1,50% a decorrere dal 1° luglio 2025 a carico dell’azienda; una quota non inferiore all’1% a carico del lavoratore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-29T16:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verification_status": "unverified"
+                },
+                "transformation": "Scanned PDF read on the page image (the OCR reads 11,50%). Base: 'In percentuale della retribuzione utile ai fini del calcolo del TFR' (Alifond, scheda I destinatari e i contributi 2026, https://www.alifond.it/public/documenti/nota_informativa/20261030_3_Parte-I_Inf.-chiave-aderente_Scheda-I-dest.-e-i-contr.pdf, sha256 4d099c9cbdf01aefb2b19324258f14ce8ded486cf14394a3ac6e7361ff4a0211, p. 2, which names the 'lavorazione della foglia di tabacco secco allo stato sciolto')."
+              }
             }
           ]
         },
@@ -501,7 +512,30 @@
             {
               "valid_from": "2025-07-01",
               "valid_until": null,
-              "value": "0.0100"
+              "value": "0.0100",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "tabacco-8e1bf94e",
+                    "title": "Accordo di rinnovo CCNL tabacco sciolto 02/07/2025",
+                    "kind": "associazione",
+                    "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
+                    "sha256": "8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3"
+                  },
+                  "page": "9-10",
+                  "section": "Art. 47 - Previdenza complementare volontaria",
+                  "quote": "Le contribuzioni dovute al Fondo, da parte del lavoratore aderente e dell’azienda nella quale presta la propria attività, saranno costituite da: [...] l’1,50% a decorrere dal 1° luglio 2025 a carico dell’azienda; una quota non inferiore all’1% a carico del lavoratore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-29T16:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verification_status": "unverified"
+                },
+                "transformation": "Scanned PDF read on the page image (the OCR reads 11,50%). Base: 'In percentuale della retribuzione utile ai fini del calcolo del TFR' (Alifond, scheda I destinatari e i contributi 2026, https://www.alifond.it/public/documenti/nota_informativa/20261030_3_Parte-I_Inf.-chiave-aderente_Scheda-I-dest.-e-i-contr.pdf, sha256 4d099c9cbdf01aefb2b19324258f14ce8ded486cf14394a3ac6e7361ff4a0211, p. 2, which names the 'lavorazione della foglia di tabacco secco allo stato sciolto')."
+              }
             }
           ]
         },
@@ -2692,7 +2726,7 @@
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "839742126a1d86683f7e5b580564399141ae6451bd265c607d8ec174922e1953"
+    "source_hash": "ff116f7594d1a45a976b41762e4dea7ef1fd852d339d0f77ba3428fd91fbf19f"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -2766,7 +2800,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-tabacco-apti-sickness"
         }
-      }
+      },
+      "comporto_by_equity": true
     },
     "sickness_rules_by_category": {
       "impiegato": {
@@ -3422,6 +3457,32 @@
           "effective_from": "2017-01-01",
           "verification_status": "unverified"
         }
+      }
+    },
+    "travel_allowance": {
+      "expense_share": "0.20",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "tabacco-50503713",
+            "title": "CCNL tabacco sciolto 2017-2020",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+            "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+          },
+          "page": "38",
+          "section": "Art. 36 - Spese di trasporto, mezzi di trasporto, indennità di trasferta",
+          "quote": "Qualora il servizio richieda il pernottamento fuori sede, il lavoratore avrà diritto al rimborso delle spese di vitto e alloggio più il 20% delle spese documentate."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T15:30:00Z",
+          "effective_from": "2017-01-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "20% of the documented board and lodging of a day with an overnight stay (TravelAllowanceEvent.documented_expenses, maintainer's decision of 2026-11-29); none without an overnight stay. The CCNL says nothing on the TFR: the event states tfr_base."
       }
     }
   }
