@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
 from ccnl_engine.limitation.loaders import load_engine_limitations
 from ccnl_engine.limitation.models import MonetaryImpact
-from scripts.completeness.report import _today, still_open
+from scripts.completeness.report import _today, covered_rules, rule_id, still_open
 from scripts.provenance.rules import PayableRule, inventory
 
 if TYPE_CHECKING:
@@ -164,12 +164,15 @@ def seeded_rows(
     ccnl_id = ccnl.meta.ccnl_id
     shared = [lim for lim in _open(engine) if ccnl_id in lim.rulesets]
     file = f"agreement/{ccnl_id}.json"
+    covered = covered_rules(ccnl.limitations)
     return [
         *(limitation_row(lim) for lim in (*_open(ccnl.limitations), *shared)),
         *(
             rule_row(rule)
             for rule in rules
-            if rule.file == file and rule.status in WEAK
+            if rule.file == file
+            and rule.status in WEAK
+            and rule_id(rule) not in covered
         ),
     ]
 

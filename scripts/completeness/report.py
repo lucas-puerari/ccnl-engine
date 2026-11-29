@@ -105,6 +105,24 @@ def rule_id(rule: PayableRule) -> str:
     return f"{rule.file}#{rule.path}"
 
 
+def covered_rules(limitations: Iterable[ModelLimitation]) -> frozenset[str]:
+    """Return the payable rules whose missing source a declared residual covers.
+
+    A clause the signed text does not hold (the fraction of a month of the
+    ratei where the CCNL is silent) is a residual of the CCNL, not a weak
+    rule: the runs it decides stay not payable, the work is not open.
+
+    Returns:
+        The ``<file>#<path>`` ids the unsourced limitations cover.
+    """
+    return frozenset(
+        rule
+        for lim in limitations
+        if lim.status is LimitationStatus.UNSOURCED
+        for rule in lim.covers
+    )
+
+
 def weakness(
     rules: Iterable[PayableRule], pending: frozenset[str] = frozenset()
 ) -> Weakness:
@@ -631,8 +649,10 @@ def build_report(today: date | None = None) -> Report:
     engine = load_engine_limitations()
     every = (*engine, *(lim for ccnl in ccnls for lim in ccnl.limitations))
     opened = [lim for lim in every if still_open(lim, day)]
+    covered = covered_rules(every)
+    owed = [rule for rule in rules if rule_id(rule) not in covered]
     evidence = Evidence(
-        weakness=weakness(rules, frozenset(pending)),
+        weakness=weakness(owed, frozenset(pending)),
         rules=frozenset(map(rule_id, rules)),
         limitations=frozenset(lim.id for lim in every),
         open_limitations=frozenset(lim.id for lim in opened),
