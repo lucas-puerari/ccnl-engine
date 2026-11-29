@@ -215,6 +215,28 @@
         "checked": [
           "work_rules.sunday_holidays"
         ]
+      },
+      {
+        "id": "2026-11-29-ai-anas-time-supplements",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:night_holiday], bands[3:sunday], bands[4:day_shift], bands[5:night_shift]."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -1867,13 +1889,13 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "6eb6034b0884b9949f456bcb501e08b695f2582f2d9acd0a955506e21cf28210",
+    "source_hash": "ee4ed4e0491baca0495ab4d1879828291e6dcc20d34f756ccd0fed259a5ea9d2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2018,6 +2040,282 @@
               "effective_from": "2022-01-01"
             }
           }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+            "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "kind": "associazione",
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          },
+          "page": "146",
+          "section": "Art. 99 cc. 1-2",
+          "quote": "indennità integrativa speciale (contingenza); retribuzione individuale di anzianità; arricchimento esperienza professionale; elemento distinto della retribuzione; ulteriori posizioni organizzative ed economiche oltre i minimi tabellari è dividendo tale importo per 156. n.9 2. Ai fini del calcolo del lavoro straordinario la retribuzione oraria di cui al comma precedente è determinata sui valori in vigore al momento dell'effettuazione della prestazione ed è maggiorata di 1/12 di tredicesima diviso per 156,"
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-anas-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario, dalle 22:00 alle 06:00; base art. 99 c. 1, senza rateo tredicesima.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-12-18",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+              },
+              "page": "147",
+              "section": "Art. 102 c. 2",
+              "quote": "Ognioradi lavoro notturno non festivo viene compensata con la maggiorazione del 45% della retribuzione oraria di cui all'art. 99, comma |."
+            },
+            "transformation": "Lavoro notturno ordinario, dalle 22:00 alle 06:00; base art. 99 c. 1, senza rateo tredicesima.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2025-12-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-anas-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro festivo ordinario diurno; retribuzione oraria art. 99 c. 2, con rateo tredicesima.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-12-18",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+              },
+              "page": "147",
+              "section": "Art. 102 c. 1 lett. a",
+              "quote": "Ognioradi lavoro festivo viene compensata con la retribuzione oraria di cui all'art. 99, comma 2, maggiorata delle percentuali sotto riportate: a. diurno 65%; b. nottumo 85%."
+            },
+            "transformation": "Lavoro festivo ordinario diurno; retribuzione oraria art. 99 c. 2, con rateo tredicesima.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2025-12-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-anas-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_2",
+          "description": "Lavoro festivo ordinario notturno; retribuzione oraria art. 99 c. 2.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-12-18",
+                "valid_until": null,
+                "value": "0.85"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+              },
+              "page": "147",
+              "section": "Art. 102 c. 1 lett. b",
+              "quote": "Ognioradi lavoro festivo viene compensata con la retribuzione oraria di cui all'art. 99, comma 2, maggiorata delle percentuali sotto riportate: a. diurno 65%; b. nottumo 85%."
+            },
+            "transformation": "Lavoro festivo ordinario notturno; retribuzione oraria art. 99 c. 2.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2025-12-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-anas-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Domenica lavorativa con riposo settimanale fissato in altro giorno: domenica festiva ai sensi dell'art. 37; maggiorazione art. 102 c. 1.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-12-18",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+              },
+              "page": "57",
+              "section": "Art. 37; tariffa Art. 102 c. 1 lett. a, p. 147",
+              "quote": "Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo stato a tutti gli effetti civili, nonché la ricorrenza del Santo Patrono del capoluogo di Provincia di cui il dipendente presta la sua opera."
+            },
+            "transformation": "Domenica lavorativa con riposo settimanale fissato in altro giorno: domenica festiva ai sensi dell'art. 37; maggiorazione art. 102 c. 1.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2025-12-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-anas-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_4",
+          "description": "Indennità per turno diurno avvicendato; escluso turno sempre nella stessa fascia oraria (art. 34).",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-12-18",
+                "valid_until": null,
+                "value": "9.00"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+              },
+              "page": "147",
+              "section": "Art. 103 c. 1 lett. a",
+              "quote": "L'indennità di tumazione viene fissata come segue: a.: Indennità di tumo diurno euro 9,00; b.: Indennità per turno notturno curo 15,00."
+            },
+            "transformation": "Indennità per turno diurno avvicendato; escluso turno sempre nella stessa fascia oraria (art. 34).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2025-12-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-anas-time-supplements"
+            }
+          },
+          "per_shift": true
+        },
+        {
+          "code": "U_NIGHT_SHIFT_5",
+          "description": "Indennità per turno notturno avvicendato dalle 22:00 alle 06:00; art. 103 c. 3 esclude maggiorazione per prestazioni notturne inferiori a 30 minuti.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-12-18",
+                "valid_until": null,
+                "value": "15.00"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+              },
+              "page": "147",
+              "section": "Art. 103 cc. 1 lett. b e 2",
+              "quote": "b.: Indennità per turno notturno curo 15,00. 2. Siconsidera turnazione nottuma quella prestata tra le ore 22.00 e le ore 6.00,"
+            },
+            "transformation": "Indennità per turno notturno avvicendato dalle 22:00 alle 06:00; art. 103 c. 3 esclude maggiorazione per prestazioni notturne inferiori a 30 minuti.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2025-12-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-anas-time-supplements"
+            }
+          },
+          "per_shift": true
         }
       ]
     },
