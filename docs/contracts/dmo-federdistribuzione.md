@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | sickness |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-09-29 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-11-29 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -82,6 +82,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Travel allowance of Art. 162 cc. 2-5, quote located in the cited file by sha256 and read against the model. | corrected | The diaria is a share (twice) of the daily retribuzione di fatto, a third less without overnight stay, 10% less for long missions or habitual travel. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Shift work: artt. 12, 115 and 134 read in the cited file by sha256. | corrected | Applied: shift work none_in_ccnl; the night hours keep the 15% of art. 134. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The minimum of the commission-paid staff, and the net basis of the sickness integration. | corrected | Art. 201 cc. 1-3 (PDF p. 59): the same clause as Commercio art. 217, 105% of the paga base of art. 195, paid monthly with a year-end conguaglio: modelled with the commission guarantee of #1924.<br>Art. 170 (PDF p. 52): the integration targets the net daily pay without a formula; no joint interpretation or INPS act found: sickness_net_basis declared an unsourced residual, as for Commercio. |
+| 2026-11-29 | claude-opus-5-5 (ai) | Art. 70 of the Testo Unico of 29 September 2025 (PDF pp. 28-29), text layer. | corrected | Art. 70 cc. 5-7: the reduced level is the level the request states; c. 8: Fon.Te. at 1.05% for the contract and 24 months after the conversion, recorded as support_contract_rate. |
 
 ## Salary table
 
@@ -142,13 +143,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `sickness` applies.
 
     **Remediation:** Model the net daily pay of Art. 170.
-
-!!! warning "dmo-federdistribuzione/employment_support_contract · base_salary · impact yes · open"
-    Art. 70: the sostegno all'occupazione contract.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the pay of the Art. 70 contract.
 
 !!! note "dmo-federdistribuzione/commission_guarantee · base_salary · impact yes · resolved"
     Art. 201: the fixed part of the commission-paid staff is stated as PeriodFacts.commission_fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
@@ -349,6 +343,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Additional months: 14 (tredicesima Art. 204 + quattordicesima Art. 205).
     
     APPRENTICESHIP PROFILES OF TABELLA B (Art. 61): 48 months for the listed profiles ending at levels II and III (track tabella_b_48_mesi), 42 months for those ending at level IV (tabella_b_42_mesi), two levels below for the first half and one below for the second. An apprentice of levels II, III and IV states Apprentice.track: standard_II_V for the 36 months of the other profiles.
+    
+    Art. 70 (Testo Unico 2025, PDF pp. 28-29), contratto a tempo determinato di sostegno all'occupazione: c. 5 'Il livello di inquadramento professionale e il conseguente trattamento economico sarà, per i primi sei mesi, di due livelli inferiori e per il restante periodo di un livello inferiore rispetto alla qualifica indicata nel contratto di assunzione' (c. 6: one level lower for 24 months after a conversion; c. 7: level 7 then 6 for the sixth level): the request states the level the worker is paid at (level_code). C. 8: the employer rate of Fon.Te. is 1.05% for the contract and the 24 months after its conversion, stated by PensionFundEnrolment.support_contract (employer_funds FONTE support_contract_rate).
     
     LEAVE, WEEKLY SCHEDULE: a 39-hour full-time week absorbs 36 hours of ROL and a 38-hour week 16 hours of ex festività and 56 of ROL, read from Employment.full_time_weekly_hours. The grandi magazzini, magazzini a prezzo unico, supermercati alimentari, cash&carry and ipermercati (Art. 119, EmployerProfile.subsector 'grande_distribuzione') on a 38-hour average absorb instead the 56 hours of Art. 141 c. 3 and the 16 of c. 4 and keep the ex festività.
     

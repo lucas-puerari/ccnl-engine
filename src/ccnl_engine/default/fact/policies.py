@@ -87,6 +87,14 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "uses its base rate and the run has a missing_fact young_member "
         "blocker",
     ),
+    "PensionFundEnrolment.support_contract": requires_fact(
+        "pension_fund_contribution",
+        "employment.pension_fund.support_contract",
+        _REPORTED,
+        "unknown sostegno all'occupazione contract: a fund with its rate (DMO "
+        "art. 70: Fon.Te. 1.05%) uses its base rate and the run has a "
+        "missing_fact support_contract blocker",
+    ),
     "PensionFundEnrolment.extra_deduction": requires_fact(
         "pension_fund_contribution",
         "employment.pension_fund.extra_deduction",

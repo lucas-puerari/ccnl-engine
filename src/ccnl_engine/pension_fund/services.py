@@ -50,6 +50,19 @@ YOUNG_MEMBER_UNKNOWN = CalculationIssue(
     status=CalculationStatus.INCOMPLETE,
     fact="young_member",
 )
+#: A fund with a sostegno all'occupazione rate needs the enrolment to state it.
+SUPPORT_CONTRACT_UNKNOWN = CalculationIssue(
+    code="pension_fund_support_contract_unknown",
+    capability="pension_fund_contribution",
+    message=(
+        "the fund has a lower employer rate for a sostegno all'occupazione "
+        "contract and the 24 months after its conversion (DMO art. 70 c. 8: "
+        "1.05%) and the enrolment does not state it: the amounts shown use the "
+        "base rate; state PensionFundEnrolment.support_contract"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    fact="support_contract",
+)
 #: A fund with an ERC holder rate needs the employment to state the ERC.
 ERC_UNKNOWN = CalculationIssue(
     code="pension_fund_erc_unknown",

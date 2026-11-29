@@ -102,17 +102,9 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Art. 70: the sostegno all'occupazione contract.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "employment_support_contract",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the pay of the Art. 70 contract."
-        }
+        "text": "Art. 70 (Testo Unico 2025, PDF pp. 28-29), contratto a tempo determinato di sostegno all'occupazione: c. 5 'Il livello di inquadramento professionale e il conseguente trattamento economico sarà, per i primi sei mesi, di due livelli inferiori e per il restante periodo di un livello inferiore rispetto alla qualifica indicata nel contratto di assunzione' (c. 6: one level lower for 24 months after a conversion; c. 7: level 7 then 6 for the sixth level): the request states the level the worker is paid at (level_code). C. 8: the employer rate of Fon.Te. is 1.05% for the contract and the 24 months after its conversion, stated by PensionFundEnrolment.support_contract (employer_funds FONTE support_contract_rate)."
       },
       {
         "kind": "simplification",
@@ -532,6 +524,42 @@
             "verification_status": "verified",
             "review_id": "2026-10-13-ai-production"
           }
+        },
+        "support_contract_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-09-29",
+              "valid_until": null,
+              "value": "0.0105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-dmo-testo-unico-2025-09-29",
+                    "title": "CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)",
+                    "kind": "associazione",
+                    "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+                    "published_on": "2025-09-29",
+                    "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+                  },
+                  "page": "29",
+                  "section": "Art. 70 c. 8 - Contratto a tempo determinato di sostegno all'occupazione",
+                  "quote": "La contribuzione a carico del datore di lavoro per il Fondo contrattuale di previdenza complementare è pari per tutta la durata del contratto all'1,05%, comprensivo della quota associativa pari a euro 22,00 della retribuzione utile per il computo del TFR. La medesima contribuzione sarà applicata anche in caso di trasformazione a tempo indeterminato per i primi ventiquattro mesi."
+                },
+                "transformation": "Employer rate of Fon.Te. 1.05% of the TFR base for a sostegno all'occupazione contract and the first 24 months after its conversion, stated by PensionFundEnrolment.support_contract.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-29T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-29-ai-dmo-federdistribuzione-support-contract"
+                }
+              }
+            }
+          ]
         }
       }
     ],
@@ -4571,7 +4599,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "5a4e26ced46de3622a9876400fc1f0712d6ba0f791ca3404a70a1a08f5d7b071",
+    "source_hash": "a3270c521de28fd9c803c06a1a8cd1a45346d811152285449620672cdbb5ff00",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6674,6 +6702,27 @@
         "checked": [
           "work_rules.commission_guarantee",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-dmo-federdistribuzione-support-contract",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 70 of the Testo Unico of 29 September 2025 (PDF pp. 28-29), text layer.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "Art. 70 cc. 5-7: the reduced level is the level the request states; c. 8: Fon.Te. at 1.05% for the contract and 24 months after the conversion, recorded as support_contract_rate."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
         ]
       }
     ],

@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "dmo-federdistribuzione",
-  "requirements": [
-    {
-      "id": "employment_support_contract",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 70: the sostegno all'occupazione contract.",
-      "calculation": "ccnl/dmo-federdistribuzione:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the pay of the Art. 70 contract.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "dmo-federdistribuzione/employment_support_contract"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

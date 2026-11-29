@@ -3,17 +3,13 @@
 Rules, D.Lgs. 252/2005 unless stated:
 
 - the fund is financed by the worker, the employer and the TFR (art. 8
-  c. 1); the CCNL sets the rates (art. 8 c. 2).  The bundle stores them as
-  a fraction of the base the fund names, the INPS or the TFR base
-  (:class:`~ccnl_engine.compensation.models.EmployerFund`);
-- the employee and employer contributions are deductible from the income
-  up to an annual cap (art. 8 c. 4; TUIR art. 10 c. 1 lett. e-bis): the
-  employee part withheld and the employer part within the cap do not form
-  employment income (TUIR art. 51 c. 2 lett. h), the employer part beyond
-  it does.  The TFR paid to the fund does not count towards the cap;
+  c. 1) at the rates of the CCNL (art. 8 c. 2), stored as a fraction of the
+  base the fund names (:class:`~ccnl_engine.compensation.models.EmployerFund`);
+- the contributions are deductible up to an annual cap (art. 8 c. 4; TUIR
+  art. 10 c. 1 lett. e-bis); the employer part beyond it is employment
+  income (TUIR art. 51 c. 2 lett. h); the TFR paid does not count;
 - the employer contributions, the TFR excluded, bear the INPS solidarity
-  contribution (art. 16 c. 1; art. 9-bis D.L. 103/1991, conv. L.
-  166/1991) and stay outside the INPS contribution base.
+  contribution (art. 16 c. 1; art. 9-bis D.L. 103/1991) outside the INPS base.
 """
 
 from __future__ import annotations
@@ -71,6 +67,7 @@ class PensionFundTerms:
             on the contractual minimum.
         young_member_unknown: Whether the fund has a young member rate the
             enrolment does not state: the base rate is used.
+        support_contract_unknown: The same for a sostegno all'occupazione.
         erc_unknown: Whether the fund has an ERC holder rate and the
             employment does not state the ERC: the base rate is used.
         conventional_base: Base of a fund on a conventional base, stated by
@@ -91,6 +88,7 @@ class PensionFundTerms:
     tfr_notional: bool = False
     minimum_base: Decimal = _ZERO
     young_member_unknown: bool = False
+    support_contract_unknown: bool = False
     erc_unknown: bool = False
     conventional_base: Decimal | None = None
     enrolled_monthly: Decimal = _ZERO
@@ -148,7 +146,8 @@ def resolve_terms(
 ) -> PensionFundTerms:
     """Return the rates of the enrolment on ``day``.
 
-    An apprentice pays the apprentice rate of the fund when it sets one; a
+    A sostegno all'occupazione contract stated by the enrolment pays its
+    rate; an apprentice, the apprentice rate of the fund when it sets one; a
     young member stated by the enrolment, the young member rate; a holder
     of the ERC (``erc_amount`` above zero), the ERC holder rate; an employee
     rate that reaches a tier, the employer rate of the highest such tier.
@@ -164,7 +163,8 @@ def resolve_terms(
     """
     fund = fund_of(ccnl, enrolment.fund_code)
     check_category(fund, category)
-    apart = fund.apprentice_rate if apprentice else None
+    support = fund.support_contract_rate if enrolment.support_contract else None
+    apart = support or (fund.apprentice_rate if apprentice else None)
     young = fund.young_member_rate if enrolment.young_member else None
     erc = fund.erc_holder_rate if erc_amount else None
     tiers = [
@@ -203,6 +203,8 @@ def resolve_terms(
         minimum_base=minimum_base,
         young_member_unknown=fund.young_member_rate is not None
         and enrolment.young_member is None,
+        support_contract_unknown=fund.support_contract_rate is not None
+        and enrolment.support_contract is None,
         erc_unknown=fund.erc_holder_rate is not None and erc_amount is None,
         conventional_base=enrolment.conventional_base,
         enrolled_monthly=_ZERO if fixed is None else fixed[1],
