@@ -306,8 +306,7 @@
         "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",
         "forze-polizia-ordinamento-civile",
-        "legno-lapidei-artigianato-confartigianato",
-        "organizzazioni-allevatori-aia"
+        "legno-lapidei-artigianato-confartigianato"
       ],
       "applies_when": {
         "trigger": "path"

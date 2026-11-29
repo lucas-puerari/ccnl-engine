@@ -19,18 +19,18 @@
       }
     },
     {
-      "id": "sickness_cumulation_window",
+      "id": "oncological_half_pay",
       "institute": "sickness",
       "variant": "all",
       "discriminant": "applies_when.trigger = path",
-      "rule": "The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.",
-      "calculation": "ccnl_engine.sickness.day.rules (CCNL tier of a sick day)",
-      "state": "unverified",
-      "remediation": "Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.",
+      "rule": "ONCOLOGICAL AND CHRONIC DEGENERATIVE ILLNESS (art. 26, PDF p. 28): 'i primi sei mesi di conservazione del posto saranno retribuiti al cinquanta per cento' after the twelve paid months, and on request the unpaid conservation rises to 18 months by a resolution of the company's bodies. The engine pays nothing past the 365 days of an illness.",
+      "calculation": "ccnl/organizzazioni-allevatori-aia:coverage.notes",
+      "state": "absent",
+      "remediation": "Pay at 50% the first six months past the comporto of a serious illness (SicknessEpisode.serious_illness).",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "sickness_cumulation_window"
+          "organizzazioni-allevatori-aia/oncological_half_pay"
         ]
       }
     }
