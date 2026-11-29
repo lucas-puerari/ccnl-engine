@@ -103,7 +103,25 @@
               "apprentice"
             ]
           },
-          "remediation": "Source the apprentice rates of agricoltura (an INPS circular or an association table of 2026), mark the apprentice block of contribution/2026/agricoltura.json derived, then remove this note."
+          "remediation": "Source the apprentice rates of agricoltura (an INPS circular or an association table of 2026), mark the apprentice block of contribution/2026/agricoltura.json derived, then remove this note.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/04/Circolare_15228/Allegati/16698_Circolare-numero-43-del-07-04-2026_Allegato-n-1.pdf",
+              "sha256": "39a526358cec2ec2bd75e468c07a5cd72dc2bade525aeb80ee4e605ba4f16194",
+              "title": "INPS circ. 43/2026, annex: agricultural rates of 2026 for the OTI (disoccupazione agricola 2.75%), none for apprentices"
+            },
+            {
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2018/11/Circolare_397/Allegati/5081_Circolare-numero-108-del-14-11-2018.pdf",
+              "sha256": "67b393337ceae0a16ffef8047de183a28eb9fc379c8aa33e9d4f3270d188a35e",
+              "title": "INPS circ. 108/2018 pp. 10-11: the general apprentice regime (10%, NASpI 1.31% + 0.30%), not the agricultural employers"
+            },
+            {
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/01/Circolare_14038/Allegati/14955_Circolare-numero-1-del-04-01-2023.pdf",
+              "sha256": "722fdf7ee788960fcd542555958f1ce347e3e06b202f36260af8b89f46d54201",
+              "title": "INPS circ. 1/2023 p. 5: CISOA 1.50% for permanent agricultural apprentices from 2023. Also read: INPS circ. 116/2013 and annex, 128/2012, 26/2024, 46/2025 and annex; no source says whether the apprentices of ordinary agricultural employers pay the disoccupazione agricola or the NASpI (searches of 2026-11-15 and 2026-11-29)."
+            }
+          ]
         }
       },
       {
@@ -2237,7 +2255,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "6c13b791d250d1debcfdae20c8e013c869514f3429a1ce449cf40244c4667714",
+    "source_hash": "740b134f93adb087d0fd228192f1f0b615535d05b7d494a10f449ff7b6289329",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

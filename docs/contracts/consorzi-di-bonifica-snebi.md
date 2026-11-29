@@ -121,7 +121,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the AQ levels carry IND_FUNZIONE_QUADRI, 140.00 for 14 months (Art. 78, p. 83 of the FLAI-CGIL text).
 
-!!! warning "consorzi-di-bonifica-snebi/apprentice_inps_rates_unsourced · inps_employer · impact unknown · open"
+!!! warning "consorzi-di-bonifica-snebi/apprentice_inps_rates_unsourced · inps_employer · impact unknown · unsourced"
     APPRENTICE INPS RATES: the apprentice rates of the sector (agricoltura) apply the 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI, but no source found settles the disoccupazione and CISOA contributions of agricultural apprentices (INPS circ. 43/2026 gives no apprentice rates). The contributions of an apprentice may differ.
 
     **Applies when:** `inps_employer` applies; contract type in apprentice.

@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 52/136 CCNLs**; complete except declared residuals: 20. Bundle: 116 weak rules, 193 open limitations (193 with a monetary impact), 63 declared residuals.
+**Complete: 52/136 CCNLs**; complete except declared residuals: 20. Bundle: 116 weak rules, 188 open limitations (188 with a monetary impact), 68 declared residuals.
 
 ## Declared window
 
@@ -103,8 +103,8 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [commercio-confcommercio](../contracts/commercio-confcommercio.md) | `commercio` | production | 2027-03-31 | 0 rows | complete except 3 declared residuals |
 | [comunicazione-artigianato-confartigianato](../contracts/comunicazione-artigianato-confartigianato.md) | `carta-grafica` | exploratory | — | 3 rows | 3 open requirements; 1 monetary limitation; 2 outside_input limitations; 7 non-native capabilities; 1 declared residual |
 | [concia-unic](../contracts/concia-unic.md) | `pelli-calzature` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
-| [consorzi-agrari-assocap](../contracts/consorzi-agrari-assocap.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 6 non-native capabilities |
-| [consorzi-di-bonifica-snebi](../contracts/consorzi-di-bonifica-snebi.md) | `bonifica-forestazione` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 6 non-native capabilities; 1 declared residual |
+| [consorzi-agrari-assocap](../contracts/consorzi-agrari-assocap.md) | `agricoltura` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 5 non-native capabilities; 1 declared residual |
+| [consorzi-di-bonifica-snebi](../contracts/consorzi-di-bonifica-snebi.md) | `bonifica-forestazione` | exploratory | — | 0 rows | 5 non-native capabilities; 2 declared residuals |
 | [contoterzismo-caiagromec](../contracts/contoterzismo-caiagromec.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [cooperative-consorzi-agricoli](../contracts/cooperative-consorzi-agricoli.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 5 non-native capabilities |
 | [cooperative-sociali](../contracts/cooperative-sociali.md) | `socio-sanitario` | reviewed | — | 4 rows | 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 3 non-native capabilities |
@@ -167,7 +167,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [ooss-unsic-confsal](../contracts/ooss-unsic-confsal.md) | `organizzazioni-associative` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 6 non-native capabilities |
 | [operai-agricoli-florovivaisti](../contracts/operai-agricoli-florovivaisti.md) | `agricoltura` | exploratory | — | 5 rows | tables from 2027-01-01; 5 open requirements; 2 monetary limitations; 3 outside_input limitations; 2 non-native capabilities; 1 declared residual |
 | [orafi-argentieri-industria-federorafi](../contracts/orafi-argentieri-industria-federorafi.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [organizzazioni-allevatori-aia](../contracts/organizzazioni-allevatori-aia.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 2 non-native capabilities |
+| [organizzazioni-allevatori-aia](../contracts/organizzazioni-allevatori-aia.md) | `agricoltura` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability; 1 declared residual |
 | [ortofrutticoli-agrumari](../contracts/ortofrutticoli-agrumari.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [panificazione-artigianato-confartigianato](../contracts/panificazione-artigianato-confartigianato.md) | `alimentare` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability; 2 declared residuals |
 | [panificazione-assipan](../contracts/panificazione-assipan.md) | `alimentare` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
@@ -187,8 +187,8 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [scuole-private-agidae](../contracts/scuole-private-agidae.md) | `istruzione-formazione` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [scuole-private-laiche-aninsei](../contracts/scuole-private-laiche-aninsei.md) | `istruzione-formazione` | exploratory | — | 2 rows | 2 open requirements; 1 weak rule; 1 outside_input limitation; 5 non-native capabilities; 1 declared residual |
 | [servizi-postali-appalto-fise](../contracts/servizi-postali-appalto-fise.md) | `servizi-postali` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 6 non-native capabilities |
-| [sistemazioni-idraulico-forestali-impiegati](../contracts/sistemazioni-idraulico-forestali-impiegati.md) | `bonifica-forestazione` | exploratory | — | 3 rows | 3 open requirements; 2 weak rules; 1 monetary limitation; 5 non-native capabilities |
-| [sistemazioni-idraulico-forestali-operai](../contracts/sistemazioni-idraulico-forestali-operai.md) | `bonifica-forestazione` | exploratory | — | 4 rows | 4 open requirements; 2 weak rules; 2 monetary limitations; 6 non-native capabilities |
+| [sistemazioni-idraulico-forestali-impiegati](../contracts/sistemazioni-idraulico-forestali-impiegati.md) | `bonifica-forestazione` | exploratory | — | 2 rows | 2 open requirements; 2 weak rules; 4 non-native capabilities; 1 declared residual |
+| [sistemazioni-idraulico-forestali-operai](../contracts/sistemazioni-idraulico-forestali-operai.md) | `bonifica-forestazione` | exploratory | — | 3 rows | 3 open requirements; 2 weak rules; 1 monetary limitation; 5 non-native capabilities; 1 declared residual |
 | [studi-professionali-confprofessioni](../contracts/studi-professionali-confprofessioni.md) | `servizi-professionali` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [tabacco-apti](../contracts/tabacco-apti.md) | `alimentare` | exploratory | — | 0 rows | complete except 2 declared residuals |
 | [telecomunicazioni-asstel](../contracts/telecomunicazioni-asstel.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

@@ -401,11 +401,7 @@
       "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables"
     ],
     "agreement/consorzi-agrari-assocap.json": [
-      "consorzi-agrari-assocap/apprentice_inps_rates_unsourced",
       "consorzi-agrari-assocap/grandfathered_consorzio_award"
-    ],
-    "agreement/consorzi-di-bonifica-snebi.json": [
-      "consorzi-di-bonifica-snebi/apprentice_inps_rates_unsourced"
     ],
     "agreement/cooperative-consorzi-agricoli.json": [
       "cooperative-consorzi-agricoli/apprenticeship_passthrough",
@@ -551,7 +547,6 @@
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
     ],
     "agreement/organizzazioni-allevatori-aia.json": [
-      "organizzazioni-allevatori-aia/apprentice_inps_rates_unsourced",
       "organizzazioni-allevatori-aia/oncological_half_pay"
     ],
     "agreement/panificazione-artigianato-confartigianato.json": [
@@ -606,11 +601,7 @@
     "agreement/servizi-postali-appalto-fise.json": [
       "servizi-postali-appalto-fise/conditional_integrative_allowance"
     ],
-    "agreement/sistemazioni-idraulico-forestali-impiegati.json": [
-      "sistemazioni-idraulico-forestali-impiegati/apprentice_inps_rates_unsourced"
-    ],
     "agreement/sistemazioni-idraulico-forestali-operai.json": [
-      "sistemazioni-idraulico-forestali-operai/apprentice_inps_rates_unsourced",
       "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping"
     ],
     "agreement/tessile-moda-artigianato-confartigianato.json": [

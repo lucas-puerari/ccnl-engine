@@ -124,7 +124,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Confirm the Art. 7 durations for the operai categories and fix the tracks, or record the limitation.
 
-!!! warning "sistemazioni-idraulico-forestali-operai/apprentice_inps_rates_unsourced · inps_employer · impact unknown · open"
+!!! warning "sistemazioni-idraulico-forestali-operai/apprentice_inps_rates_unsourced · inps_employer · impact unknown · unsourced"
     APPRENTICE INPS RATES: the apprentice rates of the sector (agricoltura) apply the 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI, but no source found settles the disoccupazione and CISOA contributions of agricultural apprentices (INPS circ. 43/2026 gives no apprentice rates). The contributions of an apprentice may differ.
 
     **Applies when:** `inps_employer` applies; contract type in apprentice.
