@@ -1157,7 +1157,7 @@
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
     "verification_status": "verified",
-    "source_hash": "bffa55a09e4745c8b4ea58a409ee99d469d1066a12faeb56c8d33bc5cf18dc8f",
+    "source_hash": "021ff1eff5e92fa68f41cc9c10a63fcfa773d1ecc06bde0223f28dff084a0b2c",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -1505,6 +1505,50 @@
         },
         "transformation": "La clausola ammette la fruizione oraria ma non stabilisce quante ore equivalgano a una giornata di congedo: day_hours = null. Non prevede riproporzionamento per il part-time né una decorrenza specifica della clausola."
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "11-04",
+        "patron"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-236584-formazione-2024",
+            "title": "CCNL Formazione professionale 2024-2027 (CNEL 236584)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+            "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+          },
+          "page": "50",
+          "section": "Art. 41 c. 1",
+          "quote": "Le festività religiose e civili eventualmente cadenti di domenica, sono retribuite nella misura di una giornata lavorativa o, a richiesta del lavoratore, trasformate in giornate di riposo compensativo o collocate nella Banca delle ore, secondo quando previsto dall'art. 39."
+        },
+        "transformation": "The clause lists no holiday: by the maintainer's decision of 2026-11-29 the religious and civil holidays are the national holidays and the patron, without Easter Sunday, with 4 November and without 4 October; a working day each, 1/26 of the monthly pay (art. 28 c. 5). The worker's choice of a rest day or the Banca delle ore is not modelled.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-formazione-sunday-holidays"
+        }
+      },
+      "divisor": "26"
     }
   },
   "dual_apprenticeship": [
@@ -1685,6 +1729,27 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-formazione-sunday-holidays",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 41 c. 1 (PDF p. 50), holidays falling on a Sunday.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+            "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+          }
+        ],
+        "findings": [
+          "The clause lists no holiday: by the maintainer's decision of 2026-11-29 the religious and civil holidays are the national holidays and the patron, without Easter Sunday, with 4 November and without 4 October; a working day each, 1/26 of the monthly pay (art. 28 c. 5). The worker's choice of a rest day or the Banca delle ore is not modelled."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]

@@ -40,13 +40,13 @@ if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
 #: A CCNL without a Sunday-holiday clause, absences by 26.
-_ANAS = ("anas", "C1")
+_NO_CLAUSE = ("chimica-affini-pmi-unionchimica", "D")
 _CHIMICA = ("chimica-farmaceutica-federchimica", "D1")
 _CONCIA = ("concia-unic", "D2")
 _ALIMENTARI = ("alimentari-federalimentare", "3")
 _EDILIZIA_OPERAI = ("edilizia-ance", "1")
-#: ANAS C1 in April 2027: the monthly pay of the chain.
-_ANAS_MONTHLY = Decimal("1926.71")
+#: Chimica PMI D in April 2027: the monthly pay of the chain.
+_NO_CLAUSE_MONTHLY = Decimal("2326.86")
 #: Chimica D1 from 1 July 2026: minimo and IPO.
 _CHIMICA_MONTHLY = Decimal("2420.26")
 _COMMERCIO = ("commercio-confcommercio", "4")
@@ -103,8 +103,8 @@ def _quota(result: PeriodResult) -> Decimal:
 
 def test_the_statutory_holiday_pays_a_daily_quota() -> None:
     """25 April 2027 pays the monthly pay over the CCNL divisor of 26."""
-    result = _run(_ANAS, 2027, 4)
-    quota = (_ANAS_MONTHLY / 26).quantize(Decimal("0.01"))
+    result = _run(_NO_CLAUSE, 2027, 4)
+    quota = (_NO_CLAUSE_MONTHLY / 26).quantize(Decimal("0.01"))
 
     assert _decisions(result) == [("statutory", quota)]
     assert _quota(result) == quota
@@ -113,7 +113,7 @@ def test_the_statutory_holiday_pays_a_daily_quota() -> None:
     assert dict(decision.inputs) == {
         "days": "2027-04-25",
         "divisor": Decimal(26),
-        "monthly": _ANAS_MONTHLY,
+        "monthly": _NO_CLAUSE_MONTHLY,
     }
     assert (decision.rule, decision.rule_version) == (
         "law/sunday-holiday:l260-1949-art5",
@@ -202,9 +202,9 @@ def test_the_ccnl_clause_pays_its_own_holidays() -> None:
     [
         # No clause: 1 November is not a holiday of L. 260/1949 art. 5, nor
         # 4 November, on the same first Sunday of November.
-        (_ANAS, 2026, 11, "2026-11-01,2026-11-01"),
+        (_NO_CLAUSE, 2026, 11, "2026-11-01,2026-11-01"),
         # 4 November alone, on the first Sunday of November 2027.
-        (_ANAS, 2027, 11, "2027-11-07"),
+        (_NO_CLAUSE, 2027, 11, "2027-11-07"),
         # The statutory holiday of an hourly-paid worker, without a daily
         # divisor the engine applies.
         (_EDILIZIA_OPERAI, 2027, 4, "2027-04-25"),
@@ -238,8 +238,8 @@ def test_a_holiday_the_clause_leaves_out_takes_the_law() -> None:
 
 def test_a_public_employment_is_paid_as_a_private_one() -> None:
     """Art. 5 names the "Stato, enti pubblici e datori privati" (2026-11-15)."""
-    public = _run(_ANAS, 2027, 4, sector=EmploymentSector.PUBLIC)
-    private = _run(_ANAS, 2027, 4)
+    public = _run(_NO_CLAUSE, 2027, 4, sector=EmploymentSector.PUBLIC)
+    private = _run(_NO_CLAUSE, 2027, 4)
 
     assert _decisions(public) == _decisions(private)
     assert _quota(public) == _quota(private)
@@ -258,7 +258,7 @@ def test_a_holiday_outside_the_employment_is_ignored(
     employment_period: EmploymentPeriod,
 ) -> None:
     """A Sunday holiday before the hire or after the end adds nothing."""
-    result = _run(_ANAS, 2027, 4, employment_period=employment_period)
+    result = _run(_NO_CLAUSE, 2027, 4, employment_period=employment_period)
 
     assert _decisions(result) == []
     assert not _limited(result)
@@ -276,7 +276,7 @@ def test_a_holiday_within_the_employment_is_paid(
     employment_period: EmploymentPeriod,
 ) -> None:
     """An employment covering the day, starting or ending on it, is paid."""
-    result = _run(_ANAS, 2027, 4, employment_period=employment_period)
+    result = _run(_NO_CLAUSE, 2027, 4, employment_period=employment_period)
 
     assert [reason for reason, _ in _decisions(result)] == ["statutory"]
 
@@ -491,7 +491,9 @@ def test_chimica_pays_easter_at_one_twenty_fifth() -> None:
 
 
 @pytest.mark.parametrize(
-    "ccnl", [("metalmeccanico-federmeccanica", "C3"), _ANAS], ids=["clause", "none"]
+    "ccnl",
+    [("metalmeccanico-federmeccanica", "C3"), _NO_CLAUSE],
+    ids=["clause", "none"],
 )
 def test_easter_sunday_is_no_holiday_elsewhere(ccnl: tuple[str, str]) -> None:
     """Without "easter" in the clause, or without a clause, nothing in March 2027."""

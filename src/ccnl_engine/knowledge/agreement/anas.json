@@ -194,6 +194,27 @@
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
         ]
+      },
+      {
+        "id": "2026-11-29-ai-anas-sunday-holidays",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 39 c. 1 lett. b (PDF p. 58), holidays falling on a Sunday.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          }
+        ],
+        "findings": [
+          "The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ]
       }
     ]
   },
@@ -1846,7 +1867,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "775f43940c0f27fbb5899ddeb7a058aefbd9e89576eea53d643c179cbd8fe813",
+    "source_hash": "6eb6034b0884b9949f456bcb501e08b695f2582f2d9acd0a955506e21cf28210",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2188,6 +2209,39 @@
         },
         "transformation": "Le 2 ore sono la frazione minima di fruizione, non le ore equiparate a una giornata: l'art. 56 non stabilisce un'equiparazione giornaliera esplicita; day_hours = null. Non prevede riproporzionamento per il part-time né una decorrenza specifica della clausola.",
         "note": "Scanned PDF: the quote is read from the image of page 74."
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "04-25",
+        "05-01",
+        "06-02"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "anas-ccnl-2025-2027",
+            "title": "CCNL ANAS 2025-2027",
+            "kind": "associazione",
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          },
+          "page": "58",
+          "section": "Art. 39 c. 1 lett. b",
+          "quote": "in caso di coincidenza di una festività civile o religiosa ricadente nella domenica, nel giorno di riposo settimanale di cui all'art. 36 (Riposo settimanale) o nella giornata di sabato per il personale che espleta la propria attività su cinque giornate lavorative dal lunedì al venerdì, in luogo del pagamento della corrispondente indennità."
+        },
+        "transformation": "The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-anas-sunday-holidays"
+        }
       }
     }
   }
