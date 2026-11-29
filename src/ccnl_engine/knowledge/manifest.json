@@ -541,7 +541,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-agrari-assocap",
       "ruleset_version": "2026.2",
-      "source_hash": "e449122e1a728254ef53f589148ecf79c31862768caccd1947903a3d9227129c",
+      "source_hash": "a583504e0637e9786eb9dd20dce6c955a89065f6ac966742ba75d0539db5cd0f",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-agrari-assocap.json.gz"
