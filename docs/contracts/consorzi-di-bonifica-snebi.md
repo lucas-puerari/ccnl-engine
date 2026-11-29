@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, travel_allowance |
+| **Limits of this contract** | base_salary, inps_employer |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -135,13 +135,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies; the run takes the engine code path.
 
     **Remediation:** Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.
-
-!!! warning "consorzi-di-bonifica-snebi/allegato_b_trasferte · travel_allowance · impact yes · open"
-    TRASFERTE (art. 84, Allegato B arts. 5-6, PDF pp. 163-164): 1.50 for a half day and 2.00 for a whole day of trasferta, the whole day when the meal is taken away and the work goes on after it; a meal refund or 5.16 forfait after 7 hours or after 14.00; a mission with an overnight stay is refunded on documents or, at the worker's choice, 41.32 a day (61.97 abroad), in 24ths past the first 24 hours. The engine has no rule that reads the meal taken away or the worker's choice of the forfait: the event states daily_amount. Ordinary work on a holiday outside shifts follows L. 90/1954 (art. 80), which the CCNL does not price.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Add a trasferta rule by half and whole day and the mission forfait, with the meal and the worker's choice as facts.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -316,6 +309,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     layer_2 out_of_scope: no apprenticeship data found in available public sources. Full CCNL PDF required.
     
     SICKNESS (Art. 98, CCNL 2023-2026, PDF pp. 93-94): 'l'intera retribuzione per i primi dieci mesi di assenza e la metà di essa per i successivi cinque mesi'; 'Qualora entro tre mesi dalla fine di un periodo di malattia se ne verifichi un'altra, l'assenza relativa a quest'ultima malattia viene considerata come prosieguo della prima a tutti gli effetti.' Modelled as sickness_rules.cumulation over the chain; the 12 further unpaid months on request and the 70 days of the apprenticeship form are not modelled. Source: https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf, sha256 8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a.
+    
+    HOLIDAY WORK OUTSIDE SHIFTS: art. 80 refers the work on the statutory holidays to L. 90/1954 and sets no premium of its own; the shift premiums of art. 83 (role turnista) and the overtime on holidays are modelled.
     
 
 ## Raw data

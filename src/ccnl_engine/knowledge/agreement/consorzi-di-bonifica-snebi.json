@@ -184,17 +184,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "TRASFERTE (art. 84, Allegato B arts. 5-6, PDF pp. 163-164): 1.50 for a half day and 2.00 for a whole day of trasferta, the whole day when the meal is taken away and the work goes on after it; a meal refund or 5.16 forfait after 7 hours or after 14.00; a mission with an overnight stay is refunded on documents or, at the worker's choice, 41.32 a day (61.97 abroad), in 24ths past the first 24 hours. The engine has no rule that reads the meal taken away or the worker's choice of the forfait: the event states daily_amount. Ordinary work on a holiday outside shifts follows L. 90/1954 (art. 80), which the CCNL does not price.",
-        "capability": "travel_allowance",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "allegato_b_trasferte",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Add a trasferta rule by half and whole day and the mission forfait, with the meal and the worker's choice as facts."
-        }
+        "kind": "info",
+        "text": "HOLIDAY WORK OUTSIDE SHIFTS: art. 80 refers the work on the statutory holidays to L. 90/1954 and sets no premium of its own; the shift premiums of art. 83 (role turnista) and the overtime on holidays are modelled."
       }
     ]
   },
@@ -5186,7 +5177,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
     "verification_status": "unverified",
-    "source_hash": "2bc569e261b01bc3a687dda404538ac9d6718057ffcfea238f6f130cbb6211cd",
+    "source_hash": "4038af11464a5adbf1f1ed124da6483c65044f0f227c681d5e8a15248470e071",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5776,6 +5767,52 @@
           "quote": "I congedi di cui all’art. 32, comma 1 del D.Lgs. 26 marzo 2001, n. 151 e successive modificazioni, sono fruibili sia su base giornaliera che su base oraria dai lavoratori e dalle lavoratrici con le modalità di cui al presente articolo. L’opzione tra la fruizione su base giornaliera o base oraria è rimessa alla libera scelta del singolo genitore. La fruizione su base oraria è consentita in misura pari alla metà dell’orario medio giornaliero del periodo di paga mensile immediatamente precedente a quello nel corso del quale ha inizio il congedo"
         },
         "transformation": "La metà dell'orario medio giornaliero del singolo lavoratore determina la misura della fruizione oraria, non le ore equivalenti a una giornata: day_hours=null. Il riferimento all'orario individuale riproporziona di fatto la misura quando l'orario giornaliero del part-time è ridotto; nessuna data specifica è indicata nell'articolo."
+      }
+    },
+    "travel_allowance": {
+      "meal_day": {
+        "half_day": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "1.50"
+            }
+          ]
+        },
+        "whole_day": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "2.00"
+            }
+          ]
+        }
+      },
+      "outside_municipality_only": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-bonifica-2025",
+            "title": "CCNL Consorzi di bonifica e miglioramento fondiario 21/05/2025",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "162-164",
+          "section": "Allegato B, artt. 1, 3, 5, 6",
+          "quote": "Al personale considerato in trasferta ai sensi del precedente art. 1 e con le esclusioni di cui al precedente art. 2, in aggiunta alla normale retribuzione, compete il seguente trattamento: a) Euro 1,50 per servizi prestati in trasferta entro l’arco della mezza giornata sia antimeridiana che pomeridiana; b) Euro 2,00 per servizi prestati in trasferta per tutta la giornata in riferimento all’intero orario d’obbligo. La previsione di cui alla precedente lettera b) ricorre nell’ipotesi in cui il dipendente debba, per lo svolgimento dei compiti affidatigli, consumare il pasto in trasferta con prosecuzione della sua attività successivamente alla consumazione del pasto."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T19:00:00Z",
+          "effective_from": "2025-01-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "Half day 1.50 without a meal away, whole day 2.00 with one (TravelAllowanceEvent.meals); a missione (art. 3, overnight stay) is refunded on documents or by the 41.32/61.97 forfait, and the meal by the 5.16 forfait: refunds, not pay (maintainer's decision of 2026-11-29), so none. The trasferta is away from the sede and its centro abitato (art. 1); art. 2 excludes trips under 8 km and 4 hours and the vigilanza, custodia and esercizio staff, which the event states by not filing one. The CCNL says nothing on the TFR: the event states tfr_base."
       }
     }
   }

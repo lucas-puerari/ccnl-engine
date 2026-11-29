@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.working_time.travel.share.rules import expense_amount, mission_quotas
+from ccnl_engine.working_time.travel.share import rules as share_rules
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -133,7 +133,7 @@ def share_amount(
     rate = _rate(event, share)
     daily = rate * monthly / share.divisor
     if share.mission_quotas is not None:
-        daily *= mission_quotas(event, share.mission_quotas)
+        daily *= share_rules.mission_quotas(event, share.mission_quotas)
     if share.no_overnight_discount:
         _require(event, "overnight", "whether the day has an overnight stay away")
         if not event.overnight:
@@ -292,7 +292,9 @@ def fixed_amount(
     """
     amount = overnight_amount(event, rules, ruleset)
     if amount is None:
-        amount = expense_amount(event, rules)
+        amount = share_rules.expense_amount(event, rules)
+    if amount is None:
+        amount = share_rules.meal_day_amount(event, rules, ruleset)
     if amount is None and rules.quotas is not None:
         amount = quota_amount(event, rules.quotas, ruleset)
     return amount
