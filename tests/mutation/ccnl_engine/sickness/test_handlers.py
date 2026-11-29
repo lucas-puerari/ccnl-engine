@@ -506,7 +506,8 @@ def _after_january_and_february() -> PeriodState:
 @pytest.mark.parametrize(
     ("slug", "level", "limited"),
     [
-        ("energia-petrolio-confindustria", "5-0", True),
+        ("chimica-affini-pmi-unionchimica", "C", True),
+        ("energia-petrolio-confindustria", "5-0", False),
         ("commercio-confcommercio", "4", False),
         ("farmacie-private-h121", "2", False),
         ("edilizia-ance", "1", False),

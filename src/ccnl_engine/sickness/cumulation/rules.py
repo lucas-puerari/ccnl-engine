@@ -175,7 +175,7 @@ class CumulativeTreatment:
             the sick days of the window for a window count.
         """
         if self.cumulation.reset_after_days is None:
-            return self.window_days(day)
+            return self.window_days(day, self.band.pay_window_months)
         restart = self._hospital_restart(day)
         if restart is not None:
             return (day - restart).days + 1
@@ -215,14 +215,17 @@ class CumulativeTreatment:
             return window_start(day, self.cumulation.window_years)
         return window_start(day, 0, months)
 
-    def window_days(self, day: date) -> int:
+    def window_days(self, day: date, months: int | None = None) -> int:
         """Return the sick days within the window that ends on ``day``.
 
         Returns:
-            The recorded sick days from the start of the window, plus the
-            episode up to ``day``.
+            The recorded sick days from the start of the window (of
+            ``months`` when given, the pay window), plus the episode up to
+            ``day``.
         """
-        first = self.window_first(day)
+        first = (
+            self.window_first(day) if months is None else window_start(day, 0, months)
+        )
         earlier = sum(_overlap(e, first, day) for e in self.earlier if self._counted(e))
         own = _overlap(self.episode, first, day) if self._counted(self.episode) else 0
         if self.cumulation.hospital_excluded_from_counts:
@@ -429,7 +432,7 @@ class CumulativeTreatment:
             first, last = self.episode.started_on, self.episode.ended_on
             days = (first + timedelta(days=n) for n in range((last - first).days + 1))
             return next(
-                (d for d in days if self.window_days(d) > self.full_pay_limit()),
+                (d for d in days if self.chain_days(d) > self.full_pay_limit()),
                 last + timedelta(days=1),
             )
         offset = self.full_pay_limit() - self.chain[0]

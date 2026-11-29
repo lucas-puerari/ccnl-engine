@@ -16,8 +16,8 @@ from pydantic import ValidationError
 
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.travel.models import TravelDailyShare
 from ccnl_engine.working_time.travel.quotas import share_amount
+from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
 _DAY = date(2026, 3, 10)
