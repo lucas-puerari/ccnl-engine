@@ -23,6 +23,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
 from ccnl_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
@@ -178,6 +179,7 @@ def _paid(
     clause: SundayHolidayPay | None,
     days: list[dt.date],
     by: Decimal,
+    half: list[dt.date],
 ) -> SundayHoliday:
     """Return the earning, entry and decision of ``days`` at the daily quota.
 
@@ -189,6 +191,7 @@ def _paid(
     monthly = monthly_pay(ctx.regular_chain, excluded)
     inputs: dict[str, Decimal | str] = {
         "days": ",".join(d.isoformat() for d in days),
+        **({"half_days": ",".join(d.isoformat() for d in half)} if half else {}),
         "divisor": by,
         "monthly": monthly,
     }
@@ -200,13 +203,13 @@ def _paid(
         )
         paid = monthly * payments / _MONTHS * share
         inputs |= {"yearly_payments": payments, "annual_share": share}
-    amount = money(paid / by * len(days))
+    amount = money(paid / by * (len(days) + Decimal(len(half)) / 2))
     source = _section(clause, "L. 260/1949 art. 5")
     return _posted(
         ctx,
         (
             "sunday_holiday",
-            Decimal(len(days)),
+            Decimal(len(days)) + Decimal(len(half)) / 2,
             amount,
             f"Festività cadente di domenica: {source}",
         ),
@@ -268,7 +271,8 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         d
         for code, d in found
         if code in (STATUTORY if clause is None else clause.holidays_on(d))
-    ]
+    ] + clause_days(ctx, clause, () if clause is None else clause.ccnl_days)
+    half = clause_days(ctx, clause, () if clause is None else clause.half_days)
     by = divisor(rules, clause)
     if clause is not None and (clause.hours or clause.week_hours_divisor):
         by = hours_divisor(ctx, clause)
@@ -276,8 +280,8 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     open_clause = bool(found) and (
         unsourced(clause, found, unpayable=bool(days) and by is None)
     )
-    if days and by is not None:
-        result = _paid(ctx, clause, days, by)
+    if (days or half) and by is not None:
+        result = _paid(ctx, clause, days, by, half)
     elif open_clause:
         listed = ",".join(d.isoformat() for _, d in found)
         result = SundayHoliday(

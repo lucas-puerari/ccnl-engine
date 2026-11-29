@@ -1,0 +1,52 @@
+"""Days of a CCNL clause outside the national calendar: CCNL and half days.
+
+Marittimi, Sezione 15, art. 12: 16 August is a holiday of the CCNL (letter
+c) and Good Friday, 2 November, 24 and 31 December are semifestive days,
+whose Sunday (or Saturday on a five-day week) owes half a daily quota.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from typing import TYPE_CHECKING
+
+from ccnl_engine.calendar.holiday.models import easter_sunday
+from ccnl_engine.compensation.sunday_holiday.rules import employed, rest_day
+
+if TYPE_CHECKING:
+    from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
+    from ccnl_engine.period.context.services import RunContext
+
+__all__ = ["GOOD_FRIDAY", "clause_days"]
+
+#: Code of Good Friday, two days before Easter Sunday.
+GOOD_FRIDAY = "good_friday"
+_SATURDAY = 5
+
+
+def _date(code: str, year: int) -> dt.date:
+    if code == GOOD_FRIDAY:
+        return easter_sunday(year) - dt.timedelta(days=2)
+    month, day = (int(part) for part in code.split("-"))
+    return dt.date(year, month, day)
+
+
+def clause_days(
+    ctx: RunContext, clause: SundayHolidayPay | None, codes: tuple[str, ...]
+) -> list[dt.date]:
+    """Return the days of ``codes`` the clause pays in the month of the run.
+
+    Returns:
+        The days on the weekday the clause pays (Sunday, or the rest day),
+        or on a Saturday for a clause that pays it, within the employment.
+    """
+    if clause is None or not codes:
+        return []
+    year, month = ctx.request.period_id.year, ctx.request.period_id.month
+    paid = {rest_day(ctx, clause)} | ({_SATURDAY} if clause.on_saturday else set())
+    days = (_date(code, year) for code in codes)
+    return sorted(
+        day
+        for day in days
+        if day.month == month and day.weekday() in paid and employed(ctx, day)
+    )

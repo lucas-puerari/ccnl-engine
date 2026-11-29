@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | sunday_holiday, una_tantum |
+| **Limits of this contract** | una_tantum |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -120,13 +120,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `una_tantum` applies; from 2024-07-01; before 2025-02-01.
 
     **Remediation:** Encode the una tantum (EUR 200 in July 2024, EUR 180 in January 2025) when the bundle computes those years.
-
-!!! warning "marittimi-industria-armatoriale/semifestive_and_august_16 · sunday_holiday · impact yes · open"
-    SUNDAY AND SATURDAY HOLIDAYS, art. 12 (PDF p. 13): 16 August (letter c) and the semifestive days (Good Friday, 2 November, 24 and 31 December), whose Sunday, or Saturday on a Monday-to-Friday week, owes half a daily quota (cc. 4-5), are not national holiday codes the engine finds: the run pays neither.
-
-    **Applies when:** `sunday_holiday` applies.
-
-    **Remediation:** Let the Sunday holiday clause list CCNL days outside the national calendar (16 August) and half-quota days (the semifestive), then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -313,6 +306,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     EAR FOR VIIQ: Allegato 1bis lists EAR only for VII (not VIIQ separately). VIIQ workers receive the same EAR as VII; the distinguishing element is INDENNITA_FUNZIONE (additional allowance for quadri). Structural design: VIIQ base = VII base, VIIQ fixed_allowances includes INDENNITA_FUNZIONE.
     
     Allegato 1 nn. 2-5 (p. 32; not art. 18): the superminimi by years in the level are fixed allowances gated on Employment.level_started_on: 7 EUR in level IV after 8 years; 7 EUR in level III after 4 years with the role 'diplomato', or after 8 years with the role 'non_diplomato'; 11 EUR in level II after 10 years with the role 'senza_passaggio'.
+    
+    SUNDAY AND SATURDAY HOLIDAYS, art. 12 (PDF p. 13): 16 August (letter c) is paid like the other holidays (sunday_holidays.ccnl_days) and the semifestive days (Good Friday, 2 November, 24 and 31 December) owe half a daily quota on a Sunday, or a Saturday on the Monday-to-Friday week (cc. 4-5, sunday_holidays.half_days).
     
 
 ## Raw data
