@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "ooss-unsic-confsal",
-  "requirements": [
-    {
-      "id": "level_5_apprentice_one_level_below",
-      "institute": "base_salary",
-      "variant": "apprentice",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SIMPLIFICATION: dest level 5 apprenticeship: lb=2 is structurally impossible (only 1 level below exists). Modelled as lb=1 for full 36mo duration per Art. 15 cap ('non piu di due livelli').",
-      "calculation": "ccnl/ooss-unsic-confsal:coverage.notes",
-      "state": "unverified",
-      "remediation": "Confirm the level 5 apprenticeship classification against Art. 15.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "ooss-unsic-confsal/level_5_apprentice_one_level_below"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

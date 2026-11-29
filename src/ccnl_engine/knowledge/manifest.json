@@ -1598,7 +1598,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ooss-unsic-confsal",
       "ruleset_version": "2026.2",
-      "source_hash": "b7b6866aecf05745bc5ce097b3316c54ab268e83fc9c785ac8e8a86528da7c63",
+      "source_hash": "4b3a6b9c83c22316f1be3e2e92409810c80f17d7d767a190d782124a6af7dc18",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ooss-unsic-confsal.json.gz"
@@ -4261,7 +4261,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5cdfafada520dbbedb23c6ae580de55774ea8b53e86d56a3593903f545b48ee7",
+      "source_hash": "ff3ca3882eff7f69104da953b43e0c0d502c4328b4b17d722a57ffb68455c3fe",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/ooss-unsic-confsal.json.gz",
