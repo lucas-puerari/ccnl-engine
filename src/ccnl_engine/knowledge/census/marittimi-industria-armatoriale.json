@@ -17,22 +17,6 @@
           "sunday_holiday_ccnl_clause"
         ]
       }
-    },
-    {
-      "id": "una_tantum_2024_2025",
-      "institute": "una_tantum",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "UNA TANTUM: backpay EUR 200 paid in July 2024 and EUR 180 in January 2025, uniform for all levels. Not encoded as a una tantum of the agreement: the runs of those months are outside the years the bundle computes (contribution tables from 2026), so the limitation applies to them only.",
-      "calculation": "ccnl/marittimi-industria-armatoriale:coverage.notes",
-      "state": "absent",
-      "remediation": "Encode the una tantum (EUR 200 in July 2024, EUR 180 in January 2025) when the bundle computes those years.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "marittimi-industria-armatoriale/una_tantum_2024_2025"
-        ]
-      }
     }
   ]
 }

@@ -3,22 +3,6 @@
   "ccnl_id": "panificazione-artigianato-confartigianato",
   "requirements": [
     {
-      "id": "ert_veneto",
-      "institute": "territorial_supplement",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "ERT (VENETO): Elemento Retributivo Territoriale Veneto (ERT, expired 31.12.2025) was a territorial supplement specific to Veneto. Not modeled at national level.",
-      "calculation": "ccnl/panificazione-artigianato-confartigianato:coverage.notes",
-      "state": "absent",
-      "remediation": "Add the Veneto ERT outside the engine for runs before 2026.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "panificazione-artigianato-confartigianato/ert_veneto"
-        ]
-      }
-    },
-    {
       "id": "inps_sector_rates_unsourced",
       "institute": "inps_employer",
       "variant": "all",

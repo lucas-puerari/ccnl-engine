@@ -199,7 +199,13 @@ def test_the_bundle_totals_match_the_evidence_snapshot() -> None:
     covered = len(report.covered_rules((*load_engine_limitations(), *every)))
     weak = sum(map(len, evidence.weak_rules.values()))
     assert built.weak_rules + pending + covered == weak
-    assert built.open_limitations == sum(map(len, evidence.open_limitations.values()))
+    before = sum(
+        1
+        for lim in (*load_engine_limitations(), *every)
+        if report.before_window(lim) and lim.status is LimitationStatus.OPEN
+    )
+    opened = sum(map(len, evidence.open_limitations.values()))
+    assert built.open_limitations + before == opened
     assert len(built.rows) == 136
     assert built.census_errors == ()
 
@@ -475,3 +481,23 @@ def test_a_residual_covers_only_as_unsourced() -> None:
     )
 
     assert report.covered_rules((base, residual)) == {"agreement/x.json#accrual_rule"}
+
+
+def test_a_limitation_before_the_window_is_not_open_work() -> None:
+    """The Marittimi una tantum of 2024-2025 concerns no run of the window."""
+    ccnl = load_ccnl("marittimi-industria-armatoriale")
+    (una_tantum,) = [
+        lim for lim in ccnl.limitations if lim.variant == "una_tantum_2024_2025"
+    ]
+
+    assert report.before_window(una_tantum)
+    assert not report.still_open(una_tantum, _TODAY)
+    later = una_tantum.model_copy(
+        update={
+            "applies_when": una_tantum.applies_when.model_copy(
+                update={"effective_until": date(2027, 1, 1)}
+            )
+        }
+    )
+    assert not report.before_window(later)
+    assert report.still_open(later, _TODAY)
