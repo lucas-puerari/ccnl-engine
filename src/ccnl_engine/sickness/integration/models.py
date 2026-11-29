@@ -88,7 +88,8 @@ class SicknessSeniorityBand(BaseModel):
         serious_full_pay_days: Full-pay days within the same window when
             the serious comporto applies (Poste Art. 41 II: 730).
         single_comporto_days: Comporto of one illness and the relapses it
-            continues, shorter than the window's (Orafi art. 35: 183 of 274).
+            continues, shorter than the window's (Orafi art. 35: 183 of 274);
+            a serious illness reaches ``serious_comporto_days`` if longer.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

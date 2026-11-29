@@ -123,19 +123,6 @@
             }
           ]
         }
-      },
-      {
-        "kind": "simplification",
-        "text": "ONCOLOGICAL AND CHRONIC DEGENERATIVE ILLNESS (art. 26, PDF p. 28): 'i primi sei mesi di conservazione del posto saranno retribuiti al cinquanta per cento' after the twelve paid months, and on request the unpaid conservation rises to 18 months by a resolution of the company's bodies. The engine pays nothing past the 365 days of an illness.",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "oncological_half_pay",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Pay at 50% the first six months past the comporto of a serious illness (SicknessEpisode.serious_illness)."
-        }
       }
     ]
   },
@@ -2255,7 +2242,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "740b134f93adb087d0fd228192f1f0b615535d05b7d494a10f449ff7b6289329",
+    "source_hash": "92c8f340df7497589b3c4f092db86f029e97ab9fecd60305bdac3e8a4c8e1970",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2633,7 +2620,7 @@
           "effective_from": "2021-11-22",
           "verification_status": "unverified"
         },
-        "transformation": "Six months (183 days) at 100% and six (182) at 50%, summed over the 12 months before the day; one illness and its relapses end at 365 days (a rolling window alone never ends a long illness). After them the job is kept 12 more months without pay (18 for an occupational injury or illness): no amount. Apprentices (art. 9, p. 14): the same treatment as the impiegati, net of the INPS payments, as the engine integrates."
+        "transformation": "Six months (183 days) at 100% and six (182) at 50%, summed over the 12 months before the day; one illness and its relapses end at 365 days (a rolling window alone never ends a long illness). After them the job is kept 12 more months without pay (18 for an occupational injury or illness): no amount. Apprentices (art. 9, p. 14): the same treatment as the impiegati, net of the INPS payments, as the engine integrates. Oncological and chronic degenerative illness (accertate dalla struttura pubblica): 'i primi sei mesi di conservazione del posto saranno retribuiti al cinquanta per cento': one illness reaches 548 days, the days 366-548 at 50% (serious_comporto_days, SicknessEpisode.serious_illness_kind)."
       },
       "cumulation": {
         "window_years": 1,
@@ -2647,11 +2634,16 @@
             "steps": [
               {
                 "day_from": 184,
-                "day_until": 366,
+                "day_until": 549,
                 "integration_rate": "0.50"
               }
-            ]
+            ],
+            "serious_comporto_days": 548
           }
+        ],
+        "qualifying_kinds": [
+          "oncological",
+          "chronic_degenerative"
         ]
       }
     },

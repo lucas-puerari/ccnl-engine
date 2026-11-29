@@ -17,6 +17,8 @@ class SeriousIllnessKind(StrEnum):
     ``CERTIFIED_L68_99_DISABILITY`` requires certified civil disability under
     L. 68/99; ``CERTIFIED_RELATED_LIFE_SAVING_THERAPY`` requires a certificate
     of therapy related to one of those two qualifying conditions.
+    ``CHRONIC_DEGENERATIVE`` is a chronic degenerative illness ascertained
+    by a public health structure (AIA art. 26).
     """
 
     ONCOLOGICAL = "oncological"
@@ -28,3 +30,4 @@ class SeriousIllnessKind(StrEnum):
     CERTIFIED_LISTED_GRAVE_PATHOLOGY = "certified_listed_grave_pathology"
     CERTIFIED_L68_99_DISABILITY = "certified_l68_99_disability"
     CERTIFIED_RELATED_LIFE_SAVING_THERAPY = "certified_related_life_saving_therapy"
+    CHRONIC_DEGENERATIVE = "chronic_degenerative"
