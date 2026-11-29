@@ -141,6 +141,9 @@ class CcnlTravelAllowance(BaseModel):
         expense_share: Share of the documented board and lodging of a day
             with an overnight stay, in place of bands (Tabacco art. 36: "più
             il 20% delle spese documentate"); ``None`` without one.
+        travel_hours_share: Share of the hourly pay for each hour of travel
+            outside the working hours (Laterizi art. 89 lett. a: 35%), on top
+            of the daily amount; ``None`` without one.
         quotas: Amounts by meals and lodging in place of the bands of hours
             (Federmeccanica); ``bands`` is then empty.
         daily_share: A share of the daily pay in place of bands and quotas
@@ -190,6 +193,7 @@ class CcnlTravelAllowance(BaseModel):
     night_from_hours: Decimal = Decimal(18)
     overnight: TimeSeries | None = None
     expense_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
+    travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()

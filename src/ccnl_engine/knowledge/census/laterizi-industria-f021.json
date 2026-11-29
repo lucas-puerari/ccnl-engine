@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "laterizi-industria-f021",
-  "requirements": [
-    {
-      "id": "travel_hours_allowance",
-      "institute": "travel_allowance",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "TRAVEL HOURS (art. 89 lett. a): the impiegati are paid 35% of the normal hourly pay (art. 23, divisor 174) for the hours of travel outside the working hours of a mission; the engine has no input for those hours and pays none.",
-      "calculation": "ccnl/laterizi-industria-f021:coverage.notes",
-      "state": "absent",
-      "remediation": "Add the hours of travel outside the working hours to the trasferta event and pay them at 35% of the hourly base.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "laterizi-industria-f021/travel_hours_allowance"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

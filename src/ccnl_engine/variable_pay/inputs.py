@@ -25,6 +25,7 @@ _TRAVEL_SPANS = (
     ("mission_hours", None),
     ("distance_km", None),
     ("documented_expenses", None),
+    ("travel_hours", Decimal(24)),
 )
 _TRAVEL_FLAGS = ("outside_municipality", "abroad", "trasfertista", "habitual_travel")
 _BONUS_KINDS = ("bonus", "productivity_bonus", "contract_renewal", "commission")
@@ -208,18 +209,16 @@ class TravelAllowanceEvent:
             relativo obbligo fosse stato contrattualmente previsto nella
             lettera di assunzione"); ``None`` when not stated, which such a
             CCNL rejects.
-        mission_days: Calendar days of the whole mission, read by a CCNL that
-            pays only a mission of several days (AGIDAE Scuola art. 36 c. 2),
-            which rejects ``None``.
+        mission_days: Calendar days of the whole mission (AGIDAE art. 36).
         distance_km: Kilometres of the trip (Contoterzismo art. 25 bands).
         board_in_kind: Whether board and lodging are agreed in kind, at par
-            with those of the travellers, read by a CCNL that then pays
-            bands of hours away in place of its quotas (Autorimesse art.
-            22); ``None`` when not stated, which such a CCNL rejects.
+            with the travellers' (Autorimesse art. 22: bands, not quotas).
         rest_day_part: Whether the mission starts before 18.00 or ends after
             13.00 on a non-working day (Energia art. 42: one more quota).
         documented_expenses: Documented board and lodging of each day, of
             which a CCNL pays a share (Tabacco art. 36: 20%).
+        travel_hours: Hours of travel outside the working hours of the day
+            (Laterizi art. 89 lett. a: 35% of the hourly pay).
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -248,6 +247,7 @@ class TravelAllowanceEvent:
     board_in_kind: bool | None = None
     rest_day_part: bool | None = None
     documented_expenses: Decimal | None = None
+    travel_hours: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"

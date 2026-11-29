@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
 from ccnl_engine.working_time.hourly.components import cash_pay, components
+from ccnl_engine.working_time.hourly.services import hourly_terms
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 from ccnl_engine.working_time.standby.handlers import StandbyTerms
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
@@ -39,6 +40,7 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
         ctx.request.employer.legacy_section_applicable,
         parts,
         ctx.request.employer.subsector,
+        hourly_terms(ctx),
     )
 
 
