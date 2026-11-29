@@ -552,6 +552,7 @@
       "logistica-trasporto-confetra-viaggiante/travelling_allowances"
     ],
     "agreement/marittimi-industria-armatoriale.json": [
+      "marittimi-industria-armatoriale/semifestive_and_august_16",
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
     "agreement/materiali-costruzione-lapidei-confapi.json": [

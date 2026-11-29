@@ -438,8 +438,9 @@ def _lowered_apart(feature: str, ccnl: CCNL, today: date) -> bool:
 
     Returns:
         ``True`` when no ``missing`` note names it and every limitation of
-        *ccnl* that blocks it awaits a publication not yet due or is a
-        declared residual: counted there, not as a non-native capability.
+        *ccnl* that blocks it awaits a publication not yet due, is a
+        declared residual or concerns only days before the window: counted
+        there, or no run, not as a non-native capability.
     """
     if any(
         note.kind is NoteKind.MISSING and note.capability == feature
@@ -450,7 +451,9 @@ def _lowered_apart(feature: str, ccnl: CCNL, today: date) -> bool:
         lim for lim in ccnl.limitations if lim.capability == feature and lim.blocks
     ]
     return bool(blocking) and all(
-        lim.awaited_on(today) or lim.status is LimitationStatus.UNSOURCED
+        lim.awaited_on(today)
+        or lim.status is LimitationStatus.UNSOURCED
+        or before_window(lim)
         for lim in blocking
     )
 
