@@ -15,9 +15,9 @@ from typing import TYPE_CHECKING
 from ccnl_engine.assurance.rule_source.services import MISSING_SOURCE_CODE
 from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.models import (
     AccrualComparison,
-    ExtraMonthAccrualRule,
 )
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount

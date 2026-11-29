@@ -50,7 +50,7 @@ def run_extra_month_progress(ctx: RunContext) -> tuple[ExtraMonthProgress, ...]:
     ended = month_end if period is None or period.ended_on is None else period.ended_on
     to_date = EmploymentPeriod(started, min(ended, month_end))
     standard = standard_calendar(ccnl, year, ctx.contract.tctx.competence)
-    rule = month_accrual_rule(ccnl)
+    rule = month_accrual_rule(ccnl, ctx.worker_category)
     progress = []
     for extra in standard.extra_months:
         payment_year = year if month <= extra.payment_month else year + 1

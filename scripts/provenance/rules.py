@@ -254,6 +254,9 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
         yield _rule(file, "accrual_rule", ("base_salary",), accrual.get("provenance"))
     else:
         yield PayableRule(file, "accrual_rule", ("base_salary",), "missing")
+    for category, rule in (params.get("accrual_rule_by_category") or {}).items():
+        path = f"accrual_rule_by_category[{category}]"
+        yield _rule(file, path, ("base_salary",), rule.get("provenance"))
     raccordo = params.get("raccordo_element")
     if isinstance(raccordo, dict):
         record = raccordo.get("provenance")

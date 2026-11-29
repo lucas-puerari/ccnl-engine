@@ -90,6 +90,40 @@
       {
         "kind": "info",
         "text": "COVERAGE: ~3,000 workers, ~70 enterprises (miniere, cave, saline, metallurgia estrattiva non-ferrosa). INPS code B282 active."
+      },
+      {
+        "kind": "simplification",
+        "text": "Fraction of a month of the extra-month ratei: art. 11 c. 4 of the operai gives 'tanti 12simi della gratifica natalizia quanto sono i mesi di servizio prestato' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 (art. 17) is silent too; the apprentices have a clause (n. 10, more than 15 days) the engine does not tell apart. For the operai and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "accrual_fraction_silent",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "status": "unsourced",
+          "remediation": "Find a signed text that states when a fraction of a month counts for the ratei of these workers, record it, then remove this note.",
+          "searched": [
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4575",
+              "sha256": "8b057b5311af58405ba44fa7326a61d8d406bf2355c13bf3efc082f246359027",
+              "title": "CCNL attività minerarie testo integrale 20 December 2000 (CNEL 4575): parte operai art. 11, parte impiegati art. 8, apprendistato n. 10."
+            },
+            {
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf",
+              "sha256": "ac6d4ba308485a0ffde054a582207cc6d072dc99c08ca5d4334d3d9ca85e08ce",
+              "title": "Renewal of 11 July 2025 (FILCTEM): no change to the gratifica natalizia."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/69562",
+              "sha256": "1c774d9a5d02d9ecbe098ce5c42a2a9442cd721973c65371f00884976dbafa90",
+              "title": "Accordo interconfederale 27 October 1946 (CNEL 69562), art. 17: twelfths by months of service, no fraction rule."
+            }
+          ],
+          "covers": [
+            "accrual_rule"
+          ]
+        }
       }
     ]
   },
@@ -169,6 +203,33 @@
         "checked": [
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-11-29-ai-minerarie-ratei",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 8 (impiegati) and 11 (operai) and n. 10 (apprentices) of the testo integrale of 20 December 2000; renewals 2008-2025 and the accordo interconfederale of 27 October 1946 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4575",
+            "sha256": "8b057b5311af58405ba44fa7326a61d8d406bf2355c13bf3efc082f246359027"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/69562",
+            "sha256": "1c774d9a5d02d9ecbe098ce5c42a2a9442cd721973c65371f00884976dbafa90"
+          }
+        ],
+        "findings": [
+          "Art. 8: impiegati, a fraction over 15 days counts whole; recorded as accrual_rule_by_category[impiegato].",
+          "Art. 11: operai, no fraction rule; declared residual accrual_fraction_silent."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "parameters.accrual_rule_by_category"
+        ]
       }
     ]
   },
@@ -228,6 +289,38 @@
           "extraction_timestamp": "2026-09-18T00:00:00",
           "verification_status": "unverified",
           "effective_from": "2022-04-01"
+        }
+      }
+    },
+    "accrual_rule_by_category": {
+      "impiegato": {
+        "min_days": 15,
+        "comparison": "more_than",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-4575-minerarie-2000",
+              "title": "CCNL attività minerarie, testo integrale 20 dicembre 2000 (CNEL 4575, text file)",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4575",
+              "sha256": "8b057b5311af58405ba44fa7326a61d8d406bf2355c13bf3efc082f246359027"
+            },
+            "section": "Parte impiegati, art. 8 cc. 3-4 (tredicesima mensilità)",
+            "quote": "l'impiegato avrà diritto a tanti 12simi dell'ammontare della 13a mensilità per quanti sono i mesi interi di servizio prestati presso l'azienda. La frazione di mese superiore a 15 giorni va considerato a questi effetti come mese intero."
+          },
+          "transformation": "Impiegati: a fraction of a month of more than 15 days counts whole.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-29T00:00:00Z",
+            "effective_from": "2000-12-20",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-29T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-29-ai-minerarie-ratei"
+          },
+          "note": "A text file without pages. The renewals of 2008, 2019, 2022 and 2025 do not amend the article."
         }
       }
     }
@@ -1688,7 +1781,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "8669a0b66640ff69e2a2b73683834fc5c7b8e07125d800820e8dff2ece279e4a",
+    "source_hash": "2e78583f7a4fb3bc459a57388c96f1c0807cd5e6cac745eb6a1c1759aff97799",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

@@ -158,6 +158,40 @@
           },
           "remediation": "Cap the pay bands of several episodes at 180 + 180 days in 18 months and reset them after five months of work."
         }
+      },
+      {
+        "kind": "simplification",
+        "text": "Fraction of a month of the extra-month ratei: art. 77 (PDF p. 50) of the operai gives 'tanti dodicesimi [...] per quanti sono i mesi di servizio prestati' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 it descends from (art. 17) is silent too; the intermedi have a clause (art. 88, more than 15 days) but the engine has no intermedio category. For the operai, the intermedi and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "accrual_fraction_silent",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "status": "unsourced",
+          "remediation": "Find a signed text that states when a fraction of a month counts for the ratei of these workers, record it, then remove this note.",
+          "searched": [
+            {
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+              "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67",
+              "title": "CCNL lapidei industria testo completo 2008 (FILLEA), arts. 76-77 (PDF p. 50), 88 (p. 54), 94 (p. 57)."
+            },
+            {
+              "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf",
+              "sha256": "424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f",
+              "title": "Renewal of 24 November 2022 (scan, OCR): no change to the tredicesima."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/69562",
+              "sha256": "1c774d9a5d02d9ecbe098ce5c42a2a9442cd721973c65371f00884976dbafa90",
+              "title": "Accordo interconfederale 27 October 1946 (CNEL 69562), art. 17: twelfths by months of service, no fraction rule."
+            }
+          ],
+          "covers": [
+            "accrual_rule"
+          ]
+        }
       }
     ]
   },
@@ -316,6 +350,39 @@
             }
           }
         ]
+      }
+    },
+    "accrual_rule_by_category": {
+      "impiegato": {
+        "min_days": 15,
+        "comparison": "more_than",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fillea-lapidei-2008",
+              "title": "CCNL lapidei industria, testo completo 17 maggio 2008 (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+              "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+            },
+            "section": "Parte quarta, norme impiegati, art. 94 (tredicesima mensilità)",
+            "quote": "l'impiegato avrà diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità per quanti sono i mesi interi di servizio prestato presso l'azienda. La frazione di mese superiore ai 15 giorni va considerata a questi effetti come mese intero.",
+            "page": "57"
+          },
+          "transformation": "Impiegati: a fraction of a month of more than 15 days counts whole.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-29T00:00:00Z",
+            "effective_from": "2008-05-17",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-29T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-29-ai-lapidei-ratei"
+          },
+          "note": "The renewals of 24 November 2022 and 2025-2028 (scans, OCR) do not amend the article."
+        }
       }
     }
   },
@@ -3126,7 +3193,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "b56de1cc2cab89c878ef027107bf464ebe91b4ae7650a994c03bf2af5257c35f",
+    "source_hash": "2c0983dd74ea9116c4fe1cf8c12d3ac8ff06a745b99e8975f2b304dbf978239e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3584,6 +3651,33 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules.comporto_windows"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-lapidei-ratei",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 77, 88 and 94 of the testo completo of 17 May 2008; renewals 2022 and 2025-2028 and the accordo interconfederale of 27 October 1946 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/69562",
+            "sha256": "1c774d9a5d02d9ecbe098ce5c42a2a9442cd721973c65371f00884976dbafa90"
+          }
+        ],
+        "findings": [
+          "Art. 94: impiegati, a fraction over 15 days counts whole; recorded as accrual_rule_by_category[impiegato].",
+          "Art. 77: operai, no fraction rule; declared residual accrual_fraction_silent."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "parameters.accrual_rule_by_category"
         ]
       }
     ]

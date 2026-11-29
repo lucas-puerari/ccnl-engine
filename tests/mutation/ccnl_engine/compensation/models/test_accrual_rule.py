@@ -7,9 +7,9 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
+from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.models import (
     AccrualComparison,
-    ExtraMonthAccrualRule,
 )
 
 _LOCATED: dict[str, Any] = {

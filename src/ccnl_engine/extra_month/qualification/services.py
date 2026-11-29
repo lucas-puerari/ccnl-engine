@@ -18,6 +18,7 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.category.models import parse_worker_category
 from ccnl_engine.event.facade import AbsenceEvent, ExtraordinaryLeaveEvent
 from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.extra_month.models import (
@@ -34,7 +35,8 @@ if TYPE_CHECKING:
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.calendar.models import WorkCalendar
-    from ccnl_engine.compensation.models import ExtraMonthAccrualRule
+    from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.event.facade import WorkEvent
@@ -47,6 +49,7 @@ __all__ = [
     "non_accruing_days",
     "termination_settlements",
     "unknown_accrual_days",
+    "worker_accrual_rule",
 ]
 
 
@@ -159,15 +162,26 @@ def accrual_rule_id(ccnl: CCNL) -> str:
     return f"{name}:parameters.accrual_rule"
 
 
-def month_accrual_rule(ccnl: CCNL) -> MonthAccrualRule:
-    """Return the rule the ratei of ``ccnl`` are counted with.
+def month_accrual_rule(
+    ccnl: CCNL, category: WorkerCategory | None = None
+) -> MonthAccrualRule:
+    """Return the rule the ratei of a worker of ``category`` are counted with.
+
+    A CCNL whose clause differs by category (Lavanderie industriali arts.
+    111 and 120) holds the clause of each in ``accrual_rule_by_category``
+    and that of the others in ``accrual_rule``; for it an unknown category
+    reads no clause.
 
     Returns:
         The CCNL clause with its provenance, or the engine default with a
-        ``missing`` provenance when the bundle has no clause.
+        ``missing`` provenance when the bundle has no clause for the worker.
     """
+    by_category = ccnl.parameters.accrual_rule_by_category
+    if category is not None and category in by_category:
+        rule = f"{accrual_rule_id(ccnl)}_by_category[{category.value}]"
+        return _month_rule(ccnl, by_category[category], rule)
     stored = ccnl.parameters.accrual_rule
-    if stored is None:
+    if stored is None or (by_category and category is None):
         return MonthAccrualRule(
             min_days=DEFAULT_MONTH_ACCRUAL_RULE.min_days,
             source=DEFAULT_MONTH_ACCRUAL_RULE.source,
@@ -178,7 +192,25 @@ def month_accrual_rule(ccnl: CCNL) -> MonthAccrualRule:
     return _month_rule(ccnl, stored)
 
 
-def _month_rule(ccnl: CCNL, stored: ExtraMonthAccrualRule) -> MonthAccrualRule:
+def worker_accrual_rule(
+    ccnl: CCNL, level_code: str, declared: WorkerCategory | str | None
+) -> MonthAccrualRule:
+    """Return the accrual rule of the worker of ``level_code``.
+
+    Returns:
+        :func:`month_accrual_rule` of the declared category, or of the one
+        the level fixes.
+    """
+    category = parse_worker_category(declared)
+    if category is None:
+        level = next((lv for lv in ccnl.levels if lv.code == level_code), None)
+        category = None if level is None else level.category
+    return month_accrual_rule(ccnl, category)
+
+
+def _month_rule(
+    ccnl: CCNL, stored: ExtraMonthAccrualRule, rule: str | None = None
+) -> MonthAccrualRule:
     """Return the month rule of a stored clause and of the clauses before it.
 
     Returns:
@@ -192,9 +224,9 @@ def _month_rule(ccnl: CCNL, stored: ExtraMonthAccrualRule) -> MonthAccrualRule:
         source=f"CCNL {ccnl.meta.name}: {section or 'accrual clause'}",
         comparison=stored.comparison,
         working_days=stored.working_days,
-        rule=accrual_rule_id(ccnl),
+        rule=rule or accrual_rule_id(ccnl),
         provenance=stored.provenance,
         valid_from=stored.valid_from,
-        previous=None if previous is None else _month_rule(ccnl, previous),
-        fourteenth=None if fourteenth is None else _month_rule(ccnl, fourteenth),
+        previous=None if previous is None else _month_rule(ccnl, previous, rule),
+        fourteenth=None if fourteenth is None else _month_rule(ccnl, fourteenth, rule),
     )
