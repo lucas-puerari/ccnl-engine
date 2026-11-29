@@ -15,7 +15,7 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 

@@ -21,7 +21,7 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
 _DAY = date(2026, 3, 10)
 

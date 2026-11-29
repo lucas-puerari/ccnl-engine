@@ -15,7 +15,7 @@ import pytest
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.travel.models import (
     CcnlTravelAllowance,
     TravelAllowanceBand,

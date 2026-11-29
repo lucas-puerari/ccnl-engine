@@ -128,9 +128,9 @@ from ccnl_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
     FringeEvent,
-    TravelAllowanceEvent,
     WelfareEvent,
 )
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.withholding.assistance.inputs import (
     Form730Kind,
     Form730Line,
