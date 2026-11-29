@@ -33,9 +33,9 @@ from ccnl_engine.extra_month.leave_share import (
     with_leave_share,
 )
 from ccnl_engine.extra_month.qualification.services import (
-    month_accrual_rule,
     non_accruing_days,
     termination_settlements,
+    worker_accrual_rule,
 )
 from ccnl_engine.run.models import (
     PayrollRun,
@@ -91,7 +91,7 @@ def run_settlements(
         calendar,
         period,
         non_accruing,
-        month_accrual_rule(ccnl),
+        worker_accrual_rule(ccnl, request.level_code, request.category),
         pattern=request.work_pattern,
     )
     regular = PayrollRun.regular(run_id.year, ended_on.month).identifier
@@ -140,7 +140,7 @@ def settlement_issues(
         calendar,
         period,
         non_accruing_days(request.events),
-        month_accrual_rule(ccnl),
+        worker_accrual_rule(ccnl, request.level_code, request.category),
         pattern=request.work_pattern,
     ).get(str(regular), ())
     run_id = run_identifier(request.run, month.year, month.month)

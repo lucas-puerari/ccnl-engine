@@ -16,7 +16,7 @@ from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.compensation.fixed_term.rules import covers
 from ccnl_engine.errors import OutOfScopeError
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
-from ccnl_engine.extra_month.qualification.services import month_accrual_rule
+from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
 from ccnl_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
@@ -66,7 +66,7 @@ def run_accrual(
         schedule,
         run.year,
         request.employment_period,
-        rule=month_accrual_rule(ccnl),
+        rule=worker_accrual_rule(ccnl, request.level_code, request.category),
         pattern=request.work_pattern,
     )
 

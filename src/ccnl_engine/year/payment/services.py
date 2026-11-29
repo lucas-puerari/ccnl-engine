@@ -25,7 +25,7 @@ from ccnl_engine.calendar.services import effective_calendar
 from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.leave_share import maternity_share
-from ccnl_engine.extra_month.qualification.services import month_accrual_rule
+from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.withholding.schedule.models import (
     WithholdingSchedule,
@@ -125,7 +125,10 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
     ccnl = resolve_ccnl(repo, plan.employment.ccnl_id)
     calendar = effective_calendar(ccnl, plan.year, plan.calendar_override)
     year_plan = plan_year(
-        plan, calendar, month_accrual_rule(ccnl), maternity_share(ccnl)
+        plan,
+        calendar,
+        worker_accrual_rule(ccnl, plan.employment.level_code, plan.employment.category),
+        maternity_share(ccnl),
     )
     fractions = {e.kind.value: e.max_fraction for e in calendar.extra_months}
     planned = tuple(
