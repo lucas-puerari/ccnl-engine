@@ -158,6 +158,9 @@ class CcnlTravelAllowance(BaseModel):
             trasferta of 18 to 24 hours), pay of the period that enters the
             TFR base; ``None`` without one.
         night_from_hours: Hours away from which the night allowance is due.
+        night_on_overlap: Whether it is due too for a day with a trasferta
+            allowance whose absence overlaps the night hours (Logistica art.
+            16: "anche in parte, con l'orario notturno").
         overnight: Amount of a day with an overnight stay away, which absorbs
             the bands (Autostrade art. 80 c. 1 lett. c: 30 euro); ``None``.
         expense_share: Share of the documented board and lodging of a day
@@ -215,6 +218,7 @@ class CcnlTravelAllowance(BaseModel):
     )
     night_allowance: TimeSeries | None = None
     night_from_hours: Decimal = Decimal(18)
+    night_on_overlap: bool = False
     overnight: TimeSeries | None = None
     expense_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
