@@ -533,6 +533,9 @@
       "igiene-ambientale-utilitalia/contractual_fund_partial",
       "igiene-ambientale-utilitalia/industria_rates_proxy"
     ],
+    "agreement/impiegati-tecnici-agricoli.json": [
+      "impiegati-tecnici-agricoli/health_fund_partial_year"
+    ],
     "agreement/industria-turistica-federturismo.json": [
       "industria-turistica-federturismo/federturismo_legacy_awards"
     ],

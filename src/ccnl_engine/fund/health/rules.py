@@ -18,9 +18,11 @@ if TYPE_CHECKING:
     from ccnl_engine.fund.health.services import FundOutcome
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["excluded", "with_opt_ins"]
+__all__ = ["PARTIAL_YEAR_VARIANT", "excluded", "partial_year_paths", "with_opt_ins"]
 
 _FACT = "fund_opt_ins"
+#: Variant of the CCNL limitation on a yearly fund in a year served in part.
+PARTIAL_YEAR_VARIANT = "health_fund_partial_year"
 _Funds = tuple["ContractualFund", ...]
 
 
@@ -118,3 +120,26 @@ def with_opt_ins(
         capability="contractual_funds",
     )
     return replace(outcome, issues=(*outcome.issues, issue))
+
+
+def partial_year_paths(ctx: RunContext) -> frozenset[str]:
+    """Return the limitation path of a yearly fund in a year served in part.
+
+    A fund charged whole in named months (``charged_in_month`` or
+    ``charged_in_months``) is exact for a year served whole; the run of a
+    worker hired after 1 January or leaving within the year of the run
+    traverses ``<ccnl id>/health_fund_partial_year`` (a limitation only
+    the CCNLs that declare it report).
+
+    Returns:
+        The path, or nothing.
+    """
+    period = ctx.request.employment_period
+    funds = ctx.contract.ccnl.parameters.health_funds
+    if period is None or not any(f.charged_yearly for f in funds):
+        return frozenset()
+    year = ctx.contract.tctx.competence.year
+    ended = period.ended_on
+    if period.started_on <= date(year, 1, 1) and (ended is None or ended.year > year):
+        return frozenset()
+    return frozenset({f"{ctx.contract.ccnl.meta.ccnl_id}/{PARTIAL_YEAR_VARIANT}"})
