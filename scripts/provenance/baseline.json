@@ -68,7 +68,6 @@
       "levels[Q2].fixed_allowances[INDENNITA_FUNZIONE]": "assumed"
     },
     "agreement/pelli-cuoio-industria-assopellettieri.json": {
-      "accrual_rule": "missing",
       "levels[1].base_salary[2024-12-01]": "assumed",
       "levels[1].base_salary[2025-12-01]": "assumed"
     },

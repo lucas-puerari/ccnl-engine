@@ -19,21 +19,6 @@
       }
     },
     {
-      "id": "rule_accrual_rule",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/pelli-cuoio-industria-assopellettieri.json#accrual_rule",
-      "calculation": "base_salary",
-      "state": "absent",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/pelli-cuoio-industria-assopellettieri.json#accrual_rule"
-        ]
-      }
-    },
-    {
       "id": "rule_levels_1_base_salary_2024_12_01",
       "institute": "base_salary",
       "variant": "all",
