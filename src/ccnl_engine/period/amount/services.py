@@ -34,6 +34,7 @@ from ccnl_engine.irpef.taxable.services import (
 from ccnl_engine.pension_fund.services import (
     CONVENTIONAL_BASE_UNKNOWN,
     ERC_UNKNOWN,
+    SUPPORT_CONTRACT_UNKNOWN,
     YOUNG_MEMBER_UNKNOWN,
     conventional_base_unknown,
     extra_deduction_issue,
@@ -91,6 +92,7 @@ def _issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssue, ...]:
     contractual = inp.contractual_fund.issue
     pension = inp.pension
     young = pension is not None and pension.young_member_unknown
+    support = pension is not None and pension.support_contract_unknown
     erc = pension is not None and pension.erc_unknown
     conventional = conventional_base_unknown(pension)
     public = end_of_service_issue(inp)
@@ -104,6 +106,7 @@ def _issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssue, ...]:
         + trattamento_issues(inp, irpef)
         + (() if contractual is None else (contractual,))
         + ((YOUNG_MEMBER_UNKNOWN,) if young else ())
+        + ((SUPPORT_CONTRACT_UNKNOWN,) if support else ())
         + ((ERC_UNKNOWN,) if erc else ())
         + ((CONVENTIONAL_BASE_UNKNOWN,) if conventional else ())
         + (() if public is None else (public,))

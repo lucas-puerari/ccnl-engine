@@ -56,6 +56,10 @@ class PensionFundEnrolment:
             favours for the age at enrolment (Cometa: enrolled after 5
             February 2021 before turning 35), read only by a fund with a
             ``young_member_rate``; ``None`` when not stated.
+        support_contract: Whether the worker is on a sostegno all'occupazione
+            contract, or in the 24 months after its conversion (DMO art. 70
+            c. 8), read only by a fund with a ``support_contract_rate``;
+            ``None`` when not stated.
         conventional_base: Monthly base the fund applies to the worker, read
             only by a fund on a conventional base (Previambiente: the base
             pay of the level at 1 January 1997, its contingenza and one
@@ -87,6 +91,7 @@ class PensionFundEnrolment:
     tfr_to_fund: bool
     tfr_share: Decimal = _ONE
     young_member: bool | None = None
+    support_contract: bool | None = None
     conventional_base: Decimal | None = None
     seniority_to_fund: bool = False
     seniority_converted_on: date | None = None
@@ -133,10 +138,9 @@ class PensionFundEnrolment:
             minimum=_ZERO,
             optional=True,
         )
-        if self.young_member is not None:
-            require_bool(
-                self.young_member, f"{owner}.young_member", feature=PENSION_FEATURE
-            )
+        for name in ("young_member", "support_contract"):
+            if (value := getattr(self, name)) is not None:
+                require_bool(value, f"{owner}.{name}", feature=PENSION_FEATURE)
         require_bool(
             self.seniority_to_fund,
             f"{owner}.seniority_to_fund",

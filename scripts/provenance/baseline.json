@@ -4,8 +4,7 @@
       "accrual_rule": "missing"
     },
     "agreement/attivita-minerarie-assorisorse.json": {
-      "accrual_rule": "missing",
-      "seniority_increments": "assumed"
+      "accrual_rule": "missing"
     },
     "agreement/chimica-affini-pmi-unionchimica.json": {
       "additional_months[2026-01-01]": "assumed"
@@ -441,9 +440,6 @@
       "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing",
       "dirigenza-sanitaria-medico-veterinaria-aran/specificita_pre_2025_estimated",
       "dirigenza-sanitaria-medico-veterinaria-aran/tabellare_pre_2024_estimated"
-    ],
-    "agreement/dmo-federdistribuzione.json": [
-      "dmo-federdistribuzione/employment_support_contract"
     ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",

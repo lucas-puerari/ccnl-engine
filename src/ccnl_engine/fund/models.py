@@ -90,7 +90,9 @@ class EmployerFund(BaseModel):
     fund sets one apart (Cometa: the TFR base).  ``young_member_rate`` is
     the employer rate of a member the CCNL favours for the age at enrolment
     (Cometa: enrolled after 5 February 2021 before turning 35), stated by
-    ``PensionFundEnrolment.young_member``.  ``employer_rate_tiers`` raise
+    ``PensionFundEnrolment.young_member``; ``support_contract_rate`` that
+    of a sostegno all'occupazione contract (DMO art. 70 c. 8: 1.05%), stated
+    by ``PensionFundEnrolment.support_contract``.  ``employer_rate_tiers`` raise
     the employer rate when the worker chooses a higher rate (Fondapi on the
     chemical PMI: 2.00% from an employee 1.60%); the highest tier reached
     replaces ``rate``.  ``erc_holder_rate`` is the employer rate of a worker
@@ -126,6 +128,7 @@ class EmployerFund(BaseModel):
     provenance: RuleProvenance | None = None
     employee_base_above_minimum: FundContributionBase | None = None
     young_member_rate: TimeSeries | None = None
+    support_contract_rate: TimeSeries | None = None
     employer_rate_tiers: tuple[EmployerRateTier, ...] = ()
     extra_months: bool = True
     erc_holder_rate: TimeSeries | None = None
@@ -146,6 +149,7 @@ class EmployerFund(BaseModel):
             ("rate", self.rate),
             ("employee_min_rate", self.employee_min_rate),
             ("young_member_rate", self.young_member_rate),
+            ("support_contract_rate", self.support_contract_rate),
             ("erc_holder_rate", self.erc_holder_rate),
             ("enrolled_monthly", self.enrolled_monthly),
         )
