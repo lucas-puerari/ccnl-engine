@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 49/136 CCNLs**; complete except declared residuals: 17. Bundle: 140 weak rules, 203 open limitations (203 with a monetary impact), 53 declared residuals.
+**Complete: 49/136 CCNLs**; complete except declared residuals: 18. Bundle: 140 weak rules, 202 open limitations (202 with a monetary impact), 54 declared residuals.
 
 ## Declared window
 
@@ -127,7 +127,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [farmacie-municipalizzate-assofarm](../contracts/farmacie-municipalizzate-assofarm.md) | `farmacie` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 5 non-native capabilities |
 | [farmacie-private-h121](../contracts/farmacie-private-h121.md) | `farmacie` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [farmacie-rurali-sussidiate-h121](../contracts/farmacie-rurali-sussidiate-h121.md) | `farmacie` | exploratory | — | 0 rows | complete except 1 declared residual |
-| [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability; 1 declared residual |
+| [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 0 rows | complete except 2 declared residuals |
 | [fiori-recisi-ancef](../contracts/fiori-recisi-ancef.md) | `commercio` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [formazione-professionale](../contracts/formazione-professionale.md) | `istruzione-formazione` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 6 non-native capabilities; 1 declared residual |
 | [forze-polizia-ordinamento-civile](../contracts/forze-polizia-ordinamento-civile.md) | `forze-polizia` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 7 non-native capabilities |

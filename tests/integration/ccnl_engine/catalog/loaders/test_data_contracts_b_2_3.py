@@ -167,11 +167,17 @@ class TestLoadFedercasa:
         ccnl = load_ccnl("federcasa")
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1)) == 156
 
-    def test_federcasa_no_fixed_allowances(self) -> None:
-        """All 16 levels have empty fixed_allowances (conglobated model)."""
+    def test_federcasa_ivc_from_july_2025(self) -> None:
+        """IVC (art. 4 B c. 7): 1% of the stipendio from 01/07/2025, none before."""
         ccnl = load_ccnl("federcasa")
         for lv in ccnl.levels:
-            assert lv.fixed_allowances == ()
+            (ivc,) = lv.fixed_allowances
+            assert ivc.code == "IVC"
+            assert not ivc.monthly.applies_on(date(2025, 6, 30))
+        q1 = next(lv for lv in ccnl.levels if lv.code == "Q1")
+        assert q1.fixed_allowances[0].monthly.value_at(date(2026, 11, 1)) == Decimal(
+            "34.83"
+        )
 
     def test_federcasa_tax_sector(self) -> None:
         """tax_sector == TERZIARIO (SIMPLIFICATION: actual sector unverified)."""
