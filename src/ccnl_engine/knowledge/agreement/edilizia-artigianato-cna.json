@@ -187,7 +187,25 @@
           "applies_when": {
             "trigger": "run"
           },
-          "remediation": "Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note."
+          "remediation": "Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf",
+              "sha256": "83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f",
+              "title": "Assimpredil ANCE, aliquote INPS 2026: imprese edili industriali, no row for the artigianato outside construction"
+            },
+            {
+              "url": "https://confartigianatotreviso.it/uploads/file_circolare%20fiscale/Marzo2026/3.%20ALIQUOTE%20CONTRIBUTIVE%20INPS%202026%20PER%20ARTIGIANI%20E.pdf",
+              "sha256": "7958b64324de59503838df493fe64c489622dd877810f4fb77898fda2d296186",
+              "title": "Confartigianato Treviso, aliquote INPS 2026: the Gestione artigiani of the owners, not the employees"
+            },
+            {
+              "url": "https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/per-le-imprese/aliquote-contributive.html",
+              "sha256": "f09becf6924a1b3e01388bdff172cefcfd1735bc129b1baf38f941243fef091b",
+              "title": "INPS, aliquote contributive (2024): IVS 33% only, no artigianato split. Also read: INPS circ. 43/2026 and 70/2026 annexes (agriculture), circ. 90/2025 and 3/2006, the CCNL texts and tables of the artigianato CCNLs; five searches from 2026-11-01 to 2026-11-29 found no INPS or association table of the 2026 employee rates of the artigianato."
+            }
+          ]
         }
       },
       {
@@ -2642,7 +2660,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "4436dc27bc99ff2548db8a67cb03a383f2369dff32ed8f4388ce0794d40736f0",
+    "source_hash": "faa7d979d8545fd83fbf6c8439777f175a4fa2a8b7e09c7e264e296128422213",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

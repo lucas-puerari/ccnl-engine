@@ -358,9 +358,6 @@
     }
   },
   "open_limitations": {
-    "agreement/acconciatura-estetica-confartigianato.json": [
-      "acconciatura-estetica-confartigianato/inps_sector_rates_unsourced"
-    ],
     "agreement/alimentaristi-cooperative-e016.json": [
       "alimentaristi-cooperative-e016/travelling_salesmen_protocol"
     ],
@@ -415,7 +412,6 @@
     ],
     "agreement/comunicazione-artigianato-confartigianato.json": [
       "comunicazione-artigianato-confartigianato/function_allowance_half_absorption",
-      "comunicazione-artigianato-confartigianato/inps_sector_rates_unsourced",
       "comunicazione-artigianato-confartigianato/level_category_not_declared",
       "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables"
     ],
@@ -468,7 +464,6 @@
     ],
     "agreement/edilizia-artigianato-cna.json": [
       "edilizia-artigianato-cna/cassa_edile_accruals_missing",
-      "edilizia-artigianato-cna/inps_sector_rates_unsourced",
       "edilizia-artigianato-cna/sickness_pay_bands"
     ],
     "agreement/edilizia-cooperative-ancpl.json": [
@@ -524,9 +519,6 @@
     "agreement/legno-arredamento-federlegno.json": [
       "legno-arredamento-federlegno/renewal_2026_ipotesi"
     ],
-    "agreement/legno-lapidei-artigianato-confartigianato.json": [
-      "legno-lapidei-artigianato-confartigianato/inps_sector_rates_unsourced"
-    ],
     "agreement/logistica-trasporto-confetra-viaggiante.json": [
       "logistica-trasporto-confetra-viaggiante/patron_permit_option",
       "logistica-trasporto-confetra-viaggiante/travelling_allowances"
@@ -539,8 +531,7 @@
       "materiali-costruzione-lapidei-confapi/parental_top_up_scope"
     ],
     "agreement/metalmeccanico-artigianato.json": [
-      "metalmeccanico-artigianato/dual_apprenticeship_prorogation",
-      "metalmeccanico-artigianato/inps_sector_rates_unsourced"
+      "metalmeccanico-artigianato/dual_apprenticeship_prorogation"
     ],
     "agreement/metalmeccanico-confapi.json": [
       "metalmeccanico-confapi/child_sickness_and_oncological_permits",
@@ -582,7 +573,6 @@
     ],
     "agreement/panificazione-artigianato-confartigianato.json": [
       "panificazione-artigianato-confartigianato/ert_veneto",
-      "panificazione-artigianato-confartigianato/inps_sector_rates_unsourced",
       "panificazione-artigianato-confartigianato/special_allowance_in_base"
     ],
     "agreement/pelli-cuoio-industria-assopellettieri.json": [
@@ -607,7 +597,6 @@
       "pubblici-esercizi-fipe-angem/small_company_pay_reduction"
     ],
     "agreement/pulizia-artigianato-confartigianato.json": [
-      "pulizia-artigianato-confartigianato/inps_sector_rates_unsourced",
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
     ],
@@ -647,7 +636,6 @@
     "agreement/tessile-moda-artigianato-confartigianato.json": [
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors",
-      "tessile-moda-artigianato-confartigianato/inps_sector_rates_unsourced",
       "tessile-moda-artigianato-confartigianato/level_category_unconfirmed"
     ],
     "agreement/tessile-pmi-uniontessile.json": [

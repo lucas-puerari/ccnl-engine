@@ -169,7 +169,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Confirm the operaio/impiegato category of each level from the CCNL text.
 
-!!! warning "tessile-moda-artigianato-confartigianato/inps_sector_rates_unsourced · inps_employer · impact unknown · open"
+!!! warning "tessile-moda-artigianato-confartigianato/inps_sector_rates_unsourced · inps_employer · impact unknown · unsourced"
     INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.
 
     **Applies when:** `inps_employer` applies.
