@@ -160,11 +160,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Add the employer's election of the 10 hours of art. 60 c. 7 and accrue them in place of the patron holiday.
 
 !!! warning "logistica-trasporto-confetra-viaggiante/travelling_allowances · base_salary · impact yes · open"
-    NOT MODELLED: the night allowance of art. 16 for a trasferta under 18 hours overlapping the night hours (paid only from 18 hours) and the 4.5 days of paid leave of art. 11 c. 11. The trasferta of art. 62 and the night allowance of a trasferta of 18-24 hours are paid by TravelAllowanceEvent; the 50% on Sunday and holiday work of art. 12 c. 4 by the supplement bands VIAG_DOMENICA and VIAG_FESTIVO.
+    NOT MODELLED: the 4.5 days of paid leave of art. 11 c. 11 of the travelling staff. The trasferta of art. 62 and the night allowance of art. 16 (from 18 hours, or on an absence overlapping the night hours) are paid by TravelAllowanceEvent; the 50% on Sunday and holiday work of art. 12 c. 4 by the supplement bands VIAG_DOMENICA and VIAG_FESTIVO.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Pay the night allowance of art. 16 and the Sunday or holiday work within the ordinary hours outside the engine.
+    **Remediation:** Grant the 4.5 days of paid leave a year of art. 11 c. 11 as a permit bucket of the travelling staff.
 
 !!! note "logistica-trasporto-confetra-viaggiante/edr_2021_in_daily_base · absence · impact unknown · resolved"
     EDR: the EDR of EUR 10.33/month (agreement 26 Jan 2001) is conglobated into the minimum pay tables (Art. 61 note). The EDR of art. 60 c. 8 (workers in service on 26 January 2011) and the EDR of the agreement of 18 May 2021 (13 mensilità, no effect on other institutes) are paid as allowances; The 2021 EDR 'non avrà incidenza su alcun istituto contrattuale' (renewal of 18 May 2021, CNEL deposit, PDF p. 3, scanned, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/136045, sha256 0462ec99c68e13a4444203cfafba20142016ba20175c443fae43ccdeeb9feb39): absence_relevant false keeps it out of the daily quota of absences and sickness.

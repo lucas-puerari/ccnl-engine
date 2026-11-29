@@ -24,7 +24,6 @@ __all__ = [
     "band_hours",
     "band_series",
     "fixed_amount",
-    "night_amount",
     "overnight_amount",
     "quota_amount",
     "share_amount",
@@ -197,22 +196,6 @@ def short_mission(event: TravelAllowanceEvent, rules: CcnlTravelAllowance) -> bo
         return False
     _require(event, "mission_days", "the calendar days of the whole mission")
     return (event.mission_days or 0) < rules.mission_days_from
-
-
-def night_amount(
-    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, ruleset: str
-) -> Decimal:
-    """Return the CCNL night allowance of the days of the event.
-
-    Returns:
-        The amount for each day of the hours the CCNL requires, zero
-        without the allowance or the hours.
-    """
-    night, hours = rules.night_allowance, event.hours_away
-    if night is None or hours is None or hours < rules.night_from_hours:
-        return _ZERO
-    with rule_scope(ruleset=ruleset, feature=_FEATURE):
-        return money(night.value_at(event.event_date) * event.days)
 
 
 def band_hours(event: TravelAllowanceEvent, rules: CcnlTravelAllowance) -> Decimal:

@@ -257,6 +257,7 @@ def _ccnl_trip(**changes: object) -> TravelAllowanceEvent:
         "outside_municipality": True,
         "meals_lodging": "none",
         "hours_away": Decimal(20),
+        "night_overlap": False,
     }
     fields.update(changes)
     return TravelAllowanceEvent(**fields)  # type: ignore[arg-type]

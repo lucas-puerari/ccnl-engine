@@ -15,11 +15,11 @@ from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
 from ccnl_engine.variable_pay.travel.rules import travel_hours_pay
+from ccnl_engine.working_time.travel.night.rules import night_amount
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
     band_series,
     fixed_amount,
-    night_amount,
     share_amount,
     short_mission,
 )

@@ -108,7 +108,7 @@
       },
       {
         "kind": "simplification",
-        "text": "NOT MODELLED: the night allowance of art. 16 for a trasferta under 18 hours overlapping the night hours (paid only from 18 hours) and the 4.5 days of paid leave of art. 11 c. 11. The trasferta of art. 62 and the night allowance of a trasferta of 18-24 hours are paid by TravelAllowanceEvent; the 50% on Sunday and holiday work of art. 12 c. 4 by the supplement bands VIAG_DOMENICA and VIAG_FESTIVO.",
+        "text": "NOT MODELLED: the 4.5 days of paid leave of art. 11 c. 11 of the travelling staff. The trasferta of art. 62 and the night allowance of art. 16 (from 18 hours, or on an absence overlapping the night hours) are paid by TravelAllowanceEvent; the 50% on Sunday and holiday work of art. 12 c. 4 by the supplement bands VIAG_DOMENICA and VIAG_FESTIVO.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -116,7 +116,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Pay the night allowance of art. 16 and the Sunday or holiday work within the ordinary hours outside the engine."
+          "remediation": "Grant the 4.5 days of paid leave a year of art. 11 c. 11 as a permit bucket of the travelling staff."
         }
       },
       {
@@ -3531,7 +3531,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "120190c1cdcb13b13f3b421fe3382f82ce934cd448d024d8cfad75b8cec35738",
+    "source_hash": "b3f963976a0c0a4101c1b477d61694edfa8c2df12f07ee404ab84e02348ccd33",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4258,7 +4258,7 @@
           "verified_at": "2026-10-12T16:14:34Z",
           "review_id": "2026-10-12-ai-trasferta"
         },
-        "transformation": "Territorio nazionale 23.80, 35.02, 43.16 and estero 31.94, 45.05, 62.49 for 6-12, 12-18, 18-24 hours away (c. 3); under 6 hours no allowance (c. 8). C. 7: 'Le differenze in più rispetto ai valori esenti dall'IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R.': the part above the exemption enters the TFR base (above_exempt). Art. 16 c. 1 (p. 40): 'una indennità di euro 0,93 per ciascuna indennità di trasferta da 18 a 24 ore [...] L'indennità di lavoro notturno ha natura retributiva e viene computata esclusivamente ai fini del T.F.R.': 0.93 for each day of 18 hours or more, taxable and in the TFR base. Not modelled: the same allowance for a shorter trasferta overlapping the night hours.",
+        "transformation": "Territorio nazionale 23.80, 35.02, 43.16 and estero 31.94, 45.05, 62.49 for 6-12, 12-18, 18-24 hours away (c. 3); under 6 hours no allowance (c. 8). C. 7: 'Le differenze in più rispetto ai valori esenti dall'IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R.': the part above the exemption enters the TFR base (above_exempt). Art. 16 c. 1 (p. 40): 'una indennità di euro 0,93 per ciascuna indennità di trasferta da 18 a 24 ore [...] L'indennità di lavoro notturno ha natura retributiva e viene computata esclusivamente ai fini del T.F.R.': 0.93 for each day of 18 hours or more, taxable and in the TFR base. Not modelled: the same allowance for a shorter trasferta overlapping the night hours. Art. 16 also pays the 0.93 for each trasferta allowance of an absence overlapping, even in part, the night hours (TravelAllowanceEvent.night_overlap).",
         "note": "Not modelled: the hours abroad and in Italy of one day cumulated (c. 5), and the sum of several short services (c. 9): the caller states the hours of the span."
       },
       "night_allowance": {
@@ -4270,7 +4270,8 @@
           }
         ]
       },
-      "night_from_hours": "18"
+      "night_from_hours": "18",
+      "night_on_overlap": true
     },
     "parental_hourly": {
       "provenance": {
