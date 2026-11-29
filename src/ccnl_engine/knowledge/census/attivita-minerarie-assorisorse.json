@@ -1,21 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "attivita-minerarie-assorisorse",
-  "requirements": [
-    {
-      "id": "rule_seniority_increments",
-      "institute": "seniority",
-      "variant": "all",
-      "rule": "agreement/attivita-minerarie-assorisorse.json#seniority_increments",
-      "calculation": "seniority",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/attivita-minerarie-assorisorse.json#seniority_increments"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
