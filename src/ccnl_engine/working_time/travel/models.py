@@ -15,6 +15,7 @@ from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 __all__ = [
     "CcnlTravelAllowance",
     "TravelAllowanceBand",
+    "TravelMealDay",
     "TravelQuotas",
 ]
 
@@ -107,6 +108,27 @@ class TravelQuotas(BaseModel):
         return self
 
 
+class TravelMealDay(BaseModel):
+    """CCNL amounts of a trasferta day by the meal taken away.
+
+    Consorzi di bonifica Allegato B art. 5: "Euro 1,50 per servizi prestati
+    in trasferta entro l'arco della mezza giornata [...]; Euro 2,00 per
+    servizi prestati in trasferta per tutta la giornata", the whole day
+    when the worker must "consumare il pasto in trasferta con prosecuzione
+    della sua attività".  A day with an overnight stay is a missione, whose
+    refunds are not pay: none.
+
+    Attributes:
+        half_day: Amount of a day without a meal away.
+        whole_day: Amount of a day with a meal away.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    half_day: TimeSeries
+    whole_day: TimeSeries
+
+
 class CcnlTravelAllowance(BaseModel):
     """CCNL amounts of the daily travel allowance (indennità di trasferta).
 
@@ -144,6 +166,8 @@ class CcnlTravelAllowance(BaseModel):
         travel_hours_share: Share of the hourly pay for each hour of travel
             outside the working hours (Laterizi art. 89 lett. a: 35%), on top
             of the daily amount; ``None`` without one.
+        meal_day: Amounts of a day by the meal taken away, in place of bands
+            (:class:`TravelMealDay`); ``None`` without them.
         quotas: Amounts by meals and lodging in place of the bands of hours
             (Federmeccanica); ``bands`` is then empty.
         daily_share: A share of the daily pay in place of bands and quotas
@@ -194,6 +218,7 @@ class CcnlTravelAllowance(BaseModel):
     overnight: TimeSeries | None = None
     expense_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
+    meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
@@ -212,9 +237,10 @@ class CcnlTravelAllowance(BaseModel):
             self.quotas is not None,
             self.daily_share is not None,
             self.expense_share is not None,
+            self.meal_day is not None,
         )
         if sum(kinds) != 1:
-            msg = "bands, quotas, a daily or an expense share: exactly one"
+            msg = "bands, quotas, meal days, a daily or expense share: exactly one"
             raise ValueError(msg)
         return self
 

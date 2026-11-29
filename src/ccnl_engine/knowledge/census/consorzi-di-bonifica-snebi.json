@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "consorzi-di-bonifica-snebi",
-  "requirements": [
-    {
-      "id": "allegato_b_trasferte",
-      "institute": "travel_allowance",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "TRASFERTE (art. 84, Allegato B arts. 5-6, PDF pp. 163-164): 1.50 for a half day and 2.00 for a whole day of trasferta, the whole day when the meal is taken away and the work goes on after it; a meal refund or 5.16 forfait after 7 hours or after 14.00; a mission with an overnight stay is refunded on documents or, at the worker's choice, 41.32 a day (61.97 abroad), in 24ths past the first 24 hours. The engine has no rule that reads the meal taken away or the worker's choice of the forfait: the event states daily_amount. Ordinary work on a holiday outside shifts follows L. 90/1954 (art. 80), which the CCNL does not price.",
-      "calculation": "ccnl/consorzi-di-bonifica-snebi:coverage.notes",
-      "state": "absent",
-      "remediation": "Add a trasferta rule by half and whole day and the mission forfait, with the meal and the worker's choice as facts.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "consorzi-di-bonifica-snebi/allegato_b_trasferte"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

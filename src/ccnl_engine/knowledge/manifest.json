@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "2bc569e261b01bc3a687dda404538ac9d6718057ffcfea238f6f130cbb6211cd",
+      "source_hash": "4038af11464a5adbf1f1ed124da6483c65044f0f227c681d5e8a15248470e071",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -3061,7 +3061,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8fc235d8bfdf0f27e6570342c1a9d495e31bf2383ab448b90213424d2bb2e454",
+      "source_hash": "e34f6f59e6174c4202ad30fc0ce834ab6394dd09123db79f839001c13a969d32",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/consorzi-di-bonifica-snebi.json.gz",

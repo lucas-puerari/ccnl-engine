@@ -1,4 +1,4 @@
-"""The quotas of a mission, and the share of the documented expenses."""
+"""The quotas of a mission, the share of the expenses, the day by its meal."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import math
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -14,7 +15,7 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
     from ccnl_engine.working_time.travel.share.models import MissionQuotas
 
-__all__ = ["expense_amount", "mission_quotas"]
+__all__ = ["expense_amount", "meal_day_amount", "mission_quotas"]
 
 _ZERO = Decimal(0)
 
@@ -81,3 +82,25 @@ def expense_amount(
         return _ZERO
     _require(event, "documented_expenses", "the documented board and lodging")
     return money((event.documented_expenses or _ZERO) * rules.expense_share)
+
+
+def meal_day_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, ruleset: str
+) -> Decimal | None:
+    """Return the amount of a trasferta day by the meal taken away, if any.
+
+    Returns:
+        ``whole_day`` with a meal away, ``half_day`` without, zero with an
+        overnight stay (a missione, refunded); ``None`` when the CCNL has no
+        such amounts.
+    """
+    day = rules.meal_day
+    if day is None:
+        return None
+    _require(event, "overnight", "whether the day has an overnight stay away")
+    if event.overnight:
+        return _ZERO
+    _require(event, "meals", "the meals taken away")
+    series = day.whole_day if (event.meals or 0) >= 1 else day.half_day
+    with rule_scope(ruleset=ruleset, feature="travel_allowance"):
+        return series.value_at(event.event_date)
