@@ -29,7 +29,7 @@ class TravelAllowanceBand(BaseModel):
             (Studi art. 115: a mission "superiore alle 8 ore").
         hours_until_inclusive: Whether the span includes ``hours_until``.
         italy: Daily amount of a trasferta in Italy.
-        abroad: Daily amount of a trasferta abroad.
+        abroad: Daily amount abroad; ``None`` when the CCNL sets none (Autostrade).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -39,7 +39,7 @@ class TravelAllowanceBand(BaseModel):
     hours_from_exclusive: bool = False
     hours_until_inclusive: bool = False
     italy: TimeSeries
-    abroad: TimeSeries
+    abroad: TimeSeries | None = None
 
     def holds(self, hours: Decimal) -> bool:
         """Return whether ``hours`` away fall in the span.
@@ -201,6 +201,8 @@ class CcnlTravelAllowance(BaseModel):
             trasferta of 18 to 24 hours), pay of the period that enters the
             TFR base; ``None`` without one.
         night_from_hours: Hours away from which the night allowance is due.
+        overnight: Amount of a day with an overnight stay away, which absorbs
+            the bands (Autostrade art. 80 c. 1 lett. c: 30 euro); ``None``.
         quotas: Amounts by meals and lodging in place of the bands of hours
             (Federmeccanica); ``bands`` is then empty.
         daily_share: A share of the daily pay in place of bands and quotas
@@ -248,6 +250,7 @@ class CcnlTravelAllowance(BaseModel):
     )
     night_allowance: TimeSeries | None = None
     night_from_hours: Decimal = Decimal(18)
+    overnight: TimeSeries | None = None
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
@@ -267,10 +270,7 @@ class CcnlTravelAllowance(BaseModel):
             self.daily_share is not None,
         )
         if sum(kinds) != 1:
-            msg = (
-                "a travel allowance has bands of hours, quotas or a share of "
-                "the daily pay, exactly one"
-            )
+            msg = "a travel allowance has bands, quotas or a daily share, exactly one"
             raise ValueError(msg)
         return self
 

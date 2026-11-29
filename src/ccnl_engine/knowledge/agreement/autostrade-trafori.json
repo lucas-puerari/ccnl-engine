@@ -5479,7 +5479,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "71d0b136c9ea5c0e8d8236f2fd808617c40085c5b97515c8a33be3a5826091aa",
+    "source_hash": "606ba085cf7591d53054083963c1b9388abf285090307c34ad25d3009d1c70f9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5699,6 +5699,170 @@
               "review_id": "2026-11-29-ai-autostrade-trafori-time-supplements"
             }
           }
+        },
+        {
+          "code": "U_HOLIDAY_0",
+          "description": "Lavoro ordinario festivo diurno, festività infrasettimanali e nazionali",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-18",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+              },
+              "page": "133",
+              "section": "Art. 68 c. 8",
+              "quote": "Ogni ora di lavoro festivo viene compensata con la retribuzione oraria di cui al comma 1 dell’art. 22, maggiorata delle percentuali sotto riportate: • diurno 50%; • notturno 75%."
+            },
+            "transformation": "Lavoro ordinario festivo diurno, festività infrasettimanali e nazionali",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-autostrade-trafori-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_1",
+          "description": "Lavoro ordinario festivo notturno, personale non turnista",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-18",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+              },
+              "page": "133",
+              "section": "Art. 68 c. 8",
+              "quote": "Ogni ora di lavoro festivo viene compensata con la retribuzione oraria di cui al comma 1 dell’art. 22, maggiorata delle percentuali sotto riportate: • diurno 50%; • notturno 75%."
+            },
+            "transformation": "Lavoro ordinario festivo notturno, personale non turnista",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-autostrade-trafori-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_2",
+          "description": "Lavoro notturno ordinario in turni continui e avvicendati; aliquota tuttora vigente nel 2026",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-18",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+              },
+              "page": "134",
+              "section": "Art. 68 c. 10",
+              "quote": "il lavoro notturno e notturno festivo viene compensato con le maggiorazioni rispettivamente del 40% e dell’80% della retribuzione di cui al comma 1 dell’art. 74 da corrispondersi per ogni ora di lavoro ordinario effettivamente prestato."
+            },
+            "transformation": "Lavoro notturno ordinario in turni continui e avvicendati; aliquota tuttora vigente nel 2026",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-autostrade-trafori-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT_3",
+          "description": "Lavoro notturno festivo ordinario in turni continui e avvicendati",
+          "work": "night_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-18",
+                "valid_until": null,
+                "value": "0.80"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+              },
+              "page": "134",
+              "section": "Art. 68 c. 10",
+              "quote": "il lavoro notturno e notturno festivo viene compensato con le maggiorazioni rispettivamente del 40% e dell’80% della retribuzione di cui al comma 1 dell’art. 74 da corrispondersi per ogni ora di lavoro ordinario effettivamente prestato."
+            },
+            "transformation": "Lavoro notturno festivo ordinario in turni continui e avvicendati",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-autostrade-trafori-time-supplements"
+            }
+          }
         }
       ]
     },
@@ -5830,6 +5994,55 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 f0a5e2394bc27904da4b9d1d55076e76eae21ecd4d4913d3d2581b6e64b754cc)."
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "12",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "valid_until": null,
+                "value": "20.00"
+              }
+            ]
+          }
+        }
+      ],
+      "overnight": {
+        "periods": [
+          {
+            "valid_from": "2023-07-18",
+            "valid_until": null,
+            "value": "30.00"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-filiera-autostrade-18-luglio-2023",
+            "title": "CCNL di filiera Autostrade 18 luglio 2023",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+            "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+          },
+          "page": "163",
+          "section": "Art. 80 c. 1 lett. c; c. 11",
+          "quote": "In caso di trasferta che preveda la necessità di pernottamento, in aggiunta al trattamento di cui sopra, verrà corrisposta una indennità di trasferta pari a 30 euro lordi giorno. In caso di trasferta di durata superiore alle 12 ore giorno, a decorrere dall’inizio dell’orario di lavoro in vigore nella sede di appartenenza o dall’effettivo orario di inizio della trasferta qualora successivo, verrà corrisposta una indennità di trasferta pari a 20 euro lordi giorni a decorrere dal 1° gennaio 2017. Resta inteso che in caso di trasferte che comportino la corresponsione dell’indennità di cui al primo capoverso, quest’ultima assorbe la presente indennità."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T11:00:00Z",
+          "effective_from": "2017-01-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "30 EUR a day with an overnight stay in Italy (overnight), absorbing the band of more than 12 hours at 20 EUR from 1 January 2017; abroad 'concordato di volta in volta' (c. 11): no amount, the event states daily_amount. The CCNL says nothing on the TFR: the event states tfr_base."
       }
     }
   },
@@ -6021,18 +6234,12 @@
         "outcome": "corrected",
         "sources": [
           {
-            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
-            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
-          },
-          {
             "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
             "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
           }
         ],
         "findings": [
-          "Applied: hourly_base, bands[0:night] (35% of the hourly pay of art. 74 c. 1).",
-          "Left out: bands[1:night_shift]: quote quote_not_in_file; bands[2:holiday]: quote quote_not_in_file; bands[3:night_holiday]: quote quote_not_in_file; bands[4:night_holiday_shift]: quote quote_not_in_file.",
-          "Left out by hand: the Sunday amount of 10.00 EUR from 1 September 2026 (a fixed amount, not a rate) and the 14.5% shift rate from 1 January 2027 (no rate stated for 2026)."
+          "Applied: bands[0:holiday], bands[1:night_holiday], bands[2:night_shift], bands[3:night_holiday_shift]."
         ],
         "independence": "separate_model",
         "checked": [

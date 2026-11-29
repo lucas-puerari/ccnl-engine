@@ -14,13 +14,16 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
     from ccnl_engine.working_time.travel.models import (
         CcnlTravelAllowance,
+        TravelAllowanceBand,
         TravelDailyShare,
         TravelQuotas,
     )
 
 __all__ = [
     "band_hours",
+    "band_series",
     "night_amount",
+    "overnight_amount",
     "quota_amount",
     "share_amount",
     "short_mission",
@@ -101,7 +104,7 @@ def _in_kind_amount(
     band = next((b for b in quotas.in_kind_bands if b.holds(hours)), None)
     if band is None:
         return _ZERO
-    series = band.abroad if event.abroad else band.italy
+    series = band_series(band, event)
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
         return series.value_at(event.event_date)
 
@@ -232,3 +235,41 @@ def band_hours(event: TravelAllowanceEvent, rules: CcnlTravelAllowance) -> Decim
         )
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
     return hours
+
+
+def overnight_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, ruleset: str
+) -> Decimal | None:
+    """Return the amount of a day with an overnight stay away, if the CCNL has one.
+
+    Returns:
+        ``CcnlTravelAllowance.overnight`` for a day with an overnight stay
+        in Italy; ``None`` without the amount or the stay, or abroad, and
+        the day is read on the bands (Autostrade art. 80 c. 1 lett. c: 30
+        euro absorb the 20 of a day over 12 hours).
+    """
+    if rules.overnight is None or event.abroad:
+        return None
+    _require(event, "overnight", "whether the day has an overnight stay away")
+    if not event.overnight:
+        return None
+    with rule_scope(ruleset=ruleset, feature=_FEATURE):
+        return rules.overnight.value_at(event.event_date)
+
+
+def band_series(band: TravelAllowanceBand, event: TravelAllowanceEvent) -> TimeSeries:
+    """Return the amounts of ``band`` for the place of the trasferta.
+
+    Returns:
+        The amounts abroad for a trasferta abroad, else those in Italy.
+
+    Raises:
+        MissingRuleError: When the trasferta is abroad and the CCNL sets no
+            amount for it (Autostrade art. 80 c. 11: agreed each time).
+    """
+    if not event.abroad:
+        return band.italy
+    if band.abroad is None:
+        msg = "the CCNL sets no amount for a trasferta abroad: state daily_amount"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    return band.abroad
