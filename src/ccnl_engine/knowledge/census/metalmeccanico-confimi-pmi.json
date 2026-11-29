@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "metalmeccanico-confimi-pmi",
-  "requirements": [
-    {
-      "id": "comporto_prolungato",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "COMPORTO PROLUNGATO (art. 48): 274/411/548 days by seniority after one long continuous illness, two illnesses of 91 days or more, or an illness of 91 days or more running at the end of the comporto breve; the engine ends the comporto at the breve limit.",
-      "calculation": "ccnl/metalmeccanico-confimi-pmi:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the comporto prolungato of art. 48 and its three triggers.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-confimi-pmi/comporto_prolungato"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

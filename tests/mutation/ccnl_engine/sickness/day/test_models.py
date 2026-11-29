@@ -18,9 +18,9 @@ from ccnl_engine.sickness.indemnity.models import (
     SickPayBand,
     SickPayCoverage,
 )
+from ccnl_engine.sickness.integration.band.models import SicknessDayBand
 from ccnl_engine.sickness.integration.models import (
     SicknessCumulation,
-    SicknessDayBand,
     SicknessRules,
     SicknessSeniorityBand,
 )

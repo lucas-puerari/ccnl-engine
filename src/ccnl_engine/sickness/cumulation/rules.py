@@ -266,8 +266,23 @@ class CumulativeTreatment:
         extended = band.serious_comporto_days
         serious = extended is not None and self.special_eligible()
         limit = extended if serious and extended is not None else band.comporto_days
+        limit = max(limit, self.prolonged_limit())
         cap = self.cumulation.fixed_term_comporto_days
         return limit if cap is None or not self.worker.fixed_term else min(limit, cap)
+
+    def prolonged_limit(self) -> int:
+        """Return the comporto prolungato the history reaches, else zero.
+
+        Returns:
+            :meth:`ProlongedComporto.limit` of the illnesses of the window.
+        """
+        rule, start = self.cumulation.prolonged, self.episode.started_on
+        if rule is None:
+            return 0
+        months = 0 if (s := self.worker.seniority) is None else s.months_at(start)
+        past = [e for e in self.earlier if e.ended_on >= self.window_first(start)]
+        gap = (start - past[-1].ended_on).days - 1 if past else None
+        return rule.limit([e.days for e in past], self.episode.days, gap, months)
 
     def special_eligible(self) -> bool:
         """Check this episode's eligibility for extended limits.
