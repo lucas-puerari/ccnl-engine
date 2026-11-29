@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 51/136 CCNLs**; complete except declared residuals: 18. Bundle: 140 weak rules, 202 open limitations (202 with a monetary impact), 54 declared residuals.
+**Complete: 51/136 CCNLs**; complete except declared residuals: 18. Bundle: 129 weak rules, 202 open limitations (202 with a monetary impact), 54 declared residuals.
 
 ## Declared window
 
@@ -190,7 +190,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [sistemazioni-idraulico-forestali-impiegati](../contracts/sistemazioni-idraulico-forestali-impiegati.md) | `bonifica-forestazione` | exploratory | — | 3 rows | 3 open requirements; 2 weak rules; 1 monetary limitation; 5 non-native capabilities |
 | [sistemazioni-idraulico-forestali-operai](../contracts/sistemazioni-idraulico-forestali-operai.md) | `bonifica-forestazione` | exploratory | — | 4 rows | 4 open requirements; 2 weak rules; 2 monetary limitations; 6 non-native capabilities |
 | [studi-professionali-confprofessioni](../contracts/studi-professionali-confprofessioni.md) | `servizi-professionali` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
-| [tabacco-apti](../contracts/tabacco-apti.md) | `alimentare` | exploratory | — | 26 rows | 26 open requirements; 24 weak rules; 1 monetary limitation; 1 outside_input limitation; 4 non-native capabilities |
+| [tabacco-apti](../contracts/tabacco-apti.md) | `alimentare` | exploratory | — | 14 rows | 14 open requirements; 13 weak rules; 1 outside_input limitation; 2 non-native capabilities |
 | [telecomunicazioni-asstel](../contracts/telecomunicazioni-asstel.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [terziario-confesercenti](../contracts/terziario-confesercenti.md) | `commercio` | reviewed | 2027-03-31 | 0 rows | complete except 2 declared residuals |
 | [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 5 rows | 5 open requirements; 4 monetary limitations; 1 outside_input limitation; 4 non-native capabilities |

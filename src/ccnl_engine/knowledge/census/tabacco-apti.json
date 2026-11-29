@@ -3,21 +3,6 @@
   "ccnl_id": "tabacco-apti",
   "requirements": [
     {
-      "id": "rule_additional_months_2025_01_01",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#additional_months[2025-01-01]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#additional_months[2025-01-01]"
-        ]
-      }
-    },
-    {
       "id": "rule_employer_funds_alifond_employee_min_rate_2025_01_01",
       "institute": "pension_fund_contribution",
       "variant": "all",
@@ -78,21 +63,6 @@
       }
     },
     {
-      "id": "rule_levels_1_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[1].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[1].fixed_allowances[CONTINGENZA]"
-        ]
-      }
-    },
-    {
       "id": "rule_levels_1_fixed_allowances_edr",
       "institute": "base_salary",
       "variant": "all",
@@ -104,21 +74,6 @@
       "links": {
         "rules": [
           "agreement/tabacco-apti.json#levels[1].fixed_allowances[EDR]"
-        ]
-      }
-    },
-    {
-      "id": "rule_levels_1s_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[1S].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[1S].fixed_allowances[CONTINGENZA]"
         ]
       }
     },
@@ -138,21 +93,6 @@
       }
     },
     {
-      "id": "rule_levels_2_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[2].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[2].fixed_allowances[CONTINGENZA]"
-        ]
-      }
-    },
-    {
       "id": "rule_levels_2_fixed_allowances_edr",
       "institute": "base_salary",
       "variant": "all",
@@ -164,21 +104,6 @@
       "links": {
         "rules": [
           "agreement/tabacco-apti.json#levels[2].fixed_allowances[EDR]"
-        ]
-      }
-    },
-    {
-      "id": "rule_levels_3a_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[3A].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[3A].fixed_allowances[CONTINGENZA]"
         ]
       }
     },
@@ -198,21 +123,6 @@
       }
     },
     {
-      "id": "rule_levels_3b_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[3B].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[3B].fixed_allowances[CONTINGENZA]"
-        ]
-      }
-    },
-    {
       "id": "rule_levels_3b_fixed_allowances_edr",
       "institute": "base_salary",
       "variant": "all",
@@ -224,21 +134,6 @@
       "links": {
         "rules": [
           "agreement/tabacco-apti.json#levels[3B].fixed_allowances[EDR]"
-        ]
-      }
-    },
-    {
-      "id": "rule_levels_4a_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[4A].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[4A].fixed_allowances[CONTINGENZA]"
         ]
       }
     },
@@ -258,21 +153,6 @@
       }
     },
     {
-      "id": "rule_levels_4b_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[4B].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[4B].fixed_allowances[CONTINGENZA]"
-        ]
-      }
-    },
-    {
       "id": "rule_levels_4b_fixed_allowances_edr",
       "institute": "base_salary",
       "variant": "all",
@@ -284,21 +164,6 @@
       "links": {
         "rules": [
           "agreement/tabacco-apti.json#levels[4B].fixed_allowances[EDR]"
-        ]
-      }
-    },
-    {
-      "id": "rule_levels_5_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[5].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[5].fixed_allowances[CONTINGENZA]"
         ]
       }
     },
@@ -318,21 +183,6 @@
       }
     },
     {
-      "id": "rule_levels_6_fixed_allowances_contingenza",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#levels[6].fixed_allowances[CONTINGENZA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#levels[6].fixed_allowances[CONTINGENZA]"
-        ]
-      }
-    },
-    {
       "id": "rule_levels_6_fixed_allowances_edr",
       "institute": "base_salary",
       "variant": "all",
@@ -344,37 +194,6 @@
       "links": {
         "rules": [
           "agreement/tabacco-apti.json#levels[6].fixed_allowances[EDR]"
-        ]
-      }
-    },
-    {
-      "id": "rule_seniority_increments",
-      "institute": "seniority",
-      "variant": "all",
-      "rule": "agreement/tabacco-apti.json#seniority_increments",
-      "calculation": "seniority",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/tabacco-apti.json#seniority_increments"
-        ]
-      }
-    },
-    {
-      "id": "sickness_cumulation_window",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.",
-      "calculation": "ccnl_engine.sickness.day.rules (CCNL tier of a sick day)",
-      "state": "unverified",
-      "remediation": "Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sickness_cumulation_window"
         ]
       }
     },

@@ -307,8 +307,7 @@
         "edilizia-pmi-confapi-aniem",
         "forze-polizia-ordinamento-civile",
         "legno-lapidei-artigianato-confartigianato",
-        "organizzazioni-allevatori-aia",
-        "tabacco-apti"
+        "organizzazioni-allevatori-aia"
       ],
       "applies_when": {
         "trigger": "path"

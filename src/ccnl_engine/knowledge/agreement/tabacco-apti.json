@@ -293,9 +293,26 @@
           "valid_until": null,
           "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "tabacco-50503713",
+                "title": "CCNL tabacco sciolto 2017-2020",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "35",
+              "section": "Art. 32 - 13a e 14a mensilità",
+              "quote": "In occasione del Natale l’Azienda erogherà a tutti i lavoratori una 13a mensilità pari alla retribuzione mensile percepita e, di norma con la retribuzione del mese di giugno, una 14a mensilità, di importo pari, anche questa, alla retribuzione mensile percepita."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "2017-01-01",
+              "verification_status": "unverified"
+            }
           }
         }
       ]
@@ -387,23 +404,26 @@
         }
       },
       "provenance": {
-        "status": "assumed",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "tabacco-apti-rinnovo-2025",
-            "title": "CCNL Tabacco Lavorazione foglia 2025-2028 — Accordo 02/07/2025",
-            "kind": "altro",
-            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf"
+            "document_id": "tabacco-8e1bf94e",
+            "title": "Accordo di rinnovo CCNL tabacco sciolto 02/07/2025",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
+            "sha256": "8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3"
           },
-          "section": "Articolo 32 — Aumenti periodici di anzianita"
+          "page": "6-7",
+          "section": "Art. 32 - Aumenti periodici di anzianità",
+          "quote": "per l’anzianità maturata ininterrottamente presso la stessa Azienda, sarà corrisposta per ogni biennio, e sino ad un massimo di cinque, un aumento in cifra fissa differenziata per ciascuna categoria. [...] Categoria 1° e 1° S € 17,00; Categoria 2° € 15,00; Categoria 3° A € 14,00; Categoria 3° B € 13,00; Categoria 4° A/B € 12,00; Categoria 5° € 11,00; Categoria 6° € 10,00"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "verified",
-          "effective_from": "2025-01-01"
-        },
-        "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T15:00:00Z",
+          "effective_from": "2025-01-01",
+          "verification_status": "unverified"
+        }
       },
       "apprentice_amount": {
         "periods": [
@@ -789,23 +809,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 529,22991"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "529,22991 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -1012,23 +1036,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 527,24930"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "527,24930 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -1235,23 +1263,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 520,55189"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "520,55189 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -1458,23 +1490,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 515,75710"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "515,75710 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -1681,23 +1717,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 511,87179"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "511,87179 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -1904,23 +1944,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 508,45130"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "508,45130 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -2127,23 +2171,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 507,66732"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "507,66732 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -2350,23 +2398,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 506,52388"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "506,52388 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -2573,23 +2625,27 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "tabacco-6c938f32",
+                "title": "Verbale di rinnovo CCNL tabacco 11/02/2021",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
+                "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006"
               },
-              "section": "Allegato B - Indennita di Contingenza"
+              "page": "15",
+              "section": "Allegato B - Indennità di Contingenza",
+              "quote": "Gli importi mensili di indennità di contingenza in vigore per le singole categorie, congelati nei valori in atto al 1° novembre 1991, sono i seguenti: [...] 505,02822"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "1991-11-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "1991-11-01",
+              "verification_status": "unverified"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "505,02822 rounded to cents (also C17 p. 58, Allegato B)."
           }
         },
         {
@@ -2636,7 +2692,7 @@
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "89eccf8f1cef85ebf4367fc0dcf51bf43f12a16fe331bc9693512263ab4075a9"
+    "source_hash": "839742126a1d86683f7e5b580564399141ae6451bd265c607d8ec174922e1953"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -3151,6 +3207,164 @@
             }
           }
         }
+      ],
+      "overtime_bands": [
+        {
+          "code": "OT_DIURNO",
+          "description": "Straordinario feriale diurno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "value": "0.30",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "tabacco-50503713",
+                "title": "CCNL tabacco sciolto 2017-2020",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16 - Lavoro straordinario notturno e festivo",
+              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30% lavoro straordinario festivo diurno 50% lavoro straordinario feriale notturno 45% lavoro straordinario festivo notturno 55%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "2017-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo diurno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "value": "0.50",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "tabacco-50503713",
+                "title": "CCNL tabacco sciolto 2017-2020",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16 - Lavoro straordinario notturno e festivo",
+              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30% lavoro straordinario festivo diurno 50% lavoro straordinario feriale notturno 45% lavoro straordinario festivo notturno 55%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "2017-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario feriale notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "value": "0.45",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "tabacco-50503713",
+                "title": "CCNL tabacco sciolto 2017-2020",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16 - Lavoro straordinario notturno e festivo",
+              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30% lavoro straordinario festivo diurno 50% lavoro straordinario feriale notturno 45% lavoro straordinario festivo notturno 55%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "2017-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-01-01",
+                "value": "0.55",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "tabacco-50503713",
+                "title": "CCNL tabacco sciolto 2017-2020",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+                "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+              },
+              "page": "27",
+              "section": "Art. 16 - Lavoro straordinario notturno e festivo",
+              "quote": "Il lavoro straordinario e festivo viene compensato con le seguenti percentuali di maggiorazioni della retribuzione oraria: lavoro straordinario feriale diurno 30% lavoro straordinario festivo diurno 50% lavoro straordinario feriale notturno 45% lavoro straordinario festivo notturno 55%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "effective_from": "2017-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
       ]
     },
     "capability_basis": {
@@ -3181,6 +3395,32 @@
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-tabacco-apti-time-supplements"
           }
+        }
+      }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_26",
+      "daily_hours": null,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "tabacco-50503713",
+            "title": "CCNL tabacco sciolto 2017-2020",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+            "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+          },
+          "page": "30",
+          "section": "Art. 24 - Quota oraria e giornaliera",
+          "quote": "Per la determinazione della retribuzione oraria si divide la retribuzione mensile per 173. Per la determinazione di una giornata di lavoro si divide la retribuzione mensile per 26."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T15:00:00Z",
+          "effective_from": "2017-01-01",
+          "verification_status": "unverified"
         }
       }
     }
