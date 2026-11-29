@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "autostrade-trafori",
-  "requirements": [
-    {
-      "id": "sickness_pay_bands",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SICKNESS PAY BANDS (art. 21 c. 5): 100% for 183 days and 75% for 182 more (213 + 213 above 10 years), over the same 547 days; the file pays 100% for 180 days of an episode, so the 75% band is not paid.",
-      "calculation": "ccnl/autostrade-trafori:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the 100%/75% bands of art. 21 by seniority over the 547 days before the last episode.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "autostrade-trafori/sickness_pay_bands"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
