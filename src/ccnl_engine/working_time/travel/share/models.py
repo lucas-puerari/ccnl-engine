@@ -1,0 +1,113 @@
+"""A diaria that is a share of the daily pay, and the quotas of a mission."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+__all__ = ["MissionQuotas", "TravelDailyShare"]
+
+
+class MissionQuotas(BaseModel):
+    """The whole quotas of the diaria the hours of a mission count.
+
+    Energia art. 42: "liquidata in quote giornaliere indivisibili [...] da 0
+    a 12 ore: nessuna quota; da oltre 12 ore fino a 36 ore: una quota; da
+    oltre 36 fino a 60 ore: due quote, ecc. Quando la durata della trasferta
+    superi le 15 ore senza che vi sia pernottamento, verrà liquidata una
+    quota e mezza".
+
+    Attributes:
+        from_hours: Mission hours up to which no quota is due (12).
+        quota_hours: Hours each further quota spans (24).
+        long_day_hours: Hours a mission of one quota without an overnight
+            stay must exceed for :attr:`long_day_quotas` (15); ``None`` for
+            no such rule.
+        long_day_quotas: The quotas of such a mission (1.5).
+        nights_floor: Whether the quotas are at least the nights of the
+            mission, ``mission_days`` less one with an overnight stay ("non
+            inferiore al numero dei pernottamenti").
+        rest_day_quota: Whether a mission on part of a non-working day
+            (``TravelAllowanceEvent.rest_day_part``) adds one quota.
+
+    The event states one mission (``days`` 1), its hours and these facts.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    from_hours: Decimal = Field(ge=Decimal(0))
+    quota_hours: Decimal = Field(default=Decimal(24), gt=Decimal(0))
+    long_day_hours: Decimal | None = Field(default=None, gt=Decimal(0))
+    long_day_quotas: Decimal = Field(default=Decimal(1), gt=Decimal(0))
+    nights_floor: bool = False
+    rest_day_quota: bool = False
+
+
+class TravelDailyShare(BaseModel):
+    """A diaria that is a share of the worker's daily pay.
+
+    Commercio art. 172: "una diaria non inferiore al doppio della quota
+    giornaliera della retribuzione di fatto [...]; qualora non vi sia
+    pernottamento fuori sede la diaria verrà ridotta di un terzo".  Lavoro
+    domestico art. 33 c. 2: "una diaria giornaliera, pari al 20% della
+    retribuzione minima tabellare giornaliera [...] salvo il caso in cui il
+    relativo obbligo fosse stato contrattualmente previsto nella lettera di
+    assunzione".
+
+    Attributes:
+        rate: Share of the daily pay (2 for the double, 0.20 for 20%).
+        base: ``"minimum"`` for the minimo of the level, ``"pay"`` for the
+            retribuzione di fatto (minimo, seniority and cash allowances),
+            ``"normal"`` for the minimo and seniority (Vigilanza art. 100:
+            "quota giornaliera della normale retribuzione mensile").
+        divisor: Divisor of the monthly pay that gives the daily one.
+        no_overnight_discount: Share the diaria drops by on a day without
+            an overnight stay away (Commercio: a third).
+        hiring_letter_exempts: Whether no diaria is due when the hiring
+            letter provides for the duty to travel (Lavoro domestico).
+        abroad_rate: Share of a trasferta abroad, when the CCNL sets its own
+            (Agenzie di viaggio art. 184 c. 6: 20%); ``None`` for ``rate``.
+        partial_from_hours: Hours away a day of less than 24 must exceed to
+            be paid at ``partial_rate``; fewer pay nothing (Agenzie di viaggio
+            art. 184 c. 2 d: 10% "per le assenze inferiori alle ventiquattro
+            ore, ma superiori alle sei ore"); 24 pays no day under 24 hours
+            (Occhiali art. 96: not due "nel caso che l'assenza dalla sede per
+            missione non superi le 24 ore").  ``None`` pays every day whole.
+        partial_rate: Share of such a day.
+        excluded: Codes of the allowances the monthly pay of ``base`` leaves
+            out (Logistica art. 79: the EDR of 2021, without effect on any
+            institute); empty for none.
+        mission_quotas: The quotas the hours of the whole mission count, the
+            diaria being one quota (Energia art. 42); ``None`` pays each day.
+        habitual_rate: Share of every day paid of a worker whose job is
+            habitual travel, in place of the other rates (Industria
+            turistica art. 196: "in ogni caso pari al dieci per cento");
+            ``None`` without one (``habitual_discount`` may lower it).
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    rate: Decimal = Field(gt=Decimal(0), le=Decimal(5))
+    base: Literal["minimum", "pay", "normal"]
+    divisor: Decimal = Field(default=Decimal(26), gt=Decimal(0))
+    no_overnight_discount: Decimal = Field(
+        default=Decimal(0), ge=Decimal(0), lt=Decimal(1)
+    )
+    hiring_letter_exempts: bool = False
+    abroad_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    partial_from_hours: Decimal | None = Field(
+        default=None, ge=Decimal(0), le=Decimal(24)
+    )
+    partial_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    excluded: tuple[str, ...] = ()
+    mission_quotas: MissionQuotas | None = None
+    habitual_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+
+    @model_validator(mode="after")
+    def _partial_pair(self) -> Self:
+        if (self.partial_from_hours is None) != (self.partial_rate is None):
+            msg = "a partial day of the diaria needs its hours and its rate"
+            raise ValueError(msg)
+        return self

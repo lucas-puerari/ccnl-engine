@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.working_time.travel.share.rules import mission_quotas
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -15,9 +16,9 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.travel.models import (
         CcnlTravelAllowance,
         TravelAllowanceBand,
-        TravelDailyShare,
         TravelQuotas,
     )
+    from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
     "band_hours",
@@ -119,7 +120,8 @@ def share_amount(
         less than 24 hours past ``partial_from_hours``, nothing below it)
         times ``monthly`` over the divisor, less the discount of a day
         without an overnight stay; zero when the hiring letter provides for
-        the travel and the CCNL then pays none.  An event that does not
+        the travel and the CCNL then pays none; times the quotas of the
+        mission when the CCNL counts them.  An event that does not
         state a fact the diaria depends on (``agreed_at_hiring``,
         ``overnight``, ``hours_away``) is rejected by :func:`_require`.
     """
@@ -129,6 +131,8 @@ def share_amount(
             return _ZERO
     rate = _rate(event, share)
     daily = rate * monthly / share.divisor
+    if share.mission_quotas is not None:
+        daily *= mission_quotas(event, share.mission_quotas)
     if share.no_overnight_discount:
         _require(event, "overnight", "whether the day has an overnight stay away")
         if not event.overnight:

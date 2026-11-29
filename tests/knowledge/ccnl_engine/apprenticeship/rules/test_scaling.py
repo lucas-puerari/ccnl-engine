@@ -94,32 +94,28 @@ def test_trasporto_aereo_pays_edr_in_full() -> None:
     assert decision.inputs["unscaled"] == "EDR"
 
 
-def test_energia_petrolio_pays_edr_and_funzione_in_full() -> None:
+def test_energia_petrolio_scales_the_crea_and_pays_the_edr_in_full() -> None:
     """Energia e Petrolio level 4-2, track ``livello_4``, month 0.
 
     The bundled CCNL applies the percentage to "minimo tabellare e relativo
-    CREA"; the EDR IPCA and the indennità di funzione are paid in full.
+    CREA"; the EDR IPCA is paid in full.
 
     Steps (level 4-2, March 2026, bundled salary table):
 
     1. Percentage, first 12 months: 90%.
     2. Minimo from 1 January 2026: 2606.61 x 0.90 = 2345.949, rounded
        2345.95.
-    3. EDR IPCA from 1 January 2026: 41.00, not reduced.
-    4. Indennità di funzione, second step: 106.79, not reduced.
-    5. Gross: 2345.95 + 41.00 + 106.79 = 2493.74.
+    3. C.R.E.A. step 2 of group 4: 106.79 x 0.90 = 96.111, rounded 96.11.
+    4. EDR IPCA from 1 January 2026: 41.00, not reduced.
+    5. Gross: 2345.95 + 96.11 + 41.00 = 2483.06.
     """
     result = _apprentice_run("energia-petrolio-confindustria", "4-2")
 
     assert _base_salary(result) == _D("2345.95")
-    assert _allowances(result) == {
-        "EDR_IPCA": _D("41.00"),
-        "INDENNITA_FUNZIONE": _D("106.79"),
-    }
-    assert result.period_gross == _D("2493.74")
+    assert _allowances(result) == {"EDR_IPCA": _D("41.00"), "CREA": _D("96.11")}
+    assert result.period_gross == _D("2483.06")
     decision = _scaling(result)
-    assert decision.inputs["scaled"] == "base_salary"
-    assert decision.inputs["unscaled"] == "EDR_IPCA,INDENNITA_FUNZIONE"
+    assert decision.inputs["unscaled"] == "EDR_IPCA"
 
 
 def test_igiene_ambientale_pays_edr_and_integrativa_in_full() -> None:

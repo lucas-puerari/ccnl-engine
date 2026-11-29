@@ -196,17 +196,14 @@ class TravelAllowanceEvent:
         trasfertista: Whether the worker is bound by contract to work in
             places always different (art. 51 c. 6 TUIR, 50% exempt):
             not supported, the event is rejected.
-        mission_hours: Total hours of a mission, for CCNLs with mission-duration
-            rather than daily-hours bands; may exceed 24.
+        mission_hours: Total hours of a mission (mission bands or quotas).
         habitual_travel: Whether duties require habitual travel for CCNL rates;
             distinct from the fiscal status ``trasfertista``.
-        mission_over_month: Whether the mission exceeds one calendar month;
-            determined by the caller from the actual start and end dates.
+        mission_over_month: Whether the mission exceeds one calendar month.
         mission_over_two_months: Whether it exceeds two calendar months.
         meals: Meals of each day the CCNL quota is due for (0 to 2), for a
             CCNL that pays by meals and lodging; ``None`` otherwise.
-        overnight: Whether the overnight quota is due each day, with
-            ``meals``.
+        overnight: Whether the day, or the mission, has an overnight stay.
         agreed_at_hiring: Whether the hiring letter provides for the duty to
             travel, read by a CCNL that pays a share of the daily minimum
             (Lavoro domestico art. 33 c. 2: no diaria "nel caso in cui il
@@ -222,6 +219,8 @@ class TravelAllowanceEvent:
             with those of the travellers, read by a CCNL that then pays
             bands of hours away in place of its quotas (Autorimesse art.
             22); ``None`` when not stated, which such a CCNL rejects.
+        rest_day_part: Whether the mission starts before 18.00 or ends after
+            13.00 on a non-working day (Energia art. 42: one more quota).
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -248,6 +247,7 @@ class TravelAllowanceEvent:
     mission_days: int | None = None
     distance_km: Decimal | None = None
     board_in_kind: bool | None = None
+    rest_day_part: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -279,7 +279,7 @@ class TravelAllowanceEvent:
                 maximum=high,
                 optional=True,
             )
-        for fact in ("overnight", "agreed_at_hiring", "board_in_kind"):
+        for fact in ("overnight", "agreed_at_hiring", "board_in_kind", "rest_day_part"):
             if getattr(self, fact) is not None:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)
         for flag in (*_TRAVEL_FLAGS, "mission_over_month", "mission_over_two_months"):

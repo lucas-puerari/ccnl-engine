@@ -1,0 +1,61 @@
+"""The whole quotas of the diaria the hours of a mission count."""
+
+from __future__ import annotations
+
+import math
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.errors import MissingRuleError
+
+if TYPE_CHECKING:
+    from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+    from ccnl_engine.working_time.travel.share.models import MissionQuotas
+
+__all__ = ["mission_quotas"]
+
+_ZERO = Decimal(0)
+
+
+def _require(event: TravelAllowanceEvent, field: str, what: str) -> None:
+    """Reject an event that does not state ``field``.
+
+    Raises:
+        MissingRuleError: When ``field`` is ``None``.
+    """
+    if getattr(event, field) is None:
+        msg = f"the CCNL diaria depends on {what}, and the event does not state it"
+        raise MissingRuleError(
+            msg,
+            as_of=event.event_date,
+            feature="travel_allowance",
+            remediation=f"Pass TravelAllowanceEvent.{field}.",
+        )
+
+
+def mission_quotas(event: TravelAllowanceEvent, quotas: MissionQuotas) -> Decimal:
+    """Return the quotas of the diaria the hours of the mission count.
+
+    Returns:
+        None up to ``from_hours``, then one for each ``quota_hours`` begun;
+        ``long_day_quotas`` for one quota past ``long_day_hours`` without an
+        overnight stay (Energia art. 42: 12, 24, 15 hours and 1.5); at least
+        the nights, and one more on part of a day off, when the CCNL says so.
+    """
+    _require(event, "mission_hours", "the hours of the whole mission")
+    hours = event.mission_hours or _ZERO
+    count = _ZERO
+    if hours > quotas.from_hours:
+        count = Decimal(math.ceil((hours - quotas.from_hours) / quotas.quota_hours))
+    if quotas.long_day_hours is not None or quotas.nights_floor:
+        _require(event, "overnight", "whether the mission has an overnight stay")
+    long_day = quotas.long_day_hours
+    if count == 1 and long_day is not None and hours > long_day and not event.overnight:
+        count = quotas.long_day_quotas
+    if quotas.nights_floor and event.overnight:
+        _require(event, "mission_days", "the calendar days of the mission")
+        count = max(count, Decimal((event.mission_days or 1) - 1))
+    if quotas.rest_day_quota:
+        _require(event, "rest_day_part", "whether it covers part of a day off")
+        count += 1 if event.rest_day_part else 0
+    return count

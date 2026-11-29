@@ -74,6 +74,10 @@ class SicknessSeniorityBand(BaseModel):
         window_days: Days of the window of the band, counted back from the
             day, that day included, in place of months (Autostrade art. 21
             c. 8: "nei 547 giorni continuativi precedenti").
+        pay_window_months: Months of the window the full and reduced pay
+            are counted over, shorter than the comporto's (Energia art. 47:
+            "5,5 mensilità nell'arco di 9 mesi consecutivi", comporto 9 mesi
+            in un anno); ``None`` counts them over the comporto window.
         steps: Rates of the days of the count past the full-pay days, by
             day of the count (PA comparti: 90% for the next 3 months, 50%
             for the next 6); a day in no step takes
@@ -97,6 +101,7 @@ class SicknessSeniorityBand(BaseModel):
     single_comporto_days: int | None = Field(default=None, ge=1)
     window_months: int | None = Field(default=None, ge=1)
     window_days: int | None = Field(default=None, ge=1)
+    pay_window_months: int | None = Field(default=None, ge=1)
     steps: tuple[SicknessDayBand, ...] = ()
 
     @model_validator(mode="after")
