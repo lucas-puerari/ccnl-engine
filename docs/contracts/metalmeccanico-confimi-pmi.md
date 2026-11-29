@@ -40,7 +40,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 35 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 45 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-28 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-11-29 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -62,6 +62,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the source. | corrected | Replaced the flat 60%/75% rates with the treatment chain of art. 48: 100% then 80% by seniority, comporto breve over three years, 61-day restart, short-absence cuts and the hospital top-up. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night_early], bands[1:night].<br>Left out: bands[2:night_shift]: quote quote_not_in_file; travel: kind quotas applied by hand; none.shift_work: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Travel allowance of art. 7 and the shift column of art. 27: night shift and night holiday bands. | corrected | Art. 7 (CCNL 2021, PDF pp. 62-63): 45,16 / 12,37 / 20,43 from 1 June 2021; agreement of 14 June 2024 (p. 3): 46,47 / 13,28 / 24,15; agreement of 28 October 2025 (scanned, p. 2): 52,00 / 13,89 / 25,26 from 1 June 2026.<br>The allowance is out of every institute (p. 62): tfr_base none. The ipotesi of 6 August 2026 announces IPCA-NEI updates of the allowance, not yet amounts.<br>Art. 27 (CCNL 2021, PDF p. 135): the column a turni pays the ordinary night 25% before and after 22 (night_shift); notturno e festivo 60% / 55% a turni, with riposo compensativo 35% / 30% a turni.<br>Art. 27 overtime, column a turni: night 40% for the first two hours and 45% after, holiday night beyond 8 hours 65% (PDF pp. 135-136); the existing night and holiday-night overtime bands now apply to the workers not on shifts. |
+| 2026-11-29 | claude-opus-5-5 (ai) | The column 'Minimo 01/11/2025' of the art. 36 table of the ipotesi di rinnovo economico of 28 October 2025 (PDF p. 1, scan, OCR checked against the image). | corrected | The minimi of 1 November 2025 (2ª 1775.80 ... 9ª 3063.66) cover January to May 2026; added as base_salary periods until 1 June 2026, the quadri at the minimo of their categoria. |
 
 ## Salary table
 
