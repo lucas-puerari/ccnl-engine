@@ -5479,13 +5479,13 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "c48877ce869056798392f36de20fc22022be8e79f56a6f5e757416a3c4d9342c",
+    "source_hash": "71d0b136c9ea5c0e8d8236f2fd808617c40085c5b97515c8a33be3a5826091aa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -5628,6 +5628,75 @@
               "extraction_timestamp": "2026-09-08T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2023-07-18"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+            "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+            "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+          },
+          "page": "63",
+          "section": "Art. 35, comma 1; artt. 32, 66 comma 1, 68 commi 7-10, 74 comma 1 (base ordinaria); art. 35 comma 2 (straordinario)",
+          "quote": "Per determinare la retribuzione oraria si divide quella mensile per 167; per il personale turnista il divisore orario è fissato in 170."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-autostrade-trafori-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario, ore 22–06; personale non soggetto alla maggiorazione speciale per turnisti.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-18",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "it-images-contratti-mobilit-c3-a0-ccnl-di-filiera-autostrade-18-luglio-2023-pdf",
+                "title": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+              },
+              "page": "133",
+              "section": "Art. 68, commi 6 e 9",
+              "quote": "Ogni ora di lavoro notturno viene compensata con la maggiorazione del 35% della retribuzione oraria di cui al comma 1 dell’art. 74."
+            },
+            "transformation": "Lavoro notturno ordinario, ore 22–06; personale non soggetto alla maggiorazione speciale per turnisti.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-07-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-autostrade-trafori-time-supplements"
             }
           }
         }
@@ -5941,6 +6010,34 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-autostrade-trafori-time-supplements",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          },
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+            "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night] (35% of the hourly pay of art. 74 c. 1).",
+          "Left out: bands[1:night_shift]: quote quote_not_in_file; bands[2:holiday]: quote quote_not_in_file; bands[3:night_holiday]: quote quote_not_in_file; bands[4:night_holiday_shift]: quote quote_not_in_file.",
+          "Left out by hand: the Sunday amount of 10.00 EUR from 1 September 2026 (a fixed amount, not a rate) and the 14.5% shift rate from 1 January 2027 (no rate stated for 2026)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
