@@ -11,7 +11,7 @@ from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
     from ccnl_engine.working_time.travel.share.models import MissionQuotas
 

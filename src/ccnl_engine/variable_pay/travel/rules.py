@@ -9,7 +9,7 @@ from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
 
 __all__ = ["travel_hours_pay"]

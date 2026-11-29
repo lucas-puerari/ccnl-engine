@@ -25,7 +25,7 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult

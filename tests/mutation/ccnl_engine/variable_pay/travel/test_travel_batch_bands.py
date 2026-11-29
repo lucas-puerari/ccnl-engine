@@ -14,7 +14,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
 

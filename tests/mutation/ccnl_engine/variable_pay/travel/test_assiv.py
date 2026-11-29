@@ -18,7 +18,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
-from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.inputs import NightShiftEvent
 from ccnl_engine.working_time.overtime.policies import (
     CCNLOvertimeBands,

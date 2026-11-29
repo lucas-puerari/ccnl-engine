@@ -25,8 +25,8 @@ from ccnl_engine.working_time.travel.quotas import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.models import TravelAllowanceRules
+    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 

@@ -17,7 +17,7 @@ from pydantic import ValidationError
 
 from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
-from ccnl_engine.variable_pay.inputs import TravelAllowanceEvent
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.inputs import HolidayWorkEvent, NightShiftEvent
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 from tests.knowledge.ccnl_engine.compensation.builders import domestic_month
