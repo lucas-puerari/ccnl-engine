@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 58 verified / 97 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 62 verified / 97 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -73,7 +73,7 @@ gata con le seguenti modalità:
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The elements the apprenticeship percentage applies to. | corrected | The percentage applies to the retribuzione of art. 32 c. 1 (stipendio and contingenza; the elemento differenziato 1997 in the earlier art. 22, review of 2026-11-16); the EDR 1991 and the IDR 2021 are not in it: apprenticeship_pct_relevant false, paid in full. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 21 cc. 5 and 8 of the accordo of 26 June 2026 (PDF pp. 17-18, scan), as quoted in the sickness note. | corrected | Art. 21 c. 5: 100% for 183 (213) days and 75% for 182 (213) more within the comporto of 365 (426) days over 547 days: modelled as a cumulation with window_days, replacing the 180-day full pay. |
-| 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night] (35% of the hourly pay of art. 74 c. 1).<br>Left out: bands[1:night_shift]: quote quote_not_in_file; bands[2:holiday]: quote quote_not_in_file; bands[3:night_holiday]: quote quote_not_in_file; bands[4:night_holiday_shift]: quote quote_not_in_file.<br>Left out by hand: the Sunday amount of 10.00 EUR from 1 September 2026 (a fixed amount, not a rate) and the 14.5% shift rate from 1 January 2027 (no rate stated for 2026). |
+| 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:holiday], bands[1:night_holiday], bands[2:night_shift], bands[3:night_holiday_shift]. |
 
 ## Salary table
 

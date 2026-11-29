@@ -16,7 +16,9 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
+    band_series,
     night_amount,
+    overnight_amount,
     quota_amount,
     share_amount,
     short_mission,
@@ -157,8 +159,11 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
         or (rules.outside_municipality_only and not event.outside_municipality)
     ):
         return _ZERO
-    if rules.quotas is not None:
-        return quota_amount(event, rules.quotas, terms.ruleset)
+    special = overnight_amount(event, rules, terms.ruleset)
+    if special is None and rules.quotas is not None:
+        special = quota_amount(event, rules.quotas, terms.ruleset)
+    if special is not None:
+        return special
     if rules.daily_share is not None:
         share = rules.daily_share
         monthly = terms.monthly(share.base, share.excluded)
@@ -174,14 +179,10 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
         )
     ):
         msg = "the CCNL does not state an allowance at this exact mission duration"
-        raise MissingRuleError(
-            msg,
-            as_of=event.event_date,
-            feature=_FEATURE,
-        )
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
     if band is None:
         return _ZERO
-    series = band.abroad if event.abroad else band.italy
+    series = band_series(band, event)
     with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
         daily = series.value_at(event.event_date)
     if rules.bands_divisor is not None:
