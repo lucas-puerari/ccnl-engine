@@ -2465,7 +2465,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "89206f9dc1f0eed20a4b596dd7e56eb592df1562a2130f615b697c6949cde4bd",
+    "source_hash": "5e536d28645438ae0dc92237d21cd129bba0c2a2dd525b68fa0a0b49134a78f4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2684,6 +2684,98 @@
         },
         "transformation": "The coordinated text sets a two-hour daily minimum, seven working days of notice and an agreement concerning staffing and shifts, beyond the statutory half-of-average-daily-hours rule. It does not expressly equate any number of full-time hours with one day of leave. The 2024 renewal does not mention this article.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron",
+        "11-04"
+      ],
+      "divisor": "26",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-comunicazione-2018",
+            "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "54",
+          "section": "Art. 64 Riposi settimanali e giorni festivi (impiegati)",
+          "quote": "Nel caso in cui le festività sopra elencate cadano di domenica, sarà dovuto, oltre alla normale retribuzione mensile, un ventiseiesimo della retribuzione stessa. [...] Per quanto riguarda le festività la cui celebrazione è spostata alla domenica, l'impiegato beneficerà del trattamento previsto per le festività che coincidono con la domenica."
+        },
+        "transformation": "Impiegati and quadri: the national holidays and the other holidays of art. 64 (the patron included) on a Sunday, and 4 November celebrated on a Sunday, a 26th of the monthly pay.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2018-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-comunicazione-artigianato-sunday-holidays"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page. The renewal of 2024 does not amend arts. 59 and 64."
+      },
+      "by_category": {
+        "operaio": {
+          "holidays": [
+            "04-25",
+            "05-01",
+            "06-02",
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "08-15",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26",
+            "patron"
+          ],
+          "week_hours_divisor": "6",
+          "on_rest_day": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-comunicazione-2018",
+                "title": "CCNL Area Comunicazione artigianato, testo firmato (FISTel-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "51",
+              "section": "Art. 59 Riposi e festività (operai), lett. b) e d)",
+              "quote": "d) Le festività che cadono di domenica o nel giorno di riposo compensativo saranno retribuite nella misura di 1/6 dell'orario settimanale contrattuale."
+            },
+            "transformation": "Operai: the holidays of letter b) (the patron included) on a Sunday or on the compensatory rest day, each paid a sixth of the contractual week (40 hours) at the hourly pay (the monthly pay over 173); 4 November is not named.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-comunicazione-artigianato-sunday-holidays"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page. The renewal of 2024 does not amend arts. 59 and 64."
+          }
+        }
       }
     }
   },
@@ -2930,6 +3022,27 @@
         "independence": "separate_model",
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-comunicazione-artigianato-sunday-holidays",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 59 (PDF p. 51) and 64 (p. 54) of the signed CCNL, OCR; the renewal of 2024 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          }
+        ],
+        "findings": [
+          "Art. 59 d): operai, holidays on a Sunday or the compensatory rest day paid 1/6 of the weekly hours; art. 64: impiegati, a 26th, 4 November included. Recorded as work_rules.sunday_holidays with by_category[operaio]."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]
