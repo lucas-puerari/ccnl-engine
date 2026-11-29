@@ -108,6 +108,22 @@ def _cometa(young_member: bool | None) -> Employment:
     )
 
 
+def _fonte_dmo(support_contract: bool | None) -> Employment:
+    enrolment = PensionFundEnrolment(
+        "FONTE",
+        Decimal("0.0055"),
+        tfr_to_fund=True,
+        support_contract=support_contract,
+    )
+    return replace(
+        CONCIA_D2,
+        category=None,
+        ccnl_id="dmo-federdistribuzione",
+        level_code="IV",
+        pension_fund=enrolment,
+    )
+
+
 def _byblos(erc_amount: Decimal | None) -> Employment:
     return replace(
         CONCIA_D2,
@@ -446,6 +462,10 @@ def pension_cases[C](
         "PensionFundEnrolment.young_member": (
             pair(_cometa(True), _cometa(None), "young_member"),
             pair(_cometa(False), _cometa(None), "young_member"),
+        ),
+        "PensionFundEnrolment.support_contract": (
+            pair(_fonte_dmo(True), _fonte_dmo(None), "support_contract"),
+            pair(_fonte_dmo(False), _fonte_dmo(None), "support_contract"),
         ),
     }
 
