@@ -536,9 +536,6 @@
     "agreement/noleggio-autobus-conducente-anav.json": [
       "noleggio-autobus-conducente-anav/seniority_month_and_promotion"
     ],
-    "agreement/ooss-unsic-confsal.json": [
-      "ooss-unsic-confsal/level_5_apprentice_one_level_below"
-    ],
     "agreement/operai-agricoli-florovivaisti.json": [
       "operai-agricoli-florovivaisti/agricoli_apprentice_provincial_levels",
       "operai-agricoli-florovivaisti/cpl_minimi_timing",

@@ -31,11 +31,16 @@ class CapabilityBasisKind(StrEnum):
         NONE_IN_CCNL: The CCNL sets the premium only in cases it names (the
             night and holiday shifts) and none for the same work outside
             them: nothing is owed there.
+        EMPLOYER_DISCRETION: The CCNL lets the employer grant the amount, up
+            to a cap it names (OOSS art. 35: "potrà essere riconosciuta [...]
+            una indennità di trasferta fino a 45,00 euro al giorno"): the
+            amount is a fact of the employer, and the caller states it.
     """
 
     DELEGATED_TO_SECOND_LEVEL = "delegated_to_second_level"
     NONE_BY_LAW = "none_by_law"
     NONE_IN_CCNL = "none_in_ccnl"
+    EMPLOYER_DISCRETION = "employer_discretion"
 
 
 class CapabilityBasis(BaseModel):

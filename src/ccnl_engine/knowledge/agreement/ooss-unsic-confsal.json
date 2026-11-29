@@ -95,22 +95,9 @@
         "text": "SALARY 2026-2028: art. 58 c. V of the testo definitivo of 26 March 2026 (CNEL V925, PDF p. 34) sets the monthly pay from 1 January 2026, 2027 and 2028; the 2026 values of the proxy are confirmed and 2027-2028 added."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: dest level 5 apprenticeship: lb=2 is structurally impossible (only 1 level below exists). Modelled as lb=1 for full 36mo duration per Art. 15 cap ('non piu di due livelli').",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "level_5_apprentice_one_level_below",
-          "applies_when": {
-            "contract_types": [
-              "apprentice"
-            ],
-            "levels": [
-              "5"
-            ]
-          },
-          "remediation": "Confirm the level 5 apprenticeship classification against Art. 15."
-        }
+        "kind": "info",
+        "text": "APPRENTICE OF LEVEL 5: art. 15 c. 5 lett. b allows 'fino a due livelli inferiori' (PDF p. 34): below level 5 there is only level 6, so the apprentice is one level below for the whole 36 months; checked on 2026-11-29.",
+        "capability": "base_salary"
       },
       {
         "kind": "info",
@@ -291,6 +278,30 @@
         "checked": [
           "parameters.seniority_increments",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+            "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[3:night_holiday], none.shift_work.",
+          "Left out: travel: kind bands applied by hand; none.sunday: skipped.",
+          "Art. 35 (PDF p. 75, OCR checked on the page): the trasferta allowance outside the comune is granted at the employer's discretion up to 45.00 a day: capability basis employer_discretion. Art. 18 (p. 54): overtime 15% from the 41st to the 48th hour, 20% past the 48th, 25% at night, 40% on a holiday night; no rate for daytime holiday overtime."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
@@ -1418,7 +1429,7 @@
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
     "verification_status": "unverified",
-    "source_hash": "b7b6866aecf05745bc5ce097b3316c54ab268e83fc9c785ac8e8a86528da7c63",
+    "source_hash": "4b3a6b9c83c22316f1be3e2e92409810c80f17d7d767a190d782124a6af7dc18",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1428,14 +1439,13 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario dalla 41a alla 48a ora",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.2,
-                "provenance": null,
+                "value": "0.15",
                 "valid_until": null
               }
             ]
@@ -1447,31 +1457,74 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-ooss-unsic-confsal-2023",
-                "title": "CCNL OOSS — Organizzazioni Sindacali (UNSIC / CONFSAL) 2023",
-                "kind": "tabella_retributiva",
-                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf"
+                "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+                "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "kind": "associazione",
+                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
               },
-              "section": "Art. straordinario — maggiorazione feriale 20%"
+              "page": "54",
+              "section": "Art. 18 - Maggiorazioni",
+              "quote": "1. 15% per le prestazioni di lavoro dalla 41° alla 48° ora settimanale o supplementare; 2. 20% per le prestazioni di lavoro eccedenti eccezionalmente la 48° ora settimanale; 3. 25% per le ore straordinarie prestate eccezionalmente tra le 22.00 e le 06.00; [...] 7.40% per le ore straordinarie prestate eccezionalmente nei giorni festivi ed orario notturno."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T20:00:00Z",
+              "effective_from": "2023-01-01",
+              "verification_status": "unverified"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "code": "OT_DIURNO",
+          "description": "Straordinario oltre la 48a ora",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.3,
-                "provenance": null,
+                "value": "0.20",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+                "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "kind": "associazione",
+                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+              },
+              "page": "54",
+              "section": "Art. 18 - Maggiorazioni",
+              "quote": "1. 15% per le prestazioni di lavoro dalla 41° alla 48° ora settimanale o supplementare; 2. 20% per le prestazioni di lavoro eccedenti eccezionalmente la 48° ora settimanale; 3. 25% per le ore straordinarie prestate eccezionalmente tra le 22.00 e le 06.00; [...] 7.40% per le ore straordinarie prestate eccezionalmente nei giorni festivi ed orario notturno."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T20:00:00Z",
+              "effective_from": "2023-01-01",
+              "verification_status": "unverified"
+            }
+          },
+          "hour_threshold_per_week": "8"
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno 22-6",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "value": "0.25",
                 "valid_until": null
               }
             ]
@@ -1483,67 +1536,34 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-ooss-unsic-confsal-2023",
-                "title": "CCNL OOSS — Organizzazioni Sindacali (UNSIC / CONFSAL) 2023",
-                "kind": "tabella_retributiva",
-                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf"
+                "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+                "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "kind": "associazione",
+                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
               },
-              "section": "Art. straordinario — notturno 30%"
+              "page": "54",
+              "section": "Art. 18 - Maggiorazioni",
+              "quote": "1. 15% per le prestazioni di lavoro dalla 41° alla 48° ora settimanale o supplementare; 2. 20% per le prestazioni di lavoro eccedenti eccezionalmente la 48° ora settimanale; 3. 25% per le ore straordinarie prestate eccezionalmente tra le 22.00 e le 06.00; [...] 7.40% per le ore straordinarie prestate eccezionalmente nei giorni festivi ed orario notturno."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
-            }
-          }
-        },
-        {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2023-01-01",
-                "value": 0.3,
-                "provenance": null,
-                "valid_until": null
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "holiday"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-ooss-unsic-confsal-2023",
-                "title": "CCNL OOSS — Organizzazioni Sindacali (UNSIC / CONFSAL) 2023",
-                "kind": "tabella_retributiva",
-                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf"
-              },
-              "section": "Art. straordinario — festivo 30%"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T20:00:00Z",
+              "effective_from": "2023-01-01",
+              "verification_status": "unverified"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Straordinario festivo notturno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2023-01-01",
-                "value": 0.5,
-                "provenance": null,
+                "value": "0.40",
                 "valid_until": null
               }
             ]
@@ -1555,18 +1575,214 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-ooss-unsic-confsal-2023",
-                "title": "CCNL OOSS — Organizzazioni Sindacali (UNSIC / CONFSAL) 2023",
-                "kind": "tabella_retributiva",
-                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf"
+                "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+                "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "kind": "associazione",
+                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
               },
-              "section": "Art. straordinario — notturno festivo 50%"
+              "page": "54",
+              "section": "Art. 18 - Maggiorazioni",
+              "quote": "1. 15% per le prestazioni di lavoro dalla 41° alla 48° ora settimanale o supplementare; 2. 20% per le prestazioni di lavoro eccedenti eccezionalmente la 48° ora settimanale; 3. 25% per le ore straordinarie prestate eccezionalmente tra le 22.00 e le 06.00; [...] 7.40% per le ore straordinarie prestate eccezionalmente nei giorni festivi ed orario notturno."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T20:00:00Z",
+              "effective_from": "2023-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+            "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+            "kind": "associazione",
+            "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+            "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+          },
+          "page": "54",
+          "section": "Art. 18, Maggiorazioni",
+          "quote": "Le maggiorazioni da calcolarsi sulla paga base nazionale"
+        },
+        "transformation": "The supplements are measured on minimo_tabellare over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario, dalle 22.00 alle 06.00",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+                "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "kind": "associazione",
+                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+              },
+              "page": "54",
+              "section": "Art. 18, Maggiorazioni, punto 4",
+              "quote": "4. 15% per le ore prestate in via ordinaria o per turnazione tra le 22.00 e le 06.00;"
+            },
+            "transformation": "Lavoro notturno ordinario, dalle 22.00 alle 06.00",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_1",
+          "description": "Ore notturne in turnazione, dalle 22.00 alle 06.00; alternativa, non cumulabile con la banda night per le stesse ore",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+                "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "kind": "associazione",
+                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+              },
+              "page": "54",
+              "section": "Art. 18, Maggiorazioni, punto 4",
+              "quote": "4. 15% per le ore prestate in via ordinaria o per turnazione tra le 22.00 e le 06.00;"
+            },
+            "transformation": "Ore notturne in turnazione, dalle 22.00 alle 06.00; alternativa, non cumulabile con la banda night per le stesse ore",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Ore ordinarie lavorate eccezionalmente nei giorni festivi",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+                "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "kind": "associazione",
+                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+              },
+              "page": "54",
+              "section": "Art. 18, Maggiorazioni, punto 5",
+              "quote": "5. 25% per le ore prestate in via ordinaria eccezionalmente nei giorni festivi;"
+            },
+            "transformation": "Ore ordinarie lavorate eccezionalmente nei giorni festivi",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_3",
+          "description": "Ore ordinarie eccezionalmente festive e notturne; aliquota autonoma",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+                "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "kind": "associazione",
+                "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+                "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+              },
+              "page": "55",
+              "section": "Art. 18, Maggiorazioni, punto 6",
+              "quote": "6. 30% per le ore prestate in via ordinaria eccezionalmente nei giorni festivi ed in orario notturno."
+            },
+            "transformation": "Ore ordinarie eccezionalmente festive e notturne; aliquota autonoma",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements"
             }
           }
         }
@@ -1886,6 +2102,65 @@
           "section": "L. 260/1949, art. 5"
         },
         "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only (documents read: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762 sha256 1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3; https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf sha256 25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3)."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+              "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+              "kind": "associazione",
+              "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+              "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+            },
+            "page": "54",
+            "section": "Art. 18, Maggiorazioni, punto 4",
+            "quote": "4. 15% per le ore prestate in via ordinaria o per turnazione tra le 22.00 e le 06.00;"
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-29T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-29T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements"
+          }
+        }
+      },
+      "travel_allowance": {
+        "kind": "employer_discretion",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-unsic-it-wp-content-uploads-2023-02-ccnl-ooss-pdf",
+              "title": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+              "kind": "associazione",
+              "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
+              "sha256": "25f8b7efbb81b8eb2dc36c8bbb0157a7125fbcaa0e30c9da0f19e453dcbe9db3"
+            },
+            "page": "75",
+            "section": "Art. 35 - Trasferta",
+            "quote": "Se invece la trasferta viene effettuata fuori Comune rispetto alla sede dove egli svolge abitualmente la sua attività lavorativa, al dipendente potrà essere riconosciuta, in aggiunta alla normale retribuzione, una indennità di trasferta fino a 45,00 euro al giorno."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-29T20:00:00Z",
+            "effective_from": "2023-01-01",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-29T20:00:00Z",
+            "review_id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements"
+          }
+        }
       }
     }
   }

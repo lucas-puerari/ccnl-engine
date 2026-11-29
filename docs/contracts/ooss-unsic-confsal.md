@@ -37,10 +37,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -48,7 +48,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 19 verified / 14 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 24 verified / 13 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -57,7 +57,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-01-19 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-11-29 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Scatti di anzianità (PDF p. 34): Ai lavoratori dipendenti sono riconosciuti aumenti periodici di anzianità (“scatti di anzianità”) con periodicità triennale, nella misura dell’ 1% del minimo retributivo mensile previsto per il livello di inquadramento applicato.<br>The apprentice_seniority limitation is replaced by the rule the text gives. |
+| 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[3:night_holiday], none.shift_work.<br>Left out: travel: kind bands applied by hand; none.sunday: skipped.<br>Art. 35 (PDF p. 75, OCR checked on the page): the trasferta allowance outside the comune is granted at the employer's discretion up to 45.00 a day: capability basis employer_discretion. Art. 18 (p. 54): overtime 15% from the 41st to the 48th hour, 20% past the 48th, 25% at night, 40% on a holiday night; no rate for daytime holiday overtime. |
 
 ## Salary table
 
@@ -117,13 +118,6 @@ under-level: `1`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "ooss-unsic-confsal/level_5_apprentice_one_level_below · base_salary · impact unknown · open"
-    SIMPLIFICATION: dest level 5 apprenticeship: lb=2 is structurally impossible (only 1 level below exists). Modelled as lb=1 for full 36mo duration per Art. 15 cap ('non piu di due livelli').
-
-    **Applies when:** `base_salary` applies; contract type in apprentice; level in 5.
-
-    **Remediation:** Confirm the level 5 apprenticeship classification against Art. 15.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -306,6 +300,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Headcount: 6,968 workers, 830 employers (ADAPT 18 Rapporto CNEL).
     
     SALARY 2026-2028: art. 58 c. V of the testo definitivo of 26 March 2026 (CNEL V925, PDF p. 34) sets the monthly pay from 1 January 2026, 2027 and 2028; the 2026 values of the proxy are confirmed and 2027-2028 added.
+    
+    APPRENTICE OF LEVEL 5: art. 15 c. 5 lett. b allows 'fino a due livelli inferiori' (PDF p. 34): below level 5 there is only level 6, so the apprentice is one level below for the whole 36 months; checked on 2026-11-29.
     
     APPRENTICE SENIORITY (PDF p. 34; Appendice n. 1, pp. 41 and 46): the apprenticeship is a subordinate contract without a term and the increments are due to every employee, 1% of the minimum of the level applied for each three years; the CCNL sets no apprentice amount of its own, so the apprentice accrues those of the level applied.
     
