@@ -105,6 +105,19 @@
           },
           "remediation": "Source the apprentice rates of agricoltura (an INPS circular or an association table of 2026), mark the apprentice block of contribution/2026/agricoltura.json derived, then remove this note."
         }
+      },
+      {
+        "kind": "simplification",
+        "text": "ONCOLOGICAL AND CHRONIC DEGENERATIVE ILLNESS (art. 26, PDF p. 28): 'i primi sei mesi di conservazione del posto saranno retribuiti al cinquanta per cento' after the twelve paid months, and on request the unpaid conservation rises to 18 months by a resolution of the company's bodies. The engine pays nothing past the 365 days of an illness.",
+        "capability": "sickness",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "oncological_half_pay",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "remediation": "Pay at 50% the first six months past the comporto of a serious illness (SicknessEpisode.serious_illness)."
+        }
       }
     ]
   },
@@ -2224,7 +2237,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "8c80bd077e91d18786c794de64203a62c60ef88b27d18029f3c498d7a3cef9dd",
+    "source_hash": "6c13b791d250d1debcfdae20c8e013c869514f3429a1ce449cf40244c4667714",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2581,24 +2594,47 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-allevatori-enti-zootecnici-2023",
-            "title": "CCNL Dipendenti Organizzazioni degli Allevatori, Consorzi ed Enti Zootecnici (AIA) 2023",
-            "kind": "tabella_retributiva",
-            "url": "https://www.confederdia.it/2023/11/30/ipotesi-di-accordo-rinnovo-ccnl-dipendenti-dalle-organizzazioni-degli-allevatori-consorzi-ed-enti-zootecnici/"
+            "document_id": "cnel-170287",
+            "title": "CCNL Organizzazioni allevatori (AIA) 22/11/2021, CNEL 170287",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/170287",
+            "sha256": "a24218d7d2e52d11c3cda12a68c04ae3879316d915581c7e33be1dff707a68d4"
           },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
+          "page": "28",
+          "section": "Art. 26 - Malattia e infortunio",
+          "quote": "Nel caso di interruzione di servizio dovuta a malattia o ad infortunio il dipendente avrà diritto al seguente trattamento: sei mesi di retribuzione intera e sei mesi di mezza retribuzione. Ai fini del trattamento economico previsto dal comma precedente, le interruzioni per malattia o per infortunio si sommano quando intervengono nell’arco di tempo di dodici mesi, restando pertanto inteso che le assenze, per malattie o per infortunio, verificatesi in un periodo di tempo anteriore ai 12 mesi considerati, si prescrivono."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-11-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T17:00:00Z",
+          "effective_from": "2021-11-22",
+          "verification_status": "unverified"
+        },
+        "transformation": "Six months (183 days) at 100% and six (182) at 50%, summed over the 12 months before the day; one illness and its relapses end at 365 days (a rolling window alone never ends a long illness). After them the job is kept 12 more months without pay (18 for an occupational injury or illness): no amount. Apprentices (art. 9, p. 14): the same treatment as the impiegati, net of the INPS payments, as the engine integrates."
+      },
+      "cumulation": {
+        "window_years": 1,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 183,
+            "comporto_days": 365,
+            "single_comporto_days": 365,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 366,
+                "integration_rate": "0.50"
+              }
+            ]
+          }
+        ]
       }
     },
     "sunday_holidays": {

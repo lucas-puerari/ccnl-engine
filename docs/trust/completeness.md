@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 51/136 CCNLs**; complete except declared residuals: 20. Bundle: 116 weak rules, 193 open limitations (193 with a monetary impact), 63 declared residuals.
+**Complete: 51/136 CCNLs**; complete except declared residuals: 20. Bundle: 116 weak rules, 194 open limitations (194 with a monetary impact), 63 declared residuals.
 
 ## Declared window
 
@@ -167,7 +167,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [ooss-unsic-confsal](../contracts/ooss-unsic-confsal.md) | `organizzazioni-associative` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 6 non-native capabilities |
 | [operai-agricoli-florovivaisti](../contracts/operai-agricoli-florovivaisti.md) | `agricoltura` | exploratory | — | 5 rows | tables from 2027-01-01; 5 open requirements; 2 monetary limitations; 3 outside_input limitations; 2 non-native capabilities; 1 declared residual |
 | [orafi-argentieri-industria-federorafi](../contracts/orafi-argentieri-industria-federorafi.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [organizzazioni-allevatori-aia](../contracts/organizzazioni-allevatori-aia.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 1 non-native capability |
+| [organizzazioni-allevatori-aia](../contracts/organizzazioni-allevatori-aia.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 2 non-native capabilities |
 | [ortofrutticoli-agrumari](../contracts/ortofrutticoli-agrumari.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [panificazione-artigianato-confartigianato](../contracts/panificazione-artigianato-confartigianato.md) | `alimentare` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability; 2 declared residuals |
 | [panificazione-assipan](../contracts/panificazione-assipan.md) | `alimentare` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
