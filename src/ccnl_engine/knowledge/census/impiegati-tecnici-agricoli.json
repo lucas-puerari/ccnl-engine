@@ -3,22 +3,6 @@
   "ccnl_id": "impiegati-tecnici-agricoli",
   "requirements": [
     {
-      "id": "fia_sanitario_missing",
-      "institute": "bilateral_funds",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = owed",
-      "rule": "FIA SANITARIO (art. 42): the fund is modelled (health fund fia_sanitario: employer 520.00, worker 100.00 a year from 2025, a twelfth a month). Not modelled: the worker's written waiver ('salvo rinuncia scritta'), which has no input, and the two half-yearly instalments (10 January, 30 June), charged here as twelfths.",
-      "calculation": "ccnl/impiegati-tecnici-agricoli:coverage.notes",
-      "state": "absent",
-      "remediation": "Add an input for the written waiver of the FIA (an opt-out of a health fund), then resolve this limitation.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "impiegati-tecnici-agricoli/fia_sanitario_missing"
-        ]
-      }
-    },
-    {
       "id": "rule_accrual_rule",
       "institute": "base_salary",
       "variant": "all",

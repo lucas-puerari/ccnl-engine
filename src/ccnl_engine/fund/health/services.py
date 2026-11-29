@@ -40,7 +40,6 @@ from ccnl_engine.pay_item.services import _make_entry
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.fund.health.models import ContractualFund, FundAmount
     from ccnl_engine.period.context.services import RunContext
 
@@ -52,7 +51,6 @@ CAPABILITY = "contractual_funds"
 FACT = "contractual_funds"
 _ZERO = Decimal(0)
 _MONTHS = Decimal(12)
-_ONE = Decimal(1)
 _EXTRA_KINDS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
 
 
@@ -183,21 +181,10 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
     if excluded(fund, ctx):
         return False
     extra = ctx.run_kind in _EXTRA_KINDS
-    if fund.charged_in_month is not None:
-        return not extra and _charged_now(ctx, fund.charged_in_month)
+    charged = fund.charged_on(ctx.contract.tctx.competence)
+    if charged is not None:
+        return not extra and charged
     return not extra or fund.extra_months or fund.alternative_extra_months
-
-
-def _charged_now(ctx: RunContext, month: TimeSeries) -> bool:
-    """Whether the run falls in the month a yearly amount is charged.
-
-    Returns:
-        True when the competence month is the month of its year; false
-        before the first year the series names.
-    """
-    day = ctx.contract.tctx.competence
-    period = month.period_at(day)
-    return period is not None and period.value == day.month
 
 
 def _monthly(
@@ -206,7 +193,7 @@ def _monthly(
     amount: FundAmount | None,
     *,
     scaled: bool = False,
-    whole_year: bool = False,
+    parts: Decimal = _MONTHS,
 ) -> Decimal:
     """Return ``amount`` on the minimo of the run.
 
@@ -228,7 +215,7 @@ def _monthly(
     full = ctx.contract.level.base_salary.value_at(day)
     fixed = _ZERO if amount.monthly is None else amount.monthly.value_at(day)
     if amount.annual is not None:
-        fixed += amount.annual.value_at(day) / (_ONE if whole_year else _MONTHS)
+        fixed += amount.annual.value_at(day) / parts
     rate = _ZERO if amount.rate is None else amount.rate.value_at(day)
     if scaled:
         fixed = fixed * paid / full
@@ -242,12 +229,12 @@ def _extra(ctx: RunContext) -> bool:
 def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     if _extra(ctx) and not fund.extra_months:
         return ExtraMonthSettlement()
-    whole = fund.charged_in_month is not None
+    parts = fund.yearly_parts
     reduced = _reduced(ctx, fund)
     employer_share = fund.reduced_employer if reduced else None
     employee_share = fund.reduced_employee if reduced else None
-    employer = _monthly(ctx, fund, employer_share or fund.employer, whole_year=whole)
-    employee = _monthly(ctx, fund, employee_share or fund.employee, whole_year=whole)
+    employer = _monthly(ctx, fund, employer_share or fund.employer, parts=parts)
+    employee = _monthly(ctx, fund, employee_share or fund.employee, parts=parts)
     solidarity = money(employer * fund.solidarity_rate)
     if fund.welfare:
         return _welfare(ctx, fund, employer)

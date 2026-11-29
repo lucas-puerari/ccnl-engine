@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 46/136 CCNLs**; complete except declared residuals: 14. Bundle: 153 weak rules, 213 open limitations (213 with a monetary impact), 46 declared residuals.
+**Complete: 46/136 CCNLs**; complete except declared residuals: 14. Bundle: 153 weak rules, 212 open limitations (212 with a monetary impact), 46 declared residuals.
 
 ## Declared window
 
@@ -139,7 +139,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [grafica-editoria-aieg](../contracts/grafica-editoria-aieg.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 3 rows | tables from 2026-02-01; 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 5 non-native capabilities; 1 declared residual |
 | [impianti-sportivi-sport](../contracts/impianti-sportivi-sport.md) | `sport` | exploratory | — | 0 rows | complete except 3 declared residuals |
-| [impiegati-tecnici-agricoli](../contracts/impiegati-tecnici-agricoli.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 1 weak rule; 1 monetary limitation; 1 declared residual |
+| [impiegati-tecnici-agricoli](../contracts/impiegati-tecnici-agricoli.md) | `agricoltura` | exploratory | — | 1 rows | 1 open requirement; 1 weak rule; 1 declared residual |
 | [industria-turistica-federturismo](../contracts/industria-turistica-federturismo.md) | `turismo` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability |
 | [informatica-pmi-unimatica](../contracts/informatica-pmi-unimatica.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [istituzioni-servizi-socio-assistenziali-anaste](../contracts/istituzioni-servizi-socio-assistenziali-anaste.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

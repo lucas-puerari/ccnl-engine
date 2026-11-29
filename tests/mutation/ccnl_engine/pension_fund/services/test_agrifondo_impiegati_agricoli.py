@@ -14,6 +14,11 @@ Level 6, January 2026, new hire: TFR base 1217.23.
 - Part time 19.5 of 39 hours: 10.00 x 19.5 / 39 = 5.00.
 - Tredicesima of December, twelve months accrued: 10.00 x 12 / 12 = 10.00.
 - C.A.C.: 0.86 employer and 0.86 worker on the month, none on the 13th.
+
+Art. 42, FIA: every quadro and impiegato is enrolled unless waiving in
+writing; 520 a year from the employer and 100 from the worker, paid in two
+equal instalments by 10 January and 30 June: 260 and 50 in January and
+June, nothing in the other months.
 """
 
 from __future__ import annotations
@@ -44,11 +49,13 @@ pytestmark = pytest.mark.legal_scenario
 
 _CCNL = "impiegati-tecnici-agricoli"
 _PARTIAL = f"{_CCNL}/contractual_fund_partial"
+_FIA = frozenset({"fia_sanitario"})
 
 
 def _employment(
     pension: PensionFundEnrolment | NoPensionFund,
     weekly: WeeklyHours | None = None,
+    funds: frozenset[str] | None = _FIA,
 ) -> Employment:
     return Employment(
         ccnl_id=_CCNL,
@@ -58,15 +65,20 @@ def _employment(
         weekly_hours=weekly,
         full_time_weekly_hours=None if weekly is None else WeeklyHours(Decimal(39)),
         contract_type=Permanent(),
+        fund_opt_ins=funds,
     )
 
 
 def _january(
     pension: PensionFundEnrolment | NoPensionFund,
     weekly: WeeklyHours | None = None,
+    funds: frozenset[str] | None = _FIA,
+    month: int = 1,
 ) -> PeriodResult:
     return regular_period(
-        employment=_employment(pension, weekly), current_year=employment_only()
+        employment=_employment(pension, weekly, funds),
+        current_year=employment_only(),
+        month=month,
     )
 
 
@@ -112,14 +124,44 @@ def test_part_time_in_proportion() -> None:
 
 
 def test_the_assistance_contribution_is_split_in_half() -> None:
-    """The C.A.C. 0.86 each side, with the FIA twelfths of 520 and 100 a year.
+    """The C.A.C. 0.86 each side, with the January FIA instalment.
 
-    Employer 0.86 + 520 / 12 = 0.86 + 43.33 = 44.19; worker 0.86 + 100 / 12 =
-    0.86 + 8.33 = 9.19.
+    Employer 0.86 + 520 / 2 = 260.86; worker 0.86 + 100 / 2 = 50.86.
     """
     result = _january(NoPensionFund())
-    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("44.19")
-    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("9.19")
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("260.86")
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("50.86")
+
+
+@pytest.mark.parametrize(
+    ("month", "employer", "worker"),
+    [
+        (2, "0.86", "0.86"),
+        (6, "260.86", "50.86"),
+    ],
+)
+def test_the_fia_is_charged_in_january_and_june(
+    month: int, employer: str, worker: str
+) -> None:
+    """February owes the C.A.C. only; June the second instalment."""
+    result = _january(NoPensionFund(), month=month)
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal(employer)
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal(worker)
+
+
+def test_a_written_waiver_leaves_the_fia() -> None:
+    """The worker who waived the FIA owes it nothing, nor does the employer."""
+    result = _january(NoPensionFund(), funds=frozenset())
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("0.86")
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("0.86")
+    assert not [b for b in result.assurance.blockers if "fund_opt_ins" in str(b)]
+
+
+def test_an_unstated_waiver_is_a_missing_fact() -> None:
+    """Not knowing whether the worker waived the FIA blocks the run."""
+    result = _january(NoPensionFund(), funds=None)
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("0.86")
+    assert [b for b in result.assurance.blockers if "fund_opt_ins" in str(b)]
 
 
 def test_the_tredicesima_owes_the_ten_euros_not_the_assistance() -> None:
