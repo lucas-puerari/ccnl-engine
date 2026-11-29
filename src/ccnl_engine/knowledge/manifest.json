@@ -269,7 +269,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autostrade-trafori",
       "ruleset_version": "2026.2",
-      "source_hash": "71d0b136c9ea5c0e8d8236f2fd808617c40085c5b97515c8a33be3a5826091aa",
+      "source_hash": "606ba085cf7591d53054083963c1b9388abf285090307c34ad25d3009d1c70f9",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autostrade-trafori.json.gz"
