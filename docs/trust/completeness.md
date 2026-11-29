@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 46/136 CCNLs**; complete except declared residuals: 15. Bundle: 141 weak rules, 208 open limitations (208 with a monetary impact), 53 declared residuals.
+**Complete: 47/136 CCNLs**; complete except declared residuals: 15. Bundle: 141 weak rules, 207 open limitations (207 with a monetary impact), 53 declared residuals.
 
 ## Declared window
 
@@ -159,7 +159,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [metalmeccanica-cooperative](../contracts/metalmeccanica-cooperative.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [metalmeccanico-artigianato](../contracts/metalmeccanico-artigianato.md) | `metalmeccanica` | exploratory | 2026-12-31 | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 7 non-native capabilities |
 | [metalmeccanico-confapi](../contracts/metalmeccanico-confapi.md) | `metalmeccanica` | reviewed | — | 11 rows | 11 open requirements; 11 outside_input limitations; 4 non-native capabilities |
-| [metalmeccanico-confimi-pmi](../contracts/metalmeccanico-confimi-pmi.md) | `metalmeccanica` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability |
+| [metalmeccanico-confimi-pmi](../contracts/metalmeccanico-confimi-pmi.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [metalmeccanico-federmeccanica](../contracts/metalmeccanico-federmeccanica.md) | `metalmeccanica` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [multiservizi-anip](../contracts/multiservizi-anip.md) | `pulizia-multiservizi` | exploratory | — | 7 rows | 7 open requirements; 4 monetary limitations; 3 outside_input limitations; 4 non-native capabilities; 3 declared residuals |
 | [noleggio-autobus-conducente-anav](../contracts/noleggio-autobus-conducente-anav.md) | `trasporti-logistica` | exploratory | — | 4 rows | 4 open requirements; 2 weak rules; 1 monetary limitation; 1 outside_input limitation; 5 non-native capabilities |

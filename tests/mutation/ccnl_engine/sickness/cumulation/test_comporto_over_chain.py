@@ -15,9 +15,9 @@ import pytest
 
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
+from ccnl_engine.sickness.integration.band.models import SicknessDayBand
 from ccnl_engine.sickness.integration.models import (
     SicknessCumulation,
-    SicknessDayBand,
     SicknessRules,
     SicknessSeniorityBand,
 )

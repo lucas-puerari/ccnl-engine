@@ -122,17 +122,9 @@
         "text": "SICKNESS (Art. 48, CCNL 2021, PDF pp. 174-175, https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf, sha256 53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d; comporto as renewed by the ipotesi 6 agosto 2026, PDF pp. 17-18, https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf, sha256 535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6): 'comporto breve, di: a) 183 giorni di calendario per anzianità di servizio fino a 3 anni compiuti; b) 274 giorni [...] oltre i 3 anni e fino ai 6 anni compiuti; c) 365 giorni [...] oltre i 6 anni. [...] riferiti alle assenze complessivamente verificatesi nei tre anni precedenti ogni ultimo episodio morboso'; 'alla intera retribuzione globale per i primi 122 giorni di calendario e all'80% della retribuzione globale per i giorni residui' (153 from three to six years, 214 over six); 'Il suddetto trattamento economico ricomincia ex novo in caso di malattia [...] intervenuto dopo un periodo di 61 giorni di calendario dalla ripresa del servizio'; hospital stays over 10 days paid in full up to 61 days; the first three days of the fourth short absence (at most 5 days) of the calendar year at 66%, of the fifth and later at 50%. Modelled as sickness_rules.cumulation, the same model as Federmeccanica."
       },
       {
-        "kind": "simplification",
-        "text": "COMPORTO PROLUNGATO (art. 48): 274/411/548 days by seniority after one long continuous illness, two illnesses of 91 days or more, or an illness of 91 days or more running at the end of the comporto breve; the engine ends the comporto at the breve limit.",
+        "kind": "info",
         "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "comporto_prolungato",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the comporto prolungato of art. 48 and its three triggers."
-        }
+        "text": "COMPORTO PROLUNGATO (art. 48, CCNL 2021 PDF pp. 172-173, https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf, sha256 53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d; thresholds restated by the ipotesi 6 agosto 2026, PDF pp. 17-18): 'Il lavoratore ha diritto ad un periodo di conservazione del posto, definito comporto prolungato, nei seguenti casi: - evento morboso continuativo con assenza ininterrotta o interrotta da un'unica ripresa del lavoro per un periodo non superiore a 61 giorni di calendario; - quando si siano verificate almeno due malattie comportanti, ciascuna, una assenza continuativa pari o superiore a 91 giorni di calendario; - quando alla scadenza del periodo di comporto breve sia in corso una malattia con prognosi pari o superiore a 91 giorni di calendario.' 274/411/548 days by seniority, over the absences of the three years before the last episode (sickness_rules.cumulation.prolonged). The prognosis of the running illness is read as the days of its episode; the reduced pay (80%) runs to the end of the comporto reached."
       }
     ]
   },
@@ -303,6 +295,31 @@
         "independence": "same_process",
         "checked": [
           "levels.base_salary"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-metalmeccanico-confimi-pmi-comporto-prolungato",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 48 of the CCNL 2021 (PDF pp. 172-175) and of the ipotesi 6 agosto 2026 (pp. 16-19).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          {
+            "url": "https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf",
+            "sha256": "535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6"
+          }
+        ],
+        "findings": [
+          "Art. 48: the comporto prolungato (274/411/548 days) for one continuous illness with at most one return of 61 days, two illnesses of 91 days or more, or a running illness of 91 days or more; modelled as cumulation.prolonged."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
         ]
       }
     ]
@@ -2306,7 +2323,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "3925fa0fdcbf17603f66f4db15f06490e7e4f434384d6a995037c0d631d3500c",
+    "source_hash": "de96adcbe7ab0d1945209baa84c6ce318d246ac0c6f2e4135b499f256ba27140",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3126,6 +3143,24 @@
         "hospital_stay": {
           "more_than_days": 10,
           "max_full_days": 61
+        },
+        "prolonged": {
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 274
+            },
+            {
+              "seniority_months_from": 36,
+              "comporto_days": 411
+            },
+            {
+              "seniority_months_from": 72,
+              "comporto_days": 548
+            }
+          ],
+          "long_illness_days": 91,
+          "single_return_days": 61
         }
       }
     },
