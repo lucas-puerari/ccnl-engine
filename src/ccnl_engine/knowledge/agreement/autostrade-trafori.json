@@ -75,20 +75,12 @@
       },
       {
         "kind": "info",
-        "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 21 cc. 5, 8 (accordo 26 giugno 2026, scanned), PDF p. 17-18, https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf, sha256 17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7): 'per anzianità di servizio fino a 10 anni: conservazione del posto per 365 giorni e corresponsione dell'intera retribuzione per 183 giorni e del 75% di essa per altri 182 giorni; per anzianità di servizio oltre 10 anni: conservazione del posto per 426 giorni e corresponsione dell'intera retribuzione per 213 giorni e del 75% di essa per altri 213 giorni. [...] si terrà conto delle assenze complessivamente verificatesi nei 547 giorni continuativi precedenti ogni ultimo episodio morboso.' Modelled as sickness_rules.comporto_windows (365 or 426 days within the 547 days before the day)."
+        "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 21 cc. 5, 8 (accordo 26 giugno 2026, scanned), PDF p. 17-18, https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf, sha256 17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7): 'per anzianità di servizio fino a 10 anni: conservazione del posto per 365 giorni e corresponsione dell'intera retribuzione per 183 giorni e del 75% di essa per altri 182 giorni; per anzianità di servizio oltre 10 anni: conservazione del posto per 426 giorni e corresponsione dell'intera retribuzione per 213 giorni e del 75% di essa per altri 213 giorni. [...] si terrà conto delle assenze complessivamente verificatesi nei 547 giorni continuativi precedenti ogni ultimo episodio morboso.' Modelled as sickness_rules.cumulation (365 or 426 days, with the pay bands, within the 547 days before the day)."
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS PAY BANDS (art. 21 c. 5): 100% for 183 days and 75% for 182 more (213 + 213 above 10 years), over the same 547 days; the file pays 100% for 180 days of an episode, so the 75% band is not paid.",
+        "kind": "info",
         "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "sickness_pay_bands",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the 100%/75% bands of art. 21 by seniority over the 547 days before the last episode."
-        }
+        "text": "SICKNESS PAY BANDS (art. 21 c. 5): 100% for 183 days and 75% for 182 more (213 and 213 above 10 years of seniority), counted with the comporto over the 547 days before each last illness (sickness_rules.cumulation, bands with window_days 547)."
       }
     ]
   },
@@ -5487,7 +5479,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "6e5ce2322ac3f84efd625bcb4ed52b8d4c5bac3f75e6784c3e10419ef7b918a8",
+    "source_hash": "c48877ce869056798392f36de20fc22022be8e79f56a6f5e757416a3c4d9342c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5693,7 +5685,6 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
@@ -5712,20 +5703,24 @@
           "effective_from": "2023-07-18"
         }
       },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 18,
-          "window_days": 547,
-          "comporto_days": 365
-        },
-        {
-          "seniority_months_from": 120,
-          "window_months": 18,
-          "window_days": 547,
-          "comporto_days": 426
-        }
-      ]
+      "cumulation": {
+        "window_years": 2,
+        "reduced_integration_rate": "0.75",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 183,
+            "comporto_days": 365,
+            "window_days": 547
+          },
+          {
+            "seniority_months_from": 120,
+            "full_pay_days": 213,
+            "comporto_days": 426,
+            "window_days": 547
+          }
+        ]
+      }
     },
     "sunday_holidays": {
       "holidays": [
@@ -5925,6 +5920,27 @@
         "independence": "separate_model",
         "checked": [
           "levels.fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-autostrade-trafori-sickness-bands",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 21 cc. 5 and 8 of the accordo of 26 June 2026 (PDF pp. 17-18, scan), as quoted in the sickness note.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+            "sha256": "17fb36b98ed7359b9b46111225a4cc30936fb97e8e62e6cbffbad71341bdddd7"
+          }
+        ],
+        "findings": [
+          "Art. 21 c. 5: 100% for 183 (213) days and 75% for 182 (213) more within the comporto of 365 (426) days over 547 days: modelled as a cumulation with window_days, replacing the 180-day full pay."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
         ]
       }
     ]

@@ -372,9 +372,6 @@
     "agreement/autoferrotranvieri-internavigatori.json": [
       "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
     ],
-    "agreement/autostrade-trafori.json": [
-      "autostrade-trafori/sickness_pay_bands"
-    ],
     "agreement/aziende-termali-federterme.json": [
       "aziende-termali-federterme/ebiterme_fontur_funds",
       "aziende-termali-federterme/terziario_inps_rates_unverified"

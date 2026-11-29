@@ -71,6 +71,9 @@ class SicknessSeniorityBand(BaseModel):
             counts each band over its own (Logistica Confetra art. 63 c. 8:
             24 months up to 5 years of seniority, 30 above); ``None`` takes
             :attr:`SicknessCumulation.window_years`.
+        window_days: Days of the window of the band, counted back from the
+            day, that day included, in place of months (Autostrade art. 21
+            c. 8: "nei 547 giorni continuativi precedenti").
         steps: Rates of the days of the count past the full-pay days, by
             day of the count (PA comparti: 90% for the next 3 months, 50%
             for the next 6); a day in no step takes
@@ -93,6 +96,7 @@ class SicknessSeniorityBand(BaseModel):
     serious_full_pay_days: int | None = Field(default=None, ge=1)
     single_comporto_days: int | None = Field(default=None, ge=1)
     window_months: int | None = Field(default=None, ge=1)
+    window_days: int | None = Field(default=None, ge=1)
     steps: tuple[SicknessDayBand, ...] = ()
 
     @model_validator(mode="after")

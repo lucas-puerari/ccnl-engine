@@ -208,6 +208,8 @@ class CumulativeTreatment:
         """
         if self.cumulation.comporto_over_chain:
             return self.chain[1]
+        if (days := self.band.window_days) is not None:
+            return day - timedelta(days=days - 1)
         months = self.band.window_months
         if months is None:
             return window_start(day, self.cumulation.window_years)
