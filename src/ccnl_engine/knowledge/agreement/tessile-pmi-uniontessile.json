@@ -314,6 +314,27 @@
         "checked": [
           "work_rules.sunday_holidays"
         ]
+      },
+      {
+        "id": "2026-11-29-ai-tessile-pmi-ratei",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The tredicesima articles of operai, intermedi, impiegati and quadri (PDF pp. 117, 122-123, 127) of the testo coordinato of 7 October 2013, OCR; renewals 2020 and 2025 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2013//18777.pdf",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          }
+        ],
+        "findings": [
+          "Operai art. 13, intermedi art. 4, impiegati art. 5: a fraction of at least two weeks counts whole; recorded as accrual_rule."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule"
+        ]
       }
     ]
   },
@@ -574,6 +595,37 @@
         }
       },
       "bargaining_year_before": false
+    },
+    "accrual_rule": {
+      "min_days": 14,
+      "comparison": "at_least",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-18777-tessile-pmi-2013",
+            "title": "CCNL tessile abbigliamento PMI Uniontessile Confapi, testo coordinato 7 ottobre 2013 (CNEL accordo 101877, scansione)",
+            "kind": "associazione",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2013//18777.pdf",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          },
+          "page": "117",
+          "section": "Parte operai art. 13 (tredicesima); parte intermedi art. 4 (pp. 122-123); parte impiegati e quadri art. 5 (p. 127)",
+          "quote": "saranno corrisposti tanti dodicesimi della tredicesima mensilità per quanti sono i mesi di anzianità di servizio nell'azienda. La frazione di mese non inferiore a due settimane verrà considerata come mese intero."
+        },
+        "transformation": "A fraction of a month of at least two weeks (14 days) counts as a whole month, for operai, intermedi, impiegati and quadri alike.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2013-10-07",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-tessile-pmi-ratei"
+        },
+        "note": "Text read by OCR. The renewals of 24 January 2020 and 18 February 2025 do not amend these articles."
+      }
     }
   },
   "apprenticeship": [],
@@ -6166,7 +6218,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "fabfdd56f56413dfb43eff22b8d86dbf89da338353d09f740207951798cbfb09"
+    "source_hash": "97f6453b1a96348e9fc47cb00571e354e51695f19388313ad804551974ae04f5"
   },
   "work_rules": {
     "sunday_holidays": {
