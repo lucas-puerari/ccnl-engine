@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.validators import require_decimal, require_instance
+from ccnl_engine.validators import require_bool, require_decimal, require_instance
 from ccnl_engine.variable_pay.inputs import check_amount
 
 if TYPE_CHECKING:
@@ -45,6 +45,12 @@ class ArrearsEvent:
             TUIR not used in the years the arrears refer to, which reduce
             the separate tax (art. 21 c. 4 TUIR), from the worker's
             declaration of those used.  ``None`` reduces nothing.
+        on_termination: Whether the sum is paid once because of the end of
+            the employment (art. 17 c. 1 lett. a TUIR: Federturismo
+            Allegato 9, the ratei of the premio di anzianità): taxed
+            separately at :attr:`separate_tax_rate`, the rate of the TFR
+            (art. 19 c. 2), whatever year it refers to, and in the INPS and
+            TFR bases.
     """
 
     event_date: date
@@ -52,6 +58,7 @@ class ArrearsEvent:
     separate_tax_rate: Decimal | None = None
     reference_period: PeriodId | None = None
     unused_deductions: Decimal | None = None
+    on_termination: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         check_amount(self.event_date, self.amount, "ArrearsEvent", "arrears")
@@ -76,4 +83,7 @@ class ArrearsEvent:
             "ArrearsEvent.reference_period",
             feature="arrears",
             optional=True,
+        )
+        require_bool(
+            self.on_termination, "ArrearsEvent.on_termination", feature="arrears"
         )

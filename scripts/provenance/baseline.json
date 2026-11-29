@@ -516,9 +516,6 @@
       "igiene-ambientale-utilitalia/contractual_fund_partial",
       "igiene-ambientale-utilitalia/industria_rates_proxy"
     ],
-    "agreement/industria-turistica-federturismo.json": [
-      "industria-turistica-federturismo/federturismo_legacy_awards"
-    ],
     "agreement/lapidei-industria.json": [
       "lapidei-industria/apprenticeship_passthrough",
       "lapidei-industria/daily_divisor_25",

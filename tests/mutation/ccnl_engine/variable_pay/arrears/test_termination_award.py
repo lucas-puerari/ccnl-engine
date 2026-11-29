@@ -1,0 +1,94 @@
+"""A sum paid once because of the termination (art. 17 c. 1 lett. a TUIR).
+
+Federturismo Allegato 9: the ratei of the premio di anzianità on a
+termination.  Stated as ArrearsEvent with ``on_termination``: taxed
+separately at the caller's rate of the TFR (art. 19 c. 2), whatever year
+it refers to, and in the INPS and TFR bases (maintainer's decision of
+2026-11-29).  2000.00 at 23%: a separate tax of 460.00.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.event.facade import ArrearsEvent
+from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from tests.mutation.ccnl_engine.period.services.test_variable_events_financial import (
+    _MONTH,
+    _YEAR,
+    _base,
+    _req,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
+
+
+def _award(rate: Decimal | None) -> ArrearsEvent:
+    return ArrearsEvent(
+        event_date=date(_YEAR, _MONTH, 28),
+        amount=Decimal("2000.00"),
+        separate_tax_rate=rate,
+        on_termination=True,
+    )
+
+
+def _run(*events: object) -> PeriodResult:
+    request = _req(*events) if events else _base()
+    return calculate_period(
+        request, repo=bundled_repository(), resolver=bundled_policies()
+    )
+
+
+def _account(result: PeriodResult, account: AccountKind) -> Decimal:
+    return sum(
+        (e.amount for e in result.ledger_entries if e.account == account),
+        Decimal(0),
+    )
+
+
+def test_the_award_is_taxed_apart_and_enters_inps_and_tfr() -> None:
+    """460.00 of separate tax; the INPS and TFR bases grow by 2000.00 (TFR 138.15)."""
+    base, award = _run(), _run(_award(Decimal("0.23")))
+    (decision,) = (d for d in award.decisions if d.reason_code == "termination_award")
+    assert decision.reason_code == "termination_award"
+    assert decision.amount == Decimal("460.00")
+    assert _account(award, AccountKind.SEPARATE_TAX) == Decimal("460.00")
+    assert _account(award, AccountKind.EMPLOYEE_CONTRIBUTIONS) > _account(
+        base, AccountKind.EMPLOYEE_CONTRIBUTIONS
+    )
+    tfr = _account(award, AccountKind.TFR_ACCRUAL) - _account(
+        base, AccountKind.TFR_ACCRUAL
+    )
+    # 2000 / 13.5 less the 0.50% FPLD contribution on the same base: 138.15.
+    expected = Decimal(2000) / Decimal("13.5") - Decimal(2000) * Decimal("0.005")
+    assert abs(tfr - expected) <= Decimal("0.01")
+
+
+def test_without_the_rate_the_award_is_incomplete() -> None:
+    """No rate: no separate tax, an incomplete decision and issue."""
+    award = _run(_award(None))
+    (decision,) = (d for d in award.decisions if d.reason_code == "termination_award")
+    assert decision.amount is None
+    assert "termination_award_rate_unknown" in {i.code for i in award.issues}
+    assert _account(award, AccountKind.SEPARATE_TAX) == 0
+
+
+def test_on_termination_is_a_bool() -> None:
+    """A non-bool flag is refused."""
+    with pytest.raises(InvalidInputError, match="on_termination"):
+        ArrearsEvent(
+            event_date=date(_YEAR, _MONTH, 28),
+            amount=Decimal(1),
+            on_termination="yes",  # type: ignore[arg-type]
+        )
