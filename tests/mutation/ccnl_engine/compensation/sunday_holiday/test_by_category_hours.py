@@ -18,9 +18,10 @@ from decimal import ROUND_HALF_UP, Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
+from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.sunday_holiday.rules import hours_divisor
+from ccnl_engine.compensation.sunday_holiday.rules import clause_of, hours_divisor
 from ccnl_engine.compensation.sunday_holiday.services import CAPABILITY
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -35,6 +36,7 @@ from ccnl_engine.regime.models import EmploymentSector
 from ccnl_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.results import PeriodResult
 
 _CENT = Decimal("0.01")
@@ -110,3 +112,56 @@ def test_the_hours_divisor_of_fixed_hours_and_of_no_hours() -> None:
     assert hours_divisor(ctx(date(2026, 3, 1)), eight) == Decimal(173) / 8  # type: ignore[arg-type]
     assert hours_divisor(ctx(date(2026, 3, 1)), clause) is None  # type: ignore[arg-type]
     assert hours_divisor(ctx(date(2000, 1, 1)), eight) is None  # type: ignore[arg-type]
+
+
+def _ctx(
+    ccnl: CCNL,
+    day: date,
+    *,
+    category: WorkerCategory | None = None,
+    level_divisor: object = None,
+) -> object:
+    level = ccnl.levels[0].model_copy(update={"hourly_divisor": level_divisor})
+    contract = SimpleNamespace(
+        ccnl=ccnl, level=level, tctx=SimpleNamespace(competence=day)
+    )
+    return SimpleNamespace(contract=contract, worker_category=category)
+
+
+def test_the_week_hours_follow_the_stated_week_and_the_level_divisor() -> None:
+    """A 39-hour week: 173 / (39 / 6); a level divisor of 169: 169 / (40 / 6)."""
+    ccnl = load_ccnl(_CCNL)
+    clause = ccnl.work_rules.sunday_holidays.by_category[WorkerCategory.OPERAIO]  # type: ignore[union-attr]
+    rules = ccnl.work_rules
+    assert rules is not None
+    supplements = rules.time_supplements.model_copy(  # type: ignore[union-attr]
+        update={"hourly_divisor_weekly_hours": Decimal(39)}
+    )
+    stated = ccnl.model_copy(
+        update={
+            "work_rules": rules.model_copy(update={"time_supplements": supplements})
+        }
+    )
+    day = date(2026, 3, 1)
+    assert hours_divisor(_ctx(stated, day), clause) == Decimal(173) / (Decimal(39) / 6)  # type: ignore[arg-type]
+    series = TimeSeries.model_validate({
+        "periods": [{"valid_from": "2020-01-01", "valid_until": None, "value": "169"}]
+    })
+    with_level = hours_divisor(_ctx(ccnl, day, level_divisor=series), clause)  # type: ignore[arg-type]
+    assert with_level == Decimal(169) / (Decimal(40) / 6)
+    both = clause.model_copy(update={"hours": Decimal(8)})
+    assert hours_divisor(_ctx(ccnl, day), both) == Decimal(173) / 8  # type: ignore[arg-type]
+
+
+def test_the_clause_of_a_category() -> None:
+    """Listed, unlisted, unknown category; and a CCNL without categories."""
+    ccnl = load_ccnl(_CCNL)
+    base = ccnl.work_rules.sunday_holidays  # type: ignore[union-attr]
+    assert base is not None
+    day = date(2026, 3, 1)
+    operaio = clause_of(_ctx(ccnl, day, category=WorkerCategory.OPERAIO))  # type: ignore[arg-type]
+    assert operaio is base.by_category[WorkerCategory.OPERAIO]
+    assert clause_of(_ctx(ccnl, day, category=WorkerCategory.QUADRO)) is base  # type: ignore[arg-type]
+    assert clause_of(_ctx(ccnl, day)) is None  # type: ignore[arg-type]
+    plain = load_ccnl("lapidei-industria")
+    assert clause_of(_ctx(plain, day)) is plain.work_rules.sunday_holidays  # type: ignore[union-attr, arg-type]
