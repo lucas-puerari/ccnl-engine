@@ -96,6 +96,8 @@ class TravelAllowanceEvent:
             which a CCNL pays a share (Tabacco art. 36: 20%).
         travel_hours: Hours of travel outside the working hours of the day
             (Laterizi art. 89 lett. a: 35% of the hourly pay).
+        night_overlap: Whether the absence of the day overlaps, even in
+            part, the night hours (Logistica art. 16: the night allowance).
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -125,6 +127,7 @@ class TravelAllowanceEvent:
     rest_day_part: bool | None = None
     documented_expenses: Decimal | None = None
     travel_hours: Decimal | None = None
+    night_overlap: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -156,7 +159,13 @@ class TravelAllowanceEvent:
                 maximum=high,
                 optional=True,
             )
-        for fact in ("overnight", "agreed_at_hiring", "board_in_kind", "rest_day_part"):
+        for fact in (
+            "overnight",
+            "agreed_at_hiring",
+            "board_in_kind",
+            "rest_day_part",
+            "night_overlap",
+        ):
             if getattr(self, fact) is not None:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)
         for flag in (*_TRAVEL_FLAGS, "mission_over_month", "mission_over_two_months"):
