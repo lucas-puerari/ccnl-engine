@@ -5473,7 +5473,7 @@
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
     "verification_status": "unverified",
-    "source_hash": "7f539c74d06e5a8b199d82a3399ec0542ac90b1c8885c3ccb02b2821f74a46eb",
+    "source_hash": "5f38946439a29bb9fea269cccfd23ff27b3aade2668d0920b6bbd0d035641fb4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5833,6 +5833,50 @@
           }
         }
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "11-04",
+        "patron"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aninsei-ccnl-2024-2027",
+            "title": "CCNL ANINSEI 2024-2027 (FOE)",
+            "kind": "associazione",
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          },
+          "page": "68",
+          "section": "Art. 38",
+          "quote": "Tutte le festività civili e religiose se cadenti di domenica vengono retribuite con un 26mo della retribuzione globale oltre alla normale retribuzione."
+        },
+        "transformation": "The clause lists no holiday: by the maintainer's decision of 2026-11-29 'tutte le festività civili e religiose' are the national holidays and the patron (art. 39 declares it festivo), without Easter Sunday, with 4 November and without 4 October; a 26th of the retribuzione globale each.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-aninsei-sunday-holidays"
+        }
+      },
+      "divisor": "26"
     }
   },
   "verification": {
@@ -5893,6 +5937,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-aninsei-sunday-holidays",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 38 (PDF p. 68), holidays falling on a Sunday.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          }
+        ],
+        "findings": [
+          "The clause lists no holiday: by the maintainer's decision of 2026-11-29 'tutte le festività civili e religiose' are the national holidays and the patron (art. 39 declares it festivo), without Easter Sunday, with 4 November and without 4 October; a 26th of the retribuzione globale each."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]

@@ -7262,7 +7262,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "cecb1298dcbe680597e1e1263f5ac6e114f87b22e5c69ff12c67d7cc525810d6",
+    "source_hash": "16ddb23062ad7c56d2411f5d8053cbaf4016a5134a3211fb4faf3a1a1c425252",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7976,6 +7976,39 @@
         },
         "transformation": "L'articolo non quantifica le ore equiparate a una giornata per il tempo pieno: richiama l'orario giornaliero contrattuale e fissa soltanto il minimo di un'ora; day_hours = null. La stessa soglia minima vale per tempo pieno e parziale, senza riproporzionamento esplicito: part_time_scaled = false. Il rinnovo è sottoscritto il 16 aprile 2025; il mese successivo inizia il 1° maggio 2025."
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "04-25",
+        "05-01",
+        "06-02"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-239758-energia-2025",
+            "title": "CCNL Energia e Petrolio, rinnovo 16 aprile 2025 (CNEL 239758)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          },
+          "page": "90",
+          "section": "Art. 30",
+          "quote": "Qualora le festività previste alle lettere b) e c) coincidano con la domenica, ai lavoratori giornalieri e ai turnisti di tipo B saranno riconosciute altrettante giornate di “recupero festività coincidente con la domenica”."
+        },
+        "transformation": "The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2025-04-16",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-energia-sunday-holidays"
+        }
+      }
     }
   },
   "verification": {
@@ -8093,6 +8126,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-energia-sunday-holidays",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 30 (PDF p. 90), holidays falling on a Sunday.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          }
+        ],
+        "findings": [
+          "The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]
