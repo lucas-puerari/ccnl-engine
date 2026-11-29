@@ -215,6 +215,71 @@
         }
       },
       "apprentice_level_amount": true
+    },
+    "accrual_rule": {
+      "min_days": 14,
+      "comparison": "at_least",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-179204-pelli-assopellettieri-2023",
+            "title": "CCNL pelli e cuoio Assopellettieri, testo sottoscritto 22 dicembre 2023 (CNEL D111, accordo 179204, scansione)",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          },
+          "page": "132",
+          "section": "Parte impiegati e quadri, art. 95 (tredicesima mensilità)",
+          "quote": "La frazione di mese pari o superiore a due settimane sarà computata come mese intero."
+        },
+        "transformation": "Impiegati and quadri (the categories other than operai): a fraction of a month of at least two weeks (14 days) counts whole. The intermedi (art. 87, 'due settimane lavorative', PDF p. 126) are not a category of the engine: declared as impiegati they read this clause, which two calendar weeks of service meet as twelve days from Monday to Saturday do.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2023-12-22",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-pelli-cuoio-ratei"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "accrual_rule_by_category": {
+      "operaio": {
+        "min_days": 12,
+        "comparison": "at_least",
+        "working_days": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-179204-pelli-assopellettieri-2023",
+              "title": "CCNL pelli e cuoio Assopellettieri, testo sottoscritto 22 dicembre 2023 (CNEL D111, accordo 179204, scansione)",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+            },
+            "page": "121",
+            "section": "Parte operai, art. 79 (tredicesima mensilità)",
+            "quote": "saranno corrisposti tanti dodicesimi della tredicesima mensilità per quanti sono i mesi di anzianità di servizio nell'azienda. La frazione di mese pari o superiore a 2 settimane lavorative sarà considerata come mese intero."
+          },
+          "transformation": "Operai: a fraction of a month of at least two working weeks counts whole, the accruing days counted from Monday to Saturday: twelve.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-29T00:00:00Z",
+            "effective_from": "2023-12-22",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-29T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-29-ai-pelli-cuoio-ratei"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page."
+        }
+      }
     }
   },
   "levels": [
@@ -1358,7 +1423,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
     "verification_status": "unverified",
-    "source_hash": "8fb73f1f8bd1a44a8b7f77379429cf82cec161cb1a01b939408ca7111e87db66",
+    "source_hash": "50c691152169024f9af041d666731b51828b9611405d7d34084e1e6fbdcaaba9",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1696,6 +1761,28 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-pelli-cuoio-ratei",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 79 (PDF p. 121), 87 (p. 126) and 95 (p. 132) of the testo sottoscritto of 22 December 2023, OCR.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "Art. 79: operai, a fraction of at least two working weeks counts whole (12 days Monday to Saturday); art. 95: impiegati and quadri, at least two weeks. Recorded as accrual_rule_by_category[operaio] and accrual_rule."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "parameters.accrual_rule_by_category"
         ]
       }
     ]
