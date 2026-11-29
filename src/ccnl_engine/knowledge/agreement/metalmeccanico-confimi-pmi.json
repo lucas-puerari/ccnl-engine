@@ -283,6 +283,27 @@
           "work_rules.travel_allowance",
           "work_rules.time_supplements"
         ]
+      },
+      {
+        "id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The column 'Minimo 01/11/2025' of the art. 36 table of the ipotesi di rinnovo economico of 28 October 2025 (PDF p. 1, scan, OCR checked against the image).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+            "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+          }
+        ],
+        "findings": [
+          "The minimi of 1 November 2025 (2ª 1775.80 ... 9ª 3063.66) cover January to May 2026; added as base_salary periods until 1 June 2026, the quadri at the minimo of their categoria."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary"
+        ]
       }
     ]
   },
@@ -513,6 +534,37 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "1775.80",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "2ª | 1.735,47 | 22,56 | 1.758,03 | 17,77 | 1.775,80 | 40,33 | 1.816,13"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 2ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR."
+            }
+          },
+          {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
             "value": "1816.13",
@@ -630,6 +682,37 @@
       },
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "1969.25",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "3ª | 1.924,52 | 25,02 | 1.949,54 | 19,71 | 1.969,25 | 44,73 | 2.013,98"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 3ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR."
+            }
+          },
           {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
@@ -749,6 +832,37 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "2055.25",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "4ª | 2.008,57 | 26,11 | 2.034,68 | 20,57 | 2.055,25 | 46,68 | 2.101,93"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 4ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR."
+            }
+          },
+          {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
             "value": "2101.93",
@@ -866,6 +980,37 @@
       },
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "2201.35",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "5ª | 2.151,35 | 27,97 | 2.179,32 | 22,03 | 2.201,35 | 50,00 | 2.251,35"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 5ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR."
+            }
+          },
           {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
@@ -985,6 +1130,37 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "2361.06",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "6ª | 2.307,43 | 30,00 | 2.337,43 | 23,63 | 2.361,06 | 53,63 | 2.414,69"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 6ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR."
+            }
+          },
+          {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
             "value": "2414.69",
@@ -1102,6 +1278,37 @@
       },
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "2533.62",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "7ª | 2.476,07 | 32,19 | 2.508,26 | 25,36 | 2.533,62 | 57,55 | 2.591,17"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 7ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR."
+            }
+          },
           {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
@@ -1221,6 +1428,37 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "2755.71",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "8ª | 2.693,12 | 35,01 | 2.728,13 | 27,58 | 2.755,71 | 62,59 | 2.818,30"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 8ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR."
+            }
+          },
+          {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
             "value": "2818.30",
@@ -1319,7 +1557,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-06-01",
+                "valid_from": "2025-11-01",
                 "valid_until": null,
                 "value": "59.39",
                 "provenance": {
@@ -1340,7 +1578,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-06-01",
+                    "effective_from": "2025-11-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1395,6 +1633,37 @@
       },
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "2755.71",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "8ª | 2.693,12 | 35,01 | 2.728,13 | 27,58 | 2.755,71 | 62,59 | 2.818,30"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 8ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR. The quadri of the categoria take its minimo."
+            }
+          },
           {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
@@ -1473,7 +1742,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-06-01",
+                "valid_from": "2025-11-01",
                 "valid_until": null,
                 "value": "59.39",
                 "provenance": {
@@ -1494,7 +1763,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-06-01",
+                    "effective_from": "2025-11-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1529,7 +1798,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-06-01",
+                "valid_from": "2025-11-01",
                 "valid_until": null,
                 "value": "49.06",
                 "provenance": {
@@ -1550,7 +1819,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-06-01",
+                    "effective_from": "2025-11-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1605,6 +1874,37 @@
       },
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "3063.66",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "9ª | 2.994,08 | 38,92 | 3.033,00 | 30,66 | 3.063,66 | 69,59 | 3.133,25"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 9ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR."
+            }
+          },
           {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
@@ -1704,7 +2004,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-06-01",
+                "valid_from": "2025-11-01",
                 "valid_until": null,
                 "value": "59.39",
                 "provenance": {
@@ -1725,7 +2025,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-06-01",
+                    "effective_from": "2025-11-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1780,6 +2080,37 @@
       },
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-11-01",
+            "valid_until": "2026-06-01",
+            "value": "3063.66",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-684bfb32",
+                  "title": "metalmeccanico-confimi-pmi: economico-2025-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/accordo%202025%20-2026.pdf",
+                  "sha256": "684bfb3263bf9eb81dc978882e7e71175ba620771b53d007ac337eaeedb9962d"
+                },
+                "page": "1",
+                "section": "no text layer",
+                "quote": "9ª | 2.994,08 | 38,92 | 3.033,00 | 30,66 | 3.063,66 | 69,59 | 3.133,25"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-29T00:00:00Z",
+                "effective_from": "2025-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-11-29T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-29-ai-metalmeccanico-confimi-pmi-november-2025"
+              },
+              "transformation": "Minimo 01/11/2025 of the 9ª categoria (ipotesi di rinnovo economico 28 ottobre 2025, art. 36), in force from 1 November 2025 to 31 May 2026; it includes the EDR. The quadri of the categoria take its minimo."
+            }
+          },
           {
             "valid_from": "2026-06-01",
             "valid_until": "2027-06-01",
@@ -1858,7 +2189,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-06-01",
+                "valid_from": "2025-11-01",
                 "valid_until": null,
                 "value": "59.39",
                 "provenance": {
@@ -1879,7 +2210,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-06-01",
+                    "effective_from": "2025-11-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1914,7 +2245,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-06-01",
+                "valid_from": "2025-11-01",
                 "valid_until": null,
                 "value": "69.72",
                 "provenance": {
@@ -1935,7 +2266,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-06-01",
+                    "effective_from": "2025-11-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1975,7 +2306,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "696d65beeac7df309e5d45df77301a8ab90e36e16c0c7083c441a803afc3e1e5",
+    "source_hash": "3925fa0fdcbf17603f66f4db15f06490e7e4f434384d6a995037c0d631d3500c",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
