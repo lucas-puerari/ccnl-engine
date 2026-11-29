@@ -88,19 +88,9 @@
         "text": "APPRENTICESHIP: under_classification, Art. 9 Apprendistato professionalizzante from 12/02/2020 CCNL organic text (lawinsider.com/it/contracts/euRWxUzbye9). Checked 2022 renewal (modified articles: 13, 14, 21, 31, 33, 35bis, 35ter, 52 — Art. 9 absent) and 2025 renewal (modified articles: 3, 4, 9bis, 13, 21, 32, 33, 35bis, 35ter, 53, 55, 66 — Art. 9 absent). Art. 9 unchanged in both renewals; 2020 text governs."
       },
       {
-        "kind": "simplification",
-        "text": "ASQ SENIORITY: thaler.it seniority table lists AS, A, B, CS, C, D, E, F amounts but not ASQ separately. SIMPLIFICATION: ASQ uses the same scatto amount as AS (14.72 EUR/biennio).",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "asq_seniority_from_as",
-          "applies_when": {
-            "levels": [
-              "ASQ"
-            ]
-          },
-          "remediation": "Source the ASQ scatto amount from the official seniority table."
-        }
+        "kind": "info",
+        "text": "ASQ SENIORITY: the art. 22 table (CCNL 12/02/2020, PDF pp. 38-39, https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf, sha256 d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b) lists AS, A, B, CS, C, D, E, F and no quadro row; art. 7 (PDF p. 17) gives the quadro 'le caratteristiche della declaratoria di cui alla categoria AS' and 'Salvo quanto di seguito specificatamente previsto, ai quadri si applicano le norme contrattuali e di leggi relative agli impiegati con funzioni direttive': the ASQ takes the AS scatto, 14.72 EUR a biennio, up to five. Read on 2026-11-29.",
+        "capability": "seniority"
       },
       {
         "kind": "info",
@@ -121,6 +111,19 @@
       {
         "kind": "info",
         "text": "TAX SECTOR: industria. Brick and tile makers are classified in the industria, class 11 'Lavorazione dei minerali non metalliferi' (category 08 'Produzione di materiali da costruzione in laterizio'; ATECO 23.32.00 'Fabbricazione di mattoni, tegole ed altri prodotti per l'edilizia in terracotta' takes CSC 11108), and concrete products in category 11, not in the class 13 of the edilizia: INPS, Manuale di classificazione dei datori di lavoro ai fini previdenziali e assistenziali, maggio 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), pp. 29 and 96. Their CIGO is the 1.70% / 2.00% of the industrial firms (D.Lgs. 148/2015 art. 13 c. 1 (Normattiva, text in force on 2026-10-14, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art13!vig=2026-10-14, snapshot sha256 3f7019a244e01d36ac8e7c9e25bcf058c777c8ed758418ba261d83867672c46a), lett. a-b), not the 4.70% of the 'operai delle imprese dell'industria e artigianato edile' (lett. c) the edilizia table carries."
+      },
+      {
+        "kind": "simplification",
+        "text": "TRAVEL HOURS (art. 89 lett. a): the impiegati are paid 35% of the normal hourly pay (art. 23, divisor 174) for the hours of travel outside the working hours of a mission; the engine has no input for those hours and pays none.",
+        "capability": "travel_allowance",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "travel_hours_allowance",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Add the hours of travel outside the working hours to the trasferta event and pay them at 35% of the hourly base."
+        }
       }
     ]
   },
@@ -261,6 +264,29 @@
         "checked": [
           "parameters.seniority_increments",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-laterizi-industria-f021-time-supplements",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[1:night], bands[2:night_early], bands[4:holiday], bands[5:holiday], bands[6:rest_day], bands[7:rest_day], bands[8:sunday], bands[9:sunday], bands[10:night_holiday], bands[11:night_holiday], bands[12:night_shift], bands[13:night_shift], bands[14:day_shift], bands[15:day_shift].",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[3:night]: more night bands the engine cannot tell apart; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
@@ -3758,13 +3784,13 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "7af587534650e927aaccb7b1faffe0f176d68c52e03bcbd265f578a592a9e58d",
+    "source_hash": "e196d97645671521ff65358957391d7ee2047da8729029547d560ff20cc8885e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "minimo_e_contingenza",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -3909,6 +3935,660 @@
               "effective_from": "2022-04-01"
             }
           }
+        }
+      ],
+      "hourly_base_excluded": [
+        "EDR"
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+            "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          "page": "79",
+          "section": "Art. 87, ultimo comma; divisore: Art. 23, p. 40; orario: Art. 10, p. 27",
+          "quote": "Le maggiorazioni si calcolano sul minimo mensile tabellare e sulla contingenza."
+        },
+        "transformation": "The supplements are measured on minimo_e_contingenza over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_1",
+          "description": "Lavoro notturno ordinario non in turni, dalle 21 alle 6.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "78",
+              "section": "Art. 87, commi 3-4, voce 4",
+              "quote": "4 - lavoro notturno non in turni 35%"
+            },
+            "transformation": "Lavoro notturno ordinario non in turni, dalle 21 alle 6.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario non in turni, dalle 22 alle 6.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70",
+              "section": "Art. 67, commi 2 e 5, voce 4",
+              "quote": "4 - lavoro notturno non in turni 35%"
+            },
+            "transformation": "Lavoro notturno ordinario non in turni, dalle 22 alle 6.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_4",
+          "description": "Lavoro festivo ordinario operaio: ore pagate oltre al mensile (art. 80).",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70",
+              "section": "Art. 67, voce 6; Art. 80, lett. a, p. 75",
+              "quote": "6 - lavoro festivo ordinario 45%"
+            },
+            "transformation": "Lavoro festivo ordinario operaio: ore pagate oltre al mensile (art. 80).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_5",
+          "description": "Lavoro festivo ordinario impiegato.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "78",
+              "section": "Art. 87, voce 6",
+              "quote": "6 - lavoro festivo 50%"
+            },
+            "transformation": "Lavoro festivo ordinario impiegato.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "U_REST_DAY_6",
+          "description": "Lavoro nel giorno di riposo compensativo, considerato festivo dall'art. 16; non confondere con domenica lavorata con riposo compensativo.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70",
+              "section": "Art. 67, comma 4 e voce 6; Art. 16, lett. a, p. 36",
+              "quote": "È lavoro festivo quello effettuato nei giorni elencati nell’art. 16 della parte comune. Percentuali di maggiorazione: 1 - lavoro straordinario (oltre le 48 ore settimanali) 30% 2 - lavoro notturno in turni avvicendati 20% 3 - lavoro diurno in turni avvicendati (per il settore laterizi) 4% 4 - lavoro notturno non in turni 35% 5 - lavoro notturno straordinario (oltre le 48 ore settimanali) 50% 6 - lavoro festivo ordinario 45%"
+            },
+            "transformation": "Lavoro nel giorno di riposo compensativo, considerato festivo dall'art. 16; non confondere con domenica lavorata con riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_REST_DAY_7",
+          "description": "Lavoro nel giorno di riposo compensativo, considerato festivo dall'art. 16.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "78",
+              "section": "Art. 87, comma 2 e voce 6; Art. 16, lett. a, p. 36",
+              "quote": "È considerato lavoro festivo quello effettuato nei giorni previsti dall’art. 16."
+            },
+            "transformation": "Lavoro nel giorno di riposo compensativo, considerato festivo dall'art. 16.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_8",
+          "description": "Lavoro domenicale con riposo compensativo.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.23"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70",
+              "section": "Art. 67, voce 15",
+              "quote": "15 - lavoro domenicale con riposo compensativo 23%"
+            },
+            "transformation": "Lavoro domenicale con riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_9",
+          "description": "Lavoro domenicale con riposo compensativo.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.23"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "79",
+              "section": "Art. 87, voce 14",
+              "quote": "14 - lavoro domenicale con riposo compensativo 23%"
+            },
+            "transformation": "Lavoro domenicale con riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_10",
+          "description": "Lavoro festivo notturno non in turni.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70",
+              "section": "Art. 67, voce 8",
+              "quote": "8 - lavoro festivo notturno non in turni 50%"
+            },
+            "transformation": "Lavoro festivo notturno non in turni.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_11",
+          "description": "Lavoro festivo notturno non in turni.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.67"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "78",
+              "section": "Art. 87, voce 8",
+              "quote": "8 - lavoro festivo notturno non in turni 67%"
+            },
+            "transformation": "Lavoro festivo notturno non in turni.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "U_NIGHT_SHIFT_12",
+          "description": "Turni avvicendati notturni (art. 70).",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70",
+              "section": "Art. 67, voce 2; Art. 70, p. 72",
+              "quote": "2 - lavoro notturno in turni avvicendati 20%"
+            },
+            "transformation": "Turni avvicendati notturni (art. 70).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_NIGHT_SHIFT_13",
+          "description": "Turni avvicendati notturni.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "78",
+              "section": "Art. 87, voce 2",
+              "quote": "2 - lavoro notturno in turni avvicendati 20%"
+            },
+            "transformation": "Turni avvicendati notturni.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "U_DAY_SHIFT_14",
+          "description": "Turni avvicendati diurni: solo settore laterizi; non previsto per manufatti cementizi.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.04"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "70",
+              "section": "Art. 67, voce 3; Art. 70, p. 72",
+              "quote": "3 - lavoro diurno in turni avvicendati (per il settore laterizi) 4%"
+            },
+            "transformation": "Turni avvicendati diurni: solo settore laterizi; non previsto per manufatti cementizi.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_DAY_SHIFT_15",
+          "description": "Turni avvicendati diurni: solo settore laterizi; non previsto per manufatti cementizi.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-02-12",
+                "valid_until": null,
+                "value": "0.04"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-filleacgil-net-images-morello-ccnl12-2-2020laterizi-manufatti-industria-pdf",
+                "title": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "78",
+              "section": "Art. 87, voce 3",
+              "quote": "3 - lavoro diurno in turni avvicendati (per il settore laterizi) 4%"
+            },
+            "transformation": "Turni avvicendati diurni: solo settore laterizi; non previsto per manufatti cementizi.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2020-02-12",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-laterizi-industria-f021-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         }
       ]
     },
@@ -4056,6 +4736,44 @@
           "effective_from": "2020-02-12",
           "verification_status": "unverified"
         }
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.15",
+        "base": "pay",
+        "divisor": "26",
+        "partial_from_hours": "12",
+        "partial_rate": "0.15"
+      },
+      "tfr_base": "none",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "outside_municipality_only": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-laterizi-12-02-2020",
+            "title": "CCNL Laterizi e manufatti cementizi industria 12/02/2020",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          },
+          "page": "79-80",
+          "section": "Art. 89 (impiegati); art. 76 (operai); art. 15 (1/26)",
+          "quote": "b) un’indennità pari al 15% della normale retribuzione giornaliera nel caso che la missione si protragga oltre le 12 ore. [...] esse non fanno parte della retribuzione a nessun effetto contrattuale. [...] I trattamenti previsti dai punti a) e b) non competono al lavoratore comandato a prestare la propria opera entro i confini territoriali del Comune in cui ha sede lo stabilimento o l’azienda."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T14:00:00Z",
+          "effective_from": "2020-02-12",
+          "verification_status": "unverified"
+        },
+        "transformation": "Impiegati and quadri (art. 7): 15% of the normal daily pay, the monthly pay over 26 (the daily treatment of art. 15, 'pari ad 1/26 della retribuzione mensile'), for a day past 12 hours away outside the comune; not pay, no TFR. Operai (art. 76): documented expenses only, the overnight diaria left to company agreements: none."
       }
     }
   }

@@ -3,18 +3,18 @@
   "ccnl_id": "laterizi-industria-f021",
   "requirements": [
     {
-      "id": "asq_seniority_from_as",
-      "institute": "seniority",
+      "id": "travel_hours_allowance",
+      "institute": "travel_allowance",
       "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "ASQ SENIORITY: thaler.it seniority table lists AS, A, B, CS, C, D, E, F amounts but not ASQ separately. SIMPLIFICATION: ASQ uses the same scatto amount as AS (14.72 EUR/biennio).",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "TRAVEL HOURS (art. 89 lett. a): the impiegati are paid 35% of the normal hourly pay (art. 23, divisor 174) for the hours of travel outside the working hours of a mission; the engine has no input for those hours and pays none.",
       "calculation": "ccnl/laterizi-industria-f021:coverage.notes",
-      "state": "unverified",
-      "remediation": "Source the ASQ scatto amount from the official seniority table.",
+      "state": "absent",
+      "remediation": "Add the hours of travel outside the working hours to the trasferta event and pay them at 35% of the hourly base.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "laterizi-industria-f021/asq_seniority_from_as"
+          "laterizi-industria-f021/travel_hours_allowance"
         ]
       }
     }
