@@ -10,7 +10,7 @@ import pytest
 
 from ccnl_engine.agreement.census.models import Census
 from ccnl_engine.agreement.validity.models import ValidityWindow
-from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.catalog.loaders import list_contracts, load_ccnl
 from ccnl_engine.limitation.loaders import load_engine_limitations
 from ccnl_engine.limitation.models import (
     LimitationStatus,
@@ -195,7 +195,10 @@ def test_the_bundle_totals_match_the_evidence_snapshot() -> None:
     evidence = snapshot()
 
     pending = sum(len(evidence.weak_rules.get(path, {})) for path in built.pending)
-    assert built.weak_rules + pending == sum(map(len, evidence.weak_rules.values()))
+    every = [lim for s in list_contracts() for lim in load_ccnl(s.ccnl_id).limitations]
+    covered = len(report.covered_rules((*load_engine_limitations(), *every)))
+    weak = sum(map(len, evidence.weak_rules.values()))
+    assert built.weak_rules + pending + covered == weak
     assert built.open_limitations == sum(map(len, evidence.open_limitations.values()))
     assert len(built.rows) == 136
     assert built.census_errors == ()

@@ -106,6 +106,33 @@
           "effective_from": "2020-01-01"
         }
       }
+    },
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "dlcps-263-1946-art7",
+            "title": "D.Lgs.C.P.S. 25 ottobre 1946 n. 263, art. 7 (tredicesima mensilità dei personali statali), Normattiva, testo vigente",
+            "kind": "legge",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-25;263~art7!vig=2026-10-12",
+            "published_on": "1946-10-25",
+            "sha256": "bf3ae355d5ce0a69924e45b8ecd0a6261a898a5d0c2a55121023796b823cf932"
+          },
+          "section": "Art. 7, fifth paragraph (gratificazione natalizia)",
+          "quote": "la gratificazione stessa è dovuta in ragione di un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore ai quindici giorni"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "verification_status": "unverified",
+          "effective_from": "1946-10-25"
+        },
+        "note": "The DPR 24 March 2025 n. 53 and the earlier agreements of the comparto do not regulate the fraction of a month of the tredicesima: the statute on the State staff applies."
+      }
     }
   },
   "levels": [
@@ -3962,7 +3989,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "5a0b7dd8d3284e968a012c6764226c81a7abd71f978ec4827e64f5e95c60a372",
+    "source_hash": "9debd4d82319de92c10005027dc2b40293f6eddd10891316eacd9333cbd10b4f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

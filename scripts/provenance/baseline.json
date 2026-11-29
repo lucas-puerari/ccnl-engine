@@ -29,7 +29,6 @@
       "accrual_rule": "missing"
     },
     "agreement/forze-polizia-ordinamento-civile.json": {
-      "accrual_rule": "missing",
       "additional_months[2022-04-01]": "assumed"
     },
     "agreement/impiegati-tecnici-agricoli.json": {
