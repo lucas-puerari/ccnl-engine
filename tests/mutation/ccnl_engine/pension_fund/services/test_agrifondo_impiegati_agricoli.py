@@ -23,6 +23,8 @@ June, nothing in the other months.
 
 from __future__ import annotations
 
+from dataclasses import replace
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -30,6 +32,7 @@ import pytest
 
 from ccnl_engine import CompetenceYearPlan, Employment, PayrollRun
 from ccnl_engine.inputs import (
+    EmploymentPeriod,
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
@@ -185,3 +188,28 @@ def test_the_tredicesima_owes_the_ten_euros_not_the_assistance() -> None:
     assert _entry(thirteenth, "pension_fund_employer") == Decimal("10.00")
     assert _entry(thirteenth, AccountKind.BILATERAL_FUND_EMPLOYER) == 0
     assert _entry(december, "pension_fund_employer") == Decimal("10.00")
+
+
+_PARTIAL_YEAR = f"{_CCNL}/health_fund_partial_year"
+
+
+@pytest.mark.parametrize(
+    ("period", "concerned"),
+    [
+        (EmploymentPeriod(date(2025, 3, 1)), False),
+        (EmploymentPeriod(date(2026, 3, 2)), True),
+        (EmploymentPeriod(date(2025, 3, 1), ended_on=date(2026, 9, 30)), True),
+    ],
+    ids=["whole_year", "hired_in_march", "leaving_in_september"],
+)
+def test_a_year_served_in_part_reports_the_fia_limitation(
+    period: EmploymentPeriod,
+    concerned: bool,
+) -> None:
+    """The instalments are exact only for a year served whole (FIA reg. 2025)."""
+    employment = replace(_employment(NoPensionFund()), employment_period=period)
+    result = regular_period(
+        employment=employment, current_year=employment_only(), month=6
+    )
+    ids = {lim.id for lim in result.assurance.limitations}
+    assert (_PARTIAL_YEAR in ids) is concerned
