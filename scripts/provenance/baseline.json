@@ -14,7 +14,6 @@
       "accrual_rule": "missing"
     },
     "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json": {
-      "accrual_rule": "missing",
       "levels[DIRIGENTE].fixed_allowances[SPECIFICITA_MEDICO_VETERINARIA]": "assumed"
     },
     "agreement/edilizia-artigianato-cna.json": {
@@ -32,9 +31,6 @@
     "agreement/forze-polizia-ordinamento-civile.json": {
       "accrual_rule": "missing",
       "additional_months[2022-04-01]": "assumed"
-    },
-    "agreement/gomma-plastica-federazione-gomma-plastica.json": {
-      "accrual_rule": "missing"
     },
     "agreement/impiegati-tecnici-agricoli.json": {
       "accrual_rule": "missing"
@@ -170,7 +166,6 @@
       "seniority_increments": "assumed"
     },
     "agreement/tessile-pmi-uniontessile.json": {
-      "accrual_rule": "missing",
       "additional_months[2024-04-01]": "assumed",
       "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
       "employer_funds[FONDAPI].rate[2026-01-01]": "assumed",

@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 42 verified / 0 derived / 5 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 43 verified / 0 derived / 5 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-18 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-11-29 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | claude-opus-5-5 (ai) | Art. 12 bis and 12 ter of the renewal of 24 January 2020 (CNEL deposito 118136, PDF p. 12), the renewal of 18 February 2025 (deposito 216349) for amendments. | corrected | Art. 12 bis: 240 EUR a year from 2017, with the June pay from 2021, to the worker in service on 1 January without company bargaining or individual treatment; twelfths of the year before, part-time proportional, all-inclusive including the TFR.<br>The text is silent on a termination before June: limitation egr_termination_before_june.<br>Art. 12 ter (110 EUR, firms without art. 12 C) left as limitation art_12_ter_element.<br>The renewal of 18 February 2025 does not amend art. 12, 12 bis or 12 ter.<br>An independent reading confirmed amount, months, part-time, exclusion and the termination limitation, and found that the text tests the company bargaining in the present ('aziende prive'), not in the year before: the element is closed by bargaining in force in the year of payment. |
 | 2026-11-10 | claude-opus-5-5 (ai) | Art. 12 ter, CNEL deposito 118136, PDF page 12 | confirmed | Art. 12 ter pays EUR 110 with June pay from 2020, for the payment year's service in twelfths, to workers in service in June; part-time is proportional. A smaller company payment requires an unmodelled top-up. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
+| 2026-11-29 | claude-opus-5-5 (ai) | The tredicesima articles of operai, intermedi, impiegati and quadri (PDF pp. 117, 122-123, 127) of the testo coordinato of 7 October 2013, OCR; renewals 2020 and 2025 checked. | corrected | Operai art. 13, intermedi art. 4, impiegati art. 5: a fraction of at least two weeks counts whole; recorded as accrual_rule. |
 
 ## Salary table
 

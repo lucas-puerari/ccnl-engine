@@ -183,7 +183,37 @@
           "note": "Read from the PDF the url serves (sha256 7a52a0d7ea3445ad54eb67bb0ccf206d930a7e72110221a9b010231437b261cc), text layer. No human review recorded."
         }
       }
-    ]
+    ],
+    "accrual_rule": {
+      "comparison": "service_days_365",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aran-area-sanita-2019-2021-ipotesi",
+            "title": "CCNL Area Sanità 2019-2021, ipotesi firmata del 28 settembre 2023 (ARAN)",
+            "kind": "altro",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/2023.09.28-Ipotesi-CCNL-Dirigenza-sanitaria-2019-2021-definitivo-firmato.pdf",
+            "sha256": "734eaea4aa484794040e1fbe9c4bcb0da4ed0661954119ec83d362fec2fc8c09"
+          },
+          "page": "101",
+          "section": "Art. 67 cc. 3-4 (tredicesima mensilità)",
+          "quote": "Il diritto alla tredicesima mensilità matura per 365esimi in proporzione ai giorni di servizio prestato; essa è corrisposta per intero al personale in servizio continuativo dal primo gennaio al 31 dicembre dello stesso anno."
+        },
+        "transformation": "A 365th of the year for every day served.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2024-01-23",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-dirigenza-sanitaria-ratei"
+        },
+        "note": "The CCNL 2022-2024 does not amend art. 67; its art. 9 c. 7 (fraction over 15 days) concerns the ferie only."
+      }
+    }
   },
   "levels": [
     {
@@ -548,7 +578,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "48da50b54d978ef9b563857fe0b7c172c34758a1f1e1130f9eed31835e5e51b7",
+    "source_hash": "a7011bd10fbeef93b7ec8de7e4897755a6758dbafc85ccb5f5286338c54f0338",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1184,6 +1214,27 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-dirigenza-sanitaria-ratei",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 67 (PDF p. 101) of the ipotesi of 28 September 2023; CCNL 2022-2024 checked for amendments.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/2023.09.28-Ipotesi-CCNL-Dirigenza-sanitaria-2019-2021-definitivo-firmato.pdf",
+            "sha256": "734eaea4aa484794040e1fbe9c4bcb0da4ed0661954119ec83d362fec2fc8c09"
+          }
+        ],
+        "findings": [
+          "Art. 67 cc. 3-4: the tredicesima accrues a 365th per day served; recorded as accrual_rule service_days_365."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule"
         ]
       }
     ]
