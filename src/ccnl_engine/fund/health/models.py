@@ -116,6 +116,12 @@ class ContractualFund(BaseModel):
             charged in equal instalments (FIA, impiegati agricoli art. 42:
             January and June); empty charges them as ``charged_in_month``
             says.
+        enrolment_twelfths: For a fund with ``charged_in_months``: a worker
+            hired after 10 January owes, in the month of hiring, as many
+            twelfths as the months left after it and no instalment of that
+            year, and one dismissed owes in the month of leaving the
+            instalments not yet charged (FIA regulation 2025 arts. 6, 11,
+            15).
         welfare: Whether the employer amount is a welfare benefit made
             available to the worker (goods and services, outside the pay)
             rather than a contribution to a fund.
@@ -159,6 +165,7 @@ class ContractualFund(BaseModel):
     alternative_scaled: bool = True
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
+    enrolment_twelfths: bool = False
     welfare: bool = False
     opt_in_from: date | None = None
     provenance: RuleProvenance
@@ -167,6 +174,9 @@ class ContractualFund(BaseModel):
     def _check_instalments(self) -> Self:
         if self.charged_in_months and self.charged_in_month is not None:
             msg = f"{self.code}: state charged_in_month or charged_in_months"
+            raise ValueError(msg)
+        if self.enrolment_twelfths and not self.charged_in_months:
+            msg = f"{self.code}: enrolment_twelfths needs charged_in_months"
             raise ValueError(msg)
         if not self.charged_in_months <= frozenset(range(1, 13)):
             msg = f"{self.code}: charged_in_months are months 1-12"

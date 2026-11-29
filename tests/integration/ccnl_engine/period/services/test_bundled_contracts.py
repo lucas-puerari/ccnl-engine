@@ -77,13 +77,15 @@ _HIRED = EmploymentPeriod(date(2026, 9, 1))
 _ONLY_EMPLOYMENT = CurrentYearTaxFacts.employment_only(2026, date(2026, 9, 1))
 #: Issue of a run whose minimum INPS base the bundle cannot fix.
 _MINIMUM_UNDETERMINED = "inps_minimum_base_undetermined"
-#: Incomplete issues the scan accepts: the open minimum base, and the
-#: contractual fund contribution of a category the scan does not state.
+#: Incomplete issues the scan accepts: the open minimum base, the
+#: contractual fund contribution of a category the scan does not state, and
+#: the choice of a fund the worker may waive (FIA), which it does not state.
 _ACCEPTED = frozenset({
     _MINIMUM_UNDETERMINED,
     "contractual_fund_category_unknown",
     "contractual_fund_not_computed",
     "contractual_fund_hours_unknown",
+    "fund_opt_ins_unknown",
 })
 _INPS = frozenset({"inps_employee", "inps_employer"})
 
