@@ -135,12 +135,17 @@ def test_every_weak_rule_and_open_limitation_has_a_row() -> None:
         i for c in censuses for row in c.requirements for i in row.links.limitations
     }
     evidence = snapshot()
+    covered = report.covered_rules(_ccnl_limitations())
 
-    assert linked_rules == {
-        f"{file}#{path}"
-        for file, paths in evidence.weak_rules.items()
-        for path in paths
-    }
+    assert (
+        linked_rules
+        == {
+            f"{file}#{path}"
+            for file, paths in evidence.weak_rules.items()
+            for path in paths
+        }
+        - covered
+    )
     opened = {i for ids in evidence.open_limitations.values() for i in ids}
     awaiting = {
         lim.id

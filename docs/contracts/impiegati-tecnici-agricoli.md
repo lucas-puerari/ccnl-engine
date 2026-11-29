@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | contractual_funds, pension_fund_contribution |
+| **Limits of this contract** | base_salary, contractual_funds, pension_fund_contribution |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -132,6 +132,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `contractual_funds` applies; the run takes the engine code path.
 
     **Remediation:** Model the FIA regulation for a year served in part: twelfths of the months left after the enrolment month in one payment, the whole year on dismissal, the period served on resignation; then remove this note.
+
+!!! warning "impiegati-tecnici-agricoli/accrual_fraction_silent · base_salary · impact yes · unsourced"
+    Fraction of a month of the extra-month ratei: Art. 35 of the CCNL of 18 June 2024 makes the 13th and 14th 'frazionabili in dodicesimi' for a year begun or ended in its course, without saying when a fraction of a month counts; so did art. 34 of 2021 and art. 31 of 2017 (footnote 9 concerns resident workers). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.
+
+    **Applies when:** `base_salary` applies; the run takes the engine code path.
+
+    **Remediation:** Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).

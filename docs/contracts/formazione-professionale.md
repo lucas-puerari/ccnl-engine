@@ -38,7 +38,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | base_salary |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -108,6 +108,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Let the caller state the last professionalising percentage and pay the higher one.
+
+!!! warning "formazione-professionale/accrual_fraction_silent · base_salary · impact yes · unsourced"
+    Fraction of a month of the extra-month ratei: Art. 27 of the CCNL 2024-2027 pays the tredicesima on 16 December without a rule for a year served in part or for a fraction of a month (art. 43 c. 3, more than 15 days, concerns the ferie only). The text read is the revision of 18 December 2023; the signed text of 1 March 2024 was not found. The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.
+
+    **Applies when:** `base_salary` applies; the run takes the engine code path.
+
+    **Remediation:** Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).

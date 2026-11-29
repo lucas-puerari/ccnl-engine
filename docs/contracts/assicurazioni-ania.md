@@ -35,7 +35,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | base_salary, inps_employer, sickness |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -140,6 +140,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Model the life-saving therapy extension, the 150-day stay exclusion of art. 44 c. 2 and the apprentice comporto of the apprenticeship agreement.
+
+!!! warning "assicurazioni-ania/accrual_fraction_silent · base_salary · impact yes · unsourced"
+    Fraction of a month of the extra-month ratei: Arts. 112, 148 and 167 of the testo coordinato of 22 February 2017 give the two additional months 'in proporzione al periodo di servizio prestato' to a worker hired or leaving in the year, without saying when a fraction of a month counts; the renewals of 2022 and 2026 do not amend them (Allegato 13, a 15-day rule, concerns the pension fund only). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.
+
+    **Applies when:** `base_salary` applies; the run takes the engine code path.
+
+    **Remediation:** Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

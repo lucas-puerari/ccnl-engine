@@ -179,6 +179,45 @@
           },
           "remediation": "Model the FIA regulation for a year served in part: twelfths of the months left after the enrolment month in one payment, the whole year on dismissal, the period served on resignation; then remove this note."
         }
+      },
+      {
+        "kind": "simplification",
+        "text": "Fraction of a month of the extra-month ratei: Art. 35 of the CCNL of 18 June 2024 makes the 13th and 14th 'frazionabili in dodicesimi' for a year begun or ended in its course, without saying when a fraction of a month counts; so did art. 34 of 2021 and art. 31 of 2017 (footnote 9 concerns resident workers). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "accrual_fraction_silent",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "status": "unsourced",
+          "remediation": "Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.",
+          "searched": [
+            {
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216332",
+              "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1",
+              "title": "CCNL 18 June 2024 (CNEL 216332, scan, OCR p. 37), art. 35: twelfths, no fraction rule."
+            },
+            {
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli.pdf",
+              "sha256": "b07ddc16fda23b119d1620e48b6b85c3f0a745deffc7c1f096a54fe8ea34b679",
+              "title": "FLAI copy of the same CCNL, text layer, art. 35 and footnote 9: same."
+            },
+            {
+              "url": "https://www.flai.it/wp-content/uploads/2022/09/CCNL-QUadri-e-impiegati-agric-202250.pdf",
+              "sha256": "d589ce43212f22a57e4da01e6cebed98b221d6d232193b67684e401b6be738a0",
+              "title": "CCNL 7 July 2021, art. 34 (PDF p. 61): same wording."
+            },
+            {
+              "url": "https://www.flai.it/wp-content/uploads/2018/10/CCNL_-impiegati_agricoli23_02_2017.pdf",
+              "sha256": "53b6724bf249bbdc4086e2b1b780d6f846ac40f3c4bc4c8ec90438662ed66d10",
+              "title": "CCNL 23 February 2017, art. 31 (PDF p. 30): same wording."
+            }
+          ],
+          "covers": [
+            "accrual_rule"
+          ]
+        }
       }
     ]
   },
@@ -1346,7 +1385,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "709d8593a189e10b698e4263307d700d1c5705abc9f39411b1d16d80419de6c3",
+    "source_hash": "ae267380da07c83793b5d50aa32e130ddd71bbfa2691e2caa27518b2ef0acc16",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
