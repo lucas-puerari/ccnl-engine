@@ -110,6 +110,10 @@ class SundayHolidayPay(BaseModel):
             of the hourly pay a holiday is paid (Metalmeccanico artigianato:
             "1/6 dell'orario contrattuale", 6); the week is the one of the
             hourly divisor, 40 hours without one (D.Lgs. 66/2003 art. 3).
+        ccnl_days: Days of the CCNL outside the national calendar it pays
+            like its holidays (``MM-DD``; Marittimi art. 12: ``08-16``).
+        half_days: Days owing half a quota (``MM-DD`` or ``good_friday``;
+            Marittimi art. 12 c. 5: the semifestive days).
         by_category: The clause of a worker category in place of this one
             (operai paid in hours, impiegati a 26th); on a CCNL that has it
             an unknown category reads no clause.
@@ -130,6 +134,8 @@ class SundayHolidayPay(BaseModel):
     fourth_november_on_sunday: bool = False
     annual_share: Decimal | None = Field(default=None, gt=0, le=1)
     week_days_divisors: tuple[WeekDaysDivisor, ...] = ()
+    ccnl_days: tuple[str, ...] = ()
+    half_days: tuple[str, ...] = ()
     hours: Decimal | None = Field(default=None, gt=0)
     week_hours_divisor: Decimal | None = Field(default=None, gt=0)
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)

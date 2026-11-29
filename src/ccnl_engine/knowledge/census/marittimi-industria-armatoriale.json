@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "marittimi-industria-armatoriale",
-  "requirements": [
-    {
-      "id": "semifestive_and_august_16",
-      "institute": "sunday_holiday",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SUNDAY AND SATURDAY HOLIDAYS, art. 12 (PDF p. 13): 16 August (letter c) and the semifestive days (Good Friday, 2 November, 24 and 31 December), whose Sunday, or Saturday on a Monday-to-Friday week, owes half a daily quota (cc. 4-5), are not national holiday codes the engine finds: the run pays neither.",
-      "calculation": "ccnl/marittimi-industria-armatoriale:coverage.notes",
-      "state": "absent",
-      "remediation": "Let the Sunday holiday clause list CCNL days outside the national calendar (16 August) and half-quota days (the semifestive), then remove this note.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "marittimi-industria-armatoriale/semifestive_and_august_16"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

@@ -46,6 +46,7 @@ __all__ = [
     "employed",
     "hours_divisor",
     "monthly_pay",
+    "rest_day",
     "sundays",
     "unsourced",
     "whole_year",
@@ -89,7 +90,7 @@ def _first_sunday_of_november(year: int) -> dt.date:
     return first + dt.timedelta(days=(_SUNDAY - first.weekday()) % 7)
 
 
-def _rest_day(ctx: RunContext, clause: SundayHolidayPay | None) -> int:
+def rest_day(ctx: RunContext, clause: SundayHolidayPay | None) -> int:
     """Return the weekday the clause pays a holiday on.
 
     Returns:
@@ -148,7 +149,7 @@ def sundays(ctx: RunContext) -> list[tuple[str, dt.date]]:
     """
     year, month = ctx.request.period_id.year, ctx.request.period_id.month
     clause = clause_of(ctx)
-    rest = _rest_day(ctx, clause)
+    rest = rest_day(ctx, clause)
     calendar = ctx.repo.load_national_holidays().holidays
     dated = [(holiday, holiday.on(year)) for holiday in calendar]
     found = []

@@ -101,17 +101,9 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "SUNDAY AND SATURDAY HOLIDAYS, art. 12 (PDF p. 13): 16 August (letter c) and the semifestive days (Good Friday, 2 November, 24 and 31 December), whose Sunday, or Saturday on a Monday-to-Friday week, owes half a daily quota (cc. 4-5), are not national holiday codes the engine finds: the run pays neither.",
+        "kind": "info",
         "capability": "sunday_holiday",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "semifestive_and_august_16",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Let the Sunday holiday clause list CCNL days outside the national calendar (16 August) and half-quota days (the semifestive), then remove this note."
-        }
+        "text": "SUNDAY AND SATURDAY HOLIDAYS, art. 12 (PDF p. 13): 16 August (letter c) is paid like the other holidays (sunday_holidays.ccnl_days) and the semifestive days (Good Friday, 2 November, 24 and 31 December) owe half a daily quota on a Sunday, or a Saturday on the Monday-to-Friday week (cc. 4-5, sunday_holidays.half_days)."
       }
     ]
   },
@@ -2802,7 +2794,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
     "verification_status": "verified",
-    "source_hash": "920f8cda4d0db4b3b6a5c6ad015b598e4634c2ffb152890c99d348663e5d7029",
+    "source_hash": "44e8812bae5f5aae0efad861a48ff5e0e37421420a551d2244c3b532ac24d530",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3373,7 +3365,7 @@
           "section": "Art. 12 cc. 1, 3, 4 e 6 (giorni festivi e semifestivi)",
           "quote": "Qualora una delle ricorrenze nazionali elencate sotto la lettera b), oppure una delle altre festività elencate sotto la lettera c), cada di domenica, ai lavoratori è dovuto, in aggiunta al normale trattamento economico e normativo, un importo pari ad una quota giornaliera della retribuzione così determinata: - minimo contrattuale; - eventuale superminimo; - aumenti periodici di anzianità; - indennità di funzione di cui all'Allegato 1. [...] 6 - Il predetto importo sarà determinato sulla base di 1/26mo della retribuzione di cui al punto 3)."
         },
-        "transformation": "The holidays of letters b) and c) on a Sunday, and on a Saturday where the week runs Monday to Friday (c. 4; art. 10 c. 1: 40 hours Monday to Friday), a 26th of minimo, superminimo, scatti and indennità di funzione: the EAR (Allegato 1 bis) is left out. 16 August and the semifestive half quota are under the limitation semifestive_and_august_16; 4 November is paid only when worked (art. 13 c. 2), so it is not listed.",
+        "transformation": "The holidays of letters b) and c) on a Sunday, and on a Saturday where the week runs Monday to Friday (c. 4; art. 10 c. 1: 40 hours Monday to Friday), a 26th of minimo, superminimo, scatti and indennità di funzione: the EAR (Allegato 1 bis) is left out. 16 August is a holiday of the CCNL (ccnl_days) and the semifestive days (Good Friday, 2 November, 24 and 31 December) owe half a quota (half_days, c. 5); 4 November is paid only when worked (art. 13 c. 2), so it is not listed.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3384,7 +3376,16 @@
           "verification_status": "verified",
           "review_id": "2026-11-29-ai-marittimi-terra-supplements"
         }
-      }
+      },
+      "ccnl_days": [
+        "08-16"
+      ],
+      "half_days": [
+        "good_friday",
+        "11-02",
+        "12-24",
+        "12-31"
+      ]
     },
     "travel_allowance": {
       "bands": [
