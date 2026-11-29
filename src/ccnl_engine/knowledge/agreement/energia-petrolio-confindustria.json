@@ -7262,7 +7262,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "16ddb23062ad7c56d2411f5d8053cbaf4016a5134a3211fb4faf3a1a1c425252",
+    "source_hash": "b458741def7ccc1fc53dfd485a0c71a20c9da7941d127d5330d95b91da3baa74",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7875,24 +7875,79 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-energia-petrolio",
-            "title": "CCNL Energia e Petrolio (Confindustria Energia)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.previdenza-professionisti.it/diritto-del-lavoro/ccnl-energia-e-petrolio---scheda.html"
+            "document_id": "cnel-239758",
+            "title": "CCNL Energia e Petrolio, testo CNEL 239758",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
           },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
+          "page": "105",
+          "section": "Art. 46 (conservazione del posto); Art. 47 (trattamento economico)",
+          "quote": "Periodo di comporto continuativo 7 mesi 10 mesi 12 mesi; Periodo di comporto non continuativo 9 mesi in un anno 12 mesi in 18 mesi 18 mesi in 27 mesi [...] Primi 4 mesi al 100% RGM Primi 6 mesi al 100% RGM Primi 8 mesi al 100% RGM; Successivi 3 mesi Successivi 4 mesi Successivi 4 mesi al 50% RGM; Periodo di comporto non continuativo 5,5 mensilità nell'arco di 9 mesi consecutivi 8 mensilità nell'arco di 12 mesi consecutivi 10 mensilità nell'arco di 18 mesi consecutivi"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T12:00:00Z",
+          "effective_from": "2023-01-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "Seniority up to 5 years / over 5 / over 10 (0, 60, 120 months). Months to days at 365/12: 4=122, 6=183, 7=213, 8=243, 9=274, 10=304, 12=365, 18=548. Continuous illness: full pay 4/6/8 months, then 50% for 3/4/4 months, comporto 7/10/12 months (single_comporto_days). Several episodes: comporto 9 months in 12, 12 in 18, 18 in 27 (window_months); the 5,5 / 8 / 10 mensilità are the same full and 50% days (4 + 3 x 0,5 = 5,5; 6 + 4 x 0,5 = 8; 8 + 4 x 0,5 = 10) counted over 9, 12, 18 consecutive months (pay_window_months); the days past them to the comporto are unpaid."
+      },
+      "cumulation": {
+        "window_years": 1,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 122,
+            "comporto_days": 274,
+            "single_comporto_days": 213,
+            "window_months": 12,
+            "pay_window_months": 9,
+            "steps": [
+              {
+                "day_from": 123,
+                "day_until": 214,
+                "integration_rate": "0.50"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "full_pay_days": 183,
+            "comporto_days": 365,
+            "single_comporto_days": 304,
+            "window_months": 18,
+            "pay_window_months": 12,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 306,
+                "integration_rate": "0.50"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 120,
+            "full_pay_days": 243,
+            "comporto_days": 548,
+            "single_comporto_days": 365,
+            "window_months": 27,
+            "pay_window_months": 18,
+            "steps": [
+              {
+                "day_from": 244,
+                "day_until": 366,
+                "integration_rate": "0.50"
+              }
+            ]
+          }
+        ]
       }
     },
     "insured_absence": {
