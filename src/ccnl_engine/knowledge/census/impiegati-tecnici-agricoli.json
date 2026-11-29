@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "impiegati-tecnici-agricoli",
-  "requirements": [
-    {
-      "id": "health_fund_partial_year",
-      "institute": "contractual_funds",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "FIA SANITARIO in a year served in part: the instalments of January and June (art. 42) are exact for a year served whole. The FIA regulation in force from 1 January 2025 (https://www.fondofia.it/wp-content/uploads/2025/06/REGOLAMENTO-2025-NEW.pdf, sha256 010f18450252e4a82bf3a6f32dc7f253fddeb9710257c33572958931f826a7a6) charges an enrolment during the year as many twelfths as the months left to 31 December, the month of enrolment excluded, in one payment (artt. 6, 15); on dismissal the employer owes the whole year, on resignation only the period served (art. 11). Not modelled: the run of a worker hired after 1 January or leaving within the year posts the instalments of a whole year.",
-      "calculation": "ccnl/impiegati-tecnici-agricoli:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the FIA regulation for a year served in part: twelfths of the months left after the enrolment month in one payment, the whole year on dismissal, the period served on resignation; then remove this note.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "impiegati-tecnici-agricoli/health_fund_partial_year"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

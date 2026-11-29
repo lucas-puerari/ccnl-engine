@@ -36,6 +36,7 @@ from ccnl_engine.inputs import (
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
+    TerminationCause,
     WeeklyHours,
 )
 from ccnl_engine.results import AccountKind
@@ -193,23 +194,81 @@ def test_the_tredicesima_owes_the_ten_euros_not_the_assistance() -> None:
 _PARTIAL_YEAR = f"{_CCNL}/health_fund_partial_year"
 
 
+_RESIGNS = TerminationCause.RESIGNATION
+_DISMISSED = TerminationCause.DISMISSAL
+
+
 @pytest.mark.parametrize(
     ("period", "concerned"),
     [
         (EmploymentPeriod(date(2025, 3, 1)), False),
-        (EmploymentPeriod(date(2026, 3, 2)), True),
-        (EmploymentPeriod(date(2025, 3, 1), ended_on=date(2026, 9, 30)), True),
+        (EmploymentPeriod(date(2026, 3, 2)), False),
+        (EmploymentPeriod(date(2025, 3, 1), date(2026, 9, 30), _DISMISSED), False),
+        (EmploymentPeriod(date(2025, 3, 1), date(2026, 9, 30), _RESIGNS), True),
     ],
-    ids=["whole_year", "hired_in_march", "leaving_in_september"],
+    ids=["whole_year", "hired_in_march", "dismissed", "resigns"],
 )
-def test_a_year_served_in_part_reports_the_fia_limitation(
+def test_only_another_end_in_the_year_reports_the_fia_residual(
     period: EmploymentPeriod,
     concerned: bool,
 ) -> None:
-    """The instalments are exact only for a year served whole (FIA reg. 2025)."""
+    """Hiring and dismissal follow the regulation; a resignation is residual."""
     employment = replace(_employment(NoPensionFund()), employment_period=period)
+    month = 9 if period.ended_on else 6
     result = regular_period(
-        employment=employment, current_year=employment_only(), month=6
+        employment=employment, current_year=employment_only(), month=month
     )
     ids = {lim.id for lim in result.assurance.limitations}
     assert (_PARTIAL_YEAR in ids) is concerned
+
+
+@pytest.mark.parametrize(
+    ("period", "month", "employer", "worker"),
+    [
+        (EmploymentPeriod(date(2026, 3, 2)), 3, "390.86", "75.86"),
+        (EmploymentPeriod(date(2026, 3, 2)), 6, "0.86", "0.86"),
+        (EmploymentPeriod(date(2026, 1, 5)), 1, "260.86", "50.86"),
+        (
+            EmploymentPeriod(date(2025, 3, 1), date(2026, 3, 31), _DISMISSED),
+            3,
+            "260.86",
+            "50.86",
+        ),
+        (
+            EmploymentPeriod(date(2025, 3, 1), date(2026, 6, 30), _DISMISSED),
+            6,
+            "260.86",
+            "50.86",
+        ),
+        (
+            EmploymentPeriod(date(2025, 3, 1), date(2026, 3, 31), _RESIGNS),
+            3,
+            "0.86",
+            "0.86",
+        ),
+    ],
+    ids=[
+        "hired_march",
+        "hired_march_june",
+        "hired_by_10_january",
+        "dismissed_march",
+        "dismissed_june",
+        "resigns_march",
+    ],
+)
+def test_the_fia_in_a_year_served_in_part(
+    period: EmploymentPeriod, month: int, employer: str, worker: str
+) -> None:
+    """FIA reg. 2025 arts. 6, 11, 15, with the C.A.C. 0.86 each side.
+
+    Hired 2 March: 9 twelfths of 520 and 100 (April to December), 390.00 and
+    75.00, in March, no June instalment.  Hired by 10 January: the January
+    instalment.  Dismissed in March: the June instalment, 260 and 50, with
+    the March pay; in June: only its own instalment.  Resigning: nothing more.
+    """
+    employment = replace(_employment(NoPensionFund()), employment_period=period)
+    result = regular_period(
+        employment=employment, current_year=employment_only(), month=month
+    )
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal(employer)
+    assert _entry(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal(worker)
