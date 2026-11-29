@@ -342,7 +342,8 @@ def test_the_divisor_follows_the_absence_method(
     assert rules.absence_rules is not None
     absence = rules.absence_rules.model_copy(update={"daily_divisor_method": method})
 
-    assert _divisor(rules.model_copy(update={"absence_rules": absence})) == divisor
+    changed = rules.model_copy(update={"absence_rules": absence})
+    assert _divisor(changed, None) == divisor
 
 
 def test_the_divisor_defaults_to_26() -> None:
@@ -350,8 +351,8 @@ def test_the_divisor_defaults_to_26() -> None:
     rules = load_ccnl("anas").work_rules
     assert rules is not None
 
-    assert _divisor(None) == 26
-    assert _divisor(rules.model_copy(update={"absence_rules": None})) == 26
+    assert _divisor(None, None) == 26
+    assert _divisor(rules.model_copy(update={"absence_rules": None}), None) == 26
 
 
 def test_the_clause_divisor_prevails() -> None:
@@ -361,13 +362,13 @@ def test_the_clause_divisor_prevails() -> None:
     assert rules.absence_rules is not None
     assert rules.absence_rules.daily_divisor_method is DailyDivisorMethod.BY_HOURLY
 
-    assert _divisor(rules) == 25
+    assert _divisor(rules, rules.sunday_holidays) == 25
     clause = rules.sunday_holidays
     assert clause is not None
     without = rules.model_copy(
         update={"sunday_holidays": clause.model_copy(update={"divisor": None})}
     )
-    assert _divisor(without) is None
+    assert _divisor(without, without.sunday_holidays) is None
 
 
 def test_four_november_is_paid_on_the_first_sunday_of_november() -> None:

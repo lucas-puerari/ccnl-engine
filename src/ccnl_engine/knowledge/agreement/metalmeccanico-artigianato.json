@@ -2992,7 +2992,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "c8023aabb87ddad8975b9d005ad05d776c3e66e4acb1f8c5183ae03b1609991e",
+    "source_hash": "e003663ecfb3a7b6163b7a5895d4d26cfd5d7e42c508658022cf6d90c8ce338e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3513,6 +3513,97 @@
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://c, sha256 6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1; https://w, sha256 d186f0321098fc171e06272da7f2acc7ef36eb5c0b12fb9715665ec44b13b472)."
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "11-04",
+        "patron"
+      ],
+      "divisor": "26",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "metalmeccanico-artigianato-rinnovo-2024",
+            "title": "CCNL Area Meccanica artigianato, accordo di rinnovo 19 novembre 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          },
+          "page": "14",
+          "section": "Nuovo articolo Festività (Parte generale), Impiegati",
+          "quote": "Qualora una delle festività elencate ai punti b), c) e d) del 1° comma cada di domenica, agli impiegati è dovuto in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione globale di fatto, pari a 1/26 della retribuzione stessa."
+        },
+        "transformation": "Impiegati and quadri: the holidays of points b), c) and d) (the patron) on a Sunday, and 4 November celebrated on a Sunday ('il lavoratore beneficerà del trattamento economico previsto per le festività che coincidono con la domenica'), a 26th of the retribuzione globale di fatto. No pay on the compensatory rest day: the clause does not pay the rest day.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2024-11-19",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-metalmeccanico-artigianato-sunday-holidays"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page."
+      },
+      "by_category": {
+        "operaio": {
+          "holidays": [
+            "04-25",
+            "05-01",
+            "06-02",
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "08-15",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26",
+            "11-04"
+          ],
+          "week_hours_divisor": "6",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "metalmeccanico-artigianato-rinnovo-2024",
+                "title": "CCNL Area Meccanica artigianato, accordo di rinnovo 19 novembre 2024 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+                "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+              },
+              "page": "13",
+              "section": "Nuovo articolo Festività (Parte generale), Operai",
+              "quote": "Per il trattamento delle festività di cui ai punti b) e c) valgono le norme di legge. Le festività che coincidono con la domenica saranno retribuite nella misura di 1/6 dell'orario contrattuale. Per quanto riguarda la festività la cui celebrazione è spostata alla domenica precedente (4 novembre), il lavoratore beneficerà del trattamento economico previsto per le festività che coincidono con la domenica."
+            },
+            "transformation": "Operai: the holidays of points b) and c) and 4 November on a Sunday, each paid a sixth of the contractual week (40 hours) at the hourly pay (the monthly pay over 173); the patron (point d) is not in the clause.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-11-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-metalmeccanico-artigianato-sunday-holidays"
+            },
+            "note": "Scanned PDF: the quote is read from the OCR of the page."
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -3907,6 +3998,27 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-metalmeccanico-artigianato-sunday-holidays",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The new article Festività of the renewal of 19 November 2024 (PDF pp. 13-14), OCR.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          }
+        ],
+        "findings": [
+          "Operai: holidays b) and c) and 4 November on a Sunday paid 1/6 of the contractual week; impiegati: holidays b), c), d) and 4 November paid 1/26. Recorded as work_rules.sunday_holidays with by_category[operaio]."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ],

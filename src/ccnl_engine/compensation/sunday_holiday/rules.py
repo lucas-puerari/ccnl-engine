@@ -41,8 +41,10 @@ __all__ = [
     "EASTER",
     "FOURTH_NOVEMBER",
     "STATUTORY",
+    "clause_of",
     "divisor",
     "employed",
+    "hours_divisor",
     "monthly_pay",
     "sundays",
     "unsourced",
@@ -58,6 +60,8 @@ STATUTORY = frozenset({"04-25", "05-01", "06-02"})
 _NOVEMBER = 11
 _SUNDAY = 6
 _ZERO = Decimal(0)
+#: Normal weekly hours of the law (D.Lgs. 66/2003 art. 3).
+_LEGAL_WEEK = Decimal(40)
 _DIVISORS = {
     DailyDivisorMethod.BY_22: Decimal(22),
     DailyDivisorMethod.BY_25: Decimal(25),
@@ -143,8 +147,7 @@ def sundays(ctx: RunContext) -> list[tuple[str, dt.date]]:
         the employer's patron saint holiday when the clause lists ``patron``.
     """
     year, month = ctx.request.period_id.year, ctx.request.period_id.month
-    rules = ctx.contract.ccnl.work_rules
-    clause = None if rules is None else rules.sunday_holidays
+    clause = clause_of(ctx)
     rest = _rest_day(ctx, clause)
     calendar = ctx.repo.load_national_holidays().holidays
     dated = [(holiday, holiday.on(year)) for holiday in calendar]
@@ -176,14 +179,31 @@ def sundays(ctx: RunContext) -> list[tuple[str, dt.date]]:
     return found
 
 
-def divisor(rules: CCNLWorkRules | None) -> Decimal | None:
-    """Return the divisor of the daily quota.
+def clause_of(ctx: RunContext) -> SundayHolidayPay | None:
+    """Return the Sunday holiday clause of the worker of the run.
+
+    Returns:
+        The clause of the worker's category when the CCNL has one, the CCNL
+        clause otherwise; ``None`` without a clause, or for an unknown
+        category on a CCNL that pays the categories apart.
+    """
+    rules = ctx.contract.ccnl.work_rules
+    clause = None if rules is None else rules.sunday_holidays
+    if clause is None or not clause.by_category:
+        return clause
+    category = ctx.worker_category
+    return None if category is None else clause.by_category.get(category, clause)
+
+
+def divisor(
+    rules: CCNLWorkRules | None, clause: SundayHolidayPay | None
+) -> Decimal | None:
+    """Return the divisor of the monthly pay one holiday is paid.
 
     Returns:
         The divisor of the clause, else of the CCNL absences (26 without
         absence rules); ``None`` for an absence method with no divisor.
     """
-    clause = None if rules is None else rules.sunday_holidays
     if clause is not None and clause.divisor is not None:
         return clause.divisor
     absence = None if rules is None else rules.absence_rules
@@ -206,6 +226,30 @@ def monthly_pay(chain: MonthlyPayChain, excluded: frozenset[str]) -> Decimal:
         if (not a.in_kind or a.in_global_pay) and a.code not in excluded
     )
     return money(chain.base + chain.seniority + sum(allowances, _ZERO))
+
+
+def hours_divisor(ctx: RunContext, clause: SundayHolidayPay) -> Decimal | None:
+    """Return the divisor of the monthly pay of a clause paid in hours.
+
+    Returns:
+        The hourly divisor over the hours a holiday is paid; ``None`` for a
+        clause paid a daily quota, or without an hourly divisor in force.
+    """
+    week = None
+    rules = ctx.contract.ccnl.work_rules
+    if clause.week_hours_divisor is not None:
+        supplements = None if rules is None else rules.time_supplements
+        stated = (
+            None if supplements is None else supplements.hourly_divisor_weekly_hours
+        )
+        week = (stated or _LEGAL_WEEK) / clause.week_hours_divisor
+    hours = clause.hours or week
+    level = ctx.contract.level
+    series = level.hourly_divisor or ctx.contract.ccnl.parameters.hourly_divisor
+    period = series.period_at(ctx.contract.tctx.competence)
+    if hours is None or period is None or period.value is None:
+        return None
+    return Decimal(period.value) / hours
 
 
 def whole_year(ctx: RunContext) -> bool:

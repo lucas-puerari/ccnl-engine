@@ -7,6 +7,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["AddedHolidays", "ExHolidayPay", "SundayHolidayPay", "WeekDaysDivisor"]
@@ -102,6 +103,16 @@ class SundayHolidayPay(BaseModel):
             stated in ``Employment.full_time_week_days``, in place of
             ``divisor`` (BCC art. 114: 26 on a six-day week).
         added_from: Holidays paid only from a later day.
+        hours: Hours of the hourly pay (the monthly pay over the CCNL hourly
+            divisor) a holiday is paid instead of a daily quota (Tessile
+            artigianato art. 111: "8 ore della retribuzione di fatto").
+        week_hours_divisor: The divisor of the contractual week whose hours
+            of the hourly pay a holiday is paid (Metalmeccanico artigianato:
+            "1/6 dell'orario contrattuale", 6); the week is the one of the
+            hourly divisor, 40 hours without one (D.Lgs. 66/2003 art. 3).
+        by_category: The clause of a worker category in place of this one
+            (operai paid in hours, impiegati a 26th); on a CCNL that has it
+            an unknown category reads no clause.
         provenance: The CCNL clause.
     """
 
@@ -119,6 +130,9 @@ class SundayHolidayPay(BaseModel):
     fourth_november_on_sunday: bool = False
     annual_share: Decimal | None = Field(default=None, gt=0, le=1)
     week_days_divisors: tuple[WeekDaysDivisor, ...] = ()
+    hours: Decimal | None = Field(default=None, gt=0)
+    week_hours_divisor: Decimal | None = Field(default=None, gt=0)
+    by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
     provenance: RuleProvenance
 
     def holidays_on(self, day: date) -> frozenset[str]:

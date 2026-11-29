@@ -25,7 +25,9 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
+    clause_of,
     divisor,
+    hours_divisor,
     monthly_pay,
     sundays,
     unsourced,
@@ -259,7 +261,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         month of its own.
     """
     rules = ctx.contract.ccnl.work_rules
-    clause = None if rules is None else rules.sunday_holidays
+    clause = clause_of(ctx)
     ex = _ex_november_fourth(ctx, clause)
     found = sundays(ctx)
     days = [
@@ -267,7 +269,9 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         for code, d in found
         if code in (STATUTORY if clause is None else clause.holidays_on(d))
     ]
-    by = divisor(rules)
+    by = divisor(rules, clause)
+    if clause is not None and (clause.hours or clause.week_hours_divisor):
+        by = hours_divisor(ctx, clause)
     # A paid holiday without a daily divisor the engine applies is open too.
     open_clause = bool(found) and (
         unsourced(clause, found, unpayable=bool(days) and by is None)
