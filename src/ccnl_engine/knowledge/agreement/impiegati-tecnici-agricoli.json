@@ -169,7 +169,7 @@
       },
       {
         "kind": "simplification",
-        "text": "FIA SANITARIO in a year served in part: the instalments of January and June (art. 42) are exact for a year served whole. The FIA regulation in force from 1 January 2025 (https://www.fondofia.it/wp-content/uploads/2025/06/REGOLAMENTO-2025-NEW.pdf, sha256 010f18450252e4a82bf3a6f32dc7f253fddeb9710257c33572958931f826a7a6) charges an enrolment during the year as many twelfths as the months left to 31 December, the month of enrolment excluded, in one payment (artt. 6, 15); on dismissal the employer owes the whole year, on resignation only the period served (art. 11). Not modelled: the run of a worker hired after 1 January or leaving within the year posts the instalments of a whole year.",
+        "text": "FIA SANITARIO on an end in the year other than a dismissal: the FIA regulation 2025 (art. 11) has the employer pay 'solo per il periodo di servizio prestato' on a resignation, and nothing on a mutual agreement or a death; it says neither how a month served in part counts nor whether the instalments already charged (January, June), which always cover the months served, are recovered. The engine charges the instalments as they fall and recovers nothing.",
         "capability": "contractual_funds",
         "monetary_impact": "yes",
         "limitation": {
@@ -177,7 +177,20 @@
           "applies_when": {
             "trigger": "path"
           },
-          "remediation": "Model the FIA regulation for a year served in part: twelfths of the months left after the enrolment month in one payment, the whole year on dismissal, the period served on resignation; then remove this note."
+          "remediation": "Find the rule of the FIA on the contributions already paid for a worker who resigns, then model the recovery and remove this note.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.fondofia.it/wp-content/uploads/2025/06/REGOLAMENTO-2025-NEW.pdf",
+              "sha256": "010f18450252e4a82bf3a6f32dc7f253fddeb9710257c33572958931f826a7a6",
+              "title": "FIA regulation in force from 1 January 2025, arts. 6, 11, 13-15: the period served on a resignation, no rule on a month in part or on a refund."
+            },
+            {
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli.pdf",
+              "sha256": "b07ddc16fda23b119d1620e48b6b85c3f0a745deffc7c1f096a54fe8ea34b679",
+              "title": "CCNL 18 June 2024, art. 42 (FLAI copy): instalments and waiver, nothing on an end in the year."
+            }
+          ]
         }
       },
       {
@@ -482,6 +495,28 @@
         "findings": [
           "Art. 42: every quadro and impiegato is enrolled unless waiving in writing; modelled with opt_in_from and fund_opt_ins.",
           "Art. 42: the yearly contribution is paid in two equal instalments by 10 January and 30 June, the worker share withheld each half-year; charged in January and June instead of twelfths."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-impiegati-tecnici-agricoli-fia-year",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "FIA regulation in force from 1 January 2025, arts. 6, 11 and 15, text layer.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondofia.it/wp-content/uploads/2025/06/REGOLAMENTO-2025-NEW.pdf",
+            "sha256": "010f18450252e4a82bf3a6f32dc7f253fddeb9710257c33572958931f826a7a6"
+          }
+        ],
+        "findings": [
+          "Arts. 6 and 15: an enrolment after 10 January owes the twelfths of the months left, the month of enrolment excluded, in one payment; art. 11: on a dismissal the employer owes the whole year. Modelled with enrolment_twelfths.",
+          "Art. 11: on a resignation the employer owes the period served; no rule on a month in part or a refund: declared residual."
         ],
         "independence": "same_process",
         "checked": [
@@ -896,7 +931,7 @@
             "section": "Art. 42 - Fondo integrativo sanitario (FIA)",
             "quote": "Sono iscritti al Fondo, salvo rinuncia scritta, tutti i quadri e gli impiegati ai quali si applica il presente contratto. [...] A decorrere dal 1° gennaio 2025 il contributo del datore di lavoro per l’iscrizione al Fondo, è di euro 520,00 annui e il dipendente contribuisce al Fondo con una quota di euro 100,00 annui, anche per le spese di gestione e di sviluppo del Fondo medesimo [...] II datore di lavoro dovrà effettuare il versamento dell'intera contribuzione dovuta annualmente al Fondo, in due rate di pari importo, di cui la prima entro il 10 gennaio e la seconda entro il 30 giugno di ciascun anno, trattenendo semestralmente sulla retribuzione del dipendente la quota contributiva anticipata per il medesimo."
           },
-          "transformation": "Employer 520.00 and worker 100.00 a year from 2025 (470.00 and 100.00 until 2024, footnote 10), charged in two equal instalments in January and June, the months of the two payments (10 January, 30 June), the worker share withheld with each. Every quadro and impiegato is enrolled unless waiving in writing: the run names the worker who has not waived it in fund_opt_ins.",
+          "transformation": "Employer 520.00 and worker 100.00 a year from 2025 (470.00 and 100.00 until 2024, footnote 10), charged in two equal instalments in January and June, the months of the two payments (10 January, 30 June), the worker share withheld with each. Every quadro and impiegato is enrolled unless waiving in writing: the run names the worker who has not waived it in fund_opt_ins. Hired after 10 January, the worker owes in the month of hiring the twelfths of the months left after it and no instalment of that year; dismissed, the instalments not yet charged in the month of leaving (FIA regulation in force from 1 January 2025, arts. 6, 11 and 15, https://www.fondofia.it/wp-content/uploads/2025/06/REGOLAMENTO-2025-NEW.pdf, sha256 010f18450252e4a82bf3a6f32dc7f253fddeb9710257c33572958931f826a7a6).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -912,7 +947,8 @@
           1,
           6
         ],
-        "opt_in_from": "2024-01-01"
+        "opt_in_from": "2024-01-01",
+        "enrolment_twelfths": true
       }
     ]
   },
@@ -1385,7 +1421,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae267380da07c83793b5d50aa32e130ddd71bbfa2691e2caa27518b2ef0acc16",
+    "source_hash": "5048b291162655aa147bec1d3e961c311cef2e064f3c53c16215bdbbf9b7e16c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

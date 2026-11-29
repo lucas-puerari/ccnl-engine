@@ -70,14 +70,11 @@ _SENIORITY = SeniorityFact(36, date(_YEAR, 1, 1), SenioritySource.PAYSLIP)
 #:   16-level classification in force from 1 February 2026
 #:   (https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551);
 #: - lavanderie-industriali-assosistema: tranche of 1 May 2026
-#:   (https://www.assosistema.it/11527-2/);
-#: - metalmeccanico-confimi-pmi: table "Categoria 2 - 01/06/2026"
-#:   (https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=445).
+#:   (https://www.assosistema.it/11527-2/).
 _LATE_TABLES = {
     "anas": date(_YEAR, 3, 1),
     "igiene-ambientale-utilitalia": date(_YEAR, 2, 1),
     "lavanderie-industriali-assosistema": date(_YEAR, 5, 1),
-    "metalmeccanico-confimi-pmi": date(_YEAR, 6, 1),
 }
 
 

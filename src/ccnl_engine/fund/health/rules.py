@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
+from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.fund.contractual.policies import ends_within
 
 if TYPE_CHECKING:
@@ -18,9 +19,17 @@ if TYPE_CHECKING:
     from ccnl_engine.fund.health.services import FundOutcome
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["PARTIAL_YEAR_VARIANT", "excluded", "partial_year_paths", "with_opt_ins"]
+__all__ = [
+    "PARTIAL_YEAR_VARIANT",
+    "excluded",
+    "partial_year_paths",
+    "with_opt_ins",
+    "yearly_share",
+]
 
 _FACT = "fund_opt_ins"
+#: Day of January after which an enrolment owes twelfths (FIA reg. art. 6).
+_ENROLMENT_DAY = 10
 #: Variant of the CCNL limitation on a yearly fund in a year served in part.
 PARTIAL_YEAR_VARIANT = "health_fund_partial_year"
 _Funds = tuple["ContractualFund", ...]
@@ -129,7 +138,9 @@ def partial_year_paths(ctx: RunContext) -> frozenset[str]:
     ``charged_in_months``) is exact for a year served whole; the run of a
     worker hired after 1 January or leaving within the year of the run
     traverses ``<ccnl id>/health_fund_partial_year`` (a limitation only
-    the CCNLs that declare it report).
+    the CCNLs that declare it report).  A fund with ``enrolment_twelfths``
+    settles the hiring and the dismissal: only another end in the year
+    traverses it.
 
     Returns:
         The path, or nothing.
@@ -140,6 +151,39 @@ def partial_year_paths(ctx: RunContext) -> frozenset[str]:
         return frozenset()
     year = ctx.contract.tctx.competence.year
     ended = period.ended_on
-    if period.started_on <= date(year, 1, 1) and (ended is None or ended.year > year):
+    leaves = ended is not None and ended.year == year
+    if all(f.enrolment_twelfths for f in funds if f.charged_yearly):
+        open_end = leaves and period.ended_by is not TerminationCause.DISMISSAL
+    else:
+        open_end = leaves or period.started_on > date(year, 1, 1)
+    if not open_end:
         return frozenset()
     return frozenset({f"{ctx.contract.ccnl.meta.ccnl_id}/{PARTIAL_YEAR_VARIANT}"})
+
+
+def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
+    """Return the share of the yearly amounts the run is charged.
+
+    Returns:
+        ``None`` for a fund charged a twelfth every month; otherwise the
+        share of the month (zero in a month not charged), after the hiring
+        and the dismissal of a fund with ``enrolment_twelfths``.
+    """
+    day = ctx.contract.tctx.competence
+    charged = fund.charged_on(day)
+    if charged is None:
+        return None
+    parts = fund.yearly_parts
+    share = Decimal(1) / parts if charged else Decimal(0)
+    period = ctx.request.employment_period
+    if not fund.enrolment_twelfths or period is None:
+        return share
+    start, end = period.started_on, period.ended_on
+    if start.year == day.year and start > date(day.year, 1, _ENROLMENT_DAY):
+        months_left = Decimal(12 - start.month)
+        return months_left / 12 if day.month == start.month else Decimal(0)
+    dismissed = period.ended_by is TerminationCause.DISMISSAL
+    if end is not None and dismissed and (end.year, end.month) == (day.year, day.month):
+        later = sum(1 for month in fund.charged_in_months if month > day.month)
+        return share + Decimal(later) / parts
+    return share

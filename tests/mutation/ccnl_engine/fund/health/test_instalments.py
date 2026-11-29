@@ -8,11 +8,14 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.fund.health.models import ContractualFund
+from ccnl_engine.fund.health.rules import partial_year_paths
 
 
 def _fia() -> ContractualFund:
@@ -61,3 +64,42 @@ def test_wrong_instalment_months_are_refused(
     data = _fia().model_dump() | update
     with pytest.raises(ValueError, match=message):
         ContractualFund.model_validate(data)
+
+
+def test_enrolment_twelfths_need_instalment_months() -> None:
+    """The regulation of the FIA reads instalments; a monthly fund has none."""
+    data = _fia().model_dump() | {"charged_in_months": frozenset()}
+    with pytest.raises(ValueError, match="enrolment_twelfths needs"):
+        ContractualFund.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    ("twelfths", "period", "path"),
+    [
+        (False, EmploymentPeriod(date(2026, 3, 2)), True),
+        (False, EmploymentPeriod(date(2025, 3, 1)), False),
+        (True, EmploymentPeriod(date(2026, 3, 2)), False),
+        (True, EmploymentPeriod(date(2025, 3, 1), date(2026, 5, 31)), True),
+    ],
+    ids=["no_rule_hired", "no_rule_whole_year", "rule_hired", "rule_leaves"],
+)
+def test_the_partial_year_path(
+    twelfths: bool,
+    period: EmploymentPeriod,
+    path: bool,
+) -> None:
+    """Without the rule a hiring in the year is open; with it only an end."""
+    ccnl = load_ccnl("impiegati-tecnici-agricoli")
+    funds = tuple(
+        f.model_copy(update={"enrolment_twelfths": twelfths})
+        for f in ccnl.parameters.health_funds
+    )
+    params = ccnl.parameters.model_copy(update={"health_funds": funds})
+    ctx = SimpleNamespace(
+        request=SimpleNamespace(employment_period=period),
+        contract=SimpleNamespace(
+            ccnl=ccnl.model_copy(update={"parameters": params}),
+            tctx=SimpleNamespace(competence=date(2026, 5, 1)),
+        ),
+    )
+    assert bool(partial_year_paths(ctx)) is path  # type: ignore[arg-type]
