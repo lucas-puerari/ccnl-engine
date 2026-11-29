@@ -198,7 +198,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [tessile-smi](../contracts/tessile-smi.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 3 rows | 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 7 non-native capabilities |
 | [trasporto-ferroviario-agens](../contracts/trasporto-ferroviario-agens.md) | `trasporti-logistica` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
-| [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 6 non-native capabilities |
+| [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability |
 | [turismo-federalberghi](../contracts/turismo-federalberghi.md) | `turismo` | production | — | 6 rows | 6 open requirements; 2 monetary limitations; 4 outside_input limitations; 2 non-native capabilities; 2 declared residuals |
 | [turismo-federalberghi-alberghi-minori](../contracts/turismo-federalberghi-alberghi-minori.md) | `turismo` | exploratory | — | 7 rows | 7 open requirements; 3 monetary limitations; 4 outside_input limitations; 2 non-native capabilities; 1 declared residual |
 | [uneba-uneba](../contracts/uneba-uneba.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

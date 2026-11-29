@@ -13,7 +13,9 @@ from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.sickness.term.rules import DailyQuota
 
 
-@pytest.mark.parametrize("name", ["metalmeccanico-confapi"])
+@pytest.mark.parametrize(
+    "name", ["metalmeccanico-confapi", "metalmeccanico-federmeccanica"]
+)
 def test_march_patron_holiday_requires_target_and_local_date(name: str) -> None:
     """31 INPS days x 80 = 2480; ordinary integration = 3000 - 2480 = 520.
 

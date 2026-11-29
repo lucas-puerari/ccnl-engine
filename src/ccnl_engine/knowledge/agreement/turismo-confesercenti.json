@@ -6744,13 +6744,13 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "6c5d10a796df4b952de23baeb8f61866141ebd794c928b0c7f43871a657838f4",
+    "source_hash": "0afc56611fc6bd33e19938808db0d00d704df58102d29cd1f6f911a90826a5ba",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -6894,6 +6894,199 @@
               "extraction_timestamp": "2026-09-08T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2022-01-01"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-246905",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          },
+          "page": "110",
+          "section": "Art. 158 c. 1; Art. 155 c. 1",
+          "quote": "- 172 per il personale con orario normale di quaranta ore settimanali."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-turismo-confesercenti-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Aziende alberghiere: lavoro ordinario notturno; per i lavoratori notturni individuati dall'art. 127, dalle 23:30 alle 06:30 (art. 225); regola generale dell'art. 223 dalle 24:00 alle 06:00.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-246905",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "163",
+              "section": "Artt. 223 c. 1, 225 c. 2",
+              "quote": "2. A decorrere dal 1° luglio 2001, per le lavoratrici e i lavoratori notturni, così come individuati dal comma 1 dell'art. 127, le maggiorazioni per lavoro notturno previste dall'art. 223 sono applicate per le ore di lavoro notturno svolte dalle ore 23:30 alle ore 6:30 del mattino, salvo diverse previsioni della contrattazione integrativa."
+            },
+            "transformation": "Aziende alberghiere: lavoro ordinario notturno; per i lavoratori notturni individuati dall'art. 127, dalle 23:30 alle 06:30 (art. 225); regola generale dell'art. 223 dalle 24:00 alle 06:00.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-turismo-confesercenti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_QUALIFIED_1",
+          "description": "Personale con qualifica notturna: 12% (art. 223 c. 2, ruolo qualifica_notturna)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.12"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-246905",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "162",
+              "section": "Art. 223 c. 2",
+              "quote": "2. A decorrere dal 1° giugno 1990, al personale con qualifica notturna la maggiorazione di cui sopra compete nella misura del 12 per cento in quanto della specificità delle loro prestazioni si è già tenuto conto ai fini dell'inquadramento e dei relativi livelli retributivi."
+            },
+            "transformation": "Personale con qualifica notturna: 12% (art. 223 c. 2, ruolo qualifica_notturna)",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-turismo-confesercenti-time-supplements"
+            }
+          },
+          "role": "qualifica_notturna"
+        },
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Aziende alberghiere: festività dell'art. 134; le ore lavorate sono pagate oltre alla normale retribuzione.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-246905",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "163",
+              "section": "Art. 227 c. 1",
+              "quote": "1. AI personale che presta la propria opera nelle festività di cui all'art. 134 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del 20 per cento per lavoro festivo."
+            },
+            "transformation": "Aziende alberghiere: festività dell'art. 134; le ore lavorate sono pagate oltre alla normale retribuzione.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-turismo-confesercenti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Domenica ordinaria con riposo settimanale in altro giorno; base specifica: sola paga base e contingenza, non l'intera retribuzione oraria dell'art. 158.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "1991-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-246905",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "95",
+              "section": "Art. 133 c. 1",
+              "quote": "1. A partire dal 1° gennaio 1991, ai lavoratori che, ai sensi della legge 22 febbraio 1934, n. 370, godano del riposo settimanale in giornata diversa dalla domenica, verrà corrisposta una indennità in cifra fissa pari al dieci per cento della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
+            },
+            "transformation": "Domenica ordinaria con riposo settimanale in altro giorno; base specifica: sola paga base e contingenza, non l'intera retribuzione oraria dell'art. 158.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
+              "effective_from": "1991-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-29T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-29-ai-turismo-confesercenti-time-supplements"
             }
           }
         }
@@ -7098,6 +7291,72 @@
         "transformation": "Half the average daily hours of the previous pay period is the statutory criterion of art. 32 c. 1-ter restated, not a number of hours equated to a day of leave: day_hours = null, regulated = false. The monthly application for fractions shorter than fifteen days (comma 4, PDF p. 135) is a procedure, not a computation. No part-time scaling is stated. Text signed 22 July 2024 with effect from 1 July 2024.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.15",
+        "base": "pay",
+        "divisor": "26",
+        "partial_from_hours": "6",
+        "partial_rate": "0.10",
+        "habitual_rate": "0.10"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-246905",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          },
+          "page": "259",
+          "section": "Art. 397 cc. 2 lett. a-d, 3 e 6 (solo imprese di viaggio e turismo)",
+          "quote": "d. un'indennità di trasferta pari al quindici per cento di un ventiseiesimo della retribuzione mensile per ogni giornata intera di assenza; per le assenze inferiori alle ventiquattro ore, ma superiori alle sei ore, spetterà il dieci per cento di un ventiseiesimo della retribuzione mensile. 3. Nei confronti del personale le cui mansioni comportino viaggi abituali, la misura dell'indennità di trasferta sarà in ogni caso pari al dieci per cento calcolato come sopra."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-11-29T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-11-29-ai-turismo-confesercenti-time-supplements"
+        },
+        "transformation": "15% of the monthly pay over 26 for each whole day away, 10% for an absence over 6 and under 24 hours, 10% in every case for the staff whose duties require habitual travel. The CCNL says nothing on the TFR: the event states tfr_base."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-246905",
+              "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+              "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+            },
+            "page": "162",
+            "section": "Art. 222 (Ripartizione orario di lavoro giornaliero); art. 155 (elementi della retribuzione)",
+            "quote": "1. Il lavoro giornaliero si svolge in uno o due turni. Diversi e più funzionali criteri di distribuzione dell'orario di lavoro giornaliero reclamati dalla peculiare natura dell'attività ricettiva potranno essere negoziati dalle parti a livello aziendale."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-29T00:00:00Z",
+            "effective_from": "2024-07-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-29T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-29-ai-turismo-confesercenti-time-supplements"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -7284,6 +7543,30 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-11-29-ai-turismo-confesercenti-time-supplements",
+        "date": "2026-11-29",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[2:holiday], bands[3:sunday].",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale con qualifica notturna); travel: kind share applied by hand; none.shift_work: skipped.",
+          "Art. 223 cc. 1-2 (p. 162, OCR checked on the page): ordinary night 25%, 12% for the staff with a night qualification (role qualifica_notturna); art. 222: one or two daily shifts with no shift premium (none_in_ccnl); the trasferta of the proposal (15% of 1/26, 10% under 24 hours past 6, 10% for habitual travel)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
