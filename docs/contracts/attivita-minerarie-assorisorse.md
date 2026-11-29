@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 38 verified / 1 derived / 0 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 53 verified / 1 derived / 0 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -62,6 +62,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 8 (impiegati) and 11 (operai) and n. 10 (apprentices) of the testo integrale of 20 December 2000; renewals 2008-2025 and the accordo interconfederale of 27 October 1946 checked. | corrected | Art. 8: impiegati, a fraction over 15 days counts whole; recorded as accrual_rule_by_category[impiegato].<br>Art. 11: operai, no fraction rule; declared residual accrual_fraction_silent. |
 | 2026-11-29 | claude-opus-5-5 (ai) | The scatti di anzianità across the texts of 2000 and 2004 and the renewals of 2002-2025. | corrected | Renewal of 15 February 2017, p. 16: the scatti are abolished from 1 April 2017; no later renewal restores them. seniority_increments (none) is now sourced. |
+| 2026-11-29 | claude-opus-5-5 (ai) | Art. 24 (parte comune), artt. 10 and 14 (operai), artt. 6 and 10 (impiegati) of the testo coordinato of 6 July 2004; the 2017 renewal checked. | corrected | Hourly divisor 173.33 (not 173); overtime, night, holiday and shift premiums of art. 24; trasferta 15% of the daily pay over 25; absences over 25. |
 
 ## Salary table
 
@@ -276,6 +277,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     HOURLY DIVISOR: 173 assumed (40h/week x 52/12 = 173.33 standard industria convention). Not explicitly confirmed from scanned PDF — verify against Art. orario.
     
     COVERAGE: ~3,000 workers, ~70 enterprises (miniere, cave, saline, metallurgia estrattiva non-ferrosa). INPS code B282 active.
+    
+    Underground daytime overtime is 30% (art. 24 c. 9 f), not modelled apart: the worker underground states the hours as overtime and the 3 points are paid outside. Rotating shifts on a 7 day cycle take the role turni_7_su_7 (Employment.roles).
     
 
 ## Raw data
