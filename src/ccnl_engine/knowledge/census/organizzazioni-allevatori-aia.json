@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "organizzazioni-allevatori-aia",
-  "requirements": [
-    {
-      "id": "oncological_half_pay",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "ONCOLOGICAL AND CHRONIC DEGENERATIVE ILLNESS (art. 26, PDF p. 28): 'i primi sei mesi di conservazione del posto saranno retribuiti al cinquanta per cento' after the twelve paid months, and on request the unpaid conservation rises to 18 months by a resolution of the company's bodies. The engine pays nothing past the 365 days of an illness.",
-      "calculation": "ccnl/organizzazioni-allevatori-aia:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay at 50% the first six months past the comporto of a serious illness (SicknessEpisode.serious_illness).",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "organizzazioni-allevatori-aia/oncological_half_pay"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

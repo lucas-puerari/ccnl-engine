@@ -10,15 +10,12 @@ A CCNL with a :class:`~ccnl_engine.sickness.integration.models.SicknessCumulatio
   days of the chain up to the full-pay days of the seniority band are paid
   in full, the later ones at the rate of the step of the band holding them
   (PA comparti: 90%, then 50%), else at the reduced rate;
-- the comporto: the sick days within the ``window_years``, or the months
-  of the band's own window, that end on the day.  A day past the comporto
-  days of the band is outside what the CCNL integrates;
-- the short absences of the calendar year: from the ``from_event``-th
-  absence of at most ``max_days`` days, its first days are paid at the
-  reduced rate of its rank, unless the CCNL exempts it.
+- the comporto: the sick days of the band's window that end on the day; a
+  day past it, or past the comporto of one illness, is not integrated;
+- the short absences of the year: from the ``from_event``-th, their first
+  days are paid at the reduced rate of their rank.
 
-The seniority band is the one of the first day of the episode.  The counts
-read the episodes the state records; what the days before
+The band is the one of the first day of the episode; what the days before
 :attr:`SicknessWorker.known_from` could change is reported by
 :mod:`~ccnl_engine.sickness.cumulation.results`.
 """
@@ -125,10 +122,8 @@ class CumulativeTreatment:
     def chain(self) -> tuple[int, date]:
         """Days of the earlier episodes of the chain, and its first day.
 
-        The chain goes back through the recorded episodes while fewer than
-        ``reset_after_days`` days of work separate one from the next; a
-        window count (no ``reset_after_days``) has no chain before the
-        episode.
+        The chain goes back while fewer than ``reset_after_days`` days of
+        work separate two episodes; a window count has none before it.
         """
         start, days = self.episode.started_on, 0
         reset = self.cumulation.reset_after_days
@@ -148,8 +143,7 @@ class CumulativeTreatment:
     ) -> tuple[int, date]:
         """Return the chain of ``linked`` after a restart past the full pay.
 
-        An episode starting ``restart_after_full_pay_months`` after the day
-        the full pay ended starts the chain anew.
+        ``restart_after_full_pay_months`` after the full pay ended, anew.
 
         Returns:
             The days of the earlier episodes of the chain and its first day.
@@ -171,8 +165,7 @@ class CumulativeTreatment:
         """Return the days of the treatment chain up to ``day``.
 
         Returns:
-            The earlier days of the chain plus the episode up to ``day``;
-            the sick days of the window for a window count.
+            The chain's earlier days plus the episode's; a window's sick days.
         """
         if self.cumulation.reset_after_days is None:
             return self.window_days(day, self.band.pay_window_months)
@@ -364,7 +357,7 @@ class CumulativeTreatment:
             Whether the day is past the comporto of the window or of the
             illness, and its rates.
         """
-        single = self.band.single_comporto_days
+        single = self._single_limit()
         count = self.chain_days(day)
         rate = self._rate(count, day)
         short = self.cumulation.short_absences
@@ -377,6 +370,13 @@ class CumulativeTreatment:
             rate=rate,
             carenza_rate=min(self.rules.carenza_integration_rate, rate),
         )
+
+    def _single_limit(self) -> int | None:
+        band = self.band
+        if band.single_comporto_days is None or band.serious_comporto_days is None:
+            return band.single_comporto_days
+        serious = max(band.single_comporto_days, band.serious_comporto_days)
+        return serious if self.special_eligible() else band.single_comporto_days
 
     def _rate(self, count: int, day: date) -> Decimal:
         """Return the integration rate of ``day``, the ``count``-th of the chain.

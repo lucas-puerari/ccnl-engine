@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | inps_employer, sickness |
+| **Limits of this contract** | inps_employer |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -117,13 +117,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `inps_employer` applies; contract type in apprentice.
 
     **Remediation:** Source the apprentice rates of agricoltura (an INPS circular or an association table of 2026), mark the apprentice block of contribution/2026/agricoltura.json derived, then remove this note.
-
-!!! warning "organizzazioni-allevatori-aia/oncological_half_pay · sickness · impact yes · open"
-    ONCOLOGICAL AND CHRONIC DEGENERATIVE ILLNESS (art. 26, PDF p. 28): 'i primi sei mesi di conservazione del posto saranno retribuiti al cinquanta per cento' after the twelve paid months, and on request the unpaid conservation rises to 18 months by a resolution of the company's bodies. The engine pays nothing past the 365 days of an illness.
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Pay at 50% the first six months past the comporto of a serious illness (SicknessEpisode.serious_illness).
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
