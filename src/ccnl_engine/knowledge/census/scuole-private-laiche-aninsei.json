@@ -1,37 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "scuole-private-laiche-aninsei",
-  "requirements": [
-    {
-      "id": "rule_additional_months_2024_06_15",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/scuole-private-laiche-aninsei.json#additional_months[2024-06-15]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/scuole-private-laiche-aninsei.json#additional_months[2024-06-15]"
-        ]
-      }
-    },
-    {
-      "id": "salario_di_anzianita",
-      "institute": "seniority",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 24: hire-date cohort allowances remain modelled. For workers hired before 31 December 1995, add the worker's actual monthly pre-1998 scatti balance to the cohort amount using IndividualElement(code='pre_1998_scatti', monthly=<preserved monthly balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). The balance is paid monthly, included in December pay for the thirteenth (Art. 21), and in ordinary TFR pay (Art. 66). Do not calculate a balance from the 5% rate without the historical worker pay and accrual record.",
-      "calculation": "ccnl/scuole-private-laiche-aninsei:coverage.notes",
-      "state": "absent",
-      "remediation": "Supply the worker's actual preserved monthly pre-1998 scatti balance as an individual element; without it, the old scatti cannot be reconstructed from the hire-date bands.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "scuole-private-laiche-aninsei/salario_di_anzianita"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

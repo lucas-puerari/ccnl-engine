@@ -34,7 +34,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | seniority |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 36 verified / 71 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 45 verified / 67 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-15 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-02 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -62,6 +62,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-09 | claude-opus-5-5 (ai) | Historic scatti, thirteenth and TFR, pp. 51, 53, 82. | confirmed | — |
 | 2026-11-16 | claude-opus-5-5 (ai) | Travel allowance: the clause located in the cited file by sha256. | corrected | Applied: travel delegated to second-level bargaining. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 38 (PDF p. 68), holidays falling on a Sunday. | corrected | The clause lists no holiday: by the maintainer's decision of 2026-11-29 'tutte le festività civili e religiose' are the national holidays and the patron (art. 39 declares it festivo), without Easter Sunday, with 4 November and without 4 October; a 26th of the retribuzione globale each. |
+| 2026-12-02 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.<br>Left out: travel: kind delegated applied by hand. |
+| 2026-12-02 | claude-opus-5-5 (ai) | Art. 38 c. 8 (overtime coefficients, PDF p. 68) art. 21 (tredicesima, PDF p. 51) and art. 24 (salario di anzianità, pp. 58-59) of the CCNL ANINSEI 2024-2027, located in the cited file by sha256. | corrected | Corrected: the overtime is 25% weekday, 45% night, 50% holiday, 65% night holiday (coefficients 1,25, 1,45, 1,50, 1,65), not 35/40/50/60.<br>The preserved salario di anzianità of earlier contracts is stated as an individual element. |
 
 ## Salary table
 
@@ -105,13 +107,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "scuole-private-laiche-aninsei/salario_di_anzianita · seniority · impact yes · open"
-    Art. 24: hire-date cohort allowances remain modelled. For workers hired before 31 December 1995, add the worker's actual monthly pre-1998 scatti balance to the cohort amount using IndividualElement(code='pre_1998_scatti', monthly=<preserved monthly balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). The balance is paid monthly, included in December pay for the thirteenth (Art. 21), and in ordinary TFR pay (Art. 66). Do not calculate a balance from the 5% rate without the historical worker pay and accrual record.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Supply the worker's actual preserved monthly pre-1998 scatti balance as an individual element; without it, the old scatti cannot be reconstructed from the hire-date bands.
 
 !!! warning "scuole-private-laiche-aninsei/apprentice_seniority · seniority · impact unknown · unsourced"
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
@@ -290,6 +285,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     HOURLY DIVISOR (Art. 27): 165 h/month for 38h/week full-time. The contract table lists divisors for reduced weekly hours (36h=156, 34h=147, 32h=139, 24h=104, 21h=91, 18h=78); each is 165 scaled by hours/38, matching part_time_pct equivalents. hourly_divisor=165 is exact — no simplification.
     
     ADDITIONAL MONTHS (Art. 21): 13 (tredicesima only, paid by 16 December).
+    
+    SALARIO DI ANZIANITA' (art. 24, PDF pp. 58-59): the hire-date cohort amounts are modelled. A worker who already had a salario di anzianità of earlier contracts adds it ('tale importo va ad incrementare quanto già percepito'): the caller states the preserved monthly balance of the scatti of 1997 as IndividualElement(code='pre_1998_scatti', absorbable=False, extra_months=True, tfr_relevant=True); it is not rebuilt from the 5% rate.
     
     APPRENTICESHIP (Art. 9.7): percentages 85/90/100% over 36 months confirmed from Art. 9.7 of ANINSEI CCNL 2024-2027 PDF. Destination level list not specified in available pages; all nine levels modelled as destinations (conservative assumption — no restriction applied). This may overstate eligible levels but never understates payroll cost.
     

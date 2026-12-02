@@ -60,17 +60,9 @@
         "text": "ADDITIONAL MONTHS (Art. 21): 13 (tredicesima only, paid by 16 December)."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 24: hire-date cohort allowances remain modelled. For workers hired before 31 December 1995, add the worker's actual monthly pre-1998 scatti balance to the cohort amount using IndividualElement(code='pre_1998_scatti', monthly=<preserved monthly balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). The balance is paid monthly, included in December pay for the thirteenth (Art. 21), and in ordinary TFR pay (Art. 66). Do not calculate a balance from the 5% rate without the historical worker pay and accrual record.",
+        "kind": "info",
+        "text": "SALARIO DI ANZIANITA' (art. 24, PDF pp. 58-59): the hire-date cohort amounts are modelled. A worker who already had a salario di anzianità of earlier contracts adds it ('tale importo va ad incrementare quanto già percepito'): the caller states the preserved monthly balance of the scatti of 1997 as IndividualElement(code='pre_1998_scatti', absorbable=False, extra_months=True, tfr_relevant=True); it is not rebuilt from the 5% rate.",
         "capability": "seniority",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "salario_di_anzianita",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Supply the worker's actual preserved monthly pre-1998 scatti balance as an individual element; without it, the old scatti cannot be reconstructed from the hire-date bands."
-        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -154,9 +146,30 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "51",
+              "section": "Art. 21 - Tredicesima mensilità, Parte seconda",
+              "quote": "A tutto il personale dipendente viene corrisposta entro il 16 dicembre una tredicesima mensilità pari alla retribuzione in atto nel mese di dicembre, esclusi gli assegni familiari."
+            },
+            "transformation": "Twelve monthly payments and the tredicesima of art. 21; the CCNL has no fourteenth.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T12:00:00Z",
+              "effective_from": "2024-06-15",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-aninsei-overtime"
+            }
           }
         }
       ]
@@ -5473,13 +5486,13 @@
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
     "verification_status": "unverified",
-    "source_hash": "5f38946439a29bb9fea269cccfd23ff27b3aade2668d0920b6bbd0d035641fb4",
+    "source_hash": "532d0b1c28c0b290d5db5eefff51fb5e46c16118859b7faf76e45b6f1edc43bc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -5488,10 +5501,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-01-01",
-                "value": 0.35,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2024-06-15",
+                "valid_until": null,
+                "value": "0.25"
               }
             ]
           },
@@ -5499,21 +5511,29 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-scuole-private-laiche-aninsei-2024",
-                "title": "CCNL Scuole Private Laiche ANINSEI 2024-2027",
-                "kind": "tabella_retributiva",
-                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf"
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "68",
+              "section": "Art. 38, Parte seconda",
+              "quote": "Ciascuna ora di lavoro straordinario viene compensata con una quota oraria della retribuzione, determinata come al precedente Art. 23 parte seconda, moltiplicata per i seguenti coefficienti: - lavoro straordinario diurno feriale: 1,25;"
             },
+            "transformation": "The coefficient less one is the maggiorazione: 0.25.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-aninsei-overtime"
             }
           }
         },
@@ -5524,10 +5544,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-01-01",
-                "value": 0.4,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2024-06-15",
+                "valid_until": null,
+                "value": "0.45"
               }
             ]
           },
@@ -5535,21 +5554,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-scuole-private-laiche-aninsei-2024",
-                "title": "CCNL Scuole Private Laiche ANINSEI 2024-2027",
-                "kind": "tabella_retributiva",
-                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf"
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "68",
+              "section": "Art. 38, Parte seconda",
+              "quote": "Ciascuna ora di lavoro straordinario viene compensata con una quota oraria della retribuzione, determinata come al precedente Art. 23 parte seconda, moltiplicata per i seguenti coefficienti: - lavoro straordinario notturno feriale: 1,45;"
             },
+            "transformation": "The coefficient less one is the maggiorazione: 0.45.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-aninsei-overtime"
             }
           }
         },
@@ -5560,10 +5587,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2024-06-15",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -5571,21 +5597,29 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-scuole-private-laiche-aninsei-2024",
-                "title": "CCNL Scuole Private Laiche ANINSEI 2024-2027",
-                "kind": "tabella_retributiva",
-                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf"
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "68",
+              "section": "Art. 38, Parte seconda",
+              "quote": "Ciascuna ora di lavoro straordinario viene compensata con una quota oraria della retribuzione, determinata come al precedente Art. 23 parte seconda, moltiplicata per i seguenti coefficienti: - lavoro straordinario festivo: 1,50;"
             },
+            "transformation": "The coefficient less one is the maggiorazione: 0.50.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-aninsei-overtime"
             }
           }
         },
@@ -5596,10 +5630,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-01-01",
-                "value": 0.6,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2024-06-15",
+                "valid_until": null,
+                "value": "0.65"
               }
             ]
           },
@@ -5607,21 +5640,180 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-scuole-private-laiche-aninsei-2024",
-                "title": "CCNL Scuole Private Laiche ANINSEI 2024-2027",
-                "kind": "tabella_retributiva",
-                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf"
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "68",
+              "section": "Art. 38, Parte seconda",
+              "quote": "Ciascuna ora di lavoro straordinario viene compensata con una quota oraria della retribuzione, determinata come al precedente Art. 23 parte seconda, moltiplicata per i seguenti coefficienti: - lavoro straordinario notturno festivo: 1,65."
             },
+            "transformation": "The coefficient less one is the maggiorazione: 0.65.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-aninsei-overtime"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+            "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "kind": "associazione",
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          },
+          "page": "54",
+          "section": "Art. 27, commi 1-6, Parte seconda",
+          "quote": "La quota oraria giornaliera viene determinata dividendo la retribuzione mensile per 26.La quota oraria mensile viene determinata come segue: - per i dipendenti a 38 ore settimanali: retribuzione mensile diviso165; - per i dipendenti a 36 ore settimanali: retribuzione mensile diviso 156; - per i dipendenti a 34 ore settimanali: retribuzione mensile diviso 147; - per i dipendenti a 32 ore settimanali: retribuzione mensile diviso 139; - per i dipendenti a 24 ore settimanali: retribuzione mensile diviso 104;"
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-02T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-02T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-02-ai-scuole-private-laiche-aninsei-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro ordinario notturno: dopo le 22 fino alle 6; nei corsi serali che terminano abitualmente dopo le 22, dall'ora abituale di termine delle lezioni.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-15",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "68",
+              "section": "Art. 38, commi 6-7, Parte seconda",
+              "quote": "compensativo, viene corrisposta la seguente maggiorazione della quota oraria di retribuzione: - lavoro notturno: 25%; - lavoro festivo: 40%;"
+            },
+            "transformation": "Lavoro ordinario notturno: dopo le 22 fino alle 6; nei corsi serali che terminano abitualmente dopo le 22, dall'ora abituale di termine delle lezioni.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-scuole-private-laiche-aninsei-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro ordinario nei giorni di festività nazionali, nei casi in cui la legge consente il riposo compensativo.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-15",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "68",
+              "section": "Art. 38, commi 6-7, Parte seconda",
+              "quote": "compensativo, viene corrisposta la seguente maggiorazione della quota oraria di retribuzione: - lavoro notturno: 25%; - lavoro festivo: 40%;"
+            },
+            "transformation": "Lavoro ordinario nei giorni di festività nazionali, nei casi in cui la legge consente il riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-scuole-private-laiche-aninsei-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_2",
+          "description": "Lavoro ordinario domenicale, anche quando il riposo settimanale è fruito in un altro giorno (artt. 38 e 41).",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-06-15",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+                "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "68",
+              "section": "Art. 38, commi 2 e 6-7; Art. 41, Parte seconda",
+              "quote": "compensativo, viene corrisposta la seguente maggiorazione della quota oraria di retribuzione: - lavoro notturno: 25%; - lavoro festivo: 40%;"
+            },
+            "transformation": "Lavoro ordinario domenicale, anche quando il riposo settimanale è fruito in un altro giorno (artt. 38 e 41).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2024-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-scuole-private-laiche-aninsei-time-supplements"
             }
           }
         }
@@ -5832,6 +6024,35 @@
             "review_id": "2026-11-16-ai-scuole-private-laiche-aninsei-time-supplements"
           }
         }
+      },
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-foe-it-files-2024-07-ccnl-aninsei-2024-2027cd-pdf",
+              "title": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+              "kind": "associazione",
+              "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+              "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+            },
+            "page": "68",
+            "section": "Art. 38, commi 6-8, Parte seconda",
+            "quote": "compensativo, viene corrisposta la seguente maggiorazione della quota oraria di retribuzione: - lavoro notturno: 25%; - lavoro festivo: 40%; Ciascuna ora di lavoro straordinario viene compensata con una quota oraria della retribuzione, determinata come al precedente Art. 23 parte seconda, moltiplicata per i seguenti coefficienti: - lavoro straordinario diurno feriale: 1,25; - lavoro straordinario notturno feriale: 1,45; - lavoro straordinario festivo: 1,50; - lavoro straordinario notturno festivo: 1,65."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-02T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-02T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-02-ai-scuole-private-laiche-aninsei-time-supplements"
+          }
+        }
       }
     },
     "sunday_holidays": {
@@ -5958,6 +6179,53 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-02-ai-scuole-private-laiche-aninsei-time-supplements",
+        "date": "2026-12-02",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.",
+          "Left out: travel: kind delegated applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-02-ai-aninsei-overtime",
+        "date": "2026-12-02",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 38 c. 8 (overtime coefficients, PDF p. 68) art. 21 (tredicesima, PDF p. 51) and art. 24 (salario di anzianità, pp. 58-59) of the CCNL ANINSEI 2024-2027, located in the cited file by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          }
+        ],
+        "findings": [
+          "Corrected: the overtime is 25% weekday, 45% night, 50% holiday, 65% night holiday (coefficients 1,25, 1,45, 1,50, 1,65), not 35/40/50/60.",
+          "The preserved salario di anzianità of earlier contracts is stated as an individual element."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "coverage.notes[salario_di_anzianita]",
+          "parameters.additional_months"
         ]
       }
     ]
