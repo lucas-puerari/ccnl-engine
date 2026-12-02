@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "panificazione-artigianato-confartigianato",
-  "requirements": [
-    {
-      "id": "special_allowance_in_base",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "IND.SPECIALE: Indennita Speciale art.33 ter is fixed per level and does not change across tranches (confirmed: same amounts from 1995 to date, not subject to renewal increases). Folded into TOTALE base_salary for simplicity; the engine has no per-level fixed-allowance that is non-absorbable and constant — modeling as part of base_salary is the cleanest approach and does not affect any computation. The indennità speciale folded into base_salary takes the apprenticeship percentage and enters the tredicesima; whether Arts. 33, 36 and 58 do so is not confirmed (review of 2026-10-30).",
-      "calculation": "ccnl/panificazione-artigianato-confartigianato:coverage.notes",
-      "state": "unverified",
-      "remediation": "Model the indennità speciale of Art. 33 as a fixed allowance per level with its own apprenticeship_pct_relevant flag and thirteenth inclusion as the text states.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "panificazione-artigianato-confartigianato/special_allowance_in_base"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
