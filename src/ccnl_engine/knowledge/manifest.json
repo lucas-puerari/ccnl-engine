@@ -150,7 +150,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentaristi-cooperative-e016",
       "ruleset_version": "2026.2",
-      "source_hash": "d4d5f6f004c853053f81436441428eb0316f4a72a05d414a2c6d68de5e0004b1",
+      "source_hash": "70914e4ee2933520820856d96424263931b725762251c16e76efc0d58d45f65d",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/alimentaristi-cooperative-e016.json.gz"
@@ -2561,7 +2561,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6145a688d50c6690a0d9e2e5bf84eef4f589ca3c35f8b6d6d03aaf52fbf644a4",
+      "source_hash": "71fee6e57402b9699e98af263d37d0ae71f2b807468c36e7be12fd360bed9563",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/alimentaristi-cooperative-e016.json.gz",
