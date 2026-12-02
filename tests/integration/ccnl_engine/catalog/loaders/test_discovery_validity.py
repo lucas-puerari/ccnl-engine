@@ -63,16 +63,12 @@ _SENIORITY = SeniorityFact(36, date(_YEAR, 1, 1), SenioritySource.PAYSLIP)
 #: CCNLs whose 2026 pay tables start after January: the first tranche the
 #: bundle holds, with no earlier table.  The dates are those of the sources
 #: cited by each file, not checked here against a signed text:
-#: - anas: CCNL 2025-2027 signed 18 December 2025, "Tabella retributiva",
-#:   tranches from 1 March 2026 (https://www.stradeanas.it/sites/default/
-#:   files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf);
 #: - igiene-ambientale-utilitalia: renewal of 9 December 2025, the new
 #:   16-level classification in force from 1 February 2026
 #:   (https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551);
 #: - lavanderie-industriali-assosistema: tranche of 1 May 2026
 #:   (https://www.assosistema.it/11527-2/).
 _LATE_TABLES = {
-    "anas": date(_YEAR, 3, 1),
     "igiene-ambientale-utilitalia": date(_YEAR, 2, 1),
     "lavanderie-industriali-assosistema": date(_YEAR, 5, 1),
 }
