@@ -138,11 +138,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** State the comma 10 condition and the days worked in 2026 as facts, take every treatment granted after 1 July 2024 into the absorption, and model commi 11, 13 and 14.
 
 !!! warning "turismo-federalberghi-alberghi-minori/extras_hourly_table · base_salary · impact yes · open"
-    The caller-selected extra hourly table is encoded for the five levels and dated tranches printed on p. 44 of the 2024 renewal. Art. 155(1),(3) of the 2010 agreement gives priority to territorial bargaining and better conditions and requires a minimum four-hour service; the table is all-inclusive of extra months and TFR. Those precedence, minimum-service, and all-inclusive accrual treatments are not yet implemented.
+    The caller-selected extra hourly table is encoded for the five levels and dated tranches printed on p. 44 of the 2024 renewal, as all-inclusive pay: a worker paid by it accrues no extra month, no leave, no paid holiday and no TFR (Art. 155(3) of the 2010 agreement). The priority of territorial bargaining and better conditions (Art. 155(1),(3)) and the four-hour minimum service per engagement are not yet implemented: the run takes the stated monthly hours.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model territorial precedence, the four-hour service minimum and avoid separate extra-month and TFR accrual for all-inclusive rates.
+    **Remediation:** Model territorial precedence and the four-hour minimum per service, which needs the hours of each service.
 
 !!! warning "turismo-federalberghi-alberghi-minori/extra_months_during_leave · base_salary · impact yes · open"
     Artt. 160 c. 4 and 161 c. 6 (ipotesi of 5 July 2024, pp. 45-46): from 1 July 2024 the maternity, paternity and parental leave count 'ai fini dell'integrale maturazione e corresponsione' of the tredicesima, and maternity and paternity of the quattordicesima; the engine accrues every extra month in full during these leaves, as D.Lgs. 151/2001 art. 34 c. 5 does for the tredicesima. Not settled: the quattordicesima during the parental leave before 1 December 2027, which the renewal guarantees only from that date ('Solo dal 1° dicembre 2027'); the engine accrues it in full.

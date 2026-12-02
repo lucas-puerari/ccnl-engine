@@ -177,6 +177,54 @@ def test_bundle_lists_contracts() -> None:
     assert len(_SLUGS) > 100
 
 
+def _run_day(valid_until: date | None) -> date:
+    """Return the day of the run of a level.
+
+    Returns:
+        The hire day, or the first of the last month of a closed level.
+    """
+    if valid_until is None or _HIRED.started_on < valid_until:
+        return _HIRED.started_on
+    last_valid = valid_until - timedelta(days=1)
+    return date(last_valid.year, last_valid.month, 1)
+
+
+def _employer(ccnl: CCNL, subsectors: tuple[str, ...]) -> EmployerProfile:
+    return EmployerProfile(
+        headcount=Headcount(50),
+        provincial_pay_element=False,
+        second_level_premium=False,
+        cigs_indotto=False,
+        agricultural_zone=AgriculturalZone.ORDINARY,
+        public_life_insurance=False if _public_regime(ccnl) else None,
+        inps_sector=ccnl.meta.tax_sector,
+        contractual_funds=frozenset(),
+        solidarity_fund_covered=(
+            True
+            if ccnl.parameters.solidarity_fund is not None
+            and ccnl.parameters.solidarity_fund.requires_employer_coverage
+            else None
+        ),
+        subsector=subsectors[0] if subsectors else None,
+    )
+
+
+def _sane(result: PeriodResult) -> bool:
+    """Whether the run computed positive gross and net and a covering cost.
+
+    Returns:
+        ``True`` when every total is sane.
+    """
+    gross = result.period_gross
+    return (
+        _computed(result)
+        and gross > 0
+        and result.period_net > 0
+        and result.contribution_breakdown.employee >= 0
+        and result.period_employer_cost >= gross
+    )
+
+
 @pytest.mark.parametrize("slug", _SLUGS)
 def test_every_level_computes_sane_totals(slug: str) -> None:
     """Gross and net are positive, contributions non-negative, cost covers gross.
@@ -189,10 +237,7 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
     ccnl = load_ccnl(slug)
     increments = ccnl.parameters.seniority_increments
     for level in ccnl.levels:
-        run_day = _HIRED.started_on
-        if level.valid_until is not None and run_day >= level.valid_until:
-            last_valid = level.valid_until - timedelta(days=1)
-            run_day = date(last_valid.year, last_valid.month, 1)
+        run_day = _run_day(level.valid_until)
         hired = _HIRED if run_day == _HIRED.started_on else EmploymentPeriod(run_day)
         category = pricing_category(increments, level.code)
         result = _ENGINE.calculate_period(
@@ -212,23 +257,7 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
                     contract_type=Permanent(),
                     public_end_of_service=_public_regime(ccnl),
                 ),
-                employer=EmployerProfile(
-                    headcount=Headcount(50),
-                    provincial_pay_element=False,
-                    second_level_premium=False,
-                    cigs_indotto=False,
-                    agricultural_zone=AgriculturalZone.ORDINARY,
-                    public_life_insurance=False if _public_regime(ccnl) else None,
-                    inps_sector=ccnl.meta.tax_sector,
-                    contractual_funds=frozenset(),
-                    solidarity_fund_covered=(
-                        True
-                        if ccnl.parameters.solidarity_fund is not None
-                        and ccnl.parameters.solidarity_fund.requires_employer_coverage
-                        else None
-                    ),
-                    subsector=level.subsectors[0] if level.subsectors else None,
-                ),
+                employer=_employer(ccnl, level.subsectors),
                 facts=_facts(slug, ccnl),
                 current_year=(
                     _ONLY_EMPLOYMENT
@@ -238,17 +267,10 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
             )
         )
         gross = result.period_gross
-        if not (
-            _computed(result)
-            and (
-                slug in _DOMESTIC
-                or _minimum_held(result, _floor(ccnl, category or level.category))
-            )
-            and gross > 0
-            and result.period_net > 0
-            and result.contribution_breakdown.employee >= 0
-            and result.period_employer_cost >= gross
-        ):
+        held = slug in _DOMESTIC or _minimum_held(
+            result, _floor(ccnl, category or level.category)
+        )
+        if not (held and _sane(result)):
             failures.append(
                 f"{level.code}: status={result.assurance.calculation} gross={gross} "
                 f"net={result.period_net} cost={result.period_employer_cost}"

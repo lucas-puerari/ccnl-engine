@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.opening.rules import opening_state_issue
+from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
 from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.employment.spell.models import EmploymentSpell, spells_with
 from ccnl_engine.event.facade import AbsenceEvent
@@ -238,7 +239,7 @@ class RunContext:
         return (
             self.monthly_gross
             + self.chain.in_kind_total
-            - self.chain.tfr_excluded_total
+            - inclusive_tfr_excluded(self.chain, self.proration)
         )
 
     @property

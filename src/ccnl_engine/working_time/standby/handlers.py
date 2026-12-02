@@ -19,7 +19,11 @@ from ccnl_engine.working_time.standby.inputs import StandbyKind
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.working_time.standby.inputs import StandbyEvent
-    from ccnl_engine.working_time.standby.models import StandbyRates, StandbyRules
+    from ccnl_engine.working_time.standby.models import (
+        StandbyBand,
+        StandbyRates,
+        StandbyRules,
+    )
 
 __all__ = ["StandbyTerms", "_handle_standby"]
 
@@ -89,18 +93,18 @@ def _turn_pay(
     return rate, money(rate * event.quantity * multiplier)
 
 
-def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
-    """Handle a standby period at the CCNL rates of the worker's level.
+def _rules_of(
+    event: StandbyEvent, terms: StandbyTerms | None
+) -> tuple[StandbyRules, StandbyBand | None]:
+    """Return the standby rules of the run and the band of the level.
 
     Returns:
-        Handler result with the standby item, its ledger entry, the base
-        deltas and the ``standby`` decision.
+        The rules and the band, ``None`` when the CCNL pays by the turn.
 
     Raises:
-        MissingRuleError: When the CCNL has no standby rules, the level is
-            in no band, or no rate is in force on the event date.
+        MissingRuleError: When the CCNL has no standby rules or the level
+            is in no band of a CCNL that does not pay by the turn.
     """
-    terms = ctx.standby
     rules = None if terms is None else terms.rules
     band = None if rules is None or terms is None else rules.band_of(terms.level_code)
     turn = rules is not None and rules.turn_rate is not None
@@ -117,19 +121,43 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
             ruleset=None if terms is None else terms.ruleset,
             remediation="pay the standby as a bonus with the CCNL amount",
         )
-    if turn:
+    return rules, None if turn else band
+
+
+def _band_pay(
+    event: StandbyEvent, rules: StandbyRules, band: StandbyBand, ruleset: str
+) -> tuple[Decimal, Decimal, Decimal]:
+    """Return the rate, the pay and the call fee of a band of the level.
+
+    Returns:
+        The rate of the kind (per hour over the divisor), the standby pay
+        and the fee of each call.
+    """
+    assert rules.call_fee is not None
+    with rule_scope(ruleset=ruleset, feature=_FEATURE):
+        rate = _series(band.rates, event.kind).value_at(event.event_date)
+        fee = rules.call_fee.value_at(event.event_date)
+    if event.kind is StandbyKind.HOURS:
+        assert rules.hourly_divisor is not None
+        rate /= rules.hourly_divisor
+    return rate, money(rate * event.quantity), fee
+
+
+def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
+    """Handle a standby period at the CCNL rates of the worker's level.
+
+    Returns:
+        Handler result with the standby item, its ledger entry, the base
+        deltas and the ``standby`` decision.
+    """
+    terms = ctx.standby
+    rules, band = _rules_of(event, terms)
+    assert terms is not None
+    if band is None:
         rate, standby = _turn_pay(event, rules, terms.ruleset)
         fee = _ZERO
     else:
-        assert band is not None
-        assert rules.call_fee is not None
-        with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
-            rate = _series(band.rates, event.kind).value_at(event.event_date)
-            fee = rules.call_fee.value_at(event.event_date)
-        if event.kind is StandbyKind.HOURS:
-            assert rules.hourly_divisor is not None
-            rate /= rules.hourly_divisor
-        standby = money(rate * event.quantity)
+        rate, standby, fee = _band_pay(event, rules, band, terms.ruleset)
     call_pay = money(fee * event.calls)
     gross = standby + call_pay
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)

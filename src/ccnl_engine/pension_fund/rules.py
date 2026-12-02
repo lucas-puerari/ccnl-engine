@@ -22,7 +22,13 @@ from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.fund.models import EmployerFund
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pension_fund.enrolment.rules import check_category, fund_of, in_force
+from ccnl_engine.pension_fund.enrolment.rules import (
+    check_category,
+    checked_minimum,
+    employer_series,
+    fund_of,
+    in_force,
+)
 from ccnl_engine.pension_fund.fixed_base import fixed_level_base
 from ccnl_engine.pension_fund.inputs import PENSION_FEATURE
 
@@ -163,29 +169,13 @@ def resolve_terms(
     """
     fund = fund_of(ccnl, enrolment.fund_code)
     check_category(fund, category)
-    support = fund.support_contract_rate if enrolment.support_contract else None
-    apart = support or (fund.apprentice_rate if apprentice else None)
-    young = fund.young_member_rate if enrolment.young_member else None
-    erc = fund.erc_holder_rate if erc_amount else None
-    tiers = [
-        t
-        for t in fund.employer_rate_tiers
-        if enrolment.employee_rate >= t.employee_from
-    ]
-    tier = max(tiers, key=lambda t: t.employee_from).rate if tiers else None
-    employer = in_force(apart or young or erc or tier or fund.rate, day)
+    employer = in_force(
+        employer_series(fund, enrolment, apprentice=apprentice, erc=erc_amount), day
+    )
     if employer is None:
         msg = f"pension fund {fund.code} has no employer rate on {day}"
         raise InvalidInputError(msg, feature=PENSION_FEATURE)
-    minimum = in_force(fund.employee_min_rate, day)
-    min_rate = None if minimum is None else minimum[1]
-    below = min_rate is not None and enrolment.employee_rate < min_rate
-    if below and not enrolment.tfr_only:
-        msg = (
-            f"employee_rate {enrolment.employee_rate} is below the minimum "
-            f"{min_rate} of pension fund {fund.code}"
-        )
-        raise InvalidInputError(msg, feature=PENSION_FEATURE)
+    min_rate = checked_minimum(fund, enrolment, day)
     if rules is None:
         msg = f"no complementary pension rules for the tax year of {day}"
         raise InvalidInputError(msg, feature=PENSION_FEATURE)
