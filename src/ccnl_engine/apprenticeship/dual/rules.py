@@ -202,7 +202,7 @@ def _period(track: DualTrack, apprentice: Apprentice, ccnl: CCNL) -> DualPeriod:
         apprentice = replace(apprentice, months_elapsed=apprentice.months_elapsed - 12)
     for period in track.periods:
         if _holds(period, apprentice, ccnl):
-            return period
+            return track.floored(period, apprentice.prior_rate)
     msg = (
         f"track {track.name!r} of '{ccnl.meta.ccnl_id}' sets no pay for school "
         f"year {apprentice.school_year}, programme of "

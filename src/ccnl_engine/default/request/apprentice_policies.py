@@ -13,6 +13,9 @@ if TYPE_CHECKING:
 
 
 APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
+    "Apprentice.prior_rate": absence_is_fact(
+        "no professionalising apprenticeship preceded the dual one"
+    ),
     "Apprentice.programme": absence_is_fact(
         "a professionalising apprenticeship (D.Lgs. 81/2015 art. 44), the one "
         "the apprenticeship tracks of the CCNL pay"

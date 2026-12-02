@@ -80,6 +80,8 @@ class DualTrack(BaseModel):
         provenance: Source of the track.
         failed_title_extension: Source of the rule paying the previous
             year's rate during a failed-qualification extension, if any.
+        entry_floor: Source of the rule that keeps the work rate at least
+            :attr:`Apprentice.prior_rate`, if any.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -97,6 +99,7 @@ class DualTrack(BaseModel):
     company_training_elements: tuple[str, ...] | None = None
     provenance: RuleProvenance
     failed_title_extension: RuleProvenance | None = None
+    entry_floor: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _distinct_periods(self) -> Self:
@@ -115,3 +118,14 @@ class DualTrack(BaseModel):
             msg = f"dual track {self.name!r} repeats a period: {keys}"
             raise ValueError(msg)
         return self
+
+    def floored(self, period: DualPeriod, prior: Decimal | None) -> DualPeriod:
+        """Return ``period`` with the work rate raised to the entry floor.
+
+        Returns:
+            A copy at ``prior`` when the track has an entry floor and that
+            rate is higher; ``period`` otherwise.
+        """
+        if self.entry_floor is None or prior is None or prior <= period.work_rate:
+            return period
+        return period.model_copy(update={"work_rate": prior})
