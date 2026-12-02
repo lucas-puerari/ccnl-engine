@@ -346,6 +346,9 @@
     "agreement/alimentaristi-cooperative-e016.json": [
       "alimentaristi-cooperative-e016/travelling_salesmen_protocol"
     ],
+    "agreement/anas.json": [
+      "anas/una_tantum_2025"
+    ],
     "agreement/assicurazioni-ania.json": [
       "assicurazioni-ania/funzionari_economic_allowance",
       "assicurazioni-ania/inps_sector_rates_unsourced",
