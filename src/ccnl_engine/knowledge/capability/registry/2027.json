@@ -90,9 +90,10 @@
       ],
       "required_facts": [
         "employment.contribution_exemption",
-        "employment.mothers_exemption"
+        "employment.mothers_exemption",
+        "employment.type_b_disadvantaged"
       ],
-      "description": "Esonero contributivo del datore (DL 60/2024 artt. 22-24, L. 199/2025 cc. 210-213)"
+      "description": "Esonero contributivo del datore (DL 60/2024 artt. 22-24, L. 199/2025 cc. 210-213; L. 381/1991 art. 4 c. 3)"
     },
     {
       "feature": "fiscal_adjustment",

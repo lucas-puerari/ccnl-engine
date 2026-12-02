@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.amount.types import _PeriodAmounts
 from ccnl_engine.contribution.exemption.mothers import with_mother_exemption
+from ccnl_engine.contribution.exemption.social import with_social_relief
 from ccnl_engine.contribution.services import (
     AGRICULTURAL_ZONE_UNKNOWN,
     CIGS_INDOTTO_UNKNOWN,
@@ -152,6 +153,7 @@ def _compute_amounts(
     """
     breakdown, employee_rate = run_contributions(inp)
     breakdown = with_mother_exemption(inp.mother_cap, breakdown)
+    breakdown = with_social_relief(inp.social_relief, breakdown)
     tfr = tfr_accrual(inp, breakdown)
     breakdown = with_tfr_compensation(inp, breakdown, tfr)
     pension = run_pension(inp)

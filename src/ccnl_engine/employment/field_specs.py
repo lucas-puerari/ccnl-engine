@@ -50,4 +50,5 @@ def employment_fields(
         ("weekly_shifts", e.weekly_shifts, int, True),
         ("contribution_exemption", e.contribution_exemption, Exemption, True),
         ("mothers_exemption", e.mothers_exemption, MothersExemption, True),
+        ("type_b_disadvantaged", e.type_b_disadvantaged, bool, True),
     )

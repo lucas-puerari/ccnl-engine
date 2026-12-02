@@ -173,6 +173,9 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.mothers_exemption": absence_is_fact(
         "the worker states no exemption of her IVS share"
     ),
+    "Employment.type_b_disadvantaged": absence_is_fact(
+        "not a disadvantaged worker of a type-B social cooperative"
+    ),
     "ContributionExemption.made_permanent": absence_is_fact(
         "a hire, not a fixed term made permanent"
     ),

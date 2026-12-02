@@ -25,6 +25,7 @@ from ccnl_engine.contribution.exemption.rules import (
     month_cap,
     months_of,
 )
+from ccnl_engine.contribution.exemption.social import social_decisions
 from ccnl_engine.contribution.results import ContributionComponent
 from ccnl_engine.decision.models import (
     CalculationDecision,
@@ -257,7 +258,7 @@ def exemption_decisions(
     """
     run = exemption_run(ctx)
     if run is None:
-        return mothers_decisions(ctx, breakdown)
+        return mothers_decisions(ctx, breakdown) + social_decisions(ctx, breakdown)
     amount = -sum(
         (c.amount for c in breakdown.components if c.name == EXEMPTION_COMPONENT),
         _ZERO,
