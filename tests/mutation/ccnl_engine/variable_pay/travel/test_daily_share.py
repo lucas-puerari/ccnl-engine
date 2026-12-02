@@ -84,11 +84,17 @@ def test_the_hiring_letter_exempts_only_where_the_ccnl_says_so() -> None:
 
 
 def test_the_share_is_bounded() -> None:
-    """A share above five days of pay or a discount of the whole is rejected."""
+    """A share above five days of pay or a discount over the whole is rejected."""
     with pytest.raises(ValidationError):
         TravelDailyShare(rate=Decimal(6), base="pay")
     with pytest.raises(ValidationError):
-        TravelDailyShare(rate=Decimal(1), base="pay", no_overnight_discount=Decimal(1))
+        TravelDailyShare(
+            rate=Decimal(1), base="pay", no_overnight_discount=Decimal("1.01")
+        )
+    whole = TravelDailyShare(
+        rate=Decimal(1), base="pay", no_overnight_discount=Decimal(1)
+    )
+    assert whole.no_overnight_discount == 1
 
 
 _FIAVET = TravelDailyShare(

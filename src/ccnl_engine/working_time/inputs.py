@@ -216,6 +216,8 @@ class HolidayWorkEvent:
             such workers, even if these particular hours are outside a turn.
         shifts: Turns worked that day, for a CCNL that pays the turn (scuola
             Tabella E1.8); ``None`` when not stated.
+        service: The band of a CCNL that pays it by the service (Farmacie
+            municipalizzate art. 13: the first 96 hours of the year or beyond).
     """
 
     event_date: date
@@ -224,6 +226,7 @@ class HolidayWorkEvent:
     kind: HolidayWorkKind = HolidayWorkKind.HOLIDAY
     in_periodic_shift: bool | None = None
     shifts: int | None = None
+    service: str | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "holiday_work"
@@ -245,6 +248,8 @@ class HolidayWorkEvent:
                 "HolidayWorkEvent.in_periodic_shift",
                 feature=feature,
             )
+        path = "HolidayWorkEvent.service"
+        require_str(self.service, path, feature=feature, non_blank=True, optional=True)
 
 
 @dataclass(frozen=True)

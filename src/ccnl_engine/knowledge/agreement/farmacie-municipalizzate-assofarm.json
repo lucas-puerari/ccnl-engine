@@ -91,7 +91,20 @@
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "terziario_rates_proxy",
-          "remediation": "Verify the INPS classification against a sector circular, including ex-INPDAP legacy workers."
+          "remediation": "Verify the INPS classification against a sector circular, including ex-INPDAP legacy workers.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+              "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365",
+              "title": "CCNL 2022-2024 (scan, OCR): the only mention of the gestione ex INPDAP is a dismissal cause (art. 42 c. 1 e, p. 31); no INPS classification of the employers, no rule on which workers stay in the ex INPDAP regime."
+            },
+            {
+              "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
+              "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87",
+              "title": "Accordo definitivo 22/10/2026: no INPS classification. Searched on 2026-12-02."
+            }
+          ]
         }
       },
       {
@@ -103,21 +116,40 @@
         "text": "Function and Tech-Prof allowances shown in kitech for L2/L3/quadri sub-levels are EXCLUDED. They appear in no allegato of the signed CCNL; Art. 17 defines retribuzione di base as Tabelle A+B only. Verification: 1Q base+IQ=2456.91+160=2616.91 vs kitech 2758.68; delta 141.77 = sum of the two extra kitech lines — confirming they are historical/personal elements outside the contractual minimum. Exclusion is correct."
       },
       {
+        "kind": "info",
+        "text": "SICKNESS (Art. 32, CCNL 7 luglio 2022, PDF pp. 24-25; the renewal of 2026 leaves it unchanged): comporto 'mesi 16' up to three years of service and 'mesi 24' above; 'Si considera prosecuzione del periodo di malattia e/o infortunio quella che intervenga non oltre i 60 giorni dalla ripresa del servizio'; integration 'a partire dal primo giorno di malattia e per un massimo di 12 mesi', 100% for the first 6 and 50% for the next 6. Modelled as sickness_rules.cumulation over the chain; the 365 days in full of an oncological illness (c. 17) and the TBC rules (c. 4) are not modelled. Source: https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf, sha256 31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365."
+      },
+      {
         "kind": "simplification",
-        "text": "RENEWAL 2027-2029 (ipotesi of 15 September 2026, Allegati B-E pp. 20-22; the parties report the definitive signature of 23 October 2026, whose text is not public): the retribuzione base mensile from 1 October 2026, 1 July 2027, 1 July 2028 and 1 July 2029 is modelled; level 6 is abolished and paid as level 5 from 1 October 2026 (art. 10). Not modelled: the una tantum of Allegato D (two instalments with the January and July 2027 pay, 290.00 to 190.00 EUR per instalment by level), and the seniority of a former level 6 worker, kept at the level 6 amounts already matured.",
+        "text": "UNA TANTUM 2027 (art. 60): the months of unpaid aspettativa (art. 31 L. 300/70 or personal reasons) do not count among the months of service; the engine counts every month of service of the covered period. The workers hired from 16 to 30 September 2026 are not in service on the signing of 15 September 2026 and get nothing (in_service_on), a reading the text leaves open.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "renewal_2027_2029",
+          "variant": "una_tantum_aspettativa",
           "applies_when": {
-            "effective_from": "2026-10-01"
+            "trigger": "outside_input",
+            "effective_from": "2027-01-01",
+            "effective_until": "2027-08-01"
           },
-          "remediation": "Check the definitive text of 23 October 2026, model the una tantum of Allegato D as una tantum items, then remove this note."
+          "remediation": "State the months of unpaid aspettativa of the covered period and leave them out of the una tantum months."
         }
       },
       {
-        "kind": "info",
-        "text": "SICKNESS (Art. 32, CCNL 7 luglio 2022, PDF pp. 24-25; the renewal of 2026 leaves it unchanged): comporto 'mesi 16' up to three years of service and 'mesi 24' above; 'Si considera prosecuzione del periodo di malattia e/o infortunio quella che intervenga non oltre i 60 giorni dalla ripresa del servizio'; integration 'a partire dal primo giorno di malattia e per un massimo di 12 mesi', 100% for the first 6 and 50% for the next 6. Modelled as sickness_rules.cumulation over the chain; the 365 days in full of an oncological illness (c. 17) and the TBC rules (c. 4) are not modelled. Source: https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf, sha256 31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365."
+        "kind": "simplification",
+        "text": "FORMER LEVEL 6 (art. 10, accordo 22/10/2026 p. 10): the level 6 is abolished and its workers move to level 5 from 1 October 2026; Allegato E (p. 22) keeps the scatti the former level 6 workers had matured at the level 6 amounts. The engine pays them as level 5 workers, scatti included.",
+        "capability": "seniority",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "former_level_6_seniority",
+          "applies_when": {
+            "trigger": "run",
+            "levels": [
+              "5"
+            ],
+            "effective_from": "2026-10-01"
+          },
+          "remediation": "State the scatti matured at level 6 and keep their amounts for the former level 6 workers."
+        }
       }
     ]
   },
@@ -291,6 +323,33 @@
         "findings": [
           "Applied: hourly_base, none.shift_work.",
           "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti aperti); bands[2:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti chiusi); bands[3:night_holiday_compensatory_rest]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[4:night_holiday]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:sunday]: more sunday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements",
+        "date": "2026-12-02",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+            "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti aperti); bands[2:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti chiusi); bands[3:night_holiday_compensatory_rest]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[4:night_holiday]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:sunday]: more sunday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand; none.shift_work: skipped."
         ],
         "independence": "separate_model",
         "checked": [
@@ -491,7 +550,142 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
-    }
+    },
+    "una_tantum": [
+      {
+        "code": "UT_2027",
+        "covers_from": "2025-01-01",
+        "covers_until": "2026-09-30",
+        "month_min_days": 15,
+        "in_service_on": "2026-09-15",
+        "installments": [
+          {
+            "paid_in": "2027-01-01",
+            "amounts": {
+              "1Q": "290.00",
+              "1S": "280.00",
+              "1C": "267.50",
+              "1_12": "250.00",
+              "1_2": "250.00",
+              "1": "250.00",
+              "2": "225.00",
+              "3": "215.00",
+              "4": "202.50",
+              "5": "190.00",
+              "6": "190.00"
+            }
+          },
+          {
+            "paid_in": "2027-07-01",
+            "amounts": {
+              "1Q": "290.00",
+              "1S": "280.00",
+              "1C": "267.50",
+              "1_12": "250.00",
+              "1_2": "250.00",
+              "1": "250.00",
+              "2": "225.00",
+              "3": "215.00",
+              "4": "202.50",
+              "5": "190.00",
+              "6": "190.00"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "assofarm-accordo-2026-10-22",
+              "title": "ASSOFARM, accordo definitivo di rinnovo 2027-2029 (22/10/2026)",
+              "kind": "associazione",
+              "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
+              "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87"
+            },
+            "page": "17-18, 22",
+            "section": "Art. 60; Allegato D - Tabella importo forfettario una tantum",
+            "quote": "Per quanto concerne il periodo di vacanza contrattuale, viene attribuito a tutto il personale in forza alla data di stipula dell’ipotesi di accordo ed alla data di erogazione prevista, incluso il personale assunto con contratto a termine, un importo economico forfettario pari a euro 500,00 al 1° livello, riparametrato per i diversi livelli di inquadramento, che sarà corrisposto in due rate equivalenti unitamente alle competenze del mese di gennaio 2027 e luglio 2027come da tabella D;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-02T12:00:00Z",
+            "effective_from": "2027-01-01",
+            "verification_status": "unverified"
+          },
+          "transformation": "Allegato D (p. 22): two equal installments, January and July 2027, 290.00 (1Q) to 190.00 (5 and the former 6) each; the 500 of the 1st level is the two installments together."
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "assofarm-accordo-2026-10-22",
+                "title": "ASSOFARM, accordo definitivo di rinnovo 2027-2029 (22/10/2026)",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
+                "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87"
+              },
+              "page": "17-18",
+              "section": "Art. 60",
+              "quote": "Al personale assunto nel periodo 01.01.2025 – 30.09.2026 l’importo forfettario verrà corrisposto pro quota rispetto al periodo in forza, intendendo per mese intero la frazione di mese pari o superiore a quindici giorni con esclusione dei soli periodi di aspettativa non retribuita ex art. 31 Legge 300/70 o per motivi personali;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T12:00:00Z",
+              "effective_from": "2027-01-01",
+              "verification_status": "unverified"
+            }
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "assofarm-accordo-2026-10-22",
+                "title": "ASSOFARM, accordo definitivo di rinnovo 2027-2029 (22/10/2026)",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
+                "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87"
+              },
+              "page": "18",
+              "section": "Art. 60",
+              "quote": "Per i dipendenti con contratto a tempo parziale l’erogazione avverrà con criteri di proporzionalità;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T12:00:00Z",
+              "effective_from": "2027-01-01",
+              "verification_status": "unverified"
+            }
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "assofarm-accordo-2026-10-22",
+                "title": "ASSOFARM, accordo definitivo di rinnovo 2027-2029 (22/10/2026)",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
+                "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87"
+              },
+              "page": "17",
+              "section": "Art. 60",
+              "quote": "Per quanto concerne il periodo di vacanza contrattuale, viene attribuito a tutto il personale in forza alla data di stipula dell’ipotesi di accordo ed alla data di erogazione prevista, incluso il personale assunto con contratto a termine, un importo economico forfettario pari a euro 500,00 al 1° livello, riparametrato per i diversi livelli di inquadramento, che sarà corrisposto in due rate equivalenti unitamente alle competenze del mese di gennaio 2027 e luglio 2027come da tabella D;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T12:00:00Z",
+              "effective_from": "2027-01-01",
+              "verification_status": "unverified"
+            },
+            "transformation": "It pays the 'periodo di vacanza contrattuale', 1 January 2025 to 30 September 2026 (the new minimi run from 1 October 2026): the months of 2025 are arrears of an earlier year."
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -3481,7 +3675,7 @@
     "effective_until": null,
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "cdc51df72b78f6b5470355b78990face5671b83651b4a08adbb36c71ec499e93",
+    "source_hash": "c59c4b63d60dfe46e761fa2fcd2dc96c395173dd36f8e6be206c0eb5498ead82",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3652,15 +3846,330 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-02T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-02T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-farmacie-municipalizzate-assofarm-time-supplements"
+          "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
         }
       },
-      "supplement_bands": []
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_ORDINARY",
+          "description": "Notturno ordinario 22-6 del personale non addetto al servizio notturno di vendita (service ordinario)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-07-07",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "ordinario",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+                "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+                "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+              },
+              "page": "15",
+              "section": "Art. 22 cc. 3 bis-4",
+              "quote": "3 bis. La maggiorazione notturna ordinaria effettuata tra le 22.00 e le 06.00 sarà pari al 10% in aggiuni ta alla normale retribuzione. 4. Dall’applicazione del comma precedente è tassativamente escluso il personale di farmacia chiamato a svolgere il servizio notturno, i cui compensi per lavoro notturno sono fissati dall’articolo 21 del presente contratto collettivo nazionale."
+            },
+            "transformation": "Notturno ordinario 22-6 del personale non addetto al servizio notturno di vendita (service ordinario)",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_DOORS_OPEN",
+          "description": "Servizio notturno a porte/battenti aperti, addetti alla vendita (service doors_open)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-07-07",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "doors_open",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+                "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+              },
+              "page": "20",
+              "section": "Art. 21 cc. 2-3 lett. a",
+              "quote": "2. Ai soli fini del presente articolo, viene considerato servizio notturno quello prestato tra le ore 22.00 e le ore 06.00. 3. Il servizio notturno è compensato come segue: a) servizio a porte/battenti aperti ininterrottamente durante le ore notturne: viene compensato con la maggiorazione del 20% in aggiunta alla retribuzione individuale oraria;"
+            },
+            "transformation": "Servizio notturno a porte/battenti aperti, addetti alla vendita (service doors_open)",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_DOORS_CLOSED",
+          "description": "Servizio notturno a porte/battenti chiusi con obbligo di risposta (service doors_closed)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-07-07",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "doors_closed",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+                "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+              },
+              "page": "20",
+              "section": "Art. 21 c. 3 lett. b-c",
+              "quote": "b) servizio a porte/battenti chiusi, con l’obbligo per il personale di rispondere ad ogni chiamata: viene compensato con la maggiorazione del 10% in aggiunta alla retribuzione individuale oraria;"
+            },
+            "transformation": "Servizio notturno a porte/battenti chiusi con obbligo di risposta (service doors_closed)",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_WITHIN",
+          "description": "Domenica diurno entro la soglia annua (80 ore fino al 14/09/2026, 96 dal 15/09/2026; service within_yearly_hours)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-07-07",
+                "valid_until": "2026-09-15",
+                "value": "0.20"
+              },
+              {
+                "valid_from": "2026-09-15",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "within_yearly_hours",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+                "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+                "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+              },
+              "page": "11",
+              "section": "Art. 13 c. 3",
+              "quote": "3. In caso di servizio domenicale e/o festivo, svolto nelle ore diurne, viene corrisposta una maggiorazione del 40% della retribuzione individuale oraria per ogni ora di effettiva prestazione."
+            },
+            "transformation": "Domenica diurno entro la soglia annua (80 ore fino al 14/09/2026, 96 dal 15/09/2026; service within_yearly_hours). C22 art. 13 cc. 3-3 bis (PDF p. 17): 20%, 50% past the first 80 hours of the calendar year; renewal of 15/09/2026 (accordo 22/10/2026 p. 12, in force from the signing of the ipotesi, art. 2 c. 1): 40%, 60% past the first 96 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_WITHIN",
+          "description": "Festivo diurno entro la soglia annua (80 ore fino al 14/09/2026, 96 dal 15/09/2026; service within_yearly_hours)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-07-07",
+                "valid_until": "2026-09-15",
+                "value": "0.20"
+              },
+              {
+                "valid_from": "2026-09-15",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "within_yearly_hours",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+                "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+                "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+              },
+              "page": "11",
+              "section": "Art. 13 c. 3",
+              "quote": "3. In caso di servizio domenicale e/o festivo, svolto nelle ore diurne, viene corrisposta una maggiorazione del 40% della retribuzione individuale oraria per ogni ora di effettiva prestazione."
+            },
+            "transformation": "Festivo diurno entro la soglia annua (80 ore fino al 14/09/2026, 96 dal 15/09/2026; service within_yearly_hours). C22 art. 13 cc. 3-3 bis (PDF p. 17): 20%, 50% past the first 80 hours of the calendar year; renewal of 15/09/2026 (accordo 22/10/2026 p. 12, in force from the signing of the ipotesi, art. 2 c. 1): 40%, 60% past the first 96 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_BEYOND",
+          "description": "Domenica diurno oltre la soglia annua (80 ore fino al 14/09/2026, 96 dal 15/09/2026; service beyond_yearly_hours)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-07-07",
+                "valid_until": "2026-09-15",
+                "value": "0.50"
+              },
+              {
+                "valid_from": "2026-09-15",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "beyond_yearly_hours",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+                "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+                "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+              },
+              "page": "11",
+              "section": "Art. 13 c. 3 bis",
+              "quote": "3 bis. La maggiorazione per servizio domenicale e/o festivo di cui al comma precedente è elevata al 60% per le prestazioni successive alle prime 96 ore per ciascun anno civile (01 gennaio-31 dicembre)."
+            },
+            "transformation": "Domenica diurno oltre la soglia annua (80 ore fino al 14/09/2026, 96 dal 15/09/2026; service beyond_yearly_hours). C22 art. 13 cc. 3-3 bis (PDF p. 17): 20%, 50% past the first 80 hours of the calendar year; renewal of 15/09/2026 (accordo 22/10/2026 p. 12, in force from the signing of the ipotesi, art. 2 c. 1): 40%, 60% past the first 96 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_BEYOND",
+          "description": "Festivo diurno oltre la soglia annua (80 ore fino al 14/09/2026, 96 dal 15/09/2026; service beyond_yearly_hours)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-07-07",
+                "valid_until": "2026-09-15",
+                "value": "0.50"
+              },
+              {
+                "valid_from": "2026-09-15",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "beyond_yearly_hours",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+                "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+                "kind": "associazione",
+                "url": "https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf",
+                "sha256": "063a3548487866acce38f2771d8b29271b07a993c954294288b244854be1aae5"
+              },
+              "page": "11",
+              "section": "Art. 13 c. 3 bis",
+              "quote": "3 bis. La maggiorazione per servizio domenicale e/o festivo di cui al comma precedente è elevata al 60% per le prestazioni successive alle prime 96 ore per ciascun anno civile (01 gennaio-31 dicembre)."
+            },
+            "transformation": "Festivo diurno oltre la soglia annua (80 ore fino al 14/09/2026, 96 dal 15/09/2026; service beyond_yearly_hours). C22 art. 13 cc. 3-3 bis (PDF p. 17): 20%, 50% past the first 80 hours of the calendar year; renewal of 15/09/2026 (accordo 22/10/2026 p. 12, in force from the signing of the ipotesi, art. 2 c. 1): 40%, 60% past the first 96 hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-02T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-02T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+            }
+          }
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3858,6 +4367,41 @@
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-farmacie-municipalizzate-assofarm-time-supplements"
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.015",
+        "base": "pay",
+        "divisor": "1",
+        "no_overnight_discount": "1"
+      },
+      "travel_hours_share": "0.80",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+            "title": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "kind": "associazione",
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          "page": "23",
+          "section": "Art. 26 c. 3 lett. a-c",
+          "quote": "3. AI personale inviato in trasferta in località fuori del territorio comunale dell’azienda per l'espletamento di servizi esterni sia per la partecipazione a seminari, corsi, convegni, etc., compete: a) il rimborso delle spese di viaggio, vitto, alloggio e delle altre spese vive strettamente necessarie, tutte documentate, per l'espletamento dei servizi esterni, nei limiti della normalità; b) un’indennità di trasferta corrispondente a un importo pari al 80% della retribuzione oraria individuale per le ore eccedenti il normale orario di lavoro nel giorno di trasferta dovute a motivi di viaggio, con esclusione di qualsiasi altra maggiorazione prevista nel presente contratto. Dovranno, invece, essere retribuite come lavoro straordinario, le eventuali prestazioni di lavoro effettivo richieste oltre la durata del normale orario di lavoro. La durata della trasferta è stabilita considerando l’ora di partenza e quella di rientro e deve essere preventivamente approvata dall’azienda in base ai mezzi di trasporto dalla stessa autorizzati per raggiungere la località di destinazione e viceversa; c) un'indennità giornaliera, per ogni pernottamento fuori sede, corrispondente ad un importo al 1,5% della relativa retribuzione individuale mensile."
+        },
+        "transformation": "Art. 26 c. 3: 80% of the hourly pay for the hours of travel past the normal working hours of the day (TravelAllowanceEvent.travel_hours, on the hourly base of the CCNL), and 1.5% of the monthly pay for each overnight stay away (no_overnight_discount 1: none without one); the costs are refunded. The retribuzione individuale includes the ad personam elements, which the engine's monthly pay leaves out. The CCNL says nothing on the TFR: the event states tfr_base.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-02T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-02T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
         }
       }
     }
