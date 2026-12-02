@@ -152,3 +152,17 @@ def test_under_classification_track_records_no_scaling() -> None:
     result = _apprentice_run(COMMERCIO, "4", "livelli_2_5")
 
     assert not [d for d in result.decisions if d.capability == "apprenticeship_scaling"]
+
+
+def test_turismo_net_cap_leaves_the_ccnl_percentage_alone() -> None:
+    """Turismo Confesercenti level 4, first year: 80% stays under the net cap.
+
+    Art. 66 c. 4 caps the apprentice's net on the lower contributions: 80%
+    of the qualified pay less 5.84% is well under 100% less 9.19%, so the
+    scaling records no reduction.
+    """
+    result = _apprentice_run("turismo-confesercenti", "4")
+
+    decision = _scaling(result)
+    assert decision.inputs["percentage"] == _D("0.80")
+    assert "net_cap_reduction" not in decision.inputs
