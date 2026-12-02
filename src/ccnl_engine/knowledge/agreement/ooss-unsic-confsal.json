@@ -1429,7 +1429,7 @@
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
     "verification_status": "unverified",
-    "source_hash": "4b3a6b9c83c22316f1be3e2e92409810c80f17d7d767a190d782124a6af7dc18",
+    "source_hash": "dbb865009a6e02fa5af52fb07a18827e6412e3607312961784a5800c15e52116",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1514,7 +1514,7 @@
               "verification_status": "unverified"
             }
           },
-          "hour_threshold_per_week": "8"
+          "hour_threshold_per_week": "48"
         },
         {
           "code": "OT_NOTTURNO",

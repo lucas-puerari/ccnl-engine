@@ -17,11 +17,14 @@ __all__ = ["COMMISSION_AVERAGE", "with_commission_average"]
 
 #: Code of the allowance that carries the commission average.
 COMMISSION_AVERAGE = "commission_average"
-_EXTRA_RUNS = frozenset({"thirteenth", "fourteenth"})
 
 
 def with_commission_average(
-    ccnl: CCNL, level_code: str, run_kind: str, average: Decimal | None
+    ccnl: CCNL,
+    level_code: str,
+    run_kind: str,
+    average: Decimal | None,
+    roles: frozenset[str] = frozenset(),
 ) -> CCNL:
     """Return the CCNL with the commission average in an extra month of the level.
 
@@ -29,8 +32,9 @@ def with_commission_average(
     the monthly pay of the level, so the same twelfths apply to it.
 
     Returns:
-        ``ccnl`` unchanged on a regular run, for a level not paid by
-        commission, or with an average of zero (a fixed-only operatore);
+        ``ccnl`` unchanged on a regular run or an extra month the CCNL does
+        not name, for a level not paid by commission or a worker without
+        its role, or with an average of zero (a fixed-only operatore);
         else a copy whose level pays the average as a fixed allowance.
 
     Raises:
@@ -40,9 +44,10 @@ def with_commission_average(
     rules = ccnl.work_rules
     commission = None if rules is None else rules.commission_levels
     if (
-        run_kind not in _EXTRA_RUNS
-        or commission is None
+        commission is None
+        or run_kind not in commission.runs
         or level_code not in commission.levels
+        or (commission.role is not None and commission.role not in roles)
     ):
         return ccnl
     if average is None:

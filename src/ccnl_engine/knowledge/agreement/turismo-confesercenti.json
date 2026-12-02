@@ -78,19 +78,6 @@
         "capability": "base_salary"
       },
       {
-        "kind": "simplification",
-        "text": "Art. 58 c. 3: the net cap of the apprentice pay ('La retribuzione netta dell'apprendista non potrà superare [...] la retribuzione netta del lavoratore non apprendista di analogo livello').",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "apprentice_net_cap",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Cap the apprentice net pay."
-        }
-      },
-      {
         "kind": "info",
         "text": "TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement)."
       },
@@ -277,6 +264,29 @@
         },
         "note": "Rule of the renewal in force from 1 July 2024; before it the CCNL counted a fraction of at least 15 days as a month. The rule is stored once, for the windows from 2025. CNEL archive API: the response is JSON with the file in base64; the sha256 is of the decoded file. Scanned text, read by OCR and checked on the page image."
       }
+    },
+    "apprentice_net_cap": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "cnel-246905",
+          "title": "CCNL Turismo Confesercenti 22/07/2024 (CNEL)",
+          "kind": "associazione",
+          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+          "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+        },
+        "page": "67",
+        "section": "Art. 66 - Retribuzione, c. 4 (OCR)",
+        "quote": "4. La retribuzione netta dell'apprendista non potrà superare - per effetto delle minori trattenute contributive - la retribuzione netta del lavoratore non apprendista di analogo livello."
+      },
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-5",
+        "extraction_timestamp": "2026-12-02T14:00:00Z",
+        "effective_from": "2024-07-22",
+        "verification_status": "unverified"
+      },
+      "transformation": "The apprentice's pay less its employee contributions is capped at the qualified worker's pay of the same level less the ordinary employee contributions: the comparison is on the contributions, not the taxes (maintainer's decision of 2026-12-02). With the 80-95% of c. 1 it does not bind."
     }
   },
   "apprenticeship": [
@@ -6744,7 +6754,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "0afc56611fc6bd33e19938808db0d00d704df58102d29cd1f6f911a90826a5ba",
+    "source_hash": "af071a4d028324de02634287d8ab9ae82bd56f7239c272953f0f5bccd7b3cab2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

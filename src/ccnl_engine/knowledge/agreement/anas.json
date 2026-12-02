@@ -63,6 +63,29 @@
       {
         "kind": "info",
         "text": "Malattia: 100% mesi 1-12, 50% mesi 13+ — CCNL ANAS 2025-2027 Art. malattia. Modellato con SicknessTier (comporto standard). Il tasso si applica giorno per giorno secondo il mese di malattia (mesi di 30 giorni), anche nei periodi di paga a cavallo di soglia (review of 2026-10-30)."
+      },
+      {
+        "kind": "info",
+        "text": "SUNDAY WITH THE REST ON ANOTHER DAY (art. 36 cc. 2-3, PDF p. 56): 'la domenica viene ad essere considerata giorno lavorativo, mentre viene ad essere considerato giorno di riposo settimanale, a tutti gli effetti, il giorno fissato per il riposo stesso': no premium; the 65% and 85% of art. 102 c. 1 are for holiday work. Removed on 2026-12-02 a Sunday band at 65% paid apart, which paid the hours twice."
+      },
+      {
+        "kind": "info",
+        "text": "2025 AND EARLY 2026: the CCNL 2025-2027 (in force from 1 January 2025) raises the minimi first from 1 March 2026; until then the minimi of the tranche of 1 September 2024 of the CCNL 2022-2024 apply (art. 98, PDF p. 80 of the FIT-CISL copy, sha256 419f29e5...). The IIS (art. 97 B, PDF p. 79) and the scatti (art. 110, PDF p. 82) of the CCNL 2022-2024 have the same amounts as in the renewal: their series start on 1 September 2024. The 13 months (art. 106) and the hourly divisor 156 (art. 99, PDF p. 80: 'dividendo tale importo per 156') are the same in the CCNL 2022-2024."
+      },
+      {
+        "kind": "simplification",
+        "text": "UNA TANTUM 2025 (renewal art. 4 A b, PDF p. 144-145): 500 a head for 2025, 250 as welfare and 250 riparametrati by level (A 387.10, A1 322.58, B 274.19, B1 250.00, B2 225.81, C 185.48, C1 161.29) paid with the March 2026 pay to the 'personale in servizio'; the text sets no proration for part-time or service in 2025. Not modelled.",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "una_tantum_2025",
+          "applies_when": {
+            "trigger": "run",
+            "effective_from": "2026-03-01",
+            "effective_until": "2026-04-01"
+          },
+          "remediation": "Model the una tantum of March 2026 once the proration of part-time and of a partial 2025 is sourced (a company circular), or decide it."
+        }
       }
     ]
   },
@@ -248,6 +271,34 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2024-09-01",
+            "valid_until": "2026-03-01",
+            "value": "1306.42",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "anas-ccnl-2022-2024-fitcisl",
+                  "title": "CCNL Dipendenti Gruppo ANAS 2022-2024 (FIT-CISL)",
+                  "kind": "associazione",
+                  "url": "https://www.fitcisl.org/wp-content/uploads/2024/04/CCNL-Dipendenti-Gruppo-ANAS-2022-2024.pdf",
+                  "sha256": "419f29e5fef340301ff875cea4b074752f0f363dc8c60e3cdb162adbf8ff3fd9"
+                },
+                "page": "80",
+                "section": "Art. 98 - Minimi tabellari, colonna dal 01/09/2024",
+                "quote": "C1 [...] 1.306,42"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-02T10:00:00Z",
+                "effective_from": "2024-09-01",
+                "verification_status": "unverified"
+              },
+              "transformation": "The minimo of the last tranche of the CCNL 2022-2024 stays in force until the first tranche of the CCNL 2025-2027 on 1 March 2026 (renewal art. 4, PDF p. 144: the first increase 'dal 01/03/2026')."
+            }
+          },
+          {
             "valid_from": "2026-03-01",
             "valid_until": "2026-09-01",
             "value": "1338.68",
@@ -377,7 +428,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-03-01",
+                "valid_from": "2024-09-01",
                 "valid_until": null,
                 "value": "517.06",
                 "provenance": {
@@ -454,6 +505,34 @@
       "description": "Livello C",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": "2026-03-01",
+            "value": "1502.29",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "anas-ccnl-2022-2024-fitcisl",
+                  "title": "CCNL Dipendenti Gruppo ANAS 2022-2024 (FIT-CISL)",
+                  "kind": "associazione",
+                  "url": "https://www.fitcisl.org/wp-content/uploads/2024/04/CCNL-Dipendenti-Gruppo-ANAS-2022-2024.pdf",
+                  "sha256": "419f29e5fef340301ff875cea4b074752f0f363dc8c60e3cdb162adbf8ff3fd9"
+                },
+                "page": "80",
+                "section": "Art. 98 - Minimi tabellari, colonna dal 01/09/2024",
+                "quote": "C [...] 1.502,29"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-02T10:00:00Z",
+                "effective_from": "2024-09-01",
+                "verification_status": "unverified"
+              },
+              "transformation": "The minimo of the last tranche of the CCNL 2022-2024 stays in force until the first tranche of the CCNL 2025-2027 on 1 March 2026 (renewal art. 4, PDF p. 144: the first increase 'dal 01/03/2026')."
+            }
+          },
           {
             "valid_from": "2026-03-01",
             "valid_until": "2026-09-01",
@@ -584,7 +663,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-03-01",
+                "valid_from": "2024-09-01",
                 "valid_until": null,
                 "value": "520.24",
                 "provenance": {
@@ -661,6 +740,34 @@
       "description": "Livello B2",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": "2026-03-01",
+            "value": "1828.85",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "anas-ccnl-2022-2024-fitcisl",
+                  "title": "CCNL Dipendenti Gruppo ANAS 2022-2024 (FIT-CISL)",
+                  "kind": "associazione",
+                  "url": "https://www.fitcisl.org/wp-content/uploads/2024/04/CCNL-Dipendenti-Gruppo-ANAS-2022-2024.pdf",
+                  "sha256": "419f29e5fef340301ff875cea4b074752f0f363dc8c60e3cdb162adbf8ff3fd9"
+                },
+                "page": "80",
+                "section": "Art. 98 - Minimi tabellari, colonna dal 01/09/2024",
+                "quote": "B2 [...] 1.828,85"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-02T10:00:00Z",
+                "effective_from": "2024-09-01",
+                "verification_status": "unverified"
+              },
+              "transformation": "The minimo of the last tranche of the CCNL 2022-2024 stays in force until the first tranche of the CCNL 2025-2027 on 1 March 2026 (renewal art. 4, PDF p. 144: the first increase 'dal 01/03/2026')."
+            }
+          },
           {
             "valid_from": "2026-03-01",
             "valid_until": "2026-09-01",
@@ -791,7 +898,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-03-01",
+                "valid_from": "2024-09-01",
                 "valid_until": null,
                 "value": "524.03",
                 "provenance": {
@@ -868,6 +975,34 @@
       "description": "Livello B1",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": "2026-03-01",
+            "value": "2024.84",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "anas-ccnl-2022-2024-fitcisl",
+                  "title": "CCNL Dipendenti Gruppo ANAS 2022-2024 (FIT-CISL)",
+                  "kind": "associazione",
+                  "url": "https://www.fitcisl.org/wp-content/uploads/2024/04/CCNL-Dipendenti-Gruppo-ANAS-2022-2024.pdf",
+                  "sha256": "419f29e5fef340301ff875cea4b074752f0f363dc8c60e3cdb162adbf8ff3fd9"
+                },
+                "page": "80",
+                "section": "Art. 98 - Minimi tabellari, colonna dal 01/09/2024",
+                "quote": "B1 [...] 2.024,84"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-02T10:00:00Z",
+                "effective_from": "2024-09-01",
+                "verification_status": "unverified"
+              },
+              "transformation": "The minimo of the last tranche of the CCNL 2022-2024 stays in force until the first tranche of the CCNL 2025-2027 on 1 March 2026 (renewal art. 4, PDF p. 144: the first increase 'dal 01/03/2026')."
+            }
+          },
           {
             "valid_from": "2026-03-01",
             "valid_until": "2026-09-01",
@@ -998,7 +1133,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-03-01",
+                "valid_from": "2024-09-01",
                 "valid_until": null,
                 "value": "527.76",
                 "provenance": {
@@ -1075,6 +1210,34 @@
       "description": "Livello B",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": "2026-03-01",
+            "value": "2220.85",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "anas-ccnl-2022-2024-fitcisl",
+                  "title": "CCNL Dipendenti Gruppo ANAS 2022-2024 (FIT-CISL)",
+                  "kind": "associazione",
+                  "url": "https://www.fitcisl.org/wp-content/uploads/2024/04/CCNL-Dipendenti-Gruppo-ANAS-2022-2024.pdf",
+                  "sha256": "419f29e5fef340301ff875cea4b074752f0f363dc8c60e3cdb162adbf8ff3fd9"
+                },
+                "page": "80",
+                "section": "Art. 98 - Minimi tabellari, colonna dal 01/09/2024",
+                "quote": "B [...] 2.220,85"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-02T10:00:00Z",
+                "effective_from": "2024-09-01",
+                "verification_status": "unverified"
+              },
+              "transformation": "The minimo of the last tranche of the CCNL 2022-2024 stays in force until the first tranche of the CCNL 2025-2027 on 1 March 2026 (renewal art. 4, PDF p. 144: the first increase 'dal 01/03/2026')."
+            }
+          },
           {
             "valid_from": "2026-03-01",
             "valid_until": "2026-09-01",
@@ -1205,7 +1368,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-03-01",
+                "valid_from": "2024-09-01",
                 "valid_until": null,
                 "value": "531.78",
                 "provenance": {
@@ -1282,6 +1445,34 @@
       "description": "Livello A1",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": "2026-03-01",
+            "value": "2612.73",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "anas-ccnl-2022-2024-fitcisl",
+                  "title": "CCNL Dipendenti Gruppo ANAS 2022-2024 (FIT-CISL)",
+                  "kind": "associazione",
+                  "url": "https://www.fitcisl.org/wp-content/uploads/2024/04/CCNL-Dipendenti-Gruppo-ANAS-2022-2024.pdf",
+                  "sha256": "419f29e5fef340301ff875cea4b074752f0f363dc8c60e3cdb162adbf8ff3fd9"
+                },
+                "page": "80",
+                "section": "Art. 98 - Minimi tabellari, colonna dal 01/09/2024",
+                "quote": "A1 [...] 2.612,73"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-02T10:00:00Z",
+                "effective_from": "2024-09-01",
+                "verification_status": "unverified"
+              },
+              "transformation": "The minimo of the last tranche of the CCNL 2022-2024 stays in force until the first tranche of the CCNL 2025-2027 on 1 March 2026 (renewal art. 4, PDF p. 144: the first increase 'dal 01/03/2026')."
+            }
+          },
           {
             "valid_from": "2026-03-01",
             "valid_until": "2026-09-01",
@@ -1412,7 +1603,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-03-01",
+                "valid_from": "2024-09-01",
                 "valid_until": null,
                 "value": "545.44",
                 "provenance": {
@@ -1489,6 +1680,34 @@
       "description": "Livello A",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": "2026-03-01",
+            "value": "3135.27",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "anas-ccnl-2022-2024-fitcisl",
+                  "title": "CCNL Dipendenti Gruppo ANAS 2022-2024 (FIT-CISL)",
+                  "kind": "associazione",
+                  "url": "https://www.fitcisl.org/wp-content/uploads/2024/04/CCNL-Dipendenti-Gruppo-ANAS-2022-2024.pdf",
+                  "sha256": "419f29e5fef340301ff875cea4b074752f0f363dc8c60e3cdb162adbf8ff3fd9"
+                },
+                "page": "80",
+                "section": "Art. 98 - Minimi tabellari, colonna dal 01/09/2024",
+                "quote": "A [...] 3.135,27"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-02T10:00:00Z",
+                "effective_from": "2024-09-01",
+                "verification_status": "unverified"
+              },
+              "transformation": "The minimo of the last tranche of the CCNL 2022-2024 stays in force until the first tranche of the CCNL 2025-2027 on 1 March 2026 (renewal art. 4, PDF p. 144: the first increase 'dal 01/03/2026')."
+            }
+          },
           {
             "valid_from": "2026-03-01",
             "valid_until": "2026-09-01",
@@ -1619,7 +1838,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-03-01",
+                "valid_from": "2024-09-01",
                 "valid_until": null,
                 "value": "553.45",
                 "provenance": {
@@ -1695,7 +1914,7 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2026-03-01",
+          "valid_from": "2024-09-01",
           "valid_until": null,
           "value": "13",
           "provenance": {
@@ -1721,7 +1940,7 @@
     "hourly_divisor": {
       "periods": [
         {
-          "valid_from": "2026-03-01",
+          "valid_from": "2024-09-01",
           "valid_until": null,
           "value": "156"
         }
@@ -1734,7 +1953,7 @@
         "C1": {
           "periods": [
             {
-              "valid_from": "2026-03-01",
+              "valid_from": "2024-09-01",
               "valid_until": null,
               "value": "16.66"
             }
@@ -1743,7 +1962,7 @@
         "C": {
           "periods": [
             {
-              "valid_from": "2026-03-01",
+              "valid_from": "2024-09-01",
               "valid_until": null,
               "value": "19.16"
             }
@@ -1752,7 +1971,7 @@
         "B2": {
           "periods": [
             {
-              "valid_from": "2026-03-01",
+              "valid_from": "2024-09-01",
               "valid_until": null,
               "value": "23.32"
             }
@@ -1761,7 +1980,7 @@
         "B1": {
           "periods": [
             {
-              "valid_from": "2026-03-01",
+              "valid_from": "2024-09-01",
               "valid_until": null,
               "value": "25.82"
             }
@@ -1770,7 +1989,7 @@
         "B": {
           "periods": [
             {
-              "valid_from": "2026-03-01",
+              "valid_from": "2024-09-01",
               "valid_until": null,
               "value": "28.30"
             }
@@ -1779,7 +1998,7 @@
         "A1": {
           "periods": [
             {
-              "valid_from": "2026-03-01",
+              "valid_from": "2024-09-01",
               "valid_until": null,
               "value": "33.31"
             }
@@ -1788,7 +2007,7 @@
         "A": {
           "periods": [
             {
-              "valid_from": "2026-03-01",
+              "valid_from": "2024-09-01",
               "valid_until": null,
               "value": "39.97"
             }
@@ -1889,7 +2108,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "ee4ed4e0491baca0495ab4d1879828291e6dcc20d34f756ccd0fed259a5ea9d2",
+    "source_hash": "74c442c01958b519575abde9a81b5aba3718137dbfb3cb21aabafa256b45e8d2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2180,47 +2399,6 @@
               "quote": "Ognioradi lavoro festivo viene compensata con la retribuzione oraria di cui all'art. 99, comma 2, maggiorata delle percentuali sotto riportate: a. diurno 65%; b. nottumo 85%."
             },
             "transformation": "Lavoro festivo ordinario notturno; retribuzione oraria art. 99 c. 2.",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-29T00:00:00Z",
-              "effective_from": "2025-12-18",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-29-ai-anas-time-supplements"
-            }
-          }
-        },
-        {
-          "code": "U_SUNDAY_3",
-          "description": "Domenica lavorativa con riposo settimanale fissato in altro giorno: domenica festiva ai sensi dell'art. 37; maggiorazione art. 102 c. 1.",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2025-12-18",
-                "valid_until": null,
-                "value": "0.65"
-              }
-            ]
-          },
-          "hours_paid_apart": true,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
-                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-                "kind": "associazione",
-                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
-              },
-              "page": "57",
-              "section": "Art. 37; tariffa Art. 102 c. 1 lett. a, p. 147",
-              "quote": "Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo stato a tutti gli effetti civili, nonché la ricorrenza del Santo Patrono del capoluogo di Provincia di cui il dipendente presta la sua opera."
-            },
-            "transformation": "Domenica lavorativa con riposo settimanale fissato in altro giorno: domenica festiva ai sensi dell'art. 37; maggiorazione art. 102 c. 1.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
