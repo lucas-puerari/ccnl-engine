@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, sickness, territorial_supplement |
+| **Limits of this contract** | inps_employer, sickness, territorial_supplement |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-06 |
-| **Last review** | 2026-11-15 |
+| **Last review** | 2026-12-02 |
 | **Latest salary tranche** | 2026-04-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | INPS circ. 140/2012 par. 3.3 on the apprentice contribution, against the research of a separate model session. | confirmed | The cuneo reductions (0.91) do not apply to apprentices: the artigianato apprentice rates of the bundle are confirmed. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the OCR of the source. | corrected | Added the comporto window of the CCNL. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[4:day_shift], travel.<br>Left out: bands[2:sunday]: more sunday bands the engine cannot tell apart; bands[3:sunday]: more sunday bands the engine cannot tell apart. |
+| 2026-12-02 | claude-opus-5-5 (ai) | Art. 33 (indennità speciale, PDF p. 34) and art. 36 (tredicesima, PDF p. 36) of the stesura 2010-2012, located in the cited file by sha256. | confirmed | The indennità speciale folded into base_salary enters the TFR, the tredicesima and the apprenticeship percentage as the text states. |
 
 ## Salary table
 
@@ -136,19 +137,12 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "panificazione-artigianato-confartigianato/special_allowance_in_base · base_salary · impact unknown · open"
-    IND.SPECIALE: Indennita Speciale art.33 ter is fixed per level and does not change across tranches (confirmed: same amounts from 1995 to date, not subject to renewal increases). Folded into TOTALE base_salary for simplicity; the engine has no per-level fixed-allowance that is non-absorbable and constant — modeling as part of base_salary is the cleanest approach and does not affect any computation. The indennità speciale folded into base_salary takes the apprenticeship percentage and enters the tredicesima; whether Arts. 33, 36 and 58 do so is not confirmed (review of 2026-10-30).
-
-    **Applies when:** `base_salary` applies.
-
-    **Remediation:** Model the indennità speciale of Art. 33 as a fixed allowance per level with its own apprenticeship_pct_relevant flag and thirteenth inclusion as the text states.
-
-!!! warning "panificazione-artigianato-confartigianato/ert_veneto · territorial_supplement · impact yes · open"
-    ERT (VENETO): Elemento Retributivo Territoriale Veneto (ERT, expired 31.12.2025) was a territorial supplement specific to Veneto. Not modeled at national level.
+!!! warning "panificazione-artigianato-confartigianato/ert_veneto · territorial_supplement · impact yes · unsourced"
+    ERT (VENETO): the Elemento Retributivo Territoriale of the Veneto regional agreement for the artisan bakeries; no signed regional agreement was found to read its amounts, months, effects and validity, so it is not modelled.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the Veneto ERT outside the engine for runs before 2026.
+    **Remediation:** Source the signed Veneto regional agreement of the ERT and add it as a territorial element, then remove this note.
 
 !!! warning "panificazione-artigianato-confartigianato/inps_sector_rates_unsourced · inps_employer · impact unknown · unsourced"
     INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.
@@ -342,6 +336,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SENIORITY: biennale (every 24 months), maximum 5 scatti. Governed by Art. 34-bis (Aumenti periodici di anzianita per il settore della Panificazione). In force since 1 January 1996 per Art. 34-bis text ('A decorrere dal 1 gennaio 1996, i lavoratori, esclusi gli apprendisti, hanno diritto a maturare aumenti periodici di anzianita per ogni biennio [...] fino ad un massimo di 5 bienni'). The June 2024 renewal (Art. 58 amendment) separately added seniority for APPRENTICES (10 EUR flat from 2025-01-01) — that is a distinct provision. Per-level amounts confirmed from Art. 34-bis table in UILA CCNL PDF: A1S=21.69, A1=19.11, A2=17.56, A3=16.01, A4=14.46, B1=21.69, B2=19.11, B3S=17.64, B3=16.01, B4=14.46 EUR/scatto. valid_from set to 1996-01-01. The apprentice scatto (10 EUR flat from 2025-01-01, Art. 58 as amended by the June 2024 renewal) is modelled as seniority_increments.apprentice_amount.
     
     APPRENTICESHIP: 1° Gruppo (Panificazione Gruppo A livelli A1s, A1 → destination A1, duration 5 anni/10 semestri). Percentages confirmed from Art. 58 table in UILA CCNL PDF (p. 69, Settore Panificazione Gruppo A 1° Gruppo): sem 1-2=70%, sem 3-4=75%, sem 5-6=84%, sem 7-8=90%, sem 9-10=100%. Converted to 12-month periods: 0-12mo=70%, 12-24mo=75%, 24-36mo=84%, 36-48mo=90%, 48-60mo=100%. Source: Art. 58, UILA CCNL PDF. The other gruppi (A2, A3, B1, B2, B3S, B4) are separate tracks, see the APPRENTICESHIP gruppi note. (review of 2026-10-30)
+    
+    IND.SPECIALE: the indennità speciale of art. 33 (stesura 2010-2012, PDF p. 34, sha256 e7a4ef0879ef23272208256012f37b8fa7e2186df807da93602927e9772e7aec; the renewals of 2017, 2021 and 2024 leave it unchanged) is 'un importo mensile, differenziato per ciascun livello retributivo', 'utile ai fine del calcolo del t.f.r.' and 'utile ai fini dell'applicazione delle percentuali per il calcolo della retribuzione degli apprendisti'; the tredicesima is 'pari alla retribuzione mensile di fatto' (art. 36, PDF p. 36). It is folded into base_salary, which gives the same treatment: in the TFR, in the tredicesima, under the apprenticeship percentage. Its absorbability is not stated.
     
     PRE-APRIL-2024: periods before 2024-04-01 are outside the modelled window (2018-2022 CCNL values not included).
     

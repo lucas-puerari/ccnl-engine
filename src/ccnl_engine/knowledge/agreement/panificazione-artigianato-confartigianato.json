@@ -74,17 +74,9 @@
         "text": "APPRENTICESHIP: 1° Gruppo (Panificazione Gruppo A livelli A1s, A1 → destination A1, duration 5 anni/10 semestri). Percentages confirmed from Art. 58 table in UILA CCNL PDF (p. 69, Settore Panificazione Gruppo A 1° Gruppo): sem 1-2=70%, sem 3-4=75%, sem 5-6=84%, sem 7-8=90%, sem 9-10=100%. Converted to 12-month periods: 0-12mo=70%, 12-24mo=75%, 24-36mo=84%, 36-48mo=90%, 48-60mo=100%. Source: Art. 58, UILA CCNL PDF. The other gruppi (A2, A3, B1, B2, B3S, B4) are separate tracks, see the APPRENTICESHIP gruppi note. (review of 2026-10-30)"
       },
       {
-        "kind": "simplification",
-        "text": "IND.SPECIALE: Indennita Speciale art.33 ter is fixed per level and does not change across tranches (confirmed: same amounts from 1995 to date, not subject to renewal increases). Folded into TOTALE base_salary for simplicity; the engine has no per-level fixed-allowance that is non-absorbable and constant — modeling as part of base_salary is the cleanest approach and does not affect any computation. The indennità speciale folded into base_salary takes the apprenticeship percentage and enters the tredicesima; whether Arts. 33, 36 and 58 do so is not confirmed (review of 2026-10-30).",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "special_allowance_in_base",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Model the indennità speciale of Art. 33 as a fixed allowance per level with its own apprenticeship_pct_relevant flag and thirteenth inclusion as the text states."
-        }
+        "kind": "info",
+        "text": "IND.SPECIALE: the indennità speciale of art. 33 (stesura 2010-2012, PDF p. 34, sha256 e7a4ef0879ef23272208256012f37b8fa7e2186df807da93602927e9772e7aec; the renewals of 2017, 2021 and 2024 leave it unchanged) is 'un importo mensile, differenziato per ciascun livello retributivo', 'utile ai fine del calcolo del t.f.r.' and 'utile ai fini dell'applicazione delle percentuali per il calcolo della retribuzione degli apprendisti'; the tredicesima is 'pari alla retribuzione mensile di fatto' (art. 36, PDF p. 36). It is folded into base_salary, which gives the same treatment: in the TFR, in the tredicesima, under the apprenticeship percentage. Its absorbability is not stated.",
+        "capability": "base_salary"
       },
       {
         "kind": "simplification",
@@ -94,7 +86,7 @@
       },
       {
         "kind": "simplification",
-        "text": "ERT (VENETO): Elemento Retributivo Territoriale Veneto (ERT, expired 31.12.2025) was a territorial supplement specific to Veneto. Not modeled at national level.",
+        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the Veneto regional agreement for the artisan bakeries; no signed regional agreement was found to read its amounts, months, effects and validity, so it is not modelled.",
         "capability": "territorial_supplement",
         "monetary_impact": "yes",
         "limitation": {
@@ -103,7 +95,20 @@
             "trigger": "outside_input",
             "effective_until": "2026-01-01"
           },
-          "remediation": "Add the Veneto ERT outside the engine for runs before 2026."
+          "remediation": "Source the signed Veneto regional agreement of the ERT and add it as a territorial element, then remove this note.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Alimentazione-Panificazione.pdf",
+              "sha256": "2ab763f9e92d2d073e953d39dbdf07deed118041b23094861394b148d2508966",
+              "title": "CNA, CCNL area alimentazione-panificazione 2010-2012: the regional level of bargaining (p. 34), no Veneto ERT"
+            },
+            {
+              "url": "https://www.cna.it/wp-content/uploads/2024/06/Accordo-di-rinnovo-CCNL-Area-Alimentazione-Panificazione-6-giugno-2024.pdf",
+              "sha256": "7956010f0f2b28a072c68bf7fb7cfd2c957aff893ecedfa916eb619a540afaae",
+              "title": "CNA, accordo di rinnovo 6 giugno 2024 (file unreadable); also read: the CNA index of the CCNLs and the EBAV documentation page, which hold no Veneto ERT agreement (search of 2026-12-02)"
+            }
+          ]
         }
       },
       {
@@ -2210,7 +2215,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "7916d686d89e2a920f8cbbbb841b21470a75674e7fce6fe22dc4caee2ff62086",
+    "source_hash": "f03a62f8e57d307695800e6129256cecf01418c5acf13393cadb49537f983a9a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2777,6 +2782,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-02-ai-panificazione-speciale",
+        "date": "2026-12-02",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 33 (indennità speciale, PDF p. 34) and art. 36 (tredicesima, PDF p. 36) of the stesura 2010-2012, located in the cited file by sha256.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1703",
+            "sha256": "e7a4ef0879ef23272208256012f37b8fa7e2186df807da93602927e9772e7aec"
+          }
+        ],
+        "findings": [
+          "The indennità speciale folded into base_salary enters the TFR, the tredicesima and the apprenticeship percentage as the text states."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes[special_allowance_in_base]"
         ]
       }
     ],
