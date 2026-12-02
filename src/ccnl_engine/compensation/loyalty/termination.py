@@ -226,6 +226,12 @@ def closing_award(
     """
     if clause.early_hours:
         return early_award(ctx, clause, period)
+    if getattr(clause, "early_exit_months", None):
+        from ccnl_engine.compensation.loyalty.early_exit import (  # noqa: PLC0415
+            early_exit_award,
+        )
+
+        return early_exit_award(ctx, clause, period)
     return dismissal_award(ctx, clause, period)
 
 

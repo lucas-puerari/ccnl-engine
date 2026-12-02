@@ -29,7 +29,11 @@ class LoyaltyPremium(BaseModel):
     A clause may value the hours by its own divisor (``hourly_divisor``) and
     settle, when the employment ends before the threshold by death or
     permanent incapacity, ``early_hours`` of normal pay of the category for
-    each whole year of service (Alimentari saccarifero, punto 25).
+    each whole year of service (Alimentari saccarifero, punto 25), or
+    ``early_exit_months``: the months of the award due, by the year of
+    service begun, when it ends before the threshold not by a just cause
+    (Consorzi agrari art. 43 c. 2: two from the 21st year, three from the
+    25th).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -50,6 +54,7 @@ class LoyaltyPremium(BaseModel):
     in_service_on: date | None = None
     hourly_divisor: Decimal | None = Field(default=None, gt=0)
     early_hours: dict[WorkerCategory, Decimal] = Field(default_factory=dict)
+    early_exit_months: dict[int, Decimal] = Field(default_factory=dict)
     provenance: RuleProvenance
 
     @model_validator(mode="after")

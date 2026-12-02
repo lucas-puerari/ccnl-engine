@@ -396,9 +396,6 @@
       "comunicazione-artigianato-confartigianato/level_category_not_declared",
       "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables"
     ],
-    "agreement/consorzi-agrari-assocap.json": [
-      "consorzi-agrari-assocap/grandfathered_consorzio_award"
-    ],
     "agreement/cooperative-consorzi-agricoli.json": [
       "cooperative-consorzi-agricoli/apprenticeship_passthrough",
       "cooperative-consorzi-agricoli/otd_terzo_elemento_missing"
