@@ -1535,6 +1535,29 @@
           "review_id": "2026-11-10-ai-turismo-federalberghi-alberghi-minori-extra-hourly"
         }
       }
+    },
+    "apprentice_net_cap": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-turismo-federalberghi-2010",
+          "title": "CCNL Turismo 20 febbraio 2010 (Federalberghi)",
+          "kind": "associazione",
+          "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+          "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+        },
+        "page": "92",
+        "section": "Art. 58 - Retribuzione, c. 3",
+        "quote": "(3) La retribuzione netta dell’apprendista non potrà superare – per effetto delle minori trattenute contributive – la retribuzione netta del lavoratore non apprendista di analogo livello."
+      },
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-5",
+        "extraction_timestamp": "2026-12-02T14:00:00Z",
+        "effective_from": "2010-02-20",
+        "verification_status": "unverified"
+      },
+      "transformation": "The apprentice's pay less its employee contributions is capped at the qualified worker's pay of the same level less the ordinary employee contributions: the comparison is on the contributions, not the taxes (maintainer's decision of 2026-12-02). With the 80-95% of c. 1 it does not bind."
     }
   },
   "levels": [
@@ -3722,19 +3745,6 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 58 c. 3: the net cap of the apprentice pay.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "apprentice_net_cap",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Cap the apprentice net pay."
-        }
-      },
-      {
-        "kind": "simplification",
         "text": "Artt. 160 c. 4 and 161 c. 6 (ipotesi of 5 July 2024, pp. 45-46): from 1 July 2024 the maternity, paternity and parental leave count 'ai fini dell'integrale maturazione e corresponsione' of the tredicesima, and maternity and paternity of the quattordicesima; the engine accrues every extra month in full during these leaves, as D.Lgs. 151/2001 art. 34 c. 5 does for the tredicesima. Not settled: the quattordicesima during the parental leave before 1 December 2027, which the renewal guarantees only from that date ('Solo dal 1° dicembre 2027'); the engine accrues it in full.",
         "capability": "base_salary",
         "monetary_impact": "yes",
@@ -3868,7 +3878,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "618bb28d61789d481794e5e5b9d03145e6a6fc4701839f35b5e144288c6ede88",
+    "source_hash": "1ed0e20b0b0bb148517dba86ed2641cbe19a2cbccb4a4a008b8b8f2403f6b51b",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },

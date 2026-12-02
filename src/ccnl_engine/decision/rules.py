@@ -109,8 +109,9 @@ def apprenticeship_scaling_decision(
         year: Competence year, the rule version when the CCNL has no ruleset.
 
     Returns:
-        A decision with reason ``percentage_applied``, the percentage and the
-        comma-separated codes of the scaled and unscaled components;
+        A decision with reason ``percentage_applied``, the percentage, the
+        comma-separated codes of the scaled and unscaled components and the
+        reduction of a net cap when one applies;
         ``None`` when no percentage apprenticeship applies.
     """
     if scaling is None:
@@ -123,6 +124,11 @@ def apprenticeship_scaling_decision(
             "percentage": scaling.percentage,
             "scaled": ",".join(scaling.scaled),
             "unscaled": ",".join(scaling.unscaled) or _NONE,
+            **(
+                {"net_cap_reduction": scaling.net_cap_reduction}
+                if scaling.net_cap_reduction
+                else {}
+            ),
         },
     )
 
