@@ -167,7 +167,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/anas",
       "ruleset_version": "2026.2",
-      "source_hash": "ee4ed4e0491baca0495ab4d1879828291e6dcc20d34f756ccd0fed259a5ea9d2",
+      "source_hash": "cf7e9392779f8fa6097f4725a14e4e3d6093606d64dc87574d54b524bff6f5b0",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/anas.json.gz"
@@ -1598,7 +1598,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ooss-unsic-confsal",
       "ruleset_version": "2026.2",
-      "source_hash": "4b3a6b9c83c22316f1be3e2e92409810c80f17d7d767a190d782124a6af7dc18",
+      "source_hash": "dbb865009a6e02fa5af52fb07a18827e6412e3607312961784a5800c15e52116",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ooss-unsic-confsal.json.gz"
