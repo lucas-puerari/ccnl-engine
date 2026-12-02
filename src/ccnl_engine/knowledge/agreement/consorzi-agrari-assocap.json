@@ -136,17 +136,9 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Art. 43 (2024–2027 CCNL, PDF p. 40): the one-off three-month award for workers continuously employed since no later than 22 December 1997 is encoded; their 25-year milestone was reached by December 2022, before the agreement's 2025 run start. Art. 43(2) still awards two or three months on qualifying non-disciplinary termination before 25 years. Art. 43(3)–(4) preserves qualifying prior service across employer-initiated breaks of at most two months or specified interprovincial transfers. Repeated breaks can defer the milestone to 2026 or later; current employment inputs cannot reconstruct these histories or prove presence on the grandfathering date for a rehire.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "grandfathered_consorzio_award",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Represent qualifying earlier employment periods, actual cumulative service, historical cohort membership for rehires, and qualifying non-disciplinary termination; then calculate the postponed milestone or early-departure award."
-        }
+        "kind": "info",
+        "text": "PREMIO DI ANZIANITA' (art. 43, CCNL 2024-2027 PDF p. 40; CCNL 2017 PDF p. 35): three months of pay outside the TFR at the 25th year of service with the same Consorzio, apprenticeship included, for the workers in service on 22 December 1997 (c. 1); two of them when the employment ends, not by a just cause (art. 2119 c.c.), after the 21st year has begun, all three after the 25th has begun (c. 2, early_exit_months). The service of earlier employments with the same Consorzio ended by it, or with a ceased provincial Consorzio, with a gap of at most two months (cc. 3-4), is stated as EmploymentPeriod.uninterrupted_service_started_on, which also places a rehired worker in the cohort of 22 December 1997.",
+        "capability": "base_salary"
       },
       {
         "kind": "info",
@@ -414,6 +406,29 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-02-ai-consorzi-art43",
+        "date": "2026-12-02",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 43 cc. 1-4 of the CCNL Consorzi agrari 2024-2027 (PDF p. 40), against the 2017 text read by a separate model session.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          }
+        ],
+        "findings": [
+          "Applied: two months from the 21st year begun and three from the 25th on an end not by just cause (c. 2).",
+          "The prior service of cc. 3-4 is stated as uninterrupted_service_started_on."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.loyalty_premium.early_exit_months",
+          "coverage.notes[grandfathered_consorzio_award]"
+        ]
       }
     ]
   },
@@ -429,6 +444,10 @@
         "quadro"
       ],
       "manual_monthly_pay": true,
+      "early_exit_months": {
+        "21": "2",
+        "25": "3"
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -2536,7 +2555,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "a583504e0637e9786eb9dd20dce6c955a89065f6ac966742ba75d0539db5cd0f",
+    "source_hash": "4147c9ade4c2bf8466ecf9fb28dc9499321084a986d2886d9f53f701b329fe09",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
