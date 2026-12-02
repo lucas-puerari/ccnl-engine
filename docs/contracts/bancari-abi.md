@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, overtime, seniority, sickness |
+| **Limits of this contract** | base_salary, inps_employer, seniority, sickness |
 
-6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 43 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 45 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-11-23 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-02 |
 | **Latest salary tranche** | 2026-03-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | claude-opus-5-5 (ai) | Art. 66 cc. 4-6, PDF p. 101, diagnosis-specific comporto and pay periods and dialysis exclusion. | corrected | The selected ordinary or 48-month period rises by 50% (12 to 30 months) for the listed cases, or doubles for oncological illness (36 months maximum); days necessary for dialysis do not count. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Maximum scatti of the staff in service on 19 December 1994, artt. 94 and 103, text layer. | corrected | The aree professionali in service on 19 December 1994 reach 12 scatti; the quadri of that cohort stay at the later caps until the 1994 number is sourced. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour: appendice 4 (verbale 15 dicembre 2015) located in the cited file by sha256, PDF pp. 202-203. | corrected | Applied: 7.5 hours a day of leave from 1 February 2016. |
+| 2026-12-02 | claude-opus-5-5 (ai) | Overtime of art. 114 c. 15 (PDF p. 152) and the trattamento economico of art. 102 (PDF p. 142), located in the cited file by sha256. | corrected | Applied: Saturday overtime (or Monday with a Tuesday-Saturday week) at 30%.<br>Applied: the hourly base on the stipendio, the scatti and the fixed allowances of art. 102 (gross_incl_allowances). |
 
 ## Salary table
 
@@ -137,13 +138,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Source the number of scatti of the quadri direttivi in service on 19 December 1994 (CCNL ABI 19 dicembre 1994).
-
-!!! warning "bancari-abi/abi_saturday_overtime_and_hourly_base · overtime · impact yes · open"
-    OVERTIME, SATURDAY AND HOURLY BASE: Saturday overtime is paid 30% (Art. 114 c. 15), and the request has no Saturday kind. The hourly pay of overtime and of holiday work is 1/360 of the annual pay for each day divided by 7,4 (Art. 114 c. 15): the hourly divisor carries the 360 x 7,4 / 13, but the engine applies it to the minimo tabellare, and the elements of the 'retribuzione annua' (scatti and other fixed items) were not read.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Add a Saturday kind and read the elements of the annual pay that art. 114 c. 15 divides.
 
 !!! warning "bancari-abi/abi_remaining_sickness_exceptions · sickness · impact yes · open"
     SICKNESS COUNTING (Art. 66, CCNL 23 November 2023, p. 101): c. 1 keeps the job and the whole pay for 6, 8, 12, 15, 18 or 22 months of each illness by seniority (comporto_bands, 180 to 660 days); an employer that counts by c. 2 'con riferimento ai 48 mesi precedenti l'ultimo giorno di assenza considerato' (EmployerProfile.sickness_window_counting) has 8, 10, 14, 18, 22 or 24 months over that window (window_alternative, 240 to 720 days). The 50% extension (12 to 30 months) for tuberculosis requiring sanatorium admission or care, AIDS or severe disability, and the oncological double period (up to 36 months) apply when the episode states the qualifying diagnosis. Dialysis days must be stated to be excluded.

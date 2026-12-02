@@ -19,22 +19,6 @@
       }
     },
     {
-      "id": "abi_saturday_overtime_and_hourly_base",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "OVERTIME, SATURDAY AND HOURLY BASE: Saturday overtime is paid 30% (Art. 114 c. 15), and the request has no Saturday kind. The hourly pay of overtime and of holiday work is 1/360 of the annual pay for each day divided by 7,4 (Art. 114 c. 15): the hourly divisor carries the 360 x 7,4 / 13, but the engine applies it to the minimo tabellare, and the elements of the 'retribuzione annua' (scatti and other fixed items) were not read.",
-      "calculation": "ccnl/bancari-abi:coverage.notes",
-      "state": "absent",
-      "remediation": "Add a Saturday kind and read the elements of the annual pay that art. 114 c. 15 divides.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "bancari-abi/abi_saturday_overtime_and_hourly_base"
-        ]
-      }
-    },
-    {
       "id": "apprentice_net_equivalent_allowance",
       "institute": "base_salary",
       "variant": "all",
