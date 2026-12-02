@@ -13,6 +13,7 @@ from ccnl_engine.compensation.fixed_term.rules import (
     with_fixed_term_pay,
     with_fixed_term_tfr,
 )
+from ccnl_engine.compensation.hourly.inclusive import with_all_inclusive_rate
 from ccnl_engine.compensation.individual.rules import with_individual_elements
 from ccnl_engine.compensation.provincial_element.services import (
     without_replaced_elements,
@@ -143,7 +144,11 @@ def load_contract(
     ccnl = with_hire_cohort(
         ccnl, request.employment_period, request.seniority, period_id
     )
-    ccnl = with_fixed_term_pay(ccnl, _category(ccnl, request), request.contract_type)
+    ccnl = with_all_inclusive_rate(
+        with_fixed_term_pay(ccnl, _category(ccnl, request), request.contract_type),
+        request.roles,
+        request.level_code,
+    )
     tctx = TemporalContext.from_period(
         period_id.year, period_id.month, request.payment_date
     )
