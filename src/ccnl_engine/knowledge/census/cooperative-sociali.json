@@ -55,10 +55,10 @@
       "institute": "inps_employer",
       "variant": "all",
       "discriminant": "applies_when.trigger = outside_input",
-      "rule": "TYPE-B COOPERATIVES: the contributions on the pay of the disadvantaged workers of type-B social cooperatives 'sono ridotte a zero' (L. 381/1991 art. 4 c. 3, PDF p. 248; c. 3-bis for detainees by decree). The request has no field for such a worker: the full rates apply.",
+      "rule": "TYPE-B COOPERATIVES: the contributions on the pay of the disadvantaged workers of c. 1 'sono ridotte a zero' (L. 381/1991 art. 4 c. 3, PDF p. 248), both shares (INPS circ. 296/1992): Employment.type_b_disadvantaged zeroes them and takes no 0.50% additional IVS from the TFR. Not modelled: the detainees and internees of c. 3-bis, whose rates are reduced by 95% under DM 24 July 2014 n. 148 (INPS circ. 27/2019) except the 0.30% of L. 845/1978, until a new decree; a run states them as ordinary workers.",
       "calculation": "ccnl/cooperative-sociali:coverage.notes",
       "state": "absent",
-      "remediation": "Add a disadvantaged-worker input and zero the contributions of L. 381/1991 art. 4.",
+      "remediation": "Model the 95% reduction of c. 3-bis with the 0.30% left out, once the decree in force is confirmed.",
       "origin": "seeded",
       "links": {
         "limitations": [

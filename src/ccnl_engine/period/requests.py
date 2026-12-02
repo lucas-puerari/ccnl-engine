@@ -168,9 +168,8 @@ class PeriodCalculationRequest:
             ``tfr_treasury_fund`` whether the TFR goes to the Fondo Tesoreria.
         holiday_company_offset: Company compensation already paid for eligible
             former-worker holiday supplements of this month; zero means none.
-        una_tantum_reduced_months: Full-time months of the period of an una
-            tantum lost to unpaid absences, part time and agreed reductions of
-            hours; zero means none, ``None`` unknown.
+        una_tantum_reduced_months: Full-time months of an una tantum period
+            lost to absences, part time and reduced hours; ``None`` unknown.
         prior_extra_month_amount: Full extra monthly remuneration already
             received beyond the thirteenth at contract entry, excluding merit
             bonuses; zero states none, ``None`` is unknown.
@@ -178,9 +177,9 @@ class PeriodCalculationRequest:
             ``public_end_of_service`` the regime of a public employee.
         tax_returns: The 730-4 statements the payslips settle.
         contribution_exemption: The exemption of the employer contributions;
-            ``mothers_exemption`` that of the worker's IVS share.
-        personal_withholdings: Garnishments and salary assignments notified
-            to the employer, withheld from the net pay.
+            ``mothers_exemption`` that of the worker's IVS share;
+            ``type_b_disadvantaged`` the zero contributions of L. 381/1991.
+        personal_withholdings: Garnishments and assignments withheld from net.
     """
 
     period_id: PeriodId
@@ -240,6 +239,7 @@ class PeriodCalculationRequest:
     tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
+    type_b_disadvantaged: bool | None = None
 
     def __post_init__(self) -> None:
         """Guard dates, cross-year state or schedule and hours above full time.

@@ -199,7 +199,8 @@ def tfr_accrual(inp: _AmountsInput, breakdown: ContributionBreakdown) -> TfrAccr
     the deduction reduces the TFR paid to it.  A quota smaller than the
     contribution is deducted down to zero.  Sectors with no additional
     IVS rule accrue the whole quota; so do apprentices, for whom the
-    contribution is not due (INPS circ. 70/2007, note 5).  The Fondo
+    contribution is not due (INPS circ. 70/2007, note 5), and the
+    disadvantaged workers of L. 381/1991 art. 4 c. 3, whose IVS is zero.  The Fondo
     Tesoreria takes the quota net of the deduction (L. 296/2006 art. 1
     c. 756).  The base counts the benefits provided in kind (CCNL lavoro
     domestico art. 41 c. 1: the valore convenzionale of board and lodging).
@@ -220,7 +221,7 @@ def tfr_accrual(inp: _AmountsInput, breakdown: ContributionBreakdown) -> TfrAccr
         public=public,
     )
     extra = tfr.additional_ivs
-    if extra is None or isinstance(inp.contract_type, Apprentice):
+    if extra is None or isinstance(inp.contract_type, Apprentice) or inp.social_relief:
         return accrual
     ivs_base = ivs_employer_base(breakdown)
     deduction = min(quota, money(ivs_base * extra.rate))

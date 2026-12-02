@@ -137,8 +137,7 @@ class Employment:
             outside the Fondo: ``True`` there raises ``InvalidInputError``, ``None`` and
             ``False`` keep the TFR in the company.
         holiday_company_offset: Company holiday compensation already paid for the
-            eligible former-worker holidays of this month. Zero states no offset;
-            ``None`` means the company arrangement is unknown.
+            former-worker holidays of the month; zero for none, ``None`` unknown.
         una_tantum_reduced_months: Full-time months of the period of an una tantum
             lost to unpaid absences, part time and agreed reductions of hours; zero
             states none, ``None`` unknown (``UnaTantum.period_reductions``).
@@ -164,11 +163,11 @@ class Employment:
         fund_opt_ins: Codes of the contractual funds whose optional worker share
             the worker pays (Alimentari FASA from 2029; FIA unless waived in
             writing); an empty set for none.  ``None`` means not known.
-        tax_returns: The 730-4 statements the employer received, which the
-            payslips settle (:mod:`~ccnl_engine.withholding.assistance`).
+        tax_returns: The 730-4 statements the payslips settle.
         contribution_exemption: The exemption of the employer contributions
             (:mod:`~ccnl_engine.contribution.exemption.inputs`);
-            ``mothers_exemption`` that of the worker's own IVS share.
+            ``mothers_exemption`` that of the worker's own IVS share;
+            ``type_b_disadvantaged`` the zero contributions of L. 381/1991.
 
     Raises:
         InvalidInputError: When a field is not of its type, a role or fund code
@@ -211,6 +210,7 @@ class Employment:
     tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
+    type_b_disadvantaged: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
 
     def __post_init__(self) -> None:  # noqa: D105

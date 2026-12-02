@@ -1,0 +1,130 @@
+"""The zero contributions of a disadvantaged worker of a type-B social coop.
+
+L. 381/1991 art. 4 c. 3 (CCNL cooperative sociali 2025, allegato, PDF p.
+248, sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440):
+"Le aliquote complessive della contribuzione [...] dovute dalle cooperative
+sociali, relativamente alla retribuzione corrisposta alle persone
+svantaggiate [...] sono ridotte a zero"; INPS circ. 296/1992: "che comprende
+anche la quota a carico del lavoratore".  Both totals fall to zero and the
+taxable income rises by the employee share no longer withheld.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine import Employment, InvalidInputError
+from ccnl_engine.contribution.exemption.inputs import MothersExemption
+from ccnl_engine.contribution.exemption.social import (
+    SOCIAL_EMPLOYEE,
+    SOCIAL_EMPLOYER,
+    with_social_relief,
+)
+from ccnl_engine.contribution.results import ContributionBreakdown
+from ccnl_engine.inputs import EmploymentPeriod, Permanent
+from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.ccnl_engine.support import regular_period
+
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
+
+_SLUG = "cooperative-sociali"
+
+
+def _run(
+    relief: bool | None,
+    *,
+    slug: str = _SLUG,
+    level: str = "B",
+    mothers: MothersExemption | None = None,
+) -> PeriodResult:
+    employment = Employment(
+        ccnl_id=slug,
+        level_code=level,
+        seniority=new_hire(),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        contract_type=Permanent(),
+        type_b_disadvantaged=relief,
+        mothers_exemption=mothers,
+    )
+    return regular_period(employment=employment, current_year=employment_only())
+
+
+def _cut(result: PeriodResult, name: str) -> Decimal:
+    return -sum(
+        (c.amount for c in result.contribution_breakdown.components if c.name == name),
+        Decimal(0),
+    )
+
+
+def test_both_shares_fall_to_zero() -> None:
+    """The run withholds and owes no INPS; the taxable income rises by it."""
+    plain = _run(None)
+    result = _run(True)
+    employee = plain.contribution_breakdown.employee
+    employer = plain.contribution_breakdown.employer
+    assert employee > 0
+    assert employer > 0
+    assert result.contribution_breakdown.employee == 0
+    assert result.contribution_breakdown.employer == 0
+    assert _cut(result, SOCIAL_EMPLOYEE) == employee
+    assert _cut(result, SOCIAL_EMPLOYER) == employer
+    assert result.period_gross == plain.period_gross
+    recovered = Decimal("7.56")  # 0.50% of 1,511 no longer taken from the TFR
+    assert result.period_employer_cost == (
+        plain.period_employer_cost - employer + recovered
+    )
+    (decision,) = [
+        d for d in result.decisions if d.reason_code == "social_coop_relief_applied"
+    ]
+    assert decision.rule == "l-381-1991-art4-c3"
+    assert decision.amount == employee + employer
+    assert decision.inputs == {"employee": str(employee), "employer": str(employer)}
+
+
+def test_a_false_or_unknown_fact_changes_nothing() -> None:
+    """``False`` and ``None`` both leave the contributions whole."""
+    plain = _run(None)
+    stated = _run(False)
+    assert stated.contribution_breakdown == plain.contribution_breakdown
+    assert not [d for d in stated.decisions if d.reason_code.startswith("social")]
+
+
+def test_another_exemption_is_rejected() -> None:
+    """No source adds the relief to the mothers' exemption."""
+    with pytest.raises(InvalidInputError, match="another exemption"):
+        _run(True, mothers=MothersExemption(date(2015, 4, 2)))
+
+
+def test_domestic_work_is_rejected() -> None:
+    """Domestic work has no social-cooperative relief."""
+    with pytest.raises(InvalidInputError, match="social cooperatives"):
+        _run(True, slug="lavoro-domestico-non-convivente", level="B")
+
+
+def test_the_breakdown_is_unchanged_without_the_relief() -> None:
+    """The pure function leaves a breakdown alone when the run has no relief."""
+    breakdown = ContributionBreakdown(
+        employee=Decimal("10.00"), employer=Decimal("30.00"), components=()
+    )
+    assert with_social_relief(False, breakdown) is breakdown
+    cut = with_social_relief(True, breakdown)
+    assert (cut.employee, cut.employer) == (Decimal(0), Decimal(0))
+    assert [c.amount for c in cut.components] == [Decimal("-10.00"), Decimal("-30.00")]
+
+
+def test_no_additional_ivs_is_taken_from_the_tfr() -> None:
+    """The 0.50% of L. 297/1982 is in the zeroed IVS: nothing to recover."""
+    (plain,) = [d for d in _run(None).decisions if d.capability == "tfr"]
+    (relief,) = [d for d in _run(True).decisions if d.capability == "tfr"]
+    assert plain.inputs["additional_ivs_deduction"] == Decimal("7.56")
+    assert relief.inputs["additional_ivs_deduction"] == 0
+    assert plain.amount is not None
+    assert relief.amount == plain.amount + Decimal("7.56")

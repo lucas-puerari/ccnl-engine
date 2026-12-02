@@ -152,11 +152,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Model the CUAF exemption of an employer (with its INPS source: activity, CSC and the benefits it implies) as an employer fact, and apply the exempt composition when it is stated.
 
 !!! warning "cooperative-sociali/type_b_disadvantaged_exemption · inps_employer · impact yes · open"
-    TYPE-B COOPERATIVES: the contributions on the pay of the disadvantaged workers of type-B social cooperatives 'sono ridotte a zero' (L. 381/1991 art. 4 c. 3, PDF p. 248; c. 3-bis for detainees by decree). The request has no field for such a worker: the full rates apply.
+    TYPE-B COOPERATIVES: the contributions on the pay of the disadvantaged workers of c. 1 'sono ridotte a zero' (L. 381/1991 art. 4 c. 3, PDF p. 248), both shares (INPS circ. 296/1992): Employment.type_b_disadvantaged zeroes them and takes no 0.50% additional IVS from the TFR. Not modelled: the detainees and internees of c. 3-bis, whose rates are reduced by 95% under DM 24 July 2014 n. 148 (INPS circ. 27/2019) except the 0.30% of L. 845/1978, until a new decree; a run states them as ordinary workers.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add a disadvantaged-worker input and zero the contributions of L. 381/1991 art. 4.
+    **Remediation:** Model the 95% reduction of c. 3-bis with the 0.30% left out, once the decree in force is confirmed.
 
 !!! warning "cooperative-sociali/coop_sociali_unmodelled_elements · base_salary · impact yes · open"
     NOT MODELLED AMOUNTS: the night allowance of EUR 12.39 / 6.20 per night and the 10% of night-only custody staff (Art. 54); 15% on Sunday and holiday ordinary hours (Art. 55); the 10% shift allowance (Art. 56); the EUR 20 a night of the reperibilità in struttura (Art. 57; the 77.47 a month is a role allowance); pronta disponibilità EUR 1.55 an hour (Art. 58); the extra 1/26 of a holiday on the rest day (Art. 59) and the 4 days of ex festività (Art. 60); the 26 hours of night workers' permessi (Art. 54); the PTR (Art. 10, outside every institute); the salari di primo ingresso of type B (Art. 2 B.4); the territorial gradualità agreements (Art. 77); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86). Sickness: no integration during the prova (Art. 71, Art. 28 M) and the comporto of 12 months in three years are not inputs. Apprenticeship: the 24-month track of the educatore professionale with title (Art. 28 N.2) is not expressible by level.

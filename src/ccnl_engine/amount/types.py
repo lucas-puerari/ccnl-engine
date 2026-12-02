@@ -164,6 +164,7 @@ class _AmountsInput:
     solidarity_fund: SolidarityFund | None = None
     sick_pay_regime: str | None = None
     mother_cap: Decimal | None = None
+    social_relief: bool = False
 
     @property
     def tfr_pay(self) -> Decimal:
