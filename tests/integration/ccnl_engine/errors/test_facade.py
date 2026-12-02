@@ -221,37 +221,42 @@ class TestSeniorityOnTheInput:
 class TestYearOfContractStartingDuringTheYear:
     """A year computes the runs the pay tables cover and lists the others.
 
-    The ANAS pay tables of the CCNL 2025-2027 (signed 18 December 2025,
-    https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/\
-CCNL-2025-2027.pdf, "Tabella retributiva") start with the tranche of
-    1 March 2026; the bundle holds no earlier table.
+    The Lavanderie industriali pay tables start with the tranche of 1 May
+    2026 (https://www.assosistema.it/11527-2/); the bundle holds no earlier
+    table.
     """
 
     def test_the_summary_tells_when_the_tables_start(self) -> None:
         """The catalog predicts the first covered day before any run."""
-        (anas,) = (c for c in _ENGINE.list_contracts() if c.ccnl_id == "anas")
-        assert anas.validity is not None
-        assert anas.validity.first_day == date(_YEAR, 3, 1)
-        assert not anas.validity.covers(date(_YEAR, 2, 1))
+        (late,) = (
+            c
+            for c in _ENGINE.list_contracts()
+            if c.ccnl_id == "lavanderie-industriali-assosistema"
+        )
+        assert late.validity is not None
+        assert late.validity.first_day == date(_YEAR, 5, 1)
+        assert not late.validity.covers(date(_YEAR, 4, 1))
 
     def test_a_year_from_january_is_partial_and_not_payable(self) -> None:
-        """January and February are left out with a typed blocker each."""
+        """January to April are left out with a typed blocker each."""
         request = CompetenceYearPlan(
             year=_YEAR,
             employment=Employment(
-                ccnl_id="anas", level_code="C1", contract_type=Permanent()
+                ccnl_id="lavanderie-industriali-assosistema",
+                level_code="A1",
+                contract_type=Permanent(),
             ),
             employer=_EMPLOYER,
         )
         result = _ENGINE.calculate_competence_year(request)
 
         left_out = [str(u.payment.run_id) for u in result.uncovered_runs]
-        assert left_out == ["2026-01-regular", "2026-02-regular"]
+        assert left_out == [f"2026-0{m}-regular" for m in range(1, 5)]
         errors = [u.error for u in result.uncovered_runs]
         assert all(isinstance(e, MissingRuleError) for e in errors)
-        assert [e.as_of for e in errors] == [date(_YEAR, 1, 1), date(_YEAR, 2, 1)]
+        assert [e.as_of for e in errors] == [date(_YEAR, m, 1) for m in range(1, 5)]
         assert {e.feature for e in errors} == {"base_salary"}
-        assert result.period_results[0].period_id.month == 3
+        assert result.period_results[0].period_id.month == 5
         assert not result.is_payable
         not_computed = [
             b.detail for b in result.blockers if b.code == "run_not_computed"
@@ -287,8 +292,8 @@ CCNL-2025-2027.pdf, "Tabella retributiva") start with the tranche of
     def test_a_year_with_no_run_in_force_raises(self) -> None:
         """Employed only in January and February: nothing to compute."""
         employment = Employment(
-            ccnl_id="anas",
-            level_code="C1",
+            ccnl_id="lavanderie-industriali-assosistema",
+            level_code="A1",
             employment_period=EmploymentPeriod(
                 started_on=date(_YEAR, 1, 1), ended_on=date(_YEAR, 2, 28)
             ),
@@ -303,17 +308,17 @@ CCNL-2025-2027.pdf, "Tabella retributiva") start with the tranche of
         assert raised.value.as_of == date(_YEAR, 1, 1)
 
     def test_a_year_hired_after_the_start_is_computed(self) -> None:
-        """A worker hired in April runs on the ANAS tables of March."""
+        """A worker hired in June runs on the Lavanderie tables of May."""
         employment = Employment(
-            ccnl_id="anas",
-            level_code="C1",
-            employment_period=EmploymentPeriod(started_on=date(_YEAR, 4, 1)),
+            ccnl_id="lavanderie-industriali-assosistema",
+            level_code="A1",
+            employment_period=EmploymentPeriod(started_on=date(_YEAR, 6, 1)),
             contract_type=Permanent(),
         )
         result = _ENGINE.calculate_competence_year(
             CompetenceYearPlan(year=_YEAR, employment=employment, employer=_EMPLOYER)
         )
-        assert result.period_results[0].period_id.month == 4
+        assert result.period_results[0].period_id.month == 6
 
 
 _AMOUNT = st.decimals(min_value=Decimal(0), max_value=Decimal(99_999), places=2)

@@ -167,7 +167,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/anas",
       "ruleset_version": "2026.2",
-      "source_hash": "cf7e9392779f8fa6097f4725a14e4e3d6093606d64dc87574d54b524bff6f5b0",
+      "source_hash": "74c442c01958b519575abde9a81b5aba3718137dbfb3cb21aabafa256b45e8d2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/anas.json.gz"
@@ -2581,7 +2581,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3f58ffafa003a8a54c4867969b78dc82658d2f52aa16aefd1e0375ed3c3580d0",
+      "source_hash": "0166dfe1bc7757d614d26c8f5bdfb1e5428928463c1c92628f320c3abfbdda62",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/anas.json.gz",
