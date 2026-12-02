@@ -1869,7 +1869,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "fa7bf90ab4a553b83599eea713cc9d8f5e4612c5f18fdb72cedc8d8f4104ad84",
+    "source_hash": "3b1d114b48004cec9c9b596c7fac03ea9e0605d5460e7822a55b6e2a2765c108",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2712,9 +2712,10 @@
         ],
         "findings": [
           "Applied: Saturday overtime (or Monday with a Tuesday-Saturday week) at 30%.",
-          "Applied: the hourly base on the stipendio, the scatti and the fixed allowances of art. 102 (gross_incl_allowances)."
+          "Applied: the hourly base on the stipendio, the scatti and the fixed allowances of art. 102 (gross_incl_allowances).",
+          "The reading of art. 102 as the elements of the 'retribuzione annua' of art. 114 c. 15 is an inference: art. 102 lists the trattamento economico and does not name that sum."
         ],
-        "independence": "separate_model",
+        "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands[OT_SABATO]",
           "work_rules.time_supplements.hourly_base_method"
