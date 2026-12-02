@@ -199,6 +199,20 @@ def _award_anniversary(
     return anniversary
 
 
+def _in_cohort(clause: LoyaltyPremium, period: EmploymentPeriod) -> bool:
+    """Whether the worker was in service on the cohort day of the clause.
+
+    The earlier of the hire and the start of the counted service decides
+    (Consorzi agrari art. 43 cc. 3-4: the earlier employments count).
+
+    Returns:
+        ``True`` without a cohort day or when that start is on or before it.
+    """
+    day = clause.in_service_on
+    counted = period.uninterrupted_service_started_on or period.started_on
+    return day is None or min(period.started_on, counted) <= day
+
+
 def loyalty_premium(ctx: RunContext) -> LoyaltySettlement:  # noqa: PLR0911
     """Pay a full monthly award on each qualifying hire anniversary month.
 
@@ -221,10 +235,9 @@ def loyalty_premium(ctx: RunContext) -> LoyaltySettlement:  # noqa: PLR0911
     period = ctx.request.employment_period
     if clause is None or period is None or ctx.worker_category not in clause.categories:
         return LoyaltySettlement()
-    in_service_on = clause.in_service_on
     if (
         clause.subsectors and ctx.request.employer.subsector not in clause.subsectors
-    ) or (in_service_on is not None and period.started_on > in_service_on):
+    ) or not _in_cohort(clause, period):
         return LoyaltySettlement()
     if clause.levels and ctx.request.level_code not in clause.levels:
         return LoyaltySettlement()
