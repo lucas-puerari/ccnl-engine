@@ -3,34 +3,34 @@
   "ccnl_id": "farmacie-municipalizzate-assofarm",
   "requirements": [
     {
-      "id": "renewal_2027_2029",
-      "institute": "base_salary",
+      "id": "former_level_6_seniority",
+      "institute": "seniority",
       "variant": "all",
       "discriminant": "applies_when.trigger = run",
-      "rule": "RENEWAL 2027-2029 (ipotesi of 15 September 2026, Allegati B-E pp. 20-22; the parties report the definitive signature of 23 October 2026, whose text is not public): the retribuzione base mensile from 1 October 2026, 1 July 2027, 1 July 2028 and 1 July 2029 is modelled; level 6 is abolished and paid as level 5 from 1 October 2026 (art. 10). Not modelled: the una tantum of Allegato D (two instalments with the January and July 2027 pay, 290.00 to 190.00 EUR per instalment by level), and the seniority of a former level 6 worker, kept at the level 6 amounts already matured.",
+      "rule": "FORMER LEVEL 6 (art. 10, accordo 22/10/2026 p. 10): the level 6 is abolished and its workers move to level 5 from 1 October 2026; Allegato E (p. 22) keeps the scatti the former level 6 workers had matured at the level 6 amounts. The engine pays them as level 5 workers, scatti included.",
       "calculation": "ccnl/farmacie-municipalizzate-assofarm:coverage.notes",
       "state": "absent",
-      "remediation": "Check the definitive text of 23 October 2026, model the una tantum of Allegato D as una tantum items, then remove this note.",
+      "remediation": "State the scatti matured at level 6 and keep their amounts for the former level 6 workers.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "farmacie-municipalizzate-assofarm/renewal_2027_2029"
+          "farmacie-municipalizzate-assofarm/former_level_6_seniority"
         ]
       }
     },
     {
-      "id": "terziario_rates_proxy",
-      "institute": "inps_employer",
+      "id": "una_tantum_aspettativa",
+      "institute": "base_salary",
       "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "INPS RATES. Terziario proxy used. ASSOFARM entities operate as aziende speciali or società di gestione farmacia (private-law entities under municipal control); the contract is registered CNEL H124 and negotiated by UGL Terziario — standard private-sector INPS regime (terziario) is the expected classification. Note: CCNL text references \"INPS Gestione ex INPDAP\" in benefit provisions, suggesting legacy workers transferred from public-sector management may retain the ex-INPDAP pension regime — contribution rates for those workers differ. No sector-specific INPS circular identified; kitech.it does not list a dedicated contribution table for farmacie municipalizzate. Simplification retained.",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "UNA TANTUM 2027 (art. 60): the months of unpaid aspettativa (art. 31 L. 300/70 or personal reasons) do not count among the months of service; the engine counts every month of service of the covered period. The workers hired from 16 to 30 September 2026 are not in service on the signing of 15 September 2026 and get nothing (in_service_on), a reading the text leaves open.",
       "calculation": "ccnl/farmacie-municipalizzate-assofarm:coverage.notes",
-      "state": "unverified",
-      "remediation": "Verify the INPS classification against a sector circular, including ex-INPDAP legacy workers.",
+      "state": "absent",
+      "remediation": "State the months of unpaid aspettativa of the covered period and leave them out of the una tantum months.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "farmacie-municipalizzate-assofarm/terziario_rates_proxy"
+          "farmacie-municipalizzate-assofarm/una_tantum_aspettativa"
         ]
       }
     }

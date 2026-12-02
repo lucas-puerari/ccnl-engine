@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer |
+| **Limits of this contract** | base_salary, inps_employer, seniority |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 75 verified / 17 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 82 verified / 17 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-07-07 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-02 |
 | **Latest salary tranche** | 2029-07-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, none.shift_work.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti aperti); bands[2:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti chiusi); bands[3:night_holiday_compensatory_rest]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[4:night_holiday]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:sunday]: more sunday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand. |
+| 2026-12-02 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti aperti); bands[2:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti chiusi); bands[3:night_holiday_compensatory_rest]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[4:night_holiday]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:sunday]: more sunday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand; none.shift_work: skipped. |
 
 ## Salary table
 
@@ -116,19 +117,26 @@ under-level: `1`
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "farmacie-municipalizzate-assofarm/terziario_rates_proxy · inps_employer · impact unknown · open"
+!!! warning "farmacie-municipalizzate-assofarm/terziario_rates_proxy · inps_employer · impact unknown · unsourced"
     INPS RATES. Terziario proxy used. ASSOFARM entities operate as aziende speciali or società di gestione farmacia (private-law entities under municipal control); the contract is registered CNEL H124 and negotiated by UGL Terziario — standard private-sector INPS regime (terziario) is the expected classification. Note: CCNL text references "INPS Gestione ex INPDAP" in benefit provisions, suggesting legacy workers transferred from public-sector management may retain the ex-INPDAP pension regime — contribution rates for those workers differ. No sector-specific INPS circular identified; kitech.it does not list a dedicated contribution table for farmacie municipalizzate. Simplification retained.
 
     **Applies when:** `inps_employer` applies.
 
     **Remediation:** Verify the INPS classification against a sector circular, including ex-INPDAP legacy workers.
 
-!!! warning "farmacie-municipalizzate-assofarm/renewal_2027_2029 · base_salary · impact yes · open"
-    RENEWAL 2027-2029 (ipotesi of 15 September 2026, Allegati B-E pp. 20-22; the parties report the definitive signature of 23 October 2026, whose text is not public): the retribuzione base mensile from 1 October 2026, 1 July 2027, 1 July 2028 and 1 July 2029 is modelled; level 6 is abolished and paid as level 5 from 1 October 2026 (art. 10). Not modelled: the una tantum of Allegato D (two instalments with the January and July 2027 pay, 290.00 to 190.00 EUR per instalment by level), and the seniority of a former level 6 worker, kept at the level 6 amounts already matured.
+!!! warning "farmacie-municipalizzate-assofarm/una_tantum_aspettativa · base_salary · impact yes · open"
+    UNA TANTUM 2027 (art. 60): the months of unpaid aspettativa (art. 31 L. 300/70 or personal reasons) do not count among the months of service; the engine counts every month of service of the covered period. The workers hired from 16 to 30 September 2026 are not in service on the signing of 15 September 2026 and get nothing (in_service_on), a reading the text leaves open.
 
-    **Applies when:** `base_salary` applies; from 2026-10-01.
+    **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Check the definitive text of 23 October 2026, model the una tantum of Allegato D as una tantum items, then remove this note.
+    **Remediation:** State the months of unpaid aspettativa of the covered period and leave them out of the una tantum months.
+
+!!! warning "farmacie-municipalizzate-assofarm/former_level_6_seniority · seniority · impact yes · open"
+    FORMER LEVEL 6 (art. 10, accordo 22/10/2026 p. 10): the level 6 is abolished and its workers move to level 5 from 1 October 2026; Allegato E (p. 22) keeps the scatti the former level 6 workers had matured at the level 6 amounts. The engine pays them as level 5 workers, scatti included.
+
+    **Applies when:** `seniority` applies; level in 5; from 2026-10-01.
+
+    **Remediation:** State the scatti matured at level 6 and keep their amounts for the former level 6 workers.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

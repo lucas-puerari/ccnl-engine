@@ -55,8 +55,10 @@ def _of_service(
         return found
     if service is None:
         shift = work in {SupplementWork.DAY_SHIFT, SupplementWork.NIGHT_SHIFT}
+        night = work in {SupplementWork.NIGHT, SupplementWork.NIGHT_EARLY}
+        event = "ShiftWorkEvent" if shift else "NightShiftEvent" if night else None
         return Unstated(
-            "ShiftWorkEvent.service" if shift else "NightShiftEvent.service",
+            f"{event or 'HolidayWorkEvent'}.service",
             f"the CCNL ({terms.ruleset}) pays {work.value} work by the service "
             f"({', '.join(services)}) and the event does not state it",
         )
