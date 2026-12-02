@@ -122,9 +122,6 @@
       "levels[9].fixed_allowances[CONTINGENZA]": "assumed",
       "seniority_increments": "assumed"
     },
-    "agreement/scuole-private-laiche-aninsei.json": {
-      "additional_months[2024-06-15]": "assumed"
-    },
     "agreement/sistemazioni-idraulico-forestali-impiegati.json": {
       "additional_months[2026-01-01]": "assumed",
       "seniority_increments": "assumed"
@@ -579,9 +576,6 @@
       "sanita-privata-aiop-aris/frozen_individual_seniority",
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
-    ],
-    "agreement/scuole-private-laiche-aninsei.json": [
-      "scuole-private-laiche-aninsei/salario_di_anzianita"
     ],
     "agreement/sistemazioni-idraulico-forestali-operai.json": [
       "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping"
