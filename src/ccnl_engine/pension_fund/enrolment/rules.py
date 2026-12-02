@@ -20,7 +20,14 @@ if TYPE_CHECKING:
         PensionFundEnrolment,
     )
 
-__all__ = ["check_category", "check_tfr_only", "fund_of", "in_force"]
+__all__ = [
+    "check_category",
+    "check_tfr_only",
+    "checked_minimum",
+    "employer_series",
+    "fund_of",
+    "in_force",
+]
 
 
 def fund_of(ccnl: CCNL, code: str) -> EmployerFund:
@@ -96,3 +103,53 @@ def in_force(
     if period is None or period.value is None:
         return None
     return period, period.value
+
+
+def employer_series(
+    fund: EmployerFund,
+    enrolment: PensionFundEnrolment,
+    *,
+    apprentice: bool,
+    erc: Decimal | None,
+) -> TimeSeries:
+    """Return the employer rate series of the enrolment, the special first.
+
+    Returns:
+        The support-contract, apprentice, young member, ERC holder or tier
+        rate that applies, else the ordinary rate of the fund.
+    """
+    support = fund.support_contract_rate if enrolment.support_contract else None
+    apart = support or (fund.apprentice_rate if apprentice else None)
+    young = fund.young_member_rate if enrolment.young_member else None
+    holder = fund.erc_holder_rate if erc else None
+    tiers = [
+        t
+        for t in fund.employer_rate_tiers
+        if enrolment.employee_rate >= t.employee_from
+    ]
+    tier = max(tiers, key=lambda t: t.employee_from).rate if tiers else None
+    return apart or young or holder or tier or fund.rate
+
+
+def checked_minimum(
+    fund: EmployerFund, enrolment: PensionFundEnrolment, day: date
+) -> Decimal | None:
+    """Return the minimum employee rate of the fund on ``day``.
+
+    Returns:
+        The rate, ``None`` when the fund sets none.
+
+    Raises:
+        InvalidInputError: When the employee rate is below it and the
+            enrolment pays more than the TFR.
+    """
+    minimum = in_force(fund.employee_min_rate, day)
+    min_rate = None if minimum is None else minimum[1]
+    below = min_rate is not None and enrolment.employee_rate < min_rate
+    if below and not enrolment.tfr_only:
+        msg = (
+            f"employee_rate {enrolment.employee_rate} is below the minimum "
+            f"{min_rate} of pension fund {fund.code}"
+        )
+        raise InvalidInputError(msg, feature=PENSION_FEATURE)
+    return min_rate

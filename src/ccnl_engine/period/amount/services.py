@@ -87,33 +87,48 @@ def _decisions(
     )
 
 
+def _pension_flags(inp: _AmountsInput) -> tuple[tuple[CalculationIssue, bool], ...]:
+    pension = inp.pension
+    if pension is None:
+        return ()
+    return (
+        (YOUNG_MEMBER_UNKNOWN, pension.young_member_unknown),
+        (SUPPORT_CONTRACT_UNKNOWN, pension.support_contract_unknown),
+        (ERC_UNKNOWN, pension.erc_unknown),
+    )
+
+
+def _inps_flags(inp: _AmountsInput) -> tuple[tuple[CalculationIssue, bool], ...]:
+    inps = inp.rules.inps
+    return (
+        ()
+        if inps is None
+        else (
+            (FIS_REDUCTION_UNKNOWN, inps.fis_reduction_open),
+            (AGRICULTURAL_ZONE_UNKNOWN, inps.zone_reduction_open),
+            (CIGS_INDOTTO_UNKNOWN, inps.cigs_indotto_open),
+        )
+    )
+
+
 def _issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssue, ...]:
     family = () if irpef.family is None else irpef.family.issues()
+    pension = tuple(issue for issue, open_ in _pension_flags(inp) if open_)
+    inps = tuple(issue for issue, open_ in _inps_flags(inp) if open_)
+    conventional = conventional_base_unknown(inp.pension)
     contractual = inp.contractual_fund.issue
-    pension = inp.pension
-    young = pension is not None and pension.young_member_unknown
-    support = pension is not None and pension.support_contract_unknown
-    erc = pension is not None and pension.erc_unknown
-    conventional = conventional_base_unknown(pension)
     public = end_of_service_issue(inp)
     life = life_insurance_issue(inp)
-    fis = inp.rules.inps is not None and inp.rules.inps.fis_reduction_open
-    zone = inp.rules.inps is not None and inp.rules.inps.zone_reduction_open
-    cigs = inp.rules.inps is not None and inp.rules.inps.cigs_indotto_open
     return (
         family
         + ulteriore_issues(inp, irpef)
         + trattamento_issues(inp, irpef)
         + (() if contractual is None else (contractual,))
-        + ((YOUNG_MEMBER_UNKNOWN,) if young else ())
-        + ((SUPPORT_CONTRACT_UNKNOWN,) if support else ())
-        + ((ERC_UNKNOWN,) if erc else ())
+        + pension
         + ((CONVENTIONAL_BASE_UNKNOWN,) if conventional else ())
         + (() if public is None else (public,))
         + (() if life is None else (life,))
-        + ((FIS_REDUCTION_UNKNOWN,) if fis else ())
-        + ((AGRICULTURAL_ZONE_UNKNOWN,) if zone else ())
-        + ((CIGS_INDOTTO_UNKNOWN,) if cigs else ())
+        + inps
     )
 
 
