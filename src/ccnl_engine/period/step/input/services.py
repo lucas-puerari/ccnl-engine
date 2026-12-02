@@ -14,6 +14,7 @@ from ccnl_engine.balance.obligation.models import (
     ULTERIORE_RECOVERY,
 )
 from ccnl_engine.compensation.fixed_term.rules import overtime_tfr
+from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
 from ccnl_engine.compensation.meal.services import meal_benefit
 from ccnl_engine.contribution.additional_ivs.services import (
     additional_ivs_position,
@@ -208,7 +209,7 @@ def amounts_input(
     return _AmountsInput(
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
-        tfr_excluded=ctx.chain.tfr_excluded_total,
+        tfr_excluded=inclusive_tfr_excluded(ctx.chain, ctx.proration),
         event_inps_base=totals.inps_base,
         event_tfr_base=totals.tfr_base,
         event_irpef_base=totals.irpef_base,

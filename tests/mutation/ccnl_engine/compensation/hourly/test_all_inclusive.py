@@ -1,0 +1,150 @@
+"""The all-inclusive hourly pay of the Turismo extra and surroga workers.
+
+Art. 155(3) of the 2010 text: the hourly pay "è comprensivo degli effetti
+derivanti da tutti gli istituti economici diretti ed indiretti [...] ivi
+compresi i ratei di tredicesima e quattordicesima mensilità, nonché di
+trattamento di fine rapporto". Level 5 in May 2026: 5 hours x 14.85 =
+74.25, with no TFR (74.25 / 13.5 = 5.50 before), no extra-month ratei and
+no leave; the same worker without the role accrues all three.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import Employment
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.compensation.hourly.inclusive import (
+    all_inclusive,
+    inclusive_tfr_excluded,
+    with_all_inclusive_rate,
+)
+from ccnl_engine.compensation.proration.hourly import HourlyBasis
+from ccnl_engine.compensation.proration.services import RunProration
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.errors import OutOfScopeError
+from ccnl_engine.extra_month.services import run_accrual
+from ccnl_engine.inputs import ContributableHours, FixedTerm, NoPensionFund
+from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.run.models import PayrollRun
+from ccnl_engine.run.types import PeriodId
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.ccnl_engine.support import regular_period
+
+pytestmark = pytest.mark.legal_scenario
+
+_SLUG = "turismo-federalberghi"
+_CCNL = load_ccnl(_SLUG)
+_EXTRA = frozenset({"extra"})
+
+
+def _worker(roles: frozenset[str]) -> Employment:
+    return Employment(
+        ccnl_id=_SLUG,
+        level_code="5",
+        contract_type=FixedTerm(),
+        seniority=new_hire(2026),
+        pension_fund=NoPensionFund(),
+        roles=roles,
+    )
+
+
+def _tfr(roles: frozenset[str]) -> tuple[Decimal, int, int]:
+    result = regular_period(
+        employment=_worker(roles),
+        year=2026,
+        month=5,
+        ordinary_hours_worked=ContributableHours(Decimal(5)),
+    )
+    tfr = sum(
+        (
+            e.amount
+            for e in result.ledger_entries
+            if e.account is AccountKind.TFR_ACCRUAL
+        ),
+        Decimal(0),
+    )
+    return tfr, len(result.extra_months), len(result.leave_balances)
+
+
+def test_the_extra_accrues_no_tfr_no_ratei_and_no_leave() -> None:
+    """74.25 of all-inclusive pay accrues nothing; without the role it does."""
+    assert _tfr(_EXTRA) == (Decimal("0.00"), 0, 0)
+    tfr, ratei, _ = _tfr(frozenset())
+    assert tfr > 0
+    assert ratei == 2
+
+
+def _thirteenth(roles: frozenset[str]) -> PeriodCalculationRequest:
+    return PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(10)),
+        period_id=PeriodId(year=2026, month=12),
+        payment_date=date(2026, 12, 15),
+        ccnl_id=_SLUG,
+        level_code="5",
+        seniority=new_hire(),
+        contract_type=FixedTerm(),
+        roles=roles,
+        run=PayrollRun.thirteenth(2026, 12),
+        employment_period=EmploymentPeriod(date(2026, 1, 1), None),
+    )
+
+
+def test_the_thirteenth_of_an_extra_is_refused() -> None:
+    """The extra's thirteenth is in the hourly pay; another worker accrues it."""
+    with pytest.raises(OutOfScopeError, match="thirteenth") as raised:
+        run_accrual(_thirteenth(_EXTRA), _CCNL, date(2026, 12, 1))
+    assert raised.value.reason == "extra_month_in_percentage"
+    accrual = run_accrual(_thirteenth(frozenset()), _CCNL, date(2026, 12, 1))
+    assert accrual is not None
+    assert accrual.accrued == 12
+
+
+def test_the_ccnl_of_an_extra_pays_twelve_months_without_leave() -> None:
+    """Twelve payments sourced on the rate table; no leave, no Sunday clause."""
+    assert with_all_inclusive_rate(_CCNL, None, "5") is _CCNL
+    assert with_all_inclusive_rate(_CCNL, _EXTRA, "unknown") is _CCNL
+    ccnl = with_all_inclusive_rate(_CCNL, _EXTRA, "5")
+    months = ccnl.parameters.additional_months.periods
+    assert {p.value for p in months} == {Decimal(12)}
+    assert [p.valid_from for p in months] == [
+        p.valid_from for p in _CCNL.parameters.additional_months.periods
+    ]
+    spec = _CCNL.parameters.hourly_pay
+    assert spec is not None
+    source = spec.rates[1].rate.periods[-1].provenance
+    assert all(p.provenance == source for p in months)
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.leave_rules is None
+    assert ccnl.work_rules.sunday_holidays is None
+    bare = _CCNL.model_copy(update={"work_rules": None})
+    assert with_all_inclusive_rate(bare, _EXTRA, "5").work_rules is None
+
+
+def test_only_a_selected_rate_is_all_inclusive() -> None:
+    """A CCNL without hourly pay or a worker without the role is not."""
+    assert all_inclusive(_CCNL, _EXTRA, "5")
+    assert not all_inclusive(_CCNL, frozenset(), "5")
+    monthly = load_ccnl("terziario-confesercenti")
+    assert not all_inclusive(monthly, _EXTRA, "5")
+    assert with_all_inclusive_rate(monthly, _EXTRA, "5") is monthly
+
+
+def test_the_tfr_leaves_out_the_base_of_a_rate_alone() -> None:
+    """The base joins the excluded pay only on a selected hourly rate."""
+    chain = MonthlyPayChain(base=Decimal("74.25"), seniority=Decimal(0), allowances=())
+    proration = RunProration(span=None)
+    assert inclusive_tfr_excluded(chain, proration) == 0
+    by_hours = HourlyBasis(Decimal(5), Decimal(172))
+    assert inclusive_tfr_excluded(chain, replace(proration, hourly=by_hours)) == 0
+    by_rate = replace(by_hours, rate=Decimal("14.85"))
+    assert inclusive_tfr_excluded(chain, replace(proration, hourly=by_rate)) == Decimal(
+        "74.25"
+    )
