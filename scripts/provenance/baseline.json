@@ -468,10 +468,6 @@
       "esercizi-cinematografici-anec/sickness_hospital_exclusions",
       "esercizi-cinematografici-anec/sickness_net_basis"
     ],
-    "agreement/farmacie-municipalizzate-assofarm.json": [
-      "farmacie-municipalizzate-assofarm/former_level_6_seniority",
-      "farmacie-municipalizzate-assofarm/una_tantum_aspettativa"
-    ],
     "agreement/formazione-professionale.json": [
       "formazione-professionale/dual_apprenticeship_entry_floor"
     ],

@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, seniority |
+| **Limits of this contract** | inps_employer |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, none.shift_work.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti aperti); bands[2:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti chiusi); bands[3:night_holiday_compensatory_rest]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[4:night_holiday]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:sunday]: more sunday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand. |
 | 2026-12-02 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti aperti); bands[2:night]: work/role/rate not applicable (personale addetto alla vendita nella farmacia; servizio a porte/battenti chiusi); bands[3:night_holiday_compensatory_rest]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[4:night_holiday]: work/role/rate not applicable (personale addetto alla vendita nella farmacia); bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:sunday]: more sunday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand; none.shift_work: skipped. |
+| 2026-12-02 | claude-opus-5-5 (ai) | Una tantum 2027 (art. 60, pp. 17-18) and former level 6 (art. 10 p. 10, Allegato E p. 22) of the accordo 22/10/2026, located in the cited file by sha256. | corrected | Applied: UT_2027 period_reductions: the months of unpaid aspettativa and of part time are stated in Employment.una_tantum_reduced_months.<br>The scatti kept at the level 6 amounts are stated as SeniorityFact.earned on 1 October 2026. |
 
 ## Salary table
 
@@ -123,20 +124,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `inps_employer` applies.
 
     **Remediation:** Verify the INPS classification against a sector circular, including ex-INPDAP legacy workers.
-
-!!! warning "farmacie-municipalizzate-assofarm/una_tantum_aspettativa · base_salary · impact yes · open"
-    UNA TANTUM 2027 (art. 60): the months of unpaid aspettativa (art. 31 L. 300/70 or personal reasons) do not count among the months of service; the engine counts every month of service of the covered period. The workers hired from 16 to 30 September 2026 are not in service on the signing of 15 September 2026 and get nothing (in_service_on), a reading the text leaves open.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** State the months of unpaid aspettativa of the covered period and leave them out of the una tantum months.
-
-!!! warning "farmacie-municipalizzate-assofarm/former_level_6_seniority · seniority · impact yes · open"
-    FORMER LEVEL 6 (art. 10, accordo 22/10/2026 p. 10): the level 6 is abolished and its workers move to level 5 from 1 October 2026; Allegato E (p. 22) keeps the scatti the former level 6 workers had matured at the level 6 amounts. The engine pays them as level 5 workers, scatti included.
-
-    **Applies when:** `seniority` applies; level in 5; from 2026-10-01.
-
-    **Remediation:** State the scatti matured at level 6 and keep their amounts for the former level 6 workers.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -323,6 +310,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     Function and Tech-Prof allowances shown in kitech for L2/L3/quadri sub-levels are EXCLUDED. They appear in no allegato of the signed CCNL; Art. 17 defines retribuzione di base as Tabelle A+B only. Verification: 1Q base+IQ=2456.91+160=2616.91 vs kitech 2758.68; delta 141.77 = sum of the two extra kitech lines — confirming they are historical/personal elements outside the contractual minimum. Exclusion is correct.
     
     SICKNESS (Art. 32, CCNL 7 luglio 2022, PDF pp. 24-25; the renewal of 2026 leaves it unchanged): comporto 'mesi 16' up to three years of service and 'mesi 24' above; 'Si considera prosecuzione del periodo di malattia e/o infortunio quella che intervenga non oltre i 60 giorni dalla ripresa del servizio'; integration 'a partire dal primo giorno di malattia e per un massimo di 12 mesi', 100% for the first 6 and 50% for the next 6. Modelled as sickness_rules.cumulation over the chain; the 365 days in full of an oncological illness (c. 17) and the TBC rules (c. 4) are not modelled. Source: https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf, sha256 31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365.
+    
+    UNA TANTUM 2027 (art. 60, accordo 22/10/2026 pp. 17-18): pro quota by the months in force from 1 January 2025 to 30 September 2026, a fraction of 15 days a whole month, 'con esclusione dei soli periodi di aspettativa non retribuita ex art. 31 Legge 300/70 o per motivi personali', and 'con criteri di proporzionalità' for the part time: the caller states the full-time months lost to the unpaid aspettativa and to the part time in Employment.una_tantum_reduced_months (UnaTantum.period_reductions), and the hours of the run do not reduce it. Paid to the staff in force on the signing of 15 September 2026 and on each payment: the workers hired from 16 to 30 September 2026 get nothing (in_service_on).
+    
+    FORMER LEVEL 6 (art. 10, accordo 22/10/2026 p. 10; Allegato E p. 22): the level 6 is abolished and its workers move to level 5 from 1 October 2026, keeping the scatti matured at level 6 at the level 6 amounts (19.63 each): the caller states them as SeniorityFact(as_of=2026-10-01, earned=EarnedIncrements(count, monthly=count x 19.63)); the later scatti take the level 5 amount (20.14).
     
 
 ## Raw data
