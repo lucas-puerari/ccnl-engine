@@ -8,13 +8,11 @@ as a ``leave_settlement_item`` (ordinary IRPEF, INPS and TFR base, policy
 ``it/leave/settlement``), and settles the balances so that a later run of
 the same employment pays nothing again.
 
-The ``termination_residual_leave`` decision is taken on every run that
-closes the employment, whatever the CCNL: final when the residual is paid
-from exact balances, provisional when a balance rests on an estimate, and
-incomplete, with nothing paid, when the CCNL accrues no leave, gives no
-basis for the indemnity, the balances imported miss the leave of the
-previous provider, or a bucket was taken beyond its accrual (the recovery
-of leave granted in advance is not sourced).
+The ``termination_residual_leave`` decision of every closing run is final
+on exact balances, provisional on an estimate, and incomplete, with nothing
+paid, when the CCNL accrues no leave or gives no indemnity basis, the
+imported balances miss the previous provider's leave, or a bucket was taken
+beyond its accrual (recovering advanced leave is not sourced).
 """
 
 from __future__ import annotations
@@ -22,10 +20,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
-    CalculationIssue,
-    CalculationStatus,
-)
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.leave.models import LeaveTermination
 from ccnl_engine.leave.settlement.decision import settlement_decision as _decision
 from ccnl_engine.leave.settlement.models import (
@@ -201,6 +196,55 @@ def _issues(reason: str | None) -> tuple[CalculationIssue, ...]:
     return ()
 
 
+def _posting(
+    bucket: LeaveBucket,
+    twelfths: Decimal,
+    rules: LeaveRules,
+    terms: SettlementTerms,
+    policy_id: str,
+) -> tuple[LeaveSettlementItem, LedgerEntry, Decimal]:
+    """Return the indemnity of the residual ``twelfths`` of ``bucket``.
+
+    Returns:
+        The pay item, its entry on ``CASH_EARNINGS`` and the divisor.
+    """
+    divisor, pay = _quota(bucket, rules, terms)
+    premium = _ONE + terms.premiums.get(bucket, _ZERO)
+    amount = money(twelfths * pay * premium / (_TWELVE * divisor))
+    item_id = f"leave_{bucket}_{terms.tag}"
+    when = "termination" if terms.deadline is None else "the deadline"
+    item = LeaveSettlementItem(
+        item_id=item_id,
+        competence_period=terms.competence_period,
+        payment_date=terms.payment_date,
+        quantity=twelfths / _TWELVE,
+        amount=amount,
+        source=f"residual {bucket} at {when}, {bucket.unit}",
+    )
+    entry = _make_entry(
+        item_id,
+        item_id,
+        _KIND,
+        terms.competence_period,
+        terms.payment_date,
+        AccountKind.CASH_EARNINGS,
+        amount,
+        policy_id=policy_id,
+    )
+    return item, entry, divisor
+
+
+def _reason(*, exact: bool, paid: bool) -> str:
+    """Return the reason of a settlement that ran.
+
+    Returns:
+        ``residual_leave_estimated`` when inexact, else paid or nothing.
+    """
+    if not exact:
+        return "residual_leave_estimated"
+    return "residual_leave_paid" if paid else "no_residual_leave"
+
+
 def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
     """Pay the residual leave of ``account`` on the run that closes the employment.
 
@@ -227,37 +271,13 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     items: list[PayItem] = []
     entries: list[LedgerEntry] = []
     for bucket, twelfths in residuals.items():
-        if twelfths <= _ZERO:
-            continue
-        divisor, pay = _quota(bucket, rules, terms)
-        premium = _ONE + terms.premiums.get(bucket, _ZERO)
-        amount = money(twelfths * pay * premium / (_TWELVE * divisor))
-        item_id = f"leave_{bucket}_{terms.tag}"
-        inputs[f"{bucket}_divisor"] = divisor
-        items.append(
-            LeaveSettlementItem(
-                item_id=item_id,
-                competence_period=terms.competence_period,
-                payment_date=terms.payment_date,
-                quantity=twelfths / _TWELVE,
-                amount=amount,
-                source=f"residual {bucket} at "
-                f"{'termination' if terms.deadline is None else 'the deadline'}, "
-                f"{bucket.unit}",
+        if twelfths > _ZERO:
+            item, entry, divisor = _posting(
+                bucket, twelfths, rules, terms, resolution.policy_id
             )
-        )
-        entries.append(
-            _make_entry(
-                item_id,
-                item_id,
-                _KIND,
-                terms.competence_period,
-                terms.payment_date,
-                AccountKind.CASH_EARNINGS,
-                amount,
-                policy_id=resolution.policy_id,
-            )
-        )
+            inputs[f"{bucket}_divisor"] = divisor
+            items.append(item)
+            entries.append(entry)
     total = sum((i.amount for i in items), _ZERO)
     inputs["monthly_pay"] = terms.monthly_pay
     if terms.deadline is not None and terms.deadline.hourly_elements:
@@ -268,9 +288,7 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
         decision=_decision(
             terms,
             CalculationStatus.FINAL if exact else CalculationStatus.PROVISIONAL,
-            ("residual_leave_paid" if items else "no_residual_leave")
-            if exact
-            else "residual_leave_estimated",
+            _reason(exact=exact, paid=bool(items)),
             inputs,
             total,
         ),

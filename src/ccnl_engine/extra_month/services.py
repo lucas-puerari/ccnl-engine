@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.compensation.fixed_term.rules import covers
+from ccnl_engine.compensation.hourly.inclusive import all_inclusive
 from ccnl_engine.errors import OutOfScopeError
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
@@ -82,7 +83,9 @@ def _reject_folded(
     """
     level = next((lv for lv in ccnl.levels if lv.code == request.level_code), None)
     category = request.category or (None if level is None else level.category)
-    if covers(ccnl, category, request.contract_type):
+    if covers(ccnl, category, request.contract_type) or all_inclusive(
+        ccnl, request.roles, request.level_code
+    ):
         msg = f"'{ccnl.meta.ccnl_id}' pays this worker's {kind.value} in a percentage"
         raise OutOfScopeError(
             msg,

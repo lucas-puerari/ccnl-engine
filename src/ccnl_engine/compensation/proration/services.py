@@ -58,6 +58,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.capability.rule.services import Rule
     from ccnl_engine.compensation.element.types import MonthlyPayChain
+    from ccnl_engine.compensation.hourly.models import HourlyPay
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -324,6 +325,23 @@ def _partial_span(
     return period.span_in_month(month.year, month.month)
 
 
+def _paid_holidays(
+    request: PeriodCalculationRequest, spec: HourlyPay, ratio: Decimal, name: str
+) -> tuple[Decimal | None, tuple[Rule, ...]]:
+    """Return the paid hours of the stated holidays and their rule.
+
+    Returns:
+        The hours, ``None`` without stated holidays or a CCNL rule, and the
+        rule of the holiday hours when both are known.
+    """
+    holidays = getattr(request, "paid_holiday_days", None)
+    if holidays is None or spec.holiday_hours is None:
+        return None, ()
+    assert spec.holiday_provenance is not None
+    hours = Decimal(holidays.value) * spec.holiday_hours * ratio
+    return hours, ((f"{name}:hourly_pay.holiday_hours", spec.holiday_provenance),)
+
+
 def _hourly_basis(
     request: PeriodCalculationRequest,
     ccnl: CCNL,
@@ -369,17 +387,7 @@ def _hourly_basis(
         else f"{name}:hourly_pay.rates[{selected.role},{selected.level}]",
         provenance,
     )
-    holidays = getattr(request, "paid_holiday_days", None)
-    holiday_hours = (
-        None
-        if holidays is None or spec.holiday_hours is None
-        else Decimal(holidays.value) * spec.holiday_hours * ratio
-    )
-    holiday_rule: tuple[Rule, ...] = (
-        ()
-        if holidays is None or spec.holiday_provenance is None
-        else ((f"{name}:hourly_pay.holiday_hours", spec.holiday_provenance),)
-    )
+    holiday_hours, holiday_rule = _paid_holidays(request, spec, ratio, name)
     return RunProration(
         span=span,
         rules=(pay, _hourly_rule(ccnl, name, day)[1], *holiday_rule),
