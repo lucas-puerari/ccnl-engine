@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
+from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
 from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
 from ccnl_engine.compensation.change.rules import month_change
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
@@ -20,7 +21,9 @@ from ccnl_engine.compensation.una_tantum.rules import (
     una_tantum_events,
     unsourced,
 )
+from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.category.rules import resolve_worker_category
+from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.extra_month.liquidation.services import run_settlements
 from ccnl_engine.extra_month.offset.services import offset_fourteenth
 from ccnl_engine.extra_month.qualification.services import month_accrual_rule
@@ -47,6 +50,11 @@ from ccnl_engine.withholding.plan.services import (
 )
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.element.types import (
+        ApprenticeshipScaling,
+        MonthlyPayChain,
+    )
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.pay_item.policies import PolicyResolver
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.ports import KnowledgeRepository
@@ -95,6 +103,10 @@ def build_context(
         contract.ccnl, contract.level, request.category, seniority=request.seniority
     )
     chain, apprenticeship = base_chain(request, contract, worker_category)
+    if apprenticeship is not None and contract.ccnl.parameters.apprentice_net_cap:
+        chain, apprenticeship = _net_capped(
+            request, contract, worker_category, chain, apprenticeship
+        )
     full_time, _ = base_chain(request, contract, worker_category, part_time=False)
     settlements = run_settlements(request, contract.ccnl)
     payment = resolve_payment(request)
@@ -188,4 +200,32 @@ def build_context(
         proration=proration,
         settlements=settlements,
         full_time_chain=full_time,
+    )
+
+
+def _net_capped(
+    request: PeriodCalculationRequest,
+    contract: RunContract,
+    worker_category: WorkerCategory | None,
+    chain: MonthlyPayChain,
+    scaling: ApprenticeshipScaling,
+) -> tuple[MonthlyPayChain, ApprenticeshipScaling]:
+    """Cap the apprentice's pay at the qualified worker's net on contributions.
+
+    Returns:
+        The chain and scaling of :func:`capped_on_contributions`, against the
+        chain of a permanent worker of the same level.
+    """
+    rules = contract.year_rules
+    qualified, _ = base_chain(
+        replace(request, contract_type=Permanent()), contract, worker_category
+    )
+    apprentice = resolve_rates(rules, request.contract_type, worker_category)
+    ordinary = resolve_rates(rules, Permanent(), worker_category)
+    return capped_on_contributions(
+        chain,
+        scaling,
+        qualified,
+        apprentice.employee_rate,
+        ordinary.employee_rate,
     )

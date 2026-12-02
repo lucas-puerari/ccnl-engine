@@ -64,7 +64,8 @@ class TravelDailyShare(BaseModel):
             "quota giornaliera della normale retribuzione mensile").
         divisor: Divisor of the monthly pay that gives the daily one.
         no_overnight_discount: Share the diaria drops by on a day without
-            an overnight stay away (Commercio: a third).
+            an overnight stay away (Commercio: a third; Farmacie municipalizzate
+            art. 26: all, the diaria is "per ogni pernottamento").
         hiring_letter_exempts: Whether no diaria is due when the hiring
             letter provides for the duty to travel (Lavoro domestico).
         abroad_rate: Share of a trasferta abroad, when the CCNL sets its own
@@ -93,7 +94,7 @@ class TravelDailyShare(BaseModel):
     base: Literal["minimum", "pay", "normal"]
     divisor: Decimal = Field(default=Decimal(26), gt=Decimal(0))
     no_overnight_discount: Decimal = Field(
-        default=Decimal(0), ge=Decimal(0), lt=Decimal(1)
+        default=Decimal(0), ge=Decimal(0), le=Decimal(1)
     )
     hiring_letter_exempts: bool = False
     abroad_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))

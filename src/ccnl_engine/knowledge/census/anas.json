@@ -17,6 +17,22 @@
           "sickness_cumulation_window"
         ]
       }
+    },
+    {
+      "id": "una_tantum_2025",
+      "institute": "base_salary",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "UNA TANTUM 2025 (renewal art. 4 A b, PDF p. 144-145): 500 a head for 2025, 250 as welfare and 250 riparametrati by level (A 387.10, A1 322.58, B 274.19, B1 250.00, B2 225.81, C 185.48, C1 161.29) paid with the March 2026 pay to the 'personale in servizio'; the text sets no proration for part-time or service in 2025. Not modelled.",
+      "calculation": "ccnl/anas:coverage.notes",
+      "state": "absent",
+      "remediation": "Model the una tantum of March 2026 once the proration of part-time and of a partial 2025 is sourced (a company circular), or decide it.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "anas/una_tantum_2025"
+        ]
+      }
     }
   ]
 }
