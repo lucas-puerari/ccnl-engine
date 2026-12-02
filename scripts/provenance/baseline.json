@@ -614,11 +614,7 @@
       "trasporto-aereo-assaeroporti/role_conditional_allowances",
       "trasporto-aereo-assaeroporti/sickness_hospital_and_serious_illness"
     ],
-    "agreement/turismo-confesercenti.json": [
-      "turismo-confesercenti/apprentice_net_cap"
-    ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
-      "turismo-federalberghi-alberghi-minori/apprentice_net_cap",
       "turismo-federalberghi-alberghi-minori/apprenticeship_durations_unsourced",
       "turismo-federalberghi-alberghi-minori/extra_months_during_leave",
       "turismo-federalberghi-alberghi-minori/extras_hourly_table",
@@ -628,7 +624,6 @@
       "turismo-federalberghi-alberghi-minori/sickness_net_basis"
     ],
     "agreement/turismo-federalberghi.json": [
-      "turismo-federalberghi/apprentice_net_cap",
       "turismo-federalberghi/extra_months_during_leave",
       "turismo-federalberghi/extras_hourly_table",
       "turismo-federalberghi/guarantee_element_2027",
