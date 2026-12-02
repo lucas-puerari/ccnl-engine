@@ -173,15 +173,15 @@ def test_increments_of_the_bundle_are_paid_either_side_of_july(month: int) -> No
 
 
 def test_run_before_the_first_tranche_raises_a_typed_error() -> None:
-    """ANAS, first level, January 2026.
+    """Lavanderie industriali, level A1, January 2026.
 
-    The bundle has the ANAS pay tables from 1 March 2026: a run of January
+    The bundle has the Lavanderie pay tables from 1 May 2026: a run of January
     has no base salary and raises :class:`MissingRuleError`, not a bare
     ``ValueError``.
     """
     employment = Employment(
-        ccnl_id="anas",
-        level_code="C1",
+        ccnl_id="lavanderie-industriali-assosistema",
+        level_code="A1",
         seniority=None,
         contract_type=Permanent(),
     )
@@ -190,12 +190,12 @@ def test_run_before_the_first_tranche_raises_a_typed_error() -> None:
         _regular(employment, month=1)
 
     error = raised.value
-    assert error.ruleset == "anas"
+    assert error.ruleset == "lavanderie-industriali-assosistema"
     assert error.feature == "base_salary"
     assert error.as_of == date(2026, 1, 1)
     assert error.gap_kind is None
     assert error.remediation is not None
-    assert "2026-03-01" in error.remediation
+    assert "2026-05-01" in error.remediation
 
 
 def test_period_facts_reject_an_event_that_is_not_a_work_event() -> None:

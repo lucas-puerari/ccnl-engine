@@ -7,10 +7,10 @@
       "institute": "base_salary",
       "variant": "all",
       "discriminant": "applies_when.trigger = outside_input",
-      "rule": "VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 p. 63-64): V.P. of 1st and 2nd class are classified at level 2 and level 3 and take their minimi, contingenza, IAR, EDR and scatti (renewal 2024 p. 49: same parameters 165 and 130). Not modelled: the average of the commissions of the previous 12 months in the 13th month and the ferie, the 14th month computed on minimo, contingenza and scatti only, the 6.50% cash-handling allowance (12 months) and the diaria, 50% of which is pay.",
+      "rule": "VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 pp. 123-127): levels 2 and 3 with their minimi; modelled the average of the commissions in the tredicesima (art. 2, role viaggiatore_piazzista) and the 6.50% cash-handling allowance on minimo and contingenza for 12 months (art. 6, role vp_maneggio_denaro). Not modelled: the 14th of the V.P. computed on minimo, contingenza and scatti only (art. 5: without EDR and IAR) and the diaria fissa, 50% of which is pay 'ad ogni effetto' (art. 8), whose amount the company sets.",
       "calculation": "ccnl/alimentaristi-cooperative-e016:coverage.notes",
       "state": "absent",
-      "remediation": "Model the commissions of a viaggiatore o piazzista and the protocol's 13th, 14th, cash-handling and diaria rules.",
+      "remediation": "Compute the 14th of the V.P. on minimo, contingenza and scatti, and treat half of the diaria fissa as pay.",
       "origin": "seeded",
       "links": {
         "limitations": [

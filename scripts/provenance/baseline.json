@@ -346,6 +346,9 @@
     "agreement/alimentaristi-cooperative-e016.json": [
       "alimentaristi-cooperative-e016/travelling_salesmen_protocol"
     ],
+    "agreement/anas.json": [
+      "anas/una_tantum_2025"
+    ],
     "agreement/assicurazioni-ania.json": [
       "assicurazioni-ania/funzionari_economic_allowance",
       "assicurazioni-ania/inps_sector_rates_unsourced",
@@ -470,8 +473,8 @@
       "esercizi-cinematografici-anec/sickness_net_basis"
     ],
     "agreement/farmacie-municipalizzate-assofarm.json": [
-      "farmacie-municipalizzate-assofarm/renewal_2027_2029",
-      "farmacie-municipalizzate-assofarm/terziario_rates_proxy"
+      "farmacie-municipalizzate-assofarm/former_level_6_seniority",
+      "farmacie-municipalizzate-assofarm/una_tantum_aspettativa"
     ],
     "agreement/formazione-professionale.json": [
       "formazione-professionale/dual_apprenticeship_entry_floor"
@@ -611,11 +614,7 @@
       "trasporto-aereo-assaeroporti/role_conditional_allowances",
       "trasporto-aereo-assaeroporti/sickness_hospital_and_serious_illness"
     ],
-    "agreement/turismo-confesercenti.json": [
-      "turismo-confesercenti/apprentice_net_cap"
-    ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
-      "turismo-federalberghi-alberghi-minori/apprentice_net_cap",
       "turismo-federalberghi-alberghi-minori/apprenticeship_durations_unsourced",
       "turismo-federalberghi-alberghi-minori/extra_months_during_leave",
       "turismo-federalberghi-alberghi-minori/extras_hourly_table",
@@ -625,7 +624,6 @@
       "turismo-federalberghi-alberghi-minori/sickness_net_basis"
     ],
     "agreement/turismo-federalberghi.json": [
-      "turismo-federalberghi/apprentice_net_cap",
       "turismo-federalberghi/extra_months_during_leave",
       "turismo-federalberghi/extras_hourly_table",
       "turismo-federalberghi/guarantee_element_2027",

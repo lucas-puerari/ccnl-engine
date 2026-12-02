@@ -63,7 +63,7 @@
       },
       {
         "kind": "simplification",
-        "text": "VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 p. 63-64): V.P. of 1st and 2nd class are classified at level 2 and level 3 and take their minimi, contingenza, IAR, EDR and scatti (renewal 2024 p. 49: same parameters 165 and 130). Not modelled: the average of the commissions of the previous 12 months in the 13th month and the ferie, the 14th month computed on minimo, contingenza and scatti only, the 6.50% cash-handling allowance (12 months) and the diaria, 50% of which is pay.",
+        "text": "VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 pp. 123-127): levels 2 and 3 with their minimi; modelled the average of the commissions in the tredicesima (art. 2, role viaggiatore_piazzista) and the 6.50% cash-handling allowance on minimo and contingenza for 12 months (art. 6, role vp_maneggio_denaro). Not modelled: the 14th of the V.P. computed on minimo, contingenza and scatti only (art. 5: without EDR and IAR) and the diaria fissa, 50% of which is pay 'ad ogni effetto' (art. 8), whose amount the company sets.",
         "monetary_impact": "yes",
         "capability": "base_salary",
         "limitation": {
@@ -71,7 +71,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the commissions of a viaggiatore o piazzista and the protocol's 13th, 14th, cash-handling and diaria rules."
+          "remediation": "Compute the 14th of the V.P. on minimo, contingenza and scatti, and treat half of the diaria fissa as pay."
         }
       },
       {
@@ -1728,6 +1728,48 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "VP_MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro del viaggiatore o piazzista (protocollo V.P. art. 6): 6,50% di minimo e contingenza, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "vp_maneggio_denaro",
+          "percentage_rate": "0.065",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperazione-alimentare-tu-2019-2023",
+                "title": "CCNL cooperazione alimentare, testo unico 2019-2023 (FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "127 (PDF 64)",
+              "section": "Protocollo V.P., art. 6",
+              "quote": "Il viaggiatore o piazzista la cui normale mansione consista anche nel compiere maneggio di denaro per incasso delle vendite effettuate presso la clientela con diretta responsabilità per errore finanziario, ha diritto ad una indennità pari al 6,50% dei rispettivi minimi tabellari mensili e dell’indennità di contingenza. Detti importi saranno corrisposti, a ragione della natura specifica dell’indennità, per dodici mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T16:00:00Z",
+              "effective_from": "2019-01-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2486,6 +2528,48 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "VP_MANEGGIO_DENARO",
+          "description": "Indennità maneggio denaro del viaggiatore o piazzista (protocollo V.P. art. 6): 6,50% di minimo e contingenza, 12 mensilità",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "vp_maneggio_denaro",
+          "percentage_rate": "0.065",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperazione-alimentare-tu-2019-2023",
+                "title": "CCNL cooperazione alimentare, testo unico 2019-2023 (FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+              },
+              "page": "127 (PDF 64)",
+              "section": "Protocollo V.P., art. 6",
+              "quote": "Il viaggiatore o piazzista la cui normale mansione consista anche nel compiere maneggio di denaro per incasso delle vendite effettuate presso la clientela con diretta responsabilità per errore finanziario, ha diritto ad una indennità pari al 6,50% dei rispettivi minimi tabellari mensili e dell’indennità di contingenza. Detti importi saranno corrisposti, a ragione della natura specifica dell’indennità, per dodici mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-02T16:00:00Z",
+              "effective_from": "2019-01-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -3748,7 +3832,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
     "verification_status": "unverified",
-    "source_hash": "d4d5f6f004c853053f81436441428eb0316f4a72a05d414a2c6d68de5e0004b1",
+    "source_hash": "70914e4ee2933520820856d96424263931b725762251c16e76efc0d58d45f65d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4353,6 +4437,39 @@
             "review_id": "2026-11-28-ai-alimentaristi-cooperative-e016-time-supplements"
           }
         }
+      }
+    },
+    "commission_levels": {
+      "levels": [
+        "2",
+        "3"
+      ],
+      "role": "viaggiatore_piazzista",
+      "runs": [
+        "thirteenth"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperazione-alimentare-tu-2019-2023",
+            "title": "CCNL cooperazione alimentare, testo unico 2019-2023 (FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+            "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+          },
+          "page": "124 (PDF 63)",
+          "section": "Protocollo V.P., art. 2",
+          "quote": "Per il viaggiatore o piazzista retribuito anche a provvigione o altri elementi incentivanti di natura analoga la determinazione del trattamento retributivo per ferie e 13^ terrà conto della media mensile di tali elementi percepiti nei 12 mesi precedenti la data di scadenza dell’ultima liquidazione periodica."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-02T16:00:00Z",
+          "effective_from": "2019-01-01",
+          "verification_status": "unverified"
+        },
+        "transformation": "The V.P. of 1st and 2nd category are levels 2 and 3 (art. 21) with the role viaggiatore_piazzista; the tredicesima holds the monthly average of the commissions (PeriodFacts.commission_average); the 14th has its own base (art. 5)."
       }
     }
   }

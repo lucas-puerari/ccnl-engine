@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -22,12 +23,23 @@ class CommissionLevels(BaseModel):
 
     Attributes:
         levels: The level codes.
+        role: The role code (``Employment.roles``) of the workers paid by
+            commission, when the levels hold others too (Alimentaristi
+            cooperative, protocollo V.P. art. 2: the viaggiatori o piazzisti
+            of levels 2 and 3); ``None`` for every worker of the levels.
+        runs: The extra months that hold the average (the V.P.: the
+            tredicesima only, art. 5 giving the 14th its own base).
         provenance: The CCNL clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     levels: tuple[str, ...] = Field(min_length=1)
+    role: str | None = None
+    runs: tuple[Literal["thirteenth", "fourteenth"], ...] = (
+        "thirteenth",
+        "fourteenth",
+    )
     provenance: RuleProvenance
 
 

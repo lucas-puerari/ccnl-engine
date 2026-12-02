@@ -21,6 +21,8 @@ if TYPE_CHECKING:
 
 __all__ = ["EVENT_DEFAULTS"]
 
+_SERVICE = "chooses the band of a CCNL whose bands differ by the service"
+
 #: Classification of each defaulted field of the work events.
 _FROM_CCNL = (
     "the value the CCNL sets, derived from its sourced rule; where the CCNL "
@@ -60,11 +62,9 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "the event records"
     ),
     "NightShiftEvent.shifts": absence_is_fact(_TURNS),
-    "NightShiftEvent.service": absence_is_fact(
-        "read only without supplement_amount, on a CCNL whose night bands "
-        "differ by the service, which then requires it to choose the band"
-    ),
+    "NightShiftEvent.service": absence_is_fact(_SERVICE),
     "HolidayWorkEvent.supplement_amount": absence_is_fact(_FROM_CCNL),
+    "HolidayWorkEvent.service": absence_is_fact(_SERVICE),
     "HolidayWorkEvent.hours": absence_is_fact(_SUPPLEMENT_HOURS),
     "HolidayWorkEvent.shifts": absence_is_fact(_TURNS),
     "ShiftWorkEvent.shifts": absence_is_fact(_TURNS),

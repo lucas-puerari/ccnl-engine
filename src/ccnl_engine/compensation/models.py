@@ -100,12 +100,15 @@ class CCNLParameters(BaseModel):
     ``meal_benefit_min_headcount``: the employees the employer needs for it.
     ``equalisation_element`` retains the legacy single yearly element;
     ``equalisation_elements`` adds other yearly elements without replacing it.
+    ``apprentice_net_cap``: the clause that caps an apprentice's net pay at
+    the qualified worker's on the lower contributions (Turismo art. 58 c. 3).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     hourly_divisor: TimeSeries
     additional_months: TimeSeries
+    apprentice_net_cap: RuleProvenance | None = None
     fourteenth_prior_extra_offset: FourteenthPriorExtraOffset | None = None
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
