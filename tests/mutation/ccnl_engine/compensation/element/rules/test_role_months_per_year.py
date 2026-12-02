@@ -9,12 +9,17 @@ anzianità": the IAR of a V.P. is paid 13 times, out of the fourteenth.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 
+from ccnl_engine import PayrollEngine, PayrollRun
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.rules import allowance_in_month
 from ccnl_engine.compensation.models import Allowance
+from ccnl_engine.inputs import EmploymentPeriod
+from tests.integration.ccnl_engine.default.builders import _january
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.unit.ccnl_engine.builders import _series
 
 _DAY = date(2026, 6, 1)
@@ -45,3 +50,32 @@ def test_the_fewest_payments_of_the_roles_held_apply() -> None:
     )
     held = allowance_in_month(allowance, _DAY, frozenset({"a", "b"}))
     assert held.months_per_year == 12
+
+
+def test_the_fourteenth_run_of_a_vp_leaves_the_iar_out() -> None:
+    """The June fourteenth of a V.P. pays the IAR item of no other worker."""
+    base = _january()
+
+    def items(roles: frozenset[str]) -> list[str]:
+        employment = replace(
+            base.employment,
+            ccnl_id="alimentaristi-cooperative-e016",
+            level_code="2",
+            category=None,
+            roles=roles,
+            employment_period=EmploymentPeriod(date(2024, 1, 1)),
+            seniority=new_hire(),
+        )
+        result = PayrollEngine().calculate_period(
+            replace(
+                base,
+                employment=employment,
+                run=PayrollRun.fourteenth(2026, 6),
+                payment_date=date(2026, 6, 28),
+            )
+        )
+        return [str(i.amount) for i in result.pay_items if i.kind.endswith("earning")]
+
+    other, vp = items(frozenset()), items(_VP)
+    assert len(other) == len(vp) + 1
+    assert set(vp) < set(other)
