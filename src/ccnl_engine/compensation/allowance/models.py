@@ -15,7 +15,9 @@ class Allowance(BaseModel):
 
     ``role`` restricts the allowance to workers holding that role (``None``
     means every worker at the level). ``months_per_year`` overrides the
-    contract-wide ``additional_months`` for this allowance only. The
+    contract-wide ``additional_months`` for this allowance only, and
+    ``role_months_per_year`` for a worker holding one of its roles (the IAR
+    of the Alimentaristi V.P. stays out of the fourteenth). The
     relevance flags exclude the allowance from the TFR base (with the
     end-of-service base of a public employee and the fund bases on it) or the
     apprenticeship-percentage base.  ``contribution_relevant`` false is
@@ -111,6 +113,7 @@ class Allowance(BaseModel):
     percentage_include_seniority: bool = False
     floor_level: str | None = None
     months_per_year: int | None = Field(default=None, ge=1)
+    role_months_per_year: dict[str, int] = Field(default_factory=dict)
     tfr_relevant: bool = True
     tfr_relevant_from: date | None = None
     contribution_relevant: bool = True

@@ -62,17 +62,9 @@
         "text": "INPS: uses 2026-industria.json (TaxSector.INDUSTRIA). Alimentaristi cooperative are classified as industria for INPS purposes."
       },
       {
-        "kind": "simplification",
-        "text": "VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 pp. 123-127): levels 2 and 3 with their minimi; modelled the average of the commissions in the tredicesima (art. 2, role viaggiatore_piazzista) and the 6.50% cash-handling allowance on minimo and contingenza for 12 months (art. 6, role vp_maneggio_denaro). Not modelled: the 14th of the V.P. computed on minimo, contingenza and scatti only (art. 5: without EDR and IAR) and the diaria fissa, 50% of which is pay 'ad ogni effetto' (art. 8), whose amount the company sets.",
-        "monetary_impact": "yes",
-        "capability": "base_salary",
-        "limitation": {
-          "variant": "travelling_salesmen_protocol",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Compute the 14th of the V.P. on minimo, contingenza and scatti, and treat half of the diaria fissa as pay."
-        }
+        "kind": "info",
+        "text": "VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 pp. 123-127, PDF p. 63): levels 2 and 3 with their minimi, role viaggiatore_piazzista; the tredicesima holds the average of the commissions (art. 2); the 14th is computed on the minimo, the contingenza and the scatti only (art. 5): the EDR is paid 13 times and the IAR is left out of it for the role (role_months_per_year); the cash-handling allowance is 6.50% of minimo and contingenza for 12 months (art. 6, role vp_maneggio_denaro). The diaria fissa (art. 8), whose amount the company sets, is 'ad ogni effetto per il 50 per cento parte integrante della retribuzione': the caller states that half as an IndividualElement (in the extra months and the TFR) and the other half as a TravelAllowanceEvent with its daily_amount and tfr_base 'none'.",
+        "capability": "base_salary"
       },
       {
         "kind": "info",
@@ -224,6 +216,29 @@
           "work_rules.capability_basis",
           "work_rules.time_supplements.overtime_bands",
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-12-02-ai-e016-vp-fourteenth",
+        "date": "2026-12-02",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Protocollo aggiuntivo V.P., art. 5 (14th) and art. 8 (diaria fissa), TU 2019-2023 PDF p. 63, located in the cited file by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+            "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+          }
+        ],
+        "findings": [
+          "Applied: the 14th of the V.P. on minimo, contingenza and scatti: the IAR is left out of it ('La 14ma mensilità del viaggiatore o piazzista sarà computata sul minimo tabellare, l'indennità di contingenza e sugli aumenti biennali di anzianità').",
+          " The diaria fissa is stated by the caller: half as pay ad ogni effetto, half as a travel allowance."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IAR].role_months_per_year",
+          "coverage.notes[travelling_salesmen_protocol]"
         ]
       }
     ]
@@ -506,6 +521,9 @@
           "code": "IAR",
           "description": "Indennità Aggiuntiva dei Redditi — livello 6",
           "months_per_year": 14,
+          "role_months_per_year": {
+            "viaggiatore_piazzista": 13
+          },
           "monthly": {
             "periods": [
               {
@@ -886,6 +904,9 @@
           "code": "IAR",
           "description": "Indennità Aggiuntiva dei Redditi — livello 5",
           "months_per_year": 14,
+          "role_months_per_year": {
+            "viaggiatore_piazzista": 13
+          },
           "monthly": {
             "periods": [
               {
@@ -1266,6 +1287,9 @@
           "code": "IAR",
           "description": "Indennità Aggiuntiva dei Redditi — livello 4",
           "months_per_year": 14,
+          "role_months_per_year": {
+            "viaggiatore_piazzista": 13
+          },
           "monthly": {
             "periods": [
               {
@@ -1646,6 +1670,9 @@
           "code": "IAR",
           "description": "Indennità Aggiuntiva dei Redditi — livello 3",
           "months_per_year": 14,
+          "role_months_per_year": {
+            "viaggiatore_piazzista": 13
+          },
           "monthly": {
             "periods": [
               {
@@ -2068,6 +2095,9 @@
           "code": "IAR",
           "description": "Indennità Aggiuntiva dei Redditi — livello 3A",
           "months_per_year": 14,
+          "role_months_per_year": {
+            "viaggiatore_piazzista": 13
+          },
           "monthly": {
             "periods": [
               {
@@ -2448,6 +2478,9 @@
           "code": "IAR",
           "description": "Indennità Aggiuntiva dei Redditi — livello 2",
           "months_per_year": 14,
+          "role_months_per_year": {
+            "viaggiatore_piazzista": 13
+          },
           "monthly": {
             "periods": [
               {
@@ -2870,6 +2903,9 @@
           "code": "IAR",
           "description": "Indennità Aggiuntiva dei Redditi — livello 1",
           "months_per_year": 14,
+          "role_months_per_year": {
+            "viaggiatore_piazzista": 13
+          },
           "monthly": {
             "periods": [
               {
@@ -3291,6 +3327,9 @@
           "code": "IAR",
           "description": "Indennità Aggiuntiva dei Redditi — livello 1A",
           "months_per_year": 14,
+          "role_months_per_year": {
+            "viaggiatore_piazzista": 13
+          },
           "monthly": {
             "periods": [
               {
@@ -3832,7 +3871,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
     "verification_status": "unverified",
-    "source_hash": "70914e4ee2933520820856d96424263931b725762251c16e76efc0d58d45f65d",
+    "source_hash": "0e05fbb569c07a0c2451695266ccd93a18ad94cdfa1ceb2726bbfd645d43953d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
