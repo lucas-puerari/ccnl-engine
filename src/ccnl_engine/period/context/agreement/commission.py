@@ -31,7 +31,11 @@ def with_commission_pay(
     """
     run_kind = "regular" if request.run is None else str(request.run.run_kind)
     ccnl = with_commission_average(
-        ccnl, request.level_code, run_kind, request.commission_average
+        ccnl,
+        request.level_code,
+        run_kind,
+        request.commission_average,
+        request.roles or frozenset(),
     )
     commissions = sum(
         (

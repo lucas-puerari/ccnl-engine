@@ -31,10 +31,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Core payroll path** | ⚠️ |
+| **Limits of this contract** | base_salary |
 
-0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 36 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 35 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -107,6 +107,13 @@ percentage: 0.92
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
+
+!!! warning "anas/una_tantum_2025 · base_salary · impact yes · open"
+    UNA TANTUM 2025 (renewal art. 4 A b, PDF p. 144-145): 500 a head for 2025, 250 as welfare and 250 riparametrati by level (A 387.10, A1 322.58, B 274.19, B1 250.00, B2 225.81, C 185.48, C1 161.29) paid with the March 2026 pay to the 'personale in servizio'; the text sets no proration for part-time or service in 2025. Not modelled.
+
+    **Applies when:** `base_salary` applies; from 2026-03-01; before 2026-04-01.
+
+    **Remediation:** Model the una tantum of March 2026 once the proration of part-time and of a partial 2025 is sourced (a company circular), or decide it.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -287,6 +294,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     Overtime base (Art. 101 CCNL ANAS): the official retribuzione oraria includes minimo tabellare + IIS (contingenza) + RIA + AEP + EDR. The file keeps hourly_base_method=minimo_tabellare without a verified hourly_base_provenance, so the engine derives no hourly base: an overtime event needs the caller's hourly rate, otherwise the run is rejected. Monthly/annual figures unaffected (review of 2026-10-30).
     
     Malattia: 100% mesi 1-12, 50% mesi 13+ — CCNL ANAS 2025-2027 Art. malattia. Modellato con SicknessTier (comporto standard). Il tasso si applica giorno per giorno secondo il mese di malattia (mesi di 30 giorni), anche nei periodi di paga a cavallo di soglia (review of 2026-10-30).
+    
+    SUNDAY WITH THE REST ON ANOTHER DAY (art. 36 cc. 2-3, PDF p. 56): 'la domenica viene ad essere considerata giorno lavorativo, mentre viene ad essere considerato giorno di riposo settimanale, a tutti gli effetti, il giorno fissato per il riposo stesso': no premium; the 65% and 85% of art. 102 c. 1 are for holiday work. Removed on 2026-12-02 a Sunday band at 65% paid apart, which paid the hours twice.
+    
+    2025 AND EARLY 2026: the CCNL 2025-2027 (in force from 1 January 2025) raises the minimi first from 1 March 2026; until then the minimi of the tranche of 1 September 2024 of the CCNL 2022-2024 apply (art. 98, PDF p. 80 of the FIT-CISL copy, sha256 419f29e5...). The IIS (art. 97 B, PDF p. 79) and the scatti (art. 110, PDF p. 82) of the CCNL 2022-2024 have the same amounts as in the renewal: their series start on 1 September 2024. The 13 months (art. 106) and the hourly divisor 156 (art. 99, PDF p. 80: 'dividendo tale importo per 156') are the same in the CCNL 2022-2024.
     
 
 ## Raw data

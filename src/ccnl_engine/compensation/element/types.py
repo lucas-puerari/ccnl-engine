@@ -253,11 +253,13 @@ class ApprenticeshipScaling:
         unscaled: Components paid at full value: ``seniority`` when due
             (the apprentice amount; scaled instead where the CCNL reduces
             it), then the codes of the other allowances.
+        net_cap_reduction: Base salary taken off by the net cap of the CCNL.
     """
 
     percentage: Decimal
     scaled: tuple[str, ...]
     unscaled: tuple[str, ...]
+    net_cap_reduction: Decimal = _ZERO
 
     @classmethod
     def of(
