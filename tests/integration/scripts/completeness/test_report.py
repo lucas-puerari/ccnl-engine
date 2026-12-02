@@ -289,7 +289,7 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     page = report.render(built)
 
     assert f"**Complete: 56/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 25." in page
+    assert "complete except declared residuals: 26." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
