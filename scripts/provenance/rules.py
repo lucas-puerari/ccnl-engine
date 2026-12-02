@@ -53,7 +53,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Any, Final
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
@@ -434,6 +434,27 @@ _FUND_SERIES = (
 )
 
 
+def _fund_series(fund: dict[str, Any]) -> dict[str, object]:
+    """Return the rate series of one employer pension fund.
+
+    Returns:
+        Each series by its path key.
+    """
+    tiers = fund.get("employer_rate_tiers") or []
+    conversion = fund.get("seniority_conversion") or {}
+    return (
+        {key: fund.get(key) for key in _FUND_SERIES}
+        | {
+            f"employer_rate_tiers[{tier.get('employee_from')}]": tier.get("rate")
+            for tier in tiers
+        }
+        | {
+            f"seniority_conversion[{level}]": values
+            for level, values in (conversion.get("by_level") or {}).items()
+        }
+    )
+
+
 def _fund_rules(file: str, funds: object) -> Iterator[PayableRule]:
     """Yield the rate periods of the employer pension funds of a CCNL.
 
@@ -442,30 +463,19 @@ def _fund_rules(file: str, funds: object) -> Iterator[PayableRule]:
     """
     for fund in funds if isinstance(funds, list) else []:
         inherited = fund.get("provenance")
-        tiers = fund.get("employer_rate_tiers") or []
         conversion = fund.get("seniority_conversion") or {}
-        series = (
-            {key: fund.get(key) for key in _FUND_SERIES}
-            | {
-                f"employer_rate_tiers[{tier.get('employee_from')}]": tier.get("rate")
-                for tier in tiers
-            }
-            | {
-                f"seniority_conversion[{level}]": values
-                for level, values in (conversion.get("by_level") or {}).items()
-            }
-        )
-        for key, values in series.items():
+        for key, values in _fund_series(fund).items():
+            fallback = (
+                conversion.get("provenance")
+                if key.startswith("seniority_conversion")
+                else inherited
+            )
             for period in _periods(values):
                 path = (
                     f"employer_funds[{fund.get('code')}].{key}"
                     f"[{period.get('valid_from')}]"
                 )
-                record = (
-                    period.get("provenance") or conversion.get("provenance")
-                    if key.startswith("seniority_conversion")
-                    else period.get("provenance") or inherited
-                )
+                record = period.get("provenance") or fallback
                 yield _rule(file, path, ("pension_fund_contribution",), record)
 
 
