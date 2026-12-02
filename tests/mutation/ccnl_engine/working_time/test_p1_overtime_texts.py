@@ -43,6 +43,7 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
             None,
             {
                 "weekday": "0.25",
+                "saturday": "0.30",
                 "night": "0.55",
                 "night_holiday": "0.65",
                 "holiday": "0.30",

@@ -363,7 +363,6 @@
     ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
-      "bancari-abi/abi_saturday_overtime_and_hourly_base",
       "bancari-abi/apprentice_net_equivalent_allowance",
       "bancari-abi/inps_sector_rates_unsourced",
       "bancari-abi/scatti_freeze_2013_2014"
