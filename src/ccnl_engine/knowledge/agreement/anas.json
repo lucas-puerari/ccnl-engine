@@ -63,6 +63,10 @@
       {
         "kind": "info",
         "text": "Malattia: 100% mesi 1-12, 50% mesi 13+ — CCNL ANAS 2025-2027 Art. malattia. Modellato con SicknessTier (comporto standard). Il tasso si applica giorno per giorno secondo il mese di malattia (mesi di 30 giorni), anche nei periodi di paga a cavallo di soglia (review of 2026-10-30)."
+      },
+      {
+        "kind": "info",
+        "text": "SUNDAY WITH THE REST ON ANOTHER DAY (art. 36 cc. 2-3, PDF p. 56): 'la domenica viene ad essere considerata giorno lavorativo, mentre viene ad essere considerato giorno di riposo settimanale, a tutti gli effetti, il giorno fissato per il riposo stesso': no premium; the 65% and 85% of art. 102 c. 1 are for holiday work. Removed on 2026-12-02 a Sunday band at 65% paid apart, which paid the hours twice."
       }
     ]
   },
@@ -1889,7 +1893,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "ee4ed4e0491baca0495ab4d1879828291e6dcc20d34f756ccd0fed259a5ea9d2",
+    "source_hash": "cf7e9392779f8fa6097f4725a14e4e3d6093606d64dc87574d54b524bff6f5b0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2180,47 +2184,6 @@
               "quote": "Ognioradi lavoro festivo viene compensata con la retribuzione oraria di cui all'art. 99, comma 2, maggiorata delle percentuali sotto riportate: a. diurno 65%; b. nottumo 85%."
             },
             "transformation": "Lavoro festivo ordinario notturno; retribuzione oraria art. 99 c. 2.",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-29T00:00:00Z",
-              "effective_from": "2025-12-18",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-29-ai-anas-time-supplements"
-            }
-          }
-        },
-        {
-          "code": "U_SUNDAY_3",
-          "description": "Domenica lavorativa con riposo settimanale fissato in altro giorno: domenica festiva ai sensi dell'art. 37; maggiorazione art. 102 c. 1.",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2025-12-18",
-                "valid_until": null,
-                "value": "0.65"
-              }
-            ]
-          },
-          "hours_paid_apart": true,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
-                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-                "kind": "associazione",
-                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
-              },
-              "page": "57",
-              "section": "Art. 37; tariffa Art. 102 c. 1 lett. a, p. 147",
-              "quote": "Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo stato a tutti gli effetti civili, nonché la ricorrenza del Santo Patrono del capoluogo di Provincia di cui il dipendente presta la sua opera."
-            },
-            "transformation": "Domenica lavorativa con riposo settimanale fissato in altro giorno: domenica festiva ai sensi dell'art. 37; maggiorazione art. 102 c. 1.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
