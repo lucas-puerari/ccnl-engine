@@ -32,10 +32,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-05-14 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-02 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 21 (V.P. classification), art. 23 (quadri) and the V.P. protocol of the TU 2019-2023, against the research of a separate model session and the 2024 renewal p. 49. | corrected | Added the indennità di funzione of the quadri, EUR 120 at 1A and EUR 90 at level 1, role 'quadro'.<br>V.P. are level 2 and 3 workers; the open note becomes the travelling_salesmen_protocol limitation. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Travel allowance: the clause located in the cited file by sha256. | corrected | Applied: travel delegated to second-level bargaining. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:night_shift], bands[5:night_holiday], bands[6:day_shift].<br>Left out: travel: kind delegated applied by hand.<br>Left out: the day-shift band of 5%, of the alimenti zootecnici only (seconda nota a verbale), which the bundle has no sub-sector for.<br>Left out: the day-shift band of 5%, of the alimenti zootecnici only (seconda nota a verbale), which the bundle has no sub-sector for. Hours paid apart: holiday, rest day and night holiday ('oltre alla normale retribuzione' for work outside the schedule); ordinary night, night shift and Sunday with compensatory rest pay the premium only.<br>Overtime corrected on the table of art. 29 (PDF p. 41): by day 45% (was 40%), on a holiday beyond 8 hours 60% (was 50%), at night 50%; hourly base verified (p. 40: retribuzione mensile di fatto / 173).<br>Art. 47 (PDF p. 52): a tredicesima at Christmas and a quattordicesima in June: additional_months 14 verified. |
+| 2026-12-02 | claude-opus-5-5 (ai) | Protocollo aggiuntivo V.P., art. 5 (14th) and art. 8 (diaria fissa), TU 2019-2023 PDF p. 63, located in the cited file by sha256. | corrected | Applied: the 14th of the V.P. on minimo, contingenza and scatti: the IAR is left out of it ('La 14ma mensilità del viaggiatore o piazzista sarà computata sul minimo tabellare, l'indennità di contingenza e sugli aumenti biennali di anzianità').<br> The diaria fissa is stated by the caller: half as pay ad ogni effetto, half as a travel allowance. |
 
 ## Salary table
 
@@ -114,13 +115,6 @@ Destination levels: `1`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "alimentaristi-cooperative-e016/travelling_salesmen_protocol · base_salary · impact yes · open"
-    VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 pp. 123-127): levels 2 and 3 with their minimi; modelled the average of the commissions in the tredicesima (art. 2, role viaggiatore_piazzista) and the 6.50% cash-handling allowance on minimo and contingenza for 12 months (art. 6, role vp_maneggio_denaro). Not modelled: the 14th of the V.P. computed on minimo, contingenza and scatti only (art. 5: without EDR and IAR) and the diaria fissa, 50% of which is pay 'ad ogni effetto' (art. 8), whose amount the company sets.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Compute the 14th of the V.P. on minimo, contingenza and scatti, and treat half of the diaria fissa as pay.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -292,6 +286,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     IAR first period from 01/12/2023: 1A=151.11, 1=131.39, 2=108.40, 3A=95.26, 3=85.41, 4=78.84, 5=72.27, 6=65.70. Second period from 01/09/2027.
     
     INPS: uses 2026-industria.json (TaxSector.INDUSTRIA). Alimentaristi cooperative are classified as industria for INPS purposes.
+    
+    VIAGGIATORI O PIAZZISTI (art. 21; protocollo aggiuntivo, TU 2019-2023 pp. 123-127, PDF p. 63): levels 2 and 3 with their minimi, role viaggiatore_piazzista; the tredicesima holds the average of the commissions (art. 2); the 14th is computed on the minimo, the contingenza and the scatti only (art. 5): the EDR is paid 13 times and the IAR is left out of it for the role (role_months_per_year); the cash-handling allowance is 6.50% of minimo and contingenza for 12 months (art. 6, role vp_maneggio_denaro). The diaria fissa (art. 8), whose amount the company sets, is 'ad ogni effetto per il 50 per cento parte integrante della retribuzione': the caller states that half as an IndividualElement (in the extra months and the TFR) and the other half as a TravelAllowanceEvent with its daily_amount and tfr_base 'none'.
     
     APPRENTICESHIP (Art. 24): only the 5°, 4°, 3°, 3°A, 2° and 1° livello are destinations of the apprendistato professionalizzante; the 6° and the 1°A are not.
     
