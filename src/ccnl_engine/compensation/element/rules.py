@@ -37,7 +37,7 @@ def _allowance_active(
     """
     if not allowance.monthly.applies_on(as_of):
         return False
-    if allowance.role is not None and allowance.role not in roles:
+    if not allowance.held_by(roles):
         return False
     threshold = allowance.service_months_threshold
     until = allowance.service_months_until
@@ -108,7 +108,7 @@ def service_gated_allowances(
         if (
             a.service_months_threshold is not None or a.service_months_until is not None
         )
-        and (a.role is None or a.role in roles)
+        and a.held_by(roles)
     )
 
 

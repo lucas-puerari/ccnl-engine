@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 6 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 31 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 67 (PDF p. 101) of the ipotesi of 28 September 2023; CCNL 2022-2024 checked for amendments. | corrected | Art. 67 cc. 3-4: the tredicesima accrues a 365th per day served; recorded as accrual_rule service_days_365. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Specificità before 2022 and the anticipazione 2022-2023: quotes located in the signed CCNL 19.12.2019 and the RGS IVC 2022 table by sha256 and page. | corrected | Art. 90 bis c. 1: 8,476.34 a year with the tredicesima from 2019, 652.03 a month; the bundle estimated 704.88.<br>Anticipazione 2022-2023 (CCNL 27.2.2026 art. 11 c. 1): 10.44 from April 2022, 17.41 from July 2022, 13 monthly pays, absorbed from 2024. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Holiday service allowance of art. 77 c. 2 of the CCNL Area Sanità 2019-2021, checked against the CCNL 2022-2024. | corrected | The file had no holiday band; art. 77 c. 2 pays 2,55 euro an hour of service on a holiday. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Posizione parte fissa (art. 14), specificità (art. 15) of the CCNL 27.2.2026 and esclusività (art. 64) of the CCNL 23.1.2024, from the signed ARAN texts. | corrected | The file paid no indennità di esclusività (3.199,37 to 23.461,08 a year) and no parte fissa of the posizione; the specificità of the ex II livello was missing. |
 
 ## Salary table
 
@@ -90,11 +91,11 @@ Latest effective values per level (monthly gross, EUR).
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! warning "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing · base_salary · impact yes · open"
-    Retribuzione di posizione (Art. 14): obbligatoria ma variabile per tipo incarico (UOC, UOSD, professionale, ecc.). Non modellata — parte fissa per incarico assegnato in sede aziendale; out_of_scope per il motore.
+    RETRIBUZIONE DI POSIZIONE (art. 14 CCNL 27.2.2026): the parte fissa of each incarico is modelled by role; the parte variabile is graded by the azienda (c. 6) and the guaranteed minimum of art. 17 (6.798, 7.600, 9.100 by years, exclusive rapporto and positive evaluation) depends on it: the caller states the variable part as an individual element.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Take the retribuzione di posizione (Art. 14) and its Art. 17 guaranteed minimum (note 7) as a worker fact by type of incarico.
+    **Remediation:** Take the parte variabile as a worker fact and pay the art. 17 minimum of the posizione complessiva on it.
 
 !!! note "dirigenza-sanitaria-medico-veterinaria-aran/approximate_hourly_divisor · workplace_injury · impact unknown · resolved"
     Hourly divisor 156 (Art. 59 c. 4 of the CCNL Area Sanità of 23 January 2024, PDF p. 96, confirmed by the CCNL of 27 February 2026): 'La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni mensili di cui al comma 2 per 156'. The divisor 40 of art. 27 c. 3 counts the further hours of the retribuzione di risultato, not the hourly pay.

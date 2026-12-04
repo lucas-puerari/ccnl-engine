@@ -185,12 +185,15 @@ def _bands_of(
 
 
 def _for_worker(band: OvertimeBand, event: OvertimeEvent) -> bool:
-    """Whether the band pays the event's shift column.
+    """Whether the band pays the event's shift column and occasional kind.
 
     Returns:
-        True when its ``shift_workers`` is ``None`` or the turnista status.
+        True when its ``shift_workers`` is ``None`` or the turnista status,
+        and its ``occasional`` is ``None`` or the event's.
     """
-    return band.shift_workers in {None, bool(event.in_periodic_shift)}
+    return band.shift_workers in {None, bool(event.in_periodic_shift)} and (
+        band.occasional in {None, not event.non_occasional}
+    )
 
 
 def _has_threshold(band: OvertimeBand) -> bool:

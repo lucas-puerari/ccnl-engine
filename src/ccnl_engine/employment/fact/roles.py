@@ -31,7 +31,7 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
         [
             a.code
             for a in ctx.contract.level.fixed_allowances
-            if a.role is not None
+            if a.role_gated
             and a.monthly.applies_on(competence)
             and (
                 a.in_service_on is None

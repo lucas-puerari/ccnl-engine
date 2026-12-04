@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "aebea0da71742c292e1c920a858135fdd8608d8bc501608b6bc33c7183cfa2fe",
+      "source_hash": "20725dcbd1c9521d837775f6de009cfad30a42001f63fa12107e66ac92ce1d81",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"
@@ -1836,7 +1836,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-televisivo",
       "ruleset_version": "2026.2",
-      "source_hash": "78f8292f6480aeca90e883ee527dbdd075748c84bd9f3c104f8d641289b0c210",
+      "source_hash": "11714a62dca932fe0ce7a92851e1d2b11cd650c5b710b55fdb4513765f463e84",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-televisivo.json.gz"
@@ -3221,7 +3221,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "666d5a499665de5ae8fda92f1212d7d9bad4c39b6b5877aa474086839ab5fe87",
+      "source_hash": "2439d37ddf5447aba95fbebbb4e1192bf001836a6aa14923427cfca14bb2d088",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/dirigenza-sanitaria-medico-veterinaria-aran.json.gz",
