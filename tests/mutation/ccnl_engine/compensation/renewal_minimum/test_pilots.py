@@ -82,7 +82,7 @@ def _decision(ccnl_id: str, level: str) -> CalculationDecision:
         ("studi-professionali-confprofessioni", "3S", "1525.23", "196.78", "9.84"),
         ("commercio-confcommercio", "4", "1122.46", "135.00", "6.75"),
         ("terziario-confesercenti", "IV", "1646.68", "135.00", "6.75"),
-        ("metalmeccanico-confapi", "5", "2173.76", "22.11", "1.11"),
+        ("metalmeccanico-confapi", "5", "2173.77", "22.10", "1.11"),
     ],
 )
 def test_the_increment_and_its_tax(
