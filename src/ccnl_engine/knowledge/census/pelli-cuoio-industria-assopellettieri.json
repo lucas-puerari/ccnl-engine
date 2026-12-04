@@ -35,22 +35,6 @@
       }
     },
     {
-      "id": "ombrelli_minimi",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "OMBRELLI (Art. 101, PDF p. 137): the ombrelli and ombrelloni sector has its own minimi (level 6 2,206.82 from 1 December 2023 against 2,260.15 of the pelletteria). The ruleset holds the pelletteria table only and overstates the ombrelli minimi.",
-      "calculation": "ccnl/pelli-cuoio-industria-assopellettieri:coverage.notes",
-      "state": "absent",
-      "remediation": "Add the ombrelli table as a sub-sector (base_salary_by_subsector) and the EmployerProfile.subsector value.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "pelli-cuoio-industria-assopellettieri/ombrelli_minimi"
-        ]
-      }
-    },
-    {
       "id": "sunday_holiday_ccnl_clause",
       "institute": "sunday_holiday",
       "variant": "all",
