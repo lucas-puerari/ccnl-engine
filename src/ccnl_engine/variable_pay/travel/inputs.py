@@ -27,6 +27,7 @@ _TRAVEL_SPANS = (
     ("distance_km", None),
     ("documented_expenses", None),
     ("travel_hours", Decimal(24)),
+    ("worked_hours", Decimal(24)),
 )
 _TRAVEL_FLAGS = ("outside_municipality", "abroad", "trasfertista", "habitual_travel")
 _MEALS_LODGING = ("none", "one", "both")
@@ -98,6 +99,9 @@ class TravelAllowanceEvent:
             (Laterizi art. 89 lett. a: 35% of the hourly pay).
         night_overlap: Whether the absence of the day overlaps, even in
             part, the night hours (Logistica art. 16: the night allowance).
+        worked_hours: Hours worked on a day of trasferta that ends within
+            the day, read by a CCNL that pays a share of the hourly pay for
+            each (Legno-lapidei artigianato art. 48 A 4: 15%).
 
     Raises:
         InvalidInputError: When a field is invalid, or ``trasfertista`` is
@@ -128,6 +132,7 @@ class TravelAllowanceEvent:
     documented_expenses: Decimal | None = None
     travel_hours: Decimal | None = None
     night_overlap: bool | None = None
+    worked_hours: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"

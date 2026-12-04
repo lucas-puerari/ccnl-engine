@@ -129,6 +129,9 @@ def share_amount(
         _require(event, "agreed_at_hiring", "whether the hiring letter provides for it")
         if event.agreed_at_hiring:
             return _ZERO
+    short = share_rules.short_trip(event, share, monthly)
+    if short is not None:
+        return short
     rate = _rate(event, share)
     daily = rate * monthly / share.divisor
     if share.mission_quotas is not None:

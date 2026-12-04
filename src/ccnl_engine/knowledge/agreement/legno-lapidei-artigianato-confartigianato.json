@@ -222,6 +222,37 @@
             }
           ]
         }
+      },
+      {
+        "kind": "simplification",
+        "text": "TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the \"retribuzione giornaliera\", which the CCNL does not define; the engine takes the monthly pay over 26.",
+        "capability": "travel_allowance",
+        "monetary_impact": "unknown",
+        "limitation": {
+          "variant": "travel_daily_divisor",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "status": "unsourced",
+          "remediation": "Find a signed text that defines the retribuzione giornaliera of the trasferta and record its divisor, then remove this note.",
+          "searched": [
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+              "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712",
+              "title": "CCNL 2014 (CNEL 83), artt. 35, 48, 48 bis: no divisor of the daily pay"
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+              "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88",
+              "title": "Rinnovo 2022 (CNEL 151126): trasferta unchanged"
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848",
+              "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46",
+              "title": "Rinnovo 2024 (CNEL 182848): trasferta unchanged"
+            }
+          ]
+        }
       }
     ]
   },
@@ -545,6 +576,28 @@
         "checked": [
           "work_rules.sickness_rules",
           "work_rules.sickness_rules_by_category",
+          "work_rules.subsector_rules"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-legno-lapidei-travel",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Trasferta of arts. 48 (legno) and 48 bis (lapidei) of the signed 2014 text (CNEL 83); the 2022 and 2024 renewals leave them unchanged.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "The file had no trasferta; arts. 48 and 48 bis set a share of the daily or hourly pay by sector."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance",
           "work_rules.subsector_rules"
         ]
       }
@@ -3987,7 +4040,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "6a9a162dea3a68a2353187cbdb1f47148452799660f869d497c5d081667fbd1d",
+    "source_hash": "02160859003b975d47cfb07ca06eb5768c3c429615eef446c572aa41bb5a4cbb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4887,6 +4940,81 @@
             },
             "carenza_min_days": 6
           }
+        },
+        "travel_allowance": {
+          "daily_share": {
+            "rate": "0.20",
+            "base": "pay",
+            "divisor": "26",
+            "mission_from_hours": "24"
+          },
+          "travel_hours_share": "1",
+          "tfr_base": "none",
+          "outside_municipality_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-83-legno-lapidei-2014",
+                "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "46-47",
+              "section": "Art. 48 bis (Settore Escavazione e Lavorazione di materiali Lapidei)",
+              "quote": "I lavoratori che per ragioni di lavoro siano inviati fuori dei limiti del comune in cui ha sede l'impresa avranno diritto al rimborso delle spese di viaggio, vitto e alloggio [...] Le ore di viaggio effettuate per motivi di lavoro al di fuori del normale orario di stabilimento vengono retribuite nella misura del 100% della paga globale di fatto. Al lavoratore in missione, qualora questa superi le 24 ore, sarà corrisposta un'indennità pari al 20% della retribuzione giornaliera per tutto il periodo di durata della trasferta. Tale indennità, che non fa parte della retribuzione a nessun effetto, va intesa in qualità di compenso per il maggior disagio."
+            },
+            "transformation": "A mission of more than 24 hours outside the comune pays 20% of the daily pay (monthly over 26, the text names no divisor) for every day of it; a shorter one pays none. Travel hours outside the working hours paid at 100%. Out of the pay to every effect, so out of the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2014-03-25",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-legno-lapidei-travel"
+            }
+          }
+        }
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.20",
+        "base": "pay",
+        "divisor": "26",
+        "day_trip_hour_rate": "0.15",
+        "day_trip_hour_divisor": "174"
+      },
+      "long_mission_discount": "0.25",
+      "travel_hours_share": "1",
+      "tfr_base": "whole",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-83-legno-lapidei-2014",
+            "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "46",
+          "section": "Art. 48 lett. A e B (Settore Legno, Arredamento, Mobili)",
+          "quote": "A) Trasferte che si esauriscono nell'arco della giornata [...] 3) una indennità pari al 100% della retribuzione normale (minimo tabellare più contingenza, più eventuale terzo elemento) per le ore di viaggio effettivamente compiute dal lavoratore per recarsi sul luogo del lavoro, detratto il tempo che sarebbe stato necessario per accedere allo stabilimento [...] 4) una indennità del 15% per le ore di lavoro effettivamente prestate. [...] B) Trasferte che non si esauriscono nell'arco della giornata [...] d) una indennità di trasferta pari al 20% della retribuzione giornaliera. Nel caso in cui il lavoratore venga inviato in missione fuori sede, per incarichi che richiedono la sua permanenza con pernottamento fuori della normale residenza per periodi superiori ad un mese, l'indennità verrà ridotta al 15%."
+        },
+        "transformation": "A day trip (no overnight stay) pays 15% of the hourly pay (monthly over the 174 hours of the tables, art. 44) for each hour worked; a firm that installs its products outside pays none, stated as worked_hours 0. A trasferta with an overnight stay pays 20% of the daily pay (monthly over 26, the text names no divisor), 15% (a quarter less) past a month away. Travel hours paid at 100% of the hourly pay. The text does not take the allowance out of the pay, so it enters the TFR (art. 2120 c.c.). Meals are refunded or paid by a territorial allowance.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2014-03-25",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-legno-lapidei-travel"
         }
       }
     }

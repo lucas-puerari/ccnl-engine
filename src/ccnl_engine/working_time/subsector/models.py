@@ -15,6 +15,7 @@ from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
+from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["SubsectorRules"]
 
@@ -37,6 +38,8 @@ class SubsectorRules(BaseModel):
         hourly_minimum_provenance: Source of those hourly minimums.
         sunday_holidays: The holidays the sub-sector pays on a Sunday, in
             place of the CCNL's (operai florovivaisti art. 42).
+        travel_allowance: The trasferta of the sub-sector, in place of the
+            CCNL's (Legno-lapidei artigianato art. 48 bis: the lapidei).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -51,3 +54,4 @@ class SubsectorRules(BaseModel):
     hourly_minimum_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     hourly_minimum_provenance: RuleProvenance | None = None
     sunday_holidays: SundayHolidayPay | None = None
+    travel_allowance: CcnlTravelAllowance | None = None

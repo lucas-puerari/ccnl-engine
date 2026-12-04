@@ -100,3 +100,26 @@ def test_the_lapidei_take_their_sickness_by_category() -> None:
         assert operai.day_bands[1].integration_rate == Decimal(rate)
         assert rules.sickness_rules is not None
         assert rules.sickness_rules.day_bands[1].integration_rate == Decimal(rate)
+
+
+def test_the_lapidei_take_their_trasferta() -> None:
+    """Legno-lapidei art. 48 bis: past 24 hours, out of the TFR; legno art. 48."""
+    legno_lapidei = load_ccnl("legno-lapidei-artigianato-confartigianato")
+    lapidei, _ = with_subsector(legno_lapidei, "lapidei", WorkerCategory.OPERAIO)
+    legno, _ = with_subsector(legno_lapidei, "legno", WorkerCategory.OPERAIO)
+    assert lapidei.work_rules is not None
+    assert legno.work_rules is not None
+    stone = lapidei.work_rules.travel_allowance
+    wood = legno.work_rules.travel_allowance
+    assert stone is not None
+    assert wood is not None
+    assert stone.daily_share is not None
+    assert wood.daily_share is not None
+    assert (stone.tfr_base, stone.daily_share.mission_from_hours) == (
+        "none",
+        Decimal(24),
+    )
+    assert (wood.tfr_base, wood.daily_share.day_trip_hour_rate) == (
+        "whole",
+        Decimal("0.15"),
+    )

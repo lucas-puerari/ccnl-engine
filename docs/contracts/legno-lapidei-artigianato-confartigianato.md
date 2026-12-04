@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | inps_employer, sickness |
+| **Limits of this contract** | inps_employer, sickness, travel_allowance |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night_shift]: more night_shift bands the engine cannot tell apart; bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night_shift]: more night_shift bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime and ordinary night, shift and holiday rates of arts. 29 and 29 bis, read on the page image of the signed 2014 text (CNEL 83, p. 32). | corrected | Overtime 28% in both sectors (was 0.25).<br>Night, shift and holiday bands by sub-sector (legno, lapidei); the festivo with compensatory rest 12% is lapidei only.<br>The 2022 and 2024 renewals do not change these rates (pi job w-src-legno-lapidei). |
 | 2026-12-04 | claude-opus-5-5 (ai) | Sickness pay and comporto of art. 49 by sub-sector and category, read on the page images of the signed 2014 text (CNEL 83) and of the 2022 renewal (CNEL 151126); the 2024 renewal leaves them unchanged. | corrected | The file paid 100% for 180 days from a consulting page; art. 49 sets the carenza only past 7 (legno) or 6 (lapidei) days for the operai, full gross pay for the impiegati, 34% or 45% from day 181 to 270, and a comporto of 12 months over 18 or 24 months. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Trasferta of arts. 48 (legno) and 48 bis (lapidei) of the signed 2014 text (CNEL 83); the 2022 and 2024 renewals leave them unchanged. | corrected | The file had no trasferta; arts. 48 and 48 bis set a share of the daily or hourly pay by sector. |
 
 ## Salary table
 
@@ -196,6 +197,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `sickness` applies; the run takes the engine code path; contract type in apprentice.
 
     **Remediation:** Find a signed text that states the apprentice sickness pay after the 180th day and record the 9-month comporto, then remove this note.
+
+!!! warning "legno-lapidei-artigianato-confartigianato/travel_daily_divisor · travel_allowance · impact unknown · unsourced"
+    TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the "retribuzione giornaliera", which the CCNL does not define; the engine takes the monthly pay over 26.
+
+    **Applies when:** `travel_allowance` applies; the run takes the engine code path.
+
+    **Remediation:** Find a signed text that defines the retribuzione giornaliera of the trasferta and record its divisor, then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

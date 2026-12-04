@@ -86,6 +86,17 @@ class TravelDailyShare(BaseModel):
             habitual travel, in place of the other rates (Industria
             turistica art. 196: "in ogni caso pari al dieci per cento");
             ``None`` without one (``habitual_discount`` may lower it).
+        day_trip_hour_rate: Share of the hourly pay (``monthly`` over
+            :attr:`day_trip_hour_divisor`) for each hour worked on a
+            trasferta that ends within the day, without an overnight stay,
+            in place of the diaria (Legno-lapidei artigianato art. 48 A 4:
+            "una indennità del 15% per le ore di lavoro effettivamente
+            prestate"); ``None`` pays such a day as any other.
+        day_trip_hour_divisor: Hourly divisor of that share (174).
+        mission_from_hours: Hours the whole mission must exceed for any
+            diaria, every day of it then paid (Legno-lapidei artigianato art.
+            48 bis: "qualora questa superi le 24 ore [...] per tutto il
+            periodo di durata della trasferta"); ``None`` pays every mission.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -105,10 +116,18 @@ class TravelDailyShare(BaseModel):
     excluded: tuple[str, ...] = ()
     mission_quotas: MissionQuotas | None = None
     habitual_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    day_trip_hour_rate: Decimal | None = Field(
+        default=None, gt=Decimal(0), le=Decimal(1)
+    )
+    day_trip_hour_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
+    mission_from_hours: Decimal | None = Field(default=None, gt=Decimal(0))
 
     @model_validator(mode="after")
     def _partial_pair(self) -> Self:
         if (self.partial_from_hours is None) != (self.partial_rate is None):
             msg = "a partial day of the diaria needs its hours and its rate"
+            raise ValueError(msg)
+        if (self.day_trip_hour_rate is None) != (self.day_trip_hour_divisor is None):
+            msg = "the hourly share of a day trip needs its rate and its divisor"
             raise ValueError(msg)
         return self
