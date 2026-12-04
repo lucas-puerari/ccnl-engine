@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 30 verified / 33 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 54 verified / 9 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli
 operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello per
 il quale è finalizzato il rela |
+| 2026-12-04 | claude-opus-5-5 (ai) | Rules cited from consulting sites moved to signed texts or official tables of the signatories; quotes located by sha256 and page by a pi job. | corrected | Contingenza of level I corrected from 513.60 to 513.73 (Fillea table 2025-2027, p. 1, rows sum to the total).<br>33 provenance blocks moved to signed sources.<br>Left as they were (10): /parameters/seniority_increments/provenance, /levels[0]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[1]/provenance, /levels[9]/fixed_allowances[0]/provenance, /levels[9]/fixed_allowances[1]/provenance, /work_rules/time_supplements/overtime_bands[0]/provenance, /work_rules/time_supplements/overtime_bands[1]/provenance, /work_rules/time_supplements/overtime_bands[2]/provenance, /work_rules/time_supplements/overtime_bands[3]/provenance |
 
 ## Salary table
 

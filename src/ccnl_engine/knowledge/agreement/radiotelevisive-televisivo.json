@@ -301,6 +301,28 @@
         "checked": [
           "coverage.notes"
         ]
+      },
+      {
+        "id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Values without a verified source, read against the signed texts by a pi job; quotes located by sha256 and page.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+            "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
+          }
+        ],
+        "findings": [
+          "10 values equal to the signed texts: levels[1].fixed_allowances[CONTINGENZA], levels[2].fixed_allowances[CONTINGENZA], levels[3].fixed_allowances[CONTINGENZA], levels[4].fixed_allowances[CONTINGENZA], levels[5].fixed_allowances[CONTINGENZA], levels[6].fixed_allowances[CONTINGENZA], levels[7].fixed_allowances[CONTINGENZA], levels[8].fixed_allowances[CONTINGENZA], levels[9].fixed_allowances[CONTINGENZA], seniority_increments"
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels",
+          "seniority_increments"
+        ]
       }
     ]
   },
@@ -617,23 +639,30 @@
         }
       },
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-radiotelevisivo-2026-pdf",
-            "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+            "document_id": "doc-0197f37aaed4",
+            "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
             "kind": "associazione",
-            "url": "https://www.confindustriaradiotv.it/"
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+            "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
           },
-          "section": "Cap. IX, Art. 46 — Scatti di anzianità"
+          "page": "76",
+          "section": "Art. 46, Settore televisivo, comma 1 e tabella immediatamente seguente",
+          "quote": "Art. 46 - Aumenti periodici di anzianità\ni Settore televisivo\ni Ai lavoratori, per anzianità di servizio maturata presso la stessa Azienda indipenden- |\ntemente da qualsiasi aumento di merito, spetterà, per ogni biennio di anzianità e fino\na un massimo di 5 bienni, un aumento retributivo il cui valore peri vari livelli è fissato\nnelle seguenti misure:\n9° Livello 24,79\n8° Livello 22,72\nì 7° Livello 21,69\nì 6° Livello 21,17\nl 5° Livello 19,63\nì 4° Livello 18,08\nl 3° Livello 15,49\nl 2° Livello 12,91\n1° Livello 12,39"
         },
+        "transformation": "seniority_increments: {'cadence_months': 24, 'maximum_count': 5, 'amount_by_level': {'1': '12.39', '2': '12.91', '3': '15.49', '4': '18.08', '5': '19.63', '6': '21.17', '7': '21.69', '8': '22.72', '9': '24.79'}} read on the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-08",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
-          "effective_from": "2026-01-01"
-        },
-        "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+          "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+        }
       }
     },
     "accrual_rule": {
@@ -803,23 +832,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 1 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n1 €510,61"
             },
+            "transformation": "levels[1].fixed_allowances[CONTINGENZA]: 510.61 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -976,23 +1012,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 2 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n2 €513,16"
             },
+            "transformation": "levels[2].fixed_allowances[CONTINGENZA]: 513.16 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -1149,23 +1192,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 3 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n3 € 516,08"
             },
+            "transformation": "levels[3].fixed_allowances[CONTINGENZA]: 516.08 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -1322,23 +1372,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 4 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n4 € 520,57"
             },
+            "transformation": "levels[4].fixed_allowances[CONTINGENZA]: 520.57 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -1495,23 +1552,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 5 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n5 € 525,80"
             },
+            "transformation": "levels[5].fixed_allowances[CONTINGENZA]: 525.80 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -1668,23 +1732,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 6 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n6 € 528,62"
             },
+            "transformation": "levels[6].fixed_allowances[CONTINGENZA]: 528.62 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -1841,23 +1912,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 7 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n7 € 529,77"
             },
+            "transformation": "levels[7].fixed_allowances[CONTINGENZA]: 529.77 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -2014,23 +2092,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 8 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n8 € 533,22"
             },
+            "transformation": "levels[8].fixed_allowances[CONTINGENZA]: 533.22 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -2187,23 +2272,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, Settore televisivo multimediale, riga livello 9 (tabella senza articolo/comma)",
+              "quote": "Allegato A\nTABELLA SUI VALORI DI INDENNITÀ DI CONTINGENZA ATTUALMENTE IN VIGORE\nSETTORE TELEVISIVO MULTIMEDIALE ____________\nLivello Contingenza utile per il calcolo\n9 € 536,58"
             },
+            "transformation": "levels[9].fixed_allowances[CONTINGENZA]: 536.58 read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-08",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
+            }
           }
         }
       ],
@@ -2314,7 +2406,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "7ee0e57b3999d8cc3f7497d9ff6070e16d88d91d9687bbd4da29cd7882824cca"
+    "source_hash": "78f8292f6480aeca90e883ee527dbdd075748c84bd9f3c104f8d641289b0c210"
   },
   "work_rules": {
     "notice": {
