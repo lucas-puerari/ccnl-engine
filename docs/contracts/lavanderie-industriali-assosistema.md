@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 2 verified / 58 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 13 verified / 54 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-05-19 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2028-10-01 |
 
 ## Review history
@@ -61,6 +61,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Increases of October 2027 and 2028 against the table of the signed renewal, from the research of a separate model session. | confirmed | Every level's increase of October 2027 and 2028 matches the signed table. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 111 (PDF p. 132) and 120 (p. 139) of the testo coordinato of 28 March 2023; renewal of 19 May 2026 checked. | corrected | Art. 111: operai, a fraction of at least two weeks counts whole; art. 120: impiegati, a fraction over 15 days. Recorded as accrual_rule_by_category[operaio] and accrual_rule. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:rest_day], bands[4:day_shift], bands[5:night_shift], travel. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Overtime and supplements of art. 67 and 69 of the signed CCNL 2023 (CNEL 245795). | corrected | The derived overtime paid 50% on holidays and 60% at night on holidays; art. 67 pays 55% and 75%, and 40% past the 8th weekly overtime hour.<br>The night shift of the workers in teams adds the 35% on the pay increased by 1.05%. |
 
 ## Salary table
 

@@ -1292,7 +1292,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavanderie-industriali-assosistema",
       "ruleset_version": "2026.2",
-      "source_hash": "a9f68cd7e82d37381de06604af7d4ad093b06c9ce89c98b75a9dd28cbb084ac5",
+      "source_hash": "a02bcfb9b48f90dea09db3a3d58790390603bc99e19c86182cf0d2bfec3364d5",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lavanderie-industriali-assosistema.json.gz"
@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "52b1a2e6c991c3be5e587d54c69766a709d580eb27c48e97bd0ffc4491e37767",
+      "source_hash": "59467bd5b76c38b1e05ffd62d5d679c05dcf066998d69ac955c2e9c6a043ebd3",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"
