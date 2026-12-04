@@ -331,7 +331,10 @@
               "model": "gpt-6-sol"
             },
             "transformation": "8,476.34 a year with the tredicesima over 13 months = 652.03 from 2019 (CCNL 19.12.2019 art. 90 bis c. 1, PDF p. 109, https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf, sha256 32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9: 'A decorrere dal 31/12/2018 ed a valere dall’anno successivo, l’indennità di specificità medico – veterinaria [...] è rideterminata in € 8.476,34 annui lordi comprensivi della tredicesima mensilità'); 9,162.22 / 13 = 704.79 from 2022; 9,466.00 / 13 = 728.15 from the year after 31 December 2024 (CCNL 27 febbraio 2026 art. 15 c. 1, PDF p. 23)."
-          }
+          },
+          "excluded_roles": [
+            "ex_secondo_livello"
+          ]
         },
         {
           "code": "IND_DIREZIONE_STRUTTURA_COMPLESSA",
@@ -495,6 +498,1346 @@
               "review_id": "2026-12-04-ai-dirigenza-sanitaria-specificita-2019"
             }
           }
+        },
+        {
+          "code": "SPECIFICITA_EX_SECONDO_LIVELLO",
+          "description": "Indennità di specificità medico-veterinaria, ex II livello (art. 15 c. 2 CCNL 27.2.2026)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "943.59"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "992.20"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "1015.57"
+              }
+            ]
+          },
+          "role": "ex_secondo_livello",
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "23",
+              "section": "Art. 15 cc. 1-2",
+              "quote": "1. [...] l'indennità di specificità medico-veterinaria [...] è rideterminata in euro 9.466,00. 2. [...] Dirigenti medici e veterinari di ex II livello 12.898,64 13.202,42 [CCNL 2019-2021 art. 65 c. 1] Dirigenti medici e veterinari di ex II livello 12.266,64"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "Specificità of the dirigenti of ex II livello (role ex_secondo_livello), in place of the ordinary one: 12.266,64 from 2022, 12.898,64 from 2024, 13.202,42 from 2025, annual over 13."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SC_CHIRURGICA",
+          "description": "Retribuzione di posizione parte fissa, direzione di struttura complessa, area chirurgica",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1654.31"
+              }
+            ]
+          },
+          "role": "incarico_sc_chirurgica",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SC_CHIRURGICA_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, direzione di struttura complessa, area chirurgica, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1075.30"
+              }
+            ]
+          },
+          "role": "incarico_sc_chirurgica",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SC_MEDICA",
+          "description": "Retribuzione di posizione parte fissa, direzione di struttura complessa, area medica",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1562.46"
+              }
+            ]
+          },
+          "role": "incarico_sc_medica",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SC_MEDICA_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, direzione di struttura complessa, area medica, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1015.60"
+              }
+            ]
+          },
+          "role": "incarico_sc_medica",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SC_TERRITORIO",
+          "description": "Retribuzione di posizione parte fissa, direzione di struttura complessa, area territorio e veterinaria",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1470.54"
+              }
+            ]
+          },
+          "role": "incarico_sc_territorio",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SC_TERRITORIO_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, direzione di struttura complessa, area territorio e veterinaria, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "955.85"
+              }
+            ]
+          },
+          "role": "incarico_sc_territorio",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SS_DIPARTIMENTALE",
+          "description": "Retribuzione di posizione parte fissa, struttura semplice a valenza dipartimentale o distrettuale",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1148.85"
+              }
+            ]
+          },
+          "role": "incarico_ss_dipartimentale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SS_DIPARTIMENTALE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, struttura semplice a valenza dipartimentale o distrettuale, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "746.75"
+              }
+            ]
+          },
+          "role": "incarico_ss_dipartimentale",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SS",
+          "description": "Retribuzione di posizione parte fissa, struttura semplice, articolazione interna di struttura complessa",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1011.00"
+              }
+            ]
+          },
+          "role": "incarico_ss",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SS_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, struttura semplice, articolazione interna di struttura complessa, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "657.15"
+              }
+            ]
+          },
+          "role": "incarico_ss",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTISSIMA_DIPARTIMENTALE",
+          "description": "Retribuzione di posizione parte fissa, altissima professionalità a valenza dipartimentale",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "990.38"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1148.85"
+              }
+            ]
+          },
+          "role": "incarico_altissima_dipartimentale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTISSIMA_DIPARTIMENTALE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, altissima professionalità a valenza dipartimentale, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "544.71"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "746.75"
+              }
+            ]
+          },
+          "role": "incarico_altissima_dipartimentale",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTISSIMA",
+          "description": "Retribuzione di posizione parte fissa, altissima professionalità, articolazione interna",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "871.54"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1011.00"
+              }
+            ]
+          },
+          "role": "incarico_altissima",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTISSIMA_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, altissima professionalità, articolazione interna, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "479.35"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "657.15"
+              }
+            ]
+          },
+          "role": "incarico_altissima",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTA_SPECIALIZZAZIONE",
+          "description": "Retribuzione di posizione parte fissa, alta specializzazione",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "515.00"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "618.00"
+              }
+            ]
+          },
+          "role": "incarico_alta_specializzazione",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTA_SPECIALIZZAZIONE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, alta specializzazione, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "283.25"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "401.70"
+              }
+            ]
+          },
+          "role": "incarico_alta_specializzazione",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_PROFESSIONALE",
+          "description": "Retribuzione di posizione parte fissa, professionale, consulenza, studio, ricerca, ispettivo, verifica e controllo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "435.77"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "522.92"
+              }
+            ]
+          },
+          "role": "incarico_professionale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_PROFESSIONALE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, professionale, consulenza, studio, ricerca, ispettivo, verifica e controllo, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "239.67"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "339.90"
+              }
+            ]
+          },
+          "role": "incarico_professionale",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_PROFESSIONALE_INIZIALE",
+          "description": "Retribuzione di posizione parte fissa, professionale iniziale",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "124.62"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "193.15"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_PROFESSIONALE_INIZIALE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, professionale iniziale, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "68.54"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "125.55"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2022-2024",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+                "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+              },
+              "page": "20, 22",
+              "section": "Art. 14 cc. 1, 3, 9",
+              "quote": "3. A decorrere dal 1/1/2024, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle: [...] Area chirurgica 21.506,00 [...] Area medica 20.312,00 [...] 19.117,00 [...] 14.935,00 [...] 13.143,00 [...] 14.935,00 [...] 13.143,00 [...] 8.034,00 [...] 6.798,00 [...] 2.511,00 [...] 9. Al dirigente con rapporto di lavoro non esclusivo [...] spetta il 65% della sola retribuzione di posizione – parte fissa. [CCNL 23.1.2024 art. 69 cc. 3, 9, pp. 103, 105] 12.875,00 [...] 11.330,00 [...] 6.695,00 [...] 5.665,00 [...] 1.620,00 [...] spetta il 55% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+          }
+        },
+        {
+          "code": "ESCLUSIVITA_STRUTTURA_COMPLESSA",
+          "description": "Indennità di esclusività, direzione di struttura complessa (art. 64)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "1804.70"
+              }
+            ]
+          },
+          "role": "direttore_sc",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2019-2021, firmato 23 gennaio 2024 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "99-100",
+              "section": "Art. 64 cc. 2-3 e tabella",
+              "quote": "3. [...] a decorrere dal 1.1.2021 [...] valori annui, lordi comprensivi della tredicesima mensilità [...] Incarichi di direzione di struttura complessa 23.461,08 [...] oltre 15 anni 17.599,13 [...] tra 5 e 15 anni 12.913,35 [...] fino a 5 anni 3.199,37"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
+          }
+        },
+        {
+          "code": "ESCLUSIVITA_FINO_5_ANNI",
+          "description": "Indennità di esclusività, altri incarichi (fino_5_anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "246.11"
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo"
+          ],
+          "career_service": true,
+          "service_months_threshold": 0,
+          "service_months_until": 60,
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2019-2021, firmato 23 gennaio 2024 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "99-100",
+              "section": "Art. 64 cc. 2-3 e tabella",
+              "quote": "3. [...] a decorrere dal 1.1.2021 [...] valori annui, lordi comprensivi della tredicesima mensilità [...] Incarichi di direzione di struttura complessa 23.461,08 [...] oltre 15 anni 17.599,13 [...] tra 5 e 15 anni 12.913,35 [...] fino a 5 anni 3.199,37"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
+          }
+        },
+        {
+          "code": "ESCLUSIVITA_5_15_ANNI",
+          "description": "Indennità di esclusività, altri incarichi (5_15_anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "993.33"
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo"
+          ],
+          "career_service": true,
+          "service_months_threshold": 60,
+          "service_months_until": 180,
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2019-2021, firmato 23 gennaio 2024 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "99-100",
+              "section": "Art. 64 cc. 2-3 e tabella",
+              "quote": "3. [...] a decorrere dal 1.1.2021 [...] valori annui, lordi comprensivi della tredicesima mensilità [...] Incarichi di direzione di struttura complessa 23.461,08 [...] oltre 15 anni 17.599,13 [...] tra 5 e 15 anni 12.913,35 [...] fino a 5 anni 3.199,37"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
+          }
+        },
+        {
+          "code": "ESCLUSIVITA_OLTRE_15_ANNI",
+          "description": "Indennità di esclusività, altri incarichi (oltre_15_anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "1353.78"
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo"
+          ],
+          "career_service": true,
+          "service_months_threshold": 180,
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "associazione",
+                "title": "CCNL Area Sanità 2019-2021, firmato 23 gennaio 2024 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "99-100",
+              "section": "Art. 64 cc. 2-3 e tabella",
+              "quote": "3. [...] a decorrere dal 1.1.2021 [...] valori annui, lordi comprensivi della tredicesima mensilità [...] Incarichi di direzione di struttura complessa 23.461,08 [...] oltre 15 anni 17.599,13 [...] tra 5 e 15 anni 12.913,35 [...] fino a 5 anni 3.199,37"
+            },
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2022-01-01",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-position",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
+            },
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
+          }
         }
       ],
       "provenance": {
@@ -542,7 +1885,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Retribuzione di posizione (Art. 14): obbligatoria ma variabile per tipo incarico (UOC, UOSD, professionale, ecc.). Non modellata — parte fissa per incarico assegnato in sede aziendale; out_of_scope per il motore.",
+        "text": "RETRIBUZIONE DI POSIZIONE (art. 14 CCNL 27.2.2026): the parte fissa of each incarico is modelled by role; the parte variabile is graded by the azienda (c. 6) and the guaranteed minimum of art. 17 (6.798, 7.600, 9.100 by years, exclusive rapporto and positive evaluation) depends on it: the caller states the variable part as an individual element.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -550,7 +1893,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Take the retribuzione di posizione (Art. 14) and its Art. 17 guaranteed minimum (note 7) as a worker fact by type of incarico."
+          "remediation": "Take the parte variabile as a worker fact and pay the art. 17 minimum of the posizione complessiva on it."
         }
       },
       {
@@ -638,7 +1981,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "aebea0da71742c292e1c920a858135fdd8608d8bc501608b6bc33c7183cfa2fe",
+    "source_hash": "20725dcbd1c9521d837775f6de009cfad30a42001f63fa12107e66ac92ce1d81",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1385,6 +2728,31 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-dirigenza-sanitaria-position",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Posizione parte fissa (art. 14), specificità (art. 15) of the CCNL 27.2.2026 and esclusività (art. 64) of the CCNL 23.1.2024, from the signed ARAN texts.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/03/2026.02.27-CCNL-Area-sanita-2022-2024.pdf",
+            "sha256": "f99a82fe55b0e7e333e2710df9a0b20448f71b0510f64a5bceb0c728ed78089f"
+          }
+        ],
+        "findings": [
+          "The file paid no indennità di esclusività (3.199,37 to 23.461,08 a year) and no parte fissa of the posizione; the specificità of the ex II livello was missing."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.fixed_allowances"
         ]
       }
     ]

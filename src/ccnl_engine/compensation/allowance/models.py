@@ -14,7 +14,10 @@ class Allowance(BaseModel):
     """A named fixed monthly allowance attached to a CCNL level.
 
     ``role`` restricts the allowance to workers holding that role (``None``
-    means every worker at the level). ``months_per_year`` overrides the
+    means every worker at the level); ``also_roles`` to those holding every
+    one of them too, ``excluded_roles`` to those holding none of them (Area
+    Sanità art. 14: the posizione of an incarico, 65% when the rapporto is
+    not exclusive). ``months_per_year`` overrides the
     contract-wide ``additional_months`` for this allowance only, and
     ``role_months_per_year`` for a worker holding one of its roles (the IAR
     of the Alimentaristi V.P. stays out of the fourteenth). The
@@ -107,6 +110,8 @@ class Allowance(BaseModel):
     monthly: TimeSeries
     hourly: TimeSeries | None = None
     role: str | None = None
+    also_roles: tuple[str, ...] = ()
+    excluded_roles: tuple[str, ...] = ()
     percentage_rate: Decimal | None = Field(default=None, ge=0, le=1)
     percentage_base_allowances: tuple[str, ...] = ()
     percentage_include_individual: bool = True
@@ -164,6 +169,21 @@ class Allowance(BaseModel):
             )
             raise ValueError(msg)
         return self
+
+    @property
+    def role_gated(self) -> bool:
+        """Whether the allowance depends on the roles of the worker."""
+        return bool(self.role or self.also_roles or self.excluded_roles)
+
+    def held_by(self, roles: frozenset[str]) -> bool:
+        """Return whether a worker holding ``roles`` takes the allowance.
+
+        Returns:
+            ``True`` when the worker holds ``role`` and every ``also_roles``
+            and none of ``excluded_roles``.
+        """
+        wanted = {*([self.role] if self.role else []), *self.also_roles}
+        return wanted <= roles and not roles.intersection(self.excluded_roles)
 
     @property
     def apprenticeship_pct_declared(self) -> bool:
