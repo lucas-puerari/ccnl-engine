@@ -74,6 +74,8 @@ _COMPUTED = frozenset({CalculationStatus.FINAL, CalculationStatus.PROVISIONAL})
 #: Hired on 1 September with no other employment in 2026: the September run
 #: is the first of the employment, so the zero opening state is the fact.
 _HIRED = EmploymentPeriod(date(2026, 9, 1))
+#: First day of the oldest tax year the bundle computes.
+_FIRST_TAX_DAY = date(2026, 1, 1)
 _ONLY_EMPLOYMENT = CurrentYearTaxFacts.employment_only(2026, date(2026, 9, 1))
 #: Issue of a run whose minimum INPS base the bundle cannot fix.
 _MINIMUM_UNDETERMINED = "inps_minimum_base_undetermined"
@@ -237,6 +239,8 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
     ccnl = load_ccnl(slug)
     increments = ccnl.parameters.seniority_increments
     for level in ccnl.levels:
+        if level.valid_until is not None and level.valid_until <= _FIRST_TAX_DAY:
+            continue  # abolished before the first tax year the bundle holds
         run_day = _run_day(level.valid_until)
         hired = _HIRED if run_day == _HIRED.started_on else EmploymentPeriod(run_day)
         category = pricing_category(increments, level.code)

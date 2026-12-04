@@ -37,35 +37,9 @@
     "agreement/legno-arredamento-federlegno.json": {
       "additional_months[2023-07-01]": "assumed"
     },
-    "agreement/materiali-costruzione-lapidei-confapi.json": {
-      "contractual_fund_contribution[1][2026-01-01]": "assumed",
-      "contractual_fund_contribution[2][2026-01-01]": "assumed",
-      "contractual_fund_contribution[3][2026-01-01]": "assumed",
-      "contractual_fund_contribution[4][2026-01-01]": "assumed",
-      "contractual_fund_contribution[5][2026-01-01]": "assumed",
-      "contractual_fund_contribution[6][2026-01-01]": "assumed",
-      "contractual_fund_contribution[7][2026-01-01]": "assumed",
-      "contractual_fund_contribution[8][2026-01-01]": "assumed",
-      "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
-      "employer_funds[FONDAPI].rate[2026-01-01]": "assumed",
-      "levels[1].fixed_allowances[EDR]": "assumed",
-      "levels[2].fixed_allowances[EDR]": "assumed",
-      "levels[3].fixed_allowances[EDR]": "assumed",
-      "levels[4].fixed_allowances[EDR]": "assumed",
-      "levels[5].fixed_allowances[EDR]": "assumed",
-      "levels[6].fixed_allowances[EDR]": "assumed",
-      "levels[7].fixed_allowances[EDR]": "assumed",
-      "levels[8].fixed_allowances[EDR]": "assumed",
-      "levels[8].fixed_allowances[SUPERMIN_COLL]": "assumed",
-      "seniority_increments": "assumed"
-    },
     "agreement/noleggio-autobus-conducente-anav.json": {
       "levels[Q1].fixed_allowances[INDENNITA_FUNZIONE]": "assumed",
       "levels[Q2].fixed_allowances[INDENNITA_FUNZIONE]": "assumed"
-    },
-    "agreement/pelli-cuoio-industria-assopellettieri.json": {
-      "levels[1].base_salary[2024-12-01]": "assumed",
-      "levels[1].base_salary[2025-12-01]": "assumed"
     },
     "agreement/pulizia-artigianato-confartigianato.json": {
       "levels[1].base_salary[2022-11-01]": "assumed",
@@ -529,7 +503,9 @@
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
     ],
     "agreement/pelli-cuoio-industria-assopellettieri.json": [
-      "pelli-cuoio-industria-assopellettieri/level_1_apprentice_reference"
+      "pelli-cuoio-industria-assopellettieri/leave_fifth_week_impiegati_only",
+      "pelli-cuoio-industria-assopellettieri/level_1_apprentice_reference",
+      "pelli-cuoio-industria-assopellettieri/ombrelli_minimi"
     ],
     "agreement/portieri-fabbricati-confedilizia.json": [
       "portieri-fabbricati-confedilizia/c4_first_employment_eligibility",
@@ -546,8 +522,7 @@
     "agreement/pubblici-esercizi-fipe-angem.json": [
       "pubblici-esercizi-fipe-angem/balneari_and_seasonal_hours",
       "pubblici-esercizi-fipe-angem/balneari_diurni_rules",
-      "pubblici-esercizi-fipe-angem/guarantee_premium_2027",
-      "pubblici-esercizi-fipe-angem/small_company_pay_reduction"
+      "pubblici-esercizi-fipe-angem/guarantee_premium_2027"
     ],
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
