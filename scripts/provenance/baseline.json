@@ -97,36 +97,6 @@
       "levels[8].fixed_allowances[IND_FUN]": "assumed",
       "seniority_increments": "assumed"
     },
-    "agreement/vetro-meccanizzato-assovetro.json": {
-      "additional_months[2023-03-01]": "assumed",
-      "employer_funds[FONCHIM].employee_min_rate[2026-01-01]": "assumed",
-      "employer_funds[FONCHIM].rate[2023-03-01]": "assumed",
-      "employer_funds[FONCHIM].rate[2027-01-01]": "assumed",
-      "levels[A].base_salary[2023-03-01]": "assumed",
-      "levels[A].base_salary[2024-01-01]": "assumed",
-      "levels[A].base_salary[2025-04-01]": "assumed",
-      "levels[A].base_salary[2026-01-01]": "assumed",
-      "levels[B].base_salary[2023-03-01]": "assumed",
-      "levels[B].base_salary[2024-01-01]": "assumed",
-      "levels[B].base_salary[2025-04-01]": "assumed",
-      "levels[B].base_salary[2026-01-01]": "assumed",
-      "levels[C].base_salary[2023-03-01]": "assumed",
-      "levels[C].base_salary[2024-01-01]": "assumed",
-      "levels[C].base_salary[2025-04-01]": "assumed",
-      "levels[C].base_salary[2026-01-01]": "assumed",
-      "levels[D].base_salary[2023-03-01]": "assumed",
-      "levels[D].base_salary[2024-01-01]": "assumed",
-      "levels[D].base_salary[2025-04-01]": "assumed",
-      "levels[D].base_salary[2026-01-01]": "assumed",
-      "levels[E].base_salary[2023-03-01]": "assumed",
-      "levels[E].base_salary[2024-01-01]": "assumed",
-      "levels[E].base_salary[2025-04-01]": "assumed",
-      "levels[E].base_salary[2026-01-01]": "assumed",
-      "levels[F].base_salary[2023-03-01]": "assumed",
-      "levels[F].base_salary[2024-01-01]": "assumed",
-      "levels[F].base_salary[2025-04-01]": "assumed",
-      "levels[F].base_salary[2026-01-01]": "assumed"
-    },
     "contribution/2027/agricoltura.json": {
       "apprentice": "assumed",
       "inps": "assumed",
@@ -417,8 +387,7 @@
       "forze-polizia-ordinamento-civile/renewal_2025_2027_pending_dpr"
     ],
     "agreement/gomma-plastica-federazione-gomma-plastica.json": [
-      "gomma-plastica-federazione-gomma-plastica/apprenticeship_period_boundaries",
-      "gomma-plastica-federazione-gomma-plastica/sickness_pay_bands"
+      "gomma-plastica-federazione-gomma-plastica/apprenticeship_period_boundaries"
     ],
     "agreement/igiene-ambientale-utilitalia.json": [
       "igiene-ambientale-utilitalia/comporto_exclusion_caps",
@@ -427,8 +396,7 @@
     ],
     "agreement/lapidei-industria.json": [
       "lapidei-industria/apprenticeship_passthrough",
-      "lapidei-industria/daily_divisor_25",
-      "lapidei-industria/sickness_pay_cap_across_episodes"
+      "lapidei-industria/daily_divisor_25"
     ],
     "agreement/legno-arredamento-federlegno.json": [
       "legno-arredamento-federlegno/renewal_2026_ipotesi"

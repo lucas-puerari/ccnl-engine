@@ -32,7 +32,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | absence, base_salary, sickness |
+| **Limits of this contract** | absence, base_salary |
 
 5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 56 verified / 30 derived / 1 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 57 verified / 29 derived / 1 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the source. | corrected | Added the comporto window of the CCNL; the pay bands across episodes stay under the engine limitation sickness_cumulation_window. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 77, 88 and 94 of the testo completo of 17 May 2008; renewals 2022 and 2025-2028 and the accordo interconfederale of 27 October 1946 checked. | corrected | Art. 94: impiegati, a fraction over 15 days counts whole; recorded as accrual_rule_by_category[impiegato].<br>Art. 77: operai, no fraction rule; declared residual accrual_fraction_silent. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[4:rest_day], bands[5:holiday_compensatory_rest].<br>Left out: travel: kind share applied by hand.<br>Sunday band left out: art. 17 counts as festivo the Sunday or the compensatory rest day, and pays the festivo with compensatory rest at 12%; a Sunday worked by a worker whose rest falls on another day is not priced at 50% without a reading of the parties.<br>hours_paid_apart set from art. 17 ('retribuzione oraria di fatto maggiorata'): night, night shift and festivo with compensatory rest only the maggiorazione; festività and rest day paid apart. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Sickness pay across episodes (artt. 72, 84, 95): quotes located in the 2008 full text by sha256 and page. | corrected | The file paid 100% for 180 days of each episode and the comporto alone; arts. 72, 84 and 95 cap the pay at 180 + 180 days over 18 months with a 5-month restart.<br>Comporto kept: [{'seniority_months_from': 0, 'window_months': 30, 'comporto_days': 426}]. |
 
 ## Salary table
 
@@ -123,12 +124,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Extract the post-2022 percentage table and model the percentage track.
 
-!!! warning "lapidei-industria/sickness_pay_cap_across_episodes · sickness · impact yes · open"
-    SICKNESS PAY ACROSS EPISODES (artt. 72, 84, 95): 100% for 180 days and 50% for 180 more of each episode, within a total of 180 + 180 days over 18 months for several episodes, the count starting again after five months of effective work; the engine counts the bands per episode, so several episodes may be overpaid.
+!!! note "lapidei-industria/sickness_pay_cap_across_episodes · sickness · impact yes · resolved"
+    SICKNESS PAY ACROSS EPISODES (artt. 72, 84, 95, text 2008 pp. 48, 53, 57): 100% for 180 days and 50% for 180 more, within 180 + 180 days over 18 months for several episodes, the count starting again after five months of work; modelled with SicknessCumulation (review of 2026-12-04).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Cap the pay bands of several episodes at 180 + 180 days in 18 months and reset them after five months of work.
+    **Remediation:** Resolved: SicknessCumulation with an 18-month pay window and a 152-day restart (review of 2026-12-04).
 
 !!! warning "lapidei-industria/accrual_fraction_silent · base_salary · impact yes · unsourced"
     Fraction of a month of the extra-month ratei: art. 77 (PDF p. 50) of the operai gives 'tanti dodicesimi [...] per quanti sono i mesi di servizio prestati' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 it descends from (art. 17) is silent too; the intermedi have a clause (art. 88, more than 15 days) but the engine has no intermedio category. For the operai, the intermedi and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.

@@ -148,7 +148,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SICKNESS PAY ACROSS EPISODES (artt. 72, 84, 95): 100% for 180 days and 50% for 180 more of each episode, within a total of 180 + 180 days over 18 months for several episodes, the count starting again after five months of effective work; the engine counts the bands per episode, so several episodes may be overpaid.",
+        "text": "SICKNESS PAY ACROSS EPISODES (artt. 72, 84, 95, text 2008 pp. 48, 53, 57): 100% for 180 days and 50% for 180 more, within 180 + 180 days over 18 months for several episodes, the count starting again after five months of work; modelled with SicknessCumulation (review of 2026-12-04).",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -156,7 +156,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Cap the pay bands of several episodes at 180 + 180 days in 18 months and reset them after five months of work."
+          "remediation": "Resolved: SicknessCumulation with an 18-month pay window and a 152-day restart (review of 2026-12-04).",
+          "status": "resolved"
         }
       },
       {
@@ -3193,7 +3194,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "9c8b00c111ada8ca9dde0e4e60d13be13df423a269e0d41bb7681b45bae972e8",
+    "source_hash": "5b844113b24e97aeb13f758a9fc72903697901ba3c80c191180b0bc263595d8e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3632,32 +3633,55 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-lapidei-industria-2022",
-            "title": "CCNL Lapidei — Industria 2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.cdltorino.it/ccnl-lapidei-industria-con-ladeguamento-ipca-in-arrivo-nuovi-minimi/"
+            "document_id": "fillea-ccnl-lapidei-industria-2008",
+            "title": "CCNL Lapidei industria, testo completo 2008 (Fillea-Cgil)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
           },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
+          "page": "48,53,57",
+          "section": "Art. 72 (operai), art. 84 (intermedi), art. 95 (impiegati)",
+          "quote": "Le aziende corrisponderanno al lavoratore assente per malattia una integrazione di quanto il lavoratore percepisce in forza di disposizioni legislative e/o di altre norme fino a raggiungere un importo pari al 100% della retribuzione globale netta di fatto che il lavoratore avrebbe percepito se avesse normalmente lavorato, a partire dal 1° giorno e fino al 180°; dal 181° e fino al 365° giorno di malattia il trattamento economico di cui sopra sarà pari al 50% della predetta retribuzione. [...] Il trattamento economico di cui sopra non potrà, comunque, superare, in caso di più eventi morbosi, 180 giorni di calendario con retribuzione globale e 180 giorni di calendario a metà retribuzione globale, in un arco di 18 mesi. [...] Ai fini di cui sopra, la cumulabilità degli eventi morbosi è esclusa nel caso di malattia intervenuta dopo un periodo di 5 mesi di effettivo lavoro, nel qual caso il trattamento economico su indicato ricomincia ex novo."
         },
+        "transformation": "Top-up to 100% of the net pay for the first 180 days and 50% from the 181st to the 360th, within 180 + 180 days over 18 months for several episodes; the count starts anew after 5 months of work (152 days). The comporto (12 months for one illness, 14 over 30 months for several) is kept as the file had it. Intermedi and impiegati have the same 180 + 180 cap.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-11-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2008-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-lapidei-industria-sickness"
         }
       },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 30,
-          "comporto_days": 426
-        }
-      ]
+      "net_basis": true,
+      "cumulation": {
+        "window_years": 3,
+        "reset_after_days": 152,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 426,
+            "single_comporto_days": 365,
+            "window_months": 30,
+            "pay_window_months": 18,
+            "steps": [
+              {
+                "day_from": 181,
+                "day_until": 361,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ]
+      }
     },
     "sunday_holidays": {
       "holidays": [
@@ -3936,6 +3960,28 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-lapidei-industria-sickness",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sickness pay across episodes (artt. 72, 84, 95): quotes located in the 2008 full text by sha256 and page.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "The file paid 100% for 180 days of each episode and the comporto alone; arts. 72, 84 and 95 cap the pay at 180 + 180 days over 18 months with a 5-month restart.",
+          "Comporto kept: [{'seniority_months_from': 0, 'window_months': 30, 'comporto_days': 426}]."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules"
         ]
       }
     ]

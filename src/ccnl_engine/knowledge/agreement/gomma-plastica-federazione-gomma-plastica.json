@@ -129,7 +129,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SICKNESS PAY BANDS (art. 39): 100% net for the first 3, 4 or 5 months by seniority (up to 3, up to 6, over 6 years), then 2/3 for 3, 5 or 7 months while INPS pays, 50% otherwise within the comporto; the file pays 100% for 180 days of an episode.",
+        "text": "SICKNESS PAY BANDS (art. 39 cc. 8-10, stesura 2020 CNEL 138012 pp. 65-67): operai topped up to the net pay for 3/4/5 months then half after INPS stops; impiegati and quadri full pay for 3/4/5 months, two thirds for 3/5/7 months, then half; comporto 6/9/12 months over 36 months; restart after 4 months without sickness. Modelled with SicknessCumulation (review of 2026-12-04).",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -137,7 +137,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the 100%, 2/3 and 50% bands of art. 39 by seniority."
+          "remediation": "Resolved: art. 39 bands by seniority and category (review of 2026-12-04).",
+          "status": "resolved"
         }
       }
     ]
@@ -279,6 +280,28 @@
         "independence": "same_process",
         "checked": [
           "parameters.accrual_rule"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-gomma-plastica-sickness",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sickness pay and comporto of art. 39: quotes located in the signed stesura 2020 (CNEL 138012) by sha256 and page, read on the page images by a pi job.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The file paid 100% for 180 days of an episode; art. 39 sets bands by seniority and category over a 36-month window with a 4-month restart."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category"
         ]
       }
     ]
@@ -3094,7 +3117,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "b97e2c753c315c88a3e953fadcf3f9d6f087844aed56b92c272ea5327268e1e8",
+    "source_hash": "d386974f93ae6bceadad2f0549a55595dcfb04eae3313a319942ee80c44283ea",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3375,42 +3398,76 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-gomma-plastica-industria",
-            "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/gomma-plastica/"
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
+          "page": "65-67",
+          "section": "Art. 39 cc. 8-10 e chiarimento a verbale n. 2 (Gruppo 3, operai)",
+          "quote": "anticipazione, alle normali scadenze dei periodi di paga, delle indennità a carico dei competenti istituti [...] corresponsione di un’integrazione della predetta indennità sino a raggiungere complessivamente l’importo netto dell’intera retribuzione [...] nei primi 3, 4 o 5 mesi, rispettivamente nella ipotesi di cui ai punti a), b) e c) del comma 8 [...] qualora la corresponsione delle indennità a carico degli istituti di cui sopra venisse a cessare esclusivamente per il superamento dei limiti temporali previsti dalle rispettive regolamentazioni, corresponsione della metà della retribuzione di cui sopra [...] Il trattamento economico di cui al precedente comma ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 4 mesi senza alcuna assenza per malattia. [...] I periodi di conservazione del posto di cui al 8° comma, nel caso di più assenze, si intendono riferiti ad un arco temporale di 36 mesi."
         },
+        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2021-04-12",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-gomma-plastica-sickness"
         }
       },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 36,
-          "comporto_days": 183
-        },
-        {
-          "seniority_months_from": 36,
-          "window_months": 36,
-          "comporto_days": 274
-        },
-        {
-          "seniority_months_from": 72,
-          "window_months": 36,
-          "comporto_days": 365
-        }
-      ]
+      "net_basis": true,
+      "cumulation": {
+        "window_years": 3,
+        "reset_after_days": 122,
+        "reduced_integration_rate": "0.5",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 91,
+            "comporto_days": 183,
+            "steps": [
+              {
+                "day_from": 92,
+                "day_until": 181,
+                "integration_rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "full_pay_days": 122,
+            "comporto_days": 274,
+            "steps": [
+              {
+                "day_from": 123,
+                "day_until": 181,
+                "integration_rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "full_pay_days": 152,
+            "comporto_days": 365,
+            "steps": [
+              {
+                "day_from": 153,
+                "day_until": 181,
+                "integration_rate": "0"
+              }
+            ]
+          }
+        ]
+      }
     },
     "sunday_holidays": {
       "holidays": [
@@ -3475,6 +3532,156 @@
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "66",
+            "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
+            "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
+          },
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2021-04-12",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-gomma-plastica-sickness"
+          }
+        },
+        "net_basis": false,
+        "cumulation": {
+          "window_years": 3,
+          "reset_after_days": 122,
+          "reduced_integration_rate": "0.5",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 91,
+              "comporto_days": 183,
+              "steps": [
+                {
+                  "day_from": 92,
+                  "day_until": 183,
+                  "integration_rate": "0.6667"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 36,
+              "full_pay_days": 122,
+              "comporto_days": 274,
+              "steps": [
+                {
+                  "day_from": 123,
+                  "day_until": 275,
+                  "integration_rate": "0.6667"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 72,
+              "full_pay_days": 152,
+              "comporto_days": 365,
+              "steps": [
+                {
+                  "day_from": 153,
+                  "day_until": 366,
+                  "integration_rate": "0.6667"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "66",
+            "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
+            "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
+          },
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2021-04-12",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-gomma-plastica-sickness"
+          }
+        },
+        "net_basis": false,
+        "cumulation": {
+          "window_years": 3,
+          "reset_after_days": 122,
+          "reduced_integration_rate": "0.5",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 91,
+              "comporto_days": 183,
+              "steps": [
+                {
+                  "day_from": 92,
+                  "day_until": 183,
+                  "integration_rate": "0.6667"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 36,
+              "full_pay_days": 122,
+              "comporto_days": 274,
+              "steps": [
+                {
+                  "day_from": 123,
+                  "day_until": 275,
+                  "integration_rate": "0.6667"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 72,
+              "full_pay_days": 152,
+              "comporto_days": 365,
+              "steps": [
+                {
+                  "day_from": 153,
+                  "day_until": 366,
+                  "integration_rate": "0.6667"
+                }
+              ]
+            }
+          ]
+        }
       }
     }
   }

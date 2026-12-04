@@ -17,22 +17,6 @@
           "gomma-plastica-federazione-gomma-plastica/apprenticeship_period_boundaries"
         ]
       }
-    },
-    {
-      "id": "sickness_pay_bands",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SICKNESS PAY BANDS (art. 39): 100% net for the first 3, 4 or 5 months by seniority (up to 3, up to 6, over 6 years), then 2/3 for 3, 5 or 7 months while INPS pays, 50% otherwise within the comporto; the file pays 100% for 180 days of an episode.",
-      "calculation": "ccnl/gomma-plastica-federazione-gomma-plastica:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the 100%, 2/3 and 50% bands of art. 39 by seniority.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "gomma-plastica-federazione-gomma-plastica/sickness_pay_bands"
-        ]
-      }
     }
   ]
 }
