@@ -99,7 +99,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/agenzie-viaggio-fiavet",
       "ruleset_version": "2026.2",
-      "source_hash": "b10e1a2118a349f5a9dc4c68ec1e01af751577ba0cb8a765030e33896280fc46",
+      "source_hash": "ada742aac13920b175646f5ce685404ebd1bdd243f3e5e44616a92274af3a900",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-viaggio-fiavet.json.gz"
@@ -507,7 +507,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/comunicazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "ffcc93ca57af7bd56ba046fb248022d0e49c44f9e490a8bf80a7dd26d8e7fee4",
+      "source_hash": "41979a4517d08980d4c11768c7e1cc02e5100ffc8b83b7f8bd613935256374e1",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/comunicazione-artigianato-confartigianato.json.gz"

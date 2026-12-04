@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 37 verified / 14 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 42 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -75,6 +75,7 @@ riportate di seguito sulla retribuzione tabellare relativa al livello salariale 
 termine del periodo di apprendistato al lordo delle ritenute previdenziali. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 59 (PDF p. 51) and 64 (p. 54) of the signed CCNL, OCR; the renewal of 2024 checked. | corrected | Art. 59 d): operai, holidays on a Sunday or the compensatory rest day paid 1/6 of the weekly hours; art. 64: impiegati, a 26th, 4 November included. Recorded as work_rules.sunday_holidays with by_category[operaio]. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:night_holiday], bands[4:sunday], bands[5:holiday_compensatory_rest], bands[6:day_shift], bands[7:night_shift].<br>hours_paid_apart: festività, night festività and rest day paid apart (art. 64), festivo with compensatory rest only the 10%.<br>Travel: 10.00 a day beyond 50 km and outside the municipality (art. 53), abroad not distinguished by the text; 10-day monthly cap declared as a limitation. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Minimi of the imprese artigiane from December 2024 against the signed tables of the renewal of 18 November 2024, read on the page image. | corrected | 32 minimi cited on the signed table (p. 2).<br>Corrected: 1A 2024-12-01: 2363.59 -> 2415.24; 1A 2025-07-01: 2426.83 -> 2478.48; 1A 2026-03-01: 2490.07 -> 2541.72; 1A 2026-11-01: 2546.29 -> 2597.94; 1B 2024-12-01: 2105.23 -> 2105.03 |
 
 ## Salary table
 
@@ -82,7 +83,7 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `1A` | Level 1A — senior manager / department head (+ function allowance EUR 51.65) | € 2,546.29 | 2026-11-01 |
+| `1A` | Level 1A — senior manager / department head (+ function allowance EUR 51.65) | € 2,597.94 | 2026-11-01 |
 | `1B` | Level 1B — intermediate manager / executive employee | € 2,264.27 | 2026-11-01 |
 | `2` | Level 2 — technician / senior white-collar employee | € 2,124.16 | 2026-11-01 |
 | `3` | Level 3 — highly specialised worker / white-collar employee | € 1,992.23 | 2026-11-01 |
