@@ -2,38 +2,40 @@
   "schema_version": "0.6",
   "meta": {
     "ccnl_id": "grafica-editoria-aieg",
-    "name": "CCNL Grafica e Editoria Industria (AIEG-Acigraf)",
+    "name": "CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)",
     "cnel_code": "G011",
     "sector": "grafica-editoria",
     "family": {
       "id": "carta-grafica",
-      "reason": "Graphics and publishing industry.",
+      "reason": "Graphics and publishing industry (Assografici, AIE, ANES).",
       "related": []
     },
     "tax_sector": "industria",
     "signatories": [
-      "AIEG",
-      "Acigraf",
+      "Assografici",
+      "AIE",
+      "ANES",
       "SLC-CGIL",
       "Fistel-CISL",
-      "Uilcom-UIL"
+      "Uilcom-UIL",
+      "UGL"
     ],
     "sources": [
       {
-        "document_id": "lexplain-it-tabelle-retributive-grafici-editoriali-industria-2024-2026",
-        "title": "https://www.lexplain.it/tabelle-retributive-grafici-editoriali-industria-2024-2026/",
-        "kind": "tabella_retributiva",
-        "url": "https://www.lexplain.it/tabelle-retributive-grafici-editoriali-industria-2024-2026/",
+        "document_id": "cnel-g011-196244",
+        "title": "Ipotesi di accordo CCNL grafici editori 2024-2026 (CNEL G011, accordo 196244)",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196244",
         "pages": [],
-        "published_on": "2024-12-20"
+        "published_on": "2024-01-01"
       },
       {
-        "document_id": "kitech-it-retribuzione-stipendio-ccnl-aspx-codicecateg-156",
-        "title": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=156",
-        "kind": "tabella_retributiva",
-        "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=156",
+        "document_id": "fistel-grafici-2024-2026",
+        "title": "CCNL grafici editoriali 2024-2026, testo (Fistel CISL Veneto)",
+        "kind": "associazione",
+        "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
         "pages": [],
-        "published_on": "2026-07-01"
+        "published_on": "2024-01-01"
       }
     ],
     "extraction": {
@@ -231,6 +233,35 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-grafica-editoria-assografici",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Identity of the CCNL, overtime and leave against the signed 2024-2026 text and the CNEL deposit G011/196244; minima checked by a pi job (60 of 60 conglobated totals equal).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196244",
+            "sha256": "7ee1772dca26b386cc355ff73774a6d3ff4486fd86b63a0bac27b70e4021c35d"
+          }
+        ],
+        "findings": [
+          "No CCNL signed by AIEG or Acigraf is on the CNEL archive; the values are those of the Assografici, AIE, ANES CCNL (G011): name and signatories corrected, the ccnl_id kept.",
+          "Night holiday overtime 60% (was 80%).",
+          "Leave 27 days on six days, 22.5 on five (was 20)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.leave_rules"
         ]
       }
     ]
@@ -3145,7 +3176,7 @@
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
     "verification_status": "unverified",
-    "source_hash": "13e2123162163a3ac9fffbab511017d3e1b3a7ddbf783edccbfb9543337f3849",
+    "source_hash": "e1b2dbddbe20e2c07ed08bd3d01a49baf8f3be44fbd8f10ab1c9da2ddb39d0c7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3269,7 +3300,7 @@
             "periods": [
               {
                 "valid_from": "2022-05-01",
-                "value": 0.8,
+                "value": "0.60",
                 "provenance": null,
                 "valid_until": null
               }
@@ -3279,21 +3310,29 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-grafica-editoria-industria-2022",
-                "title": "CCNL Grafica ed Editoria — Industria (AIEG) 2022",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lexplain.it/tabelle-retributive-grafici-editoriali-industria-2024-2026/"
+                "document_id": "fistel-grafici-2024-2026",
+                "title": "CCNL grafici editoriali 2024-2026 (Assografici, AIE, ANES con SLC-CGIL, Fistel-CISL, Uilcom-UIL), testo Fistel",
+                "kind": "associazione",
+                "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
               },
-              "section": "Art. straordinario — stampa periodica notturno festivo 80%"
+              "page": "102,114-115",
+              "section": "Parte II art. 2 (operai); Parte III art. 2 (impiegati)",
+              "quote": "– lavoro straordinario feriale: 35%; – lavoro notturno: 60%; – lavoro festivo: 60%. [...] Le suddette percentuali non sono cumulabili, intendendosi che la maggiore assorbe la minore."
             },
+            "transformation": "Night holiday overtime 60%: the rates do not add up, the higher absorbs the lower (the file had 80%, the rate of the rotocalco special section, Parte VI).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-05-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-grafica-editoria-assografici"
             }
           }
         }
@@ -3511,31 +3550,95 @@
       }
     },
     "leave_rules": {
-      "default_annual_days": "20",
-      "entitlement_tiers": [
-        {
-          "service_months_min": 0,
-          "annual_days": "20"
-        }
-      ],
+      "default_annual_days": "27",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-grafica-editoria-industria-2022",
-            "title": "CCNL Grafica ed Editoria — Industria (AIEG) 2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-grafici-editoriali-industria-2024-2026/"
+            "document_id": "fistel-grafici-2024-2026",
+            "title": "CCNL grafici editoriali 2024-2026 (Assografici, AIE, ANES con SLC-CGIL, Fistel-CISL, Uilcom-UIL), testo Fistel",
+            "kind": "associazione",
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
           },
-          "section": "Art. ferie — 20 giorni lavorativi (4 settimane)"
+          "page": "105,116",
+          "section": "Parte II art. 6; Parte III art. 6",
+          "quote": "Gli operai e gli apprendisti ultrasedicenni, hanno diritto ogni anno ad un periodo di ferie, con decorrenza della normale retribuzione commisurata all’orario contrattuale, nella misura di 27 giorni lavorativi. Pertanto, in caso di distribuzione dell’orario settimanale su 5 giorni, i giorni di ferie frazionati sono calcolati per 1,2 ciascuno [...] grafici ed editoriali: – 27 giorni lavorativi"
         },
+        "transformation": "27 working days a year for operai and impiegati grafici ed editoriali (the file had 20).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-05-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-grafica-editoria-assografici"
         }
-      }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "27",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fistel-grafici-2024-2026",
+                "title": "CCNL grafici editoriali 2024-2026 (Assografici, AIE, ANES con SLC-CGIL, Fistel-CISL, Uilcom-UIL), testo Fistel",
+                "kind": "associazione",
+                "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+              },
+              "page": "105,116",
+              "section": "Parte II art. 6; Parte III art. 6",
+              "quote": "Gli operai e gli apprendisti ultrasedicenni, hanno diritto ogni anno ad un periodo di ferie, con decorrenza della normale retribuzione commisurata all’orario contrattuale, nella misura di 27 giorni lavorativi. Pertanto, in caso di distribuzione dell’orario settimanale su 5 giorni, i giorni di ferie frazionati sono calcolati per 1,2 ciascuno [...] grafici ed editoriali: – 27 giorni lavorativi"
+            },
+            "transformation": "27 working days on a six-day week.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-grafica-editoria-assografici"
+            }
+          }
+        },
+        {
+          "days": 5,
+          "annual_days": "22.5",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fistel-grafici-2024-2026",
+                "title": "CCNL grafici editoriali 2024-2026 (Assografici, AIE, ANES con SLC-CGIL, Fistel-CISL, Uilcom-UIL), testo Fistel",
+                "kind": "associazione",
+                "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+              },
+              "page": "105,116",
+              "section": "Parte II art. 6; Parte III art. 6",
+              "quote": "Gli operai e gli apprendisti ultrasedicenni, hanno diritto ogni anno ad un periodo di ferie, con decorrenza della normale retribuzione commisurata all’orario contrattuale, nella misura di 27 giorni lavorativi. Pertanto, in caso di distribuzione dell’orario settimanale su 5 giorni, i giorni di ferie frazionati sono calcolati per 1,2 ciascuno [...] grafici ed editoriali: – 27 giorni lavorativi"
+            },
+            "transformation": "On a five-day week each day off counts 1.2: 27 / 1.2 = 22.5 days.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-grafica-editoria-assografici"
+            }
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
