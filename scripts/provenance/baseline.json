@@ -394,7 +394,8 @@
     "agreement/comunicazione-artigianato-confartigianato.json": [
       "comunicazione-artigianato-confartigianato/function_allowance_half_absorption",
       "comunicazione-artigianato-confartigianato/level_category_not_declared",
-      "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables"
+      "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables",
+      "comunicazione-artigianato-confartigianato/travel_monthly_day_cap"
     ],
     "agreement/cooperative-consorzi-agricoli.json": [
       "cooperative-consorzi-agricoli/apprenticeship_passthrough",

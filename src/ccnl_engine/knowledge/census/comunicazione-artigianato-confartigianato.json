@@ -49,6 +49,22 @@
           "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables"
         ]
       }
+    },
+    {
+      "id": "travel_monthly_day_cap",
+      "institute": "travel_allowance",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "TRAVEL CAP (Art. 53, PDF p. 47): the 10.00 a day is due 'per un massimo di 10 giornate lavorative al mese'. The engine prices each trasferta day on its own and does not stop at the tenth day of the month.",
+      "calculation": "ccnl/comunicazione-artigianato-confartigianato:coverage.notes",
+      "state": "absent",
+      "remediation": "Stop the daily amount after the tenth trasferta day of the month.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "comunicazione-artigianato-confartigianato/travel_monthly_day_cap"
+        ]
+      }
     }
   ]
 }
