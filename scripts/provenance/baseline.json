@@ -418,8 +418,7 @@
     ],
     "agreement/lapidei-industria.json": [
       "lapidei-industria/apprenticeship_passthrough",
-      "lapidei-industria/daily_divisor_25",
-      "lapidei-industria/sickness_pay_cap_across_episodes"
+      "lapidei-industria/daily_divisor_25"
     ],
     "agreement/legno-arredamento-federlegno.json": [
       "legno-arredamento-federlegno/renewal_2026_ipotesi"

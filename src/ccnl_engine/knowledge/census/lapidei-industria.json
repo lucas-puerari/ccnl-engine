@@ -64,22 +64,6 @@
           "agreement/lapidei-industria.json#additional_months[2022-12-31]"
         ]
       }
-    },
-    {
-      "id": "sickness_pay_cap_across_episodes",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SICKNESS PAY ACROSS EPISODES (artt. 72, 84, 95): 100% for 180 days and 50% for 180 more of each episode, within a total of 180 + 180 days over 18 months for several episodes, the count starting again after five months of effective work; the engine counts the bands per episode, so several episodes may be overpaid.",
-      "calculation": "ccnl/lapidei-industria:coverage.notes",
-      "state": "absent",
-      "remediation": "Cap the pay bands of several episodes at 180 + 180 days in 18 months and reset them after five months of work.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "lapidei-industria/sickness_pay_cap_across_episodes"
-        ]
-      }
     }
   ]
 }
