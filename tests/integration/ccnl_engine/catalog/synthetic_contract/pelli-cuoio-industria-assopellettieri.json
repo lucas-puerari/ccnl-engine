@@ -4,8 +4,8 @@
   "salary_checks": [
     {
       "level_code": "1",
-      "as_of": "2025-12-01",
-      "expected_monthly": "1379.86"
+      "as_of": "2023-12-01",
+      "expected_monthly": "1311.66"
     },
     {
       "level_code": "2",

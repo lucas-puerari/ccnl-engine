@@ -40,28 +40,6 @@
     "agreement/legno-arredamento-federlegno.json": {
       "additional_months[2023-07-01]": "assumed"
     },
-    "agreement/materiali-costruzione-lapidei-confapi.json": {
-      "contractual_fund_contribution[1][2026-01-01]": "assumed",
-      "contractual_fund_contribution[2][2026-01-01]": "assumed",
-      "contractual_fund_contribution[3][2026-01-01]": "assumed",
-      "contractual_fund_contribution[4][2026-01-01]": "assumed",
-      "contractual_fund_contribution[5][2026-01-01]": "assumed",
-      "contractual_fund_contribution[6][2026-01-01]": "assumed",
-      "contractual_fund_contribution[7][2026-01-01]": "assumed",
-      "contractual_fund_contribution[8][2026-01-01]": "assumed",
-      "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
-      "employer_funds[FONDAPI].rate[2026-01-01]": "assumed",
-      "levels[1].fixed_allowances[EDR]": "assumed",
-      "levels[2].fixed_allowances[EDR]": "assumed",
-      "levels[3].fixed_allowances[EDR]": "assumed",
-      "levels[4].fixed_allowances[EDR]": "assumed",
-      "levels[5].fixed_allowances[EDR]": "assumed",
-      "levels[6].fixed_allowances[EDR]": "assumed",
-      "levels[7].fixed_allowances[EDR]": "assumed",
-      "levels[8].fixed_allowances[EDR]": "assumed",
-      "levels[8].fixed_allowances[SUPERMIN_COLL]": "assumed",
-      "seniority_increments": "assumed"
-    },
     "agreement/noleggio-autobus-conducente-anav.json": {
       "levels[Q1].fixed_allowances[INDENNITA_FUNZIONE]": "assumed",
       "levels[Q2].fixed_allowances[INDENNITA_FUNZIONE]": "assumed"
@@ -391,7 +369,8 @@
     "agreement/comunicazione-artigianato-confartigianato.json": [
       "comunicazione-artigianato-confartigianato/function_allowance_half_absorption",
       "comunicazione-artigianato-confartigianato/level_category_not_declared",
-      "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables"
+      "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables",
+      "comunicazione-artigianato-confartigianato/travel_monthly_day_cap"
     ],
     "agreement/cooperative-consorzi-agricoli.json": [
       "cooperative-consorzi-agricoli/apprenticeship_passthrough",
@@ -455,6 +434,7 @@
     ],
     "agreement/esercizi-cinematografici-anec.json": [
       "esercizi-cinematografici-anec/fpls_rates_approximated",
+      "esercizi-cinematografici-anec/ordinary_hours_over_eight",
       "esercizi-cinematografici-anec/other_holiday_during_absence",
       "esercizi-cinematografici-anec/sickness_hospital_exclusions",
       "esercizi-cinematografici-anec/sickness_net_basis"
@@ -561,7 +541,6 @@
       "radiotelevisive-televisivo/inps_rates_reused_unverified"
     ],
     "agreement/rsa-aiop.json": [
-      "rsa-aiop/apprenticeship_under_classification",
       "rsa-aiop/seniority_premium_2023"
     ],
     "agreement/sanita-privata-aiop-aris.json": [
