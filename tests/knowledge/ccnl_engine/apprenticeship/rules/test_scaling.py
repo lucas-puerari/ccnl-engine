@@ -103,17 +103,17 @@ def test_energia_petrolio_scales_the_crea_and_pays_the_edr_in_full() -> None:
     Steps (level 4-2, March 2026, bundled salary table):
 
     1. Percentage, first 12 months: 90%.
-    2. Minimo from 1 January 2026: 2606.61 x 0.90 = 2345.949, rounded
-       2345.95.
+    2. Minimo from 1 January 2026: 2596.61 x 0.90 = 2336.949, rounded
+       2336.95.
     3. C.R.E.A. step 2 of group 4: 106.79 x 0.90 = 96.111, rounded 96.11.
-    4. EDR IPCA from 1 January 2026: 41.00, not reduced.
-    5. Gross: 2345.95 + 96.11 + 41.00 = 2483.06.
+    4. EDR IPCA from 1 January 2026: 51.00, not reduced.
+    5. Gross: 2336.95 + 96.11 + 51.00 = 2484.06.
     """
     result = _apprentice_run("energia-petrolio-confindustria", "4-2")
 
-    assert _base_salary(result) == _D("2345.95")
-    assert _allowances(result) == {"EDR_IPCA": _D("41.00"), "CREA": _D("96.11")}
-    assert result.period_gross == _D("2483.06")
+    assert _base_salary(result) == _D("2336.95")
+    assert _allowances(result) == {"EDR_IPCA": _D("51.00"), "CREA": _D("96.11")}
+    assert result.period_gross == _D("2484.06")
     decision = _scaling(result)
     assert decision.inputs["unscaled"] == "EDR_IPCA"
 
