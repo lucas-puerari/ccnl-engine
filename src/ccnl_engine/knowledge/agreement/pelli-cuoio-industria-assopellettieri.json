@@ -20,12 +20,12 @@
     ],
     "sources": [
       {
-        "document_id": "cdcpcnelblg01sa-blob-core-windows-net-archivio-2023--20098-pdf",
-        "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-        "kind": "altro",
-        "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+        "document_id": "cnel-d111-20201",
+        "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+        "kind": "cnel",
+        "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
         "pages": [],
-        "published_on": "2023-05-26"
+        "published_on": "2023-12-22"
       }
     ],
     "extraction": {
@@ -88,7 +88,37 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (Art. 55 Regolamentazione dell'apprendistato professionalizzante, p. 44, CNEL archive https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf, sha256 4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8): 'L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': seniority_increments.apprentice_level_amount."
+        "text": "APPRENTICE SENIORITY (Art. 72 E, PDF p. 106, CNEL archive https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954, scanned page): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità aziendale, anche ai fini degli aumenti periodici di anzianità: tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': seniority_increments.apprentice_level_amount."
+      },
+      {
+        "kind": "simplification",
+        "text": "LEAVE BY CATEGORY (Art. 78 c. 1, PDF p. 120; Art. 94 c. 1, PDF p. 130): the operai have four weeks a year; the impiegati and quadri four weeks up to eight years of service and five weeks beyond. The engine gives the fifth week to every worker after 96 months.",
+        "capability": "leave",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "leave_fifth_week_impiegati_only",
+          "applies_when": {
+            "trigger": "run",
+            "worker_categories": [
+              "operaio"
+            ],
+            "seniority_months_from": 96
+          },
+          "remediation": "Give the fifth week to impiegati and quadri only (entitlement tiers by category)."
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "OMBRELLI (Art. 101, PDF p. 137): the ombrelli and ombrelloni sector has its own minimi (level 6 2,206.82 from 1 December 2023 against 2,260.15 of the pelletteria). The ruleset holds the pelletteria table only and overstates the ombrelli minimi.",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "ombrelli_minimi",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Add the ombrelli table as a sub-sector (base_salary_by_subsector) and the EmployerProfile.subsector value."
+        }
       }
     ]
   },
@@ -197,22 +227,30 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "20098-pdf",
-            "title": "20098-pdf",
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
             "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Scatti di anzianità"
+          "page": "83",
+          "section": "Art. 48 — Aumenti periodici di anzianità, comma 1 e tabella; commi 2–3",
+          "quote": "I lavoratori per l’anzianità maturata presso una stessa azienda a partire dall’1.7.1979 avranno diritto, indipendentemente da qualsiasi aumento di merito a maturare 4 aumenti biennali periodici di anzianità fissati nelle misure seguenti:\nLIVELLI | Importi\n6° livello | 11,88\n5° livello | 9,68\n4° livello S | 8,91\n4° livello | 8,39\n3° livello | 7,95\n2° livello | 7,41\n1° livello | 6,71\nDal 1° gennaio 2024 il 1° livello di inquadramento è abrogato.\nGli aumenti periodici decorreranno dal primo giorno del mese successivo a quello in cui si compie il biennio di anzianità."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       },
       "apprentice_level_amount": true
     },
@@ -297,99 +335,90 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "1           1.277,56 €          1.311,66 €           1.345,76 €                1.379,86 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 1",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n1 | 1.277,56 € | 1.311,66 € |  | "
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
             "valid_from": "2023-12-01",
-            "valid_until": "2024-12-01",
+            "valid_until": null,
             "value": "1311.66",
             "provenance": {
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "1           1.277,56 €          1.311,66 €           1.345,76 €                1.379,86 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 1",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n1 | 1.277,56 € | 1.311,66 € |  | "
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2023-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
-            }
-          },
-          {
-            "valid_from": "2024-12-01",
-            "valid_until": "2025-12-01",
-            "value": "1345.76",
-            "provenance": {
-              "status": "assumed",
-              "location": null,
-              "note": "Not in the signed table: art. 101 of the testo definitivo of 22/12/2023 (CNEL 20201, PDF p. 137) leaves level 1 blank from 1/12/2024 and 1/12/2025; the value extends the previous one by the increment of the older table. Used only for the first period of an apprentice destined to the 3rd level (limitation level_1_apprentice_reference)."
-            }
-          },
-          {
-            "valid_from": "2025-12-01",
-            "valid_until": null,
-            "value": "1379.86",
-            "provenance": {
-              "status": "assumed",
-              "location": null,
-              "note": "Not in the signed table: art. 101 of the testo definitivo of 22/12/2023 (CNEL 20201, PDF p. 137) leaves level 1 blank from 1/12/2024 and 1/12/2025; the value extends the previous one by the increment of the older table. Used only for the first period of an apprentice destined to the 3rd level (limitation level_1_apprentice_reference)."
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           }
         ]
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "20098-pdf",
-            "title": "20098-pdf",
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
             "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Livelli contrattuali"
+          "page": "83",
+          "section": "Art. 48 — Aumenti periodici di anzianità, comma 2; Art. 102 — Inquadramento unico",
+          "quote": "Dal 1° gennaio 2024 il 1° livello di inquadramento è abrogato."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
-      }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
+      },
+      "valid_until": "2024-01-01"
     },
     {
       "code": "2",
@@ -405,26 +434,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "2           1.643,87 €          1.700,58 €           1.757,29 €                1.814,00 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 2",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n2 | 1.643,87 € | 1.700,58 € | 1.757,29 € | 1.814,00 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -435,26 +465,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "2           1.643,87 €          1.700,58 €           1.757,29 €                1.814,00 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 2",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n2 | 1.643,87 € | 1.700,58 € | 1.757,29 € | 1.814,00 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2023-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -465,26 +496,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "2           1.643,87 €          1.700,58 €           1.757,29 €                1.814,00 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 2",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n2 | 1.643,87 € | 1.700,58 € | 1.757,29 € | 1.814,00 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2024-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -495,48 +527,57 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "2           1.643,87 €          1.700,58 €           1.757,29 €                1.814,00 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 2",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n2 | 1.643,87 € | 1.700,58 € | 1.757,29 € | 1.814,00 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2025-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           }
         ]
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "20098-pdf",
-            "title": "20098-pdf",
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
             "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Livelli contrattuali"
+          "page": "143",
+          "section": "Art. 102 — Inquadramento unico, declaratorie e esemplificazioni; Art. 101 — minimi",
+          "quote": "2° LIVELLO"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       }
     },
     {
@@ -553,26 +594,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "3           1.731,70 €          1.791,70 €           1.851,70 €                1.911,70 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 3",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n3 | 1.731,70 € | 1.791,70 € | 1.851,70 € | 1.911,70 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -583,26 +625,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "3           1.731,70 €          1.791,70 €           1.851,70 €                1.911,70 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 3",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n3 | 1.731,70 € | 1.791,70 € | 1.851,70 € | 1.911,70 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2023-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -613,26 +656,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "3           1.731,70 €          1.791,70 €           1.851,70 €                1.911,70 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 3",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n3 | 1.731,70 € | 1.791,70 € | 1.851,70 € | 1.911,70 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2024-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -643,48 +687,57 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "3           1.731,70 €          1.791,70 €           1.851,70 €                1.911,70 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 3",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n3 | 1.731,70 € | 1.791,70 € | 1.851,70 € | 1.911,70 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2025-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           }
         ]
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "20098-pdf",
-            "title": "20098-pdf",
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
             "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Livelli contrattuali"
+          "page": "141",
+          "section": "Art. 102 — Inquadramento unico, declaratorie e esemplificazioni; Art. 101 — minimi",
+          "quote": "3° LIVELLO"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       }
     },
     {
@@ -701,26 +754,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "4           1.810,42 €          1.873,70 €           1.936,98 €                2.000,26 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 4",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n4 | 1.810,42 € | 1.873,70 € | 1.936,98 € | 2.000,26 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -731,26 +785,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "4           1.810,42 €          1.873,70 €           1.936,98 €                2.000,26 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 4",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n4 | 1.810,42 € | 1.873,70 € | 1.936,98 € | 2.000,26 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2023-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -761,26 +816,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "4           1.810,42 €          1.873,70 €           1.936,98 €                2.000,26 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 4",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n4 | 1.810,42 € | 1.873,70 € | 1.936,98 € | 2.000,26 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2024-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -791,48 +847,57 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "4           1.810,42 €          1.873,70 €           1.936,98 €                2.000,26 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 4",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n4 | 1.810,42 € | 1.873,70 € | 1.936,98 € | 2.000,26 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2025-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           }
         ]
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "20098-pdf",
-            "title": "20098-pdf",
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
             "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Livelli contrattuali"
+          "page": "140",
+          "section": "Art. 102 — Inquadramento unico, declaratorie e esemplificazioni; Art. 101 — minimi",
+          "quote": "4° LIVELLO"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       }
     },
     {
@@ -849,26 +914,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "4s          1.852,54 €          1.917,47 €           1.982,40 €                2.047,33 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 4S",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n4S | 1.852,54 € | 1.917,47 € | 1.982,40 € | 2.047,33 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -879,26 +945,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "4s          1.852,54 €          1.917,47 €           1.982,40 €                2.047,33 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 4S",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n4S | 1.852,54 € | 1.917,47 € | 1.982,40 € | 2.047,33 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2023-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -909,26 +976,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "4s          1.852,54 €          1.917,47 €           1.982,40 €                2.047,33 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 4S",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n4S | 1.852,54 € | 1.917,47 € | 1.982,40 € | 2.047,33 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2024-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -939,48 +1007,57 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "4s          1.852,54 €          1.917,47 €           1.982,40 €                2.047,33 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 4S",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n4S | 1.852,54 € | 1.917,47 € | 1.982,40 € | 2.047,33 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2025-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           }
         ]
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "20098-pdf",
-            "title": "20098-pdf",
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
             "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Livelli contrattuali"
+          "page": "140",
+          "section": "Art. 102 — Inquadramento unico, declaratorie e esemplificazioni; Art. 101 — minimi",
+          "quote": "4° LIVELLO SUPER"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       }
     },
     {
@@ -997,26 +1074,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "5           1.977,01 €          2.046,42 €           2.115,83 €                2.185,24 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 5",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n5 | 1.977,01 € | 2.046,42 € | 2.115,83 € | 2.185,24 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -1027,26 +1105,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "5           1.977,01 €          2.046,42 €           2.115,83 €                2.185,24 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 5",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n5 | 1.977,01 € | 2.046,42 € | 2.115,83 € | 2.185,24 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2023-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -1057,26 +1136,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "5           1.977,01 €          2.046,42 €           2.115,83 €                2.185,24 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 5",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n5 | 1.977,01 € | 2.046,42 € | 2.115,83 € | 2.185,24 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2024-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -1087,48 +1167,57 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "5           1.977,01 €          2.046,42 €           2.115,83 €                2.185,24 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 5",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n5 | 1.977,01 € | 2.046,42 € | 2.115,83 € | 2.185,24 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2025-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           }
         ]
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "20098-pdf",
-            "title": "20098-pdf",
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
             "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Livelli contrattuali"
+          "page": "139",
+          "section": "Art. 102 — Inquadramento unico, declaratorie e esemplificazioni; Art. 101 — minimi",
+          "quote": "5° LIVELLO"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       }
     },
     {
@@ -1145,26 +1234,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "6           2.184,12 €          2.260,15 €           2.336,18 €                2.412,21 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 6",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n6 | 2.184,12 € | 2.260,15 € | 2.336,18 € | 2.412,21 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -1175,26 +1265,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "6           2.184,12 €          2.260,15 €           2.336,18 €                2.412,21 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 6",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n6 | 2.184,12 € | 2.260,15 € | 2.336,18 € | 2.412,21 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2023-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -1205,26 +1296,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "6           2.184,12 €          2.260,15 €           2.336,18 €                2.412,21 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 6",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n6 | 2.184,12 € | 2.260,15 € | 2.336,18 € | 2.412,21 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2024-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           },
           {
@@ -1235,48 +1327,57 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "pelli-cuoio-industria-assopellettieri-tables-4e303eba",
-                  "title": "pelli-cuoio-industria-assopellettieri: tabelle retributive (20098.pdf)",
-                  "kind": "associazione",
-                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
-                  "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+                  "document_id": "cnel-d111-20201",
+                  "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                  "kind": "cnel",
+                  "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                  "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
                 },
-                "page": "25",
-                "section": "Articolo 32 - Minimi contrattuali - Retribuzione tabellare; PELLETTERIA, Minimi",
-                "quote": "6           2.184,12 €          2.260,15 €           2.336,18 €                2.412,21 €"
+                "page": "137",
+                "section": "Art. 101 — Minimi contrattuali di paga o stipendio; PELLETTERIA, tabella minimi; riga livello 6",
+                "quote": "PELLETTERIA\nLivello | Minimi fino al 30/11/2023 | Minimi dal 1/12/2023 | Minimi dal 1/12/2024 | Minimi dal 1/12/2025\n6 | 2.184,12 € | 2.260,15 € | 2.336,18 € | 2.412,21 €"
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
-                "effective_from": "2025-12-01",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-pelli-cuoio-industria-assopellettieri-tables"
-              }
+                "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+              },
+              "transformation": "Read from the signed text."
             }
           }
         ]
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "20098-pdf",
-            "title": "20098-pdf",
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
             "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Livelli contrattuali"
+          "page": "139",
+          "section": "Art. 102 — Inquadramento unico, declaratorie e esemplificazioni; Art. 101 — minimi",
+          "quote": "6° LIVELLO"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       }
     }
   ],
@@ -1421,15 +1522,15 @@
     "version": "2026.2",
     "effective_from": "2023-04-01",
     "effective_until": null,
-    "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+    "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "50c691152169024f9af041d666731b51828b9611405d7d34084e1e6fbdcaaba9",
+    "source_hash": "c5027eedc2256b786e95dadf83e388003752370df3cb459a9ec411a99319a384",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1439,7 +1540,7 @@
             "periods": [
               {
                 "valid_from": "2023-04-01",
-                "value": 0.25,
+                "value": "0.27",
                 "provenance": null,
                 "valid_until": null
               }
@@ -1449,21 +1550,29 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-pelli-cuoio-industria-2023",
-                "title": "CCNL Pelli, Cuoio, Ombrelli — Industria (Assopellettieri) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
               },
-              "section": "Art. straordinario — maggiorazione 25%"
+              "page": "71",
+              "section": "Art. 38, Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
             },
+            "transformation": "Art. 38 on the retribuzione normale di fatto over 173: 27% day, 40% night, 50% festivo, 70% night festivo overtime.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-04-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
             }
           }
         },
@@ -1475,7 +1584,7 @@
             "periods": [
               {
                 "valid_from": "2023-04-01",
-                "value": 0.5,
+                "value": "0.40",
                 "provenance": null,
                 "valid_until": null
               }
@@ -1485,21 +1594,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-pelli-cuoio-industria-2023",
-                "title": "CCNL Pelli, Cuoio, Ombrelli — Industria (Assopellettieri) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
               },
-              "section": "Art. straordinario — notturno 50%"
+              "page": "71",
+              "section": "Art. 38, Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
             },
+            "transformation": "Art. 38 on the retribuzione normale di fatto over 173: 27% day, 40% night, 50% festivo, 70% night festivo overtime.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-04-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
             }
           }
         },
@@ -1511,7 +1628,7 @@
             "periods": [
               {
                 "valid_from": "2023-04-01",
-                "value": 0.6,
+                "value": "0.50",
                 "provenance": null,
                 "valid_until": null
               }
@@ -1521,21 +1638,29 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-pelli-cuoio-industria-2023",
-                "title": "CCNL Pelli, Cuoio, Ombrelli — Industria (Assopellettieri) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
               },
-              "section": "Art. straordinario — festivo 60%"
+              "page": "71",
+              "section": "Art. 38, Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
             },
+            "transformation": "Art. 38 on the retribuzione normale di fatto over 173: 27% day, 40% night, 50% festivo, 70% night festivo overtime.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-04-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
             }
           }
         },
@@ -1547,7 +1672,7 @@
             "periods": [
               {
                 "valid_from": "2023-04-01",
-                "value": 0.7,
+                "value": "0.70",
                 "provenance": null,
                 "valid_until": null
               }
@@ -1557,46 +1682,213 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-pelli-cuoio-industria-2023",
-                "title": "CCNL Pelli, Cuoio, Ombrelli — Industria (Assopellettieri) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
               },
-              "section": "Art. straordinario — notturno festivo 70%"
+              "page": "71",
+              "section": "Art. 38, Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
             },
+            "transformation": "Art. 38 on the retribuzione normale di fatto over 173: 27% day, 40% night, 50% festivo, 70% night festivo overtime.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-04-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          },
+          "page": "71",
+          "section": "Art. 38, Maggiorazioni",
+          "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
+        },
+        "transformation": "The overtime hour is the retribuzione normale di fatto over 173 (art. 38; art. 46), not the minimo alone.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT",
+          "description": "Lavoro notturno ordinario",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+              },
+              "page": "71",
+              "section": "Art. 38, Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
+            },
+            "transformation": "Ordinary night work 30%: the hours are in the monthly pay, only the 30% on top.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY",
+          "description": "Lavoro festivo ordinario",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+              },
+              "page": "71",
+              "section": "Art. 38, Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
+            },
+            "transformation": "Ordinary work on a festività 45%: the festività is paid in the month, the hours worked are paid apart with the 45%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY",
+          "description": "Lavoro festivo notturno ordinario",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-04-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d111-20201",
+                "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                "kind": "cnel",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+              },
+              "page": "71",
+              "section": "Art. 38, Maggiorazioni",
+              "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
+            },
+            "transformation": "Ordinary night work on a festività 55%, paid apart as the festivo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
             }
           }
         }
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
+      "daily_divisor_method": "by_month_hours",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-pelli-cuoio-industria-2023",
-            "title": "CCNL Pelli, Cuoio, Ombrelli — Industria (Assopellettieri) 2023-2026",
-            "kind": "tabella_retributiva",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "81",
+          "section": "Art. 46 — Determinazione della retribuzione oraria; detrazioni mediante coefficiente mobile, commi 1–3",
+          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per il coefficiente 173."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-04-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       }
     },
     "leave_rules": {
@@ -1612,22 +1904,30 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-pelli-cuoio-industria-2023",
-            "title": "CCNL Pelli, Cuoio, Ombrelli — Industria (Assopellettieri) 2023-2026",
-            "kind": "tabella_retributiva",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf"
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "section": "Art. ferie — 20 giorni (<8 anni), 25 giorni (>8 anni = 96 mesi)"
+          "page": "120,130",
+          "section": "Art. 78 — Ferie operai, commi 1 e 7; Art. 94 — Ferie impiegati e quadri, comma 1",
+          "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.\nIn caso di godimento frazionato ogni periodo settimanale equivarrà a 5 giorni lavorativi, ciascuno dei quali compensato in misura pari ad 8 ore giornaliere.\nNel corso di ogni anno feriale l’impiegato ha diritto ad un periodo di riposo, con decorrenza della retribuzione di fatto, pari a:\n— 4 settimane per gli aventi anzianità fino a 8 anni;\n— 5 settimane per gli aventi anzianità oltre 8 anni."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-04-01"
-        }
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2023-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+        },
+        "transformation": "Read from the signed text."
       }
     },
     "sickness_rules": {
@@ -1783,6 +2083,35 @@
         "checked": [
           "parameters.accrual_rule",
           "parameters.accrual_rule_by_category"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Every rule cited from the CNEL PDF 2023/20098, which is a CCNL of UNIPEL, UNILAVORO PMI, FILP and Confsal Fisals, moved to the signed Assopellettieri text CNEL 2023/20201; values read against the scanned pages.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "Minimi, scatti, 13 monthly pays and apprenticeship periods equal to the signed text.",
+          "Overtime 27/40/50/70% (was 25/50/60/70%) on the retribuzione normale di fatto over 173; ordinary night 30%, festivo 45%, night festivo 55% added (art. 38, p. 71, read on the page image).",
+          "Level 1 abolished from 1 January 2024 (art. 48, art. 102): the minimi of December 2024 and 2025 came from the 2023 ipotesi and are removed.",
+          "Unpaid absences deducted by the hours of the month (art. 46, coefficiente mobile), not 1/26.",
+          "Declared: fifth week of leave for impiegati and quadri only; ombrelli minimi not held."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels",
+          "parameters",
+          "work_rules",
+          "apprenticeship",
+          "meta.sources"
         ]
       }
     ]
