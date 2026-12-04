@@ -3193,13 +3193,13 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "2c0983dd74ea9116c4fe1cf8c12d3ac8ff06a745b99e8975f2b304dbf978239e",
+    "source_hash": "9c8b00c111ada8ca9dde0e4e60d13be13df423a269e0d41bb7681b45bae972e8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -3342,6 +3342,239 @@
               "extraction_timestamp": "2026-09-08T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2022-11-01"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+            "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          },
+          "page": "26",
+          "section": "Art. 17, comma 8; divisore e orario: artt. 10 e 12, pag. 21",
+          "quote": "Il lavoro straordinario, notturno e festivo è compensato con la retribuzione oraria di fatto maggiorata secondo le percentuali seguenti da calcolarsi su paga base, eventuali superminimi, contingenza, eventuale terzo elemento ed eventuale minimo di cottimo:"
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario fuori dai turni avvicendati (ore 22–6).",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 5; orario notturno: comma 3, pag. 25",
+              "quote": "5) Lavoro notturno non compreso in turni avvicendati: 50%"
+            },
+            "transformation": "Lavoro notturno ordinario fuori dai turni avvicendati (ore 22–6). Ordinary hours inside the schedule, already paid by the monthly salary: only the maggiorazione is due on top.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_1",
+          "description": "Lavoro notturno in turni avvicendati (ore 22–6).",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.18"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 4",
+              "quote": "4) Lavoro notturno in turni avvicendati: 18%"
+            },
+            "transformation": "Lavoro notturno in turni avvicendati (ore 22–6). Ordinary hours inside the schedule, already paid by the monthly salary: only the maggiorazione is due on top.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Lavoro ordinario nei giorni festivi senza riposo compensativo.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 3",
+              "quote": "3) Lavoro festivo, lavoro straordinario festivi: 50%"
+            },
+            "transformation": "Lavoro ordinario nei giorni festivi senza riposo compensativo. Hours beyond the monthly salary (the festività is paid by art. 18, the rest day is outside the schedule): paid at the hourly rate with the maggiorazione ('retribuzione oraria di fatto maggiorata').",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_4",
+          "description": "Lavoro nel giorno compensativo di riposo settimanale senza ulteriore riposo.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 3; definizione: comma 5, pag. 25",
+              "quote": "3) Lavoro festivo, lavoro straordinario festivi: 50%"
+            },
+            "transformation": "Lavoro nel giorno compensativo di riposo settimanale senza ulteriore riposo. Hours beyond the monthly salary (the festività is paid by art. 18, the rest day is outside the schedule): paid at the hourly rate with the maggiorazione ('retribuzione oraria di fatto maggiorata').",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_5",
+          "description": "Lavoro festivo, inclusa domenica, con riposo compensativo.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.12"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 7",
+              "quote": "7) Lavoro festivo con riposo compensativo: 12%."
+            },
+            "transformation": "Lavoro festivo, inclusa domenica, con riposo compensativo. Ordinary hours inside the schedule, already paid by the monthly salary: only the maggiorazione is due on top.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
             }
           }
         }
@@ -3678,6 +3911,31 @@
         "checked": [
           "parameters.accrual_rule",
           "parameters.accrual_rule_by_category"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-lapidei-industria-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[4:rest_day], bands[5:holiday_compensatory_rest].",
+          "Left out: travel: kind share applied by hand.",
+          "Sunday band left out: art. 17 counts as festivo the Sunday or the compensatory rest day, and pays the festivo with compensatory rest at 12%; a Sunday worked by a worker whose rest falls on another day is not priced at 50% without a reading of the parties.",
+          "hours_paid_apart set from art. 17 ('retribuzione oraria di fatto maggiorata'): night, night shift and festivo with compensatory rest only the maggiorazione; festività and rest day paid apart."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
