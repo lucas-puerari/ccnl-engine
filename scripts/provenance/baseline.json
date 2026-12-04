@@ -71,28 +71,6 @@
       "seniority_increments": "assumed",
       "work_rules.absence_rules": "assumed"
     },
-    "agreement/radiotelevisive-radiofonico.json": {
-      "additional_months[2026-01-01]": "assumed",
-      "levels[1].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[2].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[3].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[4].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[5].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[6].fixed_allowances[CONTINGENZA]": "assumed",
-      "seniority_increments": "assumed"
-    },
-    "agreement/radiotelevisive-televisivo.json": {
-      "levels[1].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[2].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[3].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[4].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[5].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[6].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[7].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[8].fixed_allowances[CONTINGENZA]": "assumed",
-      "levels[9].fixed_allowances[CONTINGENZA]": "assumed",
-      "seniority_increments": "assumed"
-    },
     "agreement/sistemazioni-idraulico-forestali-impiegati.json": {
       "additional_months[2026-01-01]": "assumed",
       "seniority_increments": "assumed"

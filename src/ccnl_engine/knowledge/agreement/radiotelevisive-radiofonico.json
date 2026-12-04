@@ -250,6 +250,29 @@
         "checked": [
           "coverage.notes"
         ]
+      },
+      {
+        "id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Values without a verified source, read against the signed texts by a pi job; quotes located by sha256 and page.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+            "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
+          }
+        ],
+        "findings": [
+          "8 values equal to the signed texts: additional_months[2026-01-01], levels[1].fixed_allowances[CONTINGENZA], levels[2].fixed_allowances[CONTINGENZA], levels[3].fixed_allowances[CONTINGENZA], levels[4].fixed_allowances[CONTINGENZA], levels[5].fixed_allowances[CONTINGENZA], levels[6].fixed_allowances[CONTINGENZA], seniority_increments"
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "additional_months",
+          "levels",
+          "seniority_increments"
+        ]
       }
     ]
   },
@@ -289,23 +312,30 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Cap. IX, Art. 45 — Tredicesima mensilità"
+              "page": "76",
+              "section": "Art. 45, comma 1 — Tredicesima mensilità (OCR; 13 dedotto dalla mensilità aggiuntiva)",
+              "quote": "Art. 45 - Tredicesima mensilità\n\nIn occasione della ricorrenza natalizia le Aziende dovranno corrispondere al perso-\nnale dipendente un importo pari ad una mensilità della retribuzione in atto."
             },
+            "transformation": "additional_months[2026-01-01]: 13 (dodici mensilità ordinarie più la tredicesima) read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules"
+            }
           }
         }
       ]
@@ -484,23 +514,30 @@
         }
       },
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-radiotelevisivo-2026-pdf",
-            "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+            "document_id": "doc-0197f37aaed4",
+            "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
             "kind": "associazione",
-            "url": "https://www.confindustriaradiotv.it/"
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+            "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
           },
-          "section": "Cap. IX, Art. 46 — Scatti di anzianità"
+          "page": "76",
+          "section": "Art. 46, commi Settore radiofonico e Norme comuni, comma 1 (OCR)",
+          "quote": "Settore radiofonico\n\nAi lavoratori, per l’anzianità di servizio maturata presso la stessa Azienda indipen-\ndentemente da qualsiasi aumento di merito, spetterà, per ogni biennio di anzianità\ne fino un massimo di 5 bienni, un aumento retributivo il cui valore per i vari livelli è\nfissato nelle seguenti misure:\n\n6° livello 19,63\n5° livello 18,08\n4° livello 16,01\n3° livello 15,49\n2° livello 12,91\n1° livello 12,39\n\nNorme comuni\nGli aumenti periodici matureranno dal primo giorno del periodo di paga successivo\na quello in cui si compie il biennio di anzianità."
         },
+        "transformation": "seniority_increments: {'cadence_months': 24, 'maximum_count': 5, 'amount_by_level': {'1': '12,39', '2': '12,91', '3': '15,49', '4': '16,01', '5': '18,08', '6': '19,63'}} read on the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-12T00:00:00",
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
-          "effective_from": "2026-01-01"
-        },
-        "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+          "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules"
+        }
       }
     },
     "accrual_rule": {
@@ -640,23 +677,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, tabella Settore radiofonico, livello 1; richiamo art. 43, comma/elenco n. 2 (OCR; riga verificata visivamente)",
+              "quote": "1 € 506,96"
             },
+            "transformation": "levels[1].fixed_allowances[CONTINGENZA]: 506,96 € mensili read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules"
+            }
           }
         }
       ],
@@ -783,23 +827,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, tabella Settore radiofonico, livello 2; richiamo art. 43, comma/elenco n. 2 (OCR; livello 2 verificato visivamente: OCR automatico legge >)",
+              "quote": "2 € 509,71"
             },
+            "transformation": "levels[2].fixed_allowances[CONTINGENZA]: 509,71 € mensili read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules"
+            }
           }
         }
       ],
@@ -926,23 +977,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, tabella Settore radiofonico, livello 3; richiamo art. 43, comma/elenco n. 2 (OCR; riga verificata visivamente)",
+              "quote": "3 € 513,11"
             },
+            "transformation": "levels[3].fixed_allowances[CONTINGENZA]: 513,11 € mensili read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules"
+            }
           }
         }
       ],
@@ -1069,23 +1127,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, tabella Settore radiofonico, livello 4; richiamo art. 43, comma/elenco n. 2 (OCR; riga verificata visivamente)",
+              "quote": "4 € 515,45"
             },
+            "transformation": "levels[4].fixed_allowances[CONTINGENZA]: 515,45 € mensili read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules"
+            }
           }
         }
       ],
@@ -1212,23 +1277,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, tabella Settore radiofonico, livello 5; richiamo art. 43, comma/elenco n. 2 (OCR; riga verificata visivamente)",
+              "quote": "5 € 520,49"
             },
+            "transformation": "levels[5].fixed_allowances[CONTINGENZA]: 520,49 € mensili read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules"
+            }
           }
         }
       ],
@@ -1355,23 +1427,30 @@
           },
           "apprenticeship_pct_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "doc-0197f37aaed4",
+                "title": "CCNL imprese radiotelevisive private, 8 gennaio 2026 (Confindustria Radio Televisioni, ANICA, SLC-CGIL, FISTEL-CISL, UIL-COM), scansione, citazioni OCR",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+                "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
               },
-              "section": "Allegato A — Contingenza"
+              "page": "92",
+              "section": "Allegato A, tabella Settore radiofonico, livello 6; richiamo art. 43, comma/elenco n. 2 (OCR; riga verificata visivamente)",
+              "quote": "6 € 524,37"
             },
+            "transformation": "levels[6].fixed_allowances[CONTINGENZA]: 524,37 € mensili read on the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-weak-rules"
+            }
           }
         }
       ],
@@ -1483,7 +1562,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "dbd895e3f6849814576ef15605108139c09891d8f102bcdaf9ee4d84f9c3adf0"
+    "source_hash": "d497ef91604889cddb64b17a847d202f8c2dea07e602a8be3336610fe02d91df"
   },
   "work_rules": {
     "notice": {
