@@ -359,6 +359,46 @@
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
         ]
+      },
+      {
+        "id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Rules cited from consulting sites moved to signed texts or official tables of the signatories; quotes located by sha256 and page by a pi job.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/61",
+            "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf",
+            "sha256": "f673737c2dd299028ecbd996be32a94e5ce53e0ceaa296d697d982bc9b638eed"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
+          }
+        ],
+        "findings": [
+          "Contingenza of level I corrected from 513.60 to 513.73 (Fillea table 2025-2027, p. 1, rows sum to the total).",
+          "33 provenance blocks moved to signed sources.",
+          "Left as they were (10): /parameters/seniority_increments/provenance, /levels[0]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[1]/provenance, /levels[9]/fixed_allowances[0]/provenance, /levels[9]/fixed_allowances[1]/provenance, /work_rules/time_supplements/overtime_bands[0]/provenance, /work_rules/time_supplements/overtime_bands[1]/provenance, /work_rules/time_supplements/overtime_bands[2]/provenance, /work_rules/time_supplements/overtime_bands[3]/provenance"
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels[0]",
+          "levels[1]",
+          "levels[2]",
+          "levels[3]",
+          "levels[4]",
+          "levels[5]",
+          "levels[6]",
+          "levels[7]",
+          "levels[8]",
+          "levels[9]"
+        ]
       }
     ]
   },
@@ -695,26 +735,34 @@
               {
                 "valid_from": "2025-02-01",
                 "valid_until": null,
-                "value": "513.60"
+                "value": "513.73"
               }
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "Tabelle salariali edilizia cooperative 2025-2027 (Fillea-Cgil)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna contingenza — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna CONTING., livello I",
+              "quote": " I                1.135,21              513,73           10,33         1.659,27             9,59"
             },
+            "transformation": "Contingenza of level I 513.73 (the row adds up: 1,135.21 + 513.73 + 10.33 = 1,659.27); the file had 513.60.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -732,42 +780,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna EDR / terzo elemento — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello I",
+              "quote": " I                1.135,21              513,73           10,33         1.659,27             9,59"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f53aadef11ca",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
           },
-          "section": "Tabella retributiva — Livello 1"
+          "page": "1",
+          "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello I",
+          "quote": " I                1.135,21              513,73           10,33         1.659,27             9,59"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -883,21 +947,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna contingenza — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna CONTING., livello II",
+              "quote": "II                1.297,72              516,63           10,33         1.824,68            10,55"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -915,42 +987,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna EDR / terzo elemento — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello II",
+              "quote": "II                1.297,72              516,63           10,33         1.824,68            10,55"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f53aadef11ca",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
           },
-          "section": "Tabella retributiva — Livello 2"
+          "page": "1",
+          "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello II",
+          "quote": "II                1.297,72              516,63           10,33         1.824,68            10,55"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -1066,21 +1154,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna contingenza — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna CONTING., livello III",
+              "quote": "III               1.445,31              519,54           10,33         1.975,18            11,42"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1098,42 +1194,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna EDR / terzo elemento — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello III",
+              "quote": "III               1.445,31              519,54           10,33         1.975,18            11,42"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f53aadef11ca",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
           },
-          "section": "Tabella retributiva — Livello 3"
+          "page": "1",
+          "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello III",
+          "quote": "III               1.445,31              519,54           10,33         1.975,18            11,42"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -1249,21 +1361,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna contingenza — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna CONTING., livello IV",
+              "quote": "IV                1.553,74              521,70           10,33         2.085,77            12,06"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1281,42 +1401,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna EDR / terzo elemento — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello IV",
+              "quote": "IV                1.553,74              521,70           10,33         2.085,77            12,06"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f53aadef11ca",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
           },
-          "section": "Tabella retributiva — Livello 4"
+          "page": "1",
+          "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello IV",
+          "quote": "IV                1.553,74              521,70           10,33         2.085,77            12,06"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -1432,21 +1568,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna contingenza — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna CONTING., livello V",
+              "quote": "V                 1.735,66              525,21           10,33         2.271,20            13,13"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1464,42 +1608,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna EDR / terzo elemento — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello V",
+              "quote": "V                 1.735,66              525,21           10,33         2.271,20            13,13"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f53aadef11ca",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
           },
-          "section": "Tabella retributiva — Livello 5"
+          "page": "1",
+          "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello V",
+          "quote": "V                 1.735,66              525,21           10,33         2.271,20            13,13"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -1615,21 +1775,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna contingenza — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna CONTING., livello VI",
+              "quote": "VI                2.043,34              530,98           10,33         2.584,65"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1647,42 +1815,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna EDR / terzo elemento — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello VI",
+              "quote": "VI                2.043,34              530,98           10,33         2.584,65"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f53aadef11ca",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
           },
-          "section": "Tabella retributiva — Livello 6"
+          "page": "1",
+          "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello VI",
+          "quote": "VI                2.043,34              530,98           10,33         2.584,65"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -1798,21 +1982,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna contingenza — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna CONTING., livello VII",
+              "quote": "VII               2.379,90              537,48           10,33         2.927,71"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1830,42 +2022,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna EDR / terzo elemento — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello VII",
+              "quote": "VII               2.379,90              537,48           10,33         2.927,71"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f53aadef11ca",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
           },
-          "section": "Tabella retributiva — Livello 7"
+          "page": "1",
+          "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello VII",
+          "quote": "VII               2.379,90              537,48           10,33         2.927,71"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -1880,21 +2088,29 @@
             "valid_until": "2026-03-01",
             "value": "2274.90",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                  "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                  "document_id": "doc-f53aadef11ca",
+                  "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                  "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
                 },
-                "section": "Tabella retributiva cooperativa — tranche 2025-02-01"
+                "page": "1",
+                "section": "CCNL EDILIZIA COOPERATIVE 1 FEBBRAIO 2025 — MINIMO PAGA BASE, livello VII",
+                "quote": "VII               2.274,90              537,48           10,33         2.822,71"
               },
+              "transformation": "Read from the signed text.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-18T00:00:00",
-                "verification_status": "unverified",
-                "effective_from": "2025-02-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
               }
             }
           },
@@ -1903,21 +2119,29 @@
             "valid_until": "2027-03-01",
             "value": "2379.90",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                  "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                  "document_id": "doc-f53aadef11ca",
+                  "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                  "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
                 },
-                "section": "Tabella retributiva cooperativa — tranche 2026-03-01"
+                "page": "1",
+                "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello VII",
+                "quote": "VII               2.379,90              537,48           10,33         2.927,71"
               },
+              "transformation": "Read from the signed text.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-18T00:00:00",
-                "verification_status": "unverified",
-                "effective_from": "2025-02-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
               }
             }
           },
@@ -1926,21 +2150,29 @@
             "valid_until": null,
             "value": "2484.90",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                  "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                  "document_id": "doc-f53aadef11ca",
+                  "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                  "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
                 },
-                "section": "Tabella retributiva cooperativa — tranche 2027-03-01"
+                "page": "1",
+                "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2027 — MINIMO PAGA BASE, livello VII",
+                "quote": "VII               2.484,90              537,48           10,33         3.032,71"
               },
+              "transformation": "Read from the signed text.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-18T00:00:00",
-                "verification_status": "unverified",
-                "effective_from": "2025-02-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
               }
             }
           }
@@ -1960,21 +2192,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna contingenza — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna CONTING., livello VII",
+              "quote": "VII               2.379,90              537,48           10,33         2.927,71"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1992,21 +2232,29 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-f53aadef11ca",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+                "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
               },
-              "section": "Colonna EDR / terzo elemento — tabella retributiva 01/03/2026"
+              "page": "1",
+              "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — colonna EDR, livello VII",
+              "quote": "VII               2.379,90              537,48           10,33         2.927,71"
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2049,42 +2297,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-065550784661",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/61",
+                "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
               },
-              "section": "Colonna indennita' di funzione (livelli Q) — tabella retributiva 01/03/2026"
+              "page": "19",
+              "section": "Art. 15, punto 3 (quadri)",
+              "quote": "A decorrere dal 1° Luglio 2010 la misura minima mensile dell'indennità è elevata ad Euro 170,00."
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f53aadef11ca",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Tabelle_salariali_edilizia_COOPERATIVE_2025_2026_2027.pdf",
+            "sha256": "f53aadef11cacdfe8daf7a591f7276a2abdefbd5b6cd01dd40218598335b0313"
           },
-          "section": "Tabella retributiva — Livello 7Q"
+          "page": "1",
+          "section": "CCNL EDILIZIA COOPERATIVE 1 MARZO 2026 — MINIMO PAGA BASE, livello VII",
+          "quote": "VII               2.379,90              537,48           10,33         2.927,71"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -2253,21 +2517,29 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f673737c2dd2",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf",
+            "sha256": "f673737c2dd299028ecbd996be32a94e5ce53e0ceaa296d697d982bc9b638eed"
           },
-          "section": "Tabella retributiva — Livello 8"
+          "page": "33",
+          "section": "Allegato 10 — Cooperative, livello VIII* — nuovi minimi 2026",
+          "quote": "2.712,99 2.837,99 2.962,99"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     },
@@ -2282,21 +2554,29 @@
             "valid_until": "2026-03-01",
             "value": "2712.99",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                  "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                  "document_id": "doc-f673737c2dd2",
+                  "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf",
+                  "sha256": "f673737c2dd299028ecbd996be32a94e5ce53e0ceaa296d697d982bc9b638eed"
                 },
-                "section": "Tabella retributiva cooperativa — tranche 2025-02-01"
+                "page": "33",
+                "section": "Allegato 10 — Cooperative, livello VIII* — nuovi minimi 2025",
+                "quote": "2.712,99 2.837,99 2.962,99"
               },
+              "transformation": "Read from the signed text.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-18T00:00:00",
-                "verification_status": "unverified",
-                "effective_from": "2025-02-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
               }
             }
           },
@@ -2305,21 +2585,29 @@
             "valid_until": "2027-03-01",
             "value": "2837.99",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                  "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                  "document_id": "doc-f673737c2dd2",
+                  "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf",
+                  "sha256": "f673737c2dd299028ecbd996be32a94e5ce53e0ceaa296d697d982bc9b638eed"
                 },
-                "section": "Tabella retributiva cooperativa — tranche 2026-03-01"
+                "page": "33",
+                "section": "Allegato 10 — Cooperative, livello VIII* — nuovi minimi 2026",
+                "quote": "2.712,99 2.837,99 2.962,99"
               },
+              "transformation": "Read from the signed text.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-18T00:00:00",
-                "verification_status": "unverified",
-                "effective_from": "2025-02-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
               }
             }
           },
@@ -2328,21 +2616,29 @@
             "valid_until": null,
             "value": "2962.99",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                  "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                  "document_id": "doc-f673737c2dd2",
+                  "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf",
+                  "sha256": "f673737c2dd299028ecbd996be32a94e5ce53e0ceaa296d697d982bc9b638eed"
                 },
-                "section": "Tabella retributiva cooperativa — tranche 2027-03-01"
+                "page": "33",
+                "section": "Allegato 10 — Cooperative, livello VIII* — nuovi minimi 2027",
+                "quote": "2.712,99 2.837,99 2.962,99"
               },
+              "transformation": "Read from the signed text.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-18T00:00:00",
-                "verification_status": "unverified",
-                "effective_from": "2025-02-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
               }
             }
           }
@@ -2451,42 +2747,58 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-kitech-c124",
-                "title": "CCNL Edilizia Cooperative — Tabella retributiva 01/03/2026 (kitech.it c=124)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=124"
+                "document_id": "doc-065550784661",
+                "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/61",
+                "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
               },
-              "section": "Colonna indennita' di funzione (livelli Q) — tabella retributiva 01/03/2026"
+              "page": "19",
+              "section": "Art. 15, punto 3 (quadri)",
+              "quote": "A decorrere dal 1° Luglio 2010 la misura minima mensile dell'indennità è elevata ad Euro 170,00."
             },
+            "transformation": "Read from the signed text.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
             }
           },
           "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-            "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+            "document_id": "doc-f673737c2dd2",
+            "title": "CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf",
+            "sha256": "f673737c2dd299028ecbd996be32a94e5ce53e0ceaa296d697d982bc9b638eed"
           },
-          "section": "Tabella retributiva — Livello 8Q"
+          "page": "33",
+          "section": "Allegato 10 — Cooperative, livello VIII* — nuovi minimi 2026",
+          "quote": "2.712,99 2.837,99 2.962,99"
         },
+        "transformation": "Read from the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-edilizia-cooperative-ancpl-sources"
         }
       }
     }
@@ -2498,7 +2810,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "851e084fc89980955dac527e49bf612ec1808d9af81bfa7cdf405e833f0f3fcd",
+    "source_hash": "90f652d0984c6508456971f1dd6251649c7a39b3aaa95c54627c3891f97a5cf8",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
