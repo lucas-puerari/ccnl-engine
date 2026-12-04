@@ -1146,7 +1146,7 @@
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
     "verification_status": "verified",
-    "source_hash": "82f7f6e4531448d264e8d6bf4c43f4708f9c9125261356bc99bdec3b307070ce",
+    "source_hash": "a3a6fa4cfc5db729df6c48b6da6c09db58641041e7d6ba84668ff6728ad2d8bd",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -1267,15 +1267,15 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "w-cislscuola-it-uploads-media-os-ccnl-fp-2023-testo-fine-no-allegati-v181223-pdf",
-            "title": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-            "kind": "associazione",
-            "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-            "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095"
+            "document_id": "236584",
+            "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+            "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
           },
-          "page": "23",
-          "section": "Art. 29 cc. 3-6",
-          "quote": "– dal trattamento fondamentale; – dal trattamento accessorio. 4. La retribuzione del personale dipendente impegnato a tempo parziale, con contratto a tempo indeterminato o determinato, è commisurata a tanti trentaseiesimi della retribuzione piena prevista al precedente comma 3, per quante sono le ore di effettivo impegno settimanale contrattuale; al personale dipendente sono altresì corrisposti, con gli stessi criteri, eventuali altri elementi retributivi collegati a tale forma di rapporto. 5.La quota giornaliera si determina convenzionalmente, dividendo la retribuzione mensile per 26. 6. La retribuzione oraria, anche ai fini dei vari istituti contrattuali, si determina: retribuzione mensile/156"
+          "page": "42",
+          "section": "Art. 28 c. 6",
+          "quote": "La retribuzione oraria, anche ai fini dei vari istituti contrattuali, si determina: retribuzione mensile 156"
         },
         "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
         "extraction": {
@@ -1308,17 +1308,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "w-cislscuola-it-uploads-media-os-ccnl-fp-2023-testo-fine-no-allegati-v181223-pdf",
-                "title": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-                "kind": "associazione",
-                "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-                "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095"
+                "document_id": "236584",
+                "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
               },
-              "page": "29",
-              "section": "Art. 41 cc. 1, 3",
-              "quote": "Per lavoro notturno si intende quello svolto, in via non eccezionale, per almeno 3 ore del tempo di lavoro giornaliero dalle ore 22.00 alle ore 5.00 del mattino successivo. 2. Sono adibiti al lavoro notturno con priorità assoluta i lavoratori che ne facciano richiesta, tenuto conto delle esigenze organizzative dell’Ente. 3. Per il lavoro ordinario, prestato dopo le ore 22.00 o nei giorni festivi, è prevista una maggiorazione del 15%."
+              "page": "50",
+              "section": "Art. 40 c. 3",
+              "quote": "Per il lavoro ordinario, prestato dopo le ore 22.00 o nei giorni festivi, è prevista una maggiorazione del 15%."
             },
-            "transformation": "Lavoro ordinario notturno (22:00–05:00; definizione: almeno 3 ore giornaliere). Art. 41 c. 3 prices ordinary work inside the 36-hour schedule, already paid by the monthly salary (art. 29 c. 3): only the 15% is due on top.",
+            "transformation": "Lavoro ordinario notturno (22:00–05:00; definizione: almeno 3 ore giornaliere). Art. 40 c. 3 prices ordinary work inside the 36-hour schedule, already paid by the monthly salary (art. 28 c. 3): only the 15% is due on top.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -1349,17 +1349,17 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "w-cislscuola-it-uploads-media-os-ccnl-fp-2023-testo-fine-no-allegati-v181223-pdf",
-                "title": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-                "kind": "associazione",
-                "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-                "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095"
+                "document_id": "236584",
+                "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
               },
-              "page": "29",
-              "section": "Art. 41 c. 3",
+              "page": "50",
+              "section": "Art. 40 c. 3",
               "quote": "Per il lavoro ordinario, prestato dopo le ore 22.00 o nei giorni festivi, è prevista una maggiorazione del 15%."
             },
-            "transformation": "Lavoro ordinario nei giorni festivi. Art. 42 pays the festività in the monthly salary and says nothing of the hours worked on it: L. 260/1949 art. 5 pays them on top, so the hours are paid apart with the 15% of art. 41 c. 3.",
+            "transformation": "Lavoro ordinario nei giorni festivi. Art. 41 pays the festività in the monthly salary and says nothing of the hours worked on it: L. 260/1949 art. 5 pays them on top, so the hours are paid apart with the 15% of art. 40 c. 3.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -1656,15 +1656,15 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "w-cislscuola-it-uploads-media-os-ccnl-fp-2023-testo-fine-no-allegati-v181223-pdf",
-              "title": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-              "kind": "associazione",
-              "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-              "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095"
+              "document_id": "236584",
+              "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+              "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
             },
-            "page": "19",
+            "page": "38",
             "section": "Art. 25 A c. 1",
-            "quote": "La struttura della retribuzione del personale dipendente si compone di: a. trattamento fondamentale: – stipendio tabellare del livello retributivo di cui alla successiva tabella n. 1; – progressione economica orizzontale individuale di cui alla successiva tabella n. 2; – salario di anzianità congelato, già in godimento come previsto dal comma 4, lettera c, art. 18 del CCNL 1994/97; – eventuali superminimi derivanti da accordi contrattuali collettivi; - Trattamento di Assistenza Sanitaria Integrativa. - Trattamento di Previdenza complementare di cui all’allegato 9 b. trattamento accessorio: – compenso per lavoro straordinario; – incentivi; – indennità; – eventuali trattamenti accessori derivanti da accordi regionali e/o di Ente."
+            "quote": "La struttura della retribuzione del personale dipendente si compone di: a. trattamento fondamentale: – stipendio tabellare del livello retributivo di cui alla successiva tabella n. 1; – progressione economica orizzontale individuale di cui alla successiva tabella n. 2; – salario di anzianità congelato, già in godimento come previsto dal comma 4, lettera c, art. 18 del CCNL 1994/97; – eventuali superminimi derivanti da accordi contrattuali collettivi; – Trattamento di Assistenza Sanitaria Integrativa; – Trattamento di Previdenza complementare di cui all'Allegato 9; b. trattamento accessorio: – compenso per lavoro straordinario; – incentivi; – indennità; – eventuali trattamenti accessori derivanti da accordi regionali e/o di Ente."
           },
           "transformation": "shift_work: none in ccnl.",
           "extraction": {
@@ -1685,14 +1685,14 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "w-cislscuola-it-uploads-media-os-ccnl-fp-2023-testo-fine-no-allegati-v181223-pdf",
-              "title": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-              "kind": "associazione",
-              "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-              "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095"
+              "document_id": "236584",
+              "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+              "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
             },
-            "page": "33",
-            "section": "Art. 49 c. 1",
+            "page": "53",
+            "section": "Art. 48 c. 1",
             "quote": "Al personale dipendente, assegnato in missione temporanea per esigenze strettamente connesse alle attività di formazione professionale, compete il trattamento economico e normativo di missione stabilito in sede di contrattazione regionale o in subordine di Ente."
           },
           "transformation": "The CCNL leaves the mission treatment to regional or, failing that, Ente bargaining: its daily amount is the employer's fact (TravelAllowanceEvent.daily_amount).",

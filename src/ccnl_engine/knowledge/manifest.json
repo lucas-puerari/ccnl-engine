@@ -1003,7 +1003,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/formazione-professionale",
       "ruleset_version": "2026.1",
-      "source_hash": "82f7f6e4531448d264e8d6bf4c43f4708f9c9125261356bc99bdec3b307070ce",
+      "source_hash": "a3a6fa4cfc5db729df6c48b6da6c09db58641041e7d6ba84668ff6728ad2d8bd",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/formazione-professionale.json.gz"
