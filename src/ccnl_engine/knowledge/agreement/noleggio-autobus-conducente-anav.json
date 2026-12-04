@@ -102,10 +102,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: Overtime bands not modeled (no standard rates found in public sources; article-specific complexity).",
-        "capability": "overtime",
-        "monetary_impact": "no"
+        "kind": "info",
+        "text": "OVERTIME: art. 28 c. 4 points 1-4 (25%, 50%, 65%, 75%) on the retribuzione individuale of art. 46, OCR of PDF p. 45 (review of 2026-12-04)."
       },
       {
         "kind": "info",
@@ -126,6 +124,19 @@
             "trigger": "outside_input"
           },
           "remediation": "Bring the increment forward when more than 15 days of the month remain, and keep the matured increments at the amounts of the level they matured in."
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "HOURLY DIVISOR BY ROLE (Art. 46, PDF p. 62): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The engine divides by 173 for every worker: the hourly rate, overtime and supplements of custodians and car drivers are overstated (by 173/191 and 173/182).",
+        "capability": "overtime",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "hourly_divisor_by_role",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Divide by 191 for custodians and night guards and by 182 for car drivers (a divisor by Employment.roles)."
         }
       }
     ]
@@ -393,6 +404,29 @@
         "independence": "separate_model",
         "checked": [
           "apprenticeship"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (guardiano notturno); bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; bands[5:night_shift]: the bundle already has a night_shift band; travel: kind bands applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
@@ -4305,7 +4339,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "7a02acad29363c95f4849e412963eab62da759f303adc61249cdb9777376eb85",
+    "source_hash": "d30a74d3a88edb35c87126c341300228fa454551893a13f1e4d5fb85522426f0",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4346,19 +4380,103 @@
           "section": "Art. 46, Retribuzione, commi 1-2",
           "quote": "Retribuzione base: è costituita dalla retribuzione tabellare e dall’indennità di contingenza. Retribuzione individuale: è costituita dalla retribuzione base e dagli aumenti periodici di anzianità. Retribuzione globale: è costituita dalla retribuzione individuale, dagli eventuali altri aumenti comunque denominati, dall'indennità di mensa nelle località ove esiste e da ogni altra indennità corrisposta a carattere fisso e continuativo, con esclusione di quanto erogato a titolo di rimborso spese e a carattere risarcitorio La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; = 173 per il personale a 40 ore settimanali."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "Art. 28 prices the supplements on the retribuzione individuale, which art. 46 defines as the tabellare, the contingenza and the scatti: the 1992 EDR and the indennità di funzione stay out of the base. The 2025 EDR is stated to include its incidence on every direct, indirect and deferred institute, so it is left out too rather than counted twice.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-noleggio-autobus-conducente-anav-time-supplements"
+          "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
         }
       },
       "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario dalle 22 alle 6, in turni avvicendati e non",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28 cc. 2, 4",
+              "quote": "È considerato lavoro notturno quello eseguito dalle ore 22 alle 6, salvo per i lavoratori tecnici che eseguono lavoro notturno in turni avvicendati, per i quali l'orario notturno è quello coincidente con l'orario del terzo turno. [...] Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni sulla retribuzione individuale [...] 6) lavoro notturno in turni avvicendati e non 25%."
+            },
+            "transformation": "Point 6 of art. 28 c. 4: the night hours inside the schedule are already paid by the monthly salary, only the 25% is due on top.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_GUARD",
+          "description": "Lavoro notturno dei guardiani notturni: 10% della retribuzione tabellare",
+          "work": "night",
+          "role": "guardiano_notturno",
+          "base": "minimo_tabellare",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28 c. 4",
+              "quote": "La percentuale in corrispondenza del punto 6) non si calcola per i guardiani notturni, per i quali la retribuzione tabellare viene maggiorata del 10%."
+            },
+            "transformation": "The night guard gets 10% of the tabellare in place of the 25% of point 6: a band reserved to the role, on the minimo tabellare.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        },
         {
           "code": "U_HOLIDAY_2",
           "description": "Ore lavorate nelle festività nazionali e infrasettimanali; retribuzione delle ore effettive più maggiorazione.",
@@ -4524,7 +4642,359 @@
             }
           }
         }
+      ],
+      "hourly_base_excluded": [
+        "EDR",
+        "EDR_RINNOVO",
+        "INDENNITA_FUNZIONE"
+      ],
+      "overtime_bands": [
+        {
+          "code": "OT_DIURNO",
+          "description": "Straordinario diurno feriale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28 c. 4, punti 1-4",
+              "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni sulla retribuzione individuale 11) lavoro straordinario diurno feriale 25% 2) lavoro straordinario notturno 50% 3) lavoro straordinario festivo 65% 4) lavoro straordinario notturno festivo75%"
+            },
+            "transformation": "Points 1-4 of art. 28 c. 4 on the retribuzione individuale (the OCR reads point 1 as '11)').",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28 c. 4, punti 1-4",
+              "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni sulla retribuzione individuale 11) lavoro straordinario diurno feriale 25% 2) lavoro straordinario notturno 50% 3) lavoro straordinario festivo 65% 4) lavoro straordinario notturno festivo75%"
+            },
+            "transformation": "Points 1-4 of art. 28 c. 4 on the retribuzione individuale (the OCR reads point 1 as '11)').",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28 c. 4, punti 1-4",
+              "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni sulla retribuzione individuale 11) lavoro straordinario diurno feriale 25% 2) lavoro straordinario notturno 50% 3) lavoro straordinario festivo 65% 4) lavoro straordinario notturno festivo75%"
+            },
+            "transformation": "Points 1-4 of art. 28 c. 4 on the retribuzione individuale (the OCR reads point 1 as '11)').",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-06",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+                "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "kind": "associazione",
+                "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+                "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+              },
+              "page": "45",
+              "section": "Art. 28 c. 4, punti 1-4",
+              "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni sulla retribuzione individuale 11) lavoro straordinario diurno feriale 25% 2) lavoro straordinario notturno 50% 3) lavoro straordinario festivo 65% 4) lavoro straordinario notturno festivo75%"
+            },
+            "transformation": "Points 1-4 of art. 28 c. 4 on the retribuzione individuale (the OCR reads point 1 as '11)').",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+            }
+          }
+        }
       ]
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_26",
+      "daily_hours": null,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+            "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "kind": "associazione",
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          },
+          "page": "62",
+          "section": "Art. 46, Retribuzione",
+          "quote": "La retribuzione giornaliera si ottiene dividendo per 26 gli elementi mensili della retribuzione."
+        },
+        "transformation": "The daily pay of an unpaid absence is the monthly pay over 26.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+        }
+      }
+    },
+    "travel_allowance": {
+      "roles": [
+        "personale_mobile"
+      ],
+      "quotas": {
+        "meal": {
+          "periods": [
+            {
+              "valid_from": "2022-10-06",
+              "valid_until": null,
+              "value": "20.00"
+            }
+          ]
+        },
+        "overnight": {
+          "periods": [
+            {
+              "valid_from": "2022-10-06",
+              "valid_until": null,
+              "value": "45.00"
+            }
+          ]
+        },
+        "abroad_meal": {
+          "periods": [
+            {
+              "valid_from": "2022-10-06",
+              "valid_until": null,
+              "value": "25.00"
+            }
+          ]
+        },
+        "abroad_overnight": {
+          "periods": [
+            {
+              "valid_from": "2022-10-06",
+              "valid_until": null,
+              "value": "60.00"
+            }
+          ]
+        },
+        "above_hours": "8",
+        "in_kind_bands": [
+          {
+            "hours_from": "8",
+            "hours_until": "12",
+            "hours_until_inclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-10-06",
+                  "valid_until": null,
+                  "value": "6.00"
+                }
+              ]
+            },
+            "abroad": {
+              "periods": [
+                {
+                  "valid_from": "2022-10-06",
+                  "valid_until": null,
+                  "value": "7.00"
+                }
+              ]
+            }
+          },
+          {
+            "hours_from": "12",
+            "hours_until": "18",
+            "hours_from_exclusive": true,
+            "hours_until_inclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-10-06",
+                  "valid_until": null,
+                  "value": "7.50"
+                }
+              ]
+            },
+            "abroad": {
+              "periods": [
+                {
+                  "valid_from": "2022-10-06",
+                  "valid_until": null,
+                  "value": "8.50"
+                }
+              ]
+            }
+          },
+          {
+            "hours_from": "18",
+            "hours_until": "24",
+            "hours_from_exclusive": true,
+            "hours_until_inclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-10-06",
+                  "valid_until": null,
+                  "value": "10.00"
+                }
+              ]
+            },
+            "abroad": {
+              "periods": [
+                {
+                  "valid_from": "2022-10-06",
+                  "valid_until": null,
+                  "value": "11.00"
+                }
+              ]
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "v-it-wp-content-uploads-2023-01-contratto-noleggio-anav-filt-cgil-06-10-2022-pdf",
+              "title": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+              "kind": "associazione",
+              "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+              "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+            },
+            "page": "65",
+            "section": "Art. 51, commi 2-3, 5",
+            "quote": "Il personale mobile, fatte salve le condizioni in atto più favorevoli in sede aziendale, avrà diritto a un normale trattamento di vitto e alloggio, a carico dell'azienda o del gruppo, o al rimborso a piè di lista delle relative spese nei seguenti limiti a) territorio nazionale per il pernottamento: euro 45,00; per ogni pasto: euro 20,00; b) territorio estero per il pernottamento: euro 60,00; per ogni pasto: euro 25,00 3. Qualora per il personale mobile il trattamento sia convenzionato alla pari con il trattamento di vitto e alloggio dei viaggiatori, purché questo sia normale, l'azienda corrisponderà una indennità di trasferta pari a: territorio nazionale: - 6,00 euro per assenze dalla sede da 8 a 12 ore. - 7,50 euro per assenze dalla sede superiori a 12 ore e fino a 18 ore - 10,00 euro per assenze dalla sede superiori a 18 ore e fino a 24. territorio estero: - 7,00 euro per assenze dalla sede da 8 a 12 ore; - | 8,50 euro per assenze dalla sede superiori a 12 ore e fino a 18 ore.; - 11,00 euro per assenze dalla sede superiori a 18 ore e fino a 24. 5. Il personale che compie servizi extraurbani, anche saltuariamente, non avrà diritto al trattamento di trasferta qualora la durata del servizio non superi nel complesso le 8 ore continuative."
+          },
+          "transformation": "Personale mobile only (c. 7 gives the impiegati in missione a refund of expenses alone). Meal 20.00 and overnight 45.00 in Italy, 25.00 and 60.00 abroad (c. 2, the ceilings of the refund); when board and lodging are agreed in kind at par with the travellers (TravelAllowanceEvent.board_in_kind), a daily amount by the hours away: 6.00, 7.50 and 10.00 in Italy, 7.00, 8.50 and 11.00 abroad for 8 to 12, over 12 to 18 and over 18 to 24 hours (c. 3). Nothing for a service of 8 hours or less (c. 5). The OCR marks ('- |', '..') are of the scan, not of the text.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
+          }
+        }
+      }
     }
   }
 }

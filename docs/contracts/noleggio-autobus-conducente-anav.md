@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | seniority |
+| **Limits of this contract** | overtime, seniority |
 
 3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 40 verified / 34 derived / 2 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 47 verified / 34 derived / 2 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-23 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2026-08-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:holiday], bands[3:rest_day], bands[4:sunday], bands[5:night_shift].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (guardiano notturno); travel: kind bands applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The una tantum of the renewal of 23 May 2025: months, part time, taxation. | corrected | Renewal of 23 May 2025 (scanned, PDF p. 1): 600 euro at C2 by the 100-200 scale, two installments in June 2025 and January 2026, in proportion to the months of effective work from January 2024 to May 2025 and to the part-time hours of the individual contract; outside every institute, the TFR and the Fondo Priamo. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The pay of the apprentices: percentage or level. | corrected | Art. 21 (CCNL 6 October 2022, scanned, PDF p. 32): the apprentice is hired at the access level of the profile with the full retribuzione tabellare, contingenza and EDR; the percentage periods 85/90/95% in the data had no source and are replaced by 100% for the whole apprenticeship. The renewal of 23 May 2025 does not touch art. 21.<br>The fixed allowances (contingenza, EDR, EDR of the renewal, function allowance) state apprenticeship_pct_relevant true: with the 100% track the flag changes no amount; art. 21 lists the contingenza and the EDR in the apprentice pay. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (guardiano notturno); bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; bands[5:night_shift]: the bundle already has a night_shift band; travel: kind bands applied by hand. |
 
 ## Salary table
 
@@ -130,6 +131,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Bring the increment forward when more than 15 days of the month remain, and keep the matured increments at the amounts of the level they matured in.
+
+!!! warning "noleggio-autobus-conducente-anav/hourly_divisor_by_role · overtime · impact yes · open"
+    HOURLY DIVISOR BY ROLE (Art. 46, PDF p. 62): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The engine divides by 173 for every worker: the hourly rate, overtime and supplements of custodians and car drivers are overstated (by 173/191 and 173/182).
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Divide by 191 for custodians and night guards and by 182 for car drivers (a divisor by Employment.roles).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -285,11 +293,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
-### Without monetary impact
-
-!!! note ""
-    SIMPLIFICATION: Overtime bands not modeled (no standard rates found in public sources; article-specific complexity).
-
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -311,6 +314,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     HOURLY DIVISOR: 173, consistent with 40h/week x 52/12 = 173.33 convention; ADDITIONAL MONTHS: 14 (tredicesima + quattordicesima).
     
     TAX SECTOR: terziario (same classification as IC35 autorimesse; bus rental companies fall under ATECO division 49 which uses terziario INPS rates).
+    
+    OVERTIME: art. 28 c. 4 points 1-4 (25%, 50%, 65%, 75%) on the retribuzione individuale of art. 46, OCR of PDF p. 45 (review of 2026-12-04).
     
     SALARY TABLES: the minimums of October 2023 are those of the signed CCNL of 6 October 2022 (allegato 5, PDF p. 83; the same column of ANAV's Allegato n. 2 of 7 October 2022); the renewal of 23 May 2025 (ANAV, signed, pp. 1-2) adds 60 EUR at C2 from July 2025 and 100 EUR from August 2026, re-proportioned by the parameters (100/134 for C4 and so on). The agreement does not state the rounding of the re-proportioned amounts: the file rounds the whole increase once, as the 2022 Allegato n. 2 adds the aumento a regime to the old tabellare (a cent may differ from rounding each tranche, e.g. C4 915,65 against 915,66).
     
