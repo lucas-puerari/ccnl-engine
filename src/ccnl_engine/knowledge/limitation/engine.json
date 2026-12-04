@@ -305,8 +305,7 @@
         "chimica-affini-pmi-unionchimica",
         "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",
-        "forze-polizia-ordinamento-civile",
-        "legno-lapidei-artigianato-confartigianato"
+        "forze-polizia-ordinamento-civile"
       ],
       "applies_when": {
         "trigger": "path"

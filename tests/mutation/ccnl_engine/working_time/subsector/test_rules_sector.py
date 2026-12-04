@@ -85,3 +85,18 @@ def test_the_balneari_take_their_sickness_and_divisor() -> None:
     assert general.work_rules is not None
     assert general.work_rules.sickness_rules is not None
     assert general.work_rules.sickness_rules.employer_share is None
+
+
+def test_the_lapidei_take_their_sickness_by_category() -> None:
+    """Legno-lapidei art. 49: 45% and 6 days for the lapidei, 34% and 7 days else."""
+    legno_lapidei = load_ccnl("legno-lapidei-artigianato-confartigianato")
+    lapidei, _ = with_subsector(legno_lapidei, "lapidei", WorkerCategory.OPERAIO)
+    legno, _ = with_subsector(legno_lapidei, "legno", WorkerCategory.OPERAIO)
+    for ccnl, rate, days in ((lapidei, "0.45", 6), (legno, "0.34", 7)):
+        rules = ccnl.work_rules
+        assert rules is not None
+        operai = rules.sickness_rules_by_category[WorkerCategory.OPERAIO]
+        assert operai.carenza_min_days == days
+        assert operai.day_bands[1].integration_rate == Decimal(rate)
+        assert rules.sickness_rules is not None
+        assert rules.sickness_rules.day_bands[1].integration_rate == Decimal(rate)

@@ -280,11 +280,12 @@ def _own_work_rules(work: CCNLWorkRules, rules: SubsectorRules) -> CCNLWorkRules
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
-        ``work`` with the sickness and Sunday-holiday rules of ``rules``
-        that are set.
+        ``work`` with the sickness rules, those by category and the
+        Sunday-holiday rules of ``rules`` that are set.
     """
     own = {
         "sickness_rules": rules.sickness_rules,
+        "sickness_rules_by_category": rules.sickness_rules_by_category or None,
         "sunday_holidays": rules.sunday_holidays,
     }
     return work.model_copy(update={k: v for k, v in own.items() if v is not None})
