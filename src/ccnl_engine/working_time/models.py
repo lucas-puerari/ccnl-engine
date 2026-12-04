@@ -82,7 +82,9 @@ class OvertimeBand(BaseModel):
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) when ``True``, to the others when
     ``False`` (Federmeccanica art. 7: a column for each); ``None``, to all;
-    ``role``, to an ``Employment.roles`` code, replacing the general band.
+    ``role``, to an ``Employment.roles`` code, replacing the general band;
+    ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
+    false) when ``True``, to the other when ``False``, to all when ``None``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -101,6 +103,7 @@ class OvertimeBand(BaseModel):
     role: str | None = None
     premium_base: HourlyBaseMethod | None = None
     shift_workers: bool | None = None
+    occasional: bool | None = None
     provenance: RuleProvenance | None = None
 
 

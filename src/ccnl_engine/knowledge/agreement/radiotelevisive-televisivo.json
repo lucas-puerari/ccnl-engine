@@ -323,6 +323,50 @@
           "levels",
           "seniority_increments"
         ]
+      },
+      {
+        "id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:holiday_compensatory_rest], bands[3:sunday], bands[4:night_holiday], bands[5:day_shift], bands[6:night_shift].",
+          "Left out: travel: kind expenses_only applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-radiotelevisive-televisivo-overtime",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime of art. 44 of the CCNL 2023 (art. 42 of the text of 8 January 2026), and the supplements of arts. 41-44 from a pi proposal with quotes checked on the text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          }
+        ],
+        "findings": [
+          "The file had no overtime band and no night, holiday or shift supplement."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements"
+        ]
       }
     ]
   },
@@ -2406,7 +2450,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "78f8292f6480aeca90e883ee527dbdd075748c84bd9f3c104f8d641289b0c210"
+    "source_hash": "11714a62dca932fe0ce7a92851e1d2b11cd650c5b710b55fdb4513765f463e84"
   },
   "work_rules": {
     "notice": {
@@ -2525,7 +2569,858 @@
       }
     },
     "time_supplements": {
-      "supplement_bands": []
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro ordinario dalle 22 alle 6; esclusi i turnisti.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "32",
+              "section": "Art. 44, ultimo comma",
+              "quote": "Il lavoro ordinario prestato dalle 22 alle 6 sarà compensato con la maggiorazione del 20%, esclusi i turnisti."
+            },
+            "transformation": "Lavoro ordinario dalle 22 alle 6; esclusi i turnisti.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Festività civili o religiose non coincidenti con domenica; ore lavorate pagate oltre il mensile.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 43, lett. B, n. 1",
+              "quote": "B) Il lavoratore che nell’ambito del suo regime di lavoro, lavora in una delle festività di cui ai punti b) e c), in aggiunta alla normale retribuzione mensile ha diritto. 1) se la festività non coincide con la domenica al pagamento delle ore effettivamente prestate con la maggiorazione del 30%"
+            },
+            "transformation": "Festività civili o religiose non coincidenti con domenica; ore lavorate pagate oltre il mensile.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_2",
+          "description": "Festività coincidente con domenica lavorata con riposo domenicale spostato; spetta inoltre 1/26 del mensile.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 43, lett. C, n. 2",
+              "quote": "2) al pagamento della sola maggiorazione del 30% per le ore effettivamente lavorate."
+            },
+            "transformation": "Festività coincidente con domenica lavorata con riposo domenicale spostato; spetta inoltre 1/26 del mensile.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Domenica lavorata dal turnista con riposo in altro giorno; resta l’indennità di turno.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "32",
+              "section": "Art. 44, comma sul lavoro domenicale dei turnisti",
+              "quote": "giorno della settimana, verrà riconosciuta la sola maggiorazione del 30% per quella"
+            },
+            "transformation": "Domenica lavorata dal turnista con riposo in altro giorno; resta l’indennità di turno.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_4",
+          "description": "Prestazione ordinaria dalle 22 alle 6 in festività civili o religiose.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 43, lett. E",
+              "quote": "ore effettivamente prestate con la maggiorazione del 40%."
+            },
+            "transformation": "Prestazione ordinaria dalle 22 alle 6 in festività civili o religiose.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_5",
+          "description": "Turni avvicendati dalle 6 alle 22.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.07"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44, comma sui turni avvicendati",
+              "quote": "_ 7% turni dalle 6 alle 22;"
+            },
+            "transformation": "Turni avvicendati dalle 6 alle 22.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_6",
+          "description": "Turni avvicendati dalle 22 alle 6.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44, comma sui turni avvicendati",
+              "quote": "_ 15% turno notturno dalle 22 alle 6."
+            },
+            "transformation": "Turni avvicendati dalle 22 alle 6.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements"
+            }
+          }
+        }
+      ],
+      "hourly_base_method": "gross_incl_allowances",
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+            "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "kind": "associazione",
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          },
+          "page": "32",
+          "section": "Art. 45; Art. 44, comma sulle quote orarie",
+          "quote": "Gli elementi della retribuzione mensile sono i seguenti: 1) minimo contrattuale; 2) l’indennità di contingenza fissata il 1° novembre 1991; (All. A) 3) eventuali superminimi e compensi a carattere continuativo corrisposti mensilmente; 4) aumenti periodici di anzianità. La quota oraria della retribuzione mensilità di fatto è pari al 1/173 e quella giornaliera pari a 1/26 della retribuzione mensile."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-radiotelevisive-televisivo-time-supplements"
+        }
+      },
+      "overtime_bands": [
+        {
+          "code": "OT_DIURNO",
+          "description": "Straordinario diurno fino a 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.33"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_OLTRE_48",
+          "description": "Straordinario diurno oltre 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.34"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "hour_threshold_per_week": 8,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_OCCASIONALE",
+          "description": "Straordinario diurno occasionale dopo la prima ora giornaliera",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.34"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "hour_threshold_per_day": 1,
+          "occasional": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno fino a 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.43"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_OLTRE_48",
+          "description": "Straordinario notturno oltre 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.44"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "hour_threshold_per_week": 8,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_OCCASIONALE",
+          "description": "Straordinario notturno occasionale dopo la prima ora giornaliera",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.44"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "hour_threshold_per_day": 1,
+          "occasional": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo fino a 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.53"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_OLTRE_48",
+          "description": "Straordinario festivo oltre 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.54"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "hour_threshold_per_week": 8,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_OCCASIONALE",
+          "description": "Straordinario festivo occasionale dopo la prima ora giornaliera",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.54"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "hour_threshold_per_day": 1,
+          "occasional": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Straordinario festivo notturno fino a 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.69"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_OLTRE_48",
+          "description": "Straordinario festivo notturno oltre 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.74"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "hour_threshold_per_week": 8,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_OCCASIONALE",
+          "description": "Straordinario festivo notturno occasionale dopo la prima ora giornaliera",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.74"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "hour_threshold_per_day": 1,
+          "occasional": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+              },
+              "page": "31",
+              "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
+              "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
+            },
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-radiotelevisive-televisivo-overtime"
+            }
+          }
+        }
+      ]
     },
     "capability_basis": {
       "travel_allowance": {

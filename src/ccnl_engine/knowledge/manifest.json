@@ -1836,7 +1836,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-televisivo",
       "ruleset_version": "2026.2",
-      "source_hash": "78f8292f6480aeca90e883ee527dbdd075748c84bd9f3c104f8d641289b0c210",
+      "source_hash": "11714a62dca932fe0ce7a92851e1d2b11cd650c5b710b55fdb4513765f463e84",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-televisivo.json.gz"
