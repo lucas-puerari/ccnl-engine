@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 125 verified / 57 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 148 verified / 34 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-16 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -63,6 +63,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Night work of the workers not on shifts and the shift premiums of types A and C. | corrected | Art. 27 (CCNL 2017, PDF p. 59): type A 22% day, 55% night, 35% / 70% on Sundays and holidays by day / night; type C 17.3% day, 32% on Sundays and holidays; type B left to the company. Art. 28 (PDF p. 62): night of the workers not on shifts 35% when systematic, 50% otherwise.<br>Not modelled: the Sunday and holiday day shift premiums (35% type A, 32% type C), with no work kind for a holiday day shift; the trasferta by indivisible quotas of the 2025 agreement. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 30 (PDF p. 90), holidays falling on a Sunday. | corrected | The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Minimi and EDR of every level from July 2025 against the signed text (CNEL 239758), art. 34, pp. 95 and 97, text layer and page images. | corrected | The file kept the January 2025 minimo and the March 2025 EDR after July 2025: each minimo was 7.63 to 13.80 too high and each EDR as much too low, the total unchanged.<br>Minimi and EDR now follow the columns of art. 34 (01.07.2025, 01.12.2025, 01.01.2026, 01.07.2026, 01.07.2027). |
 
 ## Salary table
 
@@ -70,29 +71,29 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `1-5` | Quadro Gruppo 1/5 — manager, fifth CREA tier (highest) | € 3,761.90 | 2027-07-01 |
-| `1-4` | Quadro Gruppo 1/4 — manager, fourth CREA tier | € 3,761.90 | 2027-07-01 |
-| `1-3` | Quadro Gruppo 1/3 — manager, third CREA tier | € 3,761.90 | 2027-07-01 |
-| `1-2` | Quadro Gruppo 1/2 — manager, second CREA tier | € 3,761.90 | 2027-07-01 |
-| `1-1` | Quadro Gruppo 1/1 — manager, first CREA tier | € 3,761.90 | 2027-07-01 |
-| `2-4` | Gruppo 2/4 — specialist workers, fourth function allowance tier | € 3,406.97 | 2027-07-01 |
-| `2-3` | Gruppo 2/3 — specialist workers, third function allowance tier | € 3,406.97 | 2027-07-01 |
-| `2-2` | Gruppo 2/2 — specialist workers, second function allowance tier | € 3,406.97 | 2027-07-01 |
-| `2-1` | Gruppo 2/1 — specialist workers, first function allowance tier | € 3,406.97 | 2027-07-01 |
-| `3-4` | Gruppo 3/4 — senior workers, fourth function allowance tier | € 3,085.42 | 2027-07-01 |
-| `3-3` | Gruppo 3/3 — senior workers, third function allowance tier | € 3,085.42 | 2027-07-01 |
-| `3-2` | Gruppo 3/2 — senior workers, second function allowance tier | € 3,085.42 | 2027-07-01 |
-| `3-1` | Gruppo 3/1 — senior workers, first function allowance tier | € 3,085.42 | 2027-07-01 |
-| `4-4` | Gruppo 4/4 — skilled workers, fourth function allowance tier | € 2,726.61 | 2027-07-01 |
-| `4-3` | Gruppo 4/3 — skilled workers, third function allowance tier | € 2,726.61 | 2027-07-01 |
-| `4-2` | Gruppo 4/2 — skilled workers, second function allowance tier | € 2,726.61 | 2027-07-01 |
-| `4-1` | Gruppo 4/1 — skilled workers, first function allowance tier | € 2,726.61 | 2027-07-01 |
-| `5-4` | Gruppo 5/4 — standard workers, fourth function allowance tier | € 2,391.09 | 2027-07-01 |
-| `5-3` | Gruppo 5/3 — standard workers, third function allowance tier | € 2,391.09 | 2027-07-01 |
-| `5-2` | Gruppo 5/2 — standard workers, second function allowance tier | € 2,391.09 | 2027-07-01 |
-| `5-1` | Gruppo 5/1 — standard workers, first function allowance tier | € 2,391.09 | 2027-07-01 |
-| `5-0` | Gruppo 5/0 — standard workers, base position (no function allowance) | € 2,391.09 | 2027-07-01 |
-| `6-0` | Gruppo 6/0 — entry-level workers, basic routine operations | € 2,080.12 | 2027-07-01 |
+| `1-5` | Quadro Gruppo 1/5 — manager, fifth CREA tier (highest) | € 3,748.10 | 2027-07-01 |
+| `1-4` | Quadro Gruppo 1/4 — manager, fourth CREA tier | € 3,748.10 | 2027-07-01 |
+| `1-3` | Quadro Gruppo 1/3 — manager, third CREA tier | € 3,748.10 | 2027-07-01 |
+| `1-2` | Quadro Gruppo 1/2 — manager, second CREA tier | € 3,748.10 | 2027-07-01 |
+| `1-1` | Quadro Gruppo 1/1 — manager, first CREA tier | € 3,748.10 | 2027-07-01 |
+| `2-4` | Gruppo 2/4 — specialist workers, fourth function allowance tier | € 3,394.47 | 2027-07-01 |
+| `2-3` | Gruppo 2/3 — specialist workers, third function allowance tier | € 3,394.47 | 2027-07-01 |
+| `2-2` | Gruppo 2/2 — specialist workers, second function allowance tier | € 3,394.47 | 2027-07-01 |
+| `2-1` | Gruppo 2/1 — specialist workers, first function allowance tier | € 3,394.47 | 2027-07-01 |
+| `3-4` | Gruppo 3/4 — senior workers, fourth function allowance tier | € 3,074.11 | 2027-07-01 |
+| `3-3` | Gruppo 3/3 — senior workers, third function allowance tier | € 3,074.11 | 2027-07-01 |
+| `3-2` | Gruppo 3/2 — senior workers, second function allowance tier | € 3,074.11 | 2027-07-01 |
+| `3-1` | Gruppo 3/1 — senior workers, first function allowance tier | € 3,074.11 | 2027-07-01 |
+| `4-4` | Gruppo 4/4 — skilled workers, fourth function allowance tier | € 2,716.61 | 2027-07-01 |
+| `4-3` | Gruppo 4/3 — skilled workers, third function allowance tier | € 2,716.61 | 2027-07-01 |
+| `4-2` | Gruppo 4/2 — skilled workers, second function allowance tier | € 2,716.61 | 2027-07-01 |
+| `4-1` | Gruppo 4/1 — skilled workers, first function allowance tier | € 2,716.61 | 2027-07-01 |
+| `5-4` | Gruppo 5/4 — standard workers, fourth function allowance tier | € 2,382.32 | 2027-07-01 |
+| `5-3` | Gruppo 5/3 — standard workers, third function allowance tier | € 2,382.32 | 2027-07-01 |
+| `5-2` | Gruppo 5/2 — standard workers, second function allowance tier | € 2,382.32 | 2027-07-01 |
+| `5-1` | Gruppo 5/1 — standard workers, first function allowance tier | € 2,382.32 | 2027-07-01 |
+| `5-0` | Gruppo 5/0 — standard workers, base position (no function allowance) | € 2,382.32 | 2027-07-01 |
+| `6-0` | Gruppo 6/0 — entry-level workers, basic routine operations | € 2,072.49 | 2027-07-01 |
 
 ## Seniority increments
 
