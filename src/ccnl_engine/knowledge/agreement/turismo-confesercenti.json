@@ -87,7 +87,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SENIORITY BY COMPARTO (Art. 164, PDF p. 120; art. 320, PDF p. 213): alberghi, campeggi and porti pay six triennial increments; the pubblici esercizi and the stabilimenti balneari pay quadriennial ones ('Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese'). The engine counts every increment every 36 months. The agenzie di viaggio pay night overtime at 50% and festivo overtime at 40% (art. 394), not modelled as a sub-sector.",
+        "text": "SENIORITY BY COMPARTO (Art. 164, PDF p. 120; arts. 320, 364, 385): the pubblici esercizi and the aziende minori pay quadriennial increments from 2018, modelled as the sub-sectors pubblici_esercizi and aziende_minori. Not modelled: the stabilimenti balneari (art. 364) and the alberghi diurni (art. 385), also quadriennial, which are not sub-sectors of this file; the ristorazione collettiva (title X); the triennial increments matured before 2018; the agenzie di viaggio overtime (art. 394: night 50%, festivo 40%).",
         "capability": "seniority",
         "monetary_impact": "yes",
         "limitation": {
@@ -95,7 +95,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the seniority cadence by sub-sector (48 months for pubblici_esercizi and balneari) and the agenzie di viaggio overtime rates."
+          "remediation": "Add the balneari and alberghi diurni sub-sectors with 48-month increments, the ristorazione collettiva rule of title X and the agenzie overtime."
         }
       }
     ]
@@ -300,6 +300,256 @@
         "verification_status": "unverified"
       },
       "transformation": "The apprentice's pay less its employee contributions is capped at the qualified worker's pay of the same level less the ordinary employee contributions: the comparison is on the contributions, not the taxes (maintainer's decision of 2026-12-02). With the 80-95% of c. 1 it does not bind."
+    },
+    "seniority_increments_by_subsector": {
+      "pubblici_esercizi": {
+        "cadence_months": 48,
+        "maximum_count": 6,
+        "amount_by_level": {
+          "7": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "30.47"
+              }
+            ]
+          },
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "30.99"
+              }
+            ]
+          },
+          "6S": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "31.25"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "32.54"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "33.05"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "34.86"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "37.70"
+              }
+            ]
+          },
+          "QB": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "39.25"
+              }
+            ]
+          },
+          "QA": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "40.80"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-246905",
+              "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+              "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+            },
+            "page": "213",
+            "section": "Art. 320 cc. 1-3 (pubblici esercizi)",
+            "quote": "Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese immediatamente successivo a quello in cui si compie il quadriennio di anzianità. [...] Gli importi degli scatti sono determinati in cifra fissa per ciascun livello di inquadramento, nelle seguenti misure:"
+          },
+          "transformation": "Pubblici esercizi and aziende minori: six increments every four years from 2018, at the same amounts by level as the alberghi (art. 164).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2018-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-turismo-confesercenti-seniority-pe"
+          }
+        },
+        "apprentice_level_amount": true,
+        "apprentice_pct_scaled": true
+      },
+      "aziende_minori": {
+        "cadence_months": 48,
+        "maximum_count": 6,
+        "amount_by_level": {
+          "7": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "30.47"
+              }
+            ]
+          },
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "30.99"
+              }
+            ]
+          },
+          "6S": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "31.25"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "32.54"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "33.05"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "34.86"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "37.70"
+              }
+            ]
+          },
+          "QB": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "39.25"
+              }
+            ]
+          },
+          "QA": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "40.80"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-246905",
+              "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+              "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+            },
+            "page": "213",
+            "section": "Art. 320 cc. 1-3 (pubblici esercizi)",
+            "quote": "Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese immediatamente successivo a quello in cui si compie il quadriennio di anzianità. [...] Gli importi degli scatti sono determinati in cifra fissa per ciascun livello di inquadramento, nelle seguenti misure:"
+          },
+          "transformation": "Pubblici esercizi and aziende minori: six increments every four years from 2018, at the same amounts by level as the alberghi (art. 164).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2018-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-turismo-confesercenti-seniority-pe"
+          }
+        },
+        "apprentice_level_amount": true,
+        "apprentice_pct_scaled": true
+      }
     }
   },
   "apprenticeship": [
@@ -6767,7 +7017,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "481850c782b381877383b1e0226f61012205b58f14cb5455447d3557f02598c8",
+    "source_hash": "f32cd029a9488b56e8bbdfddd2b5f306cf25c9612378688ba326d7c12245c955",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7596,6 +7846,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-turismo-confesercenti-seniority-pe",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Seniority cadence of the pubblici esercizi, art. 320 (CNEL 246905, OCR of a pi job).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "Pubblici esercizi and aziende minori: 48-month increments from 2018 (were 36)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.seniority_increments_by_subsector"
         ]
       }
     ]
