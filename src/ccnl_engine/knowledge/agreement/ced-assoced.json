@@ -180,6 +180,19 @@
         "kind": "info",
         "text": "FUNDS (stesura 9 March 2022): EBCE (art. 221) 8 EUR by the employer and 3 by the worker a month for 14 months, every employee, in full for part time, else an element of 26 EUR for 14 months in the TFR base, not reproportioned; EASI (artt. 266-268) 15 + 2 EUR a month for the permanent workers, the fixed terms of more than 12 months and the apprentices, else an element of 36 EUR for 14 months in the TFR base; pension fund Il Mio Domani (art. 269) 1,55% by the employer and 0,55% by the enrolled worker of the TFR base.",
         "capability": "contractual_funds"
+      },
+      {
+        "kind": "simplification",
+        "text": "FIXED NIGHT OR HOLIDAY SHIFT (Art. 111 lett. b, PDF p. 84): 'b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168.' The engine has no fact for a worker on a fixed night or holiday shift and does not pay the 25%.",
+        "capability": "shift_work",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "fixed_night_shift_allowance",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Pay 25% of the monthly retribuzione di fatto to a worker on a fixed night or holiday shift, from a fact of the employment."
+        }
       }
     ]
   },
@@ -2243,7 +2256,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "20ddc49ada3d307a1bada024ab4f9185e4a50313c1ddc99fdfca14571bd9afe7",
+    "source_hash": "67b0c73b283754e7b00b1f6efb2321529de26ce2c09ae021d25e228ffd0cb46d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2574,6 +2587,88 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-ordinary-premiums"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_0",
+          "description": "Turni diurni non coincidenti in tutto o in parte con l'orario normale del personale non turnista; 15% della quota oraria della retribuzione di fatto, solo per le ore prestate in tali turni; applicabile ai CED nelle tipologie dell'art. 107.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "i-ccnl-ced-ced-ict-professioni-digitali-e-stp-stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. a",
+              "quote": "a) per tutti i lavoratori che effettuano lavoro a turni sarà riconosciuta una maggiorazione del 15% calcolata sulla quota oraria della retribuzione di fatto di cui all’articolo 168; tale maggiorazione sarà corrisposta per le sole ore prestate in turni non coincidenti in tutto o in parte con il normale orario di lavoro indicato dal datore di lavoro"
+            },
+            "transformation": "Turni diurni non coincidenti in tutto o in parte con l'orario normale del personale non turnista; 15% della quota oraria della retribuzione di fatto, solo per le ore prestate in tali turni; applicabile ai CED nelle tipologie dell'art. 107.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-ced-assoced-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_1",
+          "description": "Turni notturni avvicendati non coincidenti in tutto o in parte con l'orario normale del personale non turnista; 15% della quota oraria della retribuzione di fatto, solo per le ore prestate in tali turni; applicabile ai CED nelle tipologie dell'art. 107.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "i-ccnl-ced-ced-ict-professioni-digitali-e-stp-stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. a",
+              "quote": "a) per tutti i lavoratori che effettuano lavoro a turni sarà riconosciuta una maggiorazione del 15% calcolata sulla quota oraria della retribuzione di fatto di cui all’articolo 168; tale maggiorazione sarà corrisposta per le sole ore prestate in turni non coincidenti in tutto o in parte con il normale orario di lavoro indicato dal datore di lavoro"
+            },
+            "transformation": "Art. 111 lett. a: the same 15% on the shift hours outside the normal schedule, for a night shift; one maggiorazione, not added to the day shift one.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-ced-assoced-time-supplements"
             }
           }
         }
@@ -3114,6 +3209,73 @@
         },
         "transformation": "L'art. 155 permette il congedo a ore ma non equipara alcun numero di ore a una giornata: day_hours = null. Le 4 ore sono un limite minimo della prestazione lavorativa residua; 173 è il divisore per l'indennità, non per convertire giornate di congedo. Nessun riproporzionamento per il part-time è previsto. La data deriva dalla decorrenza generale dell'art. 272 del medesimo CCNL."
       }
+    },
+    "capability_basis": {
+      "night_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "i-ccnl-ced-ced-ict-professioni-digitali-e-stp-stesura-ccnl-ced-09-marzo-2022-pdf",
+              "title": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+              "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+            },
+            "page": "82",
+            "section": "Art. 106",
+            "quote": "È vietata la prestazione notturna ordinaria per i dipendenti dei CED che applicano il presente Contratto ad esclusione dei CED ad organizzazione di tipo industriale, di cui al TITOLO XI."
+          },
+          "transformation": "night_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-ced-assoced-time-supplements"
+          }
+        }
+      }
+    },
+    "travel_allowance": {
+      "habitual_discount": "0.10",
+      "long_mission_discount": "0.10",
+      "daily_share": {
+        "rate": "2",
+        "base": "pay",
+        "divisor": "26",
+        "no_overnight_discount": "0.3333333333"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "i-ccnl-ced-ced-ict-professioni-digitali-e-stp-stesura-ccnl-ced-09-marzo-2022-pdf",
+            "title": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "kind": "associazione",
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          },
+          "page": "93",
+          "section": "Art. 138 commi 1-4",
+          "quote": "d) una diaria non inferiore al doppio della quota giornaliera della retribuzione di fatto di cui all’art. 170; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo. Per le missioni di durata superiore al mese verrà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali. In luogo delle diarie di cui al punto d) del primo comma, nonché della diaria di cui al secondo comma del presente articolo, il datore di lavoro ha facoltà di corrispondere il rimborso a piè di lista delle spese di vitto e alloggio, con trattamento uniforme per tutto il personale. Per brevi trasferte in località vicine (di durata inferiore alle 8 ore) verrà rimborsata la spesa effettiva del viaggio e quella di soggiorno."
+        },
+        "transformation": "Art. 138: a diaria of at least twice the daily retribuzione di fatto (art. 170: the monthly over 26), a third less without an overnight stay, 10% less for missions over a month or habitual travel. The employer may refund board and lodging instead, and short trips under 8 hours get only the expenses: those choices are the employer's facts, as in Commercio art. 172.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2022-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-ced-assoced-time-supplements"
+        }
+      }
     }
   },
   "verification": {
@@ -3551,6 +3713,30 @@
         "independence": "separate_model",
         "checked": [
           "work_rules"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-ced-assoced-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "Applied: bands[0:day_shift], none.night_work; night shift band at the same 15% of art. 111 lett. a.",
+          "Travel: art. 138 diaria at twice the daily pay over 26, a third less without overnight, 10% less for long missions and habitual travel.",
+          "Art. 111 lett. b (25% for a fixed night or holiday shift) declared as a limitation: no fact for it."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
