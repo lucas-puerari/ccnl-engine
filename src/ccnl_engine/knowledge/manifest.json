@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "20ddc49ada3d307a1bada024ab4f9185e4a50313c1ddc99fdfca14571bd9afe7",
+      "source_hash": "67b0c73b283754e7b00b1f6efb2321529de26ce2c09ae021d25e228ffd0cb46d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -1258,7 +1258,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lapidei-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "2c0983dd74ea9116c4fe1cf8c12d3ac8ff06a745b99e8975f2b304dbf978239e",
+      "source_hash": "9c8b00c111ada8ca9dde0e4e60d13be13df423a269e0d41bb7681b45bae972e8",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lapidei-industria.json.gz"
@@ -2821,7 +2821,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5c0fe6863b4c8f1ef1f2ffcb9b2ac61a9ee12f6b62bf7aef7baddd2dad04290a",
+      "source_hash": "ddc822992dc167ae35f1b7b559159455b4d0ae61bcd83193de518a399112c327",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/ced-assoced.json.gz",
