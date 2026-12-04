@@ -13,9 +13,12 @@ from ccnl_engine.pay_item.rounding.policies import money
 if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
-    from ccnl_engine.working_time.travel.share.models import MissionQuotas
+    from ccnl_engine.working_time.travel.share.models import (
+        MissionQuotas,
+        TravelDailyShare,
+    )
 
-__all__ = ["expense_amount", "meal_day_amount", "mission_quotas"]
+__all__ = ["expense_amount", "meal_day_amount", "mission_quotas", "short_trip"]
 
 _ZERO = Decimal(0)
 
@@ -104,3 +107,27 @@ def meal_day_amount(
     series = day.whole_day if (event.meals or 0) >= 1 else day.half_day
     with rule_scope(ruleset=ruleset, feature="travel_allowance"):
         return series.value_at(event.event_date)
+
+
+def short_trip(
+    event: TravelAllowanceEvent, share: TravelDailyShare, monthly: Decimal
+) -> Decimal | None:
+    """Return the pay of a mission too short for the diaria or of a day trip.
+
+    Returns:
+        Zero for a mission of at most ``mission_from_hours``, the hourly
+        share of the hours worked on a day without an overnight stay,
+        ``None`` for a day paid the diaria.
+    """
+    if share.mission_from_hours is not None:
+        _require(event, "mission_hours", "the hours of the whole mission")
+        if (event.mission_hours or _ZERO) <= share.mission_from_hours:
+            return _ZERO
+    if share.day_trip_hour_rate is None or share.day_trip_hour_divisor is None:
+        return None
+    _require(event, "overnight", "whether the day has an overnight stay away")
+    if event.overnight:
+        return None
+    _require(event, "worked_hours", "the hours worked on the day trip")
+    hourly = monthly / share.day_trip_hour_divisor
+    return money(share.day_trip_hour_rate * hourly * (event.worked_hours or _ZERO))

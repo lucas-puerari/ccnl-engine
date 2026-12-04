@@ -93,6 +93,11 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "overlapping the night hours (Logistica art. 16): there, unstated "
         "under 18 hours, the event is rejected"
     ),
+    "TravelAllowanceEvent.worked_hours": absence_is_fact(
+        "read only by a CCNL that pays a share of the hourly pay for the "
+        "hours worked on a day trip (Legno-lapidei art. 48 A): there, "
+        "unstated, the event without daily_amount is rejected"
+    ),
     "TravelAllowanceEvent.rest_day_part": absence_is_fact(
         "read only by a CCNL that pays one more quota of a mission on a "
         "non-working day (Energia art. 42): there, unstated, the event "
