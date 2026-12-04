@@ -288,7 +288,7 @@
               {
                 "valid_from": "2019-12-19",
                 "valid_until": "2022-01-01",
-                "value": "704.88"
+                "value": "652.03"
               },
               {
                 "valid_from": "2022-01-01",
@@ -307,7 +307,7 @@
           "tfr_relevant": false,
           "contribution_relevant": true,
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-area-sanita-2019-2021",
@@ -321,13 +321,16 @@
               "quote": "A decorrere dal 31.12.2021 ed a valere dall’anno successivo, l’indennità di specificità medico veterinaria di cui all’art. 90 bis del CCNL 19.12.2019 è rideterminata nei seguenti importi annui lordi comprensivi della tredicesima mensilità: Dirigenti medici e veterinari 9.162,22"
             },
             "extraction": {
-              "method": "manual",
+              "method": "ai",
               "extraction_timestamp": "2026-11-15T00:00:00",
-              "verification_status": "unverified",
+              "verification_status": "verified",
               "effective_from": "2022-01-01",
-              "review_id": "2026-11-15-ai-dirigenza-sanitaria-medico-veterinaria-aran-specificita"
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-specificita-2019",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "model": "gpt-6-sol"
             },
-            "transformation": "9,162.22 a year over 13 months = 704.79 from 2022; 9,466.00 / 13 = 728.15 from the year after 31 December 2024 (CCNL 27 febbraio 2026, PDF p. 23, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf, sha256 78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a). The value before 2022 (704.88) is still the estimate of the earlier note."
+            "transformation": "8,476.34 a year with the tredicesima over 13 months = 652.03 from 2019 (CCNL 19.12.2019 art. 90 bis c. 1, PDF p. 109, https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf, sha256 32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9: 'A decorrere dal 31/12/2018 ed a valere dall’anno successivo, l’indennità di specificità medico – veterinaria [...] è rideterminata in € 8.476,34 annui lordi comprensivi della tredicesima mensilità'); 9,162.22 / 13 = 704.79 from 2022; 9,466.00 / 13 = 728.15 from the year after 31 December 2024 (CCNL 27 febbraio 2026 art. 15 c. 1, PDF p. 23)."
           }
         },
         {
@@ -437,6 +440,61 @@
               "review_id": "2026-11-08-ai-dirigenza-sanitaria-medico-veterinaria-aran-complex-structure"
             }
           }
+        },
+        {
+          "code": "ANTICIPAZIONE_2022_2023",
+          "description": "Anticipazione economica L. 234/2021 art. 1 c. 609 (IVC 2022-2024), riassorbita dai 230 euro dal 2024",
+          "months_per_year": "13",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": "2022-07-01",
+                "value": "10.44"
+              },
+              {
+                "valid_from": "2022-07-01",
+                "valid_until": "2024-01-01",
+                "value": "17.41"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-sanita-ivc-2022",
+                "title": "MEF-RGS, Sanità, misure dell'IVC anno 2022",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2022/SANITA-IVC-2022.pdf",
+                "sha256": "ef01a1e3cac2fa4081cfe3f37db3a340c63bd0f306accd4684e5be8078f6b628"
+              },
+              "page": "1",
+              "section": "Tabella IVC Sanità, dirigenti medici e veterinari",
+              "quote": "SANITA' IVC mensile (in euro) dal 1° aprile al 30 giugno 2022 – IVC mensile (in euro) dal 1° luglio al 30 novembre 2022 – IVC mensile (in euro) dal 1° dicembre 2022- [...] SD0E33 - DIR. MEDICO CON INC. STRUTTURA COMPLESSA (RAPP. ESCLUSIVO) 10,44 17,41 17,41"
+            },
+            "transformation": "The CCNL 27.2.2026 art. 11 c. 1 pays for 2022 and 2023 the amounts 'corrispondenti all'anticipazione economica [...] già erogata' and from 1 January 2024 the 230 euro of the tabellare that 'riassorbono e ricomprendono' them: 10.44 a month from April 2022, 17.41 from July 2022 to December 2023, the same for every dirigente medico and veterinario, then nothing. The optional December 2023 advance of D.L. 145/2023 art. 3 c. 3 ('possono erogare') is left to the employer.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-specificita-2019"
+            }
+          }
         }
       ],
       "provenance": {
@@ -523,7 +581,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Specificità medico-veterinaria: 9,162.22 a year with the tredicesima from 2022 (art. 65 c. 1, CCNL 23.1.2024, PDF p. 100) = 704.79 a month, and 9,466.00 = 728.15 from 2025 (CCNL 27.2.2026). The 704.88 of the months before 2022 is an estimate: the amount of art. 90 bis of the CCNL 19.12.2019 was not read.",
+        "text": "Specificità medico-veterinaria: 8,476.34 a year with the tredicesima from 2019 (CCNL 19.12.2019 art. 90 bis c. 1, PDF p. 109) = 652.03 a month; 9,162.22 = 704.79 from 2022 (CCNL 23.1.2024 art. 65 c. 1); 9,466.00 = 728.15 from 2025 (CCNL 27.2.2026 art. 15 c. 1). The 704.88 estimated before 2022 is replaced.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -531,12 +589,13 @@
           "applies_when": {
             "effective_until": "2022-01-01"
           },
-          "remediation": "Source the amount of art. 90 bis of the CCNL 19.12.2019 for the months before 2022."
+          "remediation": "Resolved: art. 90 bis of the CCNL 19.12.2019 read (review of 2026-12-04).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "TABELLARE 2022-2023: 3,616.60 a month is the regime value of the CCNL 23.1.2024 art. 61 c. 3 (EUR 47,015.77 a year, from 1 January 2021, PDF p. 97). For 2022 and 2023 the CCNL 27.2.2026 art. 11 adds 'importi mensili lordi corrispondenti all'anticipazione economica ... già erogata' under L. 234/2021 art. 1 c. 609, without stating them; they are not modelled.",
+        "text": "TABELLARE 2022-2023: 3,616.60 a month (CCNL 23.1.2024 art. 61 c. 3) plus the anticipazione of L. 234/2021 c. 609 that the CCNL 27.2.2026 art. 11 c. 1 confirms: 10.44 from April 2022 and 17.41 from July 2022 to December 2023 (RGS IVC 2022 table), allowance ANTICIPAZIONE_2022_2023, absorbed by the 230 euro of 2024.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -544,7 +603,8 @@
           "applies_when": {
             "effective_until": "2024-01-01"
           },
-          "remediation": "Source the anticipazione of 2022 and 2023 (L. 234/2021 art. 1 c. 609) for the dirigenza medica and add it to the tabellare of those years."
+          "remediation": "Resolved: RGS IVC 2022 table (review of 2026-12-04).",
+          "status": "resolved"
         }
       },
       {
@@ -578,7 +638,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "a7011bd10fbeef93b7ec8de7e4897755a6758dbafc85ccb5f5286338c54f0338",
+    "source_hash": "f4218ada0cf69a7e322ee6ebc02106f0fc410b4189745cd2306773625b97c806",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1235,6 +1295,33 @@
         "independence": "same_process",
         "checked": [
           "parameters.accrual_rule"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-dirigenza-sanitaria-specificita-2019",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Specificità before 2022 and the anticipazione 2022-2023: quotes located in the signed CCNL 19.12.2019 and the RGS IVC 2022 table by sha256 and page.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+            "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+          },
+          {
+            "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2022/SANITA-IVC-2022.pdf",
+            "sha256": "ef01a1e3cac2fa4081cfe3f37db3a340c63bd0f306accd4684e5be8078f6b628"
+          }
+        ],
+        "findings": [
+          "Art. 90 bis c. 1: 8,476.34 a year with the tredicesima from 2019, 652.03 a month; the bundle estimated 704.88.",
+          "Anticipazione 2022-2023 (CCNL 27.2.2026 art. 11 c. 1): 10.44 from April 2022, 17.41 from July 2022, 13 monthly pays, absorbed from 2024."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels[0].fixed_allowances[SPECIFICITA_MEDICO_VETERINARIA]",
+          "levels[0].fixed_allowances[ANTICIPAZIONE_2022_2023]"
         ]
       }
     ]
