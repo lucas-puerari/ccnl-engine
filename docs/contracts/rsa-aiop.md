@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 33 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 37 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2012-03-22 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2023-10-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Apprentice pay (art. 23, PDF p. 12): the elements the percentage applies to, read in the cited file by sha256. | corrected | apprenticeship_pct_relevant PREMIO_ANZIANITA_2023 = false: Percentuale sul minimo contrattuale della retribuzione base; premio anzianità legato a dieci anni di servizio alla firma 2023 non spettante agli apprendisti di nuova assunzione.<br>Clause: Il trattamento dell'apprendista viene fissato sulla base del minimo contrattuale della retribuzione
 base previsto per livello, secondo le percentuali della seguente tabella: |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Articolo 23 - Apprendistato (PDF p. 11): Per quanto non espressamente contemplato dalle disposizioni normative, valgono le norme previste dal presente articolo contrattuale o, in carenza, quelle relative al personale assunto a tempo indeterminato.<br>The apprentice_seniority limitation is replaced by the rule the text gives. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Hourly base and divisor, night, holiday and shift supplements, travel allowance, apprentice pay: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.<br>Hourly divisor 165 corrected to 173 (art. 51, p. 26); the base is the minimo conglobato of art. 52.<br>Sunday: art. 12 and art. 52 conflict; the file follows the 15% of art. 52.<br>Travel: art. 45 c. 3 leaves the forfait to the employer (employer_discretion).<br>Apprentice pay: art. 23 percentages (80% then 90%) replace the 100% passthrough; 'Dal 13° mese' read as month 19. |
 
 ## Salary table
 
@@ -109,20 +110,24 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**professionalizzante** (type: `percentage`)  
-Destination levels: `A`, `B`, `C`, `D1`, `D2`, `D3`, `E1`, `E2`, `E3`, `F`  
-percentage: 1.00
+**professionalizzante - livelli A-D** (type: `percentage`)  
+Destination levels: `A`, `B`, `C`, `D1`, `D2`, `D3`  
+percentage: 0.90
+
+**professionalizzante - livelli E-F** (type: `percentage`)  
+Destination levels: `E1`, `E2`, `E3`, `F`  
+percentage: 0.90
 
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "rsa-aiop/apprenticeship_under_classification · base_salary · impact yes · open"
-    Apprenticeship: CCNL RSA-AIOP specifies sotto-inquadramento up to 2 levels below destination (levels A-F eligible, 36 months). Modelled as 100% passthrough (overstates pay for apprentices); the engine supports under_classification tracks with levels_below, not yet used here. (review of 2026-10-30)
+!!! note "rsa-aiop/apprenticeship_under_classification · base_salary · impact yes · resolved"
+    Apprenticeship: art. 23 pays the apprentice a share of the minimo of the destination level, 80% then 90% (A-D: 18 + 18 months; E-F: 21 + 21 months); the earlier note read it as sotto-inquadramento. (review of 2026-12-04)
 
     **Applies when:** `base_salary` applies.
 
-    **Remediation:** Replace the 100% professionalizzante track with under_classification tracks (levels_below up to 2, 36 months) as servizi-postali-appalto-fise or tessile-smi do.
+    **Remediation:** Resolved: percentage tracks of art. 23 (review of 2026-12-04).
 
 !!! warning "rsa-aiop/seniority_premium_2023 · base_salary · impact yes · open"
     Seniority: CCNL RSA-AIOP provides a flat EUR 40/month after 5 years of service (levels A-E3 only; F/G/H excluded). Modelled as cadence_months=60, maximum_count=1 — correct for new hires (single increment at month 60). The separate October 2023 seniority premium is modelled for employees with ten years at the same employer or group at signing (3 October 2023), using the caller-supplied employment start date as the start of group service. Earlier service at another group company must be reflected in that date; without a known start date the premium is not paid. Ratification is confirmed by the signed AIOP copy. The premium clause does not separately state a start date; 1 October 2023 is inferred from the agreement's effective date. No later replacement agreement has been verified; the 2023 agreement provides for continuation or annual renewal pending replacement, so the allowance remains open-ended pending evidence of a later change or absorption.
@@ -294,7 +299,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 | AIOP RSA bridge agreement signed 3 October 2023, ratified 24 October 2023 | associazione | 2023-10-03 | [↗](https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf) |
 
 ??? note "Coverage notes"
-    CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 165, 13 months. Original 2012 contract, updated by accordo ponte Oct 2023.
+    CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 173 (art. 51), 13 months. Original 2012 contract, updated by accordo ponte Oct 2023.
     
     Accordo ponte (Oct 2023) expired June 2024. Contract applied in ultrattività pending renewal. Oct 2023 table modeled as current (valid_until null).
     

@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 56/136 CCNLs**; complete except declared residuals: 27. Bundle: 115 weak rules, 177 open limitations (177 with a monetary impact), 70 declared residuals.
+**Complete: 56/136 CCNLs**; complete except declared residuals: 27. Bundle: 115 weak rules, 178 open limitations (178 with a monetary impact), 70 declared residuals.
 
 ## Declared window
 
@@ -93,7 +93,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [bcc-credito-cooperativo](../contracts/bcc-credito-cooperativo.md) | `credito` | exploratory | — | 3 rows | 3 open requirements; 1 monetary limitation; 2 outside_input limitations; 4 non-native capabilities |
 | [calzaturiero-assocalzaturifici](../contracts/calzaturiero-assocalzaturifici.md) | `pelli-calzature` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [carta-cartone-assocarta](../contracts/carta-cartone-assocarta.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [ced-assoced](../contracts/ced-assoced.md) | `servizi-professionali` | exploratory | — | 5 rows | 5 open requirements; 1 monetary limitation; 4 outside_input limitations; 7 non-native capabilities |
+| [ced-assoced](../contracts/ced-assoced.md) | `servizi-professionali` | exploratory | — | 6 rows | 6 open requirements; 1 monetary limitation; 5 outside_input limitations; 4 non-native capabilities |
 | [cemento-calce-gesso-industria](../contracts/cemento-calce-gesso-industria.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ceramica-industria-confindustria](../contracts/ceramica-industria-confindustria.md) | `chimica` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [ceramica-sanitaria-stoviglieria-confindustria](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -123,7 +123,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [elettrico-elettricita-futura](../contracts/elettrico-elettricita-futura.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [energia-petrolio-confindustria](../contracts/energia-petrolio-confindustria.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [enti-ricerca-aran](../contracts/enti-ricerca-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [esercizi-cinematografici-anec](../contracts/esercizi-cinematografici-anec.md) | `spettacolo-media` | exploratory | — | 5 rows | 5 open requirements; 4 monetary limitations; 1 outside_input limitation; 4 non-native capabilities |
+| [esercizi-cinematografici-anec](../contracts/esercizi-cinematografici-anec.md) | `spettacolo-media` | exploratory | — | 6 rows | 6 open requirements; 4 monetary limitations; 2 outside_input limitations; 2 non-native capabilities |
 | [farmacie-municipalizzate-assofarm](../contracts/farmacie-municipalizzate-assofarm.md) | `farmacie` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [farmacie-private-h121](../contracts/farmacie-private-h121.md) | `farmacie` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [farmacie-rurali-sussidiate-h121](../contracts/farmacie-rurali-sussidiate-h121.md) | `farmacie` | exploratory | — | 0 rows | complete except 1 declared residual |
@@ -144,7 +144,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [informatica-pmi-unimatica](../contracts/informatica-pmi-unimatica.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [istituzioni-servizi-socio-assistenziali-anaste](../contracts/istituzioni-servizi-socio-assistenziali-anaste.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [istruzione-ricerca-aran](../contracts/istruzione-ricerca-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [lapidei-industria](../contracts/lapidei-industria.md) | `materiali-estrattive` | exploratory | — | 5 rows | 5 open requirements; 1 weak rule; 3 monetary limitations; 1 outside_input limitation; 7 non-native capabilities; 1 declared residual |
+| [lapidei-industria](../contracts/lapidei-industria.md) | `materiali-estrattive` | exploratory | — | 5 rows | 5 open requirements; 1 weak rule; 3 monetary limitations; 1 outside_input limitation; 3 non-native capabilities; 1 declared residual |
 | [laterizi-industria-f021](../contracts/laterizi-industria-f021.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [lavanderie-industriali-assosistema](../contracts/lavanderie-industriali-assosistema.md) | `pulizia-multiservizi` | exploratory | — | 1 rows | tables from 2026-05-01; 1 open requirement; 1 monetary limitation; 5 non-native capabilities |
 | [lavoro-domestico-convivente](../contracts/lavoro-domestico-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete except 1 declared residual |
@@ -180,7 +180,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [radiotelevisive-radiofonico](../contracts/radiotelevisive-radiofonico.md) | `spettacolo-media` | exploratory | — | 10 rows | 10 open requirements; 8 weak rules; 2 monetary limitations; 6 non-native capabilities; 1 declared residual |
 | [radiotelevisive-televisivo](../contracts/radiotelevisive-televisivo.md) | `spettacolo-media` | exploratory | — | 11 rows | 11 open requirements; 10 weak rules; 1 monetary limitation; 6 non-native capabilities; 1 declared residual |
 | [recapito-corrispondenza-fise](../contracts/recapito-corrispondenza-fise.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [rsa-aiop](../contracts/rsa-aiop.md) | `socio-sanitario` | exploratory | — | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 6 non-native capabilities |
+| [rsa-aiop](../contracts/rsa-aiop.md) | `socio-sanitario` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability |
 | [sanita-aran](../contracts/sanita-aran.md) | `pubblico-impiego` | reviewed | 2024-12-31 | 0 rows | complete; 4 limitations awaiting publication |
 | [sanita-privata-aiop-aris](../contracts/sanita-privata-aiop-aris.md) | `socio-sanitario` | exploratory | 2018-12-31 | 5 rows | 5 open requirements; 1 monetary limitation; 4 outside_input limitations; 5 non-native capabilities |
 | [scuole-materne-fism](../contracts/scuole-materne-fism.md) | `istruzione-formazione` | exploratory | — | 0 rows | complete except 1 declared residual |

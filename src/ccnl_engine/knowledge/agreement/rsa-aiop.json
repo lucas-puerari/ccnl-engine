@@ -66,7 +66,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 165, 13 months. Original 2012 contract, updated by accordo ponte Oct 2023."
+        "text": "CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 173 (art. 51), 13 months. Original 2012 contract, updated by accordo ponte Oct 2023."
       },
       {
         "kind": "info",
@@ -74,7 +74,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Apprenticeship: CCNL RSA-AIOP specifies sotto-inquadramento up to 2 levels below destination (levels A-F eligible, 36 months). Modelled as 100% passthrough (overstates pay for apprentices); the engine supports under_classification tracks with levels_below, not yet used here. (review of 2026-10-30)",
+        "text": "Apprenticeship: art. 23 pays the apprentice a share of the minimo of the destination level, 80% then 90% (A-D: 18 + 18 months; E-F: 21 + 21 months); the earlier note read it as sotto-inquadramento. (review of 2026-12-04)",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -82,7 +82,8 @@
           "applies_when": {
             "trigger": "run"
           },
-          "remediation": "Replace the 100% professionalizzante track with under_classification tracks (levels_below up to 2, 36 months) as servizi-postali-appalto-fise or tessile-smi do."
+          "remediation": "Resolved: percentage tracks of art. 23 (review of 2026-12-04).",
+          "status": "resolved"
         }
       },
       {
@@ -140,7 +141,7 @@
         {
           "valid_from": "2012-04-01",
           "valid_until": null,
-          "value": "165"
+          "value": "173"
         }
       ]
     },
@@ -309,14 +310,58 @@
   "apprenticeship": [
     {
       "type": "percentage",
-      "name": "professionalizzante",
+      "name": "professionalizzante - livelli A-D",
       "destination_levels": [
         "A",
         "B",
         "C",
         "D1",
         "D2",
-        "D3",
+        "D3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
+          "months_until": null,
+          "percentage": "0.90"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+            "title": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "kind": "associazione",
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          "page": "12",
+          "section": "Articolo 23 - Apprendistato",
+          "quote": "Il trattamento dell'apprendista viene fissato sulla base del minimo contrattuale della retribuzione base previsto per livello, secondo le percentuali della seguente tabella: Livelli A-B-C-D durata 36 mesi Retribuzione Primi 18 mesi 80% della retribuzione del dipendente a tempo indeterminato con pari livello. Dal 13° mese 90% della retribuzione del dipendente a tempo indeterminato con pari livello. Livelli E-F durata 42 mesi Retribuzione Primi 21 mesi 80% della retribuzione del dipendente a tempo indeterminato con pari livello. Dal 22° mese 90% della retribuzione del dipendente a tempo indeterminato con pari livello."
+        },
+        "transformation": "Levels A-D, 36 months: 80% for the first 18 months, 90% after. The text also says 'Dal 13° mese 90%', which contradicts 'Primi 18 mesi 80%' and the E-F line ('Primi 21 mesi', 'Dal 22° mese'): the file reads the 90% from month 19, the reading that keeps the 80% the text states for 18 months.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2012-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante - livelli E-F",
+      "destination_levels": [
         "E1",
         "E2",
         "E3",
@@ -325,10 +370,41 @@
       "periods": [
         {
           "months_from": 0,
+          "months_until": 21,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 21,
           "months_until": null,
-          "percentage": "1.00"
+          "percentage": "0.90"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+            "title": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "kind": "associazione",
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          "page": "12",
+          "section": "Articolo 23 - Apprendistato",
+          "quote": "Il trattamento dell'apprendista viene fissato sulla base del minimo contrattuale della retribuzione base previsto per livello, secondo le percentuali della seguente tabella: Livelli A-B-C-D durata 36 mesi Retribuzione Primi 18 mesi 80% della retribuzione del dipendente a tempo indeterminato con pari livello. Dal 13° mese 90% della retribuzione del dipendente a tempo indeterminato con pari livello. Livelli E-F durata 42 mesi Retribuzione Primi 21 mesi 80% della retribuzione del dipendente a tempo indeterminato con pari livello. Dal 22° mese 90% della retribuzione del dipendente a tempo indeterminato con pari livello."
+        },
+        "transformation": "Levels E-F, 42 months: 80% for the first 21 months, 90% from the 22nd.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2012-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+        }
+      }
     }
   ],
   "levels": [
@@ -2089,7 +2165,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "ba98332d4533597adc043c25997f7030e1e19dc1df0bab7cd39b0a3537784b74",
+    "source_hash": "b7c25d842243dc325fac24bfae3eaa30096afc330d07f81c21b5e2e54706db79",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2241,7 +2317,158 @@
             }
           }
         }
-      ]
+      ],
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Servizio notturno ordinario fra le 22.00 e le 6.00; art. 55 sostituito (anche per turnisti).",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-10-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-frgeditore-it-images-cop-pdf-titolo-6-ccnl-rsa-63-accordo-3-10-2023-aiop-pdf",
+                "title": "https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf",
+                "kind": "associazione",
+                "url": "https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf",
+                "sha256": "5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2"
+              },
+              "page": "2",
+              "section": "Accordo ponte 03/10/2023, Indennità per servizio notturno effettuato in ordinario (sostituzione art. 55)",
+              "quote": "Al personale dipendente il cui turno di servizio si svolga durante le ore notturne (servizio prestato tra le 22.00 e le ore 6.00) spetta una maggiorazione pari al 15% della quota oraria lorde per le ore di lavoro notturno."
+            },
+            "transformation": "Servizio notturno ordinario fra le 22.00 e le 6.00; art. 55 sostituito (anche per turnisti).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro ordinario nelle festività; il lavoro festivo dà inoltre diritto a ore di permesso nella banca ore (art. 15).",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                "title": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                "kind": "associazione",
+                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+              },
+              "page": "26",
+              "section": "Art. 52, ultimo comma",
+              "quote": "Per ogni ora di lavoro svolta nelle giornate di domenica e nelle festività di cui all'art.13 spetterà una maggiorazione oraria del 15% riferita ai minimi contrattuali conglobati."
+            },
+            "transformation": "Lavoro ordinario nelle festività; il lavoro festivo dà inoltre diritto a ore di permesso nella banca ore (art. 15).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2012-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_2",
+          "description": "Domenica ordinaria: art. 52 prevede il 15%, ma art. 12 dice nessuna maggiorazione se il riposo è goduto in altro giorno; conflitto testuale da verificare.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                "title": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                "kind": "associazione",
+                "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+              },
+              "page": "26",
+              "section": "Art. 52, ultimo comma",
+              "quote": "Per ogni ora di lavoro svolta nelle giornate di domenica e nelle festività di cui all'art.13 spetterà una maggiorazione oraria del 15% riferita ai minimi contrattuali conglobati."
+            },
+            "transformation": "Domenica ordinaria: art. 52 prevede il 15%, ma art. 12 dice nessuna maggiorazione se il riposo è goduto in altro giorno; conflitto testuale da verificare. Art. 12 (p. 7) says a Sunday worked with the rest on another day 'non subirà alcuna maggiorazione', art. 52 grants the 15% 'per ogni ora di lavoro svolta nelle giornate di domenica': the file follows art. 52, the clause that sets the pay, and reads art. 12 as excluding the overtime and festivo rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2012-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+            "title": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "kind": "associazione",
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          "page": "26",
+          "section": "Art. 51, comma 2",
+          "quote": "L'importo della paga oraria è determinato dividendo la somma delle sopraelencate competenze per 173."
+        },
+        "transformation": "Art. 51 divides the retribuzione of the position and the assegno ad personam by 173; art. 52 prices the supplements on the 'minimi contrattuali conglobati' (art. 49 already folds contingenza and EDR in), so the base is the minimo; the assegno ad personam is an individual element. The bundle divided by 165, a figure the text does not hold.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2012-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -2361,6 +2588,66 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2; https://a, sha256 a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919)."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "www-frgeditore-it-images-cop-pdf-titolo-6-ccnl-rsa-63-accordo-3-10-2023-aiop-pdf",
+              "title": "https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf",
+              "kind": "associazione",
+              "url": "https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf",
+              "sha256": "5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2"
+            },
+            "page": "1",
+            "section": "Accordo ponte 03/10/2023, Indennità per servizio notturno effettuato in ordinario",
+            "quote": "L’istituto di cui all’art. 55 (nei capoversi indennità di turno e lavoro notturno ordinario) viene sostituito come segue:"
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+          }
+        }
+      },
+      "travel_allowance": {
+        "kind": "employer_discretion",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+              "title": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+              "kind": "associazione",
+              "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+              "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+            },
+            "page": "24",
+            "section": "Art. 45, comma 3",
+            "quote": "L'attività svolta in trasferta può essere indennizzata mediante: - il rimborso delle spese effettivamente sostenute documentate con adeguati giustificativi ed in caso di utilizzo del mezzo proprio, il rimborso secondo le tabelle ACI; - un'indennità costituita unicamente da un importo forfetario nei limiti massimi della esenzione fiscale; - un'indennità forfetaria nei limiti massimi della esenzione fiscale alla quale si aggiunge un rimborso analitico (sistema misto)."
+          },
+          "transformation": "Art. 45 c. 3 lets the employer pay the trasferta as a refund of documented expenses, a flat amount within the tax-exempt ceiling, or both: the CCNL sets no amount, the caller states the employer's.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+          }
+        }
       }
     }
   },
@@ -2498,6 +2785,38 @@
         "checked": [
           "parameters.seniority_increments",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-rsa-aiop-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base and divisor, night, holiday and shift supplements, travel allowance, apprentice pay: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          {
+            "url": "https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf",
+            "sha256": "5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2"
+          }
+        ],
+        "findings": [
+          "Applied: bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.",
+          "Hourly divisor 165 corrected to 173 (art. 51, p. 26); the base is the minimo conglobato of art. 52.",
+          "Sunday: art. 12 and art. 52 conflict; the file follows the 15% of art. 52.",
+          "Travel: art. 45 c. 3 leaves the forfait to the employer (employer_discretion).",
+          "Apprentice pay: art. 23 percentages (80% then 90%) replace the 100% passthrough; 'Dal 13° mese' read as month 19."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.hourly_divisor",
+          "work_rules.time_supplements",
+          "work_rules.capability_basis",
+          "apprenticeship"
         ]
       }
     ]

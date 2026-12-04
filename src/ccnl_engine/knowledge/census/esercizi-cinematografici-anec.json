@@ -19,6 +19,22 @@
       }
     },
     {
+      "id": "ordinary_hours_over_eight",
+      "institute": "night_work",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "ORDINARY HOURS OVER 8 A DAY (Art. 60 c. 7, PDF p. 46): night work over 8 hours a day is paid 40%, work on the rest day 100% and on the festività of art. 61 65%, when the hours are not overtime. The request does not state the ordinary hours of a day beyond 8: the engine prices them at the rates up to 8 hours (20%, 80%, 55%).",
+      "calculation": "ccnl/esercizi-cinematografici-anec:coverage.notes",
+      "state": "absent",
+      "remediation": "Price the ordinary hours past the 8th of a day at 40% (night), 100% (rest day) and 65% (festività of art. 61), from a fact on the daily hours of the event.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "esercizi-cinematografici-anec/ordinary_hours_over_eight"
+        ]
+      }
+    },
+    {
       "id": "other_holiday_during_absence",
       "institute": "sickness",
       "variant": "all",
