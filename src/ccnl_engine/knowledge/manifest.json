@@ -1122,7 +1122,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/grafica-editoria-aieg",
       "ruleset_version": "2026.2",
-      "source_hash": "13e2123162163a3ac9fffbab511017d3e1b3a7ddbf783edccbfb9543337f3849",
+      "source_hash": "e1b2dbddbe20e2c07ed08bd3d01a49baf8f3be44fbd8f10ab1c9da2ddb39d0c7",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/grafica-editoria-aieg.json.gz"

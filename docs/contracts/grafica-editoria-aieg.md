@@ -1,4 +1,4 @@
-# CCNL Grafica e Editoria Industria (AIEG-Acigraf)
+# CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)
 
 | | |
 |---|---|
@@ -6,7 +6,7 @@
 | **Sector** | grafica-editoria |
 | **Family** | `carta-grafica` |
 | **Tax sector** | `industria` |
-| **Last renewal** | 2024-12-20 |
+| **Last renewal** | 2024-01-01 |
 | **Workers (est.)** | ~70k |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
@@ -14,11 +14,13 @@
 [← Contracts index](index.md)
 
 ??? note "Signatories"
-    - AIEG
-    - Acigraf
+    - Assografici
+    - AIE
+    - ANES
     - SLC-CGIL
     - Fistel-CISL
     - Uilcom-UIL
+    - UGL
 
 ## Coverage
 
@@ -42,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 6 verified / 72 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 7 verified / 71 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,8 +52,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Last renewal** | 2024-12-20 |
-| **Last review** | 2026-11-15 |
+| **Last renewal** | 2024-01-01 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -64,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | gpt-6-sol (ai) | Data fixes proposed by one session from the signed text and confirmed by a second independent session. | corrected | Closed grafica_levels_unreconciled. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause proposed by a separate model from the targeted research, its quote checked on the downloaded text. | confirmed | work_rules.sunday_holidays: 01-01, 01-06, easter_monday, 04-25, 05-01, 06-02, 08-15, 11-01, 11-04, 12-08, 12-25, 12-26, patron; divisor 26 |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[1:holiday], bands[5:day_shift], bands[6:night_shift], travel.<br>Left out: bands[0:night]: quote quote_not_in_file; bands[2:sunday]: quote quote_not_in_file; bands[3:sunday]: quote quote_not_in_file; bands[4:rest_day]: quote quote_not_in_file; bands[7:night_early]: quote skipped. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Identity of the CCNL, overtime and leave against the signed 2024-2026 text and the CNEL deposit G011/196244; minima checked by a pi job (60 of 60 conglobated totals equal). | corrected | No CCNL signed by AIEG or Acigraf is on the CNEL archive; the values are those of the Assografici, AIE, ANES CCNL (G011): name and signatories corrected, the ccnl_id kept.<br>Night holiday overtime 60% (was 80%).<br>Leave 27 days on six days, 22.5 on five (was 20). |
 
 ## Salary table
 
@@ -276,8 +279,8 @@ Each simplification below is a model limitation of the registry. An open limitat
 
 | Document | Kind | Date | URL |
 |---|---|---|---|
-| https://www.lexplain.it/tabelle-retributive-grafici-editoriali-industria-2024-2026/ | tabella_retributiva | 2024-12-20 | [↗](https://www.lexplain.it/tabelle-retributive-grafici-editoriali-industria-2024-2026/) |
-| https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=156 | tabella_retributiva | 2026-07-01 | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=156) |
+| Ipotesi di accordo CCNL grafici editori 2024-2026 (CNEL G011, accordo 196244) | cnel | 2024-01-01 | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196244) |
+| CCNL grafici editoriali 2024-2026, testo (Fistel CISL Veneto) | associazione | 2024-01-01 | [↗](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf) |
 
 ??? note "Coverage notes"
     SALARY MODEL: the CCNL Grafica e Editoria Industria (G011) uses a split model with separate paga base (TEM), contingenza (frozen since 1992 per Prot. 31/07/1992), and EDR (10.33 EUR, all levels). The base_salary values in this file are the TOTAL (paga base + contingenza + EDR) per level and tranche, sourced from the official lexplain.it table (all 5 tranches) and kitech.it (July 2026 breakdown). Modeling the total as base_salary produces the same gross_monthly as the split representation. fixed_allowances is empty for all levels (no additional fixed components).
