@@ -40,7 +40,7 @@ def test_ccnl_limits_and_sources() -> None:
     logistica = rows["logistica-trasporto-confetra"].cells.limits
     assert logistica == "—"
     assert rows["ceramica-industria-confindustria"].cells.limits == "seniority"
-    assert rows["energia-petrolio-confindustria"].cells.limits == "—"
+    assert rows["gas-acqua-utilitalia"].cells.limits == "—"
     assert len(rows["anas"].sources.split(" / ")) == 4
 
 

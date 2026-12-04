@@ -378,6 +378,9 @@
     "agreement/elettrico-elettricita-futura.json": [
       "elettrico-elettricita-futura/leave_six_day_week"
     ],
+    "agreement/energia-petrolio-confindustria.json": [
+      "energia-petrolio-confindustria/sunday_night_overtime"
+    ],
     "agreement/esercizi-cinematografici-anec.json": [
       "esercizi-cinematografici-anec/fpls_rates_approximated",
       "esercizi-cinematografici-anec/ordinary_hours_over_eight",

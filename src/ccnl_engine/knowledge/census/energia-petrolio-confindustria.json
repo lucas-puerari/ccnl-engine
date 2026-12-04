@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "ccnl_id": "energia-petrolio-confindustria",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "sunday_night_overtime",
+      "institute": "overtime",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "SUNDAY NIGHT OVERTIME (Art. 28 c. 2, PDF p. 89): 'Notturno domenicale 1,75'. The engine has no work kind for night hours on a Sunday that is not a festività: it prices them at the night weekday coefficient (1.65).",
+      "calculation": "ccnl/energia-petrolio-confindustria:coverage.notes",
+      "state": "absent",
+      "remediation": "Add a Sunday night overtime kind priced at 75%.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "energia-petrolio-confindustria/sunday_night_overtime"
+        ]
+      }
+    }
+  ]
 }
