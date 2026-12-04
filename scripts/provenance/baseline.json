@@ -375,9 +375,6 @@
       "edilizia-pmi-confapi-aniem/sickness_pay_bands",
       "edilizia-pmi-confapi-aniem/territorial_sector_allowance"
     ],
-    "agreement/energia-petrolio-confindustria.json": [
-      "energia-petrolio-confindustria/sunday_night_overtime"
-    ],
     "agreement/esercizi-cinematografici-anec.json": [
       "esercizi-cinematografici-anec/fpls_rates_approximated",
       "esercizi-cinematografici-anec/ordinary_hours_over_eight",

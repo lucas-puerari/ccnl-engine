@@ -20,6 +20,9 @@ class OvertimeKind(StrEnum):
             domenica", 30%); without a band, as ``WEEKDAY``.  Night, rest-day
             and holiday overtime keep their own kinds.
         NIGHT_HOLIDAY: Night overtime on a public holiday (festivo notturno).
+        NIGHT_SUNDAY: Night overtime on a Sunday that is not a holiday, where
+            the CCNL pays it apart (Energia art. 28: "Notturno domenicale
+            1,75"); without a band, as ``NIGHT``.
         SUPPLEMENTARY: Part-time hours beyond the agreed ones within the full
             week (D.Lgs. 81/2015 art. 6 c. 2), at the supplementare band.
         ELASTIC_PLACEMENT: Part-time hours moved to another time under an
@@ -45,6 +48,7 @@ class OvertimeKind(StrEnum):
     HOLIDAY = "holiday"
     REST_DAY = "rest_day"
     NIGHT_HOLIDAY = "night_holiday"
+    NIGHT_SUNDAY = "night_sunday"
     SATURDAY = "saturday"
     SUNDAY = "sunday"
     SUPPLEMENTARY = "supplementare"
