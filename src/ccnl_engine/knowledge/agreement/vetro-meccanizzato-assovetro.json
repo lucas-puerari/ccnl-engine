@@ -113,23 +113,30 @@
             "valid_until": "2024-01-01",
             "value": "1577.92",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. F",
+                "quote": "F  1  100  1.577,92  -  1.611,50  -  1.646,57  -"
               },
+              "transformation": "Tabella A, settori meccanizzati, level F: 1577.92 from 2023-03-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -137,23 +144,30 @@
             "valid_until": "2025-04-01",
             "value": "1611.50",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. F",
+                "quote": "F  1  100  1.577,92  -  1.611,50  -  1.646,57  -"
               },
+              "transformation": "Tabella A, settori meccanizzati, level F: 1611.50 from 2024-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2024-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -161,23 +175,30 @@
             "valid_until": "2026-01-01",
             "value": "1646.57",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. F",
+                "quote": "F  1  100  1.577,92  -  1.611,50  -  1.646,57  -"
               },
+              "transformation": "Tabella A, settori meccanizzati, level F: 1646.57 from 2025-04-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -185,23 +206,30 @@
             "valid_until": "2026-10-01",
             "value": "1683.88",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "kitech-vetro-meccanizzato-categ215",
-                  "title": "Tabelle retributive CCNL Settori meccanizzati Vetro Industrie — KITech",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=215"
+                  "document_id": "vetro-c20fa051",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
+                  "sha256": "c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c"
                 },
-                "section": "Settori meccanizzati — minimi tabellari 01/01/2026"
+                "page": "3",
+                "section": "Tabella A, Settori meccanizzati, MINIMI CONTRATTUALI; riga categoria F; nessun articolo numerato",
+                "quote": "Tabella “A”\nSettori meccanizzati *\nMINIMI CONTRATTUALI\nMinimi al 1/1/26  Minimi al 1/10/26  Minimi al 1/1/27  Minimi al 1/6/27  Minimi al 1/7/28\nCat. P.O. Param.  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo\nF 1 100 1.683,88 - 1.695,07 - 1.717,46 - 1.736,12 - 1.792,09 -"
               },
+              "transformation": "Tabella A, settori meccanizzati, level F: 1683.88 from 2026-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2026-01-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -436,23 +464,30 @@
             "valid_until": "2024-01-01",
             "value": "1703.45",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. E",
+                "quote": "E  2  125  1.703,45  138,66  1.741,06  143,03  1.780,34  147,59"
               },
+              "transformation": "Tabella A, settori meccanizzati, level E: 1703.45 from 2023-03-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -460,23 +495,30 @@
             "valid_until": "2025-04-01",
             "value": "1741.06",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. E",
+                "quote": "E  2  125  1.703,45  138,66  1.741,06  143,03  1.780,34  147,59"
               },
+              "transformation": "Tabella A, settori meccanizzati, level E: 1741.06 from 2024-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2024-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -484,23 +526,30 @@
             "valid_until": "2026-01-01",
             "value": "1780.34",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. E",
+                "quote": "E  2  125  1.703,45  138,66  1.741,06  143,03  1.780,34  147,59"
               },
+              "transformation": "Tabella A, settori meccanizzati, level E: 1780.34 from 2025-04-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -508,23 +557,30 @@
             "valid_until": "2026-10-01",
             "value": "1822.13",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "kitech-vetro-meccanizzato-categ215",
-                  "title": "Tabelle retributive CCNL Settori meccanizzati Vetro Industrie — KITech",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=215"
+                  "document_id": "vetro-c20fa051",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
+                  "sha256": "c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c"
                 },
-                "section": "Settori meccanizzati — minimi tabellari 01/01/2026"
+                "page": "3",
+                "section": "Tabella A, Settori meccanizzati, MINIMI CONTRATTUALI; riga categoria E; nessun articolo numerato",
+                "quote": "Tabella “A”\nSettori meccanizzati *\nMINIMI CONTRATTUALI\nMinimi al 1/1/26  Minimi al 1/10/26  Minimi al 1/1/27  Minimi al 1/6/27  Minimi al 1/7/28\nCat. P.O. Param.  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo\nE 2 125 1.822,13 152,44 1.834,67 153,89 1.859,74 156,81 1.880,64 159,23 1.943,33 166,50"
               },
+              "transformation": "Tabella A, settori meccanizzati, level E: 1822.13 from 2026-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2026-01-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -1293,23 +1349,30 @@
             "valid_until": "2024-01-01",
             "value": "1938.92",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. D",
+                "quote": "D  2  147  1.938,92  140,43  1.983,92  144,80  2.030,92  149,36"
               },
+              "transformation": "Tabella A, settori meccanizzati, level D: 1938.92 from 2023-03-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -1317,23 +1380,30 @@
             "valid_until": "2025-04-01",
             "value": "1983.92",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. D",
+                "quote": "D  2  147  1.938,92  140,43  1.983,92  144,80  2.030,92  149,36"
               },
+              "transformation": "Tabella A, settori meccanizzati, level D: 1983.92 from 2024-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2024-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -1341,23 +1411,30 @@
             "valid_until": "2026-01-01",
             "value": "2030.92",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. D",
+                "quote": "D  2  147  1.938,92  140,43  1.983,92  144,80  2.030,92  149,36"
               },
+              "transformation": "Tabella A, settori meccanizzati, level D: 2030.92 from 2025-04-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -1365,23 +1442,30 @@
             "valid_until": "2026-10-01",
             "value": "2080.92",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "kitech-vetro-meccanizzato-categ215",
-                  "title": "Tabelle retributive CCNL Settori meccanizzati Vetro Industrie — KITech",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=215"
+                  "document_id": "vetro-c20fa051",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
+                  "sha256": "c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c"
                 },
-                "section": "Settori meccanizzati — minimi tabellari 01/01/2026"
+                "page": "3",
+                "section": "Tabella A, Settori meccanizzati, MINIMI CONTRATTUALI; riga categoria D; nessun articolo numerato",
+                "quote": "Tabella “A”\nSettori meccanizzati *\nMINIMI CONTRATTUALI\nMinimi al 1/1/26  Minimi al 1/10/26  Minimi al 1/1/27  Minimi al 1/6/27  Minimi al 1/7/28\nCat. P.O. Param.  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo\nD 2 147 2.080,92 154,21 2.095,92 155,67 2.125,92 158,58 2.150,92 161,01 2.225,92 168,29"
               },
+              "transformation": "Tabella A, settori meccanizzati, level D: 2080.92 from 2026-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2026-01-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -2150,23 +2234,30 @@
             "valid_until": "2024-01-01",
             "value": "2187.68",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. C",
+                "quote": "C  2  161  2.187,68  42,44  2.240,40  43,79  2.295,47  45,19"
               },
+              "transformation": "Tabella A, settori meccanizzati, level C: 2187.68 from 2023-03-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -2174,23 +2265,30 @@
             "valid_until": "2025-04-01",
             "value": "2240.40",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. C",
+                "quote": "C  2  161  2.187,68  42,44  2.240,40  43,79  2.295,47  45,19"
               },
+              "transformation": "Tabella A, settori meccanizzati, level C: 2240.40 from 2024-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2024-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -2198,23 +2296,30 @@
             "valid_until": "2026-01-01",
             "value": "2295.47",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. C",
+                "quote": "C  2  161  2.187,68  42,44  2.240,40  43,79  2.295,47  45,19"
               },
+              "transformation": "Tabella A, settori meccanizzati, level C: 2295.47 from 2025-04-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -2222,23 +2327,30 @@
             "valid_until": "2026-10-01",
             "value": "2354.05",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "kitech-vetro-meccanizzato-categ215",
-                  "title": "Tabelle retributive CCNL Settori meccanizzati Vetro Industrie — KITech",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=215"
+                  "document_id": "vetro-c20fa051",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
+                  "sha256": "c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c"
                 },
-                "section": "Settori meccanizzati — minimi tabellari 01/01/2026"
+                "page": "3",
+                "section": "Tabella A, Settori meccanizzati, MINIMI CONTRATTUALI; riga categoria C; nessun articolo numerato",
+                "quote": "Tabella “A”\nSettori meccanizzati *\nMINIMI CONTRATTUALI\nMinimi al 1/1/26  Minimi al 1/10/26  Minimi al 1/1/27  Minimi al 1/6/27  Minimi al 1/7/28\nCat. P.O. Param.  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo\nC 1 157 2.354,05 - 2.371,62 - 2.406,77 - 2.436,06 - 2.523,93 -"
               },
+              "transformation": "Tabella A, settori meccanizzati, level C: 2354.05 from 2026-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2026-01-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -2740,23 +2852,30 @@
             "valid_until": "2024-01-01",
             "value": "2427.18",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. B",
+                "quote": "B  2  184  2.427,18  61,11  2.487,29  62,79  2.550,07  64,55"
               },
+              "transformation": "Tabella A, settori meccanizzati, level B: 2427.18 from 2023-03-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -2764,23 +2883,30 @@
             "valid_until": "2025-04-01",
             "value": "2487.29",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. B",
+                "quote": "B  2  184  2.427,18  61,11  2.487,29  62,79  2.550,07  64,55"
               },
+              "transformation": "Tabella A, settori meccanizzati, level B: 2487.29 from 2024-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2024-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -2788,23 +2914,30 @@
             "valid_until": "2026-01-01",
             "value": "2550.07",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. B",
+                "quote": "B  2  184  2.427,18  61,11  2.487,29  62,79  2.550,07  64,55"
               },
+              "transformation": "Tabella A, settori meccanizzati, level B: 2550.07 from 2025-04-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -2812,23 +2945,30 @@
             "valid_until": "2026-10-01",
             "value": "2616.86",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "kitech-vetro-meccanizzato-categ215",
-                  "title": "Tabelle retributive CCNL Settori meccanizzati Vetro Industrie — KITech",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=215"
+                  "document_id": "vetro-c20fa051",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
+                  "sha256": "c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c"
                 },
-                "section": "Settori meccanizzati — minimi tabellari 01/01/2026"
+                "page": "3",
+                "section": "Tabella A, Settori meccanizzati, MINIMI CONTRATTUALI; riga categoria B; nessun articolo numerato",
+                "quote": "Tabella “A”\nSettori meccanizzati *\nMINIMI CONTRATTUALI\nMinimi al 1/1/26  Minimi al 1/10/26  Minimi al 1/1/27  Minimi al 1/6/27  Minimi al 1/7/28\nCat. P.O. Param.  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo\nB 1 179 2.616,86 - 2.636,90 - 2.676,97 - 2.710,37 - 2.810,56 -"
               },
+              "transformation": "Tabella A, settori meccanizzati, level B: 2616.86 from 2026-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2026-01-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -3330,23 +3470,30 @@
             "valid_until": "2024-01-01",
             "value": "2661.69",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. A",
+                "quote": "A  2  207  2.661,69  63,62  2.729,19  65,63  2.799,69  67,73"
               },
+              "transformation": "Tabella A, settori meccanizzati, level A: 2661.69 from 2023-03-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2023-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -3354,23 +3501,30 @@
             "valid_until": "2025-04-01",
             "value": "2729.19",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. A",
+                "quote": "A  2  207  2.661,69  63,62  2.729,19  65,63  2.799,69  67,73"
               },
+              "transformation": "Tabella A, settori meccanizzati, level A: 2729.19 from 2024-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2024-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -3378,23 +3532,30 @@
             "valid_until": "2026-01-01",
             "value": "2799.69",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "esterinocafasso-vetro-2023-2025",
-                  "title": "Industrie del Vetro, Lampade e Display — Tabelle retributive 2023-2025",
-                  "kind": "tabella_retributiva",
-                  "url": "https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/"
+                  "document_id": "vetro-256b910b",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
-                "section": "Settori meccanizzati — minimi tabellari"
+                "page": "197",
+                "section": "Art. 26, comma 1; Tabella “A” — Settori meccanizzati (produzione del vetro, con esclusione dei settori del vetro piano e delle lane e filati); cat. A",
+                "quote": "A  2  207  2.661,69  63,62  2.729,19  65,63  2.799,69  67,73"
               },
+              "transformation": "Tabella A, settori meccanizzati, level A: 2799.69 from 2025-04-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2023-03-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -3402,23 +3563,30 @@
             "valid_until": "2026-10-01",
             "value": "2874.69",
             "provenance": {
-              "status": "assumed",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "kitech-vetro-meccanizzato-categ215",
-                  "title": "Tabelle retributive CCNL Settori meccanizzati Vetro Industrie — KITech",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=215"
+                  "document_id": "vetro-c20fa051",
+                  "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
+                  "sha256": "c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c"
                 },
-                "section": "Settori meccanizzati — minimi tabellari 01/01/2026"
+                "page": "3",
+                "section": "Tabella A, Settori meccanizzati, MINIMI CONTRATTUALI; riga categoria A; nessun articolo numerato",
+                "quote": "Tabella “A”\nSettori meccanizzati *\nMINIMI CONTRATTUALI\nMinimi al 1/1/26  Minimi al 1/10/26  Minimi al 1/1/27  Minimi al 1/6/27  Minimi al 1/7/28\nCat. P.O. Param.  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo  Min. Ipo\nA 1 201 2.874,69 - 2.897,19 - 2.942,19 - 2.979,69 - 3.092,19 -"
               },
+              "transformation": "Tabella A, settori meccanizzati, level A: 2874.69 from 2026-01-01 (read on the page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-17T00:00:00",
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "effective_from": "2026-01-01"
-              },
-              "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+              }
             }
           },
           {
@@ -3907,9 +4075,30 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "vetro-e91271f8",
+                "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "107",
+              "section": "Art. 33, comma 1",
+              "quote": "Art. 33 — 13° mensilità\nIn occasione delle feste di Natale l’Azienda corrisponderà al lavoratore una 13esima mensilità di importo pari alla retribuzione globale mensile di fatto. La corresponsione di tale mensilità avverrà normalmente alla Vigilia di Natale."
+            },
+            "transformation": "Art. 33: a tredicesima, 13 monthly pays.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+            }
           }
         }
       ]
@@ -4087,18 +4276,30 @@
               "valid_until": "2027-01-01",
               "value": "0.0175",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "assovetro-rinnovo-2026-04-09",
-                    "title": "Accordo di rinnovo CCNL Vetro Industrie 2026-2028 — Assovetro/Filctem-CGIL",
-                    "kind": "altro",
-                    "url": "https://confindustriatoscanacentroecosta.it/ccnl-vetro-industria-ipotesi-di-accordo-e-nuovi-minimi-tabellari/"
+                    "document_id": "vetro-256b910b",
+                    "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                    "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                   },
-                  "section": "Fonchim — contribuzione datoriale"
+                  "page": "20",
+                  "section": "Capitolo III, Previdenza complementare — Contributi e spese di gestione; comma «Sulle retribuzioni utili per il TFR (a decorrere dal 1° febbraio 2016)»",
+                  "quote": "Sulle retribuzioni utili per il TFR (a decorrere dal 1° febbraio 2016):\n• 1,50% a carico dell’impresa\n• 1,50% a carico del lavoratore [...] Resta fermo che a decorrere dal 1° gennaio 2008, l’impresa verserà per ogni lavoratore dipendente iscritto a Fonchim un ulteriore contributo destinato esclusivamente al fondo di categoria fissato nello 0,20% della retribuzione utile per il calcolo del TFR, che verrà messa a disposizione degli organi sociali di Fonchim affinché venga fornita agli iscritti al Fondo una copertura assicurativa nel caso di premorienza o invalidità permanente. Tale contributo passa allo 0,25% con decorrenza gennaio 2022."
                 },
-                "transformation": "2.0% less the 0.5% increase of 1 January 2027 stated by the source, plus the 0.25% insurance contribution: 1.50% + 0.25% = 1.75%.",
-                "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+                "transformation": "1.50% of the TFR base (p. 20) plus the 0.25% insurance contribution for premorienza and invalidità from January 2022 (p. 21): 1.75% from the employer.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2016-02-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+                }
               }
             },
             {
@@ -4106,24 +4307,30 @@
               "valid_until": null,
               "value": "0.0225",
               "provenance": {
-                "status": "assumed",
+                "status": "verified",
                 "location": {
                   "source_document": {
-                    "document_id": "assovetro-rinnovo-2026-04-09",
-                    "title": "Accordo di rinnovo CCNL Vetro Industrie 2026-2028 — Assovetro/Filctem-CGIL",
-                    "kind": "altro",
-                    "url": "https://confindustriatoscanacentroecosta.it/ccnl-vetro-industria-ipotesi-di-accordo-e-nuovi-minimi-tabellari/"
+                    "document_id": "vetro-555b4ffc",
+                    "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028.pdf",
+                    "sha256": "555b4ffc28096fd226f073f44e150cca0239eebda7e8e863edf15808519d8a5b"
                   },
-                  "section": "Fonchim — contribuzione datoriale"
+                  "page": "16",
+                  "section": "TRATTAMENTO ECONOMICO, TEC, comma 1 (senza articolo numerato)",
+                  "quote": "TEC: A partire dal 1° gennaio 2027, incremento di 0,5% della contribuzione dovuta dall’azienda per ogni lavoratore iscritto al FONCHIM."
                 },
+                "transformation": "Fonchim rate 0.0225 from 2027-01-01.",
                 "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-09-17T00:00:00",
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2027-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
                   "verification_status": "verified",
-                  "effective_from": "2027-01-01"
-                },
-                "note": "The source raises the employer contribution by 0.5% from 1 January 2027. An earlier record dated the 2.0% rate from 2026-01-01, against its cited source. Base and rates from the Fonchim opuscolo informativo 2026 (https://www.fonchim.it/cms/resource/open/4853/opuscoloinformativo-2026.pdf, sha256 847e1e0a0594f1db69cbe5e73694af81c0cdacf19d1954fd2c6f14ebfdef1d2b): 'Contributo aderente / Contributo azienda: % sulla retribuzione utile al calcolo del TFR'. The employer rate adds the 0.25% insurance contribution for premorienza e invalidita, which the employer pays to the fund for every member ('il contributo assicurativo (0,25% a carico dell'azienda)'). The rates match the Scheda 'I destinatari e i contributi' in force from 25/03/2026 (https://www.fonchim.it/cms/resource/open/16/parte-i-scheda-i-destinatari-e-i-contributi-250326.pdf, sha256 7fd3693ca3d0d41767ef5f7e144ec490663fdb457e059af5bc625fbd831241a0). Assumed, not derived: its ruleset declares source_type 'estimated'.",
-                "transformation": "2.0% plus the 0.25% insurance contribution: 2.25%."
+                  "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+                }
               }
             }
           ]
@@ -4134,7 +4341,33 @@
             {
               "valid_from": "2026-01-01",
               "valid_until": null,
-              "value": "0.0150"
+              "value": "0.0150",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "vetro-e96fe1a0",
+                    "title": "CCNL Vetro, lampade e display (Assovetro, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://www.fonchim.it/cms/resource/open/16/parte-i-scheda-i-destinatari-e-i-contributi-250326.pdf",
+                    "sha256": "e96fe1a00921138151f2017ac080af3171eeaaf7dfea2fae9e848fc21fbd6ae9"
+                  },
+                  "page": "1",
+                  "section": "Scheda I destinatari e i contributi, tabella Contribuzione, riga lavoratore, nota (2); non articolato",
+                  "quote": "Scheda ‘I destinatari e i contributi’ (in vigore dal 25/03/2026)\nLavoratori dipendenti del settore:              Farmaceutico,          Vetro,\n                                                 Abrasivi, Gpl Coibenti Lampade\n                    lavoratore (2)                          1,20%       1,20%        1,50%\n(2) Misura minima del contributo da parte del lavoratore per avere diritto al contributo del datore di lavoro."
+                },
+                "transformation": "Fonchim employee_min_rate 0.0150 from 2026-01-01.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2026-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules"
+                }
+              }
             }
           ]
         }
@@ -4304,6 +4537,46 @@
         "checked": [
           "parameters.accrual_rule"
         ]
+      },
+      {
+        "id": "2026-12-04-ai-vetro-meccanizzato-assovetro-weak-rules",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Minimi of Tabella A (settori meccanizzati), Fonchim rates and the tredicesima: quotes located in the signed texts (CNEL 135749, 192160; rinnovo 9 April 2026; Fonchim scheda 25/03/2026) by sha256 and page.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+            "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028.pdf",
+            "sha256": "555b4ffc28096fd226f073f44e150cca0239eebda7e8e863edf15808519d8a5b"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
+            "sha256": "c20fa051273aff50e46189f2a39cabf21182270204459181aea96c1cf765896c"
+          },
+          {
+            "url": "https://www.fonchim.it/cms/resource/open/16/parte-i-scheda-i-destinatari-e-i-contributi-250326.pdf",
+            "sha256": "e96fe1a00921138151f2017ac080af3171eeaaf7dfea2fae9e848fc21fbd6ae9"
+          }
+        ],
+        "findings": [
+          "28 values equal to the signed texts; the 2023-2025 Tabella A read on the page image of the CCNL 21 May 2024 (CNEL 192160, p. 197).",
+          "Fonchim 1.75% from 2023: 1.50% plus the 0.25% insurance contribution of January 2022 (pp. 20-21)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "parameters.employer_funds",
+          "parameters.additional_months"
+        ]
       }
     ]
   },
@@ -4316,7 +4589,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "837cd1acd05dbe56c88a63e775d603e704884f68c98568a275a21de2da5d8840"
+    "source_hash": "e19840cf5c31aeeef28ab2949cf62037cbb7391dbd635a917b42529646902d4b"
   },
   "work_rules": {
     "parental_hourly": {
