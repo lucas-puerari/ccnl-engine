@@ -16,6 +16,7 @@ __all__ = [
     "ProlongedComporto",
     "check_windows",
     "window_of",
+    "window_of_illness",
 ]
 
 
@@ -157,11 +158,16 @@ class ComportoWindow(ComportoBand):
             place of ``window_months`` when the CCNL counts days (Studi art.
             121: "un periodo di 365 giorni partendo a ritroso dell'ultimo
             evento morboso"); ``None`` uses the months.
+        serious_window_months: Months of the window of a serious illness,
+            when the CCNL counts it over its own (Legno-lapidei artigianato
+            art. 49, renewal 2022: "12 mesi in un periodo di 24 mesi
+            consecutivi" against 18); ``None`` uses ``window_months``.
     """
 
     window_months: int = Field(ge=1)
     hospital_excluded: bool = False
     window_days: int | None = Field(default=None, ge=1)
+    serious_window_months: int | None = Field(default=None, ge=1)
 
     def first_day(self, day: date) -> date:
         """Return the first day of the window that ends on ``day``.
@@ -197,3 +203,18 @@ def window_of[Band: ComportoBand](windows: Sequence[Band], months: int) -> Band 
     """
     held = [w for w in windows if w.seniority_months_from <= months]
     return held[-1] if held else None
+
+
+def window_of_illness(
+    windows: Sequence[ComportoWindow], months: int, *, serious: bool
+) -> ComportoWindow | None:
+    """Return the window of a seniority of ``months`` and of the illness.
+
+    Returns:
+        The window of :func:`window_of`, over its ``serious_window_months``
+        for a serious illness that has them; ``None`` without any.
+    """
+    found = window_of(windows, months)
+    if found is None or not serious or found.serious_window_months is None:
+        return found
+    return found.model_copy(update={"window_months": found.serious_window_months})

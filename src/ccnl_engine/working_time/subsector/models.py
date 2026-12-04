@@ -25,6 +25,10 @@ class SubsectorRules(BaseModel):
     Attributes:
         sickness_rules: Sickness rules of the sub-sector, ``None`` to keep
             the CCNL's.
+        sickness_rules_by_category: Sickness rules of the workers of a
+            category in the sub-sector, in place of the CCNL's by category
+            (Legno-lapidei artigianato art. 49: operai and impiegati of the
+            lapidei apart from those of the legno); empty to keep them.
         hourly_divisor_by_category: Hourly divisor of the workers of a
             category, in place of the CCNL's.
         hourly_minimum_by_level: Directly quoted hourly minimums, not monthly
@@ -38,6 +42,9 @@ class SubsectorRules(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     sickness_rules: SicknessRules | None = None
+    sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
+        default_factory=dict
+    )
     hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )

@@ -30,7 +30,7 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
-from ccnl_engine.sickness.comporto.models import window_of
+from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 
@@ -132,11 +132,11 @@ class YearTreatment:
 
     @cached_property
     def window(self) -> ComportoWindow | None:
-        """Comporto window of the seniority on the first day of the episode.
-
-        An unknown seniority takes the first window.
-        """
-        return window_of(self.rules.comporto_windows, self._months)
+        """Comporto window of the seniority (the first if unknown) and illness."""
+        serious = bool(self.episode.serious_illness)
+        return window_of_illness(
+            self.rules.comporto_windows, self._months, serious=serious
+        )
 
     @cached_property
     def band(self) -> ComportoBand | None:
