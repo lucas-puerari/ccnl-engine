@@ -147,6 +147,14 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 84, CCNL 28 marzo 2023, PDF pp. 115-116, https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf, sha256 cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7): 'L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero.' Chiarimento a verbale: 'il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti.' Modelled as sickness_rules.comporto_windows (395 days within 912, hospital stays left out); the 455 days of a serious oncological illness are not modelled."
+      },
+      {
+        "kind": "info",
+        "text": "SECTORS: the level table is that of the settore turismo (Tabella B); the settore sanitario (EmployerProfile.subsector settore_sanitario, Tabella 2/B) had its own tranches until April 2025 (1 June 2024, 1 April 2025); from October 2025 the two coincide. The 2026 tranches come from the Assosistema circular of the renewal of 2026."
+      },
+      {
+        "kind": "info",
+        "text": "PARAMETERS FROM 2025: the divisor 173 (art. 73, PDF p. 104 \"La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173\"), the 13th month (art. 111) and the increments of art. 50 (Base € 6,71 ... Consolidato € 11,88) are in the CCNL 2023 (CNEL 245795) as in the 2026 renewal: their periods start on 1 January 2025. The incentivo di modulo (Tabelle B and 2/B, e.g. 52,68 for A2 and 103,25 for C3 and D2) and the indennità di funzione of 130,00 are the same in the CCNL 2023."
       }
     ]
   },
@@ -154,7 +162,7 @@
     "hourly_divisor": {
       "periods": [
         {
-          "valid_from": "2026-05-01",
+          "valid_from": "2025-01-01",
           "valid_until": null,
           "value": "173"
         }
@@ -163,7 +171,7 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2026-05-01",
+          "valid_from": "2025-01-01",
           "valid_until": null,
           "value": "13",
           "provenance": {
@@ -192,7 +200,7 @@
         "A1": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "6.71"
             }
@@ -201,7 +209,7 @@
         "A2": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "6.97"
             }
@@ -210,7 +218,7 @@
         "A3": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "7.23"
             }
@@ -219,7 +227,7 @@
         "B1": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "7.23"
             }
@@ -228,7 +236,7 @@
         "B2": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "8.00"
             }
@@ -237,7 +245,7 @@
         "B3": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "8.26"
             }
@@ -246,7 +254,7 @@
         "C1": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "8.26"
             }
@@ -255,7 +263,7 @@
         "C2": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "9.81"
             }
@@ -264,7 +272,7 @@
         "C3": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "11.88"
             }
@@ -273,7 +281,7 @@
         "D2": {
           "periods": [
             {
-              "valid_from": "2026-05-01",
+              "valid_from": "2025-01-01",
               "valid_until": null,
               "value": "11.88"
             }
@@ -424,6 +432,99 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "1468.21",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Operativa Base              1.432,50             0 1.468,21             0 1.507,89              0 1.523,77              0"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1507.89",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Operativa Base              1.432,50             0 1.468,21             0 1.507,89              0 1.523,77              0"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "1523.77",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Operativa Base              1.432,50             0 1.468,21             0 1.507,89              0 1.523,77              0"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
             "value": "1563.45",
@@ -551,6 +652,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "1472.18",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Operativa Base              1.416,62             0 1.432,50              0 1.472,18             0 1.523,77              0"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "1523.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Operativa Base              1.416,62             0 1.432,50              0 1.472,18             0 1.523,77              0"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "1563.45",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "1579.32",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "1619.00",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Base (A1), column 'Aumento Ottobre 2027'",
+                  "quote": "Base (A1) [...] €39,68"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "1666.62",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Base (A1), column 'Aumento Ottobre 2028'",
+                  "quote": "Base (A1) [...] €47,62"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -559,6 +836,99 @@
       "description": "Livello A2 — semi-skilled workers, assisted operations",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "1659.17",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      1.618,10       52,68 1.659,17          52,68 1.704,80         52,68 1.723,06          52,68"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1704.80",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      1.618,10       52,68 1.659,17          52,68 1.704,80         52,68 1.723,06          52,68"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "1723.06",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      1.618,10       52,68 1.659,17          52,68 1.704,80         52,68 1.723,06          52,68"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -676,7 +1046,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "52.68"
               }
@@ -719,6 +1089,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "1663.73",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Centrato      1.599,84       52,68 1.618,10          52,68 1.663,73          52,68 1.723,06          52,68"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "1723.06",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Centrato      1.599,84       52,68 1.618,10          52,68 1.663,73          52,68 1.723,06          52,68"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "1768.69",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "1786.94",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "1832.57",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Centrato (A2), column 'Aumento Ottobre 2027'",
+                  "quote": "Centrato (A2) [...] €45,63"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "1887.33",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Centrato (A2), column 'Aumento Ottobre 2028'",
+                  "quote": "Centrato (A2) [...] €54,76"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -727,6 +1273,99 @@
       "description": "Livello A3 — qualified workers, autonomous standard operations",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "1745.83",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 1.701,90         57,00 1.745,83          57,00 1.794,64          57,00 1.814,16         57,00"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1794.64",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 1.701,90         57,00 1.745,83          57,00 1.794,64          57,00 1.814,16         57,00"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "1814.16",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 1.701,90         57,00 1.745,83          57,00 1.794,64          57,00 1.814,16         57,00"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -844,7 +1483,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "57.00"
               }
@@ -887,6 +1526,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "1750.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Consolidato 1.682,37         57,00 1.701,90          57,00 1.750,71          57,00 1.814,16          57,00"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "1814.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Consolidato 1.682,37         57,00 1.701,90          57,00 1.750,71          57,00 1.814,16          57,00"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "1862.97",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "1882.49",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "1931.30",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Consolidato (A3), column 'Aumento Ottobre 2027'",
+                  "quote": "Consolidato (A3) [...] €48,81"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "1989.87",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Consolidato (A3), column 'Aumento Ottobre 2028'",
+                  "quote": "Consolidato (A3) [...] €58,57"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -895,6 +1710,99 @@
       "description": "Livello B1 — skilled workers, complex laundry and sterilisation operations",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "1777.54",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Qualificata Base            1.732,54       59,76 1.777,54          59,76 1.827,54          59,76 1.847,54         59,76"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1827.54",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Qualificata Base            1.732,54       59,76 1.777,54          59,76 1.827,54          59,76 1.847,54         59,76"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "1847.54",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Qualificata Base            1.732,54       59,76 1.777,54          59,76 1.827,54          59,76 1.847,54         59,76"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -1012,7 +1920,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "59.76"
               }
@@ -1055,6 +1963,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "1782.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Qualificata Base            1.712,54       59,76 1.732,54          59,76 1.782,54          59,76 1.847,54          59,76"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "1847.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Qualificata Base            1.712,54       59,76 1.732,54          59,76 1.782,54          59,76 1.847,54          59,76"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "1897.54",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "1917.54",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "1967.54",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Base (B1), column 'Aumento Ottobre 2027'",
+                  "quote": "Base (B1) [...] €50,00"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "2027.54",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Base (B1), column 'Aumento Ottobre 2028'",
+                  "quote": "Base (B1) [...] €60,00"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1063,6 +2147,99 @@
       "description": "Livello B2 — specialist workers, multi-task roles with technical responsibility",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "1861.83",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      1.813,25       65,39 1.861,83          65,39 1.915,79          65,39 1.937,38         65,39"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "1915.79",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      1.813,25       65,39 1.861,83          65,39 1.915,79          65,39 1.937,38         65,39"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "1937.38",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      1.813,25       65,39 1.861,83          65,39 1.915,79          65,39 1.937,38         65,39"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -1180,7 +2357,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "65.39"
               }
@@ -1223,6 +2400,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "1867.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Centrato      1.791,67       65,39 1.813,25          65,39 1.867,22          65,39 1.937,38          65,39"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "1937.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Centrato      1.791,67       65,39 1.813,25          65,39 1.867,22          65,39 1.937,38          65,39"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "1991.35",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "2012.94",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "2066.91",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Centrato (B2), column 'Aumento Ottobre 2027'",
+                  "quote": "Centrato (B2) [...] €53,97"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "2131.67",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Centrato (B2), column 'Aumento Ottobre 2028'",
+                  "quote": "Centrato (B2) [...] €64,76"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1231,6 +2584,99 @@
       "description": "Livello B3 — highly qualified workers, team coordination and process oversight",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "2026.58",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 1.970,15         75,51 2.026,58          75,51 2.089,28          75,51 2.114,36          75,51"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2089.28",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 1.970,15         75,51 2.026,58          75,51 2.089,28          75,51 2.114,36          75,51"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "2114.36",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 1.970,15         75,51 2.026,58          75,51 2.089,28          75,51 2.114,36          75,51"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -1348,7 +2794,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "75.51"
               }
@@ -1391,6 +2837,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "2032.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Consolidato 1.945,07         75,51 1.970,15          75,51 2.032,85          75,51 2.114,36          75,51"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "2114.36",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Consolidato 1.945,07         75,51 1.970,15          75,51 2.032,85          75,51 2.114,36          75,51"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "2177.06",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "2202.14",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "2264.84",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Consolidato (B3), column 'Aumento Ottobre 2027'",
+                  "quote": "Consolidato (B3) [...] €62,70"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "2340.08",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Consolidato (B3), column 'Aumento Ottobre 2028'",
+                  "quote": "Consolidato (B3) [...] €75,24"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1399,6 +3021,99 @@
       "description": "Livello C1 — senior specialists, supervisory and quality-control functions",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "2096.74",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Tecnica e     Base          2.039,24       78,76 2.096,74          78,76 2.160,63         78,76 2.186,19          78,76"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2160.63",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Tecnica e     Base          2.039,24       78,76 2.096,74          78,76 2.160,63         78,76 2.186,19          78,76"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "2186.19",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Tecnica e     Base          2.039,24       78,76 2.096,74          78,76 2.160,63         78,76 2.186,19          78,76"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -1516,7 +3231,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "78.76"
               }
@@ -1559,6 +3274,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "2103.13",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Tecnica e     Base          2.013,69       78,76 2.039,24          78,76 2.103,13          78,76 2.186,19          78,76"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "2186.19",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Tecnica e     Base          2.013,69       78,76 2.039,24          78,76 2.103,13          78,76 2.186,19          78,76"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "2250.08",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "2275.64",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "2339.53",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Base (C1), column 'Aumento Ottobre 2027'",
+                  "quote": "Base (C1) [...] €63,89"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "2416.20",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Base (C1), column 'Aumento Ottobre 2028'",
+                  "quote": "Base (C1) [...] €76,67"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1567,6 +3458,99 @@
       "description": "Livello C2 — area managers, planning and operational leadership",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "2351.22",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      2.281,94       93,44 2.351,22          93,44 2.428,21         93,44 2.459,00          93,44"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2428.21",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      2.281,94       93,44 2.351,22          93,44 2.428,21         93,44 2.459,00          93,44"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "2459.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      2.281,94       93,44 2.351,22          93,44 2.428,21         93,44 2.459,00          93,44"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -1684,7 +3668,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "93.44"
               }
@@ -1727,6 +3711,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "2358.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Centrato      2.251,14       93,44 2.281,94          93,44 2.358,92          93,44 2.459,00          93,44"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "2459.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Centrato      2.251,14       93,44 2.281,94          93,44 2.358,92          93,44 2.459,00          93,44"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "2535.98",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "2566.77",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "2643.75",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Centrato (C2), column 'Aumento Ottobre 2027'",
+                  "quote": "Centrato (C2) [...] €76,98"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "2736.13",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Centrato (C2), column 'Aumento Ottobre 2028'",
+                  "quote": "Centrato (C2) [...] €92,38"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1735,6 +3895,99 @@
       "description": "Livello C3 — senior managers, strategic operational responsibility",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "2738.77",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 2.649,84        103,25 2.738,77         103,25 2.837,58        103,25 2.877,10         103,25"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2837.58",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 2.649,84        103,25 2.738,77         103,25 2.837,58        103,25 2.877,10         103,25"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "2877.10",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Consolidato 2.649,84        103,25 2.738,77         103,25 2.837,58        103,25 2.877,10         103,25"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -1852,7 +4105,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "103.25"
               }
@@ -1895,6 +4148,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "2748.65",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Consolidato 2.610,31        103,25 2.649,84         103,25 2.748,65         103,25 2.877,10        103,25"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "2877.10",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Consolidato 2.610,31        103,25 2.649,84         103,25 2.748,65         103,25 2.877,10        103,25"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "2975.91",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "3015.43",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "3114.24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Consolidato (C3), column 'Aumento Ottobre 2027'",
+                  "quote": "Consolidato (C3) [...] €98,81"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "3232.81",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Consolidato (C3), column 'Aumento Ottobre 2028'",
+                  "quote": "Consolidato (C3) [...] €118,57"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1904,6 +4333,99 @@
       "description": "Livello D2 — quadri, executive management (L. 190/1985)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2025-05-01",
+            "value": "2738.77",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      2.649,84      103,25 2.738,77         103,25 2.837,58        103,25 2.877,10         103,25"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": "2025-10-01",
+            "value": "2837.58",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      2.649,84      103,25 2.738,77         103,25 2.837,58        103,25 2.877,10         103,25"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-05-01",
+            "value": "2877.10",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-245795-lavanderie-2023",
+                  "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                  "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                },
+                "page": "146",
+                "section": "TABELLA B – RETRIBUZIONI DI MODULO – SETTORE TURISMO",
+                "quote": "Centrato      2.649,84      103,25 2.738,77         103,25 2.837,58        103,25 2.877,10         103,25"
+              },
+              "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+              }
+            }
+          },
           {
             "valid_from": "2026-05-01",
             "valid_until": "2026-12-01",
@@ -2021,7 +4543,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "103.25"
               }
@@ -2052,7 +4574,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-05-01",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
                 "value": "130.00"
               }
@@ -2095,6 +4617,182 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "settore_sanitario": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-04-01",
+              "value": "2748.65",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Centrato      2.610,31      103,25 2.649,84         103,25 2.748,65         103,25 2.877,10        103,25"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-05-01",
+              "value": "2877.10",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245795-lavanderie-2023",
+                    "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                    "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+                  },
+                  "page": "149",
+                  "section": "TABELLA N. 2/B – RETRIBUZIONI DI MODULO – SETTORE SANITARIO",
+                  "quote": "Centrato      2.610,31      103,25 2.649,84         103,25 2.748,65         103,25 2.877,10        103,25"
+                },
+                "transformation": "RCC (ex minimo, ex contingenza and e.d.r.) of the level; a value of 2024 still in force on 1 January 2025 is dated then.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2025-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-lavanderie-2025-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-12-01",
+              "value": "2975.91",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-10-01",
+              "value": "3015.43",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "lavanderie-industriali-assosistema",
+                    "title": "lavanderie-industriali-assosistema",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/11527-2/"
+                  },
+                  "section": "Tabella retributiva"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-09-07T15:03:36",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": "2028-10-01",
+              "value": "3114.24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Centrato (D2), column 'Aumento Ottobre 2027'",
+                  "quote": "Centrato (D2) [...] €98,81"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2027 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2027-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            },
+            {
+              "valid_from": "2028-10-01",
+              "valid_until": null,
+              "value": "3232.81",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "assosistema-circ-113-26",
+                    "title": "Assosistema Confindustria, circolare prot. 113/26-FI, rinnovo CCNL Lavanderie industriali e centrali di sterilizzazione 2026-2028 (accordo 19 maggio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.assosistema.it/wp-content/uploads/2026/05/Rinnovo-CCNL-lavanderie-industriali-centrali-di-sterilizzazione-e-servizi-medici-affini.Circ_.n.prot_.113_26.pdf",
+                    "published_on": "2026-05-20",
+                    "sha256": "99605ee8de5dfe2f1344b48b5c61369c28908518877264dbfec2c81b47e6db21"
+                  },
+                  "page": "11",
+                  "section": "Tabella degli aumenti riparametrati, row Centrato (D2), column 'Aumento Ottobre 2028'",
+                  "quote": "Centrato (D2) [...] €118,57"
+                },
+                "transformation": "The base salary in force before plus the increase of Ottobre 2028 of the signatory's table ('L'incremento salariale riparametrato al livello Base (B1) è di €180,00 [...] € 50,00 (ottobre 2027); - € 60,00 (ottobre 2028)', pp. 10-11). The circular says the table 'potrà essere oggetto di lievi modifiche relative agli arrotondamenti'; its December 2026 column matches the tranche already in this file for every level.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-14T01:00:00Z",
+                  "effective_from": "2028-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-14T01:00:00Z",
+                  "verification_status": "verified"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -2105,7 +4803,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "7236ed95042ec2fd7f0ca06d19ce2da31a0dafd1cbcfbbd80e16dc685e76ed70",
+    "source_hash": "7cc6ede66e03d3cc6b7f3c9fb58d1f41fb5a71645057a10e251f78045b7488e6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2932,6 +5630,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-lavanderie-2025-tables",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "RCC tables of 2025 of the settore turismo (Tabella B, p. 146) and sanitario (Tabella 2/B, p. 149) of the CCNL 2023 (CNEL 245795).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "The pay tables started on 1 May 2026; the window needs the 2025 tranches, different for the turismo (May and October 2025) and sanitario (April 2025) sectors."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "levels.base_salary_by_subsector"
         ]
       }
     ]

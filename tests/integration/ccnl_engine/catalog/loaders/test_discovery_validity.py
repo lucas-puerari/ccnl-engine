@@ -66,11 +66,11 @@ _SENIORITY = SeniorityFact(36, date(_YEAR, 1, 1), SenioritySource.PAYSLIP)
 #: - igiene-ambientale-utilitalia: renewal of 9 December 2025, the new
 #:   16-level classification in force from 1 February 2026
 #:   (https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551);
-#: - lavanderie-industriali-assosistema: tranche of 1 May 2026
-#:   (https://www.assosistema.it/11527-2/).
+#: - universita-tecnologi-aran: the tabellare of the tecnologi in force
+#:   from 25 February 2026.
 _LATE_TABLES = {
     "igiene-ambientale-utilitalia": date(_YEAR, 2, 1),
-    "lavanderie-industriali-assosistema": date(_YEAR, 5, 1),
+    "universita-tecnologi-aran": date(_YEAR, 2, 25),
 }
 
 
@@ -198,8 +198,11 @@ def test_a_competence_year_leaves_out_the_months_before_the_tables(
     result = _ENGINE.calculate_competence_year(plan)
 
     left_out = [u.payment.competence for u in result.uncovered_runs]
-    assert left_out == [date(_YEAR, m, 1) for m in range(1, first_day.month)]
+    expected = [
+        date(_YEAR, m, 1) for m in range(1, 13) if date(_YEAR, m, 1) < first_day
+    ]
+    assert left_out == expected
     assert not any(_window(_CONTRACTS[ccnl_id]).covers(d) for d in left_out)
-    assert all(r.period_id.month >= first_day.month for r in result.period_results)
+    assert all(r.period_id.month > len(expected) for r in result.period_results)
     assert not result.is_payable
     assert sum(b.code == "run_not_computed" for b in result.blockers) == len(left_out)
