@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2020-10-08 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2020-07-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-10 | claude-opus-5-5 (ai) | Art. 61(c)(1) and (4), cached PDF page 91, cover page 1 and Art. 4; daily shift rotation allowances. | confirmed | EUR 4.50 for specialized auxiliaries and eligible health/technical category B-DS staff on three shifts; EUR 2.06 for eligible A-DS operators alternating scheduled morning and afternoon shifts. Not cumulative. Actual service days are counted independently of night hours; Art. 4 makes effects start 9 October 2020. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday_compensatory_rest]: more holiday_compensatory_rest bands the engine cannot tell apart; bands[2:holiday_compensatory_rest]: more holiday_compensatory_rest bands the engine cannot tell apart; bands[3:sunday]: more sunday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:day_shift]: work/role/rate not applicable (ausiliari specializzati e personale sanitario/tecnico destinato esclusivamente a diagnosi, cura e riabilitazione, con rotazione su tre turni); bands[6:day_shift]: work/role/rate not applicable (operatori su almeno due turni antimeridiano e pomeridiano con effettiva rotazione); travel: kind quotas applied by hand. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday_compensatory_rest]: more holiday_compensatory_rest bands the engine cannot tell apart; bands[2:holiday_compensatory_rest]: more holiday_compensatory_rest bands the engine cannot tell apart; bands[3:sunday]: more sunday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:day_shift]: work/role/rate not applicable (ausiliari specializzati e personale sanitario/tecnico destinato esclusivamente a diagnosi, cura e riabilitazione, con rotazione su tre turni); bands[6:day_shift]: work/role/rate not applicable (operatori su almeno due turni antimeridiano e pomeridiano con effettiva rotazione); travel: kind quotas applied by hand. |
 
 ## Salary table
 

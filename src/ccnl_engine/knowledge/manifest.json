@@ -592,7 +592,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-consorzi-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "442da19efc531a30fac4b1fc305fa9db002559dc1af4d7bd0b7a88265ca31410",
+      "source_hash": "88157935d3fe51ff9f73286ec2cd42f14f0eff14e4179cafe8744de191a7295a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-consorzi-agricoli.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "faa7d979d8545fd83fbf6c8439777f175a4fa2a8b7e09c7e264e296128422213",
+      "source_hash": "f1be752c4756453b1608938255fec9620bc20ccef85939f3f1755f9045861b43",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "a9271cbbe38b5777a3bdab74f17be9305fd1e72d0a6ccdd44969f1024a38991c",
+      "source_hash": "ffa89858bf6d136034b62d073b03975529fb813129c41c6ecc9e14bde7e6fcdf",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "5345aef673f8c40febbd41171aae08d7b6f49abdc88035e1580a70b0dbc49fcf",
+      "source_hash": "166445bfd7cdc18e88c1e211d39a8ff2358ce4fee10ab99719bc0b8ee8947f51",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
