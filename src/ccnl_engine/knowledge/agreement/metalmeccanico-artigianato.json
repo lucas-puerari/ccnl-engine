@@ -3010,7 +3010,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "52b1a2e6c991c3be5e587d54c69766a709d580eb27c48e97bd0ffc4491e37767",
+    "source_hash": "59467bd5b76c38b1e05ffd62d5d679c05dcf066998d69ac955c2e9c6a043ebd3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3274,6 +3274,201 @@
             }
           },
           "hour_threshold_per_day": 3
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "147",
+          "section": "Art. 28, definizione delle voci retributive",
+          "quote": "Retribuzione di fatto: è la retribuzione tabellare di cui al punto precedente\npiù, gli eventuali superminimi goduti dal lavoratore, nonché gli scatti di\nanzianità maturati.\nRetribuzione globale di fatto: è la retribuzione di fatto di cui al punto pre-\ncedente più l’eventuale guadagno di cottimo o di incentivo o di altri ele-\nmenti retributivi.\nIl frazionamento della retribuzione mensile in rateo orario si ottiene con il\ndivisore 173."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-metalmeccanico-artigianato-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario dalle 22 alle 6; settori Metalmeccanica e Installazione di impianti. Le maggiorazioni non sono cumulabili.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "118",
+              "section": "Art. 22, lavoro notturno e settore Metalmeccanica ed Installazione di impianti",
+              "quote": "Settore Metalmeccanica ed Installazione di impianti\nPer lavoro straordinario, notturno e festivo sono corrisposte le seguenti\nmaggiorazioni percentuali da calcolarsi sulla retribuzione di fatto:\nɧ lavoro straordinario 25%;\nɧ lavoro notturno 15%;\nɧ lavoro festivo 45%;\nɧ lavoro straordinario festivo (oltre 8 ore) 45%;\nɧ lavoro straordinario notturno (oltre 8 ore) 55%.\nLe percentuali di cui sopra non sono cumulabili, intendendosi che la mag-\ngiore assorbe la minore."
+            },
+            "transformation": "Lavoro notturno ordinario dalle 22 alle 6; settori Metalmeccanica e Installazione di impianti. Le maggiorazioni non sono cumulabili. Ordinary night hours are within the normal schedule the monthly pay covers: only the 15% is due on top.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-metalmeccanico-artigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro festivo ordinario; per gli impiegati le ore festive sono pagate in aggiunta alla retribuzione mensile (art. 18 bis).",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "118",
+              "section": "Art. 22, definizione del lavoro festivo e settore Metalmeccanica ed Installazione di impianti",
+              "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo o nelle festività. Non si considera lavoro festivo il lavoro prestato nei giorni di domenica dagli operai che godono del riposo compensativo in altro giorno della settimana; per il Settore Odontotecnico tale disposizione è riferita a tutti i lavoratori. Settore Metalmeccanica ed Installazione di impianti Per lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto: ɧ lavoro straordinario 25%; ɧ lavoro notturno 15%; ɧ lavoro festivo 45%;"
+            },
+            "transformation": "Lavoro festivo ordinario; per gli impiegati le ore festive sono pagate in aggiunta alla retribuzione mensile (art. 18 bis).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-metalmeccanico-artigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_2",
+          "description": "Lavoro in giorno di riposo compensativo, qualificato come festivo.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "118",
+              "section": "Art. 22, definizione del lavoro festivo e settore Metalmeccanica ed Installazione di impianti",
+              "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo o nelle festività. Non si considera lavoro festivo il lavoro prestato nei giorni di domenica dagli operai che godono del riposo compensativo in altro giorno della settimana; per il Settore Odontotecnico tale disposizione è riferita a tutti i lavoratori. Settore Metalmeccanica ed Installazione di impianti Per lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto: ɧ lavoro straordinario 25%; ɧ lavoro notturno 15%; ɧ lavoro festivo 45%;"
+            },
+            "transformation": "Lavoro in giorno di riposo compensativo, qualificato come festivo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-metalmeccanico-artigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Domenica lavorata con riposo compensativo in altro giorno: l'esclusione dalla qualifica di lavoro festivo riguarda gli operai, non gli impiegati.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "118",
+              "section": "Art. 22, definizione del lavoro festivo e settore Metalmeccanica ed Installazione di impianti",
+              "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo o nelle festività. Non si considera lavoro festivo il lavoro prestato nei giorni di domenica dagli operai che godono del riposo compensativo in altro giorno della settimana; per il Settore Odontotecnico tale disposizione è riferita a tutti i lavoratori. Settore Metalmeccanica ed Installazione di impianti Per lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto: ɧ lavoro straordinario 25%; ɧ lavoro notturno 15%; ɧ lavoro festivo 45%;"
+            },
+            "transformation": "Domenica lavorata con riposo compensativo in altro giorno: l'esclusione dalla qualifica di lavoro festivo riguarda gli operai, non gli impiegati.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-metalmeccanico-artigianato-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
         }
       ]
     },
@@ -3620,6 +3815,129 @@
             },
             "note": "Scanned PDF: the quote is read from the OCR of the page."
           }
+        }
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "107",
+            "section": "Art. 18, Lavori a turni",
+            "quote": "Lavori a turni Per le lavorazioni a turni avvicendati, viene istituita una fermata nel corso del turno di 30 minuti retribuiti per la consumazione del pasto."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-metalmeccanico-artigianato-time-supplements"
+          }
+        }
+      }
+    },
+    "travel_allowance": {
+      "quotas": {
+        "whole": {
+          "periods": [
+            {
+              "valid_from": "2000-01-01",
+              "valid_until": "2018-09-01",
+              "value": "30.99"
+            },
+            {
+              "valid_from": "2018-09-01",
+              "valid_until": "2022-01-01",
+              "value": "35.00"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "36.75"
+            }
+          ]
+        },
+        "meal": {
+          "periods": [
+            {
+              "valid_from": "2000-01-01",
+              "valid_until": "2018-09-01",
+              "value": "10.33"
+            },
+            {
+              "valid_from": "2018-09-01",
+              "valid_until": "2022-01-01",
+              "value": "11.67"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "12.25"
+            }
+          ]
+        },
+        "overnight": {
+          "periods": [
+            {
+              "valid_from": "2000-01-01",
+              "valid_until": "2018-09-01",
+              "value": "10.33"
+            },
+            {
+              "valid_from": "2018-09-01",
+              "valid_until": "2022-01-01",
+              "value": "11.67"
+            },
+            {
+              "valid_from": "2022-01-01",
+              "valid_until": null,
+              "value": "12.25"
+            }
+          ]
+        }
+      },
+      "tfr_base": "none",
+      "travel_hours_share": "0.85",
+      "categories": [
+        "operaio"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "153-156",
+          "section": "Art. 30 punti I-IV (Settore Metalmeccanica e Installazione di impianti)",
+          "quote": "agli operai competerà il seguente trattamento: I) [...] compete un’indennità di trasferta che per sua natura ha lo scopo di risarcire forfettariamente le spese dagli stessi sostenute nell’ interesse del datore di lavoro, relative al pernottamento ed ai pasti. Per tale motivo, detta indennità non ha carattere retributivo. La misura dell’indennità di trasferta è la seguente: - a partire dal 1-1-2000........................ Euro 30,99 - a partire dal 1-9-2018…………………Euro 35,00 - a partire dal 1-1-2022…………………Euro 36,75 Gli importi di cui sopra comprendono due pasti ed il pernottamento. II) [...] una indennità per ciascun pasto meridiano o serale e per il pernottamento, in misura pari ad un terzo dell’importo giornaliero dell’indennità di trasferta [...] III) [...] b) corresponsione di un importo pari all’ 85% per le ore eccedenti il normale orario di lavoro"
+        },
+        "transformation": "Operai only (the impiegati are refunded their costs): the whole day with both meals and the overnight stay 30,99 from 2000, 35,00 from September 2018, 36,75 from 2022; each meal and the overnight stay a third. Out of the pay (\"non ha carattere retributivo\"): no TFR. Travel hours past the normal hours paid at 85%. The odontotecnica (art. 30 bis) is not a sub-sector of this file.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-metalmeccanico-artigianato-travel"
         }
       }
     }
@@ -4037,6 +4355,51 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-metalmeccanico-artigianato-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], none.shift_work.",
+          "Left out: travel: kind quotas applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-metalmeccanico-artigianato-travel",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Trasferta of art. 30 and the supplements of art. 22 of the CCNL Area Meccanica 2026 (EBNA), from a pi proposal with quotes checked on the text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "The file had no trasferta and no night, holiday or Sunday supplement."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance",
+          "work_rules.time_supplements"
         ]
       }
     ],
