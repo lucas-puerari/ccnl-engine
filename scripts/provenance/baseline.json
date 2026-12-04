@@ -12,9 +12,6 @@
     "agreement/consorzi-di-bonifica-snebi.json": {
       "accrual_rule": "missing"
     },
-    "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json": {
-      "levels[DIRIGENTE].fixed_allowances[SPECIFICITA_MEDICO_VETERINARIA]": "assumed"
-    },
     "agreement/edilizia-artigianato-cna.json": {
       "additional_months[2025-05-01]": "assumed"
     },
@@ -353,9 +350,7 @@
       "cooperative-sociali/type_b_disadvantaged_exemption"
     ],
     "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json": [
-      "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing",
-      "dirigenza-sanitaria-medico-veterinaria-aran/specificita_pre_2025_estimated",
-      "dirigenza-sanitaria-medico-veterinaria-aran/tabellare_pre_2024_estimated"
+      "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing"
     ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",
@@ -479,8 +474,7 @@
     ],
     "agreement/pelli-cuoio-industria-assopellettieri.json": [
       "pelli-cuoio-industria-assopellettieri/leave_fifth_week_impiegati_only",
-      "pelli-cuoio-industria-assopellettieri/level_1_apprentice_reference",
-      "pelli-cuoio-industria-assopellettieri/ombrelli_minimi"
+      "pelli-cuoio-industria-assopellettieri/level_1_apprentice_reference"
     ],
     "agreement/portieri-fabbricati-confedilizia.json": [
       "portieri-fabbricati-confedilizia/c4_first_employment_eligibility",

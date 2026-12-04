@@ -17,21 +17,6 @@
           "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing"
         ]
       }
-    },
-    {
-      "id": "rule_levels_dirigente_fixed_allowances_specificita_medi_3a1fdbcd",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[DIRIGENTE].fixed_allowances[SPECIFICITA_MEDICO_VETERINARIA]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[DIRIGENTE].fixed_allowances[SPECIFICITA_MEDICO_VETERINARIA]"
-        ]
-      }
     }
   ]
 }

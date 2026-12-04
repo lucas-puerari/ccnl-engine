@@ -250,6 +250,7 @@ class TestLoadDirigenzaSanitariaMedicoVeterinariaAran:
         assert [a.code for a in lv.fixed_allowances] == [
             "SPECIFICITA_MEDICO_VETERINARIA",
             "IND_DIREZIONE_STRUTTURA_COMPLESSA",
+            "ANTICIPAZIONE_2022_2023",
         ]
         sc = lv.fixed_allowances[1]
         assert sc.role == "direttore_sc"
@@ -257,6 +258,9 @@ class TestLoadDirigenzaSanitariaMedicoVeterinariaAran:
         assert sc.monthly.value_at(date(2023, 1, 1)) == Decimal("809.62")
         assert lv.fixed_allowances[0].monthly.value_at(date(2026, 1, 1)) == Decimal(
             "728.15"
+        )
+        assert lv.fixed_allowances[0].monthly.value_at(date(2021, 1, 1)) == Decimal(
+            "652.03"
         )
 
     def test_dirigenza_sanitaria_medico_veterinaria_aran_tax_sector(self) -> None:

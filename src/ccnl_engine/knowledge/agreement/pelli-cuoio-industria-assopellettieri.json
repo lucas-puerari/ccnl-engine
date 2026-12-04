@@ -109,7 +109,7 @@
       },
       {
         "kind": "simplification",
-        "text": "OMBRELLI (Art. 101, PDF p. 137): the ombrelli and ombrelloni sector has its own minimi (level 6 2,206.82 from 1 December 2023 against 2,260.15 of the pelletteria). The ruleset holds the pelletteria table only and overstates the ombrelli minimi.",
+        "text": "OMBRELLI (Art. 101, PDF p. 137): the ombrelli and ombrelloni sector has its own minimi, base_salary_by_subsector 'ombrelli' (EmployerProfile.subsector); the table has no level 4S, which keeps the pelletteria minimo.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -117,7 +117,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add the ombrelli table as a sub-sector (base_salary_by_subsector) and the EmployerProfile.subsector value."
+          "remediation": "Resolved: ombrelli table as a sub-sector (review of 2026-12-04).",
+          "status": "resolved"
         }
       }
     ]
@@ -418,7 +419,75 @@
         },
         "transformation": "Read from the signed text."
       },
-      "valid_until": "2024-01-01"
+      "valid_until": "2024-01-01",
+      "base_salary_by_subsector": {
+        "ombrelli": {
+          "periods": [
+            {
+              "valid_from": "2023-04-01",
+              "valid_until": "2023-12-01",
+              "value": "1251.01",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 1: 1251.01 from 2023-04-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2023-12-01",
+              "valid_until": null,
+              "value": "1285.11",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 1: 1285.11 from 2023-12-01 (read on the page image)."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "code": "2",
@@ -578,6 +647,136 @@
           "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
         },
         "transformation": "Read from the signed text."
+      },
+      "base_salary_by_subsector": {
+        "ombrelli": {
+          "periods": [
+            {
+              "valid_from": "2023-04-01",
+              "valid_until": "2023-12-01",
+              "value": "1599.93",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 2: 1599.93 from 2023-04-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2023-12-01",
+              "valid_until": "2024-12-01",
+              "value": "1656.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 2: 1656.64 from 2023-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-12-01",
+              "value": "1713.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 2: 1713.35 from 2024-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": null,
+              "value": "1770.06",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 2: 1770.06 from 2025-12-01 (read on the page image)."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -738,6 +937,136 @@
           "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
         },
         "transformation": "Read from the signed text."
+      },
+      "base_salary_by_subsector": {
+        "ombrelli": {
+          "periods": [
+            {
+              "valid_from": "2023-04-01",
+              "valid_until": "2023-12-01",
+              "value": "1685.86",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 3: 1685.86 from 2023-04-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2023-12-01",
+              "valid_until": "2024-12-01",
+              "value": "1745.86",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 3: 1745.86 from 2023-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-12-01",
+              "value": "1805.86",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 3: 1805.86 from 2024-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": null,
+              "value": "1865.86",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 3: 1865.86 from 2025-12-01 (read on the page image)."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -898,6 +1227,136 @@
           "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
         },
         "transformation": "Read from the signed text."
+      },
+      "base_salary_by_subsector": {
+        "ombrelli": {
+          "periods": [
+            {
+              "valid_from": "2023-04-01",
+              "valid_until": "2023-12-01",
+              "value": "1773.83",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 4: 1773.83 from 2023-04-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2023-12-01",
+              "valid_until": "2024-12-01",
+              "value": "1837.11",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 4: 1837.11 from 2023-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-12-01",
+              "value": "1900.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 4: 1900.39 from 2024-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": null,
+              "value": "1963.67",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 4: 1963.67 from 2025-12-01 (read on the page image)."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1218,6 +1677,136 @@
           "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
         },
         "transformation": "Read from the signed text."
+      },
+      "base_salary_by_subsector": {
+        "ombrelli": {
+          "periods": [
+            {
+              "valid_from": "2023-04-01",
+              "valid_until": "2023-12-01",
+              "value": "1910.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 5: 1910.77 from 2023-04-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2023-12-01",
+              "valid_until": "2024-12-01",
+              "value": "1980.18",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 5: 1980.18 from 2023-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-12-01",
+              "value": "2049.59",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 5: 2049.59 from 2024-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": null,
+              "value": "2119.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 5: 2119.00 from 2025-12-01 (read on the page image)."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1378,6 +1967,136 @@
           "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
         },
         "transformation": "Read from the signed text."
+      },
+      "base_salary_by_subsector": {
+        "ombrelli": {
+          "periods": [
+            {
+              "valid_from": "2023-04-01",
+              "valid_until": "2023-12-01",
+              "value": "2130.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 6: 2130.79 from 2023-04-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2023-12-01",
+              "valid_until": "2024-12-01",
+              "value": "2206.82",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 6: 2206.82 from 2023-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-12-01",
+              "value": "2282.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 6: 2282.85 from 2024-12-01 (read on the page image)."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": null,
+              "value": "2358.88",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-d111-20201",
+                    "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+                    "kind": "cnel",
+                    "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+                    "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+                  },
+                  "page": "137",
+                  "section": "Art. 101, tabella minimi OMBRELLI",
+                  "quote": "OMBRELLI Minimi fino al 30/11/2023 Minimi dal 1/12/2023 Minimi dal 1/12/2024 Minimi dal 1/12/2025 6 2.130,79 € 2.206,82 € 2.282,85 € 2.358,88 € 5 1.910,77 € 1.980,18 € 2.049,59 € 2.119,00 € 4 1.773,83 € 1.837,11 € 1.900,39 € 1.963,67 € 3 1.685,86 € 1.745,86 € 1.805,86 € 1.865,86 € 2 1.599,93 € 1.656,64 € 1.713,35 € 1.770,06 € 1 1.251,01 € 1.285,11 €"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2023-04-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+                },
+                "transformation": "Ombrelli e ombrelloni, level 6: 2358.88 from 2025-12-01 (read on the page image)."
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -1524,7 +2243,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "c5027eedc2256b786e95dadf83e388003752370df3cb459a9ec411a99319a384",
+    "source_hash": "c61b2c5b82c201a05212ad0b36055430af1773a2591662a962944e62100e8572",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2103,7 +2822,8 @@
           "Overtime 27/40/50/70% (was 25/50/60/70%) on the retribuzione normale di fatto over 173; ordinary night 30%, festivo 45%, night festivo 55% added (art. 38, p. 71, read on the page image).",
           "Level 1 abolished from 1 January 2024 (art. 48, art. 102): the minimi of December 2024 and 2025 came from the 2023 ipotesi and are removed.",
           "Unpaid absences deducted by the hours of the month (art. 46, coefficiente mobile), not 1/26.",
-          "Declared: fifth week of leave for impiegati and quadri only; ombrelli minimi not held."
+          "Declared: fifth week of leave for impiegati and quadri only; ombrelli minimi not held.",
+          "Ombrelli minimi (art. 101 p. 137) added as the sub-sector 'ombrelli'."
         ],
         "independence": "separate_model",
         "checked": [
@@ -2111,7 +2831,8 @@
           "parameters",
           "work_rules",
           "apprenticeship",
-          "meta.sources"
+          "meta.sources",
+          "levels.base_salary_by_subsector"
         ]
       }
     ]
