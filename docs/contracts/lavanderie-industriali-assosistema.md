@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 13 verified / 54 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 43 verified / 54 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:rest_day], bands[4:day_shift], bands[5:night_shift], travel. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime and supplements of art. 67 and 69 of the signed CCNL 2023 (CNEL 245795). | corrected | The derived overtime paid 50% on holidays and 60% at night on holidays; art. 67 pays 55% and 75%, and 40% past the 8th weekly overtime hour.<br>The night shift of the workers in teams adds the 35% on the pay increased by 1.05%. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
+| 2026-12-04 | claude-opus-5-5 (ai) | RCC tables of 2025 of the settore turismo (Tabella B, p. 146) and sanitario (Tabella 2/B, p. 149) of the CCNL 2023 (CNEL 245795). | corrected | The pay tables started on 1 May 2026; the window needs the 2025 tranches, different for the turismo (May and October 2025) and sanitario (April 2025) sectors. |
 
 ## Salary table
 
@@ -311,6 +312,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Art. 45, p. 63 of the CCNL testo definitivo 28 March 2023, CNEL deposit 245795, https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf, sha256 cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7): 'L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal Modulo/Area professionale di appartenenza': seniority_increments.apprentice_level_amount.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 84, CCNL 28 marzo 2023, PDF pp. 115-116, https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf, sha256 cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7): 'L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superi il predetto limite di 395 gg. anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero.' Chiarimento a verbale: 'il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 912 giorni di calendario immediatamente precedenti.' Modelled as sickness_rules.comporto_windows (395 days within 912, hospital stays left out); the 455 days of a serious oncological illness are not modelled.
+    
+    SECTORS: the level table is that of the settore turismo (Tabella B); the settore sanitario (EmployerProfile.subsector settore_sanitario, Tabella 2/B) had its own tranches until April 2025 (1 June 2024, 1 April 2025); from October 2025 the two coincide. The 2026 tranches come from the Assosistema circular of the renewal of 2026.
+    
+    PARAMETERS FROM 2025: the divisor 173 (art. 73, PDF p. 104 "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173"), the 13th month (art. 111) and the increments of art. 50 (Base € 6,71 ... Consolidato € 11,88) are in the CCNL 2023 (CNEL 245795) as in the 2026 renewal: their periods start on 1 January 2025. The incentivo di modulo (Tabelle B and 2/B, e.g. 52,68 for A2 and 103,25 for C3 and D2) and the indennità di funzione of 130,00 are the same in the CCNL 2023.
     
 
 ## Raw data

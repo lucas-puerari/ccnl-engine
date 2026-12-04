@@ -26,11 +26,11 @@ _REPO = BundledKnowledgeRepository()
 _EMPLOYER = EmployerProfile(headcount=Headcount(50))
 
 
-def _plan(level_code: str = "A1") -> CompetenceYearPlan:
+def _plan(level_code: str = "TECNOLOGO") -> CompetenceYearPlan:
     return CompetenceYearPlan(
         year=2026,
         employment=Employment(
-            ccnl_id="lavanderie-industriali-assosistema",
+            ccnl_id="universita-tecnologi-aran",
             level_code=level_code,
             contract_type=Permanent(),
         ),
@@ -39,11 +39,11 @@ def _plan(level_code: str = "A1") -> CompetenceYearPlan:
 
 
 def test_the_runs_before_the_tables_are_set_aside() -> None:
-    """January to April have no base salary; May onwards are kept."""
+    """January and February have no base salary; March onwards are kept."""
     prepared = prepare_year(_plan(), _REPO)
 
-    assert [u.payment.competence.month for u in prepared.uncovered] == [1, 2, 3, 4]
-    assert min(p.payment.competence for p in prepared.payments) == date(2026, 5, 1)
+    assert [u.payment.competence.month for u in prepared.uncovered] == [1, 2]
+    assert min(p.payment.competence for p in prepared.payments) == date(2026, 3, 1)
 
 
 def test_an_unknown_level_is_rejected_before_any_run() -> None:
@@ -61,7 +61,7 @@ def test_a_tax_year_lists_the_runs_it_left_out() -> None:
     )
 
     left_out = [str(u.payment.run_id) for u in result.uncovered_runs]
-    assert left_out == [f"2026-0{m}-regular" for m in range(1, 5)]
-    assert all(p.run_id.month >= 5 for p in result.payments)
+    assert left_out == [f"2026-0{m}-regular" for m in range(1, 3)]
+    assert all(p.run_id.month >= 3 for p in result.payments)
     assert result.conguaglio is not None
     assert not result.is_payable
