@@ -49,22 +49,6 @@
           "pubblici-esercizi-fipe-angem/guarantee_premium_2027"
         ]
       }
-    },
-    {
-      "id": "small_company_pay_reduction",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, pp. 4-6): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). Not modelled: the lower contingenza of art. 163 c. 2 (up to 0.51 EUR), which the 2024 tables do not print.",
-      "calculation": "ccnl/pubblici-esercizi-fipe-angem:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the contingenza of art. 163 c. 2 if a current table prints it, then remove this note.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "pubblici-esercizi-fipe-angem/small_company_pay_reduction"
-        ]
-      }
     }
   ]
 }
