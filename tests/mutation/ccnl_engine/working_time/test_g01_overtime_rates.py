@@ -105,7 +105,7 @@ def test_fiori_rates_of_articles_31_and_33() -> None:
 
 
 def test_ced_rates_of_articles_104_to_118() -> None:
-    """15/20/30/50% overtime, holiday work as holiday overtime, rest day 30%."""
+    """15/20/30/50% overtime, holiday and rest day 30%, shifts 15% (art. 111)."""
     assert _rates("ced-assoced") == {
         "OT_DIURNO": ("0.15", None),
         "OT_DIURNO_EXTRA": ("0.20", Decimal(48)),
@@ -114,6 +114,8 @@ def test_ced_rates_of_articles_104_to_118() -> None:
         "OT_NOTTURNO_FESTIVO": ("0.50", None),
         "CED_FESTIVO": ("0.30", None),
         "CED_RIPOSO": ("0.30", None),
+        "U_DAY_SHIFT_0": ("0.15", None),
+        "U_NIGHT_SHIFT_1": ("0.15", None),
     }
 
 

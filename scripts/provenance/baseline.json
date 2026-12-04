@@ -368,6 +368,7 @@
     ],
     "agreement/ced-assoced.json": [
       "ced-assoced/conditional_allowances_title_xxiii",
+      "ced-assoced/fixed_night_shift_allowance",
       "ced-assoced/injury_rate_text_conflict",
       "ced-assoced/maternity_holiday_scope",
       "ced-assoced/shift_allowances",
@@ -563,7 +564,6 @@
       "radiotelevisive-televisivo/inps_rates_reused_unverified"
     ],
     "agreement/rsa-aiop.json": [
-      "rsa-aiop/apprenticeship_under_classification",
       "rsa-aiop/seniority_premium_2023"
     ],
     "agreement/sanita-privata-aiop-aris.json": [
