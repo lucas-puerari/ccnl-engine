@@ -140,6 +140,20 @@
           "remediation": "Resolved: art. 39 bands by seniority and category (review of 2026-12-04).",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "simplification",
+        "text": "SHIFT WORK (art. 12 c. 5, art. 13 c. 2, stesura 2020 p. 38): each night shift in rotating shifts also pays a fixed amount by level on top of the 28% (40% on a continuous cycle): Q 15,61 / 16,22, A 14,44 / 15,04, B-C-D 12,95 / 13,54, E-F 11,95 / 12,53, G 11,48 / 12,05, H 10,97 / 11,54, I 10,38 / 10,96 euro (second column: 18 or more rotating shifts of 8 hours a week), in proportion to the hours worked. The engine pays one band per shift event, so the fixed amount is not added.",
+        "capability": "shift_work",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "night_shift_fixed_amount",
+          "remediation": "A fixed per-shift amount by level that adds to the percentage band of the same shift.",
+          "applies_when": {
+            "trigger": "path"
+          },
+          "status": "open"
+        }
       }
     ]
   },
@@ -302,6 +316,29 @@
         "checked": [
           "work_rules.sickness_rules",
           "work_rules.sickness_rules_by_category"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-gomma-plastica-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime, night, holiday, shift and trasferta of artt. 12, 13, 18, 19, 30 of the signed stesura 2020 (CNEL 138012), read on the page images; the renewals of 2023 and 2025 leave these articles unchanged.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The overtime bands came from a consulting site and paid 25% up to the 56th hour; art. 12 c. 4 pays 25% for the 49th hour only and 35% after, and sets night, holiday and shift rates the file lacked.",
+          "The hourly base is the monthly pay of art. 19 c. 1 (minimo, scatti, superminimi) over 173 (art. 18)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance"
         ]
       }
     ]
@@ -3117,25 +3154,24 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "d386974f93ae6bceadad2f0549a55595dcfb04eae3313a319942ee80c44283ea",
+    "source_hash": "9d086d8523caf08ac5feab045655f9cd5ae51e1fee4e9ce9815069d3df9ce8d8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale (41-48h sett.)",
+          "description": "Straordinario diurno feriale, dalla 41a alla 48a ora",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.18,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.18"
               }
             ]
           },
@@ -3143,206 +3179,895 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gomma-plastica-industria",
-                "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/gomma-plastica/"
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
               },
-              "section": "Art. straordinario — 18% fascia 41-48h"
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
           }
         },
         {
-          "code": "OT_DIURNO_EXTRA",
-          "description": "Straordinario feriale (49a ora sett.)",
+          "code": "OT_DIURNO_49",
+          "description": "Straordinario diurno feriale, 49a ora",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.25,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.25"
               }
             ]
           },
           "applies_to_kinds": [
             "weekday"
           ],
+          "hour_threshold_per_week": 8,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gomma-plastica-industria",
-                "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/gomma-plastica/"
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
               },
-              "section": "Art. straordinario — 25% 49a ora"
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
-          },
-          "hour_threshold_per_week": 8
+          }
         },
         {
-          "code": "OT_DIURNO_EXTRA_2",
-          "description": "Straordinario feriale (oltre 49h sett.)",
+          "code": "OT_DIURNO_OLTRE",
+          "description": "Straordinario diurno feriale, ore successive",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.35,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.35"
               }
             ]
           },
           "applies_to_kinds": [
             "weekday"
           ],
+          "hour_threshold_per_week": 9,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gomma-plastica-industria",
-                "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/gomma-plastica/"
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
               },
-              "section": "Art. straordinario — 35% oltre 49h"
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
-          },
-          "hour_threshold_per_week": 16
+          }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo e domenicale, dalla 41a alla 48a ora",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_OLTRE",
+          "description": "Straordinario festivo e domenicale, ore successive",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.70"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "hour_threshold_per_week": 8,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_TURNI",
+          "description": "Straordinario notturno in turni avvicendati, dalla 41a alla 48a ora",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.28"
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "shift_workers": true,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gomma-plastica-industria",
-                "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/gomma-plastica/"
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
               },
-              "section": "Art. straordinario — maggiorazione notturno"
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
           }
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo (41-48h sett.)",
+          "code": "OT_NOTTURNO_TURNI_49",
+          "description": "Straordinario notturno in turni avvicendati, 49a ora",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.60"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "night"
           ],
+          "hour_threshold_per_week": 8,
+          "shift_workers": true,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gomma-plastica-industria",
-                "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/gomma-plastica/"
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
               },
-              "section": "Art. straordinario — 50% festivo"
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
           }
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo (oltre 48h sett.)",
+          "code": "OT_NOTTURNO_TURNI_OLTRE",
+          "description": "Straordinario notturno in turni avvicendati, ore successive",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.7,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.75"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "night"
           ],
+          "hour_threshold_per_week": 9,
+          "shift_workers": true,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-gomma-plastica-industria",
-                "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/gomma-plastica/"
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
               },
-              "section": "Art. straordinario — 70% festivo oltre 48h"
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "Straordinario notturno non in turni, Gruppo 3, dalla 41a alla 48a ora",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
           },
-          "hour_threshold_per_week": 8
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "shift_workers": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_IMPIEGATI",
+          "description": "Straordinario notturno non in turni, Gruppi 1 e 2, dalla 41a alla 48a ora",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "shift_workers": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_49",
+          "description": "Straordinario notturno non in turni, 49a ora",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "hour_threshold_per_week": 8,
+          "shift_workers": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_OLTRE",
+          "description": "Straordinario notturno non in turni, ore successive",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "hour_threshold_per_week": 9,
+          "shift_workers": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "39, 45",
+          "section": "Art. 12 c. 8, artt. 18-19",
+          "quote": "Le percentuali suddette vanno applicate sulle quote orarie degli elementi computivi di cui al 1° comma dell'art. 19, calcolate con il coefficiente di cui all'art. 18."
+        },
+        "transformation": "Monthly elements of art. 19 c. 1 over the divisor 173 of art. 18.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2020-09-16",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "GP_NOTTURNO_OPERAI",
+          "description": "Notturno non in turni avvicendati, Gruppo 3 (22-06)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "GP_NOTTURNO_IMPIEGATI",
+          "description": "Notturno non in turni avvicendati, Gruppi 1 e 2 (9 ore fra le 20 e le 8)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "GP_NOTTURNO_IMPIEGATI_PRIMA_22",
+          "description": "Notturno prima delle 22, Gruppi 1 e 2 (9 ore fra le 20 e le 8)",
+          "work": "night_early",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "GP_FESTIVO",
+          "description": "Lavoro non straordinario nei giorni festivi",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "GP_DOMENICA_RIPOSO",
+          "description": "Lavoro domenicale con riposo compensativo",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_DIURNO",
+          "description": "Turni diurni avvicendati (anche due soli turni diurni)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.04"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO",
+          "description": "Turno notturno avvicendato",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.28"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37-38",
+              "section": "Art. 12 c. 4 punti 1-7",
+              "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
+            },
+            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_CICLO",
+          "description": "Turno notturno a ciclo continuo (art. 13)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "ciclo_continuo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "40",
+              "section": "Art. 13 c. 2",
+              "quote": "La percentuale di maggiorazione per turno notturno, viene elevata, per i lavoratori di cui al presente articolo, al 40%; tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Role ciclo_continuo: the turnista on three shifts over the whole 7-day week. The fixed amount per night shift of art. 12 c. 5 that adds to it is not modelled (open limitation).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+            }
+          }
         }
       ]
     },
@@ -3681,6 +4406,43 @@
               ]
             }
           ]
+        }
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.30",
+        "base": "pay",
+        "divisor": "25",
+        "partial_from_hours": "12",
+        "partial_rate": "0.30",
+        "habitual_rate": "0.20"
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "59-60",
+          "section": "Art. 30 c. 1 lett. d, cc. 2-4 e nota a verbale",
+          "quote": "d) se la missione dura oltre le 12 ore (ad eccezione del caso indicato al seguente comma 3) un'indennità giornaliera per spese di altra natura, non documentabili, pari al 30% della quota giornaliera degli elementi retributivi indicati dall'art. 19, comma 2 del presente contratto. Se la missione dura più di 24 ore, l'indennità verrà calcolata moltiplicando il 30% della quota giornaliera degli elementi retributivi indicati per il numero dei giorni di missione. L'indennità di cui alla lettera d) sarà corrisposta nella misura del 20% quando la frequenza dei viaggi costituisca caratteristica propria delle mansioni che il lavoratore normalmente disimpegna. L'indennità di cui alla lettera d) non fa parte della retribuzione a nessun effetto del rapporto di lavoro [...] Nota a verbale Ai fini del presente articolo, la retribuzione giornaliera si ottiene dividendo per 25 quella mensile."
+        },
+        "transformation": "Diaria 30% of the daily pay of art. 19 c. 2 (monthly / 25) for a mission over 12 hours, times the mission days beyond 24 hours; 20% for a worker whose job is habitual travel. Out of any pay effect, so out of the TFR. Expenses reimbursed at cost.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2020-09-16",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
         }
       }
     }

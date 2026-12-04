@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Limits of this contract** | base_salary, shift_work |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 72 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 86 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 25 (PDF p. 79) of the testo definitivo of 8 January 2014, OCR; renewals 2020, 2023, 2025 checked. | corrected | Art. 25 c. 3: a fraction of a month over 15 days counts whole; recorded as accrual_rule. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Sickness pay and comporto of art. 39: quotes located in the signed stesura 2020 (CNEL 138012) by sha256 and page, read on the page images by a pi job. | corrected | The file paid 100% for 180 days of an episode; art. 39 sets bands by seniority and category over a 36-month window with a 4-month restart. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Overtime, night, holiday, shift and trasferta of artt. 12, 13, 18, 19, 30 of the signed stesura 2020 (CNEL 138012), read on the page images; the renewals of 2023 and 2025 leave these articles unchanged. | corrected | The overtime bands came from a consulting site and paid 25% up to the 56th hour; art. 12 c. 4 pays 25% for the 49th hour only and 35% after, and sets night, holiday and shift rates the file lacked.<br>The hourly base is the monthly pay of art. 19 c. 1 (minimo, scatti, superminimi) over 173 (art. 18). |
 
 ## Salary table
 
@@ -129,6 +130,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved: art. 39 bands by seniority and category (review of 2026-12-04).
+
+!!! warning "gomma-plastica-federazione-gomma-plastica/night_shift_fixed_amount · shift_work · impact yes · open"
+    SHIFT WORK (art. 12 c. 5, art. 13 c. 2, stesura 2020 p. 38): each night shift in rotating shifts also pays a fixed amount by level on top of the 28% (40% on a continuous cycle): Q 15,61 / 16,22, A 14,44 / 15,04, B-C-D 12,95 / 13,54, E-F 11,95 / 12,53, G 11,48 / 12,05, H 10,97 / 11,54, I 10,38 / 10,96 euro (second column: 18 or more rotating shifts of 8 hours a week), in proportion to the hours worked. The engine pays one band per shift event, so the fixed amount is not added.
+
+    **Applies when:** `shift_work` applies; the run takes the engine code path.
+
+    **Remediation:** A fixed per-shift amount by level that adds to the percentage band of the same shift.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
