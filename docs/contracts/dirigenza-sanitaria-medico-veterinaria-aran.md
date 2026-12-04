@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 5 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 6 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 67 (PDF p. 101) of the ipotesi of 28 September 2023; CCNL 2022-2024 checked for amendments. | corrected | Art. 67 cc. 3-4: the tredicesima accrues a 365th per day served; recorded as accrual_rule service_days_365. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Specificità before 2022 and the anticipazione 2022-2023: quotes located in the signed CCNL 19.12.2019 and the RGS IVC 2022 table by sha256 and page. | corrected | Art. 90 bis c. 1: 8,476.34 a year with the tredicesima from 2019, 652.03 a month; the bundle estimated 704.88.<br>Anticipazione 2022-2023 (CCNL 27.2.2026 art. 11 c. 1): 10.44 from April 2022, 17.41 from July 2022, 13 monthly pays, absorbed from 2024. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Holiday service allowance of art. 77 c. 2 of the CCNL Area Sanità 2019-2021, checked against the CCNL 2022-2024. | corrected | The file had no holiday band; art. 77 c. 2 pays 2,55 euro an hour of service on a holiday. |
 
 ## Salary table
 
