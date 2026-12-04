@@ -281,6 +281,28 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-04-ai-sistemazioni-impiegati-parameters",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Additional months (art. 14) and seniority increments (art. 41) of the impiegati, on the signed text read by OCR on the page images.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+            "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+          }
+        ],
+        "findings": [
+          "The 14 monthly payments and the twelve biennial increments of the file match arts. 14 and 41; they had no source."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.additional_months",
+          "parameters.seniority_increments"
+        ]
       }
     ]
   },
@@ -1208,9 +1230,30 @@
           "valid_until": null,
           "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1724-sif-2010",
+                "title": "CCNL Sistemazioni idraulico-forestali e idraulico-agrarie, 7 dicembre 2010 (CNEL 1724)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+                "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+              },
+              "page": "18",
+              "section": "Art. 14",
+              "quote": "I lavoratori con contratto a tempo indeterminato hanno diritto alla corresponsione della 13ª e 14ª mensilità, pari rispettivamente alla retribuzione percepita nel mese di dicembre e giugno."
+            },
+            "transformation": "Twelve monthly payments plus the 13th and the 14th; the renewals of 2021 and 4 December 2025 (CNEL 239352) leave art. 14 unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2010-12-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-sistemazioni-impiegati-parameters"
+            }
           }
         }
       ]
@@ -1293,23 +1336,30 @@
         }
       },
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-idraulico-forestali-2021",
-            "title": "CCNL Sistemazioni Idraulico-Forestali 2021 — Art. 41 scatti di anzianità",
-            "kind": "altro",
-            "url": "file:ccnl-idraulico-forestali-2021.txt"
+            "document_id": "cnel-1724-sif-2010",
+            "title": "CCNL Sistemazioni idraulico-forestali e idraulico-agrarie, 7 dicembre 2010 (CNEL 1724)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+            "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
           },
-          "section": "Art. 41 scatti di anzianità impiegati — 12 biennali"
+          "page": "34",
+          "section": "Art. 41",
+          "quote": "L’impiegato, per l’anzianità di servizio prestato presso la stessa azienda, ha diritto, per ogni biennio di anzianità, ad un aumento retributivo in cifra fissa. [...] 6° livello € 33,05 5° livello € 29,44 4° livello € 26,86 3° livello € 24,79 2° livello € 23,76 1° livello € 22,21 Gli aumenti periodici per anzianità sono stabiliti nel numero massimo di dodici e decorreranno dal primo giorno del mese successivo a quello in cui si compie il biennio di anzianità."
         },
+        "transformation": "Twelve biennial increments; the quadri (I6Q) are impiegati of the 6th level (art. 36) and take its 33,05. The renewals of 2021 and 2025 leave art. 41 unchanged.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-11T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2026-01-01"
-        },
-        "note": "Assumed, not derived: no citation (http(s) url and section or page)."
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2010-12-07",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-sistemazioni-impiegati-parameters"
+        }
       },
       "apprentice_level_amount": true
     },
@@ -1429,7 +1479,7 @@
     "source": "https://www.lavoro-economia.it/?c=9",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "5345aef673f8c40febbd41171aae08d7b6f49abdc88035e1580a70b0dbc49fcf",
+    "source_hash": "f1bf8009f107d9c859dded1dce4bf776284d6d2bdc4424cfceac30fdefe233b9",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "5345aef673f8c40febbd41171aae08d7b6f49abdc88035e1580a70b0dbc49fcf",
+      "source_hash": "f1bf8009f107d9c859dded1dce4bf776284d6d2bdc4424cfceac30fdefe233b9",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -4721,7 +4721,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3e83970c2664e1badbe835f6b484d950e3536c31d5e24e5ee66befd5af0f6997",
+      "source_hash": "3ae462c239672e30cc2d3ed09a0352e4671c9e97e929756617683649c8c13ac4",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/sistemazioni-idraulico-forestali-impiegati.json.gz",
