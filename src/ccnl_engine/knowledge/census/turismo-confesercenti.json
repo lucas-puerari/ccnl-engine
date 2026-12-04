@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "ccnl_id": "turismo-confesercenti",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "seniority_cadence_by_comparto",
+      "institute": "seniority",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "SENIORITY BY COMPARTO (Art. 164, PDF p. 120; art. 320, PDF p. 213): alberghi, campeggi and porti pay six triennial increments; the pubblici esercizi and the stabilimenti balneari pay quadriennial ones ('Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese'). The engine counts every increment every 36 months. The agenzie di viaggio pay night overtime at 50% and festivo overtime at 40% (art. 394), not modelled as a sub-sector.",
+      "calculation": "ccnl/turismo-confesercenti:coverage.notes",
+      "state": "absent",
+      "remediation": "Model the seniority cadence by sub-sector (48 months for pubblici_esercizi and balneari) and the agenzie di viaggio overtime rates.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "turismo-confesercenti/seniority_cadence_by_comparto"
+        ]
+      }
+    }
+  ]
 }

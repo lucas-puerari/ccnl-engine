@@ -84,6 +84,19 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 165 cc. 1-2, CCNL 2003 as deposited at CNEL (RTF in base64; the 2024 renewal leaves the article unchanged), https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715, sha256 of the decoded RTF 1486bf5d6b3347b61638a9146bbbdc527bad9b65ba5d4688614d67317597e651): 'il personale che non sia in periodo di prova o di preavviso ha diritto alla conservazione del posto per un periodo di 180 giorni per anno, intendendosi per tale il periodo compreso tra il 1° gennaio e il 31 dicembre. 2) Ove il lavoratore si ammali o si infortuni più volte nel corso dell'anno i relativi periodi di assenza sono cumulabili'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 180."
+      },
+      {
+        "kind": "simplification",
+        "text": "SENIORITY BY COMPARTO (Art. 164, PDF p. 120; art. 320, PDF p. 213): alberghi, campeggi and porti pay six triennial increments; the pubblici esercizi and the stabilimenti balneari pay quadriennial ones ('Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese'). The engine counts every increment every 36 months. The agenzie di viaggio pay night overtime at 50% and festivo overtime at 40% (art. 394), not modelled as a sub-sector.",
+        "capability": "seniority",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "seniority_cadence_by_comparto",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Model the seniority cadence by sub-sector (48 months for pubblici_esercizi and balneari) and the agenzie di viaggio overtime rates."
+        }
       }
     ]
   },
@@ -6754,7 +6767,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "af071a4d028324de02634287d8ab9ae82bd56f7239c272953f0f5bccd7b3cab2",
+    "source_hash": "481850c782b381877383b1e0226f61012205b58f14cb5455447d3557f02598c8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6770,9 +6783,8 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.15,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.30"
               }
             ]
           },
@@ -6780,60 +6792,31 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-turismo-confesercenti",
-                "title": "CCNL Turismo Confesercenti (Pubblici Esercizi e Ristorazione)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257"
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "163,205",
+              "section": "Art. 226 cc. 1-2 (alberghi); art. 298 c. 1 (pubblici esercizi)",
+              "quote": "Art. 226 (Lavoro straordinario) 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] Art. 298 (Maggiorazione per lavoro straordinario) 1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
             },
+            "transformation": "Daytime overtime 30% in every comparto (alberghi art. 226, campeggi art. 272, pubblici esercizi art. 298, balneari art. 357, alberghi diurni art. 381, agenzie art. 394); no 41-48 hour band.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-turismo-confesercenti-overtime"
             }
           }
-        },
-        {
-          "code": "OT_DIURNO_EXTRA",
-          "description": "Straordinario feriale diurno >48h",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2022-01-01",
-                "value": 0.2,
-                "provenance": null,
-                "valid_until": null
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "weekday"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-turismo-confesercenti",
-                "title": "CCNL Turismo Confesercenti (Pubblici Esercizi e Ristorazione)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257"
-              },
-              "section": "Art. lavoro straordinario"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
-            }
-          },
-          "hour_threshold_per_week": 8
         },
         {
           "code": "OT_FESTIVO",
@@ -6843,9 +6826,8 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.3,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.30"
               }
             ]
           },
@@ -6853,21 +6835,29 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-turismo-confesercenti",
-                "title": "CCNL Turismo Confesercenti (Pubblici Esercizi e Ristorazione)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257"
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "163,205",
+              "section": "Art. 226 cc. 1-2 (alberghi); art. 298 c. 1 (pubblici esercizi)",
+              "quote": "Art. 226 (Lavoro straordinario) 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] Art. 298 (Maggiorazione per lavoro straordinario) 1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
             },
+            "transformation": "No festivo overtime rate outside the agenzie di viaggio (40%, art. 394 c. 2): the daytime overtime 30% applies; the ordinary festivo 20% is a separate band.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-turismo-confesercenti-overtime"
             }
           }
         },
@@ -6879,9 +6869,8 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.60"
               }
             ]
           },
@@ -6889,21 +6878,29 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-turismo-confesercenti",
-                "title": "CCNL Turismo Confesercenti (Pubblici Esercizi e Ristorazione)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257"
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
               },
-              "section": "Art. lavoro straordinario"
+              "page": "163,205",
+              "section": "Art. 226 cc. 1-2 (alberghi); art. 298 c. 1 (pubblici esercizi)",
+              "quote": "Art. 226 (Lavoro straordinario) 1. Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del 60 per cento. [...] Art. 298 (Maggiorazione per lavoro straordinario) 1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
             },
+            "transformation": "Night overtime (24-6) 60% (agenzie di viaggio 50%, art. 394 c. 3).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-turismo-confesercenti-overtime"
             }
           }
         }
@@ -7577,6 +7574,28 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-turismo-confesercenti-overtime",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and seniority cadence by comparto (CNEL 246905, a scan): arts. 226 and 298 read on the page images; the other comparti from the OCR of a pi job.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "Overtime was {'OT_DIURNO': 0.15, 'OT_DIURNO_EXTRA': 0.2, 'OT_FESTIVO': 0.3, 'OT_NOTTURNO': 0.5}: none of these rates had a source. Now 30% daytime, 60% night, festivo at the daytime rate; the 41-48 hour band removed.",
+          "Seniority cadence by comparto and agenzie overtime declared as a limitation."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]
