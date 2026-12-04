@@ -93,29 +93,6 @@
         "text": "SENIORITY amounts unchanged across 01.01.2023, 01.01.2024, 01.04.2025, 01.01.2026: the January 2023 rinnovo and December 2025 rinnovo both addressed only TEM (minimi tabellari) and left Art.23 (scatti di anzianità) untouched. Amounts at kitech.it/lavoro-economia.it apply from at least 01.01.2023 onward. Source: rinnovo 10.12.2025 full text (filctemcgil.it); rinnovo Jan 2023 summary (terzomillennio.uil.it); no source reports scatti change in either rinnovo."
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICESHIP under_classification (art. apprendistato professionalizzante CCNL Gomma e Plastica; rule from contratticcnl.it: the apprentice cannot be classified more than two levels below the destination). Track 'professionalizzante' for destinations G, F, E, D, C, B: 0-12 months two levels below, 12-24 one level below, then destination. The 12/12 boundaries are an approximation (no public monthly table). H (only one level below exists), I, A and Q are not modelled as destinations.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprenticeship_period_boundaries",
-          "applies_when": {
-            "contract_types": [
-              "apprentice"
-            ],
-            "levels": [
-              "B",
-              "C",
-              "D",
-              "E",
-              "F",
-              "G"
-            ]
-          },
-          "remediation": "Source the monthly apprenticeship table and correct the 12/12 period boundaries."
-        }
-      },
-      {
         "kind": "info",
         "text": "INPS: reuses 2026-industria.json (Confindustria/CIGO). Federazione Gomma Plastica is a member of Confindustria; CIGO applicable pursuant to D.Lgs. 148/2015."
       },
@@ -346,6 +323,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-gomma-plastica-apprenticeship",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Apprenticeship classification and pay of art. 2 par. A of the signed stesura 2020 (CNEL 138012).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The file moved every apprentice 2 then 1 level below at 12 and 24 months, from a consulting site; art. 2 c. 8 leaves the level to the contract within two levels below, with a forced move to H after 12 months for the destinations H and G."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship"
         ]
       }
     ]
@@ -3127,13 +3125,56 @@
     {
       "type": "under_classification",
       "name": "professionalizzante",
+      "stated_by_contract": true,
       "destination_levels": [
-        "G",
-        "F",
-        "E",
-        "D",
+        "Q",
+        "A",
+        "B",
         "C",
-        "B"
+        "D",
+        "E",
+        "F"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 2
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "21-22",
+          "section": "Art. 2, paragrafo A, commi 4, 8 e 9",
+          "quote": "8 L'inquadramento dell'apprendista non potrà essere inferiore per più di due livelli a quello spettante in base alla qualificazione da conseguire al termine del periodo di apprendistato. A questo fine potranno essere utilizzati tutti i livelli previsti dal sistema classificatorio, indipendentemente dal gruppo di appartenenza e dell'area funzionale. I lavoratori che, in base alla qualifica da conseguire al termine del periodo di apprendistato, saranno inquadrati nei livelli H e G, passeranno comunque al livello H dopo 12 mesi di permanenza nel livello I. 9 Durante il rapporto di apprendistato, la retribuzione spettante è composta dal minimo contrattuale del livello in cui l'apprendista è stato inquadrato."
+        },
+        "transformation": "The hiring contract classifies the apprentice at most two levels below the destination (Apprentice.levels_below) and pays the minimo of that level. For the destinations H and G, the apprentice at level I moves to H after 12 months: the cap falls to the level H (0 below H, 1 below G). The professionalising apprenticeship lasts at most three years (c. 4).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2020-09-16",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-gomma-plastica-apprenticeship"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_g",
+      "stated_by_contract": true,
+      "destination_levels": [
+        "G"
       ],
       "periods": [
         {
@@ -3143,15 +3184,82 @@
         },
         {
           "months_from": 12,
-          "months_until": 24,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "21-22",
+          "section": "Art. 2, paragrafo A, commi 4, 8 e 9",
+          "quote": "8 L'inquadramento dell'apprendista non potrà essere inferiore per più di due livelli a quello spettante in base alla qualificazione da conseguire al termine del periodo di apprendistato. A questo fine potranno essere utilizzati tutti i livelli previsti dal sistema classificatorio, indipendentemente dal gruppo di appartenenza e dell'area funzionale. I lavoratori che, in base alla qualifica da conseguire al termine del periodo di apprendistato, saranno inquadrati nei livelli H e G, passeranno comunque al livello H dopo 12 mesi di permanenza nel livello I. 9 Durante il rapporto di apprendistato, la retribuzione spettante è composta dal minimo contrattuale del livello in cui l'apprendista è stato inquadrato."
+        },
+        "transformation": "The hiring contract classifies the apprentice at most two levels below the destination (Apprentice.levels_below) and pays the minimo of that level. For the destinations H and G, the apprentice at level I moves to H after 12 months: the cap falls to the level H (0 below H, 1 below G). The professionalising apprenticeship lasts at most three years (c. 4).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2020-09-16",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-gomma-plastica-apprenticeship"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_h",
+      "stated_by_contract": true,
+      "destination_levels": [
+        "H"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
           "levels_below": 1
         },
         {
-          "months_from": 24,
+          "months_from": 12,
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "21-22",
+          "section": "Art. 2, paragrafo A, commi 4, 8 e 9",
+          "quote": "8 L'inquadramento dell'apprendista non potrà essere inferiore per più di due livelli a quello spettante in base alla qualificazione da conseguire al termine del periodo di apprendistato. A questo fine potranno essere utilizzati tutti i livelli previsti dal sistema classificatorio, indipendentemente dal gruppo di appartenenza e dell'area funzionale. I lavoratori che, in base alla qualifica da conseguire al termine del periodo di apprendistato, saranno inquadrati nei livelli H e G, passeranno comunque al livello H dopo 12 mesi di permanenza nel livello I. 9 Durante il rapporto di apprendistato, la retribuzione spettante è composta dal minimo contrattuale del livello in cui l'apprendista è stato inquadrato."
+        },
+        "transformation": "The hiring contract classifies the apprentice at most two levels below the destination (Apprentice.levels_below) and pays the minimo of that level. For the destinations H and G, the apprentice at level I moves to H after 12 months: the cap falls to the level H (0 below H, 1 below G). The professionalising apprenticeship lasts at most three years (c. 4).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2020-09-16",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-gomma-plastica-apprenticeship"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -3161,7 +3269,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "253cdcdb386e8c73582d76d40f75d18ce33745933a99b4c8a387cf14e508be03",
+    "source_hash": "82cb69092cbab4eb568fcb6d114c29d6d7bcc7421caa1963101909f0ace4475a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

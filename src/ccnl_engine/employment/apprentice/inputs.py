@@ -125,6 +125,10 @@ class Apprentice:
             professionale Allegato 13 b: "non può essere inferiore a quella
             percepita al termine dell'apprendistato professionalizzante");
             ``None`` states that none preceded it.
+        levels_below: Levels below the destination the hiring contract
+            classifies the apprentice at, for a CCNL that leaves it to the
+            contract within a limit (Gomma Plastica art. 2 c. 8: at most
+            two); ``None`` when not stated.
 
     Raises:
         InvalidInputError: When a field has the wrong type or range.
@@ -141,6 +145,7 @@ class Apprentice:
     fixed_term: bool = False
     objective_one_area: bool | None = None
     prior_rate: Decimal | None = None
+    levels_below: int | None = None
     type: Literal["apprentice"] = field(default="apprentice", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -175,6 +180,13 @@ class Apprentice:
                 minimum=1,
                 optional=True,
             )
+        require_int(
+            self.levels_below,
+            "Apprentice.levels_below",
+            feature=_CONTRACT_FEATURE,
+            minimum=0,
+            optional=True,
+        )
         require_int(
             self.failed_title_extension_start_month,
             "Apprentice.failed_title_extension_start_month",

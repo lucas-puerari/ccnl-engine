@@ -12,6 +12,7 @@ from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
 )
 from ccnl_engine.apprenticeship.period import period_index
+from ccnl_engine.apprenticeship.stated import levels_below
 from ccnl_engine.compensation.element.rules import _allowance_active, _level_chain
 from ccnl_engine.compensation.ladder.rules import level_below
 from ccnl_engine.errors import OutOfScopeError
@@ -153,6 +154,7 @@ def _underclass_track_chain(
     level: Level,
     track: ApprenticeshipUnderClassification,
     period_index: int,
+    below: int,
     count: int,
     roles: frozenset[str],
     as_of: date,
@@ -166,7 +168,7 @@ def _underclass_track_chain(
         A tuple of (chain, None, pay_level_code).
     """
     period = track.periods[period_index]
-    pay_level = level_below(ccnl.levels, level, period.levels_below)
+    pay_level = level_below(ccnl.levels, level, below)
     chain = _level_chain(
         ccnl,
         pay_level,
@@ -267,6 +269,7 @@ def _apprentice_chain(
         level,
         track,
         index,
+        levels_below(track, index, employment),
         count,
         roles,
         as_of,
@@ -291,5 +294,5 @@ def apprentice_pay_level(ccnl: CCNL, level_code: str, employment: Apprentice) ->
     track = _select_track(ccnl, level, employment)
     if isinstance(track, ApprenticeshipPercentage):
         return level_code
-    period = track.periods[period_index(ccnl, track, employment)]
-    return level_below(ccnl.levels, level, period.levels_below).code
+    below = levels_below(track, period_index(ccnl, track, employment), employment)
+    return level_below(ccnl.levels, level, below).code

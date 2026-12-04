@@ -129,7 +129,14 @@ class ApprenticeshipPercentage(BaseModel):
 
 
 class ApprenticeshipUnderClassification(BaseModel):
-    """Under-classification apprenticeship track."""
+    """Under-classification apprenticeship track.
+
+    ``stated_by_contract`` marks a CCNL that leaves the level to the hiring
+    contract within a limit (Gomma Plastica art. 2 c. 8: "non potrà essere
+    inferiore per più di due livelli"): the apprentice states the levels
+    below (``Apprentice.levels_below``) and the ``levels_below`` of each
+    period is the most the CCNL allows from its month.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -138,6 +145,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     destination_levels: tuple[str, ...]
     periods: tuple[UnderClassificationPeriod, ...]
     subsectors: tuple[str, ...] = ()
+    stated_by_contract: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
