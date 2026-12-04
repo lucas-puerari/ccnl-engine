@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Limits of this contract** | leave |
 
-0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 64 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 85 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-11 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2027-10-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
     zione da conseguire al termine dell’apprendistato con una retribuzione in mi-
     sura percentuale e proporzionata all’anzianità di servizio. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: quote skipped; bands[1:holiday]: quote skipped; bands[2:rest_day]: quote skipped; bands[3:night_holiday_compensatory_rest]: quote skipped; bands[4:sunday]: quote skipped; bands[5:sunday]: quote skipped; bands[6:night_shift]: quote skipped; bands[7:day_shift]: quote skipped; bands[8:day_shift]: quote skipped; bands[9:day_shift]: quote skipped.<br>The hourly divisor is 168.60 (art. 38 c. 2), not the unsourced 173.33; the holidays on a Sunday follow art. 27 c. 36. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Rules cited from consulting sites moved to signed texts or official tables of the signatories; quotes located by sha256 and page by a pi job. | corrected | Corrected: festivo overtime 60% (was 50%); leave 20 days up to 3 years then +1 a year up to 24 on a five-day week (was 26 for everyone).<br>34 provenance blocks moved to signed sources.<br>Left as they were (2): /work_rules/time_supplements/overtime_bands[2]/provenance, /work_rules/leave_rules/provenance |
 
 ## Salary table
 
@@ -135,6 +136,13 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
+
+!!! warning "elettrico-elettricita-futura/leave_six_day_week · leave · impact yes · open"
+    LEAVE ON A SIX-DAY WEEK (Art. 31 c. 1 and dichiarazione a verbale n. 3, PDF pp. 76-77): 24 working days up to 3 years, one more for each year beyond, up to 26. The engine counts the five-day-week days for every worker.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Combine the seniority tiers with the days of the working week (WeekDaysLeave by seniority).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
