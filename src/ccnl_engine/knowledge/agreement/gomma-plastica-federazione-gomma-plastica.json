@@ -140,20 +140,6 @@
           "remediation": "Resolved: art. 39 bands by seniority and category (review of 2026-12-04).",
           "status": "resolved"
         }
-      },
-      {
-        "kind": "simplification",
-        "text": "SHIFT WORK (art. 12 c. 5, art. 13 c. 2, stesura 2020 p. 38): each night shift in rotating shifts also pays a fixed amount by level on top of the 28% (40% on a continuous cycle): Q 15,61 / 16,22, A 14,44 / 15,04, B-C-D 12,95 / 13,54, E-F 11,95 / 12,53, G 11,48 / 12,05, H 10,97 / 11,54, I 10,38 / 10,96 euro (second column: 18 or more rotating shifts of 8 hours a week), in proportion to the hours worked. The engine pays one band per shift event, so the fixed amount is not added.",
-        "capability": "shift_work",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "night_shift_fixed_amount",
-          "remediation": "A fixed per-shift amount by level that adds to the percentage band of the same shift.",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "status": "open"
-        }
       }
     ]
   },
@@ -339,6 +325,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-gomma-plastica-night-shift-amount",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Fixed amount per night shift of art. 12 c. 5 and art. 13 c. 2 of the signed stesura 2020 (CNEL 138012), read on the page image; the 2023 and 2025 renewals leave it unchanged.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The fixed amount per night shift was an open limitation; it is now an added band by level."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ]
@@ -3154,7 +3161,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "9d086d8523caf08ac5feab045655f9cd5ae51e1fee4e9ce9815069d3df9ce8d8",
+    "source_hash": "253cdcdb386e8c73582d76d40f75d18ce33745933a99b4c8a387cf14e508be03",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4068,6 +4075,663 @@
               "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
           }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_Q",
+          "description": "Indennità fissa per turno notturno, livelli Q, lavoratori turnisti",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "15.61"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "Q"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_Q_18",
+          "description": "Indennità fissa per turno notturno, livelli Q, turnisti a 18 o più turni di 8 ore",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "16.22"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "Q"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          },
+          "role": "turni_18_settimanali"
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_A",
+          "description": "Indennità fissa per turno notturno, livelli A, lavoratori turnisti",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "14.44"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "A"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_A_18",
+          "description": "Indennità fissa per turno notturno, livelli A, turnisti a 18 o più turni di 8 ore",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "15.04"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "A"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          },
+          "role": "turni_18_settimanali"
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_B_C_D",
+          "description": "Indennità fissa per turno notturno, livelli B-C-D, lavoratori turnisti",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "12.95"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "B",
+            "C",
+            "D"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_B_C_D_18",
+          "description": "Indennità fissa per turno notturno, livelli B-C-D, turnisti a 18 o più turni di 8 ore",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "13.54"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "B",
+            "C",
+            "D"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          },
+          "role": "turni_18_settimanali"
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_E_F",
+          "description": "Indennità fissa per turno notturno, livelli E-F, lavoratori turnisti",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "11.95"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "E",
+            "F"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_E_F_18",
+          "description": "Indennità fissa per turno notturno, livelli E-F, turnisti a 18 o più turni di 8 ore",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "12.53"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "E",
+            "F"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          },
+          "role": "turni_18_settimanali"
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_G",
+          "description": "Indennità fissa per turno notturno, livelli G, lavoratori turnisti",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "11.48"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "G"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_G_18",
+          "description": "Indennità fissa per turno notturno, livelli G, turnisti a 18 o più turni di 8 ore",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "12.05"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "G"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          },
+          "role": "turni_18_settimanali"
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_H",
+          "description": "Indennità fissa per turno notturno, livelli H, lavoratori turnisti",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "10.97"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "H"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_H_18",
+          "description": "Indennità fissa per turno notturno, livelli H, turnisti a 18 o più turni di 8 ore",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "11.54"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "H"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          },
+          "role": "turni_18_settimanali"
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_I",
+          "description": "Indennità fissa per turno notturno, livelli I, lavoratori turnisti",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "10.38"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "I"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          }
+        },
+        {
+          "code": "GP_TURNO_NOTTURNO_FISSO_I_18",
+          "description": "Indennità fissa per turno notturno, livelli I, turnisti a 18 o più turni di 8 ore",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "10.96"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "levels": [
+            "I"
+          ],
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "38, 40",
+              "section": "Art. 12 c. 5; art. 13 c. 2",
+              "quote": "5 Per ogni turno notturno prestato nell'ambito dei turni avvicendati di cui al punto 7) del comma 4 del presente articolo verrà inoltre corrisposta una indennità nelle seguenti misure: Livello Lavoratori turnisti Lavoratori turnisti addetti a 18 o più turni avvicendati di 8 ore Q 15,61 16,22 A 14,44 15,04 B-C-D 12,95 13,54 E-F 11,95 12,53 G 11,48 12,05 H 10,97 11,54 I 10,38 10,96 Tale indennità sarà riproporzionata all'effettiva prestazione svolta nell'ambito del turno previsto. [Art. 13 c. 2] tale maggiorazione viene incrementata per ogni turno notturno dei valori di cui al 5° comma dell'articolo 12."
+            },
+            "transformation": "Read on the page image of the signed scan. A fixed amount by level for each night shift in rotating shifts, on top of the 28% (40% on a continuous cycle): the first column for every turnista, the second for the role turni_18_settimanali (18 or more rotating shifts of 8 hours a week). The text pays it in proportion to the part of the shift worked: the event states whole shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-gomma-plastica-night-shift-amount"
+            }
+          },
+          "role": "turni_18_settimanali"
         }
       ]
     },

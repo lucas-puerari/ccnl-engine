@@ -17,22 +17,6 @@
           "gomma-plastica-federazione-gomma-plastica/apprenticeship_period_boundaries"
         ]
       }
-    },
-    {
-      "id": "night_shift_fixed_amount",
-      "institute": "shift_work",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "SHIFT WORK (art. 12 c. 5, art. 13 c. 2, stesura 2020 p. 38): each night shift in rotating shifts also pays a fixed amount by level on top of the 28% (40% on a continuous cycle): Q 15,61 / 16,22, A 14,44 / 15,04, B-C-D 12,95 / 13,54, E-F 11,95 / 12,53, G 11,48 / 12,05, H 10,97 / 11,54, I 10,38 / 10,96 euro (second column: 18 or more rotating shifts of 8 hours a week), in proportion to the hours worked. The engine pays one band per shift event, so the fixed amount is not added.",
-      "calculation": "ccnl/gomma-plastica-federazione-gomma-plastica:coverage.notes",
-      "state": "absent",
-      "remediation": "A fixed per-shift amount by level that adds to the percentage band of the same shift.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "gomma-plastica-federazione-gomma-plastica/night_shift_fixed_amount"
-        ]
-      }
     }
   ]
 }

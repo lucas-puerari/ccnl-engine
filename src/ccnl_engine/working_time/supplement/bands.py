@@ -16,9 +16,12 @@ if TYPE_CHECKING:
 
 
 def _in_force(
-    terms: HourlyTerms, work: SupplementWork, day: date
+    terms: HourlyTerms, work: SupplementWork, day: date, *, added: bool
 ) -> list[tuple[SupplementBand, Decimal]]:
     """Return the bands of ``work`` for the worker's level in force on ``day``.
+
+    The bands paid on top of the band of the work (``added``) are chosen
+    apart from it.
 
     Returns:
         Each band with its rate on ``day``.
@@ -27,10 +30,11 @@ def _in_force(
     bands = () if supplements is None else supplements.supplement_bands
     found: list[tuple[SupplementBand, Decimal]] = []
     for band in bands:
+        if band.work is not work or band.added is not added:
+            continue
         period = band.rate.period_at(day)
         if (
-            band.work is work
-            and (not band.levels or terms.level_code in band.levels)
+            (not band.levels or terms.level_code in band.levels)
             and period is not None
             and period.value is not None
         ):
@@ -70,14 +74,21 @@ def _of_service(
 
 
 def band_for(
-    terms: HourlyTerms, work: SupplementWork, day: date, service: str | None = None
+    terms: HourlyTerms,
+    work: SupplementWork,
+    day: date,
+    service: str | None = None,
+    *,
+    added: bool = False,
 ) -> tuple[SupplementBand, Decimal] | str | Unstated:
     """Return the band of ``work`` the worker is paid with on ``day``.
+
+    With ``added``, the band paid on top of it.
 
     Returns:
         The band and its rate, or the reason none can be chosen.
     """
-    found = _in_force(terms, work, day)
+    found = _in_force(terms, work, day, added=added)
     if not found:
         return (
             f"the CCNL ({terms.ruleset}) has no {work.value} supplement band "
