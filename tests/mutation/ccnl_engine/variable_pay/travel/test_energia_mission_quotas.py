@@ -4,16 +4,16 @@ Art. 42: 24% "calcolata su Minimo e C.R.E.A.", the quota giornaliera over
 21 (art. 33); "da 0 a 12 ore: nessuna quota; da oltre 12 ore fino a 36 ore:
 una quota; da oltre 36 fino a 60 ore: due quote"; "non inferiore al numero
 dei pernottamenti"; 1.5 past 15 hours without an overnight stay; one more
-quota on part of a non-working day.  Level 4-2, March 2026: minimo 2,606.61
-and C.R.E.A. 106.79, 2,713.40; one quota 2,713.40 x 0.24 / 21 = 31.0103.
+quota on part of a non-working day.  Level 4-2, March 2026: minimo 2,596.61
+and C.R.E.A. 106.79, 2,703.40; one quota 2,703.40 x 0.24 / 21 = 30.8960.
 
 - 10 hours: none;
-- 14 hours, no overnight stay: 31.01;
-- 16 hours, no overnight stay: 1.5 quotas, 46.5154 -> 46.52;
-- 30 hours, one night: 31.01;
-- 40 hours, one night: 2 quotas, 62.0206 -> 62.02;
-- 36 hours over 3 days, two nights: at least 2 quotas, 62.02;
-- 14 hours on part of a day off: 2 quotas, 62.02.
+- 14 hours, no overnight stay: 30.90;
+- 16 hours, no overnight stay: 1.5 quotas, 46.3440 -> 46.34;
+- 30 hours, one night: 30.90;
+- 40 hours, one night: 2 quotas, 61.7920 -> 61.79;
+- 36 hours over 3 days, two nights: at least 2 quotas, 61.79;
+- 14 hours on part of a day off: 2 quotas, 61.79.
 """
 
 from __future__ import annotations
@@ -83,12 +83,12 @@ def _daily(hours: str, **facts: object) -> object:
     ("hours", "facts", "daily"),
     [
         ("10", {}, "0"),
-        ("14", {}, "31.01"),
-        ("16", {}, "46.52"),
-        ("30", {"overnight": True, "mission_days": 2}, "31.01"),
-        ("40", {"overnight": True, "mission_days": 2}, "62.02"),
-        ("36", {"overnight": True, "mission_days": 3}, "62.02"),
-        ("14", {"rest_day_part": True}, "62.02"),
+        ("14", {}, "30.90"),
+        ("16", {}, "46.34"),
+        ("30", {"overnight": True, "mission_days": 2}, "30.90"),
+        ("40", {"overnight": True, "mission_days": 2}, "61.79"),
+        ("36", {"overnight": True, "mission_days": 3}, "61.79"),
+        ("14", {"rest_day_part": True}, "61.79"),
     ],
     ids=["10h", "14h", "16h-no-night", "30h", "40h", "two-nights", "day-off"],
 )
