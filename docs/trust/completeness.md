@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 56/136 CCNLs**; complete except declared residuals: 26. Bundle: 115 weak rules, 175 open limitations (175 with a monetary impact), 70 declared residuals.
+**Complete: 56/136 CCNLs**; complete except declared residuals: 27. Bundle: 115 weak rules, 176 open limitations (176 with a monetary impact), 70 declared residuals.
 
 ## Declared window
 
@@ -129,7 +129,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [farmacie-rurali-sussidiate-h121](../contracts/farmacie-rurali-sussidiate-h121.md) | `farmacie` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 0 rows | complete except 2 declared residuals |
 | [fiori-recisi-ancef](../contracts/fiori-recisi-ancef.md) | `commercio` | exploratory | — | 0 rows | complete except 1 declared residual |
-| [formazione-professionale](../contracts/formazione-professionale.md) | `istruzione-formazione` | exploratory | — | 0 rows | 5 non-native capabilities; 1 declared residual |
+| [formazione-professionale](../contracts/formazione-professionale.md) | `istruzione-formazione` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [forze-polizia-ordinamento-civile](../contracts/forze-polizia-ordinamento-civile.md) | `forze-polizia` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 7 non-native capabilities |
 | [funivie-anef](../contracts/funivie-anef.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [funzioni-centrali-aran](../contracts/funzioni-centrali-aran.md) | `pubblico-impiego` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -162,7 +162,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [metalmeccanico-confimi-pmi](../contracts/metalmeccanico-confimi-pmi.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [metalmeccanico-federmeccanica](../contracts/metalmeccanico-federmeccanica.md) | `metalmeccanica` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [multiservizi-anip](../contracts/multiservizi-anip.md) | `pulizia-multiservizi` | exploratory | — | 7 rows | 7 open requirements; 4 monetary limitations; 3 outside_input limitations; 4 non-native capabilities; 3 declared residuals |
-| [noleggio-autobus-conducente-anav](../contracts/noleggio-autobus-conducente-anav.md) | `trasporti-logistica` | exploratory | — | 4 rows | 4 open requirements; 2 weak rules; 1 monetary limitation; 1 outside_input limitation; 5 non-native capabilities |
+| [noleggio-autobus-conducente-anav](../contracts/noleggio-autobus-conducente-anav.md) | `trasporti-logistica` | exploratory | — | 5 rows | 5 open requirements; 2 weak rules; 1 monetary limitation; 2 outside_input limitations; 1 non-native capability |
 | [occhiali-occhialeria-industria](../contracts/occhiali-occhialeria-industria.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ooss-unsic-confsal](../contracts/ooss-unsic-confsal.md) | `organizzazioni-associative` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [operai-agricoli-florovivaisti](../contracts/operai-agricoli-florovivaisti.md) | `agricoltura` | exploratory | — | 5 rows | tables from 2027-01-01; 5 open requirements; 2 monetary limitations; 3 outside_input limitations; 2 non-native capabilities; 1 declared residual |
