@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 23 verified / 88 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 30 verified / 83 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-06-20 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Una tantum of the ipotesi of 3 September 2026, OCR of the scanned page, against the research of a separate model session. | corrected | Added the una tantum of 100.00 of December 2026. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[3:sunday], bands[4:rest_day].<br>Left out: travel: kind share applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:night_shift]: the bundle already has a night_shift band; bands[2:holiday]: the bundle already has a holiday band; bands[3:sunday]: the bundle already has a sunday band; bands[4:rest_day]: the bundle already has a rest_day band; travel: kind share applied by hand. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Overtime by category (art. 27) and seniority increments (art. 40), against the 2020 renewal (CNEL 134696) and the ipotesi of 3 September 2026, OCR checked on the page images by a pi job. | corrected | Overtime was [('OT_DIURNO', 0.3), ('OT_NOTTURNO', 0.5), ('OT_FESTIVO', 0.6), ('OT_NOTTURNO_FESTIVO', 0.7)]; now 28% weekday (30% from 2026), night 50%, festivo 50% operai and 60% impiegati, festivo notturno 60% operai (70% from 2026) and 70% impiegati.<br>Seniority AC1 9.66 (was 10.76); the 2027 table of the ipotesi added.<br>Intermedi follow the operai festivo rate; the engine has no intermedio category. |
 
 ## Salary table
 
@@ -99,22 +100,22 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Increment (monthly) |
 |---|---:|
-| `AE1` | € 7.95 |
-| `AE2` | € 8.53 |
-| `AE3` | € 8.80 |
-| `AE4` | € 9.09 |
-| `AS1` | € 9.09 |
-| `AC1` | € 10.76 |
-| `AS2` | € 9.66 |
-| `AS3` | € 10.22 |
-| `AC2` | € 10.79 |
-| `AC3` | € 10.79 |
-| `AS4` | € 10.79 |
-| `AC4` | € 11.92 |
-| `AC5` | € 13.07 |
-| `AD1` | € 13.92 |
-| `AD2` | € 14.77 |
-| `AD3` | € 14.77 |
+| `AE1` | € 9.54 |
+| `AE2` | € 10.24 |
+| `AE3` | € 10.56 |
+| `AE4` | € 10.91 |
+| `AS1` | € 10.91 |
+| `AC1` | € 11.59 |
+| `AS2` | € 11.59 |
+| `AS3` | € 12.26 |
+| `AC2` | € 12.95 |
+| `AC3` | € 12.95 |
+| `AS4` | € 12.95 |
+| `AC4` | € 14.30 |
+| `AC5` | € 15.68 |
+| `AD1` | € 16.70 |
+| `AD2` | € 17.72 |
+| `AD3` | € 17.72 |
 
 ## Apprenticeship
 
