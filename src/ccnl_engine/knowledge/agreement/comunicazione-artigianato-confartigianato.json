@@ -221,6 +221,19 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 43 (parte I, text of 27 February 2018, not changed by the renewal of 18 November 2024), PDF p. 43, https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf, sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513): 'L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiungerà il limite predetto anche con più malattie.' Modelled as sickness_rules.comporto_windows; 12 months as 365 days, within the 21 months before the day."
+      },
+      {
+        "kind": "simplification",
+        "text": "TRAVEL CAP (Art. 53, PDF p. 47): the 10.00 a day is due 'per un massimo di 10 giornate lavorative al mese'. The engine prices each trasferta day on its own and does not stop at the tenth day of the month.",
+        "capability": "travel_allowance",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "travel_monthly_day_cap",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Stop the daily amount after the tenth trasferta day of the month."
+        }
       }
     ]
   },
@@ -2483,13 +2496,13 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "e57d78ab6b5a6c9d675babdc98d1d7dff51c1706b279b13314c1d55cf53b3a05",
+    "source_hash": "ffcc93ca57af7bd56ba046fb248022d0e49c44f9e490a8bf80a7dd26d8e7fee4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2596,6 +2609,362 @@
               "extraction_timestamp": "2026-09-08T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2022-01-01"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+            "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "52",
+          "section": "Art. 60",
+          "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173. In caso di orario settimanale di 36 ore la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro ordinario notturno, dalle 22 alle 6; maggiorazioni non cumulabili.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 27",
+              "quote": "- lavoro notturno: 40%;"
+            },
+            "transformation": "Lavoro ordinario notturno, dalle 22 alle 6; maggiorazioni non cumulabili.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro ordinario festivo (festività e giorni di riposo), senza riposo compensativo.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 27",
+              "quote": "- lavoro festivo: 45%;"
+            },
+            "transformation": "Lavoro ordinario festivo (festività e giorni di riposo), senza riposo compensativo. Art. 64 pays the hours worked on a festività on top of the monthly pay; the rest day is outside the schedule: the hours are paid apart with the maggiorazione.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_2",
+          "description": "Prestazione nel giorno di riposo compensativo settimanale, classificata come festiva dall'art. 27.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 27",
+              "quote": "- lavoro festivo: 45%;"
+            },
+            "transformation": "Prestazione nel giorno di riposo compensativo settimanale, classificata come festiva dall'art. 27. Art. 64 pays the hours worked on a festività on top of the monthly pay; the rest day is outside the schedule: the hours are paid apart with the maggiorazione.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_3",
+          "description": "Lavoro ordinario notturno festivo; aliquota unica non cumulabile.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 27",
+              "quote": "- lavoro notturno festivo: 60%;"
+            },
+            "transformation": "Lavoro ordinario notturno festivo; aliquota unica non cumulabile. Art. 64 pays the hours worked on a festività on top of the monthly pay; the rest day is outside the schedule: the hours are paid apart with the maggiorazione.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_4",
+          "description": "Domenica lavorata con riposo compensativo in altro giorno.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 27",
+              "quote": "- lavoro domenicale o festivo con riposo compensativo: 10%."
+            },
+            "transformation": "Domenica lavorata con riposo compensativo in altro giorno.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_COMPENSATORY_REST_5",
+          "description": "Lavoro festivo con riposo compensativo; chiarire in applicazione il rapporto con festività infrasettimanali.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 27",
+              "quote": "- lavoro domenicale o festivo con riposo compensativo: 10%."
+            },
+            "transformation": "Lavoro festivo con riposo compensativo; chiarire in applicazione il rapporto con festività infrasettimanali. A compensatory rest is given: only the 10% is due on top.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_6",
+          "description": "Primo e secondo turno avvicendati; eccezione per primo turno non avvicendato 6–14.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.06"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 26 lett. a",
+              "quote": "In presenza di turni di lavoro, ai lavoratori turnisti spetta una maggiorazione oraria pari al 6% e si applica al 1° e 2° turno. Per il 3° turno la maggiorazione è del 24%. Normalmentei turni si intendono di 8 ore ciascuno, comprensivi di mezz'ora di intervallo retribuito. In caso di turni non avvicendati è esclusa la maggiorazione per il 1° turno purchè questi inizi dopo le ore 6, termini entro le ore 14 e comprenda l'intervallo meridiano retribuito di 30 minuti."
+            },
+            "transformation": "Primo e secondo turno avvicendati; eccezione per primo turno non avvicendato 6–14.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_7",
+          "description": "Terzo turno e ore dopo le 22 del secondo turno terminante entro le 24; verificare non cumulo con lavoro notturno ordinario.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "0.24"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+                "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+              },
+              "page": "26",
+              "section": "Art. 26 lett. a",
+              "quote": "Per il 3° turno la maggiorazione è del 24%. Normalmentei turni si intendono di 8 ore ciascuno, comprensivi di mezz'ora di intervallo retribuito. In caso di turni non avvicendati è esclusa la maggiorazione per il 1° turno purchè questi inizi dopo le ore 6, termini entro le ore 14 e comprenda l'intervallo meridiano retribuito di 30 minuti. Il 2° turno non potrà terminare oltre le ore 24 con, in tal caso, una maggiorazione pari al 24% dopo le ore 22."
+            },
+            "transformation": "Terzo turno e ore dopo le 22 del secondo turno terminante entro le 24; verificare non cumulo con lavoro notturno ordinario.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2018-02-27",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
             }
           }
         }
@@ -2793,6 +3162,60 @@
             },
             "note": "Scanned PDF: the quote is read from the OCR of the page. The renewal of 2024 does not amend arts. 59 and 64."
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "bands_by_distance": true,
+      "outside_municipality_only": true,
+      "bands": [
+        {
+          "hours_from": "50",
+          "hours_from_exclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          },
+          "abroad": {
+            "periods": [
+              {
+                "valid_from": "2018-02-27",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-fistelcisl-it-wp-content-uploads-2020-09-ccnl-area-comunicazione-pdf",
+            "title": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          "page": "47",
+          "section": "Art. 53 cc. 1–3",
+          "quote": "AI lavoratore in missione per esigenze di servizio spetterà il rimborso delle spese effettive di viaggio corrispondenti a mezzi normali di trasporto, nonché il rimborso delle normali spese di vitto e alloggio, a piè di lista, quando la durata della trasferta obblighi il lavoratore a incontrare tali spese. Inoltre al lavoratore comandato in trasferta viene riconosciuto un importo pari a 10,00 € giornalieri, per un massimo di 10 giornate lavorative al mese, a titolo di rimborso spese non documentate. Ai soli fini del comma precedente, per trasferta si intende il comando di un lavoratore a recarsi ad una destinazione ubicata ad una distanza superiore a 50 km dalla sede aziendale e comunque fuori dal territorio comunale,"
+        },
+        "transformation": "Art. 53: 10.00 a day of undocumented expenses for a trasferta to a place more than 50 km from the seat and outside the municipality, on top of the refund of documented travel, board and lodging. The 10-day monthly cap is a declared limitation.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
         }
       }
     }
@@ -3061,6 +3484,30 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:night_holiday], bands[4:sunday], bands[5:holiday_compensatory_rest], bands[6:day_shift], bands[7:night_shift].",
+          "hours_paid_apart: festività, night festività and rest day paid apart (art. 64), festivo with compensatory rest only the 10%.",
+          "Travel: 10.00 a day beyond 50 km and outside the municipality (art. 53), abroad not distinguished by the text; 10-day monthly cap declared as a limitation."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

@@ -131,6 +131,19 @@
           },
           "remediation": "Exclude documented life-saving therapies, certified recurring treatments and qualifying continuous serious-illness absences from both counts; obtain hospital-stay facts when unstated, and pay half of the employer integration after day 180."
         }
+      },
+      {
+        "kind": "simplification",
+        "text": "ORDINARY HOURS OVER 8 A DAY (Art. 60 c. 7, PDF p. 46): night work over 8 hours a day is paid 40%, work on the rest day 100% and on the festività of art. 61 65%, when the hours are not overtime. The request does not state the ordinary hours of a day beyond 8: the engine prices them at the rates up to 8 hours (20%, 80%, 55%).",
+        "capability": "night_work",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "ordinary_hours_over_eight",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Price the ordinary hours past the 8th of a day at 40% (night), 100% (rest day) and 65% (festività of art. 61), from a fact on the daily hours of the event."
+        }
       }
     ]
   },
@@ -351,6 +364,31 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-esercizi-cinematografici-anec-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base; night, festività and rest day bands up to 8 hours a day (art. 60 c. 7 lett. c, e, g).",
+          "The bands past 8 ordinary hours a day (lett. d, f, h) are a declared limitation: the request has no fact for them.",
+          "Travel: art. 26 leaves the daily allowance to the agreement of the parties (employer_discretion). No shift supplement: art. 17 sets rest shifts, not a shift allowance; the bundle already says so."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis",
+          "coverage.notes"
         ]
       }
     ]
@@ -2948,7 +2986,7 @@
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "91d924449baf26e6055c9350b6a0745f7599bf1b150b867376e68b14b90dc608",
+    "source_hash": "0cdbf4f2793d2d847df5f1b14181e561e3874f60f907511b2477ca85dff1f35e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3119,15 +3157,138 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-esercizi-cinematografici-anec-time-supplements"
+          "review_id": "2026-12-04-ai-esercizi-cinematografici-anec-time-supplements"
         }
       },
       "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario fino a 8 ore giornaliere; fascia 21–6, oppure 0–7 per il personale che lavora per lo spettacolo o il cui lavoro è connesso con lo spettacolo.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "elcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "46",
+              "section": "Art. 60, commi 4–7, lett. c",
+              "quote": "Si considera lavoro notturno quello compiuto tra le ore 21 e le ore 6 del mattino. Per il personale che lavora per lo spettacolo o il cui lavoro è connesso con lo spettacolo, ai sensi del disposto dell’art. 1, comma 2, lett. d) del d.lgs. n. 66 del 2003, si considera lavoro notturno quello effettuato dalla mezzanotte alle ore 7. Si considera lavoro festivo quello effettuato nelle giornate indicate nell'art. 61 e nel giorno del riposo settimanale. Il lavoro straordinario, notturno e festivo è retribuito con le maggiorazioni appresso stabilite da applicarsi sulle retribuzioni orarie: a) lavoro straordinario 30% b) lavoro supplementare 20%-24% c) lavoro notturno fino ad 8 ore giornaliere 20%"
+            },
+            "transformation": "Ordinary night work up to 8 hours a day, 21-6 (0-7 for the staff working for the show): 20% on top of the monthly salary.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-esercizi-cinematografici-anec-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Festività elencate nell'art. 61, fino a 8 ore giornaliere, anche se coincidenti con il riposo settimanale.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "elcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "46",
+              "section": "Art. 60, comma 7, lett. g",
+              "quote": "g) lavoro festivo compiuto nelle giornate di cui all'art. 61 fino ad 8 ore giornaliere 55%"
+            },
+            "transformation": "Work on the festività of art. 61 up to 8 hours a day, also on the rest day: the hours worked are paid with the 55% (art. 61).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-esercizi-cinematografici-anec-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_2",
+          "description": "Lavoro nel giorno di riposo settimanale, fino a 8 ore giornaliere, se non coincide con una festività dell'art. 61.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.80"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "elcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026-pdf",
+                "title": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "46",
+              "section": "Art. 60, commi 6–7, lett. e",
+              "quote": "Si considera lavoro festivo quello effettuato nelle giornate indicate nell'art. 61 e nel giorno del riposo settimanale. Il lavoro straordinario, notturno e festivo è retribuito con le maggiorazioni appresso stabilite da applicarsi sulle retribuzioni orarie: a) lavoro straordinario 30% b) lavoro supplementare 20%-24% c) lavoro notturno fino ad 8 ore giornaliere 20% d) lavoro notturno oltre le 8 ore giornaliere 40% e) lavoro festivo fino ad 8 ore giornaliere 80%"
+            },
+            "transformation": "Work on the weekly rest day up to 8 hours a day, outside the festività of art. 61: the hours are paid with the 80%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-esercizi-cinematografici-anec-time-supplements"
+            }
+          }
+        },
         {
           "code": "U_SUNDAY_6",
           "description": "Domenica ordinaria con riposo settimanale in altro giorno; 10% calcolato sul solo minimo tabellare (non sull'intera retribuzione oraria dell'art. 63). Escluse le ricorrenze indicate all'art. 61, commi 2 e 9.",
@@ -3707,6 +3868,35 @@
             "verified_at": "2026-11-28T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-esercizi-cinematografici-anec-time-supplements"
+          }
+        }
+      },
+      "travel_allowance": {
+        "kind": "employer_discretion",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "elcisl-it-wp-content-uploads-2025-10-ccnl-esercizi-cinematografici-2023-2026-pdf",
+              "title": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+              "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+            },
+            "page": "28",
+            "section": "Art. 26, comma unico",
+            "quote": "Al lavoratore in missione per esigenze di servizio, oltre alle spese di viaggio, sarà corrisposta una diaria giornaliera da determinarsi d'accordo fra le parti."
+          },
+          "transformation": "Art. 26 pays the travel expenses and a daily allowance 'da determinarsi d'accordo fra le parti': the CCNL sets no amount, the caller states the one agreed with the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-esercizi-cinematografici-anec-time-supplements"
           }
         }
       }
