@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -111,9 +112,9 @@ def test_the_week_sets_the_ferie_of_a_year(slug: str, days: int, ferie: int) -> 
     assert ccnl.work_rules.leave_rules.default_annual_days == ferie
 
 
-def test_week_days_leave_excludes_seniority_tiers() -> None:
-    """A seniority tier beside the days of the week is ambiguous: rejected."""
-    ccnl = load_ccnl("studi-professionali-confprofessioni")
+def test_rota_leave_excludes_seniority_tiers() -> None:
+    """A seniority tier beside the days of a rota is ambiguous: rejected."""
+    ccnl = load_ccnl("vigilanza-privata-federdat-gpg")
     assert ccnl.work_rules is not None
     leave = ccnl.work_rules.leave_rules
     assert leave is not None
@@ -123,6 +124,27 @@ def test_week_days_leave_excludes_seniority_tiers() -> None:
             **leave.model_dump(),
             "entitlement_tiers": (tier.model_dump(),),
         })
+
+
+@pytest.mark.parametrize(
+    ("days", "months", "ferie"),
+    [
+        (5, 0, 20),
+        (5, 47, 20),
+        (5, 48, 21),
+        (5, 84, 24),
+        (6, 0, 24),
+        (6, 48, 25),
+        (6, 60, 26),
+    ],
+)
+def test_the_week_sets_the_seniority_tiers(days: int, months: int, ferie: int) -> None:
+    """Elettrico art. 31: 20 to 24 days on five, 24 to 26 on six (verbale n. 3)."""
+    ccnl = with_week_days(load_ccnl("elettrico-elettricita-futura"), days)
+    assert ccnl.work_rules is not None
+    leave = ccnl.work_rules.leave_rules
+    assert leave is not None
+    assert leave.annual_days(months, date(2026, 6, 1)) == ferie
 
 
 @pytest.mark.parametrize(

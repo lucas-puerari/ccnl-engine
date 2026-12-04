@@ -86,19 +86,6 @@
       {
         "kind": "info",
         "text": "COMPORTO (Art. 21 cc. 1-2, CCNL 11 febbraio 2025 (CNEL K051), PDF p. 49, https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/K051/221685.pdf, sha256 6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3): 'il lavoratore, non in prova, ha diritto alla conservazione del posto per un periodo di 12 mesi. Si considera prosecuzione del periodo di malattia quella che intervenga non oltre 30 giorni dalla cessazione della malattia precedente'; 'raggiunga il limite di 18 mesi di assenza [...] entro l'arco massimo di 36 mesi consecutivi. Nel computo dei predetti limiti non si tiene conto dei periodi di degenza ospedaliera'. Modelled as max_duration_days 360 and sickness_rules.comporto_windows (540 days within 36 months, hospital stays left out); months of 30 days as the article states. The 32 months of the named serious illnesses and the apprentice and fixed-term limits are not modelled."
-      },
-      {
-        "kind": "simplification",
-        "text": "LEAVE ON A SIX-DAY WEEK (Art. 31 c. 1 and dichiarazione a verbale n. 3, PDF pp. 76-77): 24 working days up to 3 years, one more for each year beyond, up to 26. The engine counts the five-day-week days for every worker.",
-        "capability": "leave",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "leave_six_day_week",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Combine the seniority tiers with the days of the working week (WeekDaysLeave by seniority)."
-        }
       }
     ]
   },
@@ -363,6 +350,27 @@
           "levels[9]",
           "parameters",
           "work_rules"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-elettrico-leave-six-day",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Leave on a six-day week, art. 31 and dichiarazione a verbale n. 3 (CNEL 221685, pp. 76-77).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+            "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+          }
+        ],
+        "findings": [
+          "Six-day week: 24 days up to 3 years, up to 26; the leave_six_day_week limitation is removed."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.week_days_annual_days"
         ]
       }
     ]
@@ -3529,7 +3537,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334",
     "verification_status": "unverified",
-    "source_hash": "949f4a85bf0b911b35335c66d998073fefc307ea1c6b79d425accd39256d1277",
+    "source_hash": "bd4cc13efcf8e04805ca31ef7cf38a2d2f0636c09bf78c75b859b104764c12c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4071,7 +4079,105 @@
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-elettrico-elettricita-futura-sources"
         }
-      }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 5,
+          "annual_days": "20",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "20"
+            },
+            {
+              "service_months_min": 48,
+              "annual_days": "21"
+            },
+            {
+              "service_months_min": 60,
+              "annual_days": "22"
+            },
+            {
+              "service_months_min": 72,
+              "annual_days": "23"
+            },
+            {
+              "service_months_min": 84,
+              "annual_days": "24"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "doc-6e317dea1b74",
+                "title": "CCNL settore elettrico, testo firmato (CNEL 221685)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+              },
+              "page": "76",
+              "section": "Art. 31, comma 1 e dichiarazione a verbale n. 3 (p. 77)",
+              "quote": "A partire dall’anno 2025:\n- 20 giorni lavorativi, se con anzianità fino a 3 anni compiuti;\n- 1 giorno lavorativo per ogni anno di anzianità oltre i 3 anni fino ad un massimo di 24 giorni lavorativi"
+            },
+            "transformation": "On a five-day week: 20 working days up to 3 years, one more a year beyond, up to 24.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-elettrico-elettricita-futura-sources"
+            }
+          }
+        },
+        {
+          "days": 6,
+          "annual_days": "24",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "24"
+            },
+            {
+              "service_months_min": 48,
+              "annual_days": "25"
+            },
+            {
+              "service_months_min": 60,
+              "annual_days": "26"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "doc-6e317dea1b74",
+                "title": "CCNL settore elettrico, testo firmato (CNEL 221685)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221685",
+                "sha256": "6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3"
+              },
+              "page": "76",
+              "section": "Art. 31, comma 1 e dichiarazione a verbale n. 3 (p. 77)",
+              "quote": "A partire dall’anno 2025:\n- 20 giorni lavorativi, se con anzianità fino a 3 anni compiuti;\n- 1 giorno lavorativo per ogni anno di anzianità oltre i 3 anni fino ad un massimo di 24 giorni lavorativi"
+            },
+            "transformation": "On a six-day week (dichiarazione a verbale n. 3, p. 77): 24 working days up to 3 years, one more a year beyond, up to 26.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-elettrico-elettricita-futura-sources"
+            }
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

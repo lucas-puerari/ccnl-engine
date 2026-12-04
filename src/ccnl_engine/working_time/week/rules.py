@@ -143,7 +143,8 @@ def _leave_of_days(leave: LeaveRules, ferie: WeekDaysLeave) -> LeaveRules:
     """Return ``leave`` with the ferie days, divisor and permits of ``ferie``.
 
     Returns:
-        ``leave`` whose ``default_annual_days`` are those of the week, whose
+        ``leave`` whose ``default_annual_days`` and seniority tiers are those
+        of the week, whose
         termination divisor is the week's when ``ferie`` sets one, and whose
         permit buckets named by ``ferie`` take the hours of the week.
     """
@@ -167,6 +168,7 @@ def _leave_of_days(leave: LeaveRules, ferie: WeekDaysLeave) -> LeaveRules:
     return leave.model_copy(
         update={
             "default_annual_days": ferie.annual_days,
+            "entitlement_tiers": ferie.entitlement_tiers,
             "termination": termination,
             "permits": permits,
         }

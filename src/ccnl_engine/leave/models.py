@@ -126,13 +126,16 @@ class WeekDaysLeave(BaseModel):
     set, replaces the divisor of the indemnity for the ferie left at the
     end of the employment (Pulizia artigianato art. 34: the daily pay is
     the monthly pay over 22 or 26).  ``permit_hours`` replace the yearly
-    hours of their bucket, of any employer size.
+    hours of their bucket, of any employer size.  ``entitlement_tiers``
+    replace the seniority tiers of the CCNL for that week (Elettrico art. 31:
+    20 days up to 3 years then one more a year up to 24, 24 to 26 on six).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     days: int = Field(ge=5, le=6)
     annual_days: Decimal = Field(gt=_ZERO)
+    entitlement_tiers: tuple[LeaveEntitlementTier, ...] = ()
     ferie_divisor: Decimal | None = Field(default=None, gt=_ZERO)
     permit_hours: tuple[WeekDaysPermit, ...] = ()
     provenance: RuleProvenance
@@ -210,7 +213,7 @@ class LeaveRules(BaseModel):
     selects the one with the highest ``service_months_min`` that the
     worker has satisfied.  ``week_days_annual_days`` replace
     ``default_annual_days`` for the working days of the full-time week
-    (``Employment.full_time_week_days``); they exclude seniority tiers.
+    (``Employment.full_time_week_days``), and their tiers the CCNL's.
     ``ferie_accrual``, ``permits`` and
     ``termination`` are stated for a CCNL whose accrual was read; a CCNL
     without them accrues no leave.  ``permit_deadline`` pays the permits
@@ -250,13 +253,8 @@ class LeaveRules(BaseModel):
         if deadline is not None and not set(deadline.buckets) <= set(buckets):
             msg = f"permit_deadline names buckets without permits: {deadline.buckets}"
             raise ValueError(msg)
-        if (self.week_days_annual_days or self.rota_annual_days) and (
-            self.entitlement_tiers
-        ):
-            msg = (
-                "week_days_annual_days and rota_annual_days exclude seniority "
-                "entitlement_tiers"
-            )
+        if self.rota_annual_days and self.entitlement_tiers:
+            msg = "rota_annual_days exclude seniority entitlement_tiers"
             raise ValueError(msg)
         return self
 
