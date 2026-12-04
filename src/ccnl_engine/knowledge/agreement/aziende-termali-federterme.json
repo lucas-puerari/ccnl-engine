@@ -2889,7 +2889,7 @@
     "effective_until": null,
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6c93c50432ebe316abb68a8b376caf342d9340bcf139e4bd7c53ad0d5ae2809b",
+    "source_hash": "bc8e31d47bd6919a9bb77234e6b30ca2b55f6e47e07539cb78b6b096c0a004e0",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -2929,7 +2929,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2944,7 +2944,7 @@
               "section": "Art. 24, VII e tabella delle maggiorazioni, riga 5",
               "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in turno                                         45%            50%"
             },
-            "transformation": "Lavoro notturno ordinario dalle 22 alle 6 non compreso in turno; operai e intermedi.",
+            "transformation": "Lavoro notturno ordinario dalle 22 alle 6 non compreso in turno; operai e intermedi. Hours within the normal schedule the monthly pay covers: only the supplement is due.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2973,7 +2973,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2988,7 +2988,7 @@
               "section": "Art. 24, tabella delle maggiorazioni, riga 5",
               "quote": "5) Lavoro notturno (dalle 22 alle 6) non compreso in turno                                         45%            50%"
             },
-            "transformation": "Lavoro notturno ordinario dalle 22 alle 6 non compreso in turno; impiegati.",
+            "transformation": "Lavoro notturno ordinario dalle 22 alle 6 non compreso in turno; impiegati. Hours within the normal schedule the monthly pay covers: only the supplement is due.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3105,7 +3105,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3120,7 +3120,7 @@
               "section": "Art. 24, X",
               "quote": "Non si considera festivo il lavoro prestato nei giorni di domenica da lavoratrici/lavoratori che godono del riposo settimanale compensativo in altro giorno della settimana a norma di legge. A tali lavoratrici/lavoratori sarà corrisposta una indennità in cifra fissa pari al 10% della quota oraria della paga base e della contingenza per ciascuna ora di lavoro ordinario effettivamente prestato di domenica."
             },
-            "transformation": "Domenica ordinaria con riposo settimanale compensativo in altro giorno: indennità per ogni ora lavorata, calcolata solo su paga base e contingenza.",
+            "transformation": "Domenica ordinaria con riposo settimanale compensativo in altro giorno: indennità per ogni ora lavorata, calcolata solo su paga base e contingenza. Hours within the normal schedule the monthly pay covers: only the supplement is due.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3146,7 +3146,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3161,7 +3161,7 @@
               "section": "Art. 24, tabella delle maggiorazioni, riga 8",
               "quote": "8) Lavoro a turni notturni                                                                         15%            15%"
             },
-            "transformation": "Lavoro a turni notturni (22–6); 15% per operai/intermedi e impiegati.",
+            "transformation": "Lavoro a turni notturni (22–6); 15% per operai/intermedi e impiegati. Hours within the normal schedule the monthly pay covers: only the supplement is due.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3187,7 +3187,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3202,7 +3202,7 @@
               "section": "Art. 25, II–III",
               "quote": "A detto personale verrà corrisposta una maggiorazione del 6,50% sulla retribuzione. III. La suddetta percentuale sarà corrisposta anche agli uomini che effettuano tra le ore 6 e le ore 22 lavoro tanto in turni avvicendati con orario continuativo quanto in prestazioni non avvicendate ma sempre con orario continuativo."
             },
-            "transformation": "Turni diurni avvicendati con orario continuativo tra le 6 e le 22; spettante anche per prestazioni continuative non avvicendate. Maggiorazione sulla retribuzione, non espressamente sulla quota oraria.",
+            "transformation": "Turni diurni avvicendati con orario continuativo tra le 6 e le 22; spettante anche per prestazioni continuative non avvicendate. Maggiorazione sulla retribuzione, non espressamente sulla quota oraria. Hours within the normal schedule the monthly pay covers: only the supplement is due.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3235,12 +3235,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-aziende-termali-federterme-time-supplements"
+          "review_id": "2026-12-04-ai-aziende-termali-federterme-time-supplements"
         }
       }
     },
@@ -3251,7 +3251,7 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+              "document_id": "travel-5032131e3e37",
               "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
               "kind": "associazione",
               "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
@@ -3261,16 +3261,16 @@
             "section": "Art. 40, I",
             "quote": "Alle lavoratrici ed ai lavoratori temporaneamente incaricati di prestazioni di servizio fuori della circoscrizione del Comune ove ha sede lo stabilimento presso il quale sono in forza, sarà corrisposta la normale retribuzione per le ore di servizio effettivamente prestato e sarà rimborsato l'importo delle spese di viaggio, di vitto e di alloggio, nei limiti della normalità, liquidato in base a nota documentata; salvo, su richiesta dalla lavoratrice/del lavoratore, accordi forfettari fra le parti interessate."
           },
-          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost",
+          "transformation": "The CCNL pays no travel allowance: the trasferta is refunded at documented cost.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-16T00:00:00Z",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-16T00:00:00Z",
+            "verified_at": "2026-12-04T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-16-ai-aziende-termali-federterme-time-supplements"
+            "review_id": "2026-12-04-ai-aziende-termali-federterme-time-supplements"
           }
         }
       }
@@ -3541,6 +3541,29 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-aziende-termali-federterme-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:night]: the bundle already has a night band; bands[2:rest_day]: the bundle already has a rest_day band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; bands[5:night_shift]: the bundle already has a night_shift band; bands[6:day_shift]: the bundle already has a day_shift band; travel: kind expenses_only applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

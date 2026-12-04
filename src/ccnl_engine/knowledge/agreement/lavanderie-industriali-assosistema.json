@@ -2105,7 +2105,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "a02bcfb9b48f90dea09db3a3d58790390603bc99e19c86182cf0d2bfec3364d5",
+    "source_hash": "7236ed95042ec2fd7f0ca06d19ce2da31a0dafd1cbcfbbd80e16dc685e76ed70",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2737,6 +2737,48 @@
           }
         }
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": 26,
+      "on_saturday": true,
+      "on_coincident_holiday": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "245795",
+            "title": "Testo definitivo CCNL lavanderie industriali 2023",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "page": "PDF pp. 129–130 (stampate pp. 119–120)",
+          "section": "art. 109, operai, lett. c)",
+          "quote": "c) in caso di festività coincidente con la domenica o con il sabato o con il periodo feriale, verrà corrisposto un trattamento economico corrispondente a 1/26 della [...] retribuzione di fatto mensile, ivi compresa, per coloro che nella settimana in cui cadono le suddette festività abbiano prestato lavoro a squadre, la relativa percentuale dell’1,05%. La festività del Santo patrono coincidente con altra festività sarà retribuita in aggiunta alla retribuzione mensile sulla base di 1/26. Qualora tali due festività oltre che tra loro coincidano anche con il sabato o con la domenica, verranno aggiunti alla retribuzione mensile 2/26."
+        },
+        "transformation": "L'elenco delle festività è quello dell'art. 109, comma 1, confermato dall'art. 118 per gli impiegati; include 25 aprile, 1 maggio e 2 giugno. La lett. c) fissa la quota domenicale a 1/26, estende il pagamento al sabato e alla coincidenza del patrono con altra festività (2/26 se anche sabato o domenica); l'art. 118 prevede inoltre la coincidenza di una festività con un'altra. L'art. 62, lett. C, sposta il pagamento di 1/26 per il 15 agosto e il 4 novembre al godimento delle riduzioni d'orario: 11-04 non è nell'elenco domenicale. Non è prevista una regola generale per qualsiasi giorno di riposo settimanale né un'esclusione espressa del riposo compensativo. The 4 November (art. 62) is paid with the reductions of the working time when they are taken, not as a quota of November: it is left to those permits.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verification_status": "unverified"
+        }
+      }
     }
   },
   "verification": {
@@ -2869,6 +2911,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-sunday-holidays",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]
