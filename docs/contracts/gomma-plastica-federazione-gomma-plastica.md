@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Limits of this contract** | base_salary |
 
 3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 71 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 72 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | — |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -63,6 +63,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256, read from the OCR of the page where the PDF is scanned. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 25 (PDF p. 79) of the testo definitivo of 8 January 2014, OCR; renewals 2020, 2023, 2025 checked. | corrected | Art. 25 c. 3: a fraction of a month over 15 days counts whole; recorded as accrual_rule. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Sickness pay and comporto of art. 39: quotes located in the signed stesura 2020 (CNEL 138012) by sha256 and page, read on the page images by a pi job. | corrected | The file paid 100% for 180 days of an episode; art. 39 sets bands by seniority and category over a 36-month window with a 4-month restart. |
 
 ## Salary table
 
@@ -122,12 +123,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Source the monthly apprenticeship table and correct the 12/12 period boundaries.
 
-!!! warning "gomma-plastica-federazione-gomma-plastica/sickness_pay_bands · sickness · impact yes · open"
-    SICKNESS PAY BANDS (art. 39): 100% net for the first 3, 4 or 5 months by seniority (up to 3, up to 6, over 6 years), then 2/3 for 3, 5 or 7 months while INPS pays, 50% otherwise within the comporto; the file pays 100% for 180 days of an episode.
+!!! note "gomma-plastica-federazione-gomma-plastica/sickness_pay_bands · sickness · impact yes · resolved"
+    SICKNESS PAY BANDS (art. 39 cc. 8-10, stesura 2020 CNEL 138012 pp. 65-67): operai topped up to the net pay for 3/4/5 months then half after INPS stops; impiegati and quadri full pay for 3/4/5 months, two thirds for 3/5/7 months, then half; comporto 6/9/12 months over 36 months; restart after 4 months without sickness. Modelled with SicknessCumulation (review of 2026-12-04).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the 100%, 2/3 and 50% bands of art. 39 by seniority.
+    **Remediation:** Resolved: art. 39 bands by seniority and category (review of 2026-12-04).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
