@@ -2105,25 +2105,24 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "a9f68cd7e82d37381de06604af7d4ad093b06c9ce89c98b75a9dd28cbb084ac5",
+    "source_hash": "a02bcfb9b48f90dea09db3a3d58790390603bc99e19c86182cf0d2bfec3364d5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno, prime 8 ore settimanali",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.3,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.30"
               }
             ]
           },
@@ -2131,35 +2130,86 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-lavanderie-industria-assosistema",
-                "title": "CCNL Lavanderie e Tintorie — Industria (Assosistema)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.assosistema.it/11527-2/"
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
               },
-              "section": "Art. 54 — straordinario diurno 30%"
+              "page": "90",
+              "section": "Art. 67, maggiorazioni",
+              "quote": "Per il lavoro straordinario notturno e festivo saranno corrisposte al lavoratore, oltre la normale retribuzione, le maggiorazioni indicate in appresso: – Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale, prime 10 ore sett., per i discontinui) 30% successive 40% – Lavoro notturno a turno e non a turno 35% – Lavoro straordinario notturno feriale 50% – Lavoro straordinario notturno festivo 75% – Lavoro festivo diurno straordinario 55% – Lavoro festivo diurno e notturno 50% Le percentuali di cui sopra si applicano sulla retribuzione normale di fatto maggiorata, per gli operai addetti a lavoro a squadra, dell’1,05%."
             },
+            "transformation": "Weekday overtime 30% for the first 8 hours a week and 40% after; night 50%, holiday and Sunday 55%, night holiday 75%. For the workers in teams the rates are of the pay increased by 1.05%; the 10 hours of the discontinui are not modelled (they take the 8).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_OLTRE_8",
+          "description": "Straordinario diurno, ore successive",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "hour_threshold_per_week": 8,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+              },
+              "page": "90",
+              "section": "Art. 67, maggiorazioni",
+              "quote": "Per il lavoro straordinario notturno e festivo saranno corrisposte al lavoratore, oltre la normale retribuzione, le maggiorazioni indicate in appresso: – Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale, prime 10 ore sett., per i discontinui) 30% successive 40% – Lavoro notturno a turno e non a turno 35% – Lavoro straordinario notturno feriale 50% – Lavoro straordinario notturno festivo 75% – Lavoro festivo diurno straordinario 55% – Lavoro festivo diurno e notturno 50% Le percentuali di cui sopra si applicano sulla retribuzione normale di fatto maggiorata, per gli operai addetti a lavoro a squadra, dell’1,05%."
+            },
+            "transformation": "Weekday overtime 30% for the first 8 hours a week and 40% after; night 50%, holiday and Sunday 55%, night holiday 75%. For the workers in teams the rates are of the pay increased by 1.05%; the 10 hours of the discontinui are not modelled (they take the 8).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-overtime"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno feriale",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -2167,57 +2217,73 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-lavanderie-industria-assosistema",
-                "title": "CCNL Lavanderie e Tintorie — Industria (Assosistema)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.assosistema.it/11527-2/"
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
               },
-              "section": "Art. 54 — straordinario notturno 50%"
+              "page": "90",
+              "section": "Art. 67, maggiorazioni",
+              "quote": "Per il lavoro straordinario notturno e festivo saranno corrisposte al lavoratore, oltre la normale retribuzione, le maggiorazioni indicate in appresso: – Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale, prime 10 ore sett., per i discontinui) 30% successive 40% – Lavoro notturno a turno e non a turno 35% – Lavoro straordinario notturno feriale 50% – Lavoro straordinario notturno festivo 75% – Lavoro festivo diurno straordinario 55% – Lavoro festivo diurno e notturno 50% Le percentuali di cui sopra si applicano sulla retribuzione normale di fatto maggiorata, per gli operai addetti a lavoro a squadra, dell’1,05%."
             },
+            "transformation": "Weekday overtime 30% for the first 8 hours a week and 40% after; night 50%, holiday and Sunday 55%, night holiday 75%. For the workers in teams the rates are of the pay increased by 1.05%; the 10 hours of the discontinui are not modelled (they take the 8).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-overtime"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario festivo diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.55"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-lavanderie-industria-assosistema",
-                "title": "CCNL Lavanderie e Tintorie — Industria (Assosistema)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.assosistema.it/11527-2/"
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
               },
-              "section": "Art. 54 — straordinario festivo 50%"
+              "page": "90",
+              "section": "Art. 67, maggiorazioni",
+              "quote": "Per il lavoro straordinario notturno e festivo saranno corrisposte al lavoratore, oltre la normale retribuzione, le maggiorazioni indicate in appresso: – Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale, prime 10 ore sett., per i discontinui) 30% successive 40% – Lavoro notturno a turno e non a turno 35% – Lavoro straordinario notturno feriale 50% – Lavoro straordinario notturno festivo 75% – Lavoro festivo diurno straordinario 55% – Lavoro festivo diurno e notturno 50% Le percentuali di cui sopra si applicano sulla retribuzione normale di fatto maggiorata, per gli operai addetti a lavoro a squadra, dell’1,05%."
             },
+            "transformation": "Weekday overtime 30% for the first 8 hours a week and 40% after; night 50%, holiday and Sunday 55%, night holiday 75%. For the workers in teams the rates are of the pay increased by 1.05%; the 10 hours of the discontinui are not modelled (they take the 8).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-overtime"
             }
           }
         },
@@ -2228,32 +2294,314 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": 0.6,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.75"
               }
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-lavanderie-industria-assosistema",
-                "title": "CCNL Lavanderie e Tintorie — Industria (Assosistema)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.assosistema.it/11527-2/"
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
               },
-              "section": "Art. 54 — notturno festivo 60%"
+              "page": "90",
+              "section": "Art. 67, maggiorazioni",
+              "quote": "Per il lavoro straordinario notturno e festivo saranno corrisposte al lavoratore, oltre la normale retribuzione, le maggiorazioni indicate in appresso: – Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale, prime 10 ore sett., per i discontinui) 30% successive 40% – Lavoro notturno a turno e non a turno 35% – Lavoro straordinario notturno feriale 50% – Lavoro straordinario notturno festivo 75% – Lavoro festivo diurno straordinario 55% – Lavoro festivo diurno e notturno 50% Le percentuali di cui sopra si applicano sulla retribuzione normale di fatto maggiorata, per gli operai addetti a lavoro a squadra, dell’1,05%."
             },
+            "transformation": "Weekday overtime 30% for the first 8 hours a week and 40% after; night 50%, holiday and Sunday 55%, night holiday 75%. For the workers in teams the rates are of the pay increased by 1.05%; the 10 hours of the discontinui are not modelled (they take the 8).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-overtime"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "page": "106",
+          "section": "Art. 73, determinazione della retribuzione oraria; Art. 67 (base delle maggiorazioni ed esclusione EDR, pagina PDF 99); Art. 62, lett. C (40 ore settimanali, pagina PDF 92)",
+          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario, a turno e non a turno, dalle 22 alle 6.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+              },
+              "page": "98",
+              "section": "Art. 67, definizione di lavoro notturno e tabella delle maggiorazioni (pagina PDF 99)",
+              "quote": "È considerato lavoro notturno ai soli effetti retributivi quello compiuto tra le ore 22 e le ore 6."
+            },
+            "transformation": "Lavoro notturno ordinario, a turno e non a turno, dalle 22 alle 6.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro festivo ordinario diurno o notturno; percentuali non cumulabili.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+              },
+              "page": "99",
+              "section": "Art. 67, definizione del lavoro festivo e tabella delle maggiorazioni",
+              "quote": "– Lavoro festivo diurno e notturno                              50%"
+            },
+            "transformation": "Lavoro festivo ordinario diurno o notturno; percentuali non cumulabili.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_2",
+          "description": "Domenica ordinaria, anche se il riposo è collocato in un altro giorno.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+              },
+              "page": "99",
+              "section": "Art. 67, definizione del lavoro festivo e tabella delle maggiorazioni (50%)",
+              "quote": "È considerato lavoro festivo quello effettuato nelle domeniche, nelle solennità nazio-\nnali e infrasettimanali e nei giorni destinati al riposo compensativo.\n    La qualificazione legale ed i relativi adempimenti per lavoro straordinario rimangono\nnei termini fissati dalle vigenti disposizioni di legge.\n    Le ore non lavorate in dipendenza di festività nazionale ed infrasettimanale cadenti\nin giorno lavorativo saranno computate al fine del raggiungimento dell’orario ordina-\nrio contrattuale.\n    Per il lavoro straordinario notturno e festivo saranno corrisposte al lavoratore, oltre\nla normale retribuzione, le maggiorazioni indicate in appresso:\n– Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale,\n    prime 10 ore sett., per i discontinui) 30% successive 40%\n– Lavoro notturno a turno e non a turno                         35%\n– Lavoro straordinario notturno feriale                         50%\n– Lavoro straordinario notturno festivo                         75%\n– Lavoro festivo diurno straordinario                           55%\n– Lavoro festivo diurno e notturno                              50%"
+            },
+            "transformation": "Domenica ordinaria, anche se il riposo è collocato in un altro giorno.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_3",
+          "description": "Lavoro ordinario nel giorno destinato al riposo compensativo.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+              },
+              "page": "99",
+              "section": "Art. 67, definizione del lavoro festivo e tabella delle maggiorazioni (50%)",
+              "quote": "È considerato lavoro festivo quello effettuato nelle domeniche, nelle solennità nazio-\nnali e infrasettimanali e nei giorni destinati al riposo compensativo.\n    La qualificazione legale ed i relativi adempimenti per lavoro straordinario rimangono\nnei termini fissati dalle vigenti disposizioni di legge.\n    Le ore non lavorate in dipendenza di festività nazionale ed infrasettimanale cadenti\nin giorno lavorativo saranno computate al fine del raggiungimento dell’orario ordina-\nrio contrattuale.\n    Per il lavoro straordinario notturno e festivo saranno corrisposte al lavoratore, oltre\nla normale retribuzione, le maggiorazioni indicate in appresso:\n– Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale,\n    prime 10 ore sett., per i discontinui) 30% successive 40%\n– Lavoro notturno a turno e non a turno                         35%\n– Lavoro straordinario notturno feriale                         50%\n– Lavoro straordinario notturno festivo                         75%\n– Lavoro festivo diurno straordinario                           55%\n– Lavoro festivo diurno e notturno                              50%"
+            },
+            "transformation": "Lavoro ordinario nel giorno destinato al riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_4",
+          "description": "Lavoro ordinario a squadre, anche turno unico alle condizioni dell'art. 69; esclusi turni brevi ai sensi del medesimo articolo.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.0105"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+              },
+              "page": "104",
+              "section": "Art. 69, commi sul lavoro a squadre e sulla maggiorazione",
+              "quote": "Per le ore di lavoro a squadre, ivi compresa la mezz’ora di riposo, verrà corrisposta una maggiorazione pari all’1,05% della retribuzione di fatto."
+            },
+            "transformation": "Lavoro ordinario a squadre, anche turno unico alle condizioni dell'art. 69; esclusi turni brevi ai sensi del medesimo articolo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_5",
+          "description": "Turno notturno a squadre: 35% sulla retribuzione maggiorata dell’1,05%, più l’1,05%",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.364175"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+                "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+              },
+              "page": "104",
+              "section": "Art. 69, comma sulla maggiorazione per lavoro a squadre; Art. 67 (pagina PDF 99)",
+              "quote": "Per le ore di lavoro a squadre, ivi compresa la mezz’ora di riposo, verrà corrisposta una maggiorazione pari all’1,05% della retribuzione di fatto. [Art. 67] – Lavoro notturno a turno e non a turno 35% [...] Le percentuali di cui sopra si applicano sulla retribuzione normale di fatto maggiorata, per gli operai addetti a lavoro a squadra, dell’1,05%."
+            },
+            "transformation": "Night work in teams: the 35% of art. 67 on the pay increased by 1.05%, plus the 1.05% of the team work (art. 69): 0.0105 + 1.0105 x 0.35 = 0.364175 of the hourly base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements"
             }
           }
         }
@@ -2358,6 +2706,37 @@
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://a, sha256 cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7; https://w, sha256 ca406f812daeb8e4233803b60d74681ae5c10aa713e845de8fb5ab0145dd91b0)."
       }
+    },
+    "capability_basis": {
+      "travel_allowance": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-245795",
+              "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+              "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+            },
+            "page": "109",
+            "section": "Art. 76, comma 1",
+            "quote": "I lavoratori che, per ragioni di lavoro, siano inviati in una località diversa e distante per più di 25 km rispetto a quella in cui il lavoratore esegue normalmente la propria attività, avranno diritto al rimborso delle spese di viaggio, vitto e alloggio, in base a nota documentata e comunque nei limiti della normalità, oppure in misura da convenirsi preventivamente fra le parti o, in difetto, con l’intervento delle Rappresentanze Sindacali Unitarie o delle Organizzazioni territoriali competenti firmatarie del presente ccnl."
+          },
+          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -2446,6 +2825,50 @@
         "checked": [
           "parameters.accrual_rule",
           "parameters.accrual_rule_by_category"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-lavanderie-industriali-assosistema-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:rest_day], bands[4:day_shift], bands[5:night_shift], travel."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-lavanderie-overtime",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime and supplements of art. 67 and 69 of the signed CCNL 2023 (CNEL 245795).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "The derived overtime paid 50% on holidays and 60% at night on holidays; art. 67 pays 55% and 75%, and 40% past the 8th weekly overtime hour.",
+          "The night shift of the workers in teams adds the 35% on the pay increased by 1.05%."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements"
         ]
       }
     ]
