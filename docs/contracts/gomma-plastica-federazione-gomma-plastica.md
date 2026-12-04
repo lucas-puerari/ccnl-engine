@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Sickness pay and comporto of art. 39: quotes located in the signed stesura 2020 (CNEL 138012) by sha256 and page, read on the page images by a pi job. | corrected | The file paid 100% for 180 days of an episode; art. 39 sets bands by seniority and category over a 36-month window with a 4-month restart. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime, night, holiday, shift and trasferta of artt. 12, 13, 18, 19, 30 of the signed stesura 2020 (CNEL 138012), read on the page images; the renewals of 2023 and 2025 leave these articles unchanged. | corrected | The overtime bands came from a consulting site and paid 25% up to the 56th hour; art. 12 c. 4 pays 25% for the 49th hour only and 35% after, and sets night, holiday and shift rates the file lacked.<br>The hourly base is the monthly pay of art. 19 c. 1 (minimo, scatti, superminimi) over 173 (art. 18). |
 | 2026-12-04 | claude-opus-5-5 (ai) | Fixed amount per night shift of art. 12 c. 5 and art. 13 c. 2 of the signed stesura 2020 (CNEL 138012), read on the page image; the 2023 and 2025 renewals leave it unchanged. | corrected | The fixed amount per night shift was an open limitation; it is now an added band by level. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Apprenticeship classification and pay of art. 2 par. A of the signed stesura 2020 (CNEL 138012). | corrected | The file moved every apprentice 2 then 1 level below at 12 and 24 months, from a consulting site; art. 2 c. 8 leaves the level to the contract within two levels below, with a forced move to H after 12 months for the destinations H and G. |
 
 ## Salary table
 
@@ -105,7 +106,15 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **professionalizzante** (type: `under_classification`)  
-Destination levels: `G`, `F`, `E`, `D`, `C`, `B`
+Destination levels: `Q`, `A`, `B`, `C`, `D`, `E`, `F`  
+under-level: `2`
+
+**professionalizzante_g** (type: `under_classification`)  
+Destination levels: `G`  
+under-level: `1`
+
+**professionalizzante_h** (type: `under_classification`)  
+Destination levels: `H`
 
 ## Known simplifications
 
@@ -117,13 +126,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies; level in Q; before 2025-04-01.
 
     **Remediation:** Resolved: 50 EUR from 1 September 2008 (2021 stesura, p. 40); read on 2026-11-06.
-
-!!! warning "gomma-plastica-federazione-gomma-plastica/apprenticeship_period_boundaries · base_salary · impact unknown · open"
-    APPRENTICESHIP under_classification (art. apprendistato professionalizzante CCNL Gomma e Plastica; rule from contratticcnl.it: the apprentice cannot be classified more than two levels below the destination). Track 'professionalizzante' for destinations G, F, E, D, C, B: 0-12 months two levels below, 12-24 one level below, then destination. The 12/12 boundaries are an approximation (no public monthly table). H (only one level below exists), I, A and Q are not modelled as destinations.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice; level in B, C, D, E, F, G.
-
-    **Remediation:** Source the monthly apprenticeship table and correct the 12/12 period boundaries.
 
 !!! note "gomma-plastica-federazione-gomma-plastica/sickness_pay_bands · sickness · impact yes · resolved"
     SICKNESS PAY BANDS (art. 39 cc. 8-10, stesura 2020 CNEL 138012 pp. 65-67): operai topped up to the net pay for 3/4/5 months then half after INPS stops; impiegati and quadri full pay for 3/4/5 months, two thirds for 3/5/7 months, then half; comporto 6/9/12 months over 36 months; restart after 4 months without sickness. Modelled with SicknessCumulation (review of 2026-12-04).

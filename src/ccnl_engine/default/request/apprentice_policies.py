@@ -13,6 +13,10 @@ if TYPE_CHECKING:
 
 
 APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
+    "Apprentice.levels_below": absence_is_fact(
+        "read only by an apprenticeship track the hiring contract states "
+        "(Gomma Plastica art. 2 c. 8): there, unstated, the run is rejected"
+    ),
     "Apprentice.prior_rate": absence_is_fact(
         "no professionalising apprenticeship preceded the dual one"
     ),

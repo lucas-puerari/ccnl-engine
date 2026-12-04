@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "gomma-plastica-federazione-gomma-plastica",
-  "requirements": [
-    {
-      "id": "apprenticeship_period_boundaries",
-      "institute": "base_salary",
-      "variant": "apprentice",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "APPRENTICESHIP under_classification (art. apprendistato professionalizzante CCNL Gomma e Plastica; rule from contratticcnl.it: the apprentice cannot be classified more than two levels below the destination). Track 'professionalizzante' for destinations G, F, E, D, C, B: 0-12 months two levels below, 12-24 one level below, then destination. The 12/12 boundaries are an approximation (no public monthly table). H (only one level below exists), I, A and Q are not modelled as destinations.",
-      "calculation": "ccnl/gomma-plastica-federazione-gomma-plastica:coverage.notes",
-      "state": "unverified",
-      "remediation": "Source the monthly apprenticeship table and correct the 12/12 period boundaries.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "gomma-plastica-federazione-gomma-plastica/apprenticeship_period_boundaries"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
