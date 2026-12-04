@@ -99,7 +99,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/agenzie-viaggio-fiavet",
       "ruleset_version": "2026.2",
-      "source_hash": "b10e1a2118a349f5a9dc4c68ec1e01af751577ba0cb8a765030e33896280fc46",
+      "source_hash": "ada742aac13920b175646f5ce685404ebd1bdd243f3e5e44616a92274af3a900",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-viaggio-fiavet.json.gz"
