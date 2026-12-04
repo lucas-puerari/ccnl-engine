@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | gpt-6-sol (ai) | Art. 13 commi 5-13 (renewal of 5 June 2024 pp. 7-8, CCNL 2018 p. 29), the encoding checked against the signed pages by a separate model session. | flagged | Confirmed the amounts by level and their mapping, the November 2027 payment, the part-time of comma 6 and the exclusion of comma 7.<br>Flagged: the quote condensed the table (now verbatim up to the table, the table in the transformation); the eligibility date of comma 5 is a reading, not stated; commi 8 (pre-1993 exception) and 12 (Fon.Te.) were missing from the limitation: added.<br>Kept as approximations under the limitation: trigger of comma 10, days worked, absorption. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256, read from the OCR of the page where the PDF is scanned. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel.<br>Left out: none.shift_work: skipped. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Shift supplement and the contingenza of the aziende minori: quotes located in the cited files by sha256. | corrected | No shift supplement: arts. 124, 130 and 132 price night, Sunday and holiday hours only.<br>The 2024 table of the aziende minori keeps the general contingenza; the reduced contingenza of art. 163 c. 2 (2018) is not applied. |
 
 ## Salary table
 
@@ -136,12 +137,12 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "pubblici-esercizi-fipe-angem/small_company_pay_reduction · base_salary · impact yes · open"
-    SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, pp. 4-6): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). Not modelled: the lower contingenza of art. 163 c. 2 (up to 0.51 EUR), which the 2024 tables do not print.
+!!! note "pubblici-esercizi-fipe-angem/small_company_pay_reduction · base_salary · impact yes · resolved"
+    SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, PDF p. 4, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). The lower contingenza of art. 163 c. 2 of the 2018 text (PDF p. 120, up to 0.51 EUR) is not applied: the 2024 table of the aziende minori prints the general contingenza ('Livello Contingenza Paga Base Paga base ridotta [...] Qa 542,70 € 1.788,71 € 1.783,03 €') and reduces only the paga base.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the contingenza of art. 163 c. 2 if a current table prints it, then remove this note.
+    **Remediation:** Resolved: the 2024 table of the aziende minori keeps the general contingenza (review of 2026-12-04).
 
 !!! warning "pubblici-esercizi-fipe-angem/holiday_overtime_cumulation · overtime · impact unknown · unsourced"
     HOLIDAY OVERTIME: Art. 126 (PDF p. 99) gives 30% by day and 60% by night for every overtime hour; Art. 132 (p. 103) gives 20% for the hours worked on a festività. No clause links them: art. 126 c. 3 excludes cumulation only with ordinary night work, art. 130 c. 2 only Sunday work with the festività, and the special parts (arts. 246-247, 263-264) and the 2024 renewal repeat or leave them. The engine pays holiday overtime at 30%/60% without the 20%.
