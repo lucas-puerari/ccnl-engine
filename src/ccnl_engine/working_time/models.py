@@ -18,7 +18,6 @@ from ccnl_engine.working_time.supplement.models import (
     HourlyBaseMethod,
     IndividualElementsRule,
     SupplementBand,
-    SupplementWork,
 )
 
 
@@ -274,7 +273,7 @@ class TimeSupplements(BaseModel):
     def _one_band_per_work(
         cls, bands: tuple[SupplementBand, ...]
     ) -> tuple[SupplementBand, ...]:
-        """Reject two bands of the same work, role and service for a level.
+        """Reject two bands of the same work, role, service and kind for a level.
 
         Returns:
             The validated bands unchanged.
@@ -283,15 +282,13 @@ class TimeSupplements(BaseModel):
             ValueError: When two bands of one work, role and service share
                 a level.
         """
-        groups: dict[
-            tuple[SupplementWork, str | None, str | None], list[SupplementBand]
-        ]
-        groups = {}
+        groups: dict[tuple[object, ...], list[SupplementBand]] = {}
         for band in bands:
-            groups.setdefault((band.work, band.role, band.service), []).append(band)
+            key = (band.work, band.role, band.service, band.added)
+            groups.setdefault(key, []).append(band)
         clashes = [
             f"{work}/{role}: {[b.code for b in found]}"
-            for (work, role, _), found in groups.items()
+            for (work, role, *_), found in groups.items()
             if bands_overlap(found)
         ]
         if clashes:

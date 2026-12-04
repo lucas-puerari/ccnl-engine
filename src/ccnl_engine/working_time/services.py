@@ -49,6 +49,7 @@ from ccnl_engine.working_time.overtime.supplementary import (
     excess_rate,
     missing_fact,
 )
+from ccnl_engine.working_time.supplement.added import added_supplement
 from ccnl_engine.working_time.supplement.policies import (
     resolve_supplement,
     supplement_decision,
@@ -283,9 +284,10 @@ def resolve_work_event(
         return WorkResolution(event)
     pay = resolve_supplement(event, hourly)
     issue = supplement_issue(event, pay)
+    pays = (pay, *filter(None, (added_supplement(event, hourly),)))
     return WorkResolution(
-        replace(event, supplement_amount=pay.amount),
-        (supplement_decision(event, pay, hourly),),
+        replace(event, supplement_amount=sum((p.amount for p in pays), Decimal(0))),
+        tuple(supplement_decision(event, p, hourly) for p in pays),
         () if issue is None else (issue,),
         apart=pay.apart,
     )

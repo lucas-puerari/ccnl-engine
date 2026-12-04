@@ -151,6 +151,10 @@ class SupplementBand(BaseModel):
         categories: Worker categories the band is reserved to.
         excludes_periodic_shift: Whether this band excludes rotating-shift
             hours; ``False`` for bands without that restriction.
+        added: Whether the band is paid on top of the band of the same work
+            the event takes, chosen apart from it (Gomma Plastica art. 12 c.
+            5: a fixed amount by level for each night shift besides the 28%);
+            ``False`` for the band of the work.
         provenance: Source of the band.
     """
 
@@ -170,6 +174,7 @@ class SupplementBand(BaseModel):
     subsectors: tuple[str, ...] = ()
     categories: tuple[WorkerCategory, ...] = ()
     excludes_periodic_shift: bool = False
+    added: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -184,6 +189,9 @@ class SupplementBand(BaseModel):
         """
         if self.fixed_per_hour and self.per_shift:
             msg = f"supplement band {self.code} is paid per hour or per turn, not both"
+            raise ValueError(msg)
+        if self.added and not (self.fixed_per_hour or self.per_shift):
+            msg = f"added supplement band {self.code} is a fixed amount"
             raise ValueError(msg)
         return self
 
