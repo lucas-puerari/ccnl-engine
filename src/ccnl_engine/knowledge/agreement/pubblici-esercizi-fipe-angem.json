@@ -69,7 +69,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, pp. 4-6): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). Not modelled: the lower contingenza of art. 163 c. 2 (up to 0.51 EUR), which the 2024 tables do not print.",
+        "text": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, PDF p. 4, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). The lower contingenza of art. 163 c. 2 of the 2018 text (PDF p. 120, up to 0.51 EUR) is not applied: the 2024 table of the aziende minori prints the general contingenza ('Livello Contingenza Paga Base Paga base ridotta [...] Qa 542,70 € 1.788,71 € 1.783,03 €') and reduces only the paga base.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -77,7 +77,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the contingenza of art. 163 c. 2 if a current table prints it, then remove this note."
+          "remediation": "Resolved: the 2024 table of the aziende minori keeps the general contingenza (review of 2026-12-04).",
+          "status": "resolved"
         }
       },
       {
@@ -4403,7 +4404,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c5a5c3f126e8a7218171377644dd2c61e0c4ad4d5ffa65caf69bac60b3f75eb1",
+    "source_hash": "b50de2a4ea8bc8370dd43c223d672e863b301a525ab0b6ab06336d198cc123d9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5562,6 +5563,35 @@
             "review_id": "2026-11-16-ai-pubblici-esercizi-fipe-angem-time-supplements"
           }
         }
+      },
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-firmato",
+              "title": "CCNL Pubblici esercizi, ristorazione collettiva e commerciale e turismo, testo firmato 8 febbraio 2018 (FIPE)",
+              "kind": "associazione",
+              "url": "https://www.fipe.it/wp-content/uploads/2021/12/CCNL-FIPE-FIRMATO-completo-low.pdf",
+              "sha256": "fd96943d477e6cfee703c130723cdf61bf39935d3deef58791032616f9ef9520"
+            },
+            "page": "100,104",
+            "section": "Art. 124 c. 1; Art. 132 c. 1",
+            "quote": "(1) Le ore di lavoro notturno svolto dalle ore ventiquattro alle ore sei verranno retribuite con la retribuzione oraria maggiorata del 25 per cento fatte salve le condizioni di miglior favore. [...] (1) Al personale che presta la propria opera nelle festività di cui al presente articolo è dovuta, oltre alla normale retribuzione giornaliera, la retribuzione per le ore di servizio effettivamente prestate, con la maggiorazione del 20 percento."
+          },
+          "transformation": "The CCNL prices night hours (art. 124), Sunday hours of a worker resting on another day (art. 130) and festività (art. 132), not the rotation of shifts: no shift supplement is owed for rotating day or night shifts as such.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-pubblici-esercizi-fipe-angem-shift-minori"
+          }
+        }
       }
     }
   },
@@ -5961,6 +5991,33 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-pubblici-esercizi-fipe-angem-shift-minori",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Shift supplement and the contingenza of the aziende minori: quotes located in the cited files by sha256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2021/12/CCNL-FIPE-FIRMATO-completo-low.pdf",
+            "sha256": "fd96943d477e6cfee703c130723cdf61bf39935d3deef58791032616f9ef9520"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          }
+        ],
+        "findings": [
+          "No shift supplement: arts. 124, 130 and 132 price night, Sunday and holiday hours only.",
+          "The 2024 table of the aziende minori keeps the general contingenza; the reduced contingenza of art. 163 c. 2 (2018) is not applied."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.capability_basis",
+          "coverage.notes"
         ]
       }
     ],
