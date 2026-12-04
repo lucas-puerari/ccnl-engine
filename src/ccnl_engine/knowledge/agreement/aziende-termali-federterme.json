@@ -2889,7 +2889,7 @@
     "effective_until": null,
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "bc8e31d47bd6919a9bb77234e6b30ca2b55f6e47e07539cb78b6b096c0a004e0",
+    "source_hash": "077315b46ca4276a5a3b27a492d42ab340bee6e86f8917da0dcedc8a677f9285",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3242,7 +3242,474 @@
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-aziende-termali-federterme-time-supplements"
         }
-      }
+      },
+      "overtime_bands": [
+        {
+          "code": "OT_DIURNO",
+          "description": "Straordinario diurno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "Straordinario notturno, operai e intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_IMPIEGATI",
+          "description": "Straordinario notturno, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVITA_OPERAI",
+          "description": "Straordinario nelle festività, operai e intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVITA_IMPIEGATI",
+          "description": "Straordinario nelle festività, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_OPERAI",
+          "description": "Straordinario di domenica o nel riposo compensativo, operai e intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "rest_day"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_IMPIEGATI",
+          "description": "Straordinario di domenica o nel riposo compensativo, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "rest_day"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_OLTRE_8_OPERAI",
+          "description": "Straordinario festivo oltre le 8 ore, operai e intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "rest_day"
+          ],
+          "hour_threshold_per_day": 8,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_OLTRE_8_IMPIEGATI",
+          "description": "Straordinario festivo oltre le 8 ore, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "0.90"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "rest_day"
+          ],
+          "hour_threshold_per_day": 8,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+                "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+                "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+              },
+              "page": "40-41",
+              "section": "Art. 24, tabella (operai e intermedi | impiegati) e comma XII",
+              "quote": "1) Lavoro straordinario diurno 40% 40% [...] 6) Lavoro straordinario notturno 55% 65% [...] 3) Lavoro straordinario festivo oltre le 8 ore 65% 90% 4) Lavoro straordinario nelle festività nazionali e infrasettimanali 50% 65% [...] Lavoro straordinario festivo notturno oltre le 8 ore 100% 100% [...] XII. Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile"
+            },
+            "transformation": "Overtime by category (operai and intermedi, impiegati): day 40%; night 55% / 65%; national and weekday holidays 50% / 65%; Sunday and the compensatory rest day 50% / 65% for the first 8 hours (row 2 of the table) and 65% / 90% past them; night on a holiday past 8 hours 100%. The overtime of the turnisti after a night shift (50%) is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-termali-overtime-absence"
+            }
+          }
+        }
+      ]
     },
     "capability_basis": {
       "travel_allowance": {
@@ -3316,6 +3783,36 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2024-10-01",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lavoro-contratti-cms-magazine-uploads-aziendetermali-ccnl-2024-2027-08102024-pdf",
+            "title": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "45",
+          "section": "Art. 35, comma II, lett. b)",
+          "quote": "b) le quote relative alle ore normali non lavorate o comunque non retribuibili nell’ambito dell’orario contrattuale saranno calcolate dividendo per 173,33 la retribuzione mensile e da questa detratte."
+        },
+        "transformation": "An hour not worked is the monthly pay over 173.33; a day the 8 hours of the 40-hour week of art. 18.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-termali-overtime-absence"
         }
       }
     }
@@ -3564,6 +4061,28 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-termali-overtime-absence",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime (art. 24) and the deduction of hours not worked (art. 35) of the CCNL 2024-2027, signed text read on the page images.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "The file had no overtime band and no absence rule."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.absence_rules"
         ]
       }
     ]

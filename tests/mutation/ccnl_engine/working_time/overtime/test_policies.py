@@ -175,12 +175,12 @@ def test_explicit_multiplier_different_from_the_band_prevails() -> None:
 def test_no_band_and_no_multiplier_is_rejected() -> None:
     """A CCNL with no overtime band gives no multiplier: fail closed."""
     with pytest.raises(MissingRuleError, match="leaves the rate to the CCNL"):
-        _run(_overtime(), "aziende-termali-federterme", "6")
+        _run(_overtime(), "tessile-pmi-uniontessile", "1")
 
 
 def test_no_band_with_explicit_multiplier_has_nothing_to_compare() -> None:
     """Without a CCNL band the caller multiplier is applied with no issue."""
-    result = _run(_overtime(Decimal("1.30")), "aziende-termali-federterme", "6")
+    result = _run(_overtime(Decimal("1.30")), "tessile-pmi-uniontessile", "1")
     assert _overtime_paid(result) == Decimal("195.00")
     assert CALLER_MULTIPLIER_DIFFERS not in _codes(result)
 
