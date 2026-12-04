@@ -13,7 +13,7 @@
     "tax_sector": "terziario",
     "signatories": [
       "Fiavet (Federazione Italiana Associazioni Imprese Viaggi e Turismo)",
-      "Federviaggio",
+      "Confcommercio",
       "Filcams-CGIL",
       "Fisascat-CISL",
       "Uiltucs-UIL"
@@ -312,29 +312,29 @@
             "valid_until": "2025-09-01",
             "value": "2281.42",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QA from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 2281.42 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -343,29 +343,29 @@
             "valid_until": "2026-09-01",
             "value": "2338.43",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QA from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 2338.43 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -374,29 +374,29 @@
             "valid_until": "2027-06-01",
             "value": "2395.44",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QA from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 2395.44 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -405,29 +405,29 @@
             "valid_until": "2027-12-01",
             "value": "2438.20",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QA from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 2438.20 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -436,29 +436,29 @@
             "valid_until": null,
             "value": "2495.21",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QA 2.210,16 71,26 57,01 57,01 42,76 57,01"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QA from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 2495.21 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -526,29 +526,29 @@
             "valid_until": "2025-09-01",
             "value": "2112.18",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QB from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 2112.18 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -557,29 +557,29 @@
             "valid_until": "2026-09-01",
             "value": "2164.96",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QB from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 2164.96 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -588,29 +588,29 @@
             "valid_until": "2027-06-01",
             "value": "2217.74",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QB from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 2217.74 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -619,29 +619,29 @@
             "valid_until": "2027-12-01",
             "value": "2257.33",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QB from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 2257.33 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -650,29 +650,29 @@
             "valid_until": null,
             "value": "2310.11",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 QB 2.046,20 65,98 52,78 52,78 39,59 52,78"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level QB from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 2310.11 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -740,29 +740,29 @@
             "valid_until": "2025-09-01",
             "value": "1967.91",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "1 1.906,44 61,47 49,18 49,18 36,88 49,18"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 1 1.906,44 61,47 49,18 49,18 36,88 49,18"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 1 from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 1967.91 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -771,29 +771,29 @@
             "valid_until": "2026-09-01",
             "value": "2017.09",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "1 1.906,44 61,47 49,18 49,18 36,88 49,18"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 1 1.906,44 61,47 49,18 49,18 36,88 49,18"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 1 from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 2017.09 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -802,29 +802,29 @@
             "valid_until": "2027-06-01",
             "value": "2066.27",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "1 1.906,44 61,47 49,18 49,18 36,88 49,18"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 1 1.906,44 61,47 49,18 49,18 36,88 49,18"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 1 from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 2066.27 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -833,29 +833,29 @@
             "valid_until": "2027-12-01",
             "value": "2103.15",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "1 1.906,44 61,47 49,18 49,18 36,88 49,18"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 1 1.906,44 61,47 49,18 49,18 36,88 49,18"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 1 from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 2103.15 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -864,29 +864,29 @@
             "valid_until": null,
             "value": "2152.33",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "1 1.906,44 61,47 49,18 49,18 36,88 49,18"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 1 1.906,44 61,47 49,18 49,18 36,88 49,18"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 1 from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 2152.33 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -954,29 +954,29 @@
             "valid_until": "2025-09-01",
             "value": "1798.65",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "2 1.742,47 56,18 44,95 44,95 33,71 44,95"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 2 1.742,47 56,18 44,95 44,95 33,71 44,95"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 2 from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 1798.65 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -985,29 +985,29 @@
             "valid_until": "2026-09-01",
             "value": "1843.60",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "2 1.742,47 56,18 44,95 44,95 33,71 44,95"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 2 1.742,47 56,18 44,95 44,95 33,71 44,95"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 2 from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1843.60 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1016,29 +1016,29 @@
             "valid_until": "2027-06-01",
             "value": "1888.55",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "2 1.742,47 56,18 44,95 44,95 33,71 44,95"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 2 1.742,47 56,18 44,95 44,95 33,71 44,95"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 2 from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1888.55 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1047,29 +1047,29 @@
             "valid_until": "2027-12-01",
             "value": "1922.26",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "2 1.742,47 56,18 44,95 44,95 33,71 44,95"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 2 1.742,47 56,18 44,95 44,95 33,71 44,95"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 2 from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 1922.26 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1078,29 +1078,29 @@
             "valid_until": null,
             "value": "1967.21",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "2 1.742,47 56,18 44,95 44,95 33,71 44,95"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 2 1.742,47 56,18 44,95 44,95 33,71 44,95"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 2 from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 1967.21 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -1168,29 +1168,29 @@
             "valid_until": "2025-09-01",
             "value": "1696.36",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "3 1.643,37 52,99 42,39 42,39 31,79 42,39"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 3 1.643,37 52,99 42,39 42,39 31,79 42,39"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 3 from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 1696.36 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1199,29 +1199,29 @@
             "valid_until": "2026-09-01",
             "value": "1738.75",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "3 1.643,37 52,99 42,39 42,39 31,79 42,39"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 3 1.643,37 52,99 42,39 42,39 31,79 42,39"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 3 from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1738.75 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1230,29 +1230,29 @@
             "valid_until": "2027-06-01",
             "value": "1781.14",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "3 1.643,37 52,99 42,39 42,39 31,79 42,39"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 3 1.643,37 52,99 42,39 42,39 31,79 42,39"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 3 from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1781.14 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1261,29 +1261,29 @@
             "valid_until": "2027-12-01",
             "value": "1812.93",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "3 1.643,37 52,99 42,39 42,39 31,79 42,39"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 3 1.643,37 52,99 42,39 42,39 31,79 42,39"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 3 from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 1812.93 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1292,29 +1292,29 @@
             "valid_until": null,
             "value": "1855.32",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "3 1.643,37 52,99 42,39 42,39 31,79 42,39"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 3 1.643,37 52,99 42,39 42,39 31,79 42,39"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 3 from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 1855.32 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -1382,29 +1382,29 @@
             "valid_until": "2025-09-01",
             "value": "1600.69",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "4 1.550,69 50,00 40,00 40,00 30,00 40,00"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 4 1.550,69 50,00 40,00 40,00 30,00 40,00"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 4 from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 1600.69 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1413,29 +1413,29 @@
             "valid_until": "2026-09-01",
             "value": "1640.69",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "4 1.550,69 50,00 40,00 40,00 30,00 40,00"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 4 1.550,69 50,00 40,00 40,00 30,00 40,00"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 4 from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1640.69 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1444,29 +1444,29 @@
             "valid_until": "2027-06-01",
             "value": "1680.69",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "4 1.550,69 50,00 40,00 40,00 30,00 40,00"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 4 1.550,69 50,00 40,00 40,00 30,00 40,00"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 4 from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1680.69 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1475,29 +1475,29 @@
             "valid_until": "2027-12-01",
             "value": "1710.69",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "4 1.550,69 50,00 40,00 40,00 30,00 40,00"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 4 1.550,69 50,00 40,00 40,00 30,00 40,00"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 4 from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 1710.69 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1506,29 +1506,29 @@
             "valid_until": null,
             "value": "1750.69",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "4 1.550,69 50,00 40,00 40,00 30,00 40,00"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 4 1.550,69 50,00 40,00 40,00 30,00 40,00"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 4 from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 1750.69 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -1596,29 +1596,29 @@
             "valid_until": "2025-09-01",
             "value": "1501.17",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "5 1.454,28 46,89 37,51 37,51 28,13 37,51"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 5 1.454,28 46,89 37,51 37,51 28,13 37,51"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 5 from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 1501.17 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1627,29 +1627,29 @@
             "valid_until": "2026-09-01",
             "value": "1538.68",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "5 1.454,28 46,89 37,51 37,51 28,13 37,51"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 5 1.454,28 46,89 37,51 37,51 28,13 37,51"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 5 from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1538.68 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1658,29 +1658,29 @@
             "valid_until": "2027-06-01",
             "value": "1576.19",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "5 1.454,28 46,89 37,51 37,51 28,13 37,51"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 5 1.454,28 46,89 37,51 37,51 28,13 37,51"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 5 from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1576.19 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1689,29 +1689,29 @@
             "valid_until": "2027-12-01",
             "value": "1604.32",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "5 1.454,28 46,89 37,51 37,51 28,13 37,51"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 5 1.454,28 46,89 37,51 37,51 28,13 37,51"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 5 from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 1604.32 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1720,29 +1720,29 @@
             "valid_until": null,
             "value": "1641.83",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "5 1.454,28 46,89 37,51 37,51 28,13 37,51"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 5 1.454,28 46,89 37,51 37,51 28,13 37,51"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 5 from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 1641.83 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -1810,29 +1810,29 @@
             "valid_until": "2025-09-01",
             "value": "1443.46",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6S from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 1443.46 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1841,29 +1841,29 @@
             "valid_until": "2026-09-01",
             "value": "1479.53",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6S from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1479.53 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1872,29 +1872,29 @@
             "valid_until": "2027-06-01",
             "value": "1515.60",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6S from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1515.60 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1903,29 +1903,29 @@
             "valid_until": "2027-12-01",
             "value": "1542.65",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6S from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 1542.65 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -1934,29 +1934,29 @@
             "valid_until": null,
             "value": "1578.72",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6S 1.398,37 45,09 36,07 36,07 27,05 36,07"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6S from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 1578.72 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -2024,29 +2024,29 @@
             "valid_until": "2025-09-01",
             "value": "1423.00",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6 1.378,55 44,45 35,56 35,56 26,67 35,56"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6 1.378,55 44,45 35,56 35,56 26,67 35,56"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6 from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 1423.00 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -2055,29 +2055,29 @@
             "valid_until": "2026-09-01",
             "value": "1458.56",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6 1.378,55 44,45 35,56 35,56 26,67 35,56"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6 1.378,55 44,45 35,56 35,56 26,67 35,56"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6 from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1458.56 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -2086,29 +2086,29 @@
             "valid_until": "2027-06-01",
             "value": "1494.12",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6 1.378,55 44,45 35,56 35,56 26,67 35,56"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6 1.378,55 44,45 35,56 35,56 26,67 35,56"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6 from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1494.12 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -2117,29 +2117,29 @@
             "valid_until": "2027-12-01",
             "value": "1520.79",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6 1.378,55 44,45 35,56 35,56 26,67 35,56"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6 1.378,55 44,45 35,56 35,56 26,67 35,56"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6 from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 1520.79 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -2148,29 +2148,29 @@
             "valid_until": null,
             "value": "1556.35",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "6 1.378,55 44,45 35,56 35,56 26,67 35,56"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 6 1.378,55 44,45 35,56 35,56 26,67 35,56"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 6 from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 1556.35 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -2238,29 +2238,29 @@
             "valid_until": "2025-09-01",
             "value": "1333.46",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "7 1.291,81 41,65 33,32 33,32 24,99 33,32"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 7 1.291,81 41,65 33,32 33,32 24,99 33,32"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 7 from 2024-07-01: the paga base at 30 June 2024 plus the increments up to that date = 1333.46 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -2269,29 +2269,29 @@
             "valid_until": "2026-09-01",
             "value": "1366.78",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "7 1.291,81 41,65 33,32 33,32 24,99 33,32"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 7 1.291,81 41,65 33,32 33,32 24,99 33,32"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 7 from 2025-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1366.78 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -2300,29 +2300,29 @@
             "valid_until": "2027-06-01",
             "value": "1400.10",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "7 1.291,81 41,65 33,32 33,32 24,99 33,32"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 7 1.291,81 41,65 33,32 33,32 24,99 33,32"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 7 from 2026-09-01: the paga base at 30 June 2024 plus the increments up to that date = 1400.10 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-09-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -2331,29 +2331,29 @@
             "valid_until": "2027-12-01",
             "value": "1425.09",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "7 1.291,81 41,65 33,32 33,32 24,99 33,32"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 7 1.291,81 41,65 33,32 33,32 24,99 33,32"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 7 from 2027-06-01: the paga base at 30 June 2024 plus the increments up to that date = 1425.09 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-06-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           },
@@ -2362,29 +2362,29 @@
             "valid_until": null,
             "value": "1458.41",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "agenzie-viaggio-fiavet-src-4a110c78",
-                  "title": "agenzie-viaggio-fiavet: renewal-2024-ce-mu.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-                  "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+                  "document_id": "cnel-h04z-194646",
+                  "title": "CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+                  "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
                 },
-                "page": "26",
-                "section": "Articolo 147(3), Paga base conglobata / incrementi luglio 24 – dicembre 27",
-                "quote": "7 1.291,81 41,65 33,32 33,32 24,99 33,32"
+                "page": "29",
+                "section": "Art. 147 cc. 2-3, tabella degli incrementi",
+                "quote": "La paga base nazionale conglobata mensile di cui al comma 2, è incrementata con le gradualità e le decorrenze di seguito indicate: LIVELLO PAGA BASE CONGLOBATA lug-24 set-25 sett.26 giu-27 dic-27 7 1.291,81 41,65 33,32 33,32 24,99 33,32"
               },
-              "transformation": "Paga base at 30 June 2024 plus the increments printed for each tranche up to this date, each read independently from the page.",
+              "transformation": "Level 7 from 2027-12-01: the paga base at 30 June 2024 plus the increments up to that date = 1458.41 (read on the page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2027-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
+                "review_id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024"
               }
             }
           }
@@ -2495,7 +2495,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "b10e1a2118a349f5a9dc4c68ec1e01af751577ba0cb8a765030e33896280fc46",
+    "source_hash": "ada742aac13920b175646f5ce685404ebd1bdd243f3e5e44616a92274af3a900",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3099,6 +3099,29 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-agenzie-viaggio-fiavet-tables-2024",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Minimi from July 2024 to December 2027 against the signed ipotesi of 26 July 2024 (CNEL 194646), art. 147, read on the page image.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646",
+            "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a"
+          }
+        ],
+        "findings": [
+          "50 minimi equal to the table of art. 147 (p. 29).",
+          "The signatories read on p. 1 and p. 42 are FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs: Federviaggio does not sign this CCNL.",
+          "The 11 rules citing the 2019 CNEL PDF (now 404) are not rewritten by the 2024 text and stay as they were."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary"
         ]
       }
     ]

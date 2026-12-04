@@ -15,7 +15,7 @@
 
 ??? note "Signatories"
     - Fiavet (Federazione Italiana Associazioni Imprese Viaggi e Turismo)
-    - Federviaggio
+    - Confcommercio
     - Filcams-CGIL
     - Fisascat-CISL
     - Uiltucs-UIL
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 13 verified / 60 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 63 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-26 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:holiday], bands[1:sunday], none.shift_work, none.night_work.<br>Left out: travel: kind share applied by hand; none.rest_day_premium: skipped. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Travel allowance, art. 184 cc. 2-6 (PDF p. 72), read in the cited file by sha256. | corrected | Applied: the diaria as a share of the daily pay, with the partial day, habitual travel and abroad rates. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Minimi from July 2024 to December 2027 against the signed ipotesi of 26 July 2024 (CNEL 194646), art. 147, read on the page image. | confirmed | 50 minimi equal to the table of art. 147 (p. 29).<br>The signatories read on p. 1 and p. 42 are FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs: Federviaggio does not sign this CCNL.<br>The 11 rules citing the 2019 CNEL PDF (now 404) are not rewritten by the 2024 text and stay as they were. |
 
 ## Salary table
 
