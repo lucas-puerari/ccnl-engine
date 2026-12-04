@@ -1564,7 +1564,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/noleggio-autobus-conducente-anav",
       "ruleset_version": "1.0.0",
-      "source_hash": "7a02acad29363c95f4849e412963eab62da759f303adc61249cdb9777376eb85",
+      "source_hash": "d30a74d3a88edb35c87126c341300228fa454551893a13f1e4d5fb85522426f0",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/noleggio-autobus-conducente-anav.json.gz"
@@ -4221,7 +4221,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "993238f5062feb99c5c4f9fcc921fd2c521e047c59b38bc3a6c01c0244b39696",
+      "source_hash": "671e8dcc936c342fb89433759833e89da25e8ffa2f86e9e9c5afd3d96698f50c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/noleggio-autobus-conducente-anav.json.gz",

@@ -3,6 +3,22 @@
   "ccnl_id": "noleggio-autobus-conducente-anav",
   "requirements": [
     {
+      "id": "hourly_divisor_by_role",
+      "institute": "overtime",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "HOURLY DIVISOR BY ROLE (Art. 46, PDF p. 62): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The engine divides by 173 for every worker: the hourly rate, overtime and supplements of custodians and car drivers are overstated (by 173/191 and 173/182).",
+      "calculation": "ccnl/noleggio-autobus-conducente-anav:coverage.notes",
+      "state": "absent",
+      "remediation": "Divide by 191 for custodians and night guards and by 182 for car drivers (a divisor by Employment.roles).",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "noleggio-autobus-conducente-anav/hourly_divisor_by_role"
+        ]
+      }
+    },
+    {
       "id": "rule_levels_q1_fixed_allowances_indennita_funzione",
       "institute": "base_salary",
       "variant": "all",

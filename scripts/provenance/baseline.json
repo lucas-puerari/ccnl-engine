@@ -521,6 +521,7 @@
       "multiservizi-anip/multiservizi_variable_time_premiums"
     ],
     "agreement/noleggio-autobus-conducente-anav.json": [
+      "noleggio-autobus-conducente-anav/hourly_divisor_by_role",
       "noleggio-autobus-conducente-anav/seniority_month_and_promotion"
     ],
     "agreement/operai-agricoli-florovivaisti.json": [
