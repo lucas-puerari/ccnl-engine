@@ -9,10 +9,10 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 2 | 290 | 251 | 0 | `funzioni-centrali-aran` |
-| terziario | 46 | 5 257 055 | 3 | 987 | 2176 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 49 | 4 969 900 | 87 | 1271 | 2954 | 15 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| terziario | 46 | 5 257 055 | 3 | 987 | 2183 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| industria | 49 | 4 969 900 | 67 | 1271 | 2974 | 15 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 12 | 76 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 244 505 | 29 | 156 | 375 | 2 | `metalmeccanico-artigianato` |
+| artigianato | 8 | 1 244 505 | 29 | 156 | 384 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 9 | 752 860 | 6 | 98 | 307 | 5 | `operai-agricoli-florovivaisti` |
 | edilizia | 4 | 710 000 | 2 | 97 | 136 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 1 | 19 | 106 | 0 | `bancari-abi` |
@@ -71,9 +71,9 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 25 000 | exploratory | 0 | 67 | 45 | party or official | none | none |
 | [`ced-assoced`](../contracts/ced-assoced.md) | 22 000 | exploratory | 0 | 5 | 54 | party or official | none | none |
 | [`formazione-professionale`](../contracts/formazione-professionale.md) | 19 800 | exploratory | 1 | 35 | 3 | party or official | none | none |
-| [`rsa-aiop`](../contracts/rsa-aiop.md) | 17 000 | exploratory | 0 | 9 | 33 | party or official | none | none |
+| [`rsa-aiop`](../contracts/rsa-aiop.md) | 17 000 | exploratory | 0 | 9 | 37 | party or official | none | none |
 | [`ooss-unsic-confsal`](../contracts/ooss-unsic-confsal.md) | 7 000 | exploratory | 0 | 13 | 24 | party or official | none | none |
-| [`esercizi-cinematografici-anec`](../contracts/esercizi-cinematografici-anec.md) | 6 000 | exploratory | 0 | 10 | 63 | party or official | none | none |
+| [`esercizi-cinematografici-anec`](../contracts/esercizi-cinematografici-anec.md) | 6 000 | exploratory | 0 | 10 | 66 | party or official | none | none |
 | [`farmacie-municipalizzate-assofarm`](../contracts/farmacie-municipalizzate-assofarm.md) | 6 000 | exploratory | 0 | 17 | 82 | party or official | none | none |
 | [`federcasa`](../contracts/federcasa.md) | 6 000 | exploratory | 0 | 40 | 2 | party or official | none | none |
 | [`noleggio-autobus-conducente-anav`](../contracts/noleggio-autobus-conducente-anav.md) | 5 422 | exploratory | 2 | 34 | 47 | party or official | none | none |
@@ -134,7 +134,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`funivie-anef`](../contracts/funivie-anef.md) | 15 000 | exploratory | 0 | 16 | 39 | party or official | none | none |
 | [`marittimi-industria-armatoriale`](../contracts/marittimi-industria-armatoriale.md) | 15 000 | exploratory | 0 | 16 | 34 | party or official | none | none |
 | [`anas`](../contracts/anas.md) | 7 000 | exploratory | 0 | 22 | 35 | party or official | none | none |
-| [`materiali-costruzione-lapidei-confapi`](../contracts/materiali-costruzione-lapidei-confapi.md) | 5 000 | exploratory | 20 | 9 | 47 | party or official | none | none |
+| [`materiali-costruzione-lapidei-confapi`](../contracts/materiali-costruzione-lapidei-confapi.md) | 5 000 | exploratory | 0 | 9 | 67 | party or official | none | none |
 | [`attivita-minerarie-assorisorse`](../contracts/attivita-minerarie-assorisorse.md) | 3 000 | exploratory | 1 | 1 | 53 | party or official | none | none |
 | [`cinema-audiovisivi-industria`](../contracts/cinema-audiovisivi-industria.md) | 2 300 | exploratory | 0 | 7 | 68 | aggregator | none | none |
 | [`tabacco-apti`](../contracts/tabacco-apti.md) | 2 000 | exploratory | 9 | 20 | 44 | party or official | none | none |
@@ -160,7 +160,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 95 000 | exploratory | 0 | 7 | 65 | aggregator | none | none |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 90 000 | exploratory | 0 | 47 | 6 | party or official | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 84 505 | exploratory | 28 | 9 | 63 | party or official | none | none |
-| [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 60 000 | exploratory | 0 | 14 | 28 | party or official | none | none |
+| [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 60 000 | exploratory | 0 | 14 | 37 | party or official | none | none |
 
 ## agricoltura
 

@@ -229,9 +229,9 @@ class TestLoadRsaAiop:
         )
 
     def test_t091_hourly_divisor(self) -> None:
-        """Hourly divisor is 165."""
+        """Hourly divisor is 173 (art. 51)."""
         ccnl = load_ccnl("rsa-aiop")
-        assert ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1)) == Decimal(165)
+        assert ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1)) == Decimal(173)
 
     def test_t091_no_fixed_allowances_before_bridge_agreement(self) -> None:
         """Level D2 has no payable fixed allowances before October 2023."""
