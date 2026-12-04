@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 8 verified / 66 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 17 verified / 66 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night], bands[2:rest_day], bands[3:rest_day], bands[4:sunday], bands[5:night_shift], bands[6:day_shift].<br>Left out: travel: kind expenses_only applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether apprentices accrue seniority increments. | confirmed | Arts. 13 and 36 do not settle whether apprentices accrue the increments (a conditional reference only): apprentice_seniority declared an unsourced residual. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:night]: the bundle already has a night band; bands[2:rest_day]: the bundle already has a rest_day band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; bands[5:night_shift]: the bundle already has a night_shift band; bands[6:day_shift]: the bundle already has a day_shift band; travel: kind expenses_only applied by hand. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Overtime (art. 24) and the deduction of hours not worked (art. 35) of the CCNL 2024-2027, signed text read on the page images. | corrected | The file had no overtime band and no absence rule. |
 
 ## Salary table
 

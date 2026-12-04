@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "bc8e31d47bd6919a9bb77234e6b30ca2b55f6e47e07539cb78b6b096c0a004e0",
+      "source_hash": "077315b46ca4276a5a3b27a492d42ab340bee6e86f8917da0dcedc8a677f9285",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
