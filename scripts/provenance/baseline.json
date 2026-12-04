@@ -71,10 +71,6 @@
       "seniority_increments": "assumed",
       "work_rules.absence_rules": "assumed"
     },
-    "agreement/sistemazioni-idraulico-forestali-impiegati.json": {
-      "additional_months[2026-01-01]": "assumed",
-      "seniority_increments": "assumed"
-    },
     "agreement/sistemazioni-idraulico-forestali-operai.json": {
       "additional_months[2026-01-01]": "assumed",
       "seniority_increments": "assumed"

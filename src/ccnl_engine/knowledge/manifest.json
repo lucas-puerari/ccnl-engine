@@ -303,7 +303,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bancari-abi",
       "ruleset_version": "2026.2",
-      "source_hash": "3b1d114b48004cec9c9b596c7fac03ea9e0605d5460e7822a55b6e2a2765c108",
+      "source_hash": "99094a011bd634949d06e6bffb7f3579744241a27ffaf0da5b2fdb40bcd143c0",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bancari-abi.json.gz"
@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "166445bfd7cdc18e88c1e211d39a8ff2358ce4fee10ab99719bc0b8ee8947f51",
+      "source_hash": "c718c4e7b9386ef0ed35fda5bf7f79cc16576e16128f827dd1c63e811d5d9b46",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -4721,7 +4721,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3e83970c2664e1badbe835f6b484d950e3536c31d5e24e5ee66befd5af0f6997",
+      "source_hash": "3ae462c239672e30cc2d3ed09a0352e4671c9e97e929756617683649c8c13ac4",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/sistemazioni-idraulico-forestali-impiegati.json.gz",

@@ -1869,7 +1869,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "3b1d114b48004cec9c9b596c7fac03ea9e0605d5460e7822a55b6e2a2765c108",
+    "source_hash": "99094a011bd634949d06e6bffb7f3579744241a27ffaf0da5b2fdb40bcd143c0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1880,27 +1880,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-            "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
+            "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+            "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
             "kind": "associazione",
-            "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
-            "published_on": "2025-07-01",
-            "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+            "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+            "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
           },
-          "page": "142, 152",
-          "section": "Art. 102 (Trattamento economico); Art. 114 c. 15",
-          "quote": "le voci che compongono il trattamento economico del personale delle aree professionali sono le seguenti: –– stipendio, –– scatti di anzianità, –– importo ex ristrutturazione tabellare per ciascuno scatto di anzianità, e, ove spettino –– indennità varie [...] Il lavoro straordinario viene retribuito con la corresponsione di un compenso pari alla paga oraria calcolata secondo il comune criterio (1/360 della retribuzione annua per ogni giornata diviso 7,4)"
+          "page": "232",
+          "section": "Art. 110 c. 15",
+          "quote": "colata secondo il comune criterio (1/360 della retribu-\nzione annua per ogni giornata diviso 7,5) ai fini di cui\nsopra con le seguenti maggiorazioni:"
         },
-        "transformation": "The 'retribuzione annua' of art. 114 c. 15 is read as the yearly sum of the elements of the trattamento economico of art. 102 (and art. 93 for the quadri direttivi): the stipendio, the scatti and the fixed allowances paid; parameters.hourly_divisor carries the 360 x daily hours / 13.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-02T12:00:00Z",
-          "verification_status": "verified",
-          "effective_from": "2023-07-01",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-02T12:00:00Z",
-          "review_id": "2026-12-02-ai-abi-saturday-overtime"
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
         }
       },
       "overtime_bands": [
@@ -2162,6 +2161,215 @@
             }
           }
         }
+      ],
+      "supplement_bands": [
+        {
+          "code": "U_REST_DAY_0",
+          "description": "Prestazione nel giorno di riposo settimanale, oltre al riposo compensativo; eccezione per taluni commessi ex art. 113, c. 12.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "kind": "associazione",
+                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+              },
+              "page": "234",
+              "section": "Art. 111 c. 3",
+              "quote": "riposo dà diritto - oltre al riposo compensativo - ad un\ncompenso pari alla paga oraria calcolata come all'art.\n110, maggiorata del 25%"
+            },
+            "transformation": "Prestazione nel giorno di riposo settimanale, oltre al riposo compensativo; eccezione per taluni commessi ex art. 113, c. 12.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2019-12-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_1",
+          "description": "Domenica non coincidente con il riposo settimanale.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "kind": "associazione",
+                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+              },
+              "page": "234",
+              "section": "Art. 111 c. 4",
+              "quote": "ratrice/lavoratore spetta un compenso pari al 20% della\npaga oraria."
+            },
+            "transformation": "Domenica non coincidente con il riposo settimanale.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2019-12-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Festività infrasettimanale; possibile permesso sostitutivo del compenso.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "kind": "associazione",
+                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+              },
+              "page": "234",
+              "section": "Art. 111 c. 5",
+              "quote": "spondente permesso, in sostituzione del compenso pari\nalla paga oraria, calcolato come all'art. 110, maggiorata\ndel 30%."
+            },
+            "transformation": "Festività infrasettimanale; possibile permesso sostitutivo del compenso.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2019-12-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_3",
+          "description": "Indennità giornaliera di turno diurno delle aree professionali, ove dovuta; non è una percentuale oraria.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "4.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "kind": "associazione",
+                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+              },
+              "page": "258",
+              "section": "Allegato n. 3, indennità e compensi vari",
+              "quote": "— turno diurno 4,30"
+            },
+            "transformation": "Indennità giornaliera di turno diurno delle aree professionali, ove dovuta; non è una percentuale oraria.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2019-12-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+            }
+          },
+          "per_shift": true
+        },
+        {
+          "code": "U_NIGHT_SHIFT_4",
+          "description": "Turno notturno 22–6: intera se oltre due ore notturne, metà (15,34 euro) se fino a due ore; aree professionali e quadri direttivi.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": null,
+                "value": "30.68"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "kind": "associazione",
+                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+              },
+              "page": "258",
+              "section": "Allegato n. 3, indennità e compensi vari",
+              "quote": "- turno notturno 30,68"
+            },
+            "transformation": "Turno notturno 22–6: intera se oltre due ore notturne, metà (15,34 euro) se fino a due ore; aree professionali e quadri direttivi.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2019-12-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+            }
+          },
+          "per_shift": true
+        }
       ]
     },
     "absence_rules": {
@@ -2390,6 +2598,37 @@
           "quote": "Il monte ore corrispondente alla giornata lavorativa intera è confermato in 7 ore\n                 e 30 minuti (8 ore nel caso di contratti complementari)."
         },
         "transformation": "Il monte ore esplicitamente corrispondente alla giornata intera è 7 ore e 30 minuti, cioè 7.5 ore per il tempo pieno ordinario; 8 ore è l'eccezione per i contratti complementari. Il verbale prevede la fruizione anche per il tempo parziale ma non riproporziona espressamente tale monte ore. La decorrenza è indicata nella frase 'a far tempo dal 1° febbraio 2016' a pagina 202."
+      }
+    },
+    "capability_basis": {
+      "night_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
+              "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+              "kind": "associazione",
+              "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+              "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+            },
+            "page": "221",
+            "section": "Art. 106 c. 6",
+            "quote": "presi fra le ore 22 e le ore 6 spetta, inoltre, l'indennità di\nturno notturno indicato in allegato (all. n. 3) per ciascuna\nnotte in cui li compia."
+          },
+          "transformation": "night_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+          }
+        }
       }
     }
   },
@@ -2719,6 +2958,33 @@
         "checked": [
           "work_rules.time_supplements.overtime_bands[OT_SABATO]",
           "work_rules.time_supplements.hourly_base_method"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-bancari-abi-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/accordo-di-rinnovo-23-11-2023.pdf",
+            "sha256": "0e9f61004ff3d713f586e3805772eff0fe23f017f37d85edd804668eba87bae7"
+          },
+          {
+            "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+            "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:rest_day], bands[1:sunday], bands[2:holiday], bands[3:day_shift], bands[4:night_shift], none.night_work.",
+          "Left out: travel: kind quotas applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
