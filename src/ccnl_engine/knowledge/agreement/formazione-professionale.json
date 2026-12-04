@@ -1146,13 +1146,13 @@
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
     "verification_status": "verified",
-    "source_hash": "b83e183a4ccf99e0bd8adf69ea58ad83f8e17796dc731cfbd504bd1050e0cfdb",
+    "source_hash": "a3a6fa4cfc5db729df6c48b6da6c09db58641041e7d6ba84668ff6728ad2d8bd",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1259,6 +1259,116 @@
               "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
               "effective_from": "2024-01-01"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "236584",
+            "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+            "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+          },
+          "page": "42",
+          "section": "Art. 28 c. 6",
+          "quote": "La retribuzione oraria, anche ai fini dei vari istituti contrattuali, si determina: retribuzione mensile 156"
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-formazione-professionale-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro ordinario notturno (22:00–05:00; definizione: almeno 3 ore giornaliere)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "236584",
+                "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+              },
+              "page": "50",
+              "section": "Art. 40 c. 3",
+              "quote": "Per il lavoro ordinario, prestato dopo le ore 22.00 o nei giorni festivi, è prevista una maggiorazione del 15%."
+            },
+            "transformation": "Lavoro ordinario notturno (22:00–05:00; definizione: almeno 3 ore giornaliere). Art. 40 c. 3 prices ordinary work inside the 36-hour schedule, already paid by the monthly salary (art. 28 c. 3): only the 15% is due on top.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-formazione-professionale-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro ordinario nei giorni festivi",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "236584",
+                "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+                "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+              },
+              "page": "50",
+              "section": "Art. 40 c. 3",
+              "quote": "Per il lavoro ordinario, prestato dopo le ore 22.00 o nei giorni festivi, è prevista una maggiorazione del 15%."
+            },
+            "transformation": "Lavoro ordinario nei giorni festivi. Art. 41 pays the festività in the monthly salary and says nothing of the hours worked on it: L. 260/1949 art. 5 pays them on top, so the hours are paid apart with the 15% of art. 40 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-formazione-professionale-time-supplements"
             }
           }
         }
@@ -1538,6 +1648,66 @@
         }
       },
       "divisor": "26"
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "236584",
+              "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+              "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+            },
+            "page": "38",
+            "section": "Art. 25 A c. 1",
+            "quote": "La struttura della retribuzione del personale dipendente si compone di: a. trattamento fondamentale: – stipendio tabellare del livello retributivo di cui alla successiva tabella n. 1; – progressione economica orizzontale individuale di cui alla successiva tabella n. 2; – salario di anzianità congelato, già in godimento come previsto dal comma 4, lettera c, art. 18 del CCNL 1994/97; – eventuali superminimi derivanti da accordi contrattuali collettivi; – Trattamento di Assistenza Sanitaria Integrativa; – Trattamento di Previdenza complementare di cui all'Allegato 9; b. trattamento accessorio: – compenso per lavoro straordinario; – incentivi; – indennità; – eventuali trattamenti accessori derivanti da accordi regionali e/o di Ente."
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-formazione-professionale-time-supplements"
+          }
+        }
+      },
+      "travel_allowance": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "236584",
+              "title": "Contratto Collettivo Nazionale di Lavoro - Formazione Professionale 2024-2027",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+              "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+            },
+            "page": "53",
+            "section": "Art. 48 c. 1",
+            "quote": "Al personale dipendente, assegnato in missione temporanea per esigenze strettamente connesse alle attività di formazione professionale, compete il trattamento economico e normativo di missione stabilito in sede di contrattazione regionale o in subordine di Ente."
+          },
+          "transformation": "The CCNL leaves the mission treatment to regional or, failing that, Ente bargaining: its daily amount is the employer's fact (TravelAllowanceEvent.daily_amount).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-formazione-professionale-time-supplements"
+          }
+        }
+      }
     }
   },
   "dual_apprenticeship": [
@@ -1788,6 +1958,29 @@
         "checked": [
           "dual_apprenticeship[alta_formazione_ricerca].entry_floor",
           "coverage.notes[dual_apprenticeship_entry_floor]"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-formazione-professionale-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
+            "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], none.shift_work.",
+          "Left out: travel: kind delegated applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]
