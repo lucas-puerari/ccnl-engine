@@ -830,7 +830,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/elettrico-elettricita-futura",
       "ruleset_version": "2026.2",
-      "source_hash": "949f4a85bf0b911b35335c66d998073fefc307ea1c6b79d425accd39256d1277",
+      "source_hash": "bd4cc13efcf8e04805ca31ef7cf38a2d2f0636c09bf78c75b859b104764c12c8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/elettrico-elettricita-futura.json.gz"
@@ -3381,7 +3381,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d7f02eaafb988c1077073820b3c550ae77c398de8e862591c167bff15e40a0de",
+      "source_hash": "5bc29fea1ab2449419f451a4d182793ceb9f6c42a18e26802678f05deea8abb2",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/elettrico-elettricita-futura.json.gz",
