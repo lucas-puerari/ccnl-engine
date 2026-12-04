@@ -83,6 +83,22 @@
       }
     },
     {
+      "id": "par_2027_large_units",
+      "institute": "leave",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "PAR 2027-2028 (renewal of 4 June 2026, art. 22, PDF p. 18): 'Per il periodo 1° gennaio 2027 - 31 dicembre 2028 saranno riconosciuti ulteriori 4 ore di permesso annuo retribuito (PAR), nelle aziende che occupano in ciascuna unità produttiva almeno 50 dipendenti.' The engine adds the 4 hours for every employer from 2029 only; the size of the production unit is not a fact of the request.",
+      "calculation": "ccnl/metalmeccanico-confapi:coverage.notes",
+      "state": "absent",
+      "remediation": "Add the 4 PAR hours of 2027-2028 for production units of at least 50 employees, from a fact on the unit size.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "metalmeccanico-confapi/par_2027_large_units"
+        ]
+      }
+    },
+    {
       "id": "par_conto_ore_payout",
       "institute": "leave",
       "variant": "all",

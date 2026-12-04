@@ -128,10 +128,10 @@ class TestLoadMetalmeccanicoConfapi:
         assert l5.base_salary.value_at(date(2026, 6, 1)) == Decimal("2245.87")
 
     def test_confapi_level5_salary_june_2025(self) -> None:
-        """Level 5 base salary from 2025-06-01 must be 2173.76 €."""
+        """Level 5 base salary from 2025-06-01 must be 2173.77 €."""
         ccnl = load_ccnl("metalmeccanico-confapi")
         l5 = next(lv for lv in ccnl.levels if lv.code == "5")
-        assert l5.base_salary.value_at(date(2025, 6, 1)) == Decimal("2173.76")
+        assert l5.base_salary.value_at(date(2025, 6, 1)) == Decimal("2173.77")
 
     def test_confapi_level5_salary_september_2025(self) -> None:
         """Level 5 base salary from 2025-09-01 must be 2195.86 €."""
