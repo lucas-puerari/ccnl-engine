@@ -190,7 +190,7 @@ class TestSeniorityOnTheInput:
         [
             (None, True),
             (date(_YEAR - 3, 2, 1), True),
-            (date(_YEAR, 3, 1), True),
+            (date(_YEAR, 2, 25), True),
             (date(_YEAR, 10, 1), False),
             (date(_YEAR + 1, 1, 1), False),
         ],
@@ -221,9 +221,8 @@ class TestSeniorityOnTheInput:
 class TestYearOfContractStartingDuringTheYear:
     """A year computes the runs the pay tables cover and lists the others.
 
-    The Lavanderie industriali pay tables start with the tranche of 1 May
-    2026 (https://www.assosistema.it/11527-2/); the bundle holds no earlier
-    table.
+    The pay tables of the tecnologi of the universities start on 25
+    February 2026; the bundle holds no earlier table.
     """
 
     def test_the_summary_tells_when_the_tables_start(self) -> None:
@@ -231,19 +230,19 @@ class TestYearOfContractStartingDuringTheYear:
         (late,) = (
             c
             for c in _ENGINE.list_contracts()
-            if c.ccnl_id == "lavanderie-industriali-assosistema"
+            if c.ccnl_id == "universita-tecnologi-aran"
         )
         assert late.validity is not None
-        assert late.validity.first_day == date(_YEAR, 5, 1)
-        assert not late.validity.covers(date(_YEAR, 4, 1))
+        assert late.validity.first_day == date(_YEAR, 2, 25)
+        assert not late.validity.covers(date(_YEAR, 2, 1))
 
     def test_a_year_from_january_is_partial_and_not_payable(self) -> None:
-        """January to April are left out with a typed blocker each."""
+        """January and February are left out with a typed blocker each."""
         request = CompetenceYearPlan(
             year=_YEAR,
             employment=Employment(
-                ccnl_id="lavanderie-industriali-assosistema",
-                level_code="A1",
+                ccnl_id="universita-tecnologi-aran",
+                level_code="TECNOLOGO",
                 contract_type=Permanent(),
             ),
             employer=_EMPLOYER,
@@ -251,12 +250,12 @@ class TestYearOfContractStartingDuringTheYear:
         result = _ENGINE.calculate_competence_year(request)
 
         left_out = [str(u.payment.run_id) for u in result.uncovered_runs]
-        assert left_out == [f"2026-0{m}-regular" for m in range(1, 5)]
+        assert left_out == [f"2026-0{m}-regular" for m in range(1, 3)]
         errors = [u.error for u in result.uncovered_runs]
         assert all(isinstance(e, MissingRuleError) for e in errors)
-        assert [e.as_of for e in errors] == [date(_YEAR, m, 1) for m in range(1, 5)]
+        assert [e.as_of for e in errors] == [date(_YEAR, m, 1) for m in range(1, 3)]
         assert {e.feature for e in errors} == {"base_salary"}
-        assert result.period_results[0].period_id.month == 5
+        assert result.period_results[0].period_id.month == 3
         assert not result.is_payable
         not_computed = [
             b.detail for b in result.blockers if b.code == "run_not_computed"
@@ -292,8 +291,8 @@ class TestYearOfContractStartingDuringTheYear:
     def test_a_year_with_no_run_in_force_raises(self) -> None:
         """Employed only in January and February: nothing to compute."""
         employment = Employment(
-            ccnl_id="lavanderie-industriali-assosistema",
-            level_code="A1",
+            ccnl_id="universita-tecnologi-aran",
+            level_code="TECNOLOGO",
             employment_period=EmploymentPeriod(
                 started_on=date(_YEAR, 1, 1), ended_on=date(_YEAR, 2, 28)
             ),
@@ -308,10 +307,10 @@ class TestYearOfContractStartingDuringTheYear:
         assert raised.value.as_of == date(_YEAR, 1, 1)
 
     def test_a_year_hired_after_the_start_is_computed(self) -> None:
-        """A worker hired in June runs on the Lavanderie tables of May."""
+        """A worker hired in June runs on the tables of February."""
         employment = Employment(
-            ccnl_id="lavanderie-industriali-assosistema",
-            level_code="A1",
+            ccnl_id="universita-tecnologi-aran",
+            level_code="TECNOLOGO",
             employment_period=EmploymentPeriod(started_on=date(_YEAR, 6, 1)),
             contract_type=Permanent(),
         )
