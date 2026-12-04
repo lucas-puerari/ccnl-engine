@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 45 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 50 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-11-23 |
-| **Last review** | 2026-12-02 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2026-03-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Maximum scatti of the staff in service on 19 December 1994, artt. 94 and 103, text layer. | corrected | The aree professionali in service on 19 December 1994 reach 12 scatti; the quadri of that cohort stay at the later caps until the 1994 number is sourced. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour: appendice 4 (verbale 15 dicembre 2015) located in the cited file by sha256, PDF pp. 202-203. | corrected | Applied: 7.5 hours a day of leave from 1 February 2016. |
 | 2026-12-02 | claude-opus-5-5 (ai) | Overtime of art. 114 c. 15 (PDF p. 152) and the trattamento economico of art. 102 (PDF p. 142), located in the cited file by sha256. | corrected | Applied: Saturday overtime (or Monday with a Tuesday-Saturday week) at 30%.<br>Applied: the hourly base on the stipendio, the scatti and the fixed allowances of art. 102 (gross_incl_allowances).<br>The reading of art. 102 as the elements of the 'retribuzione annua' of art. 114 c. 15 is an inference: art. 102 lists the trattamento economico and does not name that sum. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:rest_day], bands[1:sunday], bands[2:holiday], bands[3:day_shift], bands[4:night_shift], none.night_work.<br>Left out: travel: kind quotas applied by hand. |
 
 ## Salary table
 
