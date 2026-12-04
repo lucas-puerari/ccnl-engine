@@ -4433,7 +4433,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "0d8227e77b9ca99b75f29f06c8a40eccbc26453be54f33de86bfed4c33aac60a",
+    "source_hash": "77073758c1775ddb82729505f1b335389e798ba9dc7f9a29786f767572a3698a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4738,6 +4738,49 @@
               "review_id": "2026-10-11-ai"
             },
             "transformation": "Art. 149, second paragraph: the 30% is also the rate of overtime worked on a Sunday that is not the weekly rest day, by day (OvertimeKind.SUNDAY: 'le ore straordinarie di lavoro prestato nei giorni festivi o la domenica'); overtime on the weekly rest day stays with the article on rest-day work it is subject to ('salvo quanto disposto'). Night overtime on a Sunday is night overtime (50%), the premiums not being cumulative; a more favourable second-level agreement is not modelled."
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Lavoro supplementare a tempo parziale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-terziario-2026",
+                "title": "CCNL terziario, distribuzione e servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "97",
+              "section": "Art. 96",
+              "quote": "Le ore di lavoro supplementare [...] riamente e convenzionalmente determinata nella misura del 35%, comprensiva di tutti gli istituti differiti, ivi compreso il trattamento di fine rapporto, da calcolare sulla quota oraria della retribuzione di fatto di cui all’art. 212."
+            },
+            "transformation": "Part-time supplementary hours paid with 35% on the hourly retribuzione di fatto of art. 212, inclusive of every deferred institute and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-03-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-commercio-confcommercio-supplementare"
+            }
           }
         }
       ],
@@ -6761,6 +6804,27 @@
         "checked": [
           "work_rules.commission_guarantee",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-commercio-confcommercio-supplementare",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Tables, overtime and supplements against the signed 2026 text: 122 of 123 values equal (pi job); the part-time supplementary rate of art. 96 was missing.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Added: part-time supplementary hours at 35% (art. 96, p. 97)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ],

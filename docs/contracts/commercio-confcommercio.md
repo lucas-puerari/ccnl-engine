@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 100 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 101 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏭 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -88,6 +88,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Shift work of the Testo Unico 2019: every mention of turni read in the text (artt. 12, 146, 151). | corrected | No national shift supplement: art. 12 leaves shifts to the company agreement; night hours in shifts take the ordinary night 15% of art. 151. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 2 holiday clauses that name the festività without a closed list. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 217 minimum of the staff paid by commission and its fixed part; the note that held it met by construction. | corrected | Art. 217 cc. 2-3 (PDF pp. 199-200): the minimum is 105% of the paga base of art. 212 and is paid monthly when the fixed part and the commissions fall short; the earlier note counted the contingenza towards it, which art. 206 lists apart. The protocol for the operatori di vendita reads 'paga base' as their fixed monthly.<br>Modelled as work_rules.commission_guarantee with the caller-stated PeriodFacts.commission_fixed_part; the year-end conguaglio is not modelled, the clause states no recovery. |
+| 2026-12-04 | claude-opus-5-5 (ai) | Tables, overtime and supplements against the signed 2026 text: 122 of 123 values equal (pi job); the part-time supplementary rate of art. 96 was missing. | corrected | Added: part-time supplementary hours at 35% (art. 96, p. 97). |
 
 ## Salary table
 
