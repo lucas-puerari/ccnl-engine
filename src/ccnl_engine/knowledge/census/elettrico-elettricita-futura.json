@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "ccnl_id": "elettrico-elettricita-futura",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "leave_six_day_week",
+      "institute": "leave",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "LEAVE ON A SIX-DAY WEEK (Art. 31 c. 1 and dichiarazione a verbale n. 3, PDF pp. 76-77): 24 working days up to 3 years, one more for each year beyond, up to 26. The engine counts the five-day-week days for every worker.",
+      "calculation": "ccnl/elettrico-elettricita-futura:coverage.notes",
+      "state": "absent",
+      "remediation": "Combine the seniority tiers with the days of the working week (WeekDaysLeave by seniority).",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "elettrico-elettricita-futura/leave_six_day_week"
+        ]
+      }
+    }
+  ]
 }
