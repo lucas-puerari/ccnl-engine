@@ -881,7 +881,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/esercizi-cinematografici-anec",
       "ruleset_version": "2026.2",
-      "source_hash": "91d924449baf26e6055c9350b6a0745f7599bf1b150b867376e68b14b90dc608",
+      "source_hash": "0cdbf4f2793d2d847df5f1b14181e561e3874f60f907511b2477ca85dff1f35e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/esercizi-cinematografici-anec.json.gz"
@@ -3441,7 +3441,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "e55b7d8c116c495f10fd536939cb8b8f23dec8fb7ba4e443becd6756e3f8dc67",
+      "source_hash": "fb7f7b13ad3f0de93284c71d94814b73e473ea374c3d10dd56c8a72a67131252",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/esercizi-cinematografici-anec.json.gz",

@@ -458,6 +458,7 @@
     ],
     "agreement/esercizi-cinematografici-anec.json": [
       "esercizi-cinematografici-anec/fpls_rates_approximated",
+      "esercizi-cinematografici-anec/ordinary_hours_over_eight",
       "esercizi-cinematografici-anec/other_holiday_during_absence",
       "esercizi-cinematografici-anec/sickness_hospital_exclusions",
       "esercizi-cinematografici-anec/sickness_net_basis"
