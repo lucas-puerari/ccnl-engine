@@ -469,25 +469,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "6 € 1.357,71 € 1.415,36 € 1.452,42 € 1.489,48 € 1.522,42"
               },
+              "transformation": "Level 6 from 2024-12-01: 1415.36 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -499,25 +500,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "6 € 1.357,71 € 1.415,36 € 1.452,42 € 1.489,48 € 1.522,42"
               },
+              "transformation": "Level 6 from 2025-07-01: 1452.42 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -529,25 +531,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "6 € 1.357,71 € 1.415,36 € 1.452,42 € 1.489,48 € 1.522,42"
               },
+              "transformation": "Level 6 from 2026-03-01: 1489.48 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-03-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -559,25 +562,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "6 € 1.357,71 € 1.415,36 € 1.452,42 € 1.489,48 € 1.522,42"
               },
+              "transformation": "Level 6 from 2026-11-01: 1522.42 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-11-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           }
@@ -618,25 +622,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "5 € 1.441,80 € 1.503,02 € 1.542,38 € 1.581,74 € 1.616,72"
               },
+              "transformation": "Level 5 from 2024-12-01: 1503.02 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -648,25 +653,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "5 € 1.441,80 € 1.503,02 € 1.542,38 € 1.581,74 € 1.616,72"
               },
+              "transformation": "Level 5 from 2025-07-01: 1542.38 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -678,25 +684,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "5 € 1.441,80 € 1.503,02 € 1.542,38 € 1.581,74 € 1.616,72"
               },
+              "transformation": "Level 5 from 2026-03-01: 1581.74 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-03-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -708,25 +715,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "5 € 1.441,80 € 1.503,02 € 1.542,38 € 1.581,74 € 1.616,72"
               },
+              "transformation": "Level 5 from 2026-11-01: 1616.72 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-11-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           }
@@ -767,25 +775,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "5 BIS € 1.508,00 € 1.572,03 € 1.613,19 € 1.654,35 € 1.690,94"
               },
+              "transformation": "Level 5bis from 2024-12-01: 1572.03 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -797,25 +806,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "5 BIS € 1.508,00 € 1.572,03 € 1.613,19 € 1.654,35 € 1.690,94"
               },
+              "transformation": "Level 5bis from 2025-07-01: 1613.19 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -827,25 +837,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "5 BIS € 1.508,00 € 1.572,03 € 1.613,19 € 1.654,35 € 1.690,94"
               },
+              "transformation": "Level 5bis from 2026-03-01: 1654.35 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-03-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -857,25 +868,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "5 BIS € 1.508,00 € 1.572,03 € 1.613,19 € 1.654,35 € 1.690,94"
               },
+              "transformation": "Level 5bis from 2026-11-01: 1690.94 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-11-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           }
@@ -916,25 +928,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "4 € 1.648,56 € 1.718,56 € 1.763,56 € 1.808,56 € 1.848,56"
               },
+              "transformation": "Level 4 from 2024-12-01: 1718.56 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -946,25 +959,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "4 € 1.648,56 € 1.718,56 € 1.763,56 € 1.808,56 € 1.848,56"
               },
+              "transformation": "Level 4 from 2025-07-01: 1763.56 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -976,25 +990,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "4 € 1.648,56 € 1.718,56 € 1.763,56 € 1.808,56 € 1.848,56"
               },
+              "transformation": "Level 4 from 2026-03-01: 1808.56 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-03-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1006,25 +1021,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "4 € 1.648,56 € 1.718,56 € 1.763,56 € 1.808,56 € 1.848,56"
               },
+              "transformation": "Level 4 from 2026-11-01: 1848.56 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-11-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           }
@@ -1065,25 +1081,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "3 € 1.776,68 € 1.852,12 € 1.900,62 € 1.949,12 € 1.992,23"
               },
+              "transformation": "Level 3 from 2024-12-01: 1852.12 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1095,25 +1112,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "3 € 1.776,68 € 1.852,12 € 1.900,62 € 1.949,12 € 1.992,23"
               },
+              "transformation": "Level 3 from 2025-07-01: 1900.62 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1125,25 +1143,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "3 € 1.776,68 € 1.852,12 € 1.900,62 € 1.949,12 € 1.992,23"
               },
+              "transformation": "Level 3 from 2026-03-01: 1949.12 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-03-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1155,25 +1174,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "3 € 1.776,68 € 1.852,12 € 1.900,62 € 1.949,12 € 1.992,23"
               },
+              "transformation": "Level 3 from 2026-11-01: 1992.23 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-11-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           }
@@ -1214,25 +1234,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "2 € 1.894,34 € 1.974,78 € 2.026,49 € 2.078,20 € 2.124,16"
               },
+              "transformation": "Level 2 from 2024-12-01: 1974.78 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2024-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1244,25 +1265,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "2 € 1.894,34 € 1.974,78 € 2.026,49 € 2.078,20 € 2.124,16"
               },
+              "transformation": "Level 2 from 2025-07-01: 2026.49 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1274,25 +1296,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "2 € 1.894,34 € 1.974,78 € 2.026,49 € 2.078,20 € 2.124,16"
               },
+              "transformation": "Level 2 from 2026-03-01: 2078.20 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-03-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1304,25 +1327,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
                 "quote": "2 € 1.894,34 € 1.974,78 € 2.026,49 € 2.078,20 € 2.124,16"
               },
+              "transformation": "Level 2 from 2026-11-01: 2124.16 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-11-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           }
@@ -1358,23 +1382,31 @@
           {
             "valid_from": "2024-12-01",
             "valid_until": "2025-07-01",
-            "value": "2105.23",
+            "value": "2105.03",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato",
-                  "title": "comunicazione-artigianato",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                  "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
-                "section": "Tabella retributiva"
+                "page": "2",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
+                "quote": "1B € 2.019,29 € 2.105,03 € 2.160,15 € 2.215,27 € 2.264,27"
               },
+              "transformation": "Level 1B from 2024-12-01: 2105.03 (read on the signed page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2024-12-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1386,25 +1418,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
-                "quote": "1 B € 2.019,29 € 2.105,03 € 2.160,15 € 2.215,27 € 2.264,27"
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
+                "quote": "1B € 2.019,29 € 2.105,03 € 2.160,15 € 2.215,27 € 2.264,27"
               },
+              "transformation": "Level 1B from 2025-07-01: 2160.15 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2025-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1416,25 +1449,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
-                "quote": "1 B € 2.019,29 € 2.105,03 € 2.160,15 € 2.215,27 € 2.264,27"
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
+                "quote": "1B € 2.019,29 € 2.105,03 € 2.160,15 € 2.215,27 € 2.264,27"
               },
+              "transformation": "Level 1B from 2026-03-01: 2215.27 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-03-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
@@ -1446,25 +1480,26 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato-confartigianato-src-d1c98be9",
-                  "title": "comunicazione-artigianato-confartigianato: cnel-198585.pdf",
-                  "kind": "associazione",
-                  "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2Ff4a6ea18-aef2-440d-ae47-d1e9f3dac3a4%2F20536.pdf",
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
                   "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
                 "page": "2",
-                "section": "no text layer",
-                "quote": "1 B € 2.019,29 € 2.105,03 € 2.160,15 € 2.215,27 € 2.264,27"
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
+                "quote": "1B € 2.019,29 € 2.105,03 € 2.160,15 € 2.215,27 € 2.264,27"
               },
+              "transformation": "Level 1B from 2026-11-01: 2264.27 (read on the signed page image).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
                 "effective_from": "2026-11-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           }
@@ -1500,92 +1535,124 @@
           {
             "valid_from": "2024-12-01",
             "valid_until": "2025-07-01",
-            "value": "2363.59",
+            "value": "2415.24",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato",
-                  "title": "comunicazione-artigianato",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                  "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
-                "section": "Tabella retributiva"
+                "page": "2",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
+                "quote": "1A € 2.316,86 € 2.415,24 € 2.478,48 € 2.541,72 € 2.597,94"
               },
+              "transformation": "Level 1A from 2024-12-01: 2415.24 (read on the signed page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2024-12-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
           {
             "valid_from": "2025-07-01",
             "valid_until": "2026-03-01",
-            "value": "2426.83",
+            "value": "2478.48",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato",
-                  "title": "comunicazione-artigianato",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                  "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
-                "section": "Tabella retributiva"
+                "page": "2",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
+                "quote": "1A € 2.316,86 € 2.415,24 € 2.478,48 € 2.541,72 € 2.597,94"
               },
+              "transformation": "Level 1A from 2025-07-01: 2478.48 (read on the signed page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2025-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
           {
             "valid_from": "2026-03-01",
             "valid_until": "2026-11-01",
-            "value": "2490.07",
+            "value": "2541.72",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato",
-                  "title": "comunicazione-artigianato",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                  "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
-                "section": "Tabella retributiva"
+                "page": "2",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
+                "quote": "1A € 2.316,86 € 2.415,24 € 2.478,48 € 2.541,72 € 2.597,94"
               },
+              "transformation": "Level 1A from 2026-03-01: 2541.72 (read on the signed page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           },
           {
             "valid_from": "2026-11-01",
             "valid_until": null,
-            "value": "2546.29",
+            "value": "2597.94",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "comunicazione-artigianato",
-                  "title": "comunicazione-artigianato",
-                  "kind": "tabella_retributiva",
-                  "url": "https://www.redigo.info/ccnl/comunicazione-artigianato"
+                  "document_id": "doc-d1c98be93c3e",
+                  "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                  "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
                 },
-                "section": "Tabella retributiva"
+                "page": "2",
+                "section": "Tabelle retributive imprese artigiane, Nuovi minimi contrattuali",
+                "quote": "1A € 2.316,86 € 2.415,24 € 2.478,48 € 2.541,72 € 2.597,94"
               },
+              "transformation": "Level 1A from 2026-11-01: 2597.94 (read on the signed page image).",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-04T00:00:00Z",
+                "effective_from": "2026-11-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-04T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024"
               }
             }
           }
@@ -2496,7 +2563,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "ffcc93ca57af7bd56ba046fb248022d0e49c44f9e490a8bf80a7dd26d8e7fee4",
+    "source_hash": "41979a4517d08980d4c11768c7e1cc02e5100ffc8b83b7f8bd613935256374e1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3508,6 +3575,28 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-comunicazione-artigianato-minimi-2024",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Minimi of the imprese artigiane from December 2024 against the signed tables of the renewal of 18 November 2024, read on the page image.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+            "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+          }
+        ],
+        "findings": [
+          "32 minimi cited on the signed table (p. 2).",
+          "Corrected: 1A 2024-12-01: 2363.59 -> 2415.24; 1A 2025-07-01: 2426.83 -> 2478.48; 1A 2026-03-01: 2490.07 -> 2541.72; 1A 2026-11-01: 2546.29 -> 2597.94; 1B 2024-12-01: 2105.23 -> 2105.03"
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary"
         ]
       }
     ]
