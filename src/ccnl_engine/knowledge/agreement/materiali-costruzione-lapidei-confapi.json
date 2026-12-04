@@ -310,6 +310,31 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Fondapi contractual contribution, Fondapi rates, EDR and collective superminimo by level, seniority increments: quotes located in the cited file by sha256 and page, values read against the quotes.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          }
+        ],
+        "findings": [
+          "39 values checked against the CCNL text of 9 September 2025: all equal to the bundle.",
+          "The contractual Fondapi contribution runs from 1 January 2022 (art. 39 c. 1); the bundle periods start in 2026, inside the window."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.contractual_fund_contribution",
+          "parameters.employer_funds",
+          "levels.fixed_allowances",
+          "parameters.seniority_increments"
+        ]
       }
     ]
   },
@@ -426,21 +451,28 @@
         }
       },
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
             "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
             "kind": "associazione",
-            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
           },
-          "section": "Art. 26 - Aumenti periodici Lapidei"
+          "page": "97,98",
+          "section": "Art. 26, comma 1 (lavoratori assunti dal 1° gennaio 1980); Art. 26, comma 1 e tabella Lapidei (lavoratori assunti dal 1° gennaio 1980)",
+          "quote": "Tutti i lavoratori (apprendisti - operai - intermedi - impiegati) assunti a decorrere dal 1° gennaio 1980 usufruiranno di 5 scatti biennali di anzianità del valore del 5% da calcolarsi sui minimi tabellari conglobati, riparametrati e trasformati in cifra fissa al 1° gennaio 1980 come da tabella sottoindicata: [...] 8 liv. 6,76 [...] 7 liv. 7,57 [...] 6 liv. 8,31 [...] 5 liv. 8,99 [...] 4 liv. 9,60 [...] 3 liv. 10,14 [...] 2 liv. 11,83 [...] 1 liv. 12,76"
         },
+        "transformation": "Art. 26: five biennial increments for the workers hired from 1 January 1980, fixed amounts by level, from the first day of the month after the biennium.",
         "extraction": {
           "method": "ai",
-          "model": "claude-sonnet-4-6",
-          "extraction_timestamp": "2026-09-18T00:00:00",
-          "verification_status": "unverified",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
           "effective_from": "2019-04-01"
         }
       }
@@ -554,19 +586,30 @@
         }
       },
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "fondapi-nota-informativa-2026",
-            "title": "Fondapi Nota informativa, Parte I, scheda 'I destinatari e i contributi' (29 luglio 2026)",
-            "kind": "altro",
-            "url": "https://www.fondapi.it/documenti/i-destinatari-e-i-contributi"
+            "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
+            "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
           },
-          "section": "CCNL MATERIALI DA COSTRUZIONE (LAPIDEI) CONTRIBUZIONE ORDINARIA, Contributo mensile Lapidei",
-          "quote": "a partire dal 1/01/2022, a carico del datore di lavoro, è istituito un contributo mensile di euro 5,00 (riparametrati su base 100) da versare a Fondapi per ogni lavoratore [...] Sul contributo di cui sopra è dovuta esclusivamente la contribuzione INPS di solidarietà. Livello 1 parametro 210 10,50 €; 2 189 9,45 €; 3 154 7,70 €; 4 146 7,30 €; 5 136 6,80 €; 6 128 6,40 €; 7 118 5,90 €; 8 100 5,00 €"
+          "page": "123",
+          "section": "Art. 39, comma 1 e tabella «Fondapi Contributo mensile», Lapidei",
+          "quote": "Le Parti concordano di istituire a partire dall’1.1.2022, a carico del datore di lavoro un contributo mensile di euro 5 (riparametrati su base 100) da versare al Fondo Fondapi per ogni lavoratore in forza alla data dell’1.1.2022. [...] 1 210 10,50 € 2,1 [...] 2 189 9,45 € 1,89 [...] 3 154 7,70 € 1,54 [...] 4 146 7,30 € 1,46 [...] 5 136 6,80 € 1,36 [...] 6 128 6,40 € 1,28 [...] 7 118 5,90 € 1,18 [...] 8 100 5,00 € 1,00"
         },
-        "transformation": "5.00 x parametro / 100 for each level, the amounts of the table of the Scheda: 1: 5.00 x 210 / 100 = 10.50, 2: 5.00 x 189 / 100 = 9.45, 3: 5.00 x 154 / 100 = 7.70, 4: 5.00 x 146 / 100 = 7.30, 5: 5.00 x 136 / 100 = 6.80, 6: 5.00 x 128 / 100 = 6.40, 7: 5.00 x 118 / 100 = 5.90, 8: 5.00 x 100 / 100 = 5.00",
-        "note": "Read from the PDF the url serves (sha256 7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15). The Fondapi circolare operativa (https://fondapi.it/documenti/circolare-operativa-per-le-aziende-ccnl-materiali-da-costruzione, sha256 ac2edc6785ea1666af370263aff9499daf4bdeb8180d3196c97280dc4c4b8a88) quotes the accordo of 10 November 2020 and has the date of hire entered 'per tutti i lavoratori che verranno assunti successivamente al 01/01/2022': the contribution is owed for every worker, enrolled or not. The sources state no rule for a partial month, part time or the extra months: the engine owes it on the runs that pay the month, in full, and records a limitation. Assumed, not derived: its ruleset declares source_type 'estimated'."
+        "transformation": "Art. 39 c. 1: 5 EUR a month riparametrati on base 100 for every worker, from 1 January 2022; the table gives the Lapidei amount of each level (10.50 at level 1 to 5.00 at level 8).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
+          "effective_from": "2022-01-01"
+        }
       }
     },
     "employer_funds": [
@@ -593,19 +636,30 @@
         },
         "contribution_base": "tfr_base",
         "provenance": {
-          "status": "assumed",
+          "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "fondapi-nota-informativa-2026",
-              "title": "Fondapi Nota informativa, Parte I, scheda 'I destinatari e i contributi' (29 luglio 2026)",
-              "kind": "altro",
-              "url": "https://www.fondapi.it/documenti/i-destinatari-e-i-contributi"
+              "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
+              "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+              "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
             },
-            "section": "CCNL MATERIALI DA COSTRUZIONE (LAPIDEI) CONTRIBUZIONE ORDINARIA",
-            "quote": "a partire dal 1° gennaio 2019 la base di calcolo sarà la 'Retribuzione utile al calcolo del Tfr'. Minima stabilita dal CCNL: 1,40% calcolata su 'Retribuzione Tfr' [...] Contributo lavoratore 1,40% o superiore, Contributo azienda dal 01/01/2022 2,40%"
+            "page": "124,238,239",
+            "section": "Art. 39, comma 3, aliquote Lapidei; Allegato VI, EX ART.37 Lapidei, «Contribuzione a carico del lavoratore» (continua da p. 237); Allegato VI, EX ART.37 Lapidei, paragrafo «(2018)», comma unico",
+            "quote": "Le aliquote contributive a carico dell'azienda vengono incrementate per ciascun comparto come di seguito indicato: Lapidei: + 0,25% dall’1.6.2021 e +0,25% dall’1.1.2022 (tot. 2,40%) [...] - 1,40% a decorrere dall’1.1.2011. Il lavoratore iscritto al Fondo di Resta inteso che l'aliquota [...] Le Parti concordano che, fermo progetto di previdenza restando le contribuzioni integrativa del settore delle vigenti a carico di azienda e costruzioni o di filiera le parti si lavoratori, a partire incontreranno per valutare le dall’1.1.2019 la base di calcolo opportunità o erte da una sarà la retribuzione utile al eventuale armonizzazione degli calcolo del T.F.R.. strumenti previdenziali."
           },
-          "transformation": "Employer 2.40% and worker minimum 1.40% of the retribuzione utile al calcolo del TFR, the ordinary contributions of a worker enrolled in Fondapi, beside the contractual contribution.",
-          "note": "Read from the PDF the url serves (sha256 7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15), text layer. Assumed, not derived: its ruleset declares source_type 'estimated'."
+          "transformation": "Fondapi Lapidei: employer 2.40% from 1 January 2022 (art. 39 c. 3), worker minimum 1.40% (Allegato VI), base as the 2018 clause of Allegato VI.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
+            "effective_from": "2022-01-01"
+          }
         }
       }
     ]
@@ -812,21 +866,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna EDR"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Altri elem.; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "8 1.453,21 10,33 7,75 1.471,29 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "EDR 10.33 a month at level 8 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -845,21 +906,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna Supermin. coll livello 8"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Superminimi; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "8 1.453,21 10,33 7,75 1.471,29 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "SUPERMIN_COLL 7.75 a month at level 8 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -1086,21 +1154,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna EDR"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Altri elem.; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "7 1.624,70 10,33 1.635,03 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "EDR 10.33 a month at level 7 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -1327,21 +1402,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna EDR"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Altri elem.; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "6 1.720,73 10,33 1.731,06 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "EDR 10.33 a month at level 6 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -1568,21 +1650,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna EDR"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Altri elem.; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "5 1.797,35 10,33 1.807,68 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "EDR 10.33 a month at level 5 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -1809,21 +1898,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna EDR"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Altri elem.; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "4 1.862,76 10,33 1.873,09 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "EDR 10.33 a month at level 4 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -2050,21 +2146,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna EDR"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Altri elem.; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "3 1.956,11 10,33 1.966,44 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "EDR 10.33 a month at level 3 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -2291,21 +2394,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna EDR"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Altri elem.; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "2 2.285,29 10,33 2.295,62 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "EDR 10.33 a month at level 2 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -2532,21 +2642,28 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
                 "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
                 "kind": "associazione",
-                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf"
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
               },
-              "section": "Art. 25 - Minimi contrattuali Lapidei, colonna EDR"
+              "page": "103,219",
+              "section": "Allegato V, accordo 12 gennaio 2021, tabella Lapidei dall’1.4.2019, Altri elem.; Art. 28, comma 1, tredicesima mensilità",
+              "quote": "1 2.459,62 10,33 2.469,95 [...] L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione mensile percepita dal lavoratore; la corresponsione di tale mensilità avverrà alla Vigilia di Natale."
             },
+            "transformation": "EDR 10.33 a month at level 1 (Allegato V table, confirmed by the 2025 table of art. 25), paid on the 13 monthly pays of art. 28 c. 1.",
             "extraction": {
               "method": "ai",
-              "model": "claude-sonnet-4-6",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
               "effective_from": "2019-04-01"
             }
           }
@@ -2583,7 +2700,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "88fb496538dd73d1f1c5b7896b13d83ec22b5488d255c44df912fb959d2cefea"
+    "source_hash": "22f54534e5649311241ddc2a50d333e7dc693bde5c4998fd3e6c5968192d99e3"
   },
   "work_rules": {
     "insured_absence": {
