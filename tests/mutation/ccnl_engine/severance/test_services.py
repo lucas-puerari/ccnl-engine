@@ -47,9 +47,9 @@ def _january(regime: PublicEndOfService) -> PeriodResult:
 
 
 def test_tfr_base_leaves_the_specificita_out() -> None:
-    """3846.60 of a gross of 4574.75."""
+    """3846.60 of a gross of 4820.86 (specificità 728.15, esclusività 246.11)."""
     result = _january(PublicEndOfService.TFR_EMPLOYER)
-    assert result.period_gross == Decimal("4574.75")
+    assert result.period_gross == Decimal("4820.86")
     (tfr,) = [d for d in result.decisions if d.capability == "tfr"]
     assert tfr.inputs["base"] == Decimal("3846.60")
 
