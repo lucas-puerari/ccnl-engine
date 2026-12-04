@@ -638,7 +638,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "f4218ada0cf69a7e322ee6ebc02106f0fc410b4189745cd2306773625b97c806",
+    "source_hash": "aebea0da71742c292e1c920a858135fdd8608d8bc501608b6bc33c7183cfa2fe",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -761,6 +761,48 @@
             }
           },
           "fixed_per_hour": true
+        },
+        {
+          "code": "U_HOLIDAY_0",
+          "description": "Servizio ordinario in giorno festivo; indennità oraria lorda nazionale.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "2.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "w-aranagenzia-it-wp-content-uploads-2024-01-2024-01-23-area-sanita-2019-2021-pdf",
+                "title": "2024 01 23 AREA SANITA 2019 2021",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "112-113",
+              "section": "Art. 77 c. 2",
+              "quote": "2. Per il servizio prestato in giorno festivo compete un’indennità oraria pari a euro 2,55 lorde, incrementabile da ciascuna Azienda ed Ente in sede di contrattazione aziendale ai sensi dell’art. 9, comma 5, lett. f) (Contrattazione collettiva integrativa: soggetti e materie)."
+            },
+            "transformation": "Fixed 2,55 euro an hour of ordinary service on a holiday, on top of the monthly pay; the CCNL 2022-2024 leaves art. 77 unchanged. A company increase by second-level bargaining is not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-01-24",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-dirigenza-sanitaria-holiday"
+            }
+          }
         }
       ]
     },
@@ -1322,6 +1364,27 @@
         "checked": [
           "levels[0].fixed_allowances[SPECIFICITA_MEDICO_VETERINARIA]",
           "levels[0].fixed_allowances[ANTICIPAZIONE_2022_2023]"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-dirigenza-sanitaria-holiday",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holiday service allowance of art. 77 c. 2 of the CCNL Area Sanità 2019-2021, checked against the CCNL 2022-2024.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          }
+        ],
+        "findings": [
+          "The file had no holiday band; art. 77 c. 2 pays 2,55 euro an hour of service on a holiday."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ]
