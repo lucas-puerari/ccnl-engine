@@ -796,7 +796,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-cooperative-ancpl",
       "ruleset_version": "2026.1",
-      "source_hash": "851e084fc89980955dac527e49bf612ec1808d9af81bfa7cdf405e833f0f3fcd",
+      "source_hash": "90f652d0984c6508456971f1dd6251649c7a39b3aaa95c54627c3891f97a5cf8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-cooperative-ancpl.json.gz"
