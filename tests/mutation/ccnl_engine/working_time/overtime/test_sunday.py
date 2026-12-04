@@ -46,3 +46,24 @@ def test_sunday_band(slug: str, code: str, multiplier: str | None) -> None:
     assert rate.band.code == code
     if multiplier is not None:
         assert rate.multiplier == Decimal(multiplier)
+
+
+@pytest.mark.parametrize(
+    ("slug", "code", "multiplier"),
+    [
+        ("energia-petrolio-confindustria", "OT_NOTTURNO_DOMENICALE", "1.75"),
+        ("metalmeccanico-federmeccanica", "OT_NOTTURNO", None),
+    ],
+    ids=["energia", "metal_falls_back_on_night"],
+)
+def test_sunday_night_band(slug: str, code: str, multiplier: str | None) -> None:
+    """Energia art. 28: "Notturno domenicale 1,75"; elsewhere the night band."""
+    event = OvertimeEvent(
+        _SUNDAY, Decimal(4), Decimal("12.00"), None, OvertimeKind.NIGHT_SUNDAY
+    )
+    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(load_ccnl(slug), 2026))
+
+    assert rate.band is not None
+    assert rate.band.code == code
+    if multiplier is not None:
+        assert rate.multiplier == Decimal(multiplier)

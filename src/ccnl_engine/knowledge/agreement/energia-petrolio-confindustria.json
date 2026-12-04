@@ -115,19 +115,6 @@
       {
         "kind": "info",
         "text": "CREA CONSTANCY: CREA amounts assumed constant throughout 2025-2027 (no source indicates time variation). Values from kitech Jul 2026. CREA is a fixed contractual element (Compenso per Risultato Aziendale Aggiuntivo) set at contract-level; constancy is standard for this type of element."
-      },
-      {
-        "kind": "simplification",
-        "text": "SUNDAY NIGHT OVERTIME (Art. 28 c. 2, PDF p. 89): 'Notturno domenicale 1,75'. The engine has no work kind for night hours on a Sunday that is not a festività: it prices them at the night weekday coefficient (1.65).",
-        "capability": "overtime",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "sunday_night_overtime",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Add a Sunday night overtime kind priced at 75%."
-        }
       }
     ]
   },
@@ -6424,7 +6411,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "3c28ae7ad5b5f278bbc3ce2696e64c9a49ca77f16f16c92be90f96534c21a94f",
+    "source_hash": "2072d922e547dec407b105c1a0116fa20a42578058a0ec12d4a759e7db6802c9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6679,6 +6666,49 @@
               "quote": "Ciascuna ora di lavoro straordinario viene compensata con una quota oraria determinata dividendo la retribuzione globale mensile per 174,5, moltiplicata per i seguenti coefficienti: Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25 Notturno feriale 1,65 Diurno domenicale 1,55 Notturno domenicale 1,75 Diurno festivo 1,60 Notturno festivo 1,85"
             },
             "transformation": "Night holiday overtime: coefficient 1.85.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2025-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-energia-petrolio-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_DOMENICALE",
+          "description": "Straordinario notturno domenicale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-239758",
+                "title": "CCNL Energia e Petrolio, testo definitivo 2025-2027 (CNEL accordo 239758)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+                "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+              },
+              "page": "89",
+              "section": "Art. 28 c. 2",
+              "quote": "Ciascuna ora di lavoro straordinario viene compensata con una quota oraria determinata dividendo la retribuzione globale mensile per 174,5, moltiplicata per i seguenti coefficienti: Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25 Notturno feriale 1,65 Diurno domenicale 1,55 Notturno domenicale 1,75 Diurno festivo 1,60 Notturno festivo 1,85"
+            },
+            "transformation": "Sunday night overtime: coefficient 1.75.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7561,7 +7591,8 @@
         ],
         "findings": [
           "Was {'OT_DIURNO': 0.1, 'OT_DIURNO_EXTRA': 0.25, 'OT_NOTTURNO': 0.5, 'OT_FESTIVO': 0.5}; now weekday 10% (37h40'-39h) and 25% (from 39h), night 65%, holiday 60%, Sunday 55%, night holiday 85%.",
-          "Sunday night overtime (75%) declared as a limitation."
+          "Sunday night overtime (75%) declared as a limitation.",
+          "Sunday night overtime 75% on the night_sunday work kind (the limitation of #2046 removed)."
         ],
         "independence": "separate_model",
         "checked": [

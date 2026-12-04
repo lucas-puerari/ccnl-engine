@@ -63,6 +63,7 @@ _FALLBACK = {
     WorkKind.REST_DAY: WorkKind.HOLIDAY,
     WorkKind.SATURDAY: WorkKind.WEEKDAY,
     WorkKind.SUNDAY: WorkKind.WEEKDAY,
+    WorkKind.NIGHT_SUNDAY: WorkKind.NIGHT,
 }
 
 #: Hours already in the pay, which take the premium of their band only.
