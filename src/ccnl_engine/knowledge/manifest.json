@@ -2176,7 +2176,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "af071a4d028324de02634287d8ab9ae82bd56f7239c272953f0f5bccd7b3cab2",
+      "source_hash": "481850c782b381877383b1e0226f61012205b58f14cb5455447d3557f02598c8",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-confesercenti.json.gz"
@@ -4941,7 +4941,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d42c2b76dc4e9b387963441d0a0aded8fdd14ecb0e3f0a358ce3e2fd24c35680",
+      "source_hash": "7daa3fd5a15ca1e83d11fbcd44fc4f17caf9d3d8b3afc411c91571972b03b5d8",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/turismo-confesercenti.json.gz",

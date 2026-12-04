@@ -35,10 +35,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Core payroll path** | ⚠️ |
+| **Limits of this contract** | seniority |
 
-0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 55 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 58 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-22 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-04 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause of the CNEL deposited text, read from the OCR of the page of the file with the cited sha256. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:holiday], bands[3:sunday].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale con qualifica notturna); travel: kind share applied by hand; none.shift_work: skipped.<br>Art. 223 cc. 1-2 (p. 162, OCR checked on the page): ordinary night 25%, 12% for the staff with a night qualification (role qualifica_notturna); art. 222: one or two daily shifts with no shift premium (none_in_ccnl); the trasferta of the proposal (15% of 1/26, 10% under 24 hours past 6, 10% for habitual travel). |
+| 2026-12-04 | claude-opus-5-5 (ai) | Overtime and seniority cadence by comparto (CNEL 246905, a scan): arts. 226 and 298 read on the page images; the other comparti from the OCR of a pi job. | corrected | Overtime was {'OT_DIURNO': 0.15, 'OT_DIURNO_EXTRA': 0.2, 'OT_FESTIVO': 0.3, 'OT_NOTTURNO': 0.5}: none of these rates had a source. Now 30% daytime, 60% night, festivo at the daytime rate; the 41-48 hour band removed.<br>Seniority cadence by comparto and agenzie overtime declared as a limitation. |
 
 ## Salary table
 
@@ -116,6 +117,13 @@ percentage: 0.95
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
+
+!!! warning "turismo-confesercenti/seniority_cadence_by_comparto · seniority · impact yes · open"
+    SENIORITY BY COMPARTO (Art. 164, PDF p. 120; art. 320, PDF p. 213): alberghi, campeggi and porti pay six triennial increments; the pubblici esercizi and the stabilimenti balneari pay quadriennial ones ('Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese'). The engine counts every increment every 36 months. The agenzie di viaggio pay night overtime at 50% and festivo overtime at 40% (art. 394), not modelled as a sub-sector.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Model the seniority cadence by sub-sector (48 months for pubblici_esercizi and balneari) and the agenzie di viaggio overtime rates.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
