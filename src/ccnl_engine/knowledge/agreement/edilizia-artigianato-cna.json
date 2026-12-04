@@ -2660,7 +2660,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "faa7d979d8545fd83fbf6c8439777f175a4fa2a8b7e09c7e264e296128422213",
+    "source_hash": "f1be752c4756453b1608938255fec9620bc20ccef85939f3f1755f9045861b43",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3325,12 +3325,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-edilizia-artigianato-cna-time-supplements"
+          "review_id": "2026-12-04-ai-edilizia-artigianato-cna-time-supplements"
         }
       }
     },
@@ -3872,6 +3872,29 @@
       {
         "id": "2026-11-28-ai-edilizia-artigianato-cna-time-supplements",
         "date": "2026-11-28",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
+            "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:night]: more night bands the engine cannot tell apart; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night]: more night bands the engine cannot tell apart; bands[6:night_holiday]: the bundle already has a night_holiday band; bands[7:sunday]: the bundle already has a sunday band; bands[8:rest_day]: the bundle already has a rest_day band; bands[9:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[10:holiday]: the bundle already has a holiday band; bands[11:night]: the bundle already has a night band; bands[12:night_shift]: the bundle already has a night_shift band; bands[13:night_holiday]: the bundle already has a night_holiday band; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-edilizia-artigianato-cna-time-supplements",
+        "date": "2026-12-04",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",

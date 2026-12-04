@@ -283,6 +283,29 @@
         ]
       },
       {
+        "id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.",
+          "Left out: travel: kind expenses_only applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
         "id": "2026-12-04-ai-sistemazioni-impiegati-parameters",
         "date": "2026-12-04",
         "reviewer": "claude-opus-5-5",
@@ -1479,12 +1502,12 @@
     "source": "https://www.lavoro-economia.it/?c=9",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "f1bf8009f107d9c859dded1dce4bf776284d6d2bdc4424cfceac30fdefe233b9",
+    "source_hash": "c718c4e7b9386ef0ed35fda5bf7f79cc16576e16128f827dd1c63e811d5d9b46",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1595,7 +1618,166 @@
           }
         }
       ],
-      "supplement_bands": []
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario, dalle 22 alle 6; maggiorazione sugli elementi dell'art. 39, comma 3.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-flai-it-wp-content-uploads-2023-05-ccnl-idraulico-forestale-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+              },
+              "page": "71",
+              "section": "Art. 37, commi 1 e 4",
+              "quote": "Le percentuali di maggiorazione da applicare sugli elementi della re-\ntribuzione indicati al 3° comma dell’art. 39, sono le seguenti:\na) lavoro straordinario                30%\nb) lavoro notturno                     50%"
+            },
+            "transformation": "Lavoro notturno ordinario, dalle 22 alle 6; maggiorazione sugli elementi dell'art. 39, comma 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Lavoro festivo diurno; per le festività nazionali e infrasettimanali la prestazione è retribuita oltre alla giornata festiva.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-flai-it-wp-content-uploads-2023-05-ccnl-idraulico-forestale-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+              },
+              "page": "71",
+              "section": "Art. 37, comma 4; Art. 11 (retribuzione aggiuntiva)",
+              "quote": "Le percentuali di maggiorazione da applicare sugli elementi della re-\ntribuzione indicati al 3° comma dell’art. 39, sono le seguenti:\na) lavoro straordinario                30%\nb) lavoro notturno                     50%\nc) lavoro festivo                      50%"
+            },
+            "transformation": "Lavoro festivo diurno; per le festività nazionali e infrasettimanali la prestazione è retribuita oltre alla giornata festiva.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_SUNDAY_2",
+          "description": "Lavoro domenicale festivo, con riposo compensativo in altro giorno della settimana (artt. 10-11).",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-flai-it-wp-content-uploads-2023-05-ccnl-idraulico-forestale-2023-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+              },
+              "page": "71",
+              "section": "Art. 37, commi 1 e 4; artt. 10-11",
+              "quote": "c) lavoro festivo                      50%"
+            },
+            "transformation": "Lavoro domenicale festivo, con riposo compensativo in altro giorno della settimana (artt. 10-11).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-flai-it-wp-content-uploads-2023-05-ccnl-idraulico-forestale-2023-pdf",
+            "title": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          },
+          "page": "72",
+          "section": "Art. 39, commi 3-5",
+          "quote": "26 e quella oraria per 169."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -1751,16 +1933,45 @@
             "section": "Art. 16, commi 1-2",
             "quote": "Le spese per viaggio, vitto ed alloggio, ed altre comunque sostenute dal lavoratore per ragioni inerenti al servizio debbono essere rimborsate, previa documentazione, entro un mese. I contratti integrativi potranno stabilire diverse modalità di rimborso delle spese anche non documentabili sostenute per la trasferta."
           },
-          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost",
+          "transformation": "The CCNL pays no travel allowance: the trasferta is refunded at documented cost.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-16T00:00:00Z",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2021-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
+          }
+        }
+      },
+      "shift_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-flai-it-wp-content-uploads-2023-05-ccnl-idraulico-forestale-2023-pdf",
+              "title": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+              "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+            },
+            "page": "71",
+            "section": "Art. 37, comma 4",
+            "quote": "Le percentuali di maggiorazione da applicare sugli elementi della re-\ntribuzione indicati al 3° comma dell’art. 39, sono le seguenti:\na) lavoro straordinario                30%\nb) lavoro notturno                     50%\nc) lavoro festivo                      50%\nd) lavoro straordinario festivo        60%\ne) lavoro festivo notturno             65%\nf) lavoro supplementare                10%"
+          },
+          "transformation": "shift_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-16T00:00:00Z",
+            "verified_at": "2026-12-04T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-16-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
+            "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
           }
         }
       }

@@ -1926,7 +1926,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "442da19efc531a30fac4b1fc305fa9db002559dc1af4d7bd0b7a88265ca31410",
+    "source_hash": "88157935d3fe51ff9f73286ec2cd42f14f0eff14e4179cafe8744de191a7295a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2041,6 +2041,432 @@
               "effective_from": "2024-07-19"
             }
           }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+            "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          },
+          "page": "110",
+          "section": "Art. 60, operai agricoli e florovivaisti (divisore); art. 58 p. 108 (base delle maggiorazioni); art. 22 p. 58 (orario)",
+          "quote": "Agli effetti del computo dei vari istituti economici contrattuali la paga\ngiornaliera si ottiene dividendo quella mensile per 26. Quella oraria si\nottiene dividendo la paga mensile per 169."
+        },
+        "transformation": "The supplements are measured on minimo_tabellare over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-04T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro ordinario dalle 22 alle 6; anche quadri secondo la disciplina impiegatizia.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "94",
+              "section": "Art. 46, comma 1, lettera b; comma 4, lettera b (50%)",
+              "quote": "b)   lavoro notturno                     50%"
+            },
+            "transformation": "Lavoro ordinario dalle 22 alle 6; anche quadri secondo la disciplina impiegatizia.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_1",
+          "description": "Festivo e domenicale per impiegati; festività lavorata retribuita ulteriormente.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "94",
+              "section": "Art. 46, comma 4, lettera c; art. 28",
+              "quote": "c)   lavoro festivo                      50%"
+            },
+            "transformation": "Festivo e domenicale per impiegati; festività lavorata retribuita ulteriormente.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_2",
+          "description": "Lavoro festivo notturno impiegati.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "94",
+              "section": "Art. 46, comma 4, lettera e",
+              "quote": "e)   lavoro festivo notturno             65%"
+            },
+            "transformation": "Lavoro festivo notturno impiegati.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          },
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "U_NIGHT_3",
+          "description": "Operai agricoli e florovivaisti, notturno ordinario dalle 22 alle 6, salvo turni e mansioni particolari.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "107",
+              "section": "Art. 58, comma 3, lettera c",
+              "quote": "c)   lavoro notturno                   50%"
+            },
+            "transformation": "Operai agricoli e florovivaisti, notturno ordinario dalle 22 alle 6, salvo turni e mansioni particolari.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_HOLIDAY_4",
+          "description": "Operai agricoli e florovivaisti, domeniche e festività; per operai agricoli fino al 1° agosto 2024 era 35%; salvo lavoro in turni periodici.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-08-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "107",
+              "section": "Art. 58, comma 3 lettera b; decorrenza: p. 108",
+              "quote": "b)   lavoro festivo                    40%"
+            },
+            "transformation": "Operai agricoli e florovivaisti, domeniche e festività; per operai agricoli fino al 1° agosto 2024 era 35%; salvo lavoro in turni periodici.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-08-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_5",
+          "description": "Operai agricoli e florovivaisti, lavoro festivo notturno, salvo turni periodici.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "107",
+              "section": "Art. 58, comma 3, lettera e",
+              "quote": "e)   lavoro festivo notturno           65%"
+            },
+            "transformation": "Operai agricoli e florovivaisti, lavoro festivo notturno, salvo turni periodici.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          },
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_DAY_SHIFT_8",
+          "description": "Solo operai agricoli con turni 2x6, 2x7, 3x6 o 3x7 per almeno sei mesi consecutivi nell'anno civile; €1 per turno prestato, anche notturno, aggiuntivo alle maggiorazioni di turno; pagamento in gennaio.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "108",
+              "section": "Art. 58, commi 9–10",
+              "quote": "impiegati in turni secondo lo schema di due turni giornalieri per 6 giorni settimanali 2x6 e/o 2x7 e/o 3x6 e/o 3x7 per almeno 6 mesi consecutivi nell’anno civile (1gennaio/31 dicembre) è riconosciuta una indennità di turno di 1 euro per ogni turno prestato nello stesso anno civile."
+            },
+            "transformation": "Solo operai agricoli con turni 2x6, 2x7, 3x6 o 3x7 per almeno sei mesi consecutivi nell'anno civile; €1 per turno prestato, anche notturno, aggiuntivo alle maggiorazioni di turno; pagamento in gennaio.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          },
+          "per_shift": true,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "U_NIGHT_SHIFT_AGRICOLI",
+          "description": "Solo operai agricoli: lavoro notturno e/o festivo in regolari turni periodici e mansioni specifiche; sostituisce le maggiorazioni normali, non si cumula. Vale anche per festivo in turno.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "108",
+              "section": "Art. 58, comma 6",
+              "quote": "Per gli operai agricoli, quando il lavoro notturno e/o festivo che cada in regolari turni periodici e riguardante mansioni specifiche rientranti nelle normali attribuzioni del lavoratore, si farà luogo soltanto ad una mag- giorazione del 10%."
+            },
+            "transformation": "Solo operai agricoli: lavoro notturno e/o festivo in regolari turni periodici e mansioni specifiche; sostituisce le maggiorazioni normali, non si cumula. Vale anche per festivo in turno.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_FLOROVIVAISTI",
+          "description": "Solo operai florovivaisti: notturno in turni periodici o mansioni specifiche da eseguire di notte.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "108",
+              "section": "Art. 58, comma 7",
+              "quote": "Per gli operai florovivaisti, quando il lavoro notturno cada in regolari\nturni periodici o riguardanti mansioni specifiche rientranti nelle normali\nattribuzioni del lavoratore, mansioni che, per la loro natura e per esi-\ngenze tecniche debbono eseguirsi anche di notte, si farà luogo ad una\nmaggiorazione del 15%."
+            },
+            "transformation": "Solo operai florovivaisti: notturno in turni periodici o mansioni specifiche da eseguire di notte. Role florovivaista.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2024-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+            }
+          },
+          "role": "florovivaista"
         }
       ]
     },
@@ -2203,16 +2629,16 @@
             "section": "Art. 15 - Rimborso spese",
             "quote": "L’eventuale tempo eccedente il normale orario contrattuale potrà essere remunerato o attraverso il riconoscimento delle maggiorazioni per straordinario o attraverso un’indennità di trasferta da stabilire nella contrattazione di 2° livello."
           },
-          "transformation": "The CCNL leaves the daily travel allowance to company or territorial bargaining: its amount is the employer's fact (TravelAllowanceEvent.daily_amount).",
+          "transformation": "The CCNL leaves the trasferta allowance to the second-level agreements: the caller states it.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-16T00:00:00Z",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-16T00:00:00Z",
+            "verified_at": "2026-12-04T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-16-ai-cooperative-consorzi-agricoli-time-supplements"
+            "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
           }
         }
       }
@@ -2409,6 +2835,29 @@
         ],
         "independence": "separate_model",
         "checked": [
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements",
+        "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:night_holiday], bands[3:night], bands[4:holiday], bands[5:night_holiday], bands[8:day_shift].",
+          "Left out: bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind delegated applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
       }
