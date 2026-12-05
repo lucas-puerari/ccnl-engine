@@ -92,7 +92,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
     ("ccnl", "reason"),
     [
         (
-            "radiotelevisive-radiofonico",
+            "tessile-pmi-uniontessile",
             "the CCNL sets no daily quota whose payable days split the month",
         ),
         (
