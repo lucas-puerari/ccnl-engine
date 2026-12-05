@@ -541,7 +541,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-agrari-assocap",
       "ruleset_version": "2026.2",
-      "source_hash": "4147c9ade4c2bf8466ecf9fb28dc9499321084a986d2886d9f53f701b329fe09",
+      "source_hash": "524b9f5b55bbe7b2e9cb23a27e34b5589c9ec60b78ac6187c0c2e70dbc080558",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-agrari-assocap.json.gz"
@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "b44e33a8efa14327d6a7067c7f4a73e30c299ebe8102383fc848739212e3d2eb",
+      "source_hash": "e456484a71a678977b54246999988c024bdb97fa08a77a35db02bc34cfca74c6",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "6d476aee551a8ccf7da591d5353200426b3d0f5b3adc661b93b198fb4ff5afce",
+      "source_hash": "559c8a3a773118d139ef96b5ba938a70b4237b14ae1a3c69356e6192155085f0",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
@@ -1649,7 +1649,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "92c8f340df7497589b3c4f092db86f029e97ab9fecd60305bdac3e8a4c8e1970",
+      "source_hash": "f2cdb6476f51952ba825f17ef61914cc4b1cef4ca2c8ecf5ea54f2c6673ffc0c",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "b7c25d842243dc325fac24bfae3eaa30096afc330d07f81c21b5e2e54706db79",
+      "source_hash": "c85dee5ede9f2be59f510f13019d81b5d6d74534e068669c8db4f5e1113899a1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"
@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "c718c4e7b9386ef0ed35fda5bf7f79cc16576e16128f827dd1c63e811d5d9b46",
+      "source_hash": "b65cb1e64a77e2daf84678b46bdde1e3640bae10f2c3351a7d31b0ce5e9af331",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -2006,7 +2006,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-operai",
       "ruleset_version": "2026.1",
-      "source_hash": "d27b62cdc9c99e4238c4e72f79e77324fd75d78484f6e6cf9c48f343debe148c",
+      "source_hash": "f7961cb48372175c7febe720fc84e557b76c6d8416afbf2596da474dc3de58c2",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-operai.json.gz"
@@ -4581,7 +4581,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "cbc3bece3be27d944e311112ebc297461ff3d50c3f01807e3207e3b1bdcab455",
+      "source_hash": "0e5f89f570378247033159ce6c4ce916775dca220d98b025ed2ecdb0e9d02e8f",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/rsa-aiop.json.gz",

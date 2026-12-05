@@ -230,6 +230,8 @@ _COMPLETE_CCNLS = [
     "ceramica-sanitaria-stoviglieria-confindustria",
     "commercio-confcommercio",
     "concia-unic",
+    "consorzi-agrari-assocap",
+    "consorzi-di-bonifica-snebi",
     "contoterzismo-caiagromec",
     "dirigenza-funzioni-centrali-aran",
     "dirigenza-funzioni-locali-aran",
@@ -250,6 +252,7 @@ _COMPLETE_CCNLS = [
     "gas-acqua-utilitalia",
     "gomma-plastica-federazione-gomma-plastica",
     "grafica-editoria-aieg",
+    "impianti-sportivi-sport",
     "industria-turistica-federturismo",
     "informatica-pmi-unimatica",
     "istituzioni-servizi-socio-assistenziali-anaste",
@@ -266,14 +269,17 @@ _COMPLETE_CCNLS = [
     "occhiali-occhialeria-industria",
     "ooss-unsic-confsal",
     "orafi-argentieri-industria-federorafi",
+    "organizzazioni-allevatori-aia",
     "ortofrutticoli-agrumari",
     "panificazione-assipan",
     "recapito-corrispondenza-fise",
+    "rsa-aiop",
     "sanita-aran",
     "scuole-materne-fism",
     "scuole-private-agidae",
     "scuole-private-laiche-aninsei",
     "servizi-postali-appalto-fise",
+    "sistemazioni-idraulico-forestali-impiegati",
     "studi-professionali-confprofessioni",
     "telecomunicazioni-asstel",
     "terziario-confesercenti",
@@ -304,8 +310,8 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 72/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 16." in page
+    assert f"**Complete: 78/{len(built.rows)} CCNLs**" in page
+    assert "complete except declared residuals: 11." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
@@ -322,7 +328,7 @@ def test_check_and_strict_modes(
     assert page.is_file()
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
-    assert "Complete: 72/136 CCNLs." in capsys.readouterr().out
+    assert "Complete: 78/136 CCNLs." in capsys.readouterr().out
 
 
 def test_a_census_error_fails_every_mode(
