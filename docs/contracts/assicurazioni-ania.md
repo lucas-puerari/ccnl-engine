@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, sickness |
+| **Limits of this contract** | inps_employer, sickness |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 25 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 58 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:holiday], bands[1:sunday], bands[2:rest_day], none.night_work.<br>Left out: travel: kind delegated applied by hand; none.shift_work: skipped. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
+| 2026-12-05 | claude-opus-5-5 (ai) | The indennità economica of the funzionari against the signed tables of 13.5.2026. | corrected | The indennità of the funzionari was an outside-input limitation; 33 allowances now carry it. |
 
 ## Salary table
 
@@ -114,13 +115,6 @@ under-level: `1`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "assicurazioni-ania/funzionari_economic_allowance · base_salary · impact yes · open"
-    Indennità economica funzionari (Allegato 2/D) — L7 only, six sub-grade variants (Ex 3°/2°/1° Grado, Funz. Senior, Funz. Business, Ass. ex F2) with distinct amounts. Monthly amounts not found in publicly accessible sources (Allegato 2/D not published). Not modelled.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model Allegato 2/D: the indennità economica of the six L7 funzionari sub-grades as role-keyed fixed_allowances on L7 (like IND_PROFILO_J), once the amounts are sourced.
 
 !!! note "assicurazioni-ania/inps_credit_rate_unverified · inps_employer · impact unknown · resolved"
     INPS employer_rate 26.76% flat from kitech.it (Credito e Assicurazioni 2026); reuses 2026-credito.json. Verify against the annual INPS circular.
@@ -326,6 +320,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     CLASS TABLES (art. 113; Allegati 2/A and 2/B of the renewal 2026, signed annex pp. 3, 5, 7, 9): the salary of the personale amministrativo is the cell of its level and seniority class, in Allegato 2/A for the staff in service on 18 December 1999 and 2/B for the later hires (Level.class_tables, by the hire date and the months of service); the increments of parameters.seniority_increments are then not paid. Classes of 2/A: two years each up to cl 6, three after, cl 13 'oltre'; of 2/B: four years, then three, cl 12 'oltre'. The art. 113 rule that counts the service from the first of the month of hire (hired by the 15th) or of the next month is read off SeniorityFact.months.
     
     SICKNESS (Artt. 44 and 46, ipotesi di intesa 13 maggio 2026, PDF pp. 7-8 (scanned), https://www.fisac-cgil.it/wp-content/uploads/CCNL-ANIA_compressed.pdf, sha256 b93a0549d28901da9a9c4d5d50b5a76e659cdead9e8d89313fa240b194f202ae): comporto of 12 months up to 10 years of seniority and 18 above, 'Per l'intera durata dei periodi suindicati sarà corrisposto un importo pari all'intera retribuzione'; the absences 'si sommano a meno che, tra una assenza ed un'altra, non intercorra un intervallo di almeno quattro mesi', over the 40 months before each day. Modelled as sickness_rules.cumulation: a chain reset after 120 days of work with the comporto over the chain, 360/540 days in full, 450/720 for a serious illness, hospital stays over 15 days left out up to 120.
+    
+    Indennità economica funzionari (Allegati 2/C and 2/D, tables signed with the accordo of 13.5.2026, from 1.1.2026, 1.1.2027 and 1.1.2028): IND_FUNZ_* allowances on L7 by role (funzionario_senior, funzionario_business, funzionario_ex_f2 for the assegno ad personam), by class of years as funzionario (Employment.level_started_on) and by Allegato (role assunto_ante_18_12_1999 for 2/C).
     
     Salary tables: FirstCISL Gruppo Unipol, Allegato 2/B — Tabella omnicomprensiva post-1999, decorrenza 01/01/2026, 01/01/2027, 01/01/2028.
     

@@ -300,7 +300,7 @@ class TestLoadAssicurazioniAnia:
         assert val == Decimal(160)
 
     def test_assicurazioni_ania_fixed_allowances(self) -> None:
-        """L4: IND_PROFILO_J (profilo_j); L6: IND_QUADRO_6 (quadro_6); others empty."""
+        """L4 profilo_j, L6 quadro_6, L7 the funzionari tables; others empty."""
         ccnl = load_ccnl("assicurazioni-ania")
         for lv in ccnl.levels:
             if lv.code == "L4":
@@ -311,6 +311,13 @@ class TestLoadAssicurazioniAnia:
                 assert len(lv.fixed_allowances) == 1
                 assert lv.fixed_allowances[0].code == "IND_QUADRO_6"
                 assert lv.fixed_allowances[0].role == "quadro_6"
+            elif lv.code == "L7":
+                assert len(lv.fixed_allowances) == 33
+                assert {a.role for a in lv.fixed_allowances} == {
+                    "funzionario_senior",
+                    "funzionario_business",
+                    "funzionario_ex_f2",
+                }
             else:
                 assert lv.fixed_allowances == (), lv.code
 
