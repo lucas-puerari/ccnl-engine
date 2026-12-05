@@ -1981,7 +1981,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "20725dcbd1c9521d837775f6de009cfad30a42001f63fa12107e66ac92ce1d81",
+    "source_hash": "8184d4d8c839e2aee5315345ef67aab69f91d8537055cdeef503645074bbd214",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1996,10 +1996,99 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "27.65",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "definitivo-ccnl-area-sanita-firmato-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30, comma 3, CCNL 19.12.2019",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2020-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "28.72",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2024-01-23-area-sanita-2019-2021-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31, comma 3, CCNL 23.1.2024",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
                 "valid_from": "2026-03-01",
+                "valid_until": null,
                 "value": "30.72",
-                "provenance": null,
-                "valid_until": null
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8, comma 3, CCNL 27.2.2026",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
               }
             ]
           },
@@ -2007,35 +2096,266 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-area-sanita-2022-2024",
-                "title": "CCNL Area Sanità 2022-2024",
+                "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
                 "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf"
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
               },
-              "section": "Art. 8 CCNL 27.02.2026 — Lavoro straordinario"
+              "page": "13",
+              "section": "Art. 8, comma 3, CCNL 27.2.2026",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2026-03-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+            },
+            "transformation": "An hour of overtime is paid the tariffa oraria of its kind, rideterminata from the month after the signing of each CCNL: 1.1.2020, 1.2.2024, 1.3.2026. The CCNL 2002-2005 rates before 1.1.2020 are not sourced."
           }
         },
         {
-          "code": "OT_NOTTURNO_FESTIVO",
+          "code": "OT_NOTTURNO_O_FESTIVO",
           "description": "Straordinario notturno o festivo",
           "kind": "indennita_per_hour",
           "rate": {
             "periods": [
               {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "31.12",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "definitivo-ccnl-area-sanita-firmato-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30, comma 3, CCNL 19.12.2019",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2020-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "32.33",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2024-01-23-area-sanita-2019-2021-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31, comma 3, CCNL 23.1.2024",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
                 "valid_from": "2026-03-01",
+                "valid_until": null,
                 "value": "34.73",
-                "provenance": null,
-                "valid_until": null
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8, comma 3, CCNL 27.2.2026",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night",
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "13",
+              "section": "Art. 8, comma 3, CCNL 27.2.2026",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+            },
+            "transformation": "An hour of overtime is paid the tariffa oraria of its kind, rideterminata from the month after the signing of each CCNL: 1.1.2020, 1.2.2024, 1.3.2026. The CCNL 2002-2005 rates before 1.1.2020 are not sourced."
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno-festivo",
+          "kind": "indennita_per_hour",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "35.75",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "definitivo-ccnl-area-sanita-firmato-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30, comma 3, CCNL 19.12.2019",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2020-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "37.14",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2024-01-23-area-sanita-2019-2021-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31, comma 3, CCNL 23.1.2024",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-03-01",
+                "valid_until": null,
+                "value": "40.07",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8, comma 3, CCNL 27.2.2026",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
               }
             ]
           },
@@ -2043,22 +2363,30 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-area-sanita-2022-2024",
-                "title": "CCNL Area Sanità 2022-2024",
+                "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
                 "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf"
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
               },
-              "section": "Art. 8 CCNL 27.02.2026 — Lavoro straordinario"
+              "page": "13",
+              "section": "Art. 8, comma 3, CCNL 27.2.2026",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2026-03-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+            },
+            "transformation": "An hour of overtime is paid the tariffa oraria of its kind, rideterminata from the month after the signing of each CCNL: 1.1.2020, 1.2.2024, 1.3.2026. The CCNL 2002-2005 rates before 1.1.2020 are not sourced."
           }
         }
       ],
@@ -2753,6 +3081,37 @@
         "independence": "separate_model",
         "checked": [
           "levels.fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-dirigenza-sanitaria-overtime",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The tariffa oraria of overtime of the dirigenza (art. 30 CCNL 19.12.2019, art. 31 CCNL 23.1.2024, art. 8 CCNL 27.2.2026) against the signed texts.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+            "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+            "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+          }
+        ],
+        "findings": [
+          "The rate of 34,73 for 'straordinario notturno o festivo' was applied to night holiday overtime only; it now prices night or holiday overtime.",
+          "The rate of 40,07 for 'straordinario notturno-festivo' was missing.",
+          "The rates started on 1.3.2026: the rates of 1.1.2020 and 1.2.2024 are added, and the days before 1.1.2020 are a declared gap."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]

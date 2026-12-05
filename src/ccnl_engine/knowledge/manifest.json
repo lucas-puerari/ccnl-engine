@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "20725dcbd1c9521d837775f6de009cfad30a42001f63fa12107e66ac92ce1d81",
+      "source_hash": "8184d4d8c839e2aee5315345ef67aab69f91d8537055cdeef503645074bbd214",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"
