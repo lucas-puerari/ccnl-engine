@@ -70,9 +70,9 @@ class TestLoadRadiotelevisiveTelevisivoG091:
         assert fa.monthly.value_at(date(2026, 1, 1)) == Decimal("525.80")
 
     def test_radiotelevisive_televisivo_tax_sector(self) -> None:
-        """FPLS staff of a broadcaster outside the CIGO: the terziario totals."""
+        """FPLS staff of a broadcaster outside the CIGO: the spettacolo sector."""
         ccnl = load_ccnl("radiotelevisive-televisivo")
-        assert ccnl.meta.tax_sector == TaxSector.TERZIARIO
+        assert ccnl.meta.tax_sector == TaxSector.SPETTACOLO
 
     def test_radiotelevisive_televisivo_seniority_cadence(self) -> None:
         """Seniority: biennial cadence (24 months), 5 increments (Art. 46)."""
@@ -139,9 +139,9 @@ class TestLoadRadiotelevisiveRadiofonicoG091:
         assert fa.monthly.value_at(date(2026, 1, 1)) == Decimal("513.11")
 
     def test_radiotelevisive_radiofonico_tax_sector(self) -> None:
-        """FPLS staff of a broadcaster outside the CIGO: the terziario totals."""
+        """FPLS staff of a broadcaster outside the CIGO: the spettacolo sector."""
         ccnl = load_ccnl("radiotelevisive-radiofonico")
-        assert ccnl.meta.tax_sector == TaxSector.TERZIARIO
+        assert ccnl.meta.tax_sector == TaxSector.SPETTACOLO
 
     def test_radiotelevisive_radiofonico_seniority_cadence(self) -> None:
         """Seniority: biennial cadence (24 months), 5 increments (Art. 46)."""

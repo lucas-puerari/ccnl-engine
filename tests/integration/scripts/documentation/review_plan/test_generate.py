@@ -48,7 +48,7 @@ def test_the_bundled_plan_has_every_ccnl_and_every_anchor() -> None:
     page = build_page(items)
 
     assert len(items) == 136
-    assert len({a.sector for a in items}) == 8
+    assert len({a.sector for a in items}) == 9
     assert {a.slug for a in items} >= FIRST_ROUND
     assert page.count("(anchor)") == len(FIRST_ROUND)
 
