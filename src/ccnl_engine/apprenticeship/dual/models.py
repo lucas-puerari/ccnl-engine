@@ -82,6 +82,8 @@ class DualTrack(BaseModel):
             year's rate during a failed-qualification extension, if any.
         entry_floor: Source of the rule that keeps the work rate at least
             :attr:`Apprentice.prior_rate`, if any.
+        school_objectives_hold: Source of the rule paying the previous
+            year's rate when :attr:`Apprentice.advancement_held`, if any.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -100,6 +102,7 @@ class DualTrack(BaseModel):
     provenance: RuleProvenance
     failed_title_extension: RuleProvenance | None = None
     entry_floor: RuleProvenance | None = None
+    school_objectives_hold: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _distinct_periods(self) -> Self:
