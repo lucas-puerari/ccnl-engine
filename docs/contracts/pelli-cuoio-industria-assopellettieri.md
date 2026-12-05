@@ -31,10 +31,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, leave |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -66,6 +66,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:sunday], bands[3:rest_day], bands[5:night_holiday_compensatory_rest], none.shift_work.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[4:night_holiday]: the bundle already has a night_holiday band; travel: kind delegated applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta basis from a pi proposal with its quote checked on the signed text. | corrected | The file had no travel allowance and no basis for its absence. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The leave of the operai (art. 78) and of the impiegati and quadri (art. 94) against the signed text. | corrected | Every worker took the fifth week after 96 months; only the impiegati and quadri do. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The level 1 minimo the signed table leaves blank from 1/12/2024, settled by the maintainer decision of 2026-12-05. | corrected | The level 1 takes the increases of the other levels. |
 
 ## Salary table
 
@@ -119,20 +121,6 @@ Destination levels: `2`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "pelli-cuoio-industria-assopellettieri/level_1_apprentice_reference · base_salary · impact unknown · open"
-    LEVEL 1 (testo definitivo 22/12/2023, CNEL 20201, https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954): level 1 is no longer a classification level for permanent workers (art. 102), but art. 72 (PDF p. 106) keeps 'due livelli sotto quello di destinazione finale' in the first period, so an apprentice destined to the 3rd starts at level 1; apprentices destined to the 2nd 'dal 01 gennaio 2024 saranno inquadrati al livello di destinazione finale sin dal primo periodo' (modelled). The pelletteria table (art. 101, PDF p. 137) gives level 1 only up to 1,311.66 from 1/12/2023 and leaves the columns from 1/12/2024 and 1/12/2025 blank: the 1,345.76 and 1,379.86 of the file for those periods are not in the text, and pay the first period of an apprentice destined to the 3rd.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice; level in 3; from 2024-12-01.
-
-    **Remediation:** Source the level 1 minimo from 1 December 2024 for the first period of the apprentices destined to the 3rd level.
-
-!!! warning "pelli-cuoio-industria-assopellettieri/leave_fifth_week_impiegati_only · leave · impact yes · open"
-    LEAVE BY CATEGORY (Art. 78 c. 1, PDF p. 120; Art. 94 c. 1, PDF p. 130): the operai have four weeks a year; the impiegati and quadri four weeks up to eight years of service and five weeks beyond. The engine gives the fifth week to every worker after 96 months.
-
-    **Applies when:** `leave` applies; category in operaio; seniority of at least 96 months.
-
-    **Remediation:** Give the fifth week to impiegati and quadri only (entitlement tiers by category).
 
 !!! note "pelli-cuoio-industria-assopellettieri/ombrelli_minimi · base_salary · impact yes · resolved"
     OMBRELLI (Art. 101, PDF p. 137): the ombrelli and ombrelloni sector has its own minimi, base_salary_by_subsector 'ombrelli' (EmployerProfile.subsector); the table has no level 4S, which keeps the pelletteria minimo.
@@ -317,6 +305,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     LEVEL 6Q: not present in the CCNL table of the CNEL PDF (August 2023). Excluded from the model.
     
     APPRENTICE SENIORITY (Art. 72 E, PDF p. 106, CNEL archive https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954, scanned page): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità aziendale, anche ai fini degli aumenti periodici di anzianità: tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': seniority_increments.apprentice_level_amount.
+    
+    LEVEL 1 (testo definitivo 22/12/2023, CNEL 20201, https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954): level 1 is no longer a classification level for permanent workers (art. 102), but art. 72 (PDF p. 106) keeps 'due livelli sotto quello di destinazione finale' in the first period, so an apprentice destined to the 3rd starts at level 1; apprentices destined to the 2nd 'dal 01 gennaio 2024 saranno inquadrati al livello di destinazione finale sin dal primo periodo' (modelled). The pelletteria table (art. 101, PDF p. 137) gives level 1 only up to 1,311.66 from 1/12/2023 and leaves the columns from 1/12/2024 and 1/12/2025 blank: the 1,345.76 and 1,379.86 of the file for those periods are not in the text, and pay the first period of an apprentice destined to the 3rd. The level 1 follows the increases of the other levels (+34.10 a tranche): 1,345.76 from 1/12/2024 and 1,379.86 from 1/12/2025 (maintainer decision of 2026-12-05).
+    
+    LEAVE BY CATEGORY (Art. 78 c. 1, PDF p. 120; Art. 94 c. 1, PDF p. 130): the operai have four weeks a year; the impiegati and quadri four weeks up to eight years of service and five weeks beyond. Modelled: the operai keep 20 days (leave_rules), the impiegati and quadri take 25 after 96 months (leave_rules_by_category).
     
 
 ## Raw data
