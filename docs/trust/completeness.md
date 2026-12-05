@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 61/136 CCNLs**; complete except declared residuals: 27. Bundle: 44 weak rules, 175 open limitations (175 with a monetary impact), 67 declared residuals.
+**Complete: 62/136 CCNLs**; complete except declared residuals: 27. Bundle: 44 weak rules, 174 open limitations (174 with a monetary impact), 65 declared residuals.
 
 ## Declared window
 
@@ -138,7 +138,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [gomma-plastica-federazione-gomma-plastica](../contracts/gomma-plastica-federazione-gomma-plastica.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [grafica-editoria-aieg](../contracts/grafica-editoria-aieg.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 3 rows | tables from 2026-02-01; 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 5 non-native capabilities; 1 declared residual |
-| [impianti-sportivi-sport](../contracts/impianti-sportivi-sport.md) | `sport` | exploratory | — | 0 rows | complete except 3 declared residuals |
+| [impianti-sportivi-sport](../contracts/impianti-sportivi-sport.md) | `sport` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [impiegati-tecnici-agricoli](../contracts/impiegati-tecnici-agricoli.md) | `agricoltura` | exploratory | — | 0 rows | complete except 3 declared residuals |
 | [industria-turistica-federturismo](../contracts/industria-turistica-federturismo.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [informatica-pmi-unimatica](../contracts/informatica-pmi-unimatica.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -180,7 +180,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [radiotelevisive-radiofonico](../contracts/radiotelevisive-radiofonico.md) | `spettacolo-media` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability; 1 declared residual |
 | [radiotelevisive-televisivo](../contracts/radiotelevisive-televisivo.md) | `spettacolo-media` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability; 1 declared residual |
 | [recapito-corrispondenza-fise](../contracts/recapito-corrispondenza-fise.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [rsa-aiop](../contracts/rsa-aiop.md) | `socio-sanitario` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability |
+| [rsa-aiop](../contracts/rsa-aiop.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [sanita-aran](../contracts/sanita-aran.md) | `pubblico-impiego` | reviewed | 2024-12-31 | 0 rows | complete; 4 limitations awaiting publication |
 | [sanita-privata-aiop-aris](../contracts/sanita-privata-aiop-aris.md) | `socio-sanitario` | exploratory | 2018-12-31 | 5 rows | 5 open requirements; 1 monetary limitation; 4 outside_input limitations; 5 non-native capabilities |
 | [scuole-materne-fism](../contracts/scuole-materne-fism.md) | `istruzione-formazione` | exploratory | — | 0 rows | complete except 1 declared residual |

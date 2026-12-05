@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | sickness |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-01-12 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:sunday]: the bundle already has a sunday band; bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; travel: kind share applied by hand; none.shift_work: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The apprenticeship tracks of destinations V and VI and the weekly overtime tiers. The trasferta of art. 97. | corrected | Art. 30 (PDF p. 41) places the first half of the V and VI apprenticeships at a VII level the 2024 table does not price (research of 13 November 2026): both declared unsourced residuals, the engine paying VI.<br>Art. 83 weekly tiers: the engine's weekly split with overtime_tier_not_applied, as for Concia (#1936): an info note.<br>Art. 97 (PDF p. 80): diaria of twice the daily quota (art. 119: monthly / 26), a third less without an overnight stay, 10% less over a month or habitual travel. The ratei of art. 89 and the tredicesima count 'mesi interi di servizio', without a day threshold: accrual_rule left open. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 125 (PDF p. 91) of the CCNL of 12 January 2024, text layer. | confirmed | Art. 125: the tredicesima accrues by whole months of service only; recorded as accrual_rule whole_month. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Readings the signed text leaves open, settled by the maintainer decisions of 2026-12-05: level_v_first_semester_overpaid, level_vi_whole_track_at_destination. | corrected | A level below the lowest that exists reads as the lowest existing level (maintainer decision of 2026-12-05).<br>A level the 2024 renewal abolished reads as the lowest existing level, here the destination (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -114,20 +115,6 @@ Destination levels: `VI`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "impianti-sportivi-sport/level_v_first_semester_overpaid · base_salary · impact yes · unsourced"
-    SIMPLIFICATION: Apprendistato livello V (Art. 30). Il livello V ha ordine 2 e il livello a ordine 0 non esiste; il primo semestre a 2 livelli sotto non e applicabile. SEMPLIFICAZIONE: primo semestre a 1 livello sotto (VI). L'apprendista percepisce piu del previsto contrattualmente nella prima meta. L'intera durata (36 mesi) e al livello VI.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice; level in V.
-
-    **Remediation:** Find a price for the VII level of the apprentices (an agreement or a table of the parties), then model the first half of the destination V track.
-
-!!! warning "impianti-sportivi-sport/level_vi_whole_track_at_destination · base_salary · impact yes · unsourced"
-    SIMPLIFICATION: Apprendistato livello VI (Art. 30 + Art. 37). Art. 30 prevedeva il primo semestre al VII livello, che il rinnovo 2024 ha eliminato. SEMPLIFICAZIONE: l'intera durata apprendistato VI (24 mesi) e al livello di destinazione VI (levels_below=0). L'apprendista percepisce piu del previsto contrattualmente.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice; level in VI.
-
-    **Remediation:** Find a price for the VII level of the apprentices, then model the first half of the destination VI track.
 
 !!! note "impianti-sportivi-sport/long_week_divisor_195 · workplace_injury · impact unknown · resolved"
     SIMPLIFICATION: Divisore orario. Art. 120 prevede 173 (40h) e 195 (45h). Solo il divisore 173 e modellato. Le assunzioni a 45h settimanali non sono gestite.
@@ -314,6 +301,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     Hires before 22/12/2015 (art. 116 and norma transitoria, Tabella C p. 106): SUPERMINIMO_ANTE_2015 (non-absorbable, out of the retribuzione di fatto, 12 payments) and EX_QUATTORDICESIMA_ANTE_2015 (the former 14th, decreasing on 1 November 2026 and 1 January 2028, nothing from 2029), paid to the workers whose employment started by 21 December 2015. A worker whose individual balances differ from the table (more favourable individual rights preserved by the nota a verbale) states them as individual elements. Art. 116 says the transitory element is paid until 31 October 2029, the table prints nothing from 1 January 2029: outside the declared window.
     
     TABELLA C, level II: the text deposited at the CNEL (H077, PDF p. 106) prints 64,36 and 139,45 where the CUSI copy prints 63,36 and 109,45; the deposited values are used, consistent with the parameter and with the una tantum.
+    
+    SIMPLIFICATION: Apprendistato livello V (Art. 30). Il livello V ha ordine 2 e il livello a ordine 0 non esiste; il primo semestre a 2 livelli sotto non e applicabile. SEMPLIFICAZIONE: primo semestre a 1 livello sotto (VI). L'apprendista percepisce piu del previsto contrattualmente nella prima meta. L'intera durata (36 mesi) e al livello VI. A level below the lowest that exists reads as the lowest existing level (maintainer decision of 2026-12-05).
+    
+    SIMPLIFICATION: Apprendistato livello VI (Art. 30 + Art. 37). Art. 30 prevedeva il primo semestre al VII livello, che il rinnovo 2024 ha eliminato. SEMPLIFICAZIONE: l'intera durata apprendistato VI (24 mesi) e al livello di destinazione VI (levels_below=0). L'apprendista percepisce piu del previsto contrattualmente. A level the 2024 renewal abolished reads as the lowest existing level, here the destination (maintainer decision of 2026-12-05).
     
 
 ## Raw data

@@ -91,18 +91,8 @@
         "text": "APPRENTICE SENIORITY (art. 23, PDF p. 11): what the apprenticeship article does not rule follows the rules of the staff hired without a term, so an apprentice accrues the seniority award of art. 48 of the level (40 euro after five years in the same firm and level), which a 36- or 42-month apprenticeship does not reach on its own."
       },
       {
-        "kind": "simplification",
-        "text": "Seniority: CCNL RSA-AIOP provides a flat EUR 40/month after 5 years of service (levels A-E3 only; F/G/H excluded). Modelled as cadence_months=60, maximum_count=1 — correct for new hires (single increment at month 60). The separate October 2023 seniority premium is modelled for employees with ten years at the same employer or group at signing (3 October 2023), using the caller-supplied employment start date as the start of group service. Earlier service at another group company must be reflected in that date; without a known start date the premium is not paid. Ratification is confirmed by the signed AIOP copy. The premium clause does not separately state a start date; 1 October 2023 is inferred from the agreement's effective date. No later replacement agreement has been verified; the 2023 agreement provides for continuation or annual renewal pending replacement, so the allowance remains open-ended pending evidence of a later change or absorption.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "seniority_premium_2023",
-          "applies_when": {
-            "trigger": "outside_input",
-            "effective_from": "2023-10-01"
-          },
-          "remediation": "Supply group-service start as the employment start date when earlier service with another group company qualifies. Verify any separately specified premium start date and any later replacement or absorption before changing the open-ended premium."
-        }
+        "kind": "source",
+        "text": "Seniority: CCNL RSA-AIOP provides a flat EUR 40/month after 5 years of service (levels A-E3 only; F/G/H excluded). Modelled as cadence_months=60, maximum_count=1 — correct for new hires (single increment at month 60). The separate October 2023 seniority premium is modelled for employees with ten years at the same employer or group at signing (3 October 2023), using the caller-supplied employment start date as the start of group service. Earlier service at another group company must be reflected in that date; without a known start date the premium is not paid. Ratification is confirmed by the signed AIOP copy. The premium clause does not separately state a start date; 1 October 2023 is inferred from the agreement's effective date. No later replacement agreement has been verified; the 2023 agreement provides for continuation or annual renewal pending replacement, so the allowance remains open-ended pending evidence of a later change or absorption. The service in the Azienda or Gruppo is a fact of the employer: the caller states it as the start of service (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -2165,7 +2155,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "b7c25d842243dc325fac24bfae3eaa30096afc330d07f81c21b5e2e54706db79",
+    "source_hash": "c85dee5ede9f2be59f510f13019d81b5d6d74534e068669c8db4f5e1113899a1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2817,6 +2807,31 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis",
           "apprenticeship"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-rsa-aiop-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Readings the signed text leaves open, settled by the maintainer decisions of 2026-12-05: seniority_premium_2023.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          {
+            "url": "https://www.frgeditore.it/images/cop/pdf/titolo-6/ccnl/rsa/63_accordo_3-10-2023_aiop.pdf",
+            "sha256": "5369af742968cdbf536ec3535b8da42bf73a52104390fc9c029e11a7e96635f2"
+          }
+        ],
+        "findings": [
+          "The service in the Azienda or Gruppo is a fact of the employer: the caller states it as the start of service (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.seniority_premium_2023"
         ]
       }
     ]

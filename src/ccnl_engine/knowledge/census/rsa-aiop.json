@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "rsa-aiop",
-  "requirements": [
-    {
-      "id": "seniority_premium_2023",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Seniority: CCNL RSA-AIOP provides a flat EUR 40/month after 5 years of service (levels A-E3 only; F/G/H excluded). Modelled as cadence_months=60, maximum_count=1 — correct for new hires (single increment at month 60). The separate October 2023 seniority premium is modelled for employees with ten years at the same employer or group at signing (3 October 2023), using the caller-supplied employment start date as the start of group service. Earlier service at another group company must be reflected in that date; without a known start date the premium is not paid. Ratification is confirmed by the signed AIOP copy. The premium clause does not separately state a start date; 1 October 2023 is inferred from the agreement's effective date. No later replacement agreement has been verified; the 2023 agreement provides for continuation or annual renewal pending replacement, so the allowance remains open-ended pending evidence of a later change or absorption.",
-      "calculation": "ccnl/rsa-aiop:coverage.notes",
-      "state": "absent",
-      "remediation": "Supply group-service start as the employment start date when earlier service with another group company qualifies. Verify any separately specified premium start date and any later replacement or absorption before changing the open-ended premium.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "rsa-aiop/seniority_premium_2023"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
