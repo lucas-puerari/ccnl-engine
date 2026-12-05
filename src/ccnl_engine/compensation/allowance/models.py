@@ -52,6 +52,9 @@ class Allowance(BaseModel):
     ``absorbed_by_individual_excess`` reduces the allowance by the worker's paid
     individual elements, down to zero, leaving those elements whole (ANASTE
     art. 70 c. 2: the nurse allowance absorbed "fino a concorrenza").
+    ``absorbing_codes`` restricts that reduction to the individual elements
+    of these codes (Area Sanità art. 17 c. 4: the guarantee tops up the
+    retribuzione di posizione, so only its parte variabile absorbs it).
     ``individual=True`` marks an element of the worker, not of the CCNL
     (:class:`~ccnl_engine.compensation.individual.inputs.IndividualElement`):
     the hourly base counts it as the CCNL says
@@ -139,12 +142,14 @@ class Allowance(BaseModel):
     territorial: bool = False
     absorbed_by_individual_excess: bool = False
     absorbed_by_absorbable_only: bool = False
+    absorbing_codes: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _check_contribution_relevant(self) -> Self:
-        if self.absorbed_by_absorbable_only and not self.absorbed_by_individual_excess:
-            msg = f"allowance {self.code}: absorbed_by_absorbable_only needs absorption"
+        narrowed = self.absorbed_by_absorbable_only or self.absorbing_codes
+        if narrowed and not self.absorbed_by_individual_excess:
+            msg = f"allowance {self.code}: a narrowed absorption needs absorption"
             raise ValueError(msg)
         if self.percentage_rate is None and (
             self.percentage_base_allowances or self.floor_level is not None
