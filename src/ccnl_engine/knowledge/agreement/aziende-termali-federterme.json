@@ -13,6 +13,10 @@
       ]
     },
     "tax_sector": "terziario",
+    "inps_sectors": [
+      "terziario",
+      "industria"
+    ],
     "signatories": [
       "Federterme — Federazione Italiana delle Industrie Termali, delle Acque Minerali e del Benessere Termale",
       "FILCAMS-CGIL",
@@ -84,30 +88,12 @@
         "text": "Apprenticeship: apprendistato professionalizzante (Art. 13), under-classification model. Three tracks: L5 (18 months, first half at L6, second half at midpoint L6-L5); L4+L4S (24 months, first half 2 below, second half 1 below); L3 (36 months, first half 2 below, second half 1 below). Higher levels (1SA, 1SB, 1, 2) have no duration specified in Art. 13 and are not modelled. Art. 13 lett. g (CCNL 2024-2027 PDF, p. 22): for the second half the pay of level 6 is 'maggiorato di un importo pari al 50% del differenziale previsto tra il 5° e il 6° livello': the engine pays the mean of the whole monthly pay (minimo, contingenza, EDR) of the two levels."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: tax_sector='terziario'. Following H05B (Federturismo Confindustria) precedent. Federterme is Confindustria-affiliated; sector uses terziario INPS rates. Not verified against INPS circular. Impact on employer_cost_annual.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "terziario_inps_rates_unverified",
-          "remediation": "Verify the terziario INPS rates for Federterme employers against the INPS circular."
-        }
+        "kind": "source",
+        "text": "INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of 2021 (annex 1 to INPS message 2185/2021, PDF p. 283) gives the stabilimenti termali (ATECO 2007 96.04.20) both CSC 11807 (industria, 'Societa' sportive, idrotermali', p. 36) and CSC 70708 (terziario); INPS circ. 67/2022 annex 1 (p. 3) lists the same two codes, and an albergo termale whose main activity is lodging is 55.10.00, CSC 70501 (terziario, p. 207). meta.inps_sectors lists terziario and industria and EmployerProfile.inps_sector chooses; without it the run reads the terziario and has a missing_fact inps_sector blocker."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: The Observatorio monthly levy and the annual FONTUR health contribution are accrued, but the EUR 15 one-time first-enrolment employer fee, annual upfront remittance and first-year proration are not automatically posted. Fixed-term written opt-in and non-worked-month recovery are not represented; no separate EBITERME payment amount is established by the cited clauses. Employer cost can be understated at first enrolment.",
-        "capability": "bilateral_funds",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "ebiterme_fontur_funds",
-          "applies_when": {
-            "trigger": "owed"
-          },
-          "totals": [
-            "employer_cost"
-          ],
-          "remediation": "Supply the known first-enrolment fee as a bilateral fund event; establish any separate EBITERME contribution from an official source and model enrolment timing and fixed-term opt-in before removing this limitation."
-        }
+        "kind": "source",
+        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount; the 15 euro first-enrolment fee of art. 77 III is an enrolment event outside the ordinary payslip (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "simplification",
@@ -2865,7 +2851,7 @@
     "effective_until": null,
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c6c5179e89d56a41c85bf6418e6bddae71aa6c0af1875268840c89ad652288d5",
+    "source_hash": "7ada6184733f690b3b6ddfce6281d37fb22172707525e1d427cc01c0d5b2de47",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -4084,6 +4070,53 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.apprentice_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-aziende-termali-federterme-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Readings the signed text leaves open, settled by the maintainer decisions of 2026-12-05: ebiterme_fontur_funds.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "No EBITERME contribution beyond the 0.20% Osservatorio levy: the signed text fixes no separate amount; the 15 euro first-enrolment fee is an enrolment event outside the ordinary payslip (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.ebiterme_fontur_funds"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-aziende-termali-federterme-inps-sector",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "INPS sector of the employers of the CCNL against the INPS classification manual.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11756/Allegati/11027_Messaggio-numero-2185-del-07-06-2021_Allegato-n-1.pdf",
+            "sha256": "ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2022/06/Circolare_13837/Allegati/15020_Circolare-numero-67-del-10-06-2022_Allegato-n-1.pdf",
+            "sha256": "f09cea9a80fe317e382994fd746d699f74821eea944b278b92433dd7862bb405"
+          }
+        ],
+        "findings": [
+          "The stabilimenti termali (96.04.20) have CSC 11807 (industria) and 70708 (terziario) in the INPS manual (p. 283): the employer states its sector; terziario stays the default with a missing_fact blocker."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.inps_sectors",
+          "coverage.notes.terziario_inps_rates_unverified"
         ]
       }
     ]

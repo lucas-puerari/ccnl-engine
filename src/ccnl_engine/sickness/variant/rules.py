@@ -17,7 +17,10 @@ __all__ = ["with_sickness_variant"]
 def with_sickness_variant(
     ccnl: CCNL, category: WorkerCategory | None, contract_type: object
 ) -> CCNL:
-    """Return ``ccnl`` with the sickness rules of the worker's kind.
+    """Return ``ccnl`` with the sickness and leave rules of the worker's kind.
+
+    The leave rules of the worker's category in ``leave_rules_by_category``
+    replace ``leave_rules``.
 
     An apprentice takes ``apprentice_sickness_rules``, else the rules of
     the worker's category in ``sickness_rules_by_category`` (a permanent
@@ -31,6 +34,10 @@ def with_sickness_variant(
     work = ccnl.work_rules
     if work is None:
         return ccnl
+    leave = None if category is None else work.leave_rules_by_category.get(category)
+    if leave is not None:
+        work = work.model_copy(update={"leave_rules": leave})
+        ccnl = ccnl.model_copy(update={"work_rules": work})
     rules = None
     if isinstance(contract_type, Apprentice):
         rules = work.apprentice_sickness_rules
