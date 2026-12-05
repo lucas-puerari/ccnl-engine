@@ -162,20 +162,8 @@
         "text": "SICKNESS OF THE IMPIEGATI (Art. 73, PDF p. 147): the whole gross pay for 2 months and half for the next 4 up to 5 years of seniority, the whole for 3 months and half for the next 5 above, per illness; job kept 6 or 8 months for one illness and 10 months in the 24 before (work_rules.sickness_rules_by_category). The operai keep the rule of Art. 61."
       },
       {
-        "kind": "simplification",
-        "text": "SCHOOL OBJECTIVES NOT MET (accordo interconfederale 1 febbraio 2018, point 9, PDF p. 95): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive'. The engine pays the year of Apprentice.months_elapsed.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "dual_apprenticeship_prorogation",
-          "applies_when": {
-            "trigger": "outside_input",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Let the caller state the objectives not met, and keep the previous year's percentage."
-        }
+        "kind": "source",
+        "text": "SCHOOL OBJECTIVES NOT MET (accordo interconfederale 1 febbraio 2018, point 9, PDF p. 95): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente'. The caller states Apprentice.advancement_held and the engine pays the year at the rate of the year before (dual_apprenticeship.primo_livello.school_objectives_hold)."
       }
     ]
   },
@@ -3010,7 +2998,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "59467bd5b76c38b1e05ffd62d5d679c05dcf066998d69ac955c2e9c6a043ebd3",
+    "source_hash": "6d32b5468ab1a77671b2c37fad5845fe5bce71da0cc29d63643cb58443c3efc7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4401,6 +4389,27 @@
           "work_rules.travel_allowance",
           "work_rules.time_supplements"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-metalmeccanico-artigianato-dual-hold",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Point 9 of the accordo interconfederale 1 febbraio 2018 on first-level apprentices who miss the school objectives, against the signed EBNA text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+          }
+        ],
+        "findings": [
+          "The rule was an outside-input limitation: the caller now states the objectives not met and the track keeps the previous year's rate."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "dual_apprenticeship.primo_livello.school_objectives_hold"
+        ]
       }
     ],
     "owner": "maintainer",
@@ -4466,6 +4475,32 @@
           "verified_at": "2026-11-08T00:10:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-gpt-metalmeccanico-artigianato-dual-apprenticeship"
+        }
+      },
+      "school_objectives_hold": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-meccanica-artigianato-ebna",
+            "title": "CCNL Area Meccanica artigianato, testo EBNA del CCNL 17 dicembre 2021 (EBAT Trentino)",
+            "kind": "associazione",
+            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+            "published_on": "2024-02-01",
+            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+          },
+          "page": "95",
+          "section": "Art. 26, accordo interconfederale 1 febbraio 2018, punto 9",
+          "quote": "nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente;"
+        },
+        "transformation": "Apprentice.advancement_held pays the year at the rate of the year before.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-metalmeccanico-artigianato-dual-hold"
         }
       }
     },
