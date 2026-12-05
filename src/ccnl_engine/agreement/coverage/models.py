@@ -142,7 +142,9 @@ class CCNLWorkRules(BaseModel):
     ``sickness_rules_by_category`` and ``apprentice_sickness_rules`` hold the
     sickness rules of the workers a CCNL treats apart (Tabacco art. 34: the
     impiegati; Alimentari art. 21: the apprentices); the run takes them in
-    place of ``sickness_rules`` (:mod:`ccnl_engine.sickness.variant`).
+    place of ``sickness_rules`` (:mod:`ccnl_engine.sickness.variant`);
+    ``leave_rules_by_category`` the leave rules of a category, in place of
+    ``leave_rules`` (Pelli art. 94: the fifth week of the impiegati only).
     ``commission_levels`` names the levels paid partly by commission, whose
     extra months hold the average of the commissions; ``commission_guarantee``
     the monthly minimum of the staff paid by commission (Commercio art. 217).
@@ -157,6 +159,9 @@ class CCNLWorkRules(BaseModel):
     time_supplements: TimeSupplements | None = None
     absence_rules: AbsenceRules | None = None
     leave_rules: LeaveRules | None = None
+    leave_rules_by_category: Mapping[WorkerCategory, LeaveRules] = Field(
+        default_factory=dict
+    )
     sickness_rules: SicknessRules | None = None
     sickness_rules_by_category: Mapping[WorkerCategory, SicknessRules] = Field(
         default_factory=dict

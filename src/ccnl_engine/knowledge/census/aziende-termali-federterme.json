@@ -1,38 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "aziende-termali-federterme",
-  "requirements": [
-    {
-      "id": "ebiterme_fontur_funds",
-      "institute": "bilateral_funds",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = owed",
-      "rule": "SIMPLIFICATION: The Observatorio monthly levy and the annual FONTUR health contribution are accrued, but the EUR 15 one-time first-enrolment employer fee, annual upfront remittance and first-year proration are not automatically posted. Fixed-term written opt-in and non-worked-month recovery are not represented; no separate EBITERME payment amount is established by the cited clauses. Employer cost can be understated at first enrolment.",
-      "calculation": "ccnl/aziende-termali-federterme:coverage.notes",
-      "state": "absent",
-      "remediation": "Supply the known first-enrolment fee as a bilateral fund event; establish any separate EBITERME contribution from an official source and model enrolment timing and fixed-term opt-in before removing this limitation.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "aziende-termali-federterme/ebiterme_fontur_funds"
-        ]
-      }
-    },
-    {
-      "id": "terziario_inps_rates_unverified",
-      "institute": "inps_employer",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SIMPLIFICATION: tax_sector='terziario'. Following H05B (Federturismo Confindustria) precedent. Federterme is Confindustria-affiliated; sector uses terziario INPS rates. Not verified against INPS circular. Impact on employer_cost_annual.",
-      "calculation": "ccnl/aziende-termali-federterme:coverage.notes",
-      "state": "unverified",
-      "remediation": "Verify the terziario INPS rates for Federterme employers against the INPS circular.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "aziende-termali-federterme/terziario_inps_rates_unverified"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

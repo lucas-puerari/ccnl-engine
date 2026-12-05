@@ -246,19 +246,12 @@
     }
   },
   "open_limitations": {
-    "agreement/anas.json": [
-      "anas/una_tantum_2025"
-    ],
     "agreement/assicurazioni-ania.json": [
       "assicurazioni-ania/inps_sector_rates_unsourced",
       "assicurazioni-ania/sickness_serious_extensions"
     ],
     "agreement/autoferrotranvieri-internavigatori.json": [
       "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
-    ],
-    "agreement/aziende-termali-federterme.json": [
-      "aziende-termali-federterme/ebiterme_fontur_funds",
-      "aziende-termali-federterme/terziario_inps_rates_unverified"
     ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
@@ -295,7 +288,7 @@
       "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
     ],
     "agreement/cinema-audiovisivi-industria.json": [
-      "cinema-audiovisivi-industria/fpls_rates_approximated"
+      "cinema-audiovisivi-industria/fpls_fixed_term_rates"
     ],
     "agreement/comunicazione-artigianato-confartigianato.json": [
       "comunicazione-artigianato-confartigianato/function_allowance_half_absorption",
@@ -425,10 +418,6 @@
       "operai-agricoli-florovivaisti/provincial_profile_scatti",
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
     ],
-    "agreement/pelli-cuoio-industria-assopellettieri.json": [
-      "pelli-cuoio-industria-assopellettieri/leave_fifth_week_impiegati_only",
-      "pelli-cuoio-industria-assopellettieri/level_1_apprentice_reference"
-    ],
     "agreement/portieri-fabbricati-confedilizia.json": [
       "portieri-fabbricati-confedilizia/c4_first_employment_eligibility",
       "portieri-fabbricati-confedilizia/unpriced_accommodation_and_excluded_profiles"
@@ -490,7 +479,8 @@
       "turismo-federalberghi/quadri_absorption_extra_months"
     ],
     "agreement/vetro-meccanizzato-assovetro.json": [
-      "vetro-meccanizzato-assovetro/other_subsectors_tables"
+      "vetro-meccanizzato-assovetro/lampade_display_overtime",
+      "vetro-meccanizzato-assovetro/subsector_a_levels_seniority"
     ],
     "agreement/vigilanza-privata-federdat-sf.json": [
       "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",

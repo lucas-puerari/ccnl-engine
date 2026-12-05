@@ -3,18 +3,18 @@
   "ccnl_id": "cinema-audiovisivi-industria",
   "requirements": [
     {
-      "id": "fpls_rates_approximated",
+      "id": "fpls_fixed_term_rates",
       "institute": "inps_employer",
       "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SIMPLIFICATION: the employees of film and audiovisual production are insured with the Fondo pensioni lavoratori dello spettacolo (FPLS, ex ENPALS) of INPS, whose contribution regime differs from the ordinary one; the industria rates are used as an approximation pending a dedicated FPLS contribution ruleset. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions.",
+      "discriminant": "applies_when.trigger = owed",
+      "rule": "FPLS FIXED TERM (INPS circ. 56/2024 pp. 3, 6-7): a fixed-term worker of group A, or of the qualifications of group B the circular admits, owes the IDIS discontinuity contribution of 1% (employer) and an additional NASpI of 1.10% in place of 1.40%; the run charges the fixed term the rates of a permanent worker plus the ordinary additional NASpI, because the request does not state the FPLS group of the worker.",
       "calculation": "ccnl/cinema-audiovisivi-industria:coverage.notes",
-      "state": "unverified",
-      "remediation": "Add a dedicated FPLS contribution ruleset for film and audiovisual production employees.",
+      "state": "absent",
+      "remediation": "Add the FPLS group of the worker and charge the IDIS 1% and the 1.10% additional NASpI of the admitted fixed terms.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "cinema-audiovisivi-industria/fpls_rates_approximated"
+          "cinema-audiovisivi-industria/fpls_fixed_term_rates"
         ]
       }
     }
