@@ -10,7 +10,7 @@
       "reason": "Private radio and television broadcasters, radio section.",
       "related": []
     },
-    "tax_sector": "terziario",
+    "tax_sector": "spettacolo",
     "signatories": [
       "Confindustria Radio Televisioni",
       "ANICA",
@@ -65,17 +65,8 @@
         "text": "Apprenticeship (Art. 27): Radio L3+ table on page 43 of the PDF labels both apprenticeship rows as '2° livello CCNL' (apparent typo). Reconciled using Art. 27 page 37 cross-reference: TV L3 <-> Radio L2 (24 months), TV L4 <-> Radio L3, TV L5 <-> Radio L4, TV L6 <-> Radio L5, TV L7 <-> Radio L6. Second row is Radio L3+ (60 months). This is a source-document typo reconciled via Art. 27 intra-document cross-reference."
       },
       {
-        "kind": "simplification",
-        "text": "INPS: the employees of radio and television companies, administrative and technical staff included, are insured with the FPLS (D.M. 15 March 2005, G.U. 80/2005, voce 17: 'impiegati amministrativi e tecnici dipendenti [...] dalle imprese radiofoniche, televisive o di audiovisivi'). The broadcasters have CSC 1.18.08 (ATECO 60.10/60.20, INPS circ. 80/2014 all. 1, p. 201) but are outside the CIGO of art. 10 D.Lgs. 148/2015, so they pay the FIS and, over 15 employees, the CIGS. The FPLS minor rates of a permanent worker (malattia 2.22 for every category, maternità 0.46, CUAF 0.68, NASpI 1.61, Fondo garanzia 0.20; INPS circ. 124/2017 and 56/2024) with FIS and CIGS give the same totals as the terziario file (malattia 2.44 + maternità 0.24), which is used. Not modelled: the FPLS solidarity of 5% (2.5 employer, 2.5 worker) plus 0.5% worker on the pay above the annual massimale of the workers enrolled after 1995, and the daily massimale bands (892 euro a day and its multiples) of those enrolled before 1996 (INPS circ. 6/2026 pp. 6-10): they concern only pay above those thresholds.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "fpls_high_pay_contributions",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Model the FPLS solidarity above the annual massimale and the daily bands of the workers enrolled before 1996, then remove this note."
-        }
+        "kind": "source",
+        "text": "INPS: the employees of radio and television companies, administrative and technical staff included, are insured with the FPLS (D.M. 15 March 2005, G.U. 80/2005, voce 17: 'impiegati amministrativi e tecnici dipendenti [...] dalle imprese radiofoniche, televisive o di audiovisivi'). The broadcasters have CSC 1.18.08 (ATECO 60.10/60.20, INPS circ. 80/2014 all. 1, p. 201) but are outside the CIGO of art. 10 D.Lgs. 148/2015, so they pay the FIS and, over 15 employees, the CIGS. The FPLS minor rates of a permanent worker (malattia 2.22 for every category, maternità 0.46, CUAF 0.68, NASpI 1.61, Fondo garanzia 0.20; INPS circ. 124/2017 and 56/2024) with FIS and CIGS give the same totals as the terziario totals (malattia 2.44 + maternità 0.24): the spettacolo sector holds them with the FPLS solidarity above the massimali and the daily bands of the workers enrolled by 1995 (contribution/2026/spettacolo.json)."
       },
       {
         "kind": "info",
@@ -327,6 +318,28 @@
         "checked": [
           "meta.tax_sector",
           "coverage.notes.inps_rates_reused_unverified"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-radiotelevisive-radiofonico-fpls-sector",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The FPLS solidarity and daily bands against INPS circ. 6/2026 par. 10.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf",
+            "sha256": "8aa128760d2c08d5d2276936e9681310c7c63d71222f37b7e095145c5f8df763"
+          }
+        ],
+        "findings": [
+          "The FPLS rules above the massimali were a limitation: the spettacolo sector models them."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.tax_sector",
+          "coverage.notes.fpls_high_pay_contributions"
         ]
       }
     ]
@@ -1625,7 +1638,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "c2bd497e259dc26ceab2219b868dde941999d945d9a3159da69d084d94be52ab"
+    "source_hash": "2a1de58b034d1003ceb54f37ce3f2f6f4d432d85feb72d9f53305f87edbb1bef"
   },
   "work_rules": {
     "notice": {

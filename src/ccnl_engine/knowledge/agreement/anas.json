@@ -73,19 +73,12 @@
         "text": "2025 AND EARLY 2026: the CCNL 2025-2027 (in force from 1 January 2025) raises the minimi first from 1 March 2026; until then the minimi of the tranche of 1 September 2024 of the CCNL 2022-2024 apply (art. 98, PDF p. 80 of the FIT-CISL copy, sha256 419f29e5...). The IIS (art. 97 B, PDF p. 79) and the scatti (art. 110, PDF p. 82) of the CCNL 2022-2024 have the same amounts as in the renewal: their series start on 1 September 2024. The 13 months (art. 106) and the hourly divisor 156 (art. 99, PDF p. 80: 'dividendo tale importo per 156') are the same in the CCNL 2022-2024."
       },
       {
-        "kind": "simplification",
-        "text": "UNA TANTUM 2025 (renewal art. 4 A b, PDF p. 144-145): 500 a head for 2025, 250 as welfare and 250 riparametrati by level (A 387.10, A1 322.58, B 274.19, B1 250.00, B2 225.81, C 185.48, C1 161.29) paid with the March 2026 pay to the 'personale in servizio'; the text sets no proration for part-time or service in 2025. Not modelled.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "una_tantum_2025",
-          "applies_when": {
-            "trigger": "run",
-            "effective_from": "2026-03-01",
-            "effective_until": "2026-04-01"
-          },
-          "remediation": "Model the una tantum of March 2026 once the proration of part-time and of a partial 2025 is sourced (a company circular), or decide it."
-        }
+        "kind": "source",
+        "text": "UNA TANTUM 2025 (renewal art. 4 A b, PDF p. 144-145): 500 a head for 2025, 250 as welfare and 250 riparametrati by level (A 387.10, A1 322.58, B 274.19, B1 250.00, B2 225.81, C 185.48, C1 161.29) paid with the March 2026 pay to the 'personale in servizio'; the text sets no proration for part-time or service in 2025. Modelled as parameters.una_tantum UT_2025, proportioned to the part time and to the months of 2025 (maintainer decision of 2026-12-05)."
+      },
+      {
+        "kind": "source",
+        "text": "COMPORTO OF SEVERAL EPISODES (Art. 48 cc. 2 and 12, PDF pp. 78-79 of https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf, sha256 b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804): '2. Il diritto alla conservazione del posto cessa quando il lavoratore, anche per effetto di una pluralità di episodi morbosi, raggiunga il limite di 24 mesi di assenza entro l’arco massimo di 48 mesi consecutivi. I termini si computano dal primo giorno del primo periodo di assenza per malattia. [...] 12. Ai fini del comma 2 del presente articolo, per il computo del comporto, il periodo di un mese si intende convenzionalmente pari a 30 giorni.' Modelled as an anchored comporto window: 720 days summed over the episodes of an arc of 48 months from the first day of the first episode, the next arc opening on the first episode after it ends (maintainer decision of 2026-12-05)."
       }
     ]
   },
@@ -303,6 +296,48 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-anas-una-tantum",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The una tantum 2025 of the renewal against the signed CCNL text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf",
+            "sha256": "b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804"
+          }
+        ],
+        "findings": [
+          "The una tantum 2025 was an open limitation: it is now paid in March 2026."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.una_tantum"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-anas-comporto",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The comporto of several episodes of art. 48 against the signed CCNL text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf",
+            "sha256": "b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804"
+          }
+        ],
+        "findings": [
+          "The cumulation of episodes was the engine limitation sickness_cumulation_window: an anchored window of 48 months holds it."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules.comporto_windows"
         ]
       }
     ]
@@ -2110,7 +2145,131 @@
         },
         "note": "Quote read by OCR of a scanned PDF."
       }
-    }
+    },
+    "una_tantum": [
+      {
+        "code": "UT_2025",
+        "covers_from": "2025-01-01",
+        "covers_until": "2025-12-31",
+        "in_service_on": "2026-03-01",
+        "installments": [
+          {
+            "paid_in": "2026-03-01",
+            "amounts": {
+              "A": "387.10",
+              "A1": "322.58",
+              "B": "274.19",
+              "B1": "250.00",
+              "B2": "225.81",
+              "C": "185.48",
+              "C1": "161.29"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anas-ccnl-2025-2027-fitcisl",
+              "title": "CCNL ANAS 2025-2027 (FIT-CISL)",
+              "kind": "associazione",
+              "url": "https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf",
+              "sha256": "b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804"
+            },
+            "page": "164",
+            "section": "Par. 4.A lett. b",
+            "quote": "b) relativamente all’esercizio 2025, un’indennità “una tantum”, a copertura del periodo pregresso, per un importo complessivo pari ad € 500,00. Il suddetto importo viene suddiviso in € 250,00 di welfare e € 250,00 riferito convenzionalmente alla posizione organizzativa ed economica B1, come riparametrato nella seguente tabella, da corrispondersi nella mensilità di marzo 2026."
+          },
+          "transformation": "The riparametrated part of the una tantum 2025 by position, paid with the March 2026 pay to the staff in service; the 250 of welfare is not pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2026-03-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "anas-ccnl-2025-2027-fitcisl",
+                "title": "CCNL ANAS 2025-2027 (FIT-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf",
+                "sha256": "b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804"
+              },
+              "page": "164",
+              "section": "Par. 4.A lett. b",
+              "quote": "b) relativamente all’esercizio 2025, un’indennità “una tantum”, a copertura del periodo pregresso, per un importo complessivo pari ad € 500,00. Il suddetto importo viene suddiviso in € 250,00 di welfare e € 250,00 riferito convenzionalmente alla posizione organizzativa ed economica B1, come riparametrato nella seguente tabella, da corrispondersi nella mensilità di marzo 2026."
+            },
+            "transformation": "Proportioned to the months of service in 2025, a fraction of more than 15 days counting as a month (maintainer decision of 2026-12-05).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified"
+            }
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "anas-ccnl-2025-2027-fitcisl",
+                "title": "CCNL ANAS 2025-2027 (FIT-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf",
+                "sha256": "b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804"
+              },
+              "page": "164",
+              "section": "Par. 4.A lett. b",
+              "quote": "b) relativamente all’esercizio 2025, un’indennità “una tantum”, a copertura del periodo pregresso, per un importo complessivo pari ad € 500,00. Il suddetto importo viene suddiviso in € 250,00 di welfare e € 250,00 riferito convenzionalmente alla posizione organizzativa ed economica B1, come riparametrato nella seguente tabella, da corrispondersi nella mensilità di marzo 2026."
+            },
+            "transformation": "Proportioned to the part-time percentage (maintainer decision of 2026-12-05).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified"
+            }
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "anas-ccnl-2025-2027-fitcisl",
+                "title": "CCNL ANAS 2025-2027 (FIT-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf",
+                "sha256": "b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804"
+              },
+              "page": "164",
+              "section": "Par. 4.A lett. b",
+              "quote": "b) relativamente all’esercizio 2025, un’indennità “una tantum”, a copertura del periodo pregresso, per un importo complessivo pari ad € 500,00. Il suddetto importo viene suddiviso in € 250,00 di welfare e € 250,00 riferito convenzionalmente alla posizione organizzativa ed economica B1, come riparametrato nella seguente tabella, da corrispondersi nella mensilità di marzo 2026."
+            },
+            "transformation": "It pays for 2025, so it is arrears of a previous year (maintainer decision of 2026-12-05).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified"
+            }
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -2152,7 +2311,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "5cba419bf36a5fc040ff1abd8e6161bdea40c5d59cac9de6dfb09e8a471675ee",
+    "source_hash": "5f65a836a2444d24639e2db1941d8bdcc887e3b18b9d075520d3b1f69ac8a985",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2671,6 +2830,14 @@
           "month_from": 13,
           "month_until": null,
           "integration_rate": "0.5"
+        }
+      ],
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 48,
+          "comporto_days": 720,
+          "anchored": true
         }
       ]
     },
