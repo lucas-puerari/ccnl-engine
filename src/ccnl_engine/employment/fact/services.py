@@ -29,6 +29,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
+from ccnl_engine.employment.fact.province import territorial_issue
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
 from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issue
 from ccnl_engine.employment.inputs import Apprentice
@@ -269,7 +270,8 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
 
     Returns:
         The full time, no-pay, roles, provincial element, company premium,
-        INPS sector, CIGO activity and sub-sector issues, each ``None`` when not raised.
+        INPS sector, CIGO activity, sub-sector and provincial table issues,
+        each ``None`` when not raised.
     """
     return (
         level_start_issue(ctx),
@@ -284,4 +286,5 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         sector_issue(ctx),
         cigo_activity_issue(ctx),
         subsector_issue(ctx),
+        territorial_issue(ctx),
     )

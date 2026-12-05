@@ -14,11 +14,6 @@ from ccnl_engine.compensation.fixed_term.rules import (
     with_fixed_term_tfr,
 )
 from ccnl_engine.compensation.hourly.inclusive import with_all_inclusive_rate
-from ccnl_engine.compensation.individual.rules import with_individual_elements
-from ccnl_engine.compensation.provincial_element.services import (
-    without_replaced_elements,
-)
-from ccnl_engine.compensation.second_level.rules import with_second_level_elements
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.cigs.models import with_cigs_indotto
 from ccnl_engine.contribution.fis.models import with_fis_reduction
@@ -31,14 +26,13 @@ from ccnl_engine.fund.solidarity.models import (
     with_solidarity_headcount,
     with_solidarity_tiers,
 )
-from ccnl_engine.period.context.agreement.commission import with_commission_pay
+from ccnl_engine.period.context.agreement.elements import with_pay_elements
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
 from ccnl_engine.sickness.counting.rules import with_window_counting
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
 from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
 from ccnl_engine.working_time.rota.rules import with_rota
 from ccnl_engine.working_time.subsector.rules import with_subsector
-from ccnl_engine.working_time.supplement.employer.rules import with_second_level_rates
 from ccnl_engine.working_time.week.rules import with_week_days, with_week_divisor
 
 if TYPE_CHECKING:
@@ -49,6 +43,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.sector.models import YearRules
+    from ccnl_engine.territorial.rules import TerritorialGap
 
 __all__ = [
     "RunContract",
@@ -80,6 +75,8 @@ class RunContract:
 
     ``provincial_unknown`` and ``premium_unknown`` mark elements awaiting
     employer replacement facts. ``sector_unknown`` marks INPS alternatives.
+    ``territorial_gap`` and ``territorial_unpriced`` mark a provincial table
+    not applied and its elements left out.
     """
 
     ccnl: CCNL
@@ -92,6 +89,8 @@ class RunContract:
     sector_unknown: tuple[TaxSector, ...] = ()
     premium_unknown: tuple[str, ...] = ()
     subsector_unknown: bool = False
+    territorial_gap: TerritorialGap | None = None
+    territorial_unpriced: tuple[str, ...] = ()
 
 
 def _category(ccnl: CCNL, request: PeriodCalculationRequest) -> WorkerCategory | None:
@@ -167,34 +166,15 @@ def load_contract(
         raise InvalidInputError(
             msg, field="Employment.level_code", feature="base_salary"
         )
-    employer = request.employer
-    ccnl, provincial_unknown = without_replaced_elements(
+    family = ccnl.meta.territorial_family
+    elements = with_pay_elements(
         ccnl,
-        request.level_code,
-        "provincial_element",
-        employer.provincial_pay_element,
+        request,
         tctx.competence,
+        () if family is None else repo.load_territorial_tables(family),
+        _category(ccnl, request),
     )
-    ccnl, premium_unknown = without_replaced_elements(
-        ccnl,
-        request.level_code,
-        "second_level_premium",
-        employer.second_level_premium,
-        tctx.competence,
-    )
-    ccnl = with_individual_elements(
-        ccnl, request.level_code, request.individual_elements, tctx.competence
-    )
-    ccnl = with_second_level_elements(
-        ccnl,
-        request.level_code,
-        request.employer.second_level_elements,
-        tctx.competence,
-    )
-    ccnl = with_commission_pay(ccnl, request, tctx.competence)
-    ccnl = with_second_level_rates(
-        ccnl, request.level_code, request.employer.second_level_rates, tctx.competence
-    )
+    ccnl = elements.ccnl
     ccnl = select_solidarity_fund(ccnl, tctx.competence)
     ccnl = with_solidarity_headcount(ccnl, request.employer.headcount.value)
     level = ccnl.level_by_code(request.level_code)
@@ -259,10 +239,12 @@ def load_contract(
         date_ctx,
         year_rules,
         catalog,
-        provincial_unknown,
+        elements.provincial_unknown,
         sector_unknown,
-        premium_unknown,
+        elements.premium_unknown,
         subsector_unknown,
+        elements.territorial_gap,
+        elements.territorial_unpriced,
     )
 
 
