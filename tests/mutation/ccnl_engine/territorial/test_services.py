@@ -62,8 +62,11 @@ _TABLE = table(
 class _Repository(BundledKnowledgeRepository):
     """The bundle, with Edilizia ANCE in a family and a table of Modena."""
 
-    def __init__(self, family: str | None = FAMILY) -> None:
+    def __init__(
+        self, family: str | None = FAMILY, modena: TerritorialTable = _TABLE
+    ) -> None:
         self._family = family
+        self._modena = modena
 
     def load_ccnl(self, ccnl_id: str) -> CCNL:
         ccnl = super().load_ccnl(ccnl_id)
@@ -71,11 +74,15 @@ class _Repository(BundledKnowledgeRepository):
         return ccnl.model_copy(update={"meta": meta})
 
     def load_territorial_tables(self, family: str) -> tuple[TerritorialTable, ...]:
-        return (_TABLE,) if family == FAMILY else ()
+        return (self._modena,) if family == FAMILY else ()
 
 
-def _run(province: str | None = "IT-MO", family: str | None = FAMILY) -> PeriodResult:
-    return PayrollEngine(repository=_Repository(family)).calculate_period(
+def _run(
+    province: str | None = "IT-MO",
+    family: str | None = FAMILY,
+    modena: TerritorialTable = _TABLE,
+) -> PeriodResult:
+    return PayrollEngine(repository=_Repository(family, modena)).calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
             payment_date=date(2026, 3, 27),
@@ -110,6 +117,20 @@ def _territorial(result: PeriodResult) -> list[CalculationIssue]:
     return [i for i in result.issues if i.capability == "territorial_supplement"]
 
 
+def _blockers(result: PeriodResult) -> set[tuple[str, str]]:
+    """Return the blockers of the provincial issues, by code and detail.
+
+    Returns:
+        ``(code, detail)`` of each blocker the issues raise; the open
+        limitation of the ITS of Edilizia ANCE is not one of them.
+    """
+    return {
+        (b.code.value, b.detail)
+        for b in result.blockers
+        if b.feature == "territorial_supplement" and b.code.value != "open_limitation"
+    }
+
+
 def test_the_table_of_the_province_is_paid() -> None:
     """ITS 1.00 x 100 h, mensa 5.00 x 20 days, Cassa 2% and 0.5% of 645.87 + 100."""
     result = _run()
@@ -124,11 +145,14 @@ def test_the_table_of_the_province_is_paid() -> None:
 
 def test_an_element_not_yet_in_force_is_named() -> None:
     """The EVR from June has no value in March: incomplete, never a zero."""
-    (issue,) = _territorial(_run())
+    result = _run()
+    (issue,) = _territorial(result)
     assert issue.code == "territorial_value_missing"
     assert issue.status is CalculationStatus.INCOMPLETE
     assert issue.cause is IssueCause.RULE
     assert issue.fact is None
+    assert _blockers(result) == {("missing_rule", "territorial_value_missing")}
+    assert not result.is_payable
     assert issue.message == (
         "the edilizia-industria table of IT-MO has no value of evr for this "
         "worker on 2026-03-01 (no period in force, or the worker category is "
@@ -146,6 +170,8 @@ def test_an_unknown_province_is_a_missing_fact() -> None:
     assert issue.status is CalculationStatus.INCOMPLETE
     assert "edilizia-industria tables" in issue.message
     assert issue.message.endswith("state PeriodFacts.work_province")
+    assert _blockers(result) == {("missing_fact", "work_province")}
+    assert not result.is_payable
     amounts = _amounts(result)
     assert "allowance_its_2026-03-regular" not in amounts
     assert "cassa_contributi_2026-03-regular_er" not in amounts
@@ -163,6 +189,8 @@ def test_a_province_without_table_is_named() -> None:
         "shown leave out its provincial elements and funds"
     )
     assert "allowance_its_2026-03-regular" not in _amounts(result)
+    assert _blockers(result) == {("missing_rule", "territorial_table_missing")}
+    assert not result.is_payable
 
 
 def test_a_ccnl_without_family_reads_no_province() -> None:
@@ -171,4 +199,13 @@ def test_a_ccnl_without_family_reads_no_province() -> None:
     stated = _run("IT-MO", family=None)
     assert _territorial(without) == []
     assert _territorial(stated) == []
+    assert _blockers(without) == _blockers(stated) == set()
     assert _amounts(without) == _amounts(stated)
+
+
+def test_a_table_in_force_raises_no_provincial_blocker() -> None:
+    """Every element of Modena in force: the ITS paid, no provincial issue."""
+    result = _run(modena=table(its()))
+    assert _territorial(result) == []
+    assert _blockers(result) == set()
+    assert _amounts(result)["allowance_its_2026-03-regular"] == Decimal("100.00")
