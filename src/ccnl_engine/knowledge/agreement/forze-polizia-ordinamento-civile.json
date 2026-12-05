@@ -3989,7 +3989,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "7c7af89e56cbff548f00665ccecd35263dc1d06f6b6401a0d77c1f4f384e81a7",
+    "source_hash": "8ba27925d53cacd50b3919788602b4e914fe15f055ba3d6acdfaa7bf02d2229e",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4156,7 +4156,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4171,7 +4171,7 @@
               "section": "Art. 14 c. 1 lett. a",
               "quote": "4,30 per ciascuna ora;"
             },
-            "transformation": "Presenza notturna in turni di servizio tra le ore 22 e le ore 6; Polizia di Stato e Polizia penitenziaria.",
+            "transformation": "Presenza notturna in turni di servizio tra le ore 22 e le ore 6; Polizia di Stato e Polizia penitenziaria. Hours paid apart: false (p. 41: \"impiegato in turni di servizio, effettuati tra le\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -4240,7 +4240,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4255,7 +4255,7 @@
               "section": "Art. 10 c. 1",
               "quote": "di lavoro giornaliero, è rideterminata in euro 12,00."
             },
-            "transformation": "Servizio ordinario nel riposo settimanale o nel festivo infrasettimanale per inderogabili esigenze; resta il diritto al recupero.",
+            "transformation": "Servizio ordinario nel riposo settimanale o nel festivo infrasettimanale per inderogabili esigenze; resta il diritto al recupero. Hours paid apart: false (p. 39: \"Fermo restando il diritto al recupero, al personale che per sopravvenute inderogabili esigenze di servizio sia\nchiamato dall’Amministrazione a prestare servizio nel giorno destinato al riposo settimanale o nel festivo infrasetti-\nmanale, a decorrere dal 31 dicembre 2021 e a valere dal 2022, l’indenn\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -4528,6 +4528,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-forze-polizia-ordinamento-civile-paid-apart",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+          }
+        ],
+        "findings": [
+          "2 bands had no hours_paid_apart."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands.hours_paid_apart"
         ]
       }
     ]

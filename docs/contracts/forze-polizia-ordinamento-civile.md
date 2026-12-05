@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-10 | claude-opus-5-5 (ai) | Functional seniority allowance annual tables, targeted amendment and stipend conversion convention. | corrected | The allowance is paid on the thirteenth; the source does not print the installment divisor. Disciplinary and special-rank eligibility remains limited. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night], bands[1:holiday], bands[2:rest_day].<br>Left out: hourly_base: no method; bands[3:day_shift]: work/role/rate not applicable (Polizia di Stato: servizi di controllo del territorio indicati nell'articolo 16); bands[4:night_shift]: work/role/rate not applicable (Polizia di Stato: servizi di controllo del territorio indicati nell'articolo 16); travel: kind bands applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The indennità di missione against DPR 57/2022 art. 9. | corrected | The file had no travel allowance. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 2 bands had no hours_paid_apart. |
 
 ## Salary table
 

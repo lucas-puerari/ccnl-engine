@@ -358,6 +358,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-materiali-costruzione-lapidei-confapi-paid-apart",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          }
+        ],
+        "findings": [
+          "4 bands had no hours_paid_apart."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands.hours_paid_apart"
+        ]
       }
     ]
   },
@@ -2723,7 +2744,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "3d95afe3192862a75a6e45ae5f54debecd9f57e3bbf50b4ce2334ed33e73662c"
+    "source_hash": "6d75688edb80cbdfaa7ac702adc10e27a418cef24a0361b1c7698658489accb2"
   },
   "work_rules": {
     "insured_absence": {
@@ -2865,7 +2886,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2880,7 +2901,7 @@
               "section": "Art. 19, tabella Lapidei (orario notturno definito al comma 2, PDF p. 81)",
               "quote": "Lavoro notturno non compreso in turni avvicendati                      50%"
             },
-            "transformation": "Lavoro notturno ordinario non compreso in turni avvicendati (22:00–06:00)",
+            "transformation": "Lavoro notturno ordinario non compreso in turni avvicendati (22:00–06:00) Hours paid apart: false (p. 82: \" Lavoro notturno non compreso in turni avvicendati                      50%\n Lavoro straordinario notturno                                          50%\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2947,7 +2968,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2962,7 +2983,7 @@
               "section": "Art. 19, tabella Lapidei",
               "quote": "Lavoro festivo con riposo compensativo                                 12%"
             },
-            "transformation": "Lavoro festivo con riposo compensativo",
+            "transformation": "Lavoro festivo con riposo compensativo Hours paid apart: false (p. 86: \"Per il lavoratore a turno prefissato, per il quale è ammesso a norma di legge\nil lavoro nel giorno di domenica, il riposo può essere stabilito in un altro\ngiorno della settimana, cosicché la domenica viene considerata giorno\nlavorativo, mentre il giorno stabilito per il riposo compensativo viene\ncon\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2988,7 +3009,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3003,7 +3024,7 @@
               "section": "Art. 19, tabella Lapidei",
               "quote": "Lavoro notturno in turni avvicendati                                   25%"
             },
-            "transformation": "Notte in turni avvicendati: art. 19 (in contrasto con il 20% dell'art. 29)",
+            "transformation": "Notte in turni avvicendati: art. 19 (in contrasto con il 20% dell'art. 29) Hours paid apart: false (p. 82: \" Lavoro notturno in turni avvicendati                                   25%\n Lavoro notturno non compreso in turni avvicendati                      50%\n Lavoro straordinario notturno                                          50%\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3029,7 +3050,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3044,7 +3065,7 @@
               "section": "Art. 29, Disciplina Lapidei, Retribuzione lavoro a turno",
               "quote": "Retribuzione lavoro a turno 20% per le ore lavorate di notte; 2% per le ore lavorate di giorno (sia su due che su tre turni); 20% per le ore lavorate nei giorni festivi."
             },
-            "transformation": "Turno diurno avvicendato su due o tre turni",
+            "transformation": "Turno diurno avvicendato su due o tre turni Hours paid apart: false (p. 104: \"Retribuzione lavoro a turno\n20% per le ore lavorate di notte;\n2% per le ore lavorate di giorno (sia su due che su tre turni);\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
