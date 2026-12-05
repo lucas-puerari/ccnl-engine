@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "dirigenza-sanitaria-medico-veterinaria-aran",
-  "requirements": [
-    {
-      "id": "position_pay_missing",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "RETRIBUZIONE DI POSIZIONE (art. 14 CCNL 27.2.2026): the parte fissa of each incarico is modelled by role; the parte variabile is graded by the azienda (c. 6) and the guaranteed minimum of art. 17 (6.798, 7.600, 9.100 by years, exclusive rapporto and positive evaluation) depends on it: the caller states the variable part as an individual element.",
-      "calculation": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran:coverage.notes",
-      "state": "absent",
-      "remediation": "Take the parte variabile as a worker fact and pay the art. 17 minimum of the posizione complessiva on it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
