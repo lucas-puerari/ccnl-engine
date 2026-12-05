@@ -10,13 +10,13 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 1 | 290 | 285 | 0 | `funzioni-centrali-aran` |
 | terziario | 46 | 5 257 055 | 2 | 935 | 2250 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 47 | 4 969 900 | 8 | 1208 | 3424 | 14 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 46 | 4 967 600 | 8 | 1201 | 3356 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 12 | 76 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 29 | 147 | 409 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 9 | 752 860 | 2 | 100 | 330 | 5 | `operai-agricoli-florovivaisti` |
 | edilizia | 4 | 710 000 | 2 | 73 | 160 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 0 | 20 | 148 | 0 | `bancari-abi` |
-| spettacolo | 2 | none | 0 | 1 | 85 | 0 | none |
+| spettacolo | 3 | 2 300 | 0 | 8 | 153 | 1 | none |
 
 ## pubblica-amministrazione
 
@@ -137,7 +137,6 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`anas`](../contracts/anas.md) | 7 000 | exploratory | 0 | 22 | 36 | party or official | none | none |
 | [`materiali-costruzione-lapidei-confapi`](../contracts/materiali-costruzione-lapidei-confapi.md) | 5 000 | exploratory | 0 | 9 | 67 | party or official | none | none |
 | [`attivita-minerarie-assorisorse`](../contracts/attivita-minerarie-assorisorse.md) | 3 000 | exploratory | 0 | 2 | 53 | party or official | none | none |
-| [`cinema-audiovisivi-industria`](../contracts/cinema-audiovisivi-industria.md) | 2 300 | exploratory | 0 | 7 | 68 | aggregator | none | none |
 | [`tabacco-apti`](../contracts/tabacco-apti.md) | 2 000 | exploratory | 0 | 29 | 44 | party or official | none | none |
 
 ## lavoro-domestico
@@ -196,5 +195,6 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
+| [`cinema-audiovisivi-industria`](../contracts/cinema-audiovisivi-industria.md) | 2 300 | exploratory | 0 | 7 | 68 | aggregator | none | none |
 | [`radiotelevisive-radiofonico`](../contracts/radiotelevisive-radiofonico.md) | none | exploratory | 0 | 0 | 34 | party or official | none | none |
 | [`radiotelevisive-televisivo`](../contracts/radiotelevisive-televisivo.md) | none | exploratory | 0 | 1 | 51 | party or official | none | none |

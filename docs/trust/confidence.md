@@ -223,8 +223,8 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 The <!-- trust:simplification-notes -->341<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->203<!-- /trust:simplification-yes --> `yes`,
-<!-- trust:simplification-unknown -->85<!-- /trust:simplification-unknown --> `unknown`
+<!-- trust:simplification-yes -->204<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-unknown -->84<!-- /trust:simplification-unknown --> `unknown`
 and <!-- trust:simplification-no -->53<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
 note can move an amount without declaring a limitation does not load, so the
@@ -233,7 +233,7 @@ bundle build fails on an unmapped note.
 A limitation applies to a run only when its predicate holds. Its trigger
 classifies it by obligation:
 
-- <!-- trust:limitations-owed -->11<!-- /trust:limitations-owed -->
+- <!-- trust:limitations-owed -->12<!-- /trust:limitations-owed -->
   limitations are `owed`: an amount the CCNL owes for every worker it scopes
   that the engine does not compute (a health or bilateral fund, a provincial
   element owed in every province). They apply to every run of the CCNL

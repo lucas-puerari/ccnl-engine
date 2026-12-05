@@ -10,7 +10,7 @@
       "reason": "Film and audiovisual production industry.",
       "related": []
     },
-    "tax_sector": "industria",
+    "tax_sector": "spettacolo",
     "agreement_date": "2025-07-23",
     "signatories": [
       "ANICA",
@@ -73,13 +73,23 @@
         "text": "FUNDS (CCNL of 23 July 2025, ANICA): Asfor Cinema (art. 70, p. 41), 0,2% of the minimo tabellare for every employee 'per ogni mese solare', paid by the employer (twelve months); Salute Sempre (Allegato n. 1, p. 56), 10 EUR a month (120 a year) paid by the employer for the workers 'a tempo indeterminato al superamento del periodo di prova' (apprentices included: their contract is permanent, D.Lgs. 81/2015 art. 41), with the 10% INPS solidarity contribution. The employer names the funds it pays (EmployerProfile.contractual_funds); a firm with its own health plan 'non inferiore' is exempt from Salute Sempre, and neither fund owes an element in its place."
       },
       {
+        "kind": "source",
+        "text": "INPS: the employees of film and audiovisual production are insured with the Fondo pensioni lavoratori dello spettacolo (FPLS): IVS 33% (23.81 employer, 9.19 worker; INPS circ. 154/2014 pp. 3-4) up to the annual massimale, and for the workers enrolled before 1996 the daily massimale of 892 euro in 2026 with the 5% solidarity above it (circ. 6/2026 p. 10); sickness 2.22% (circ. 124/2017 p. 6). Film production is not in the CIGO of art. 10 D.Lgs. 148/2015, whose letter e) names only the 'noleggio e distribuzione dei film e di sviluppo e stampa di pellicola cinematografica': a producer with at least one employee is in the FIS (art. 29 c. 2-bis), which INPS lists for the FPLS workers (circ. 56/2024 p. 6: 0.50% up to five employees, 0.80% above). The spettacolo sector holds these rates (contribution/<year>/spettacolo.json)."
+      },
+      {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: the employees of film and audiovisual production are insured with the Fondo pensioni lavoratori dello spettacolo (FPLS, ex ENPALS) of INPS, whose contribution regime differs from the ordinary one; the industria rates are used as an approximation pending a dedicated FPLS contribution ruleset. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions.",
+        "text": "FPLS FIXED TERM (INPS circ. 56/2024 pp. 3, 6-7): a fixed-term worker of group A, or of the qualifications of group B the circular admits, owes the IDIS discontinuity contribution of 1% (employer) and an additional NASpI of 1.10% in place of 1.40%; the run charges the fixed term the rates of a permanent worker plus the ordinary additional NASpI, because the request does not state the FPLS group of the worker.",
         "capability": "inps_employer",
-        "monetary_impact": "unknown",
+        "monetary_impact": "yes",
         "limitation": {
-          "variant": "fpls_rates_approximated",
-          "remediation": "Add a dedicated FPLS contribution ruleset for film and audiovisual production employees."
+          "variant": "fpls_fixed_term_rates",
+          "applies_when": {
+            "trigger": "owed",
+            "contract_types": [
+              "fixed_term"
+            ]
+          },
+          "remediation": "Add the FPLS group of the worker and charge the IDIS 1% and the 1.10% additional NASpI of the admitted fixed terms."
         }
       },
       {
@@ -240,6 +250,44 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-cinema-audiovisivi-industria-fpls",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "INPS regime of the film and audiovisual production employees: FPLS rates and wage-integration fund.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art10",
+            "sha256": "bfaaa2bab5f33db71255ac32b60474057d7e16c5b29388f403a33183c567939c"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art29",
+            "sha256": "58d06ebd058ce92ad81c5f2e60a62564ac6db24bfe242084380b2447fc0f26a6"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/04/Circolare_14543/Allegati/14889_Circolare-numero-56-del-08-04-2024.pdf",
+            "sha256": "05736c2520ed94195c8b3b9061112e0ffa7a8e1f1c43db2d58939a9e13622f2d"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf",
+            "sha256": "8aa128760d2c08d5d2276936e9681310c7c63d71222f37b7e095145c5f8df763"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_2171/Allegati/7464_Circolare-numero-154-del-03-12-2014.pdf",
+            "sha256": "9880afad22d4f6e3163061dbb2063424a9510f65fb8e30a0599d831ab4619305"
+          }
+        ],
+        "findings": [
+          "Cinema production employees are FPLS-insured and in the FIS, not the CIGO: tax_sector spettacolo. The fixed-term IDIS and additional NASpI of the FPLS remain a narrow limitation."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.tax_sector",
+          "coverage.notes.fpls_rates_approximated"
         ]
       }
     ]
@@ -2494,7 +2542,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "6fa88828e913f175882e60320e183ec6ed7918a22660cdc4855269666f9961b3",
+    "source_hash": "79303b7deb8f5ad970808fc4a0809f216bb060ddfe380744d2263d7bc51a58cd",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
