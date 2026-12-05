@@ -4600,6 +4600,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-vetro-meccanizzato-assovetro-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta diaria against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -4612,7 +4633,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "a45e657e7bf84f40231dbb0c1f2169b3497b0dd4464e838506a7efabb43aba37"
+    "source_hash": "91e2638f03efb363524a6dfec13b38db08b960765797295a894df48a991d3685"
   },
   "work_rules": {
     "parental_hourly": {
@@ -4847,6 +4868,68 @@
           }
         }
       ]
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.25",
+        "base": "minimum",
+        "divisor": "25",
+        "mission_from_hours": "24"
+      },
+      "long_mission_discount": "0.20",
+      "habitual_discount": "0.20",
+      "outside_municipality_only": true,
+      "tfr_base": "none",
+      "by_category": {
+        "impiegato": {
+          "daily_share": {
+            "rate": "0.40",
+            "base": "minimum",
+            "divisor": "25",
+            "mission_from_hours": "12"
+          },
+          "long_mission_discount": "0.50",
+          "habitual_discount": "0.50",
+          "tfr_base": "none"
+        },
+        "quadro": {
+          "daily_share": {
+            "rate": "0.40",
+            "base": "minimum",
+            "divisor": "25",
+            "mission_from_hours": "12"
+          },
+          "long_mission_discount": "0.50",
+          "habitual_discount": "0.50",
+          "tfr_base": "none"
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "vetro-meccanizzato-assovetro-travel-source",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          "page": "113",
+          "section": "Art. 40, lavoratori gruppi 3) e 2), lett. d)",
+          "quote": "d) una indennità pari al 25% della retribuzione giornaliera, (1/25 di paga e contingenza mensili} se la\nmissione dura oltre 24 ore.\n\nL'indennità di cui alla lettera d) sarà corrisposta nella misura del 20% della retribuzione nel caso di\nmissione di lunga durata e con decorrenza dall'inizio del secondo mese, o nei casi in cui la frequenza\ndei viaggi costituisca caratteristica propria delle mansioni che il lavoratore disimpegna normalmente."
+        },
+        "transformation": "The diaria of the trasferta as a share of the daily pay (pi proposal with quote checked on the signed text; conditions in work_rules.travel_allowance).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2020-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-travel"
+        }
+      }
     }
   }
 }
