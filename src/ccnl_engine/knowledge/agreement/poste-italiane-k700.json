@@ -384,6 +384,27 @@
         "checked": [
           "work_rules.travel_allowance"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-poste-italiane-k700-paid-apart",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "14 bands had no hours_paid_apart."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands.hours_paid_apart"
+        ]
       }
     ]
   },
@@ -2399,7 +2420,7 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6516649bfb0ad6911696b19af1e9d58d8bff293ff114bb97253a1cba5ef1ab53",
+    "source_hash": "41bf3da4cf98b7217485d064cebe9d5f8ce946fe0826cf9b9dfacfcbebebb202",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2592,7 +2613,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2607,7 +2628,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "A1 34,59 45,30 34,59 22,80"
             },
-            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2636,7 +2657,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2651,7 +2672,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "A1 34,59 45,30 34,59 22,80"
             },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2680,7 +2701,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2695,7 +2716,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "A2 37,87 49,59 37,87 24,96"
             },
-            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2724,7 +2745,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2739,7 +2760,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "A2 37,87 49,59 37,87 24,96"
             },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2768,7 +2789,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2783,7 +2804,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "B 43,99 57,61 43,99 28,99"
             },
-            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2812,7 +2833,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2827,7 +2848,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "B 43,99 57,61 43,99 28,99"
             },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2856,7 +2877,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2871,7 +2892,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "C 45,08 59,03 45,08 29,71"
             },
-            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2900,7 +2921,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2915,7 +2936,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "C 45,08 59,03 45,08 29,71"
             },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2944,7 +2965,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2959,7 +2980,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "D 46,71 61,17 46,71 30,79"
             },
-            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2988,7 +3009,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3003,7 +3024,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "D 46,71 61,17 46,71 30,79"
             },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3032,7 +3053,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3047,7 +3068,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "E 50,92 66,68 50,92 33,56"
             },
-            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3076,7 +3097,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3091,7 +3112,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "E 50,92 66,68 50,92 33,56"
             },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3120,7 +3141,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3135,7 +3156,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "F 54,99 72,01 54,99 36,24"
             },
-            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
+            "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3164,7 +3185,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3179,7 +3200,7 @@
               "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
               "quote": "F 54,99 72,01 54,99 36,24"
             },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
