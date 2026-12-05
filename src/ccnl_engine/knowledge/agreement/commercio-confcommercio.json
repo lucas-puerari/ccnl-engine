@@ -176,34 +176,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the \"minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975\" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so the premium is not paid.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "ov_company_premium",
-          "applies_when": {
-            "trigger": "run",
-            "levels": [
-              "OV1",
-              "OV2"
-            ]
-          },
-          "status": "unsourced",
-          "remediation": "Source the minimi garantiti of art. 38 of the CCNL of 5 March 1975 and pay 10% of them to the operatori of a firm with more than seven.",
-          "searched": [
-            {
-              "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-              "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016",
-              "title": "CCNL Terziario Distribuzione e Servizi, Testo Unico 30 luglio 2019 (protocollo operatori di vendita, art. 27, p. 464)"
-            },
-            {
-              "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
-              "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001",
-              "title": "Ipotesi di accordo 22 marzo 2024 e Accordo integrativo 28 marzo 2024 (tabelle operatori di vendita)"
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the \"minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975\" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so the premium is not paid. The premium is not paid: its base, the minimi of art. 38 CCNL 5 March 1975, no longer exists in the texts in force; a firm that pays it states it as an individual element (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "simplification",
@@ -4389,7 +4363,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "3bab4554e8b0d5ed8cbd05c1520ac3e08c3584288d27bac585cca77a94315598",
+    "source_hash": "88c56ae457272250b421320803c4e31b1b6dbee50a9bae06325fbe0d8cbe3531",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6808,6 +6782,31 @@
         "checked": [
           "coverage.notes.sickness_net_basis",
           "coverage.notes.apprentice_hospital_share"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-commercio-confcommercio-decision-ov-company-premium",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The residual ov_company_premium, settled by the maintainer decision of 2026-12-05.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          }
+        ],
+        "findings": [
+          "The premium is not paid: its base, the minimi of art. 38 CCNL 5 March 1975, no longer exists in the texts in force; a firm that pays it states it as an individual element (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.ov_company_premium"
         ]
       }
     ],

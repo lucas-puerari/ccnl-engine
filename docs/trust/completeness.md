@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 67/136 CCNLs**; complete except declared residuals: 20. Bundle: 44 weak rules, 173 open limitations (173 with a monetary impact), 43 declared residuals.
+**Complete: 71/136 CCNLs**; complete except declared residuals: 16. Bundle: 44 weak rules, 173 open limitations (173 with a monetary impact), 39 declared residuals.
 
 ## Declared window
 
@@ -76,7 +76,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [acconciatura-estetica-confartigianato](../contracts/acconciatura-estetica-confartigianato.md) | `servizi-persona` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [afam-aran](../contracts/afam-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [agenti-immobiliari-fiaip](../contracts/agenti-immobiliari-fiaip.md) | `servizi-immobiliari` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [agenzie-marittime-i481](../contracts/agenzie-marittime-i481.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete except 1 declared residual |
+| [agenzie-marittime-i481](../contracts/agenzie-marittime-i481.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [agenzie-viaggio-fiavet](../contracts/agenzie-viaggio-fiavet.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [alimentari-federalimentare](../contracts/alimentari-federalimentare.md) | `alimentare` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [alimentari-pmi-unionalimentari](../contracts/alimentari-pmi-unionalimentari.md) | `alimentare` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -100,7 +100,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [chimica-affini-pmi-unionchimica](../contracts/chimica-affini-pmi-unionchimica.md) | `chimica` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 5 non-native capabilities |
 | [chimica-farmaceutica-federchimica](../contracts/chimica-farmaceutica-federchimica.md) | `chimica` | reviewed | — | 13 rows | 13 open requirements; 1 monetary limitation; 12 outside_input limitations; 5 non-native capabilities |
 | [cinema-audiovisivi-industria](../contracts/cinema-audiovisivi-industria.md) | `spettacolo-media` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |
-| [commercio-confcommercio](../contracts/commercio-confcommercio.md) | `commercio` | production | 2027-03-31 | 0 rows | complete except 1 declared residual |
+| [commercio-confcommercio](../contracts/commercio-confcommercio.md) | `commercio` | production | 2027-03-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [comunicazione-artigianato-confartigianato](../contracts/comunicazione-artigianato-confartigianato.md) | `carta-grafica` | exploratory | — | 4 rows | 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 2 non-native capabilities; 1 declared residual |
 | [concia-unic](../contracts/concia-unic.md) | `pelli-calzature` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [consorzi-agrari-assocap](../contracts/consorzi-agrari-assocap.md) | `agricoltura` | exploratory | — | 0 rows | complete except 1 declared residual |
@@ -113,7 +113,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [dirigenza-istruzione-ricerca-aran](../contracts/dirigenza-istruzione-ricerca-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete except 1 declared residual |
 | [dirigenza-sanitaria-area-sanita-aran](../contracts/dirigenza-sanitaria-area-sanita-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability |
-| [distribuzione-cooperativa-ancc](../contracts/distribuzione-cooperativa-ancc.md) | `commercio` | exploratory | — | 0 rows | complete except 1 declared residual |
+| [distribuzione-cooperativa-ancc](../contracts/distribuzione-cooperativa-ancc.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [dmo-federdistribuzione](../contracts/dmo-federdistribuzione.md) | `commercio` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 13 rows | 13 open requirements; 4 monetary limitations; 9 outside_input limitations; 3 non-native capabilities |
 | [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 9 rows | 9 open requirements; 3 monetary limitations; 6 outside_input limitations; 3 non-native capabilities |
@@ -147,7 +147,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [lapidei-industria](../contracts/lapidei-industria.md) | `materiali-estrattive` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 2 non-native capabilities |
 | [laterizi-industria-f021](../contracts/laterizi-industria-f021.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [lavanderie-industriali-assosistema](../contracts/lavanderie-industriali-assosistema.md) | `pulizia-multiservizi` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [lavoro-domestico-convivente](../contracts/lavoro-domestico-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete except 1 declared residual |
+| [lavoro-domestico-convivente](../contracts/lavoro-domestico-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete; 5 limitations awaiting publication |
 | [lavoro-domestico-convivente-orario-ridotto](../contracts/lavoro-domestico-convivente-orario-ridotto.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete except 1 declared residual |
 | [lavoro-domestico-non-convivente](../contracts/lavoro-domestico-non-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete; 5 limitations awaiting publication |
 | [legno-arredamento-federlegno](../contracts/legno-arredamento-federlegno.md) | `legno-arredamento` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 2 non-native capabilities |

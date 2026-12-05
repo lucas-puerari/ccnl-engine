@@ -82,7 +82,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenzie-marittime-i481",
       "ruleset_version": "2026.2",
-      "source_hash": "95b367ba9de0332f64324f5f4f0cd3bf05c85013d2fdcaa1c1aed60038d559c0",
+      "source_hash": "57cb7b57a4e90781a6679cfd6dafc73e9b7e5ec18cd9cc8adbbaf672d04e2462",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-marittime-i481.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "3bab4554e8b0d5ed8cbd05c1520ac3e08c3584288d27bac585cca77a94315598",
+      "source_hash": "88c56ae457272250b421320803c4e31b1b6dbee50a9bae06325fbe0d8cbe3531",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -711,7 +711,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/distribuzione-cooperativa-ancc",
       "ruleset_version": "2026.2",
-      "source_hash": "6baf33ca4fd9633307c46e8844eca1f7c19e74b7b975fc8359e7014eb28f83ec",
+      "source_hash": "e1b2425d66cc2c0909698473012749bcadc7d1a19a01411ebfee98ff767e2933",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/distribuzione-cooperativa-ancc.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "b2710ee0a088d0ea08a2080207fb577a164cb4252da4273d122328820a0fc795",
+      "source_hash": "6a0a7754ac9c3a95fa95a5a67409e66255de9eadc5d99b1d95cb651503c90bca",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"

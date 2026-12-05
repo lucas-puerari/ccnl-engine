@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -90,6 +90,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 217 minimum of the staff paid by commission and its fixed part; the note that held it met by construction. | corrected | Art. 217 cc. 2-3 (PDF pp. 199-200): the minimum is 105% of the paga base of art. 212 and is paid monthly when the fixed part and the commissions fall short; the earlier note counted the contingenza towards it, which art. 206 lists apart. The protocol for the operatori di vendita reads 'paga base' as their fixed monthly.<br>Modelled as work_rules.commission_guarantee with the caller-stated PeriodFacts.commission_fixed_part; the year-end conguaglio is not modelled, the clause states no recovery. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Tables, overtime and supplements against the signed 2026 text: 122 of 123 values equal (pi job); the part-time supplementary rate of art. 96 was missing. | corrected | Added: part-time supplementary hours at 35% (art. 96, p. 97). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis, apprentice_hospital_share. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).<br>The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05). |
+| 2026-12-05 | claude-opus-5-5 (ai) | The residual ov_company_premium, settled by the maintainer decision of 2026-12-05. | corrected | The premium is not paid: its base, the minimi of art. 38 CCNL 5 March 1975, no longer exists in the texts in force; a firm that pays it states it as an individual element (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -174,13 +175,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `termination_notice` applies.
 
     **Remediation:** Resolved by the maintainer decision of 2026-11-15: a day of notice is a calendar day of the month, paid at the monthly pay over 30, as art. 209 refers the monthly pay to all the days of the calendar month; the 1/26 daily quota of art. 210 measures the working days of the absences and deductions, not the calendar days of a notice.
-
-!!! warning "commercio-confcommercio/ov_company_premium · base_salary · impact yes · unsourced"
-    Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the "minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so the premium is not paid.
-
-    **Applies when:** `base_salary` applies; level in OV1, OV2.
-
-    **Remediation:** Source the minimi garantiti of art. 38 of the CCNL of 5 March 1975 and pay 10% of them to the operatori of a firm with more than seven.
 
 !!! note "commercio-confcommercio/commission_fixed_part · base_salary · impact yes · resolved"
     Art. 217 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as PeriodFacts.commission_fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.
@@ -390,6 +384,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SICKNESS (Art. 187): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
     
     Art. 54 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05).
+    
+    Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the "minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so the premium is not paid. The premium is not paid: its base, the minimi of art. 38 CCNL 5 March 1975, no longer exists in the texts in force; a firm that pays it states it as an individual element (maintainer decision of 2026-12-05).
     
 
 ## Raw data
