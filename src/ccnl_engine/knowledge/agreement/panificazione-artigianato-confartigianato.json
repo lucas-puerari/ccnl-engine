@@ -124,35 +124,8 @@
         "text": "APPRENTICESHIP gruppi A2, A3, B1, B2, B3S, B4 added from formazione-apprendistato.com panificazione table (medium-high confidence: secondary aggregator + IPSOA 2024 news confirm 2024 rinnovo structure). Semiannual progressions as per Art. 58 + Allegato apprendistato. Gruppo 1° (dest=A1, primary source UILA PDF) unchanged."
       },
       {
-        "kind": "simplification",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "inps_sector_rates_unsourced",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf",
-              "sha256": "83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f",
-              "title": "Assimpredil ANCE, aliquote INPS 2026: imprese edili industriali, no row for the artigianato outside construction"
-            },
-            {
-              "url": "https://confartigianatotreviso.it/uploads/file_circolare%20fiscale/Marzo2026/3.%20ALIQUOTE%20CONTRIBUTIVE%20INPS%202026%20PER%20ARTIGIANI%20E.pdf",
-              "sha256": "7958b64324de59503838df493fe64c489622dd877810f4fb77898fda2d296186",
-              "title": "Confartigianato Treviso, aliquote INPS 2026: the Gestione artigiani of the owners, not the employees"
-            },
-            {
-              "url": "https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/per-le-imprese/aliquote-contributive.html",
-              "sha256": "f09becf6924a1b3e01388bdff172cefcfd1735bc129b1baf38f941243fef091b",
-              "title": "INPS, aliquote contributive (2024): IVS 33% only, no artigianato split. Also read: INPS circ. 43/2026 and 70/2026 annexes (agriculture), circ. 90/2025 and 3/2006, the CCNL texts and tables of the artigianato CCNLs; five searches from 2026-11-01 to 2026-11-29 found no INPS or association table of the 2026 employee rates of the artigianato."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
       },
       {
         "kind": "info",
@@ -2191,7 +2164,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "60a8d70439b3f50b3894e08ea5d4b8f7d1071b148280890f0c017a5122817407",
+    "source_hash": "c55279e15a6e371251eaf379848d98e057e4be05730618570cb2649c1dda2b0d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2808,6 +2781,31 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.sickness_net_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-panificazione-artigianato-confartigianato-inps-artigianato",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf",
+            "sha256": "3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/07/Circolare_14230/Allegati/14318_Circolare-numero-70-del-26-07-2023.pdf",
+            "sha256": "e464509f94b52b0a74e5cecddbb9f809f82a5fff2a0cfe7990f13fc666fe1431"
+          }
+        ],
+        "findings": [
+          "The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.inps_sector_rates_unsourced"
         ]
       }
     ],

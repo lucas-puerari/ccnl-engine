@@ -31,7 +31,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/acconciatura-estetica-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "61a9902f4d454469faa94b3ee337e43ae15a4650f8adce9c113c3eb0405af2fa",
+      "source_hash": "089699371326d861db91a75911a3f95754242b44cc43badaa0a942d509763828",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/acconciatura-estetica-confartigianato.json.gz"
@@ -507,7 +507,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/comunicazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "41979a4517d08980d4c11768c7e1cc02e5100ffc8b83b7f8bd613935256374e1",
+      "source_hash": "baaeab9fdd7570dc5560ebc082da0b01721739d7314ce0a490389510304e17e9",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/comunicazione-artigianato-confartigianato.json.gz"
@@ -1377,7 +1377,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-lapidei-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "f9721bc684a6d2b00a0102a0730353af475adc483956639e7e7c566d4eeebcad",
+      "source_hash": "8a4823707946b0f417d7098c774cdb7befd690f7abaf528b88f1573502b9f86a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-lapidei-artigianato-confartigianato.json.gz"
@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "6d32b5468ab1a77671b2c37fad5845fe5bce71da0cc29d63643cb58443c3efc7",
+      "source_hash": "5fa9a431bc70203914bbdeb4130cfce7221e69d69986b718d110dc0f81b47466",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"
@@ -1683,7 +1683,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/panificazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "60a8d70439b3f50b3894e08ea5d4b8f7d1071b148280890f0c017a5122817407",
+      "source_hash": "c55279e15a6e371251eaf379848d98e057e4be05730618570cb2649c1dda2b0d",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/panificazione-artigianato-confartigianato.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "e9695974e3e579004da1672f60894689488d2e5fd70bd1c843a760d63245fac4",
+      "source_hash": "ab8dfbbee52b5de139ea64533d35691f8382c76d00480d7e969db928b1d6ff61",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "59ca50293c76899ad4d2998d2946728e1ea83833be04307d3ae96144012f90f4",
+      "source_hash": "f7a93c307c74f2627905427c662dbfb73f82720310132103add18f71db23e65a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -5179,7 +5179,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "inps/2026/artigianato",
       "ruleset_version": "2026.1",
-      "source_hash": "c3ef72aee7f19701999d33f25b7b588e0f6d290b29de49bab40dc8893de896e1",
+      "source_hash": "14f2562fe99c5587870e5da733fe0f188730187a20af1b6fe8ff3655e8abfbf6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "contribution/2026/artigianato.json.gz",
