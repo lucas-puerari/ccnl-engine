@@ -17664,13 +17664,13 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "930c92c9af9fbe2e875bd29b46b95f6b82c3956b3ede79e63e5a7674323e86d4",
+    "source_hash": "578f6bbbfc44839d63df0102df6a9561fbba74c7258816c3904d9673a43b0f09",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -17781,7 +17781,33 @@
           }
         }
       ],
-      "supplement_bands": []
+      "supplement_bands": [],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-224217",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          },
+          "page": "78",
+          "section": "Art. 104 c. 2",
+          "quote": "La paga oraria viene calcolata dividendo un dodicesimo della retribuzione annua con-\n         trattuale per i seguenti divisori:\n         a) personale con orario di lavoro di 37.00 ore settimanali: 160;"
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -17957,6 +17983,35 @@
             "review_id": "2026-11-15-ai-assicurazioni-ania-time-supplements"
           }
         }
+      },
+      "travel_allowance": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-224217",
+              "title": "224217",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+              "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+            },
+            "page": "53",
+            "section": "Art. 82 lett. f (contrattazione aziendale); cfr. Art. 60 lett. d",
+            "quote": "f) trattamento di trasferta (diaria o piè di lista) per il personale con funzioni esterne e per il personale in missione temporanea;"
+          },
+          "transformation": "travel_allowance: delegated to the company agreement (art. 82 lett. f).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-15T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-15T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-15-ai-assicurazioni-ania-time-supplements"
+          }
+        }
       }
     }
   },
@@ -18092,6 +18147,29 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-assicurazioni-ania-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:holiday]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[1:sunday]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[2:rest_day]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[3:night_early]: work/role/rate not applicable (addetti al contact center); travel: kind delegated applied by hand; none.shift_work: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

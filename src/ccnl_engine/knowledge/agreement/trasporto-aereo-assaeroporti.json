@@ -283,6 +283,29 @@
         "checked": [
           "levels[].fixed_allowances[].apprenticeship_pct_relevant"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[0:night_shift], bands[1:night], bands[2:night_holiday_shift], bands[3:sunday], bands[4:holiday], bands[5:rest_day], bands[6:day_shift].",
+          "Left out: travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -4896,13 +4919,13 @@
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
     "verification_status": "unverified",
-    "source_hash": "596cbda03e88769ee7b534efe8782ef62c241acacee6dbcc7b73b71d9be370ae",
+    "source_hash": "1ead725dc8da810637e51895aea29054a2fa41355ffb82325581d05302d9e2f5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -5011,6 +5034,322 @@
               "effective_from": "2020-01-17"
             }
           }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "rti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-accessibile-pdf",
+            "title": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "kind": "associazione",
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          },
+          "page": "42",
+          "section": "Art. G28 cc. 1–2; rinvio all'art. G19 c. 1",
+          "quote": "1. Per calcolare la quota giornaliera della retribuzione, la retribuzione mensile di cui al punto 1) dell'art. G19 viene divisa per 26. 2. La quota oraria si ottiene dividendo la predetta retribuzione mensile per 173."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_NIGHT_SHIFT_0",
+          "description": "Lavoro notturno ordinario in regolari turni periodici (ai fini retributivi, ore 20.00–08.00).",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-accessibile-pdf",
+                "title": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "page": "34",
+              "section": "Art. G15 c. 7 lett. d",
+              "quote": "d) lavoro notturno compiuto in regolari turni periodici                                       50%"
+            },
+            "transformation": "Lavoro notturno ordinario in regolari turni periodici (ai fini retributivi, ore 20.00–08.00).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_1",
+          "description": "Lavoro notturno ordinario non compiuto in regolari turni periodici (ore 20.00–08.00).",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-accessibile-pdf",
+                "title": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "page": "34",
+              "section": "Art. G15 c. 7 lett. e",
+              "quote": "e) lavoro notturno non compiuto in regolari turni periodici 55%"
+            },
+            "transformation": "Lavoro notturno ordinario non compiuto in regolari turni periodici (ore 20.00–08.00).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT_2",
+          "description": "Lavoro notturno in turni periodici di domenica o nei giorni festivi; percentuali non cumulabili.",
+          "work": "night_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-accessibile-pdf",
+                "title": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "page": "34",
+              "section": "Art. G15 c. 7 lett. f",
+              "quote": "f) lavoro notturno compiuto in regolari turni periodici di domenica/giorni festivi 55%"
+            },
+            "transformation": "Lavoro notturno in turni periodici di domenica o nei giorni festivi; percentuali non cumulabili.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Lavoro domenicale diurno; riconoscimento aggiuntivo dal 1° luglio 2025, non cumulabile con percentuali maggiori dell'art. G15.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-accessibile-pdf",
+                "title": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "page": "34",
+              "section": "Art. G15 c. 7 lett. g e nota (*)",
+              "quote": "g) lavoro domenicale diurno (*) 10% (*) Fermo restando che la quantificazione delle maggiorazioni sopra indicate teneva già conto della volontà delle Parti di remunerare il lavoro domenicale del personale turnista, si è convenuto di individuare a decorrere dal 1° luglio 2025 un ulteriore riconoscimento, da considerarsi aggiuntivo rispetto agli eventuali trattamenti aziendali già in vigore."
+            },
+            "transformation": "Lavoro domenicale diurno; riconoscimento aggiuntivo dal 1° luglio 2025, non cumulabile con percentuali maggiori dell'art. G15.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_4",
+          "description": "Prestazione lavorativa ordinaria in festività; ore compensate sulla retribuzione normale maggiorata.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-accessibile-pdf",
+                "title": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "page": "35",
+              "section": "Art. G17 c. 2 iii",
+              "quote": "iii. se nella festività vi è prestazione lavorativa, le ore di lavoro effettuate verranno compensate sulla base della retribuzione normale maggiorata del 45%."
+            },
+            "transformation": "Prestazione lavorativa ordinaria in festività; ore compensate sulla retribuzione normale maggiorata.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_5",
+          "description": "Lavoro nel riposo compensativo sostitutivo della domenica del turnista, considerato giorno festivo; distinto dal giorno feriale settimanale non lavorativo (straordinario).",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-accessibile-pdf",
+                "title": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "page": "35",
+              "section": "Art. G17 cc. 1–2",
+              "quote": "a) tutte le domeniche o, in sostituzione, il giorno di riposo compensativo per le Lavoratrici / Lavoratori turnisti; b) le festività previste dalle vigenti norme di legge; c) per tutto il territorio nazionale la festività dei SS. Pietro e Paolo (29 giugno) sostituirà il giorno della Santa Patrona dell’Aeronautica (10 dicembre). Restano salve eventuali pattuizioni a livello aziendale che, in alternativa, individuano una diversa giornata per il Santo Patrono. 2. Nelle sopracitate festività alle Lavoratrici e ai Lavoratori verrà praticato il seguente trattamento economico: i. se nella festività non vi è prestazione lavorativa, nulla è dovuto in aggiunta alla normale retribuzione fissa già percepita; ii. quando la festività cade di domenica o, nel caso di lavoro a turni avvicendati, nel giorno di riposo settimanale, in aggiunta alla normale retribuzione è dovuta una quota giornaliera della retribuzione mensile di fatto; iii. se nella festività vi è prestazione lavorativa, le ore di lavoro effettuate verranno compensate sulla base della retribuzione normale maggiorata del 45%."
+            },
+            "transformation": "Lavoro nel riposo compensativo sostitutivo della domenica del turnista, considerato giorno festivo; distinto dal giorno feriale settimanale non lavorativo (straordinario).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_6",
+          "description": "Indennità per giornata di presenza con turni avvicendati h16/h24 (anche turni notturni); non è una maggiorazione oraria.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.26"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-accessibile-pdf",
+                "title": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "page": "42",
+              "section": "Art. G25 c. 1 e nota a verbale",
+              "quote": "1. Al personale dipendente le cui prestazioni sono regolate da un sistema di turni avvicendati (h16 e h24) che prevedono orari di inizio del lavoro differenziati nell'arco delle 24 ore, viene corrisposta una indennità di € 0,26 per ciascuna giornata di presenza. Nota a verbale Per le Società SEA e Aeroporto Friuli Venezia Giulia S.p.A., l'indennità di cui al presente articolo si intende assorbita nella corrispondente indennità aziendale già in atto."
+            },
+            "transformation": "Indennità per giornata di presenza con turni avvicendati h16/h24 (anche turni notturni); non è una maggiorazione oraria.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-trasporto-aereo-assaeroporti-time-supplements"
+            }
+          },
+          "per_shift": true
         }
       ]
     },
