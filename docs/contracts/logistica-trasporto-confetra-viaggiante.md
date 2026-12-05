@@ -39,7 +39,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Limits of this contract** | base_salary, leave |
 
 4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Apprentice pay (art. 50 apprendistato, PDF p. 73): the elements the percentage applies to, read in the cited file by sha256. | corrected | apprenticeship_pct_relevant EDR_2011 = false: Percentuale sul solo minimo contrattuale; EDR 2011 riservato ai lavoratori già in servizio nel 2011; EDR 2021 è elemento distinto, non minimo.<br>apprenticeship_pct_relevant EDR_2021 = false: Percentuale sul solo minimo contrattuale; EDR 2011 riservato ai lavoratori già in servizio nel 2011; EDR 2021 è elemento distinto, non minimo.<br>Clause: inquadramento, definendo altresì per ciascuno di essi il trattamento retributivo da calcolarsi in percentuale sul
 minimo contrattuale. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: none.shift_work.<br>Left out: bands[0:night]: work/role/rate not applicable (personale viaggiante cui spetta l'indennità di trasferta). |
+| 2026-12-06 | claude-opus-5-5 (ai) | The employer option of art. 60 c. 7 (patron saint holiday or 10 hours of paid permits) and its default by the maintainer decision of 2026-12-06, against the signed testo unico. | corrected | The file paid the patron as a holiday with no way for the employer to state the art. 60 c. 7 replacement.<br>Art. 60 c. 7 pays the permits not taken as art. 9 c. 14 does (p. 28): they lapse at 31 December and are paid at the pay in force at that date by the next April; the accrual and the payout are not modelled. |
 
 ## Salary table
 
@@ -152,12 +153,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: art. 77 injury treatment and the conditional art. 71(5) holiday target reach full actual daily pay; the national coincident-holiday quota is calculated separately; local patron holidays remain outside the calendar.
 
-!!! warning "logistica-trasporto-confetra-viaggiante/patron_permit_option · sickness · impact yes · open"
-    Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday; the run pays the patron as a holiday (its coincidence quota included) and does not model the option.
+!!! warning "logistica-trasporto-confetra-viaggiante/patron_permit_accrual · leave · impact yes · open"
+    Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the employer's election of the 10 hours of art. 60 c. 7 and accrue them in place of the patron holiday.
+    **Remediation:** Accrue the 10 hours of art. 60 c. 7 on the patron day in a permit bucket of the travelling staff, consume them with the permits taken and pay those left under art. 9 c. 14.
 
 !!! warning "logistica-trasporto-confetra-viaggiante/travelling_allowances · base_salary · impact yes · open"
     NOT MODELLED: the 4.5 days of paid leave of art. 11 c. 11 of the travelling staff. The trasferta of art. 62 and the night allowance of art. 16 (from 18 hours, or on an absence overlapping the night hours) are paid by TravelAllowanceEvent; the 50% on Sunday and holiday work of art. 12 c. 4 by the supplement bands VIAG_DOMENICA and VIAG_FESTIVO.

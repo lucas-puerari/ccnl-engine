@@ -1,0 +1,91 @@
+"""The employer options a CCNL offers: an alternative the employer chooses.
+
+A CCNL may leave the employer a choice between treatments of the same
+institute (Logistica Confetra art. 60 c. 7: the patron saint holiday of
+the travelling staff, or 10 hours of paid permits a year in its place).
+The CCNL declares the option (``parameters.employer_options``) with its
+choices and, when the text or a maintainer decision fixes one, the
+default; the employer states its choice (``EmployerProfile.options``).
+The engine reads an option only where the CCNL declares it, and only the
+options it knows how to apply (:data:`KNOWN_OPTIONS`): an option a CCNL
+declares and the engine never reads would mislead the caller.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from types import MappingProxyType
+from typing import Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
+
+__all__ = [
+    "KNOWN_OPTIONS",
+    "PATRON_HOLIDAY",
+    "PATRON_PERMITS",
+    "PATRON_REPLACED",
+    "EmployerOption",
+    "check_declared",
+]
+
+#: The patron saint holiday, or paid permits in its place (Logistica art. 60
+#: c. 7).
+PATRON_PERMITS = "patron_permits"
+#: Choice of :data:`PATRON_PERMITS`: the patron is a holiday.
+PATRON_HOLIDAY = "holiday"
+#: Choice of :data:`PATRON_PERMITS`: paid permits replace the patron holiday.
+PATRON_REPLACED = "permits"
+
+#: The options the engine applies, with the choices it knows for each.
+KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
+    PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
+})
+
+
+class EmployerOption(BaseModel):
+    """An alternative of a CCNL the employer chooses.
+
+    Attributes:
+        choices: The alternatives, lower snake case codes, at least two.
+        default: The choice that applies when the employer states none:
+            the base case of the text, or the one a maintainer decision
+            fixes.  ``None`` when neither fixes one: a run that reads the
+            option without a stated choice has a ``missing_fact`` blocker.
+        provenance: Source of the option and of its default.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    choices: tuple[str, ...] = Field(min_length=2)
+    default: str | None = None
+    provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if len(set(self.choices)) != len(self.choices):
+            msg = f"choices must be distinct; got {list(self.choices)}"
+            raise ValueError(msg)
+        if self.default is not None and self.default not in self.choices:
+            msg = f"default {self.default!r} is not one of {list(self.choices)}"
+            raise ValueError(msg)
+        return self
+
+
+def check_declared(options: Mapping[str, EmployerOption]) -> None:
+    """Check the options of a CCNL are ones the engine applies.
+
+    Raises:
+        ValueError: When a code is not in :data:`KNOWN_OPTIONS` or a choice
+            is not one the engine knows for it.
+    """
+    for code, option in options.items():
+        known = KNOWN_OPTIONS.get(code)
+        if known is None:
+            msg = f"employer option {code!r} is not one the engine applies"
+            raise ValueError(msg)
+        unknown = sorted(set(option.choices) - known)
+        if unknown:
+            msg = f"employer option {code!r} has choices the engine ignores: {unknown}"
+            raise ValueError(msg)

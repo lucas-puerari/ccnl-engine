@@ -5,9 +5,16 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employer.option.models import PATRON_HOLIDAY, PATRON_PERMITS
+from ccnl_engine.employer.option.rules import option_choice
+
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ccnl_engine.calendar.holiday.models import NationalHoliday
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
+    from ccnl_engine.employer.inputs import EmployerProfile
+    from ccnl_engine.employer.option.models import EmployerOption
 
 
 def extra_day(
@@ -40,6 +47,27 @@ def extra_day(
 
 #: Code of the employer's local patron saint holiday in a clause's list.
 PATRON = "patron"
+
+
+def patron_holiday(
+    declared: Mapping[str, EmployerOption], employer: EmployerProfile
+) -> str | None:
+    """Return the patron saint day of the employer when it is a holiday.
+
+    Logistica Confetra art. 60 c. 7 lets the employer replace the patron
+    saint holiday of the travelling staff with paid permits
+    (:data:`~ccnl_engine.employer.option.models.PATRON_PERMITS`): the day
+    is then a working day, whose coincidence pays nothing.
+
+    Returns:
+        ``EmployerProfile.patron_saint_day`` on a CCNL that offers no such
+        option or when the choice that applies keeps the holiday; ``None``
+        when the employer replaces it, or chooses nothing on an option
+        without a default (the run names the missing fact apart).
+    """
+    choice = option_choice(declared, employer.options, PATRON_PERMITS)
+    kept = PATRON_PERMITS not in declared or choice == PATRON_HOLIDAY
+    return employer.patron_saint_day if kept else None
 
 
 def patron_day(

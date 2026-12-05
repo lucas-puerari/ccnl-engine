@@ -21,6 +21,7 @@ from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
+from ccnl_engine.employer.option.models import EmployerOption, check_declared
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
 from ccnl_engine.fund.assistance.models import AssistanceContribution
@@ -102,6 +103,8 @@ class CCNLParameters(BaseModel):
     ``equalisation_elements`` adds other yearly elements without replacing it.
     ``apprentice_net_cap``: the clause that caps an apprentice's net pay at
     the qualified worker's on the lower contributions (Turismo art. 58 c. 3).
+    ``employer_options``: the alternatives the employer chooses
+    (``EmployerProfile.options``), by option code.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -144,6 +147,7 @@ class CCNLParameters(BaseModel):
     meal_benefit_daily: TimeSeries | None = None
     meal_benefit_min_headcount: int | None = Field(default=None, ge=1)
     meal_indennity_daily: TimeSeries | None = None
+    employer_options: dict[str, EmployerOption] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _check_positive_params(self) -> Self:
@@ -153,8 +157,10 @@ class CCNLParameters(BaseModel):
             The validated instance.
 
         Raises:
-            ValueError: If any non-gap period in either series has value <= 0.
+            ValueError: If any non-gap period in either series has value <= 0,
+                or an employer option is not one the engine applies.
         """
+        check_declared(self.employer_options)
         missing = set(self.enam_levels) - set(self.enam_iis_monthly)
         if missing:
             msg = f"enam_levels {sorted(missing)} need their enam_iis_monthly"

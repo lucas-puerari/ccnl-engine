@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from decimal import Decimal
 
 from ccnl_engine.agreement.types import TaxSector
@@ -13,6 +14,7 @@ from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.employer.validation import normalised_fields
 from ccnl_engine.regime.models import EmployerActivity
+from ccnl_engine.types import FrozenDict
 from ccnl_engine.working_time.supplement.employer.inputs import (
     SecondLevelRate,
 )
@@ -139,6 +141,12 @@ class EmployerProfile:
             base.  ``None`` means not stated: no premium is computed.
         second_level_rates: The supplements of the employer's agreement
             (:class:`SecondLevelRate`), in place of the CCNL bands of a work.
+        options: The employer's choice of each option its CCNL offers
+            (``parameters.employer_options``), by option code (Logistica
+            art. 60 c. 7: ``{"patron_permits": "permits"}``).  An option
+            not named takes the default of the CCNL; one without a default
+            gives a ``missing_fact`` blocker on the runs that read it.  A
+            code or choice the CCNL does not offer raises.
 
     Raises:
         InvalidInputError: When ``headcount`` is not a :class:`Headcount`,
@@ -150,8 +158,8 @@ class EmployerProfile:
             ``permit_carryover``, ``legacy_section_applicable``,
             ``solidarity_fund_covered`` or
             ``sickness_window_counting`` is not a bool, ``subsector`` is
-            not a non-blank string, or ``inail_rate`` is not a non-negative
-            ``Decimal``.
+            not a non-blank string, ``inail_rate`` is not a non-negative
+            ``Decimal``, or ``options`` is not a mapping of strings.
     """
 
     headcount: Headcount
@@ -174,6 +182,7 @@ class EmployerProfile:
     second_level_elements: tuple[SecondLevelElement, ...] = ()
     inail_rate: Decimal | None = None
     second_level_rates: tuple[SecondLevelRate, ...] = ()
+    options: Mapping[str, str] = field(default_factory=FrozenDict[str, str])
 
     def __post_init__(self) -> None:  # noqa: D105
         for name, value in normalised_fields(self).items():

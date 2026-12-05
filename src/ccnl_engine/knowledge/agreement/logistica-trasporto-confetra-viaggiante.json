@@ -67,15 +67,15 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday; the run pays the patron as a holiday (its coincidence quota included) and does not model the option.",
-        "capability": "sickness",
+        "text": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.",
+        "capability": "leave",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "patron_permit_option",
+          "variant": "patron_permit_accrual",
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add the employer's election of the 10 hours of art. 60 c. 7 and accrue them in place of the patron holiday."
+          "remediation": "Accrue the 10 hours of art. 60 c. 7 on the patron day in a permit bucket of the travelling staff, consume them with the permits taken and pay those left under art. 9 c. 14."
         }
       },
       {
@@ -503,7 +503,42 @@
           }
         }
       }
-    ]
+    ],
+    "employer_options": {
+      "patron_permits": {
+        "choices": [
+          "holiday",
+          "permits"
+        ],
+        "default": "holiday",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "84-85",
+            "section": "Art. 60 c. 1 b) 12), c. 7 - Giorni festivi",
+            "quote": "E’ facoltà dell’azienda sostituire per il personale viaggiante la festività del Santo Patrono del luogo dove si trova la sede, filiale o agenzia presso la quale il lavoratore presta la sua opera con 10 ore di permessi retribuiti in ragione di anno."
+          },
+          "transformation": "Art. 60 c. 1 b) 12) lists the patron saint of the place of work among the holidays; c. 7 leaves the employer the faculty of replacing it, for the travelling staff, with 10 hours of paid permits a year. Choice 'holiday': the patron is a holiday (the base case of the text, and the default by maintainer decision of 2026-12-06). Choice 'permits': the patron day is a working day and pays no coincidence quota of art. 60 c. 2. The faculty is of Sezione prima: the art. 71 holidays of Sezione seconda (the legacy section, whose sickness and injury top-ups list the patron) are not affected.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-5",
+            "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-patron-permits"
+          }
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -3531,7 +3566,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "b3f963976a0c0a4101c1b477d61694edfa8c2df12f07ee404ab84e02348ccd33",
+    "source_hash": "070f6237510f41403364c7fbc4483a82a3381459cbb2e9cddf2bc54cf3ca8719",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4743,6 +4778,29 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-patron-permits",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The employer option of art. 60 c. 7 (patron saint holiday or 10 hours of paid permits) and its default by the maintainer decision of 2026-12-06, against the signed testo unico.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file paid the patron as a holiday with no way for the employer to state the art. 60 c. 7 replacement.",
+          "Art. 60 c. 7 pays the permits not taken as art. 9 c. 14 does (p. 28): they lapse at 31 December and are paid at the pay in force at that date by the next April; the accrual and the payout are not modelled."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.employer_options",
+          "work_rules.sunday_holidays"
         ]
       }
     ],

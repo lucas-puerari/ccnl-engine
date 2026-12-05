@@ -3,18 +3,18 @@
   "ccnl_id": "logistica-trasporto-confetra-viaggiante",
   "requirements": [
     {
-      "id": "patron_permit_option",
-      "institute": "sickness",
+      "id": "patron_permit_accrual",
+      "institute": "leave",
       "variant": "all",
       "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday; the run pays the patron as a holiday (its coincidence quota included) and does not model the option.",
+      "rule": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.",
       "calculation": "ccnl/logistica-trasporto-confetra-viaggiante:coverage.notes",
       "state": "absent",
-      "remediation": "Add the employer's election of the 10 hours of art. 60 c. 7 and accrue them in place of the patron holiday.",
+      "remediation": "Accrue the 10 hours of art. 60 c. 7 on the patron day in a permit bucket of the travelling staff, consume them with the permits taken and pay those left under art. 9 c. 14.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "logistica-trasporto-confetra-viaggiante/patron_permit_option"
+          "logistica-trasporto-confetra-viaggiante/patron_permit_accrual"
         ]
       }
     },

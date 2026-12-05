@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -13,6 +14,7 @@ from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.regime.models import EmployerActivity
+from ccnl_engine.types import FrozenDict
 from ccnl_engine.validators import (
     parse_enum,
     require_bool,
@@ -52,6 +54,30 @@ def _validate_patron_day(day: str | None) -> None:
     if not valid:
         msg = f"{field} must be a valid MM-DD; got {day!r}"
         raise InvalidInputError(msg, field=field, feature=_FEATURE)
+
+
+def _frozen_options(options: object) -> FrozenDict[str, str]:
+    """Return the employer's option choices as an immutable mapping.
+
+    Returns:
+        The choices by option code.
+
+    Raises:
+        InvalidInputError: When ``options`` is not a mapping of non-blank
+            strings to non-blank strings.
+    """
+    field = "EmployerProfile.options"
+    if not isinstance(options, Mapping) or not all(
+        isinstance(item, str) and item.strip()
+        for pair in options.items()
+        for item in pair
+    ):
+        msg = (
+            f"{field} must map option codes to choices, both non-blank "
+            f"strings; got {options!r}"
+        )
+        raise InvalidInputError(msg, field=field, feature=_FEATURE)
+    return FrozenDict(options)
 
 
 def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
@@ -117,6 +143,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         value = check(getattr(profile, name), f"EmployerProfile.{name}")
         fixed[name] = value
     _validate_patron_day(profile.patron_saint_day)
+    fixed["options"] = _frozen_options(profile.options)
     require_decimal(
         profile.inail_rate,
         "EmployerProfile.inail_rate",
