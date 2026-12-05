@@ -31,10 +31,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-06 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2024-12-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, none.shift_work.<br>Left out: travel: kind delegated applied by hand; none.night_work: skipped; none.ordinary_holiday_and_sunday_work: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Night, holiday and shift work and the travel allowance: whether the national CCNL pays them. | corrected | Art. 44 (PDF pp. 41-42, scanned): night and holiday work are priced only as overtime (c. 5); the shifts and their allowances are left to the company (c. 12).<br>Art. 77 c. 1 (PDF p. 68): travel costs refunded or compensated as the company agreement sets.<br>INPS classification: the CCNL states none and the research of 13 November 2026 found no public source; terziario_rates_proxy declared an unsourced residual. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: terziario_rates_proxy, ivc_renewal_gap. | corrected | The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05).<br>The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -115,20 +116,6 @@ Latest effective values per level (monthly gross, EUR).
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "federcasa/terziario_rates_proxy · inps_employer · impact unknown · unsourced"
-    tax_sector=terziario: Federcasa entities (ex-IACP/ATER/ATC) left the public-sector comparto (Art. 1.2 CCNL Federcasa). Actual INPS classification not publicly documented; terziario is the best available proxy (commercial/housing entities without industria-style CIG). Same approach as other para-public entities in the engine.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Find the INPS classification (CSC, CA codes) of the Federcasa entities and its rates, then resolve this limitation.
-
-!!! warning "federcasa/ivc_renewal_gap · base_salary · impact yes · unsourced"
-    IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled.
-
-    **Applies when:** `base_salary` applies; from 2025-04-01; before 2025-07-01.
-
-    **Remediation:** Find the date the 2025-2027 platform was presented to Federcasa, or a company circular, and model the 30% IVC of art. 4 B c. 6 before July 2025 if it was owed.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -305,6 +292,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     Apprenticeship: Art. 19 defers terms to accordo interconfederale 18/05/2016 and a CCNL-specific agreement within 6 months of signing. No public text of that agreement found.
     
     Headcount: not verified. No CNEL/ADAPT figure located for T611 Federcasa.
+    
+    tax_sector=terziario: Federcasa entities (ex-IACP/ATER/ATC) left the public-sector comparto (Art. 1.2 CCNL Federcasa). Actual INPS classification not publicly documented; terziario is the best available proxy (commercial/housing entities without industria-style CIG). Same approach as other para-public entities in the engine. The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05).
+    
+    IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled. The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05).
     
 
 ## Raw data
