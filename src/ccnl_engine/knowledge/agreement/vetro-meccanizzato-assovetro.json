@@ -4621,6 +4621,27 @@
         "checked": [
           "work_rules.travel_allowance"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-vetro-meccanizzato-assovetro-night-shift",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night and night-shift supplements of arts. 19-20 against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          }
+        ],
+        "findings": [
+          "The file had no night or shift band."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ]
       }
     ]
   },
@@ -4633,7 +4654,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "91e2638f03efb363524a6dfec13b38db08b960765797295a894df48a991d3685"
+    "source_hash": "ea7fb7a58bd582179be1ca714174feece830cb44dff0dd86bf38ca8649a641ba"
   },
   "work_rules": {
     "parental_hourly": {
@@ -4864,6 +4885,88 @@
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_0",
+          "description": "Lavoro notturno ordinario non compreso in turni avvicendati (ore 22-6).",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.32"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "- lavoro notturno non compreso in turni avvicendati 32%"
+            },
+            "transformation": "32% of the hourly base on ordinary night hours outside rotating shifts; ordinary hours, the supplement only.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-night-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_10",
+          "description": "Lavoro notturno compreso in turni avvicendati (ore 22-6), dal 1.10.2003.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.4334"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "93",
+              "section": "Art. 20, elenco maggiorazioni",
+              "quote": "- lavoro notturno compreso in turni avvicendati (fino al 30.09.03) 42,00%\n{dal 1.10.03) s0u000100:43,34%"
+            },
+            "transformation": "43,34% on the night hours of rotating shifts from 1.10.2003; ordinary hours, the supplement only. The fixed night-shift amount of art. 20 and the day-shift rates (2%, 1,33% in semi-continuous cycles) are not modelled here.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-night-shift"
             }
           }
         }
