@@ -363,6 +363,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-poste-italiane-k700-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta allowance against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -2378,7 +2399,7 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "2df1077a5d53a57962da193f78c3399e92bc101522f9285af45c781cb4617566",
+    "source_hash": "6516649bfb0ad6911696b19af1e9d58d8bff293ff114bb97253a1cba5ef1ab53",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3453,6 +3474,52 @@
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
           }
+        }
+      }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "0",
+          "hours_until": null,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "70.00"
+              }
+            ]
+          }
+        }
+      ],
+      "mission_days_from": 11,
+      "outside_municipality_only": true,
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "poste-italiane-k700-travel-source",
+            "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "106",
+          "section": "Art. 40 A c. I",
+          "quote": "I. Il personale, preventivamente autorizzato, inviato in trasferta fuori della località ove è ubicata la sede di lavoro di provenienza, avrà diritto, oltre al rimborso delle spese di viaggio, di vitto e di alloggio documentate di cui alla successiva lettera C), alla indennità di trasferta in misura proporzionale all’assenza del posto di lavoro, ivi compreso il tempo trascorso in viaggio, nelle misure indicate al successivo comma IV."
+        },
+        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2024-07-23",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-poste-italiane-k700-travel"
         }
       }
     }

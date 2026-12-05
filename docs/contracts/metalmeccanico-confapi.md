@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2017-07-03 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -84,6 +84,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night_shift]. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi from 1 June 2025 against the signed tables of 19 June 2025, 24 July 2025 and the renewal of 4 June 2026 (pi job). | corrected | Corrected by one to five cents: 1: 1587.26 -> 1587.31; 2: 1752.96 -> 1752.97; 4: 2029.28 -> 2029.27; 5: 2173.76 -> 2173.77; 9: 3023.98 -> 3023.99<br>PAR 2027-2028 for units of at least 50 employees declared as a limitation. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
 
 ## Salary table
 

@@ -1814,7 +1814,7 @@
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ba2ae5c51b82bfaa23f84fb3db33b810cecd7b89da20d0a699a0bf1448101419",
+    "source_hash": "37ce14a052022ef93f49fa060b608905f6e9792091ef6e1bb96e3b215a57d656",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2368,6 +2368,104 @@
           }
         }
       }
+    },
+    "travel_allowance": {
+      "quotas": {
+        "whole": {
+          "periods": [
+            {
+              "valid_from": "2024-07-09",
+              "valid_until": null,
+              "value": "79.40"
+            }
+          ]
+        },
+        "meal": {
+          "periods": [
+            {
+              "valid_from": "2024-07-09",
+              "valid_until": null,
+              "value": "26.47"
+            }
+          ]
+        },
+        "overnight": {
+          "periods": [
+            {
+              "valid_from": "2024-07-09",
+              "valid_until": null,
+              "value": "26.47"
+            }
+          ]
+        }
+      },
+      "categories": [
+        "impiegato"
+      ],
+      "by_category": {
+        "quadro": {
+          "quotas": {
+            "whole": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-09",
+                  "valid_until": null,
+                  "value": "91.07"
+                }
+              ]
+            },
+            "meal": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-09",
+                  "valid_until": null,
+                  "value": "30.36"
+                }
+              ]
+            },
+            "overnight": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-09",
+                  "valid_until": null,
+                  "value": "30.36"
+                }
+              ]
+            }
+          },
+          "categories": [
+            "quadro"
+          ],
+          "tfr_base": "none"
+        }
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "bcc-credito-cooperativo-travel-source",
+            "title": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+            "kind": "associazione",
+            "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+            "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+          },
+          "page": "152",
+          "section": "Allegato A, n. 16; Art. 60, commi 3-9 (pagine 79-80)",
+          "quote": "16) DIARIA GIORNALIERA PER MISSIONI inclusa integrazione per ogni giorno di permanenza in Comuni con oltre 200.000 abitanti va liquidata una integrazione − quadri direttivi 3° e 4° livello 147,03 − quadri direttivi 1° e 2° livello 100,17 − aree professionali 87,34 per ogni giorno di permanenza in Comuni fino a 200.000 abitanti va liquidata una integrazione − quadri direttivi 3° e 4° livello 133,66 − quadri direttivi 1° e 2° livello 91,07 − aree professionali 79,40"
+        },
+        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2024-09-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-bcc-credito-cooperativo-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -2525,6 +2623,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-bcc-credito-cooperativo-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta allowance against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download",
+            "sha256": "ee5226432d4ddd461678ff46776cf0acd7a9a850dd34b4af33201351aee36827"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ],
