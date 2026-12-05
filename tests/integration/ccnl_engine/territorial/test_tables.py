@@ -107,39 +107,40 @@ def test_milano_operaio_is_paid_the_table_of_march_2026() -> None:
 
 
 def test_milano_its_is_in_the_percentages_and_the_cassa_base_the_evr_is_not() -> None:
-    """4.95%, 18.5% and the Cassa 1.875% + 0.375% on minimo, contingenza and ITS."""
-    amounts = _amounts(_run("IT-MI"))
-    base = (
-        amounts["base_salary"]
-        + amounts["allowance_CONTINGENZA"]
-        + amounts["allowance_its"]
-    )
-    assert amounts["riposi_annui"] == _cent(base * Decimal("0.0495"))
-    assert amounts["cassa_edile"] == _cent(base * Decimal("0.185"))
-    funds = _amounts_of_funds(_run("IT-MI"))
-    assert funds["cassa_edile_contributi_er"] == _cent(base * Decimal("0.01875"))
-    assert funds["cassa_edile_contributi_emp"] == _cent(base * Decimal("0.00375"))
-    assert funds["istruzione_professionale_er"] == _cent(base * Decimal("0.01"))
-    assert funds["fondo_prepensionamenti_er"] == _cent(base * Decimal("0.002"))
+    """Base 1997.83: minimo 1307.31 x 168 / 173, contingenza 501.50, ITS 226.80.
+
+    4.95% = 98.89, 18.5% = 369.60, Cassa 1.875% = 37.46 and 0.375% = 7.49,
+    istruzione professionale 1% = 19.98, prepensionamenti 0.2% = 4.00; the
+    EVR of 48.72 and the EDR of 10.03 are in none of them.
+    """
+    result = _run("IT-MI")
+    amounts = _amounts(result)
+    assert amounts["base_salary"] == Decimal("1269.53")
+    assert amounts["allowance_CONTINGENZA"] == Decimal("501.50")
+    assert amounts["riposi_annui"] == Decimal("98.89")
+    assert amounts["cassa_edile"] == Decimal("369.60")
+    funds = _amounts_of_funds(result)
+    assert funds["cassa_edile_contributi_er"] == Decimal("37.46")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.49")
+    assert funds["istruzione_professionale_er"] == Decimal("19.98")
+    assert funds["fondo_prepensionamenti_er"] == Decimal("4.00")
 
 
 def test_alessandria_puts_the_mensa_and_the_edr_in_the_totale_1() -> None:
-    """Mensa 0.45 an hour in the 4.95%; the Cassa 1.87% + 0.38% on the Totale 1."""
+    """Mensa 0.45 x 168 = 75.60 joins minimo, contingenza and ITS: 2073.43.
+
+    4.95% = 102.63; the Totale 1 adds the EDR of 10.03: 2083.46, Cassa
+    1.87% = 38.96 and 0.38% = 7.92, APE 2.80% = 58.34.
+    """
     result = _run("IT-AL")
     amounts = _amounts(result)
-    assert amounts["allowance_mensa"] == _cent(Decimal("0.45") * _HOURS)
-    percentages = (
-        amounts["base_salary"]
-        + amounts["allowance_CONTINGENZA"]
-        + amounts["allowance_its"]
-        + amounts["allowance_mensa"]
-    )
-    assert amounts["riposi_annui"] == _cent(percentages * Decimal("0.0495"))
-    totale_1 = percentages + amounts["allowance_EDR"]
+    assert amounts["allowance_mensa"] == Decimal("75.60")
+    assert amounts["allowance_EDR"] == Decimal("10.03")
+    assert amounts["riposi_annui"] == Decimal("102.63")
     funds = _amounts_of_funds(result)
-    assert funds["cassa_edile_contributi_er"] == _cent(totale_1 * Decimal("0.0187"))
-    assert funds["cassa_edile_contributi_emp"] == _cent(totale_1 * Decimal("0.0038"))
-    assert funds["ape_er"] == _cent(totale_1 * Decimal("0.028"))
+    assert funds["cassa_edile_contributi_er"] == Decimal("38.96")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.92")
+    assert funds["ape_er"] == Decimal("58.34")
     assert _territorial_codes(result) == ["territorial_value_missing"]
 
 
