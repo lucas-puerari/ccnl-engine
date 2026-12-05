@@ -33,10 +33,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | contractual_funds, pension_fund_contribution |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 42 (p. 36) of the CCNL of 18 June 2024, FLAI text layer. | corrected | Art. 42: every quadro and impiegato is enrolled unless waiving in writing; modelled with opt_in_from and fund_opt_ins.<br>Art. 42: the yearly contribution is paid in two equal instalments by 10 January and 30 June, the worker share withheld each half-year; charged in January and June instead of twelfths. |
 | 2026-11-29 | claude-opus-5-5 (ai) | FIA regulation in force from 1 January 2025, arts. 6, 11 and 15, text layer. | corrected | Arts. 6 and 15: an enrolment after 10 January owes the twelfths of the months left, the month of enrolment excluded, in one payment; art. 11: on a dismissal the employer owes the whole year. Modelled with enrolment_twelfths.<br>Art. 11: on a resignation the employer owes the period served; no rule on a month in part or a refund: declared residual. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
+| 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: contractual_fund_partial, health_fund_partial_year. | corrected | A month employed in part owes the whole monthly contributo aggiuntivo, a fixed monthly amount (maintainer decision of 2026-12-05).<br>The instalments charged as they fall already cover the months served: nothing is recovered on a resignation, a mutual agreement or a death (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -120,20 +121,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved: the first-level tracks are keyed by the course and the school year attended (Apprentice.school_year), read on 2026-11-28.
-
-!!! warning "impiegati-tecnici-agricoli/contractual_fund_partial · pension_fund_contribution · impact unknown · unsourced"
-    The Agrifondo contributo contrattuale aggiuntivo (10 EUR a month) has no rule for a month employed in part: neither the nota a verbale of art. 43 nor the ENPAIA-Agrifondo circular of 15 June 2022 (which rules the 14 payments and the part time) says whether a month of hiring or termination owes it whole or in part. Such a month pays the full amount.
-
-    **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
-
-    **Remediation:** Source the rule of the separate agreement on the contributo contrattuale aggiuntivo ad Agrifondo for a partial month and model it, then remove this note.
-
-!!! warning "impiegati-tecnici-agricoli/health_fund_partial_year · contractual_funds · impact yes · unsourced"
-    FIA SANITARIO on an end in the year other than a dismissal: the FIA regulation 2025 (art. 11) has the employer pay 'solo per il periodo di servizio prestato' on a resignation, and nothing on a mutual agreement or a death; it says neither how a month served in part counts nor whether the instalments already charged (January, June), which always cover the months served, are recovered. The engine charges the instalments as they fall and recovers nothing.
-
-    **Applies when:** `contractual_funds` applies; the run takes the engine code path.
-
-    **Remediation:** Find the rule of the FIA on the contributions already paid for a worker who resigns, then model the recovery and remove this note.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -331,6 +318,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     FIRST- AND THIRD-LEVEL APPRENTICES (Allegato F): modelled in dual_apprenticeship (first level 45/55/60/70% by year at the conventional level, third level 70% or 80% by length; training at the employer 10% of the work pay, school hours unpaid). The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions.
     
     SICKNESS (Art. 39 A, CCNL 18 giugno 2024, PDF pp. 39-40, https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): comporto of 12 months; full pay for 3/5/6 months and half pay for 3/5/6 months by seniority (under 5 years, 5 to 10, over 10), the sick periods summed over 12 months. Modelled as sickness_rules.cumulation over a 1-year window, months of 30 days; how the comporto itself sums the episodes is not stated, and 365 days within one year end it only after a whole year of sickness.
+    
+    The Agrifondo contributo contrattuale aggiuntivo (10 EUR a month) has no rule for a month employed in part: neither the nota a verbale of art. 43 nor the ENPAIA-Agrifondo circular of 15 June 2022 (which rules the 14 payments and the part time) says whether a month of hiring or termination owes it whole or in part. Such a month pays the full amount. A month employed in part owes the whole monthly contributo aggiuntivo, a fixed monthly amount (maintainer decision of 2026-12-05).
+    
+    FIA SANITARIO on an end in the year other than a dismissal: the FIA regulation 2025 (art. 11) has the employer pay 'solo per il periodo di servizio prestato' on a resignation, and nothing on a mutual agreement or a death; it says neither how a month served in part counts nor whether the instalments already charged (January, June), which always cover the months served, are recovered. The engine charges the instalments as they fall and recovers nothing. The instalments charged as they fall already cover the months served: nothing is recovered on a resignation, a mutual agreement or a death (maintainer decision of 2026-12-05).
     
     Fraction of a month of the extra-month ratei: Art. 35 of the CCNL of 18 June 2024 makes the 13th and 14th 'frazionabili in dodicesimi' for a year begun or ended in its course, without saying when a fraction of a month counts; so did art. 34 of 2021 and art. 31 of 2017 (footnote 9 concerns resident workers). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
     
