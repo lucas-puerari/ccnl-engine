@@ -162,6 +162,7 @@ class PeriodInput:
             events=facts.events,
             regione=facts.regione,
             comune_belfiore=facts.comune_belfiore,
+            work_province=facts.work_province,
             family_composition=facts.family_composition,
             run=self.run,
             weekly_hours=employment.weekly_hours,

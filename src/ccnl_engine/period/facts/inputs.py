@@ -13,6 +13,7 @@ from ccnl_engine.event.facade import WORK_EVENT_TYPES
 from ccnl_engine.family.inputs import FamilyComposition
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.surtax.jurisdiction.types import check_surtax_codes
+from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import (
     require_decimal,
     require_instances,
@@ -74,6 +75,11 @@ class PeriodFacts:
             withholds, a ``residence_unknown`` decision and a
             ``requirement_unresolved`` blocker on
             ``addizionale_comunale``.
+        work_province: ISO 3166-2:IT code of the province where the worker
+            works (the site, or the Cassa Edile area), e.g. ``"IT-RG"``.  It
+            selects the provincial tables of a CCNL that declares a
+            ``territorial_family``; it is not the tax residence
+            (``regione``, ``comune_belfiore``).  ``None`` is unknown.
         meal_benefit_days: Days verified as eligible for an electronic
             contractual meal voucher (including the employer's canteen and
             shift conditions). ``None`` is unknown: a CCNL with a daily meal
@@ -104,6 +110,7 @@ class PeriodFacts:
     events: tuple[WorkEvent, ...] = ()
     regione: str | None = None
     comune_belfiore: str | None = None
+    work_province: str | None = None
     meal_benefit_days: int | None = None
     family_composition: FamilyComposition | None = None
 
@@ -175,3 +182,4 @@ class PeriodFacts:
         )
         object.__setattr__(self, "events", events)
         check_surtax_codes(self.regione, self.comune_belfiore)
+        check_province_code(self.work_province)
