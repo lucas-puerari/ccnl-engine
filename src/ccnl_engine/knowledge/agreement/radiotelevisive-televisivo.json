@@ -367,6 +367,28 @@
         "checked": [
           "work_rules.time_supplements"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-radiotelevisive-televisivo-absence",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The quote of pay per day and per hour (art. 45 of the CCNL 2023, art. 43 of the text of 8 January 2026) and, for the radiofonico sector, the supplements of arts. 41-44.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          }
+        ],
+        "findings": [
+          "The file had no absence rule and the hourly divisor 173 was assumed."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules",
+          "parameters.hourly_divisor"
+        ]
       }
     ]
   },
@@ -378,23 +400,30 @@
           "valid_until": null,
           "value": "173",
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
               },
-              "section": "Cap. IX, Art. 43"
+              "page": "32",
+              "section": "Art. 45 (art. 43 nel testo 8.1.2026, PDF p. 73)",
+              "quote": "La quota oraria della retribuzione mensilità di fatto è pari al 1/173 e quella giornaliera pari a 1/26 della retribuzione mensile."
             },
+            "transformation": "The quota oraria of art. 45 is 1/173 of the monthly pay.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2022-05-26",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-05-ai-radiotelevisive-televisivo-absence"
+            }
           }
         }
       ]
@@ -2450,7 +2479,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "11714a62dca932fe0ce7a92851e1d2b11cd650c5b710b55fdb4513765f463e84"
+    "source_hash": "27240cde31249a25ae16c2eef506cee8f868756c7782f4a0b7b75f78ae628e31"
   },
   "work_rules": {
     "notice": {
@@ -3491,6 +3520,35 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2026-01-08",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_26",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+            "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "kind": "associazione",
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          },
+          "page": "32",
+          "section": "Art. 45 (art. 43 nel testo 8.1.2026, PDF p. 73)",
+          "quote": "La quota oraria della retribuzione mensilità di fatto è pari al 1/173 e quella giornaliera pari a 1/26 della retribuzione mensile."
+        },
+        "transformation": "A day not paid is the monthly pay over 26 (quota giornaliera of art. 45); an hour the pay over 173.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2022-05-26",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-radiotelevisive-televisivo-absence"
         }
       }
     }
