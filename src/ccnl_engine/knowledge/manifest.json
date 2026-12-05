@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "569fdc9eba48dcb49051e316b6d653d37e50aaa7bbba34582bc15270f8875d33",
+      "source_hash": "7d262fb0b52c222d62b8e0d4c2ce20eb780eaabccf336d12a13557cba8a6e75e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "7d8f704b8c984df86e9cc3531fb4c9a2028879fe64f27c407181722d28fcc667",
+      "source_hash": "e9695974e3e579004da1672f60894689488d2e5fd70bd1c843a760d63245fac4",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"
@@ -2006,7 +2006,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-operai",
       "ruleset_version": "2026.1",
-      "source_hash": "f7961cb48372175c7febe720fc84e557b76c6d8416afbf2596da474dc3de58c2",
+      "source_hash": "9b6028e02ec05447b1a751dd27ea779e0e2fa342a3d80658eb48d7c6443c2d9e",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-operai.json.gz"

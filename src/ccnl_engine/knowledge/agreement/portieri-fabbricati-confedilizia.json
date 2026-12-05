@@ -3998,7 +3998,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "569fdc9eba48dcb49051e316b6d653d37e50aaa7bbba34582bc15270f8875d33",
+    "source_hash": "7d262fb0b52c222d62b8e0d4c2ce20eb780eaabccf336d12a13557cba8a6e75e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4078,6 +4078,131 @@
             }
           },
           "hour_threshold_per_week": 5
+        }
+      ],
+      "supplement_bands": [
+        {
+          "code": "P_NIGHT",
+          "description": "Notturno ordinario 22:00–06:00, profili A/B/C/D; art. 48 e artt. 53/61/63/72.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ce-mu-it-ccnldipproprietarifabbricati-ipotesirinnovo-301025-pdf",
+                "title": "Ipotesi di accordo del 30.10.2025 - CCNL dipendenti da proprietari di fabbricati",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "43",
+              "section": "Art. 48 c. 2",
+              "quote": "2. Il lavoro notturno, intendendosi per tale quello effettuato fra le ore 22 e le ore 6, è retribuito\ncon la normale paga oraria maggiorata del 30%."
+            },
+            "transformation": "Percentuale della normale paga oraria; ambito e limiti descritti nella banda.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:50:18Z",
+              "effective_from": "2025-11-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "P_SUNDAY",
+          "description": "Domenica ordinaria con riposo settimanale in altro giorno; artt. 48/53/61/63/72.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ce-mu-it-ccnldipproprietarifabbricati-ipotesirinnovo-301025-pdf",
+                "title": "Ipotesi di accordo del 30.10.2025 - CCNL dipendenti da proprietari di fabbricati",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "43",
+              "section": "Art. 48 c. 1",
+              "quote": "1. Il lavoro domenicale o festivo è retribuito con la normale paga oraria maggiorata del 40%."
+            },
+            "transformation": "Percentuale della normale paga oraria; ambito e limiti descritti nella banda.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:50:18Z",
+              "effective_from": "2025-11-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "P_HOLIDAY",
+          "description": "Prestazione ordinaria in festività art. 79, senza riposo sostitutivo; artt. 48/53/61/63/72 e 80.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ce-mu-it-ccnldipproprietarifabbricati-ipotesirinnovo-301025-pdf",
+                "title": "Ipotesi di accordo del 30.10.2025 - CCNL dipendenti da proprietari di fabbricati",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "44",
+              "section": "Art. 53 c. 3",
+              "quote": "3. Il lavoro domenicale o festivo è retribuito con la normale paga oraria maggiorata del 40%."
+            },
+            "transformation": "Percentuale della normale paga oraria; ambito e limiti descritti nella banda.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:50:18Z",
+              "effective_from": "2025-11-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb"
+            }
+          }
         }
       ]
     },
@@ -4455,6 +4580,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night, holiday, Sunday, rest-day and shift supplements against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "The file had no supplement band."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ]
