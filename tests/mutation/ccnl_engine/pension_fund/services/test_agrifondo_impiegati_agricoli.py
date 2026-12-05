@@ -204,15 +204,15 @@ _DISMISSED = TerminationCause.DISMISSAL
         (EmploymentPeriod(date(2025, 3, 1)), False),
         (EmploymentPeriod(date(2026, 3, 2)), False),
         (EmploymentPeriod(date(2025, 3, 1), date(2026, 9, 30), _DISMISSED), False),
-        (EmploymentPeriod(date(2025, 3, 1), date(2026, 9, 30), _RESIGNS), True),
+        (EmploymentPeriod(date(2025, 3, 1), date(2026, 9, 30), _RESIGNS), False),
     ],
     ids=["whole_year", "hired_in_march", "dismissed", "resigns"],
 )
-def test_only_another_end_in_the_year_reports_the_fia_residual(
+def test_no_end_in_the_year_reports_the_fia_residual(
     period: EmploymentPeriod,
     concerned: bool,
 ) -> None:
-    """Hiring and dismissal follow the regulation; a resignation is residual."""
+    """A resignation keeps the instalments charged (maintainer decision 2026-12-05)."""
     employment = replace(_employment(NoPensionFund()), employment_period=period)
     month = 9 if period.ended_on else 6
     result = regular_period(
