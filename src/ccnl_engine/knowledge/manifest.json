@@ -1377,7 +1377,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-lapidei-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "02160859003b975d47cfb07ca06eb5768c3c429615eef446c572aa41bb5a4cbb",
+      "source_hash": "f9721bc684a6d2b00a0102a0730353af475adc483956639e7e7c566d4eeebcad",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-lapidei-artigianato-confartigianato.json.gz"
@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "fb1e41e421ade95cebead2fccc0b4c969471843c7b872811eaadd194a1ae1b63",
+      "source_hash": "47b6f9ae83a697274126896842ea4023f27812bb42589da5bd5633510140b965",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tabacco-apti",
       "ruleset_version": "2026.2",
-      "source_hash": "1c525fc78a95bf3b6b1aaec2412fbd5cd804795dc3be69fd576466f4a9353689",
+      "source_hash": "231aa60437521c3f58cdf9a5dbec0b0127bfb97743f1896cacc4728261f455f9",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tabacco-apti.json.gz"
@@ -5521,7 +5521,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "264510b95ea45d834f11a347442ac6b1e692542aef4cea2b91778a7d8bb044ea",
+      "source_hash": "66da5fb43f80c700340c64e6ae6e45031b25e893bf667ac13a1f5923c9b640d5",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "limitation/engine.json.gz",

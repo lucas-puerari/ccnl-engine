@@ -286,6 +286,7 @@ _COMPLETE_CCNLS = [
     "servizi-postali-appalto-fise",
     "sistemazioni-idraulico-forestali-impiegati",
     "studi-professionali-confprofessioni",
+    "tabacco-apti",
     "telecomunicazioni-asstel",
     "terziario-confesercenti",
     "tessile-smi",
@@ -316,8 +317,8 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 84/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 5." in page
+    assert f"**Complete: 85/{len(built.rows)} CCNLs**" in page
+    assert "complete except declared residuals: 4." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
@@ -334,7 +335,7 @@ def test_check_and_strict_modes(
     assert page.is_file()
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
-    assert "Complete: 84/136 CCNLs." in capsys.readouterr().out
+    assert "Complete: 85/136 CCNLs." in capsys.readouterr().out
 
 
 def test_a_census_error_fails_every_mode(
