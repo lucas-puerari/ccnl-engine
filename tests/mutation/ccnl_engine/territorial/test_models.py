@@ -40,6 +40,7 @@ def test_defaults_of_an_element() -> None:
     """TFR relevant, no extra months, apprentice reduction not stated, work days."""
     (loaded,) = table().elements
     assert loaded.tfr_relevant is True
+    assert loaded.percentage_base is False
     assert loaded.extra_months is False
     assert loaded.apprenticeship_pct_relevant is None
     assert loaded.day_kind == "work"
@@ -163,6 +164,19 @@ def test_a_daily_allowance_is_not_paid_on_extra_months() -> None:
         **element("evr", "monthly_allowance", value=series("5"), extra_months=True)
     )
     assert monthly.extra_months is True
+
+
+def test_only_a_pay_allowance_joins_the_percentage_base() -> None:
+    """A daily allowance or a fund rate is rejected, an hourly or monthly one taken."""
+    for kind, fields in (
+        ("daily_allowance", {"value": series("5")}),
+        ("fund_rate", {"employer_rate": series("0.01")}),
+    ):
+        with pytest.raises(ValidationError, match="joins the percentage base"):
+            _element(**element("x", kind, percentage_base=True, **fields))
+    for kind in ("hourly_allowance", "monthly_allowance"):
+        taken = _element(**element("x", kind, value=series("5"), percentage_base=True))
+        assert taken.percentage_base is True
 
 
 @pytest.mark.parametrize(

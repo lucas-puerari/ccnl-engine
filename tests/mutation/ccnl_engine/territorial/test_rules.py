@@ -100,12 +100,18 @@ def test_an_hourly_allowance_is_an_allowance_of_the_level() -> None:
     (placeholder,) = added.monthly.periods
     assert (placeholder.valid_from, placeholder.valid_until) == (date(2026, 1, 1), None)
     assert placeholder.value == 0
-    assert added.territorial is True
+    assert added.territorial is False
     assert added.tfr_relevant is True
     assert added.months_per_year == 12
     assert added.apprenticeship_pct_declared is False
     assert added.provenance is not None
     assert added.provenance.note == "test fixture"
+
+
+def test_an_allowance_in_the_percentage_base_is_counted_as_territorial() -> None:
+    """The ITS joins the base of the percentages that count territorial elements."""
+    added = _apply(its(percentage_base=True)).ccnl.level_by_code("1")
+    assert added.fixed_allowances[-1].territorial is True
 
 
 def test_a_monthly_allowance_keeps_its_flags() -> None:

@@ -27,6 +27,8 @@ ElementKind = Literal[
     "hourly_allowance", "monthly_allowance", "daily_allowance", "fund_rate"
 ]
 _ALLOWANCES = frozenset({"hourly_allowance", "monthly_allowance", "daily_allowance"})
+#: Allowances paid as elements of the level, which a percentage base reads.
+_PAY_ALLOWANCES = frozenset({"hourly_allowance", "monthly_allowance"})
 #: ISO 3166-2:IT code of a province: ``IT-`` and the two-letter sigla.
 ProvinceCode = Annotated[str, StringConstraints(pattern=r"^IT-[A-Z]{2}$")]
 
@@ -53,6 +55,11 @@ class TerritorialElement(BaseModel):
             an hourly allowance counts with the amount the run pays on the
             hours stated.
         tfr_relevant: Whether an allowance enters the TFR base.
+        percentage_base: Whether an allowance joins the base of the hourly
+            percentages of the CCNL that count territorial elements
+            (``HourlyPercentage.include_territorial``): the indennità
+            territoriale di settore of CCNL edilizia art. 24 point 3, not
+            an EVR, which has no incidence on any institute (art. 12).
         extra_months: Whether a monthly allowance is paid on the extra
             months too, and a fund rate charged on them.
         apprenticeship_pct_relevant: Whether the apprenticeship percentage
@@ -75,6 +82,7 @@ class TerritorialElement(BaseModel):
     employee_rate: TimeSeries | None = None
     rate_allowances: frozenset[str] = frozenset()
     tfr_relevant: bool = True
+    percentage_base: bool = False
     extra_months: bool = False
     apprenticeship_pct_relevant: bool | None = None
     day_kind: Literal["work", "site"] = "work"
@@ -93,6 +101,9 @@ class TerritorialElement(BaseModel):
                 raise ValueError(msg)
         elif amounts or self.employer_rate is None:
             msg = f"{self.code}: a fund rate states employer_rate and no amount"
+            raise ValueError(msg)
+        if self.percentage_base and self.kind not in _PAY_ALLOWANCES:
+            msg = f"{self.code}: only a pay allowance joins the percentage base"
             raise ValueError(msg)
         if self.kind == "daily_allowance" and self.extra_months:
             msg = f"{self.code}: a daily allowance is not paid on extra months"
