@@ -1258,7 +1258,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lapidei-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "b12b5fe63721e8f3ed37178cab49e21cfa74560b34cc05316ff1ae09da8647db",
+      "source_hash": "dc0e7f976a12d9261da871d1e58f567ca59554ae9a60086b354bdacb1d302762",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lapidei-industria.json.gz"
@@ -1360,7 +1360,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-arredamento-federlegno",
       "ruleset_version": "2026.2",
-      "source_hash": "bdd7f1e6441002730d32fc8b321db76409ff98b541019178a6038caa7e117e5b",
+      "source_hash": "ce362f61cd4524c79607ebf4e2dd473fe9fd3741711f00b2bb421e7fd2df0ad0",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-arredamento-federlegno.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "a45e657e7bf84f40231dbb0c1f2169b3497b0dd4464e838506a7efabb43aba37",
+      "source_hash": "91e2638f03efb363524a6dfec13b38db08b960765797295a894df48a991d3685",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"

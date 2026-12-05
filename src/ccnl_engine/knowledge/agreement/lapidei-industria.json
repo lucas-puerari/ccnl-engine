@@ -3189,7 +3189,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "b12b5fe63721e8f3ed37178cab49e21cfa74560b34cc05316ff1ae09da8647db",
+    "source_hash": "dc0e7f976a12d9261da871d1e58f567ca59554ae9a60086b354bdacb1d302762",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3782,6 +3782,40 @@
         "transformation": "La clausola autorizza il frazionamento orario, ma non equipara esplicitamente un numero di ore a una giornata: day_hours = null. Non prevede un riproporzionamento per il part-time né indica una decorrenza specifica per questa clausola.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.20",
+        "base": "pay",
+        "mission_from_hours": "24"
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lapidei-industria-travel-source",
+            "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          },
+          "page": "38",
+          "section": "Art. 39, commi 5–6",
+          "quote": "Al lavoratore in missione, qualora questa superi le 24 ore, deve essere corrisposta una indennità pari al 20% della retribuzione giornaliera per tutto il periodo di durata della trasferta. Tale indennità, che non fa parte della retribuzione a nessun effetto del rapporto di lavoro, serve a compensare il maggior disagio e gli eventuali prolungamenti o anticipazioni di orario."
+        },
+        "transformation": "The diaria of the trasferta as a share of the daily pay (pi proposal with quote checked on the signed text; conditions in work_rules.travel_allowance).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2020-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-lapidei-industria-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -4070,6 +4104,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-lapidei-industria-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta diaria against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]

@@ -440,6 +440,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-legno-arredamento-federlegno-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta diaria against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -5350,7 +5371,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "bdd7f1e6441002730d32fc8b321db76409ff98b541019178a6038caa7e117e5b",
+    "source_hash": "ce362f61cd4524c79607ebf4e2dd473fe9fd3741711f00b2bb421e7fd2df0ad0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6036,6 +6057,44 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf)."
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.30",
+        "base": "pay",
+        "divisor": "26",
+        "mission_from_hours": "24"
+      },
+      "long_mission_discount": "0.3333333333333333333333333333",
+      "habitual_discount": "0",
+      "outside_municipality_only": false,
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "legno-arredamento-federlegno-travel-source",
+            "title": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          },
+          "page": "51",
+          "section": "Art. YYY, lett. d e commi successivi (Trasferta)",
+          "quote": "d) una indennità di trasferta pari al 30% della normale retribuzione giornaliera. L’indennità di cui al punto d) non sarà dovuta nel caso in cui l'assenza dalla sede per missione non superi le 24 ore. Quando la missione abbia una durata superiore alle 24 ore, tale indennità verrà corrisposta per tutta la durata della missione stessa."
+        },
+        "transformation": "The diaria of the trasferta as a share of the daily pay (pi proposal with quote checked on the signed text; conditions in work_rules.travel_allowance).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2020-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-legno-arredamento-federlegno-travel"
+        }
       }
     }
   }
