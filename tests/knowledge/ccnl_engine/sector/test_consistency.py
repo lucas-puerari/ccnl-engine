@@ -36,7 +36,14 @@ _FIXED_TERM = {
 _FIXED_TERM_DEFAULT = ("0.014", "0.005")
 #: Sectors whose TFR deducts the 0.50% of L. 297/1982 art. 3 c. 15 and
 #: takes the compensation of D.Lgs. 252/2005 art. 10 (see TfrRules).
-_TFR_DEDUCTED = {"artigianato", "credito", "edilizia", "industria", "terziario"}
+_TFR_DEDUCTED = {
+    "artigianato",
+    "credito",
+    "edilizia",
+    "industria",
+    "spettacolo",
+    "terziario",
+}
 
 
 def _strip(node: object) -> object:

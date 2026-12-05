@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "radiotelevisive-televisivo",
-  "requirements": [
-    {
-      "id": "fpls_high_pay_contributions",
-      "institute": "inps_employer",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "INPS: the employees of radio and television companies, administrative and technical staff included, are insured with the FPLS (D.M. 15 March 2005, G.U. 80/2005, voce 17: 'impiegati amministrativi e tecnici dipendenti [...] dalle imprese radiofoniche, televisive o di audiovisivi'). The broadcasters have CSC 1.18.08 (ATECO 60.10/60.20, INPS circ. 80/2014 all. 1, p. 201) but are outside the CIGO of art. 10 D.Lgs. 148/2015, so they pay the FIS and, over 15 employees, the CIGS. The FPLS minor rates of a permanent worker (malattia 2.22 for every category, maternità 0.46, CUAF 0.68, NASpI 1.61, Fondo garanzia 0.20; INPS circ. 124/2017 and 56/2024) with FIS and CIGS give the same totals as the terziario file (malattia 2.44 + maternità 0.24), which is used. Not modelled: the FPLS solidarity of 5% (2.5 employer, 2.5 worker) plus 0.5% worker on the pay above the annual massimale of the workers enrolled after 1995, and the daily massimale bands (892 euro a day and its multiples) of those enrolled before 1996 (INPS circ. 6/2026 pp. 6-10): they concern only pay above those thresholds.",
-      "calculation": "ccnl/radiotelevisive-televisivo:coverage.notes",
-      "state": "unverified",
-      "remediation": "Model the FPLS solidarity above the annual massimale and the daily bands of the workers enrolled before 1996, then remove this note.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "radiotelevisive-televisivo/fpls_high_pay_contributions"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

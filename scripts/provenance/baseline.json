@@ -119,6 +119,14 @@
       "inps.public_funds.cpug.end_of_service": "assumed",
       "inps.public_life_insurance": "assumed"
     },
+    "contribution/2027/spettacolo.json": {
+      "apprentice": "assumed",
+      "inps": "assumed",
+      "inps.employee_additional": "assumed",
+      "inps.fis_reduction": "assumed",
+      "inps.fpls": "assumed",
+      "inps.minimum_base": "assumed"
+    },
     "contribution/2027/terziario.json": {
       "apprentice": "assumed",
       "inps": "assumed",
@@ -198,6 +206,16 @@
       "fixed_term_additional_rate": "assumed",
       "irpef_brackets": "assumed",
       "tfr": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/spettacolo.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
       "trattamento_integrativo": "assumed",
       "ulteriore_detrazione": "assumed"
     },
@@ -427,12 +445,6 @@
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
-    ],
-    "agreement/radiotelevisive-radiofonico.json": [
-      "radiotelevisive-radiofonico/fpls_high_pay_contributions"
-    ],
-    "agreement/radiotelevisive-televisivo.json": [
-      "radiotelevisive-televisivo/fpls_high_pay_contributions"
     ],
     "agreement/sanita-privata-aiop-aris.json": [
       "sanita-privata-aiop-aris/daily_rotating_shift_allowances",

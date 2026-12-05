@@ -588,6 +588,96 @@
       }
     },
     {
+      "id": "rule_contribution_2027_spettacolo_apprentice",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/spettacolo.json#apprentice",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/spettacolo.json#apprentice"
+        ]
+      }
+    },
+    {
+      "id": "rule_contribution_2027_spettacolo_inps",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/spettacolo.json#inps",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/spettacolo.json#inps"
+        ]
+      }
+    },
+    {
+      "id": "rule_contribution_2027_spettacolo_inps_employee_additional",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/spettacolo.json#inps.employee_additional",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/spettacolo.json#inps.employee_additional"
+        ]
+      }
+    },
+    {
+      "id": "rule_contribution_2027_spettacolo_inps_fis_reduction",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/spettacolo.json#inps.fis_reduction",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/spettacolo.json#inps.fis_reduction"
+        ]
+      }
+    },
+    {
+      "id": "rule_contribution_2027_spettacolo_inps_fpls",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/spettacolo.json#inps.fpls",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/spettacolo.json#inps.fpls"
+        ]
+      }
+    },
+    {
+      "id": "rule_contribution_2027_spettacolo_inps_minimum_base",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/spettacolo.json#inps.minimum_base",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/spettacolo.json#inps.minimum_base"
+        ]
+      }
+    },
+    {
       "id": "rule_contribution_2027_terziario_apprentice",
       "institute": "inps_employee",
       "variant": "all",
@@ -1514,6 +1604,126 @@
       "links": {
         "rules": [
           "sector/2027/pubblica-amministrazione.json#ulteriore_detrazione"
+        ]
+      }
+    },
+    {
+      "id": "rule_sector_2027_spettacolo_complementary_pension",
+      "institute": "pension_fund_contribution",
+      "variant": "all",
+      "rule": "sector/2027/spettacolo.json#complementary_pension",
+      "calculation": "pension_fund_contribution",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "sector/2027/spettacolo.json#complementary_pension"
+        ]
+      }
+    },
+    {
+      "id": "rule_sector_2027_spettacolo_fixed_term_additional_rate",
+      "institute": "inps_employer",
+      "variant": "all",
+      "rule": "sector/2027/spettacolo.json#fixed_term_additional_rate",
+      "calculation": "inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "sector/2027/spettacolo.json#fixed_term_additional_rate"
+        ]
+      }
+    },
+    {
+      "id": "rule_sector_2027_spettacolo_irpef_brackets",
+      "institute": "irpef",
+      "variant": "all",
+      "rule": "sector/2027/spettacolo.json#irpef_brackets",
+      "calculation": "irpef",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "sector/2027/spettacolo.json#irpef_brackets"
+        ]
+      }
+    },
+    {
+      "id": "rule_sector_2027_spettacolo_tfr",
+      "institute": "tfr",
+      "variant": "all",
+      "rule": "sector/2027/spettacolo.json#tfr",
+      "calculation": "tfr",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "sector/2027/spettacolo.json#tfr"
+        ]
+      }
+    },
+    {
+      "id": "rule_sector_2027_spettacolo_tfr_additional_ivs",
+      "institute": "tfr",
+      "variant": "all",
+      "rule": "sector/2027/spettacolo.json#tfr.additional_ivs",
+      "calculation": "tfr",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "sector/2027/spettacolo.json#tfr.additional_ivs"
+        ]
+      }
+    },
+    {
+      "id": "rule_sector_2027_spettacolo_tfr_compensation",
+      "institute": "tfr",
+      "variant": "all",
+      "rule": "sector/2027/spettacolo.json#tfr.compensation",
+      "calculation": "tfr",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "sector/2027/spettacolo.json#tfr.compensation"
+        ]
+      }
+    },
+    {
+      "id": "rule_sector_2027_spettacolo_trattamento_integrativo",
+      "institute": "trattamento_integrativo",
+      "variant": "all",
+      "rule": "sector/2027/spettacolo.json#trattamento_integrativo",
+      "calculation": "trattamento_integrativo",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "sector/2027/spettacolo.json#trattamento_integrativo"
+        ]
+      }
+    },
+    {
+      "id": "rule_sector_2027_spettacolo_ulteriore_detrazione",
+      "institute": "ulteriore_detrazione_lavoro",
+      "variant": "all",
+      "rule": "sector/2027/spettacolo.json#ulteriore_detrazione",
+      "calculation": "ulteriore_detrazione_lavoro",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "sector/2027/spettacolo.json#ulteriore_detrazione"
         ]
       }
     },
