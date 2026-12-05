@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.working_time.overlap.rules import bands_overlap
+from ccnl_engine.working_time.overlap import rules as overlap
 from ccnl_engine.working_time.overtime.multiweek import MultiweekExcess
 from ccnl_engine.working_time.overtime.quota import OvertimeExemptQuota
 from ccnl_engine.working_time.overtime.supplementary import SupplementaryExcess
@@ -258,7 +258,7 @@ class TimeSupplements(BaseModel):
         collisions = {
             k.split("/")[0]: [b.code for b in found]
             for k, found in unconditional.items()
-            if bands_overlap(found)
+            if overlap.bands_overlap(found, overlap.overtime_terms)
         }
         if collisions:
             details = "; ".join(
@@ -292,7 +292,7 @@ class TimeSupplements(BaseModel):
         clashes = [
             f"{work}/{role}: {[b.code for b in found]}"
             for (work, role, *_), found in groups.items()
-            if bands_overlap(found)
+            if overlap.bands_overlap(found, overlap.supplement_terms)
         ]
         if clashes:
             msg = "Ambiguous SupplementBand collisions: " + "; ".join(sorted(clashes))
