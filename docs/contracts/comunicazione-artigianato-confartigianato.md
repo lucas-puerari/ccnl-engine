@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, travel_allowance, worker_category |
+| **Limits of this contract** | base_salary, travel_allowance, worker_category |
 
-7 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-18 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ termine del periodo di apprendistato al lordo delle ritenute previdenziali. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 59 (PDF p. 51) and 64 (p. 54) of the signed CCNL, OCR; the renewal of 2024 checked. | corrected | Art. 59 d): operai, holidays on a Sunday or the compensatory rest day paid 1/6 of the weekly hours; art. 64: impiegati, a 26th, 4 November included. Recorded as work_rules.sunday_holidays with by_category[operaio]. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:night_holiday], bands[4:sunday], bands[5:holiday_compensatory_rest], bands[6:day_shift], bands[7:night_shift].<br>hours_paid_apart: festività, night festività and rest day paid apart (art. 64), festivo with compensatory rest only the 10%.<br>Travel: 10.00 a day beyond 50 km and outside the municipality (art. 53), abroad not distinguished by the text; 10-day monthly cap declared as a limitation. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi of the imprese artigiane from December 2024 against the signed tables of the renewal of 18 November 2024, read on the page image. | corrected | 32 minimi cited on the signed table (p. 2).<br>Corrected: 1A 2024-12-01: 2363.59 -> 2415.24; 1A 2025-07-01: 2426.83 -> 2478.48; 1A 2026-03-01: 2490.07 -> 2541.72; 1A 2026-11-01: 2546.29 -> 2597.94; 1B 2024-12-01: 2105.23 -> 2105.03 |
+| 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 
 ## Salary table
 
@@ -197,13 +198,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Absorb the individual superminimo into the art. 71 allowance up to half of its amount.
-
-!!! warning "comunicazione-artigianato-confartigianato/inps_sector_rates_unsourced · inps_employer · impact unknown · unsourced"
-    INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.
 
 !!! warning "comunicazione-artigianato-confartigianato/travel_monthly_day_cap · travel_allowance · impact yes · open"
     TRAVEL CAP (Art. 53, PDF p. 47): the 10.00 a day is due 'per un massimo di 10 giornate lavorative al mese'. The engine prices each trasferta day on its own and does not stop at the tenth day of the month.
@@ -410,6 +404,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 43 (parte I, text of 27 February 2018, not changed by the renewal of 18 November 2024), PDF p. 43, https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf, sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513): 'L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiungerà il limite predetto anche con più malattie.' Modelled as sickness_rules.comporto_windows; 12 months as 365 days, within the 21 months before the day.
+    
+    INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
     
 
 ## Raw data

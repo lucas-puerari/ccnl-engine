@@ -33,10 +33,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | inps_employer |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-05-20 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2026-10-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Apprentice pay (prospetto apprendistato professionalizzante, PDF p. 1): the elements the percentage applies to, read in the cited file by sha256. | corrected | apprenticeship_pct_relevant RESPONSABILE_TECNICO = false: La tabella percentualizza la retribuzione tabellare, non l’indennità separata di responsabile tecnico; quest’ultima richiede designazione e qualifica.<br>Clause: mesi          %        retribuzione tabellare            tot.mese          %      retrib. tabellare            mensile |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:rest_day]: the bundle already has a rest_day band; bands[3:sunday]: the bundle already has a sunday band; travel: kind none applied by hand; none.shift_work: skipped.<br>Night band U_NIGHT_0: hours_paid_apart set to false. Art. 14 (PDF p. 22) fixes 40 weekly hours and the hourly pay as the monthly pay divided by 173, so an ordinary night hour is already in the monthly pay; art. 16 (PDF p. 23) adds 35%, not a second hourly pay. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 
 ## Salary table
 
@@ -114,13 +115,6 @@ percentage: 0.85
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "acconciatura-estetica-confartigianato/inps_sector_rates_unsourced · inps_employer · impact unknown · unsourced"
-    INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -311,6 +305,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
     
     APPRENTICESHIP from 1 October 2024 (renewal of 20 May 2024, scanned p. 6 read on the image), percentages by semester of the pay of the final level: Tabella 1, gruppo 1 (5 years) 70 70 70 78 85 85 90 90 95 100: track gruppo_1; Tabella 3, gruppo 1 with a post-compulsory school title or qualification (4 years and 6 months, p. 4) 70 70 70 78 85 85 90 90 100: track gruppo_1_ridotto; Tabella 2, gruppo 2 (18 months) 70 80 100: track gruppo_2; Tabella 4, gruppo 3 (3 years) 70 70 70 78 85 85: track gruppo_3. Level 3 is the destination of several tracks: state Apprentice.track. Not modelled: the 3-year cap of the apprentices of non-artisan small and medium firms and the extension of the duration by a suspension of 60 days or more (p. 4).
+    
+    INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
     
 
 ## Raw data

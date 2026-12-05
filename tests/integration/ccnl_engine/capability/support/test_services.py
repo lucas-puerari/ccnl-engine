@@ -84,7 +84,6 @@ def test_bundled_missing_notes_and_limitations() -> None:
         "pulizia-artigianato-confartigianato": [
             "base_salary",
             "holiday_work",
-            "inps_employer",
             "night_work",
             "overtime",
         ],
