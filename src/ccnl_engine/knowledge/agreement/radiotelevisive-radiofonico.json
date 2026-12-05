@@ -1595,7 +1595,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "7e61cb240de4090f9a06193b83f5feefebaf93ad862fed30c3c7a672bca51561"
+    "source_hash": "0121df74f8a2c5d8c5b5f47a9b34ee0a8a29444b29a20005f0cc2fefa0aba33b"
   },
   "work_rules": {
     "notice": {
@@ -1739,7 +1739,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-time-supplements"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -1780,7 +1780,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-time-supplements"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -1821,7 +1821,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-time-supplements"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -1862,7 +1862,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-time-supplements"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -1903,7 +1903,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-time-supplements"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -1944,7 +1944,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-time-supplements"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -1985,7 +1985,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-time-supplements"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         }
@@ -2014,7 +2014,7 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-time-supplements"
+          "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
         }
       },
       "overtime_bands": [
@@ -2057,7 +2057,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2101,7 +2101,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2146,7 +2146,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2189,7 +2189,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2233,7 +2233,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2278,7 +2278,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2322,7 +2322,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2367,7 +2367,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2413,7 +2413,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2457,7 +2457,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2502,7 +2502,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         },
@@ -2548,7 +2548,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-radiotelevisive-radiofonico-overtime"
+              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
             }
           }
         }
