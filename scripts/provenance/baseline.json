@@ -246,9 +246,6 @@
     }
   },
   "open_limitations": {
-    "agreement/anas.json": [
-      "anas/una_tantum_2025"
-    ],
     "agreement/assicurazioni-ania.json": [
       "assicurazioni-ania/inps_sector_rates_unsourced",
       "assicurazioni-ania/sickness_serious_extensions"
