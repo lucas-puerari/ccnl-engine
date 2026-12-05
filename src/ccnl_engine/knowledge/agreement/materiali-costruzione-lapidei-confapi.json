@@ -335,6 +335,29 @@
           "levels.fixed_allowances",
           "parameters.seniority_increments"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-materiali-costruzione-lapidei-confapi-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:day_shift]: the bundle already has a day_shift band; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2700,7 +2723,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "22f54534e5649311241ddc2a50d333e7dc693bde5c4998fd3e6c5968192d99e3"
+    "source_hash": "3d95afe3192862a75a6e45ae5f54debecd9f57e3bbf50b4ce2334ed33e73662c"
   },
   "work_rules": {
     "insured_absence": {
@@ -2820,12 +2843,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-materiali-costruzione-lapidei-confapi-time-supplements"
+          "review_id": "2026-12-05-ai-materiali-costruzione-lapidei-confapi-time-supplements"
         }
       },
       "supplement_bands": [

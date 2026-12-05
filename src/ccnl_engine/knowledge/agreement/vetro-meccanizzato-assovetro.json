@@ -4577,6 +4577,29 @@
           "parameters.employer_funds",
           "parameters.additional_months"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-vetro-meccanizzato-assovetro-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[2:holiday], bands[3:rest_day], bands[7:night_holiday_shift_compensatory_rest].",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:sunday]: more sunday bands the engine cannot tell apart; bands[8:day_shift]: more day_shift bands the engine cannot tell apart; bands[9:day_shift]: more day_shift bands the engine cannot tell apart; bands[10:night_shift]: more night_shift bands the engine cannot tell apart; bands[11:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -4589,7 +4612,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "e19840cf5c31aeeef28ab2949cf62037cbb7391dbd635a917b42529646902d4b"
+    "source_hash": "a45e657e7bf84f40231dbb0c1f2169b3497b0dd4464e838506a7efabb43aba37"
   },
   "work_rules": {
     "parental_hourly": {
@@ -4670,6 +4693,160 @@
           "transformation": "Dal 2004 le due quote di 4/175 della retribuzione mensile, entrambe pagate in agosto, sommano 8/175: month 8, hours 8, hourly_divisor 175. Non dipende dalla coincidenza del 4 novembre con la domenica e non va aggiunto a holidays."
         }
       }
+    },
+    "time_supplements": {
+      "hourly_base_method": "gross_incl_allowances",
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          "page": "100",
+          "section": "Art. 28, commi 1-2",
+          "quote": "A partire dal !° gennaio 2001 la retribuzione oraria si ottiene dividendo la retribuzione mensile\nper 173.\n\nAgli effetti di cui sopra si intende per retribuzione mensile quella composta dai seguenti elementi:\n\n- retribuzione minima tabellare (composta da minimo tabellare più indennità di posizione\norganizzativa nelle aziende delle prime lavorazioni del vetro — settori meccanizzati), scatti di anzianità,\neventuale elemento retributivo individuale di cui all'art. 35, eventuali superminimi, indennità di\ncontingenza (per le aziende delle seconde lavorazioni del vetro e per le aziende della produzione del\nvetro a mano, a soffio e con macchine semiautomatiche)."
+        },
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-time-supplements"
+        }
+      },
+      "supplement_bands": [
+        {
+          "code": "U_HOLIDAY_2",
+          "description": "Festività dell’art. 23; ore festive in aggiunta alla mensilità.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "- lavoro In giorni FEStIVI............coitrrrirrrerrrierricrrensererereoniereenio: 55%"
+            },
+            "transformation": "Festività dell’art. 23; ore festive in aggiunta alla mensilità.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_3",
+          "description": "Lavoro nel riposo compensativo domenicale.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, definizione lavoro festivo ed elenco maggiorazioni",
+              "quote": "- lavoro In giorni FEStIVI............coitrrrirrrerrrierricrrensererereoniereenio: 55%"
+            },
+            "transformation": "Lavoro nel riposo compensativo domenicale.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST_7",
+          "description": "Turno notturno domenicale, con riposo compensativo.",
+          "work": "night_holiday_shift_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.58"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "93",
+              "section": "Art. 20, elenco maggiorazioni",
+              "quote": "- lavoro domenicale notturno compreso in turni avvicendati 58,00%"
+            },
+            "transformation": "Turno notturno domenicale, con riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-time-supplements"
+            }
+          }
+        }
+      ]
     }
   }
 }

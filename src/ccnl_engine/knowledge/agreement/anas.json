@@ -275,8 +275,8 @@
           }
         ],
         "findings": [
-          "Applied: hourly_base, bands[3:sunday].",
-          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:night_holiday]: the bundle already has a night_holiday band; bands[4:day_shift]: the bundle already has a day_shift band; bands[5:night_shift]: the bundle already has a night_shift band; travel: kind share applied by hand."
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:night_holiday]: the bundle already has a night_holiday band; bands[3:sunday]: the bundle already has a sunday band; bands[4:day_shift]: the bundle already has a day_shift band; bands[5:night_shift]: the bundle already has a night_shift band; travel: kind share applied by hand."
         ],
         "independence": "separate_model",
         "checked": [
@@ -2131,7 +2131,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "f69cf006a365287415c8be576aa2516f661236bedfa69df2a3c09a94e1368651",
+    "source_hash": "56f73d9d84da291e27b8227c6982cc07dd92b0f3416d61a33059a3361bdfb198",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

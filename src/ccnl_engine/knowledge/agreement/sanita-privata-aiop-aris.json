@@ -2153,7 +2153,7 @@
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
     "verification_status": "unverified",
-    "source_hash": "ffa89858bf6d136034b62d073b03975529fb813129c41c6ecc9e14bde7e6fcdf",
+    "source_hash": "efbab9e917faae26b3ca33c6b0fc6a56d9d592b01dae168160712c9fe4eb7e62",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2486,12 +2486,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-sanita-privata-aiop-aris-time-supplements"
+          "review_id": "2026-12-05-ai-sanita-privata-aiop-aris-time-supplements"
         }
       }
     },
@@ -2946,6 +2946,29 @@
       {
         "id": "2026-12-04-ai-sanita-privata-aiop-aris-time-supplements",
         "date": "2026-12-04",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday_compensatory_rest]: more holiday_compensatory_rest bands the engine cannot tell apart; bands[2:holiday_compensatory_rest]: more holiday_compensatory_rest bands the engine cannot tell apart; bands[3:sunday]: more sunday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:day_shift]: work/role/rate not applicable (ausiliari specializzati e personale sanitario/tecnico destinato esclusivamente a diagnosi, cura e riabilitazione, con rotazione su tre turni); bands[6:day_shift]: work/role/rate not applicable (operatori su almeno due turni antimeridiano e pomeridiano con effettiva rotazione); travel: kind quotas applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-sanita-privata-aiop-aris-time-supplements",
+        "date": "2026-12-05",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",

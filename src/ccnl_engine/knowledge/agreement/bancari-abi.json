@@ -1869,7 +1869,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "99094a011bd634949d06e6bffb7f3579744241a27ffaf0da5b2fdb40bcd143c0",
+    "source_hash": "28927061245091556ea9de37156c271282a21461761650d78410dfb3f82dd290",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1894,12 +1894,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+          "review_id": "2026-12-05-ai-bancari-abi-time-supplements"
         }
       },
       "overtime_bands": [
@@ -2980,6 +2980,33 @@
         "findings": [
           "Applied: hourly_base, bands[0:rest_day], bands[1:sunday], bands[2:holiday], bands[3:day_shift], bands[4:night_shift], none.night_work.",
           "Left out: travel: kind quotas applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-bancari-abi-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/accordo-di-rinnovo-23-11-2023.pdf",
+            "sha256": "0e9f61004ff3d713f586e3805772eff0fe23f017f37d85edd804668eba87bae7"
+          },
+          {
+            "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
+            "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:rest_day]: the bundle already has a rest_day band; bands[1:sunday]: the bundle already has a sunday band; bands[2:holiday]: the bundle already has a holiday band; bands[3:day_shift]: the bundle already has a day_shift band; bands[4:night_shift]: the bundle already has a night_shift band; travel: kind quotas applied by hand; none.night_work: skipped."
         ],
         "independence": "separate_model",
         "checked": [

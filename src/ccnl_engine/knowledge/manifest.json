@@ -167,7 +167,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/anas",
       "ruleset_version": "2026.2",
-      "source_hash": "f69cf006a365287415c8be576aa2516f661236bedfa69df2a3c09a94e1368651",
+      "source_hash": "56f73d9d84da291e27b8227c6982cc07dd92b0f3416d61a33059a3361bdfb198",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/anas.json.gz"
@@ -303,7 +303,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bancari-abi",
       "ruleset_version": "2026.2",
-      "source_hash": "99094a011bd634949d06e6bffb7f3579744241a27ffaf0da5b2fdb40bcd143c0",
+      "source_hash": "28927061245091556ea9de37156c271282a21461761650d78410dfb3f82dd290",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bancari-abi.json.gz"
@@ -320,7 +320,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bcc-credito-cooperativo",
       "ruleset_version": "2026.2",
-      "source_hash": "3d8ce6e6dbc654a4e6e9f96b743032d1bfe9de6e4a72d5f1c277ad1e915409ec",
+      "source_hash": "ba2ae5c51b82bfaa23f84fb3db33b810cecd7b89da20d0a699a0bf1448101419",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bcc-credito-cooperativo.json.gz"
@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "dcbfea125b4f46c979987425fd6f3c228e615536fcb6f59823a8fd70e488c3c2",
+      "source_hash": "0754933a4c70328e38b6c60d3c1f24e3648ec9815409fa165ad6dd39166c2ec3",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "12aa6126f2fffd992430ce3fcb179e504e85aafa1452e09a6951a87d587b621e",
+      "source_hash": "0f32c3975a6a670de45e4c9fc310387a609591b4ba7eefbc6367e9e15e0034d5",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -796,7 +796,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-cooperative-ancpl",
       "ruleset_version": "2026.1",
-      "source_hash": "3a08a1eef12bfdabf51f36264ffaf2dfc6e7c209a46985e7d0269aefe5d0579a",
+      "source_hash": "549291a417f27eeb8128110fee565e81925f281458d3e94c1891337d263a99c0",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-cooperative-ancpl.json.gz"
@@ -1139,7 +1139,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/igiene-ambientale-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "bd7820599a431f6ce24bd98c2b6fe7c8d191c3998bcb2ce664a28b363bdc2d05",
+      "source_hash": "08bab68af8f6af1a734e5ccb466e5ee197204ee00d6369b230e64dcfd3175e79",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/igiene-ambientale-utilitalia.json.gz"
@@ -1258,7 +1258,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lapidei-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "d75e68ec747453c7f254971ee503904dc1a6ccd10afe8a2b7523772d5200e0dd",
+      "source_hash": "b12b5fe63721e8f3ed37178cab49e21cfa74560b34cc05316ff1ae09da8647db",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lapidei-industria.json.gz"
@@ -1360,7 +1360,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-arredamento-federlegno",
       "ruleset_version": "2026.2",
-      "source_hash": "153b24d068879011a7725d765b8bae0356d23b573a1f43000a087f0e4501c4b1",
+      "source_hash": "bdd7f1e6441002730d32fc8b321db76409ff98b541019178a6038caa7e117e5b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-arredamento-federlegno.json.gz"
@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "22f54534e5649311241ddc2a50d333e7dc693bde5c4998fd3e6c5968192d99e3",
+      "source_hash": "3d95afe3192862a75a6e45ae5f54debecd9f57e3bbf50b4ce2334ed33e73662c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "c61b2c5b82c201a05212ad0b36055430af1773a2591662a962944e62100e8572",
+      "source_hash": "c0e3aaa850ad626c81cbdb509be0b2cfe49eb84cd23833522732a352edb7bea6",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"
@@ -1751,7 +1751,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/poste-italiane-k700",
       "ruleset_version": "2026.2",
-      "source_hash": "68bd48f6c11816443d5943deabe48f4d5eb05d6d5b05c557266715f93365d637",
+      "source_hash": "2df1077a5d53a57962da193f78c3399e92bc101522f9285af45c781cb4617566",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/poste-italiane-k700.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "9dc8e7e7b24e4898dcb7e103c36eb667ba1f320c6ad4a3f5a8ffc777fa1fae99",
+      "source_hash": "7d8f704b8c984df86e9cc3531fb4c9a2028879fe64f27c407181722d28fcc667",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "ffa89858bf6d136034b62d073b03975529fb813129c41c6ecc9e14bde7e6fcdf",
+      "source_hash": "efbab9e917faae26b3ca33c6b0fc6a56d9d592b01dae168160712c9fe4eb7e62",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "e19840cf5c31aeeef28ab2949cf62037cbb7391dbd635a917b42529646902d4b",
+      "source_hash": "a45e657e7bf84f40231dbb0c1f2169b3497b0dd4464e838506a7efabb43aba37",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"
