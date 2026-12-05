@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 58 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 61 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-22 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:holiday], bands[3:sunday].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (personale con qualifica notturna); travel: kind share applied by hand; none.shift_work: skipped.<br>Art. 223 cc. 1-2 (p. 162, OCR checked on the page): ordinary night 25%, 12% for the staff with a night qualification (role qualifica_notturna); art. 222: one or two daily shifts with no shift premium (none_in_ccnl); the trasferta of the proposal (15% of 1/26, 10% under 24 hours past 6, 10% for habitual travel). |
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime and seniority cadence by comparto (CNEL 246905, a scan): arts. 226 and 298 read on the page images; the other comparti from the OCR of a pi job. | corrected | Overtime was {'OT_DIURNO': 0.15, 'OT_DIURNO_EXTRA': 0.2, 'OT_FESTIVO': 0.3, 'OT_NOTTURNO': 0.5}: none of these rates had a source. Now 30% daytime, 60% night, festivo at the daytime rate; the 41-48 hour band removed.<br>Seniority cadence by comparto and agenzie overtime declared as a limitation. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Seniority cadence of the pubblici esercizi, art. 320 (CNEL 246905, OCR of a pi job). | corrected | Pubblici esercizi and aziende minori: 48-month increments from 2018 (were 36). |
+| 2026-12-05 | claude-opus-5-5 (ai) | Seniority by comparto and agenzie overtime, read on the page images of CNEL 246905 (arts. 164, 320, 339, 364, 385, 394, 395, 407, 408, Allegato G) and of the renewal of 18 July 2018, CNEL 90033 (PDF p. 64). | corrected | Ristorazione collettiva: 48-month increments from 2018 (were the 36 of the alberghi); its own rule is the service at the outgoing contractor (art. 339 c. 2), a seniority start the caller states.<br>Stabilimenti balneari and alberghi diurni: the increments of arts. 364 and 385 match those of the sub-sector pubblici_esercizi they are paid with.<br>Agenzie di viaggio: sub-sector agenzie_viaggio with 36-month increments (eight for the staff in service on 30 April 1990), festivo overtime 40%, night overtime 50% and ordinary festivo 40% (were 30%, 60% and 20%).<br>Still open: the increment in progress on 31 December 2017 at 36 months, and the agenzie increments matured before 1 July 1993. |
 
 ## Salary table
 
@@ -120,11 +121,11 @@ percentage: 0.95
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! warning "turismo-confesercenti/seniority_cadence_by_comparto · seniority · impact yes · open"
-    SENIORITY BY COMPARTO (Art. 164, PDF p. 120; arts. 320, 364, 385): the pubblici esercizi and the aziende minori pay quadriennial increments from 2018, modelled as the sub-sectors pubblici_esercizi and aziende_minori. Not modelled: the stabilimenti balneari (art. 364) and the alberghi diurni (art. 385), also quadriennial, which are not sub-sectors of this file; the ristorazione collettiva (title X); the triennial increments matured before 2018; the agenzie di viaggio overtime (art. 394: night 50%, festivo 40%).
+    SENIORITY BY COMPARTO (CNEL 246905: art. 164, PDF p. 120; arts. 320, 364, 385, 407, 408): six increments at the same amounts by level in every comparto. The alberghi and campeggi (the file's own rule) every 36 months; the pubblici esercizi and their aziende minori (art. 320, p. 213), the stabilimenti balneari (art. 364, p. 237) and the alberghi diurni (art. 385, pp. 248-249), all of the sub-sector pubblici_esercizi or aziende_minori, and the ristorazione collettiva (ristorazione_collettiva, art. 320) every 48 months from 1 January 2018; the agenzie di viaggio (agenzie_viaggio, art. 407, p. 263) every 36 months, eight for the staff in service on 30 April 1990 (art. 408, in_service_cohort, read from the stated employment period). The special rule of the ristorazione collettiva is that of the cambi di gestione (art. 339 c. 2, p. 222): the incoming contractor counts 'l'intero periodo di servizio prestato senza interruzione presso la gestione uscente', which the caller states as the start of the recognised seniority (SeniorityFact.since). The agenzie overtime (art. 394, pp. 257-258: 30% daytime, 40% festivo, 50% night from 22 to 6, 'non sono cumulabili fra loro') and ordinary festivo (art. 395, p. 258: 40%) replace the bands of the other comparti; the 22-6 window and the exclusion of regular night shifts are the caller's classification of the hours. Not modelled: the increment in progress on 31 December 2017 in the comparti that turned quadriennial, which still matures after three years (arts. 320, 364, 385 c. 2: 'resta valida la disciplina di cui all'articolo 158 del CCNL Turismo 4 marzo 2010'; renewal of 18 July 2018, CNEL 90033, PDF p. 64): the engine counts the whole service every 48 months, so a worker of those comparti in service before 2018 can be paid an increment in a different month; and the agenzie increments of the staff in service on 30 April 1990 matured before 1 July 1993, re-proportioned by art. 317 of the CCNL of 22 July 2003 (art. 408 c. 2, p. 264), which are priced at the amounts of art. 407.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the balneari and alberghi diurni sub-sectors with 48-month increments, the ristorazione collettiva rule of title X and the agenzie overtime.
+    **Remediation:** Count the increment in progress on 31 December 2017 at 36 months and the later ones at 48, and re-proportion the agenzie increments matured before 1 July 1993 by art. 317 of the CCNL of 2003.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -291,7 +292,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 ??? note "Coverage notes"
     CCNL H058 — Assoturismo-Confesercenti. Conglobated. 10 levels: 7-6-6S-5-4-3-2-1-QB-QA. Divisor 172, 14 months. Seniority 36-month cadence, max 6. 5 tranches: Jul-2024 to Nov-2027.
     
-    SUB-SECTORS: the file's own table is that of the alberghi and campeggi; the pubblici esercizi, stabilimenti balneari and alberghi diurni (EmployerProfile.subsector pubblici_esercizi), their aziende minori (aziende_minori, arts. 291 and 345) and the ristorazione collettiva (ristorazione_collettiva, pp. 42-45: the same amounts as the pubblici esercizi, with the 2025 and 2026 tranches in September) are paid the tables of the ipotesi of 22 July 2024.
+    SUB-SECTORS: the file's own table is that of the alberghi and campeggi; the pubblici esercizi, stabilimenti balneari and alberghi diurni (EmployerProfile.subsector pubblici_esercizi), their aziende minori (aziende_minori, arts. 291 and 345) and the ristorazione collettiva (ristorazione_collettiva, pp. 42-45: the same amounts as the pubblici esercizi, with the 2025 and 2026 tranches in September) are paid the tables of the ipotesi of 22 July 2024. The agenzie di viaggio (agenzie_viaggio) have their own seniority, overtime and festivo rules and are paid the file's own table.
     
     Indennita di funzione for QA (EUR 75/month) and QB (EUR 70/month) conglobated into base_salary. Consistent with turismo-federalberghi.json modeling for the same allowances. The CCNL H058 does not publish them as separate line items in the tabella retributiva; absorption into base_salary matches the conglobated model.
     

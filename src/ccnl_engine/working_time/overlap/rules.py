@@ -1,28 +1,120 @@
-"""Whether two bands of a CCNL can apply to the same worker."""
+"""Whether two bands of a CCNL can apply to the same worker.
+
+A band naming sub-sectors takes the place of the band of every sub-sector
+that pays the same work on the same terms (Turismo Confesercenti art. 394:
+the agenzie di viaggio pay night overtime 50% where the other comparti pay
+60%): the two do not overlap, and a run of one of those sub-sectors keeps
+only the first (:func:`overrides`).
+"""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Callable, Hashable, Sequence
 
-__all__ = ["bands_overlap"]
+    from ccnl_engine.working_time.models import OvertimeBand
+    from ccnl_engine.working_time.supplement.models import SupplementBand
+
+__all__ = [
+    "bands_overlap",
+    "overrides",
+    "overtime_terms",
+    "remaining",
+    "supplement_terms",
+]
 
 _KEYS = ("levels", "subsectors", "categories")
 
 
-def bands_overlap(bands: Sequence[object]) -> bool:
+def bands_overlap(bands: Sequence[object], terms: Callable[[Any], Hashable]) -> bool:
     """Return whether two of ``bands`` can apply to the same worker.
+
+    Args:
+        bands: Bands of one work.
+        terms: The terms two bands must share for one to replace the other.
 
     Returns:
         ``True`` when two bands share a level, a sub-sector and a category,
-        a band naming none of one sharing every value.
+        a band naming none of one sharing every value, unless one of them
+        replaces the other (:func:`overrides`).
     """
     return any(
-        all(_meet(getattr(band, k, ()), getattr(other, k, ())) for k in _KEYS)
+        not overrides(band, other, terms)
+        and not overrides(other, band, terms)
+        and all(_meet(getattr(band, k, ()), getattr(other, k, ())) for k in _KEYS)
         for i, band in enumerate(bands)
         for other in bands[i + 1 :]
+    )
+
+
+def overrides(band: object, other: object, terms: Callable[[Any], Hashable]) -> bool:
+    """Return whether ``band`` takes the place of ``other`` in its sub-sectors.
+
+    Args:
+        band: A band naming sub-sectors.
+        other: A band naming none.
+        terms: The terms the two must share.
+
+    Returns:
+        ``True`` when ``band`` names sub-sectors and ``other`` none, they
+        share a level and a category and ``terms`` are equal.
+    """
+    return (
+        bool(getattr(band, "subsectors", ()))
+        and not getattr(other, "subsectors", ())
+        and all(
+            _meet(getattr(band, k, ()), getattr(other, k, ()))
+            for k in ("levels", "categories")
+        )
+        and terms(band) == terms(other)
+    )
+
+
+def remaining[B](bands: tuple[B, ...], terms: Callable[[B], Hashable]) -> tuple[B, ...]:
+    """Return the bands of a run less those a band of its sub-sector replaces.
+
+    Args:
+        bands: The bands of the sub-sector and category of the run.
+        terms: The terms a band must share with the one it replaces.
+
+    Returns:
+        ``bands`` without each band of every sub-sector that a band of the
+        run's sub-sector replaces (:func:`overrides`).
+    """
+    return tuple(b for b in bands if not any(overrides(o, b, terms) for o in bands))
+
+
+def overtime_terms(band: OvertimeBand) -> Hashable:
+    """Return the terms of an overtime band but its rate and scope.
+
+    Returns:
+        The kinds, thresholds, context, role and columns of ``band``.
+    """
+    return (
+        frozenset(band.applies_to_kinds),
+        band.hour_threshold_per_day,
+        band.hour_threshold_per_week,
+        frozenset(band.required_context_kinds),
+        band.role,
+        band.shift_workers,
+        band.occasional,
+    )
+
+
+def supplement_terms(band: SupplementBand) -> Hashable:
+    """Return the terms of a supplement band but its rate and scope.
+
+    Returns:
+        The work, role, service, shift exclusion and addition of ``band``.
+    """
+    return (
+        band.work,
+        band.role,
+        band.service,
+        band.excludes_periodic_shift,
+        band.added,
     )
 
 
