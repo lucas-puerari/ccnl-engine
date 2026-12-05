@@ -260,6 +260,29 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-anas-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[3:sunday].",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:night_holiday]: the bundle already has a night_holiday band; bands[4:day_shift]: the bundle already has a day_shift band; bands[5:night_shift]: the bundle already has a night_shift band; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2108,7 +2131,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "74c442c01958b519575abde9a81b5aba3718137dbfb3cb21aabafa256b45e8d2",
+    "source_hash": "f69cf006a365287415c8be576aa2516f661236bedfa69df2a3c09a94e1368651",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2279,12 +2302,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-29T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-29-ai-anas-time-supplements"
+          "review_id": "2026-12-05-ai-anas-time-supplements"
         }
       },
       "supplement_bands": [
@@ -2424,7 +2447,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2466,7 +2489,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2494,6 +2517,47 @@
             }
           },
           "per_shift": true
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Domenica lavorativa con riposo settimanale fissato in altro giorno: domenica festiva ai sensi dell'art. 37; maggiorazione art. 102 c. 1.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-12-18",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
+                "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+              },
+              "page": "57",
+              "section": "Art. 37; tariffa Art. 102 c. 1 lett. a, p. 147",
+              "quote": "Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo stato a tutti gli effetti civili, nonché la ricorrenza del Santo Patrono del capoluogo di Provincia di cui il dipendente presta la sua opera."
+            },
+            "transformation": "Domenica lavorativa con riposo settimanale fissato in altro giorno: domenica festiva ai sensi dell'art. 37; maggiorazione art. 102 c. 1.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-12-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-anas-time-supplements"
+            }
+          }
         }
       ]
     },
