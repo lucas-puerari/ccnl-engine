@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 90/136 CCNLs**; complete except declared residuals: 0. Bundle: 44 weak rules, 169 open limitations (169 with a monetary impact), 11 declared residuals.
+**Complete: 95/136 CCNLs**; complete except declared residuals: 0. Bundle: 44 weak rules, 162 open limitations (162 with a monetary impact), 11 declared residuals.
 
 ## Declared window
 
@@ -34,6 +34,7 @@ Future data, registered apart from the gaps: a contract whose validity ends insi
 - `contribution/2027/industria.json`
 - `contribution/2027/lavoro-domestico.json`
 - `contribution/2027/pubblica-amministrazione.json`
+- `contribution/2027/spettacolo.json`
 - `contribution/2027/terziario.json`
 - `family/2027.json`
 - `irpef/work_deduction/2027.json`
@@ -44,6 +45,7 @@ Future data, registered apart from the gaps: a contract whose validity ends insi
 - `sector/2027/industria.json`
 - `sector/2027/lavoro-domestico.json`
 - `sector/2027/pubblica-amministrazione.json`
+- `sector/2027/spettacolo.json`
 - `sector/2027/terziario.json`
 - `surtax/municipal/2027.json`
 - `surtax/regional/2027.json`
@@ -81,14 +83,14 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [alimentari-federalimentare](../contracts/alimentari-federalimentare.md) | `alimentare` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [alimentari-pmi-unionalimentari](../contracts/alimentari-pmi-unionalimentari.md) | `alimentare` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [alimentaristi-cooperative-e016](../contracts/alimentaristi-cooperative-e016.md) | `alimentare` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [anas](../contracts/anas.md) | `trasporti-logistica` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 1 non-native capability |
+| [anas](../contracts/anas.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [assicurazioni-ania](../contracts/assicurazioni-ania.md) | `assicurazioni` | exploratory | — | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 2 non-native capabilities |
 | [attivita-minerarie-assorisorse](../contracts/attivita-minerarie-assorisorse.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [autoferrotranvieri-internavigatori](../contracts/autoferrotranvieri-internavigatori.md) | `trasporti-logistica` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 6 non-native capabilities |
 | [autorimesse-ic35](../contracts/autorimesse-ic35.md) | `servizi-automobilistici` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [autoscuole-unasca](../contracts/autoscuole-unasca.md) | `servizi-automobilistici` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [autostrade-trafori](../contracts/autostrade-trafori.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [aziende-termali-federterme](../contracts/aziende-termali-federterme.md) | `turismo` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 1 non-native capability |
+| [aziende-termali-federterme](../contracts/aziende-termali-federterme.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [bancari-abi](../contracts/bancari-abi.md) | `credito` | exploratory | 2026-03-31 | 5 rows | 5 open requirements; 3 monetary limitations; 2 outside_input limitations; 4 non-native capabilities |
 | [bcc-credito-cooperativo](../contracts/bcc-credito-cooperativo.md) | `credito` | exploratory | — | 3 rows | 3 open requirements; 1 monetary limitation; 2 outside_input limitations; 3 non-native capabilities |
 | [calzaturiero-assocalzaturifici](../contracts/calzaturiero-assocalzaturifici.md) | `pelli-calzature` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -171,14 +173,14 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [ortofrutticoli-agrumari](../contracts/ortofrutticoli-agrumari.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [panificazione-artigianato-confartigianato](../contracts/panificazione-artigianato-confartigianato.md) | `alimentare` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [panificazione-assipan](../contracts/panificazione-assipan.md) | `alimentare` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
-| [pelli-cuoio-industria-assopellettieri](../contracts/pelli-cuoio-industria-assopellettieri.md) | `pelli-calzature` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 2 non-native capabilities |
+| [pelli-cuoio-industria-assopellettieri](../contracts/pelli-cuoio-industria-assopellettieri.md) | `pelli-calzature` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [portieri-fabbricati-confedilizia](../contracts/portieri-fabbricati-confedilizia.md) | `servizi-immobiliari` | exploratory | — | 2 rows | 2 open requirements; 2 outside_input limitations; 3 non-native capabilities |
 | [poste-italiane-k700](../contracts/poste-italiane-k700.md) | `servizi-postali` | exploratory | — | 3 rows | 3 open requirements; 1 monetary limitation; 2 outside_input limitations; 3 non-native capabilities |
 | [pubblici-esercizi-fipe-angem](../contracts/pubblici-esercizi-fipe-angem.md) | `turismo` | production | — | 2 rows | 2 open requirements; 2 outside_input limitations; 2 non-native capabilities; 1 declared residual |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | `turismo` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [pulizia-artigianato-confartigianato](../contracts/pulizia-artigianato-confartigianato.md) | `pulizia-multiservizi` | exploratory | — | 30 rows | 30 open requirements; 28 weak rules; 1 monetary limitation; 1 outside_input limitation; 1 non-native capability |
-| [radiotelevisive-radiofonico](../contracts/radiotelevisive-radiofonico.md) | `spettacolo-media` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |
-| [radiotelevisive-televisivo](../contracts/radiotelevisive-televisivo.md) | `spettacolo-media` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |
+| [radiotelevisive-radiofonico](../contracts/radiotelevisive-radiofonico.md) | `spettacolo-media` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
+| [radiotelevisive-televisivo](../contracts/radiotelevisive-televisivo.md) | `spettacolo-media` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [recapito-corrispondenza-fise](../contracts/recapito-corrispondenza-fise.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [rsa-aiop](../contracts/rsa-aiop.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [sanita-aran](../contracts/sanita-aran.md) | `pubblico-impiego` | reviewed | 2024-12-31 | 0 rows | complete; 4 limitations awaiting publication |

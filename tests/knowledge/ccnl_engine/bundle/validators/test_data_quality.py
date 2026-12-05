@@ -326,6 +326,7 @@ def _reviewed(file: str, path: str) -> bool:
         "contribution/2026/industria.json",
         "contribution/2026/edilizia.json",
         "contribution/2026/terziario.json",
+        "contribution/2026/spettacolo.json",
         "contribution/2026/lavoro-domestico.json",
         "family/2026.json",
         "tax_credit/somma_esente/2026.json",
@@ -360,7 +361,7 @@ def test_verified_fiscal_rules_are_the_reviewed_tables() -> None:
     assert verified
     assert [rule for rule in verified if not _reviewed(*rule)] == []
     sectors = {file for file, path in verified if path == "irpef_brackets"}
-    assert len(sectors) == 8
+    assert len(sectors) == 9
 
 
 def test_salary_period_without_provenance_fails() -> None:
