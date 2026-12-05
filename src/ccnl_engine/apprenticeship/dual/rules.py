@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
+from ccnl_engine.apprenticeship.dual.held import held
 from ccnl_engine.apprenticeship.dual.models import BASE, SENIORITY
 from ccnl_engine.compensation.element.rules import _level_chain
 from ccnl_engine.compensation.ladder.rules import level_below
@@ -200,6 +201,7 @@ def _period(track: DualTrack, apprentice: Apprentice, ccnl: CCNL) -> DualPeriod:
                 ),
             )
         apprentice = replace(apprentice, months_elapsed=apprentice.months_elapsed - 12)
+    apprentice = held(track, apprentice, ccnl)
     for period in track.periods:
         if _holds(period, apprentice, ccnl):
             return track.floored(period, apprentice.prior_rate)

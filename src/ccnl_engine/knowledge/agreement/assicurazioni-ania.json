@@ -17664,7 +17664,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "578f6bbbfc44839d63df0102df6a9561fbba74c7258816c3904d9673a43b0f09",
+    "source_hash": "7c3b5c603d536a21f3acd927e6887971c7a39398c393981aa1067d2d4b73631a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17781,7 +17781,131 @@
           }
         }
       ],
-      "supplement_bands": [],
+      "supplement_bands": [
+        {
+          "code": "U_HOLIDAY_0",
+          "description": "Lavoro ordinario in giorno festivo non destinato a riposo settimanale; ai contact center l'art. 164 applica l'art. 105 solo se il lavoro è straordinario.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-02-22",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-224217",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+              },
+              "page": "78",
+              "section": "Art. 105 c. 1",
+              "quote": "Il lavoro compiuto in giorno festivo, non destinato a riposo settimanale, deve essere retribuito con un compenso pari alla paga oraria, calcolata come indicato nel precedente articolo, aumentata del 30%."
+            },
+            "transformation": "Lavoro ordinario in giorno festivo non destinato a riposo settimanale; ai contact center l'art. 164 applica l'art. 105 solo se il lavoro è straordinario.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2017-02-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_1",
+          "description": "Domenica destinata al riposo settimanale, con riposo compensativo in altro giorno lavorativo.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-02-22",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-224217",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+              },
+              "page": "78",
+              "section": "Art. 106 c. 1",
+              "quote": "Il lavoro compiuto di domenica o in altra giornata destinata al riposo settimanale, dà diritto ad un compenso pari al 30% della paga oraria, calcolata come indicato nell’art. 104 nonché al riposo compensativo in un altro giorno lavorativo della setti- mana."
+            },
+            "transformation": "Domenica destinata al riposo settimanale, con riposo compensativo in altro giorno lavorativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2017-02-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_2",
+          "description": "Altra giornata destinata al riposo settimanale, con riposo compensativo.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-02-22",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-224217",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+                "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+              },
+              "page": "78",
+              "section": "Art. 106 c. 1",
+              "quote": "Il lavoro compiuto di domenica o in altra giornata destinata al riposo settimanale, dà diritto ad un compenso pari al 30% della paga oraria, calcolata come indicato nell’art. 104 nonché al riposo compensativo in un altro giorno lavorativo della setti- mana."
+            },
+            "transformation": "Altra giornata destinata al riposo settimanale, con riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2017-02-22",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+            }
+          }
+        }
+      ],
       "hourly_base_provenance": {
         "status": "verified",
         "location": {
@@ -18012,6 +18136,35 @@
             "review_id": "2026-11-15-ai-assicurazioni-ania-time-supplements"
           }
         }
+      },
+      "night_work": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-224217",
+              "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+              "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+            },
+            "page": "78",
+            "section": "Art. 104 c. 3 (lavoro notturno solo come straordinario)",
+            "quote": "Qualora per necessità urgenti e improrogabili venga compiuto lavoro straordinario notturno, cioè dalle ore 22 alle ore 6, l’aumento percentuale di cui al primo comma viene elevato al 45%."
+          },
+          "transformation": "night_work: none in ccnl.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-05-ai-assicurazioni-ania-time-supplements"
+          }
+        }
       }
     }
   },
@@ -18163,8 +18316,8 @@
           }
         ],
         "findings": [
-          "Applied: hourly_base.",
-          "Left out: bands[0:holiday]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[1:sunday]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[2:rest_day]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[3:night_early]: work/role/rate not applicable (addetti al contact center); travel: kind delegated applied by hand; none.shift_work: skipped."
+          "Applied: hourly_base, bands[0:holiday], bands[1:sunday], bands[2:rest_day], none.night_work.",
+          "Left out: travel: kind delegated applied by hand; none.shift_work: skipped."
         ],
         "independence": "separate_model",
         "checked": [
