@@ -77,3 +77,14 @@ class TestBundledKnowledgeRepository:
             lambda _: sentinel,
         )
         assert repo.load_capability_catalog(2026) is sentinel
+
+    def test_load_territorial_tables_delegates(
+        self, repo: BundledKnowledgeRepository, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """load_territorial_tables passes the family to the loader."""
+        sentinel = object()
+        monkeypatch.setattr(
+            "ccnl_engine.period.repositories.load_territorial_tables",
+            lambda family: {"edilizia": sentinel}[family],
+        )
+        assert repo.load_territorial_tables("edilizia") is sentinel

@@ -3,7 +3,8 @@
 Every JSON resource under ``src/ccnl_engine/knowledge`` is listed once, with
 its stable identity, path, dataset, model, validity, ruleset and the name it
 takes in the wheel.  The manifest is derived from the files: the path gives
-the dataset, the year and the scope (``domain/dataset/year/scope.json``),
+the dataset, the year and the scope (``domain/dataset/year/scope.json``,
+``territorial/<family>/scope.json`` for a dataset with a family folder),
 the ``ruleset`` block gives the identity and validity.
 
 Usage::
@@ -50,7 +51,10 @@ DATASETS: dict[str, tuple[str, bool]] = {
     "capability/registry": ("CapabilityCatalog", False),
     "limitation": ("ModelLimitation", False),
     "pay_item": ("PolicyRuleset", False),
+    "territorial": ("TerritorialTable", False),
 }
+#: Datasets with one folder per family between the dataset and the scope.
+FAMILY_DATASETS = frozenset({"territorial"})
 #: Why a resource with no year and no ruleset validity has none.
 NO_VALIDITY = {
     "agreement/family": "contract families describe the CCNLs, not a period",
@@ -62,6 +66,7 @@ NO_VALIDITY = {
         "statutory rates change only by primary legislation; the ruleset "
         "block carries the source"
     ),
+    "territorial": "each element of the table states the periods of its values",
 }
 #: Why an engine-maintained resource carries no enclosing ruleset identity.
 NO_RULESET = {
@@ -86,17 +91,24 @@ NO_RULESET = {
         "the resource is a collection of policies with individual policy ids, "
         "versions, validity and legal bases"
     ),
+    "territorial": (
+        "a provincial table lists its sources and the provenance of each element"
+    ),
 }
 
 
 def _dimensions(
-    rest: tuple[str, ...], yearly: bool
+    rest: tuple[str, ...], yearly: bool, family: bool = False
 ) -> tuple[int | None, str | None] | None:
     """Return the year and the scope of the path parts after the dataset.
 
     Returns:
         ``(year, scope)``, or ``None`` when the parts do not fit the dataset.
     """
+    if family:
+        if len(rest) == 2 and not rest[0].isdigit():
+            return None, rest[1]
+        return None
     if yearly:
         if len(rest) == 2 and rest[0].isdigit():
             return int(rest[0]), rest[1]
@@ -120,7 +132,7 @@ def _dataset(rel: Path) -> tuple[str, int | None, str | None]:
         head = tuple(dataset.split("/"))
         if parts[: len(head)] != head:
             continue
-        dims = _dimensions(parts[len(head) :], yearly)
+        dims = _dimensions(parts[len(head) :], yearly, dataset in FAMILY_DATASETS)
         if dims is not None:
             return dataset, *dims
     msg = f"{rel}: no dataset of the manifest holds this path"

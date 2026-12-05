@@ -1,0 +1,67 @@
+"""Missing work province, or provincial table, of a CCNL with a family."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
+
+__all__ = ["CAPABILITY", "WORK_PROVINCE_FACT", "territorial_issue"]
+
+WORK_PROVINCE_FACT = "work_province"
+#: Capability the provincial elements are reported under.
+CAPABILITY = "territorial_supplement"
+
+
+def territorial_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the issue of the provincial table of the run, when one is open.
+
+    Returns:
+        An incomplete issue naming ``work_province`` when the CCNL declares
+        a territorial family and the province is unknown; an incomplete
+        rule issue when no table of the family covers the province, or the
+        table leaves elements of the worker unpriced; else ``None``.
+    """
+    contract = ctx.contract
+    family = contract.ccnl.meta.territorial_family
+    province = ctx.request.work_province
+    if contract.territorial_gap == "work_province_unknown":
+        return CalculationIssue(
+            code="work_province_unknown",
+            capability=CAPABILITY,
+            message=(
+                f"the CCNL pays the provincial elements of the {family} tables "
+                "by the province of work, which is not stated: the amounts "
+                "shown leave them out; state PeriodFacts.work_province"
+            ),
+            status=CalculationStatus.INCOMPLETE,
+            fact=WORK_PROVINCE_FACT,
+        )
+    if contract.territorial_gap == "territorial_table_missing":
+        return CalculationIssue(
+            code="territorial_table_missing",
+            capability=CAPABILITY,
+            message=(
+                f"the bundle holds no {family} table for {province}: the "
+                "amounts shown leave out its provincial elements and funds"
+            ),
+            status=CalculationStatus.INCOMPLETE,
+            cause=IssueCause.RULE,
+        )
+    if contract.territorial_unpriced:
+        return CalculationIssue(
+            code="territorial_value_missing",
+            capability=CAPABILITY,
+            message=(
+                f"the {family} table of {province} has no value of "
+                f"{', '.join(contract.territorial_unpriced)} for this worker "
+                f"on {contract.tctx.competence} (no period in force, or the "
+                "worker category is not known): the amounts shown leave them out"
+            ),
+            status=CalculationStatus.INCOMPLETE,
+            cause=IssueCause.RULE,
+        )
+    return None

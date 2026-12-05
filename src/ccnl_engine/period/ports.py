@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sector.models import YearRules
     from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
     from ccnl_engine.surtax.models import SurtaxRules
+    from ccnl_engine.territorial.models import TerritorialTable
     from ccnl_engine.variable_pay.models import VariablePayRules
 
 
@@ -80,4 +81,8 @@ class KnowledgeRepository(Protocol):  # pragma: no cover
 
     def load_national_holidays(self) -> NationalHolidays:
         """Load and return the national holidays with civil effects."""
+        ...
+
+    def load_territorial_tables(self, family: str) -> tuple[TerritorialTable, ...]:
+        """Load and return the provincial tables of *family*, empty for none."""
         ...
