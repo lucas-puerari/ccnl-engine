@@ -83,3 +83,31 @@ def test_check_fails_on_drift_and_passes_once_written(tmp_path: Path) -> None:
     assert main(["--check"], root=tmp_path) == 1
     assert main([], root=tmp_path) == 0
     assert main(["--check"], root=tmp_path) == 0
+
+
+def test_a_territorial_table_sits_in_its_family_folder(tmp_path: Path) -> None:
+    """``territorial/<family>/<name>.json``: dataset territorial, scope the name."""
+    _write(tmp_path, "territorial/edilizia-industria/modena.json", {})
+
+    (entry,) = build(tmp_path)["resources"]
+
+    assert (entry["dataset"], entry["year"], entry["scope"], entry["model"]) == (
+        "territorial",
+        None,
+        "modena",
+        "TerritorialTable",
+    )
+    assert entry["validity_note"].startswith("each element of the table")
+    assert entry["ruleset_note"].startswith("a provincial table lists")
+
+
+@pytest.mark.parametrize(
+    "path", ["territorial/modena.json", "territorial/2026/modena.json"]
+)
+def test_a_territorial_table_outside_a_family_folder_is_rejected(
+    tmp_path: Path, path: str
+) -> None:
+    """A table straight in the dataset, or in a year folder, has no family."""
+    _write(tmp_path, path, {})
+    with pytest.raises(ValueError, match="no dataset"):
+        build(tmp_path)

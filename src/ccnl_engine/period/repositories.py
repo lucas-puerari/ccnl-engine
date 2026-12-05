@@ -16,6 +16,7 @@ from ccnl_engine.limitation.loaders import load_engine_limitations
 from ccnl_engine.sector.loaders import load_year_rules
 from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from ccnl_engine.surtax.loaders import load_surtax_rules
+from ccnl_engine.territorial.loaders import load_territorial_tables
 from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
 
 if TYPE_CHECKING:
@@ -29,6 +30,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sector.models import YearRules
     from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
     from ccnl_engine.surtax.models import SurtaxRules
+    from ccnl_engine.territorial.models import TerritorialTable
     from ccnl_engine.variable_pay.models import VariablePayRules
 
 
@@ -140,3 +142,13 @@ class BundledKnowledgeRepository:
             The holidays of L. 260/1949 as amended, besides the Sundays.
         """
         return load_national_holidays()
+
+    def load_territorial_tables(  # noqa: PLR6301
+        self, family: str
+    ) -> tuple[TerritorialTable, ...]:
+        """Return the provincial tables of *family*.
+
+        Returns:
+            The tables of ``knowledge/territorial/<family>/``, empty for none.
+        """
+        return load_territorial_tables(family)

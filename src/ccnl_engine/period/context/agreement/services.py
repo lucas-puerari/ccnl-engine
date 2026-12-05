@@ -43,6 +43,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.sector.models import YearRules
+    from ccnl_engine.territorial.rules import TerritorialGap
 
 __all__ = [
     "RunContract",
@@ -74,6 +75,8 @@ class RunContract:
 
     ``provincial_unknown`` and ``premium_unknown`` mark elements awaiting
     employer replacement facts. ``sector_unknown`` marks INPS alternatives.
+    ``territorial_gap`` and ``territorial_unpriced`` mark a provincial table
+    not applied and its elements left out.
     """
 
     ccnl: CCNL
@@ -86,6 +89,8 @@ class RunContract:
     sector_unknown: tuple[TaxSector, ...] = ()
     premium_unknown: tuple[str, ...] = ()
     subsector_unknown: bool = False
+    territorial_gap: TerritorialGap | None = None
+    territorial_unpriced: tuple[str, ...] = ()
 
 
 def _category(ccnl: CCNL, request: PeriodCalculationRequest) -> WorkerCategory | None:
@@ -161,9 +166,15 @@ def load_contract(
         raise InvalidInputError(
             msg, field="Employment.level_code", feature="base_salary"
         )
-    ccnl, provincial_unknown, premium_unknown = with_pay_elements(
-        ccnl, request, tctx.competence
+    family = ccnl.meta.territorial_family
+    elements = with_pay_elements(
+        ccnl,
+        request,
+        tctx.competence,
+        () if family is None else repo.load_territorial_tables(family),
+        _category(ccnl, request),
     )
+    ccnl = elements.ccnl
     ccnl = select_solidarity_fund(ccnl, tctx.competence)
     ccnl = with_solidarity_headcount(ccnl, request.employer.headcount.value)
     level = ccnl.level_by_code(request.level_code)
@@ -228,10 +239,12 @@ def load_contract(
         date_ctx,
         year_rules,
         catalog,
-        provincial_unknown,
+        elements.provincial_unknown,
         sector_unknown,
-        premium_unknown,
+        elements.premium_unknown,
         subsector_unknown,
+        elements.territorial_gap,
+        elements.territorial_unpriced,
     )
 
 

@@ -100,6 +100,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "pair pays; tests/mutation/ccnl_engine/compensation/una_tantum/"
         "test_rules.py carries it into the arrears event"
     ),
+    "PeriodFacts.work_province": (
+        "read only by a CCNL that declares a territorial family, which no "
+        "bundled CCNL does yet; tests/mutation/ccnl_engine/territorial/"
+        "test_services.py exercises the missing fact and the stated province"
+    ),
     "EmployerProfile.inail_rate": (
         "pending: without the rate no premium is accrued and no blocker "
         "raised; tests/mutation/ccnl_engine/contribution/test_inail.py "
