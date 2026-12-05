@@ -323,9 +323,6 @@
       "cooperative-sociali/role_conditions_caller_stated",
       "cooperative-sociali/type_b_disadvantaged_exemption"
     ],
-    "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json": [
-      "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing"
-    ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",
       "edilizia-ance-impiegati/loyalty_premium",
