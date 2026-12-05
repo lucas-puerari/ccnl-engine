@@ -74,20 +74,8 @@
         "text": "Seniority increment amounts vary across tranches (e.g. L4: 67.51 → 70.17 → 72.30). Represented exactly via TimeSeries in amount_by_level."
       },
       {
-        "kind": "simplification",
-        "text": "Indennità economica funzionari (Allegato 2/D) — L7 only, six sub-grade variants (Ex 3°/2°/1° Grado, Funz. Senior, Funz. Business, Ass. ex F2) with distinct amounts. Monthly amounts not found in publicly accessible sources (Allegato 2/D not published). Not modelled.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "funzionari_economic_allowance",
-          "applies_when": {
-            "trigger": "outside_input",
-            "levels": [
-              "L7"
-            ]
-          },
-          "remediation": "Model Allegato 2/D: the indennità economica of the six L7 funzionari sub-grades as role-keyed fixed_allowances on L7 (like IND_PROFILO_J), once the amounts are sourced."
-        }
+        "kind": "source",
+        "text": "Indennità economica funzionari (Allegati 2/C and 2/D, tables signed with the accordo of 13.5.2026, from 1.1.2026, 1.1.2027 and 1.1.2028): IND_FUNZ_* allowances on L7 by role (funzionario_senior, funzionario_business, funzionario_ex_f2 for the assegno ad personam), by class of years as funzionario (Employment.level_started_on) and by Allegato (role assunto_ante_18_12_1999 for 2/C)."
       },
       {
         "kind": "info",
@@ -509,7 +497,1883 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_FUNZ_2C_SENIOR_CL1",
+          "description": "Indennità economica funzionari, Allegato 2/C, senior, classe 1 (1-2 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "675.69"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "702.29"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "723.57"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 1 1-2  9.459,62  6.966,63  4.293,49  9.459,62  4.293,49  2.673,14  |  1/14: 675,69  497,62  306,68  675,69  306,68  190,94"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 1-2. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 24,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_BUSINESS_CL1",
+          "description": "Indennità economica funzionari, Allegato 2/C, business, classe 1 (1-2 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "306.68"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "318.75"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "328.41"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 1 1-2  9.459,62  6.966,63  4.293,49  9.459,62  4.293,49  2.673,14  |  1/14: 675,69  497,62  306,68  675,69  306,68  190,94"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 1-2. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 24,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_ASSEGNO_EX_F2_CL1",
+          "description": "Indennità economica funzionari, Allegato 2/C, ad personam ex F2, classe 1 (1-2 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "190.94"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "198.46"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "204.47"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 1 1-2  9.459,62  6.966,63  4.293,49  9.459,62  4.293,49  2.673,14  |  1/14: 675,69  497,62  306,68  675,69  306,68  190,94"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 1-2. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999). The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 24,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_SENIOR_CL2",
+          "description": "Indennità economica funzionari, Allegato 2/C, senior, classe 2 (3-4 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "748.08"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "777.53"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "801.09"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 2 3-4  10.473,10  7.942,94  5.216,93  10.473,10  5.216,93  2.726,01  |  1/14: 748,08  567,35  372,64  748,08  372,64  194,72"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 3-4. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 48,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_BUSINESS_CL2",
+          "description": "Indennità economica funzionari, Allegato 2/C, business, classe 2 (3-4 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "372.64"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "387.31"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "399.05"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 2 3-4  10.473,10  7.942,94  5.216,93  10.473,10  5.216,93  2.726,01  |  1/14: 748,08  567,35  372,64  748,08  372,64  194,72"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 3-4. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 48,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_ASSEGNO_EX_F2_CL2",
+          "description": "Indennità economica funzionari, Allegato 2/C, ad personam ex F2, classe 2 (3-4 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "194.72"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "202.38"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "208.51"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 2 3-4  10.473,10  7.942,94  5.216,93  10.473,10  5.216,93  2.726,01  |  1/14: 748,08  567,35  372,64  748,08  372,64  194,72"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 3-4. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999). The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 48,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_SENIOR_CL3",
+          "description": "Indennità economica funzionari, Allegato 2/C, senior, classe 3 (5-6 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "820.47"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "852.78"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "878.62"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 48,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 3 5-6  11.486,61  8.919,16  6.140,35  11.486,61  6.140,35  2.778,81  |  1/14: 820,47  637,08  438,60  820,47  438,60  198,49"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 5-6. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 72,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_BUSINESS_CL3",
+          "description": "Indennità economica funzionari, Allegato 2/C, business, classe 3 (5-6 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "438.60"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "455.86"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "469.68"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 48,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 3 5-6  11.486,61  8.919,16  6.140,35  11.486,61  6.140,35  2.778,81  |  1/14: 820,47  637,08  438,60  820,47  438,60  198,49"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 5-6. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 72,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_ASSEGNO_EX_F2_CL3",
+          "description": "Indennità economica funzionari, Allegato 2/C, ad personam ex F2, classe 3 (5-6 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "198.49"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "206.30"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "212.55"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 48,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 3 5-6  11.486,61  8.919,16  6.140,35  11.486,61  6.140,35  2.778,81  |  1/14: 820,47  637,08  438,60  820,47  438,60  198,49"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 5-6. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999). The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 72,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_SENIOR_CL4",
+          "description": "Indennità economica funzionari, Allegato 2/C, senior, classe 4 (7-8-9 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "892.72"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "927.87"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "955.99"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 72,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 4 7-8-9  12.498,09  9.894,42  7.063,75  12.498,09  7.063,75  2.830,67  |  1/14: 892,72  706,74  504,55  892,72  504,55  202,19"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 7-8-9. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 108,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_BUSINESS_CL4",
+          "description": "Indennità economica funzionari, Allegato 2/C, business, classe 4 (7-8-9 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "504.55"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "524.42"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "540.31"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 72,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 4 7-8-9  12.498,09  9.894,42  7.063,75  12.498,09  7.063,75  2.830,67  |  1/14: 892,72  706,74  504,55  892,72  504,55  202,19"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 7-8-9. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 108,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_ASSEGNO_EX_F2_CL4",
+          "description": "Indennità economica funzionari, Allegato 2/C, ad personam ex F2, classe 4 (7-8-9 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "202.19"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "210.15"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "216.52"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 72,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 4 7-8-9  12.498,09  9.894,42  7.063,75  12.498,09  7.063,75  2.830,67  |  1/14: 892,72  706,74  504,55  892,72  504,55  202,19"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 7-8-9. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999). The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 108,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_SENIOR_CL5",
+          "description": "Indennità economica funzionari, Allegato 2/C, senior, classe 5 (10-11-12 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "965.11"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "1003.11"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "1033.51"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 108,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 5 10-11-12  13.511,59  10.870,67  7.987,23  13.511,59  7.987,23  2.883,44  |  1/14: 965,11  776,48  570,52  965,11  570,52  205,96"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 10-11-12. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 144,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_BUSINESS_CL5",
+          "description": "Indennità economica funzionari, Allegato 2/C, business, classe 5 (10-11-12 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "570.52"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "592.98"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "610.95"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 108,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 5 10-11-12  13.511,59  10.870,67  7.987,23  13.511,59  7.987,23  2.883,44  |  1/14: 965,11  776,48  570,52  965,11  570,52  205,96"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 10-11-12. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 144,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_ASSEGNO_EX_F2_CL5",
+          "description": "Indennità economica funzionari, Allegato 2/C, ad personam ex F2, classe 5 (10-11-12 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "205.96"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "214.07"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "220.56"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 108,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 5 10-11-12  13.511,59  10.870,67  7.987,23  13.511,59  7.987,23  2.883,44  |  1/14: 965,11  776,48  570,52  965,11  570,52  205,96"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 10-11-12. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999). The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 144,
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_SENIOR_CL6",
+          "description": "Indennità economica funzionari, Allegato 2/C, senior, classe 6 (oltre anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "1037.51"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "1078.36"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "1111.03"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 144,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 6 oltre  14.525,10  11.846,95  8.913,68  14.525,10  8.913,68  2.933,27  |  1/14: 1.037,51  846,21  636,69  1.037,51  636,69  209,52"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): oltre. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_BUSINESS_CL6",
+          "description": "Indennità economica funzionari, Allegato 2/C, business, classe 6 (oltre anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "636.69"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "661.76"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "681.81"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 144,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 6 oltre  14.525,10  11.846,95  8.913,68  14.525,10  8.913,68  2.933,27  |  1/14: 1.037,51  846,21  636,69  1.037,51  636,69  209,52"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): oltre. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2C_ASSEGNO_EX_F2_CL6",
+          "description": "Indennità economica funzionari, Allegato 2/C, ad personam ex F2, classe 6 (oltre anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "209.52"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "217.77"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "224.37"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 144,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "6",
+              "section": "Allegato 2/C",
+              "quote": "cl 6 oltre  14.525,10  11.846,95  8.913,68  14.525,10  8.913,68  2.933,27  |  1/14: 1.037,51  846,21  636,69  1.037,51  636,69  209,52"
+            },
+            "transformation": "Annual amount of the Allegato 2/C over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): oltre. Staff in service on 18.12.1999 (role assunto_ante_18_12_1999). The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "also_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_SENIOR_CL1",
+          "description": "Indennità economica funzionari, Allegato 2/D, senior, classe 1 (1-2-3-4 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "675.69"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "702.29"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "723.57"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 1 1-2-3-4  9.459,62  6.966,63  4.293,49  9.459,62  4.293,49  2.673,14  |  1/14: 675,69  497,62  306,68  675,69  306,68  190,94"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 1-2-3-4. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 48,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_BUSINESS_CL1",
+          "description": "Indennità economica funzionari, Allegato 2/D, business, classe 1 (1-2-3-4 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "306.68"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "318.75"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "328.41"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 1 1-2-3-4  9.459,62  6.966,63  4.293,49  9.459,62  4.293,49  2.673,14  |  1/14: 675,69  497,62  306,68  675,69  306,68  190,94"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 1-2-3-4. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 48,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_ASSEGNO_EX_F2_CL1",
+          "description": "Indennità economica funzionari, Allegato 2/D, ad personam ex F2, classe 1 (1-2-3-4 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "190.94"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "198.46"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "204.47"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 1 1-2-3-4  9.459,62  6.966,63  4.293,49  9.459,62  4.293,49  2.673,14  |  1/14: 675,69  497,62  306,68  675,69  306,68  190,94"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 1-2-3-4. Staff hired from 18.12.1999. The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 48,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_SENIOR_CL2",
+          "description": "Indennità economica funzionari, Allegato 2/D, senior, classe 2 (5-6-7 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "755.32"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "785.06"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "808.85"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 48,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 2 5-6-7  10.574,45  8.040,53  5.309,25  10.574,45  5.309,25  2.731,28  |  1/14: 755,32  574,32  379,23  755,32  379,23  195,09"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 5-6-7. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 84,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_BUSINESS_CL2",
+          "description": "Indennità economica funzionari, Allegato 2/D, business, classe 2 (5-6-7 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "379.23"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "394.16"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "406.11"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 48,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 2 5-6-7  10.574,45  8.040,53  5.309,25  10.574,45  5.309,25  2.731,28  |  1/14: 755,32  574,32  379,23  755,32  379,23  195,09"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 5-6-7. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 84,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_ASSEGNO_EX_F2_CL2",
+          "description": "Indennità economica funzionari, Allegato 2/D, ad personam ex F2, classe 2 (5-6-7 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "195.09"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "202.77"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "208.92"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 48,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 2 5-6-7  10.574,45  8.040,53  5.309,25  10.574,45  5.309,25  2.731,28  |  1/14: 755,32  574,32  379,23  755,32  379,23  195,09"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 5-6-7. Staff hired from 18.12.1999. The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 84,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_SENIOR_CL3",
+          "description": "Indennità economica funzionari, Allegato 2/D, senior, classe 3 (8-9-10 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "834.95"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "867.82"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "894.12"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 84,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 3 8-9-10  11.689,29  9.114,42  6.325,02  11.689,29  6.325,02  2.789,40  |  1/14: 834,95  651,03  451,79  834,95  451,79  199,24"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 8-9-10. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 120,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_BUSINESS_CL3",
+          "description": "Indennità economica funzionari, Allegato 2/D, business, classe 3 (8-9-10 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "451.79"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "469.57"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "483.80"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 84,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 3 8-9-10  11.689,29  9.114,42  6.325,02  11.689,29  6.325,02  2.789,40  |  1/14: 834,95  651,03  451,79  834,95  451,79  199,24"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 8-9-10. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 120,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_ASSEGNO_EX_F2_CL3",
+          "description": "Indennità economica funzionari, Allegato 2/D, ad personam ex F2, classe 3 (8-9-10 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "199.24"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "207.09"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "213.36"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 84,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 3 8-9-10  11.689,29  9.114,42  6.325,02  11.689,29  6.325,02  2.789,40  |  1/14: 834,95  651,03  451,79  834,95  451,79  199,24"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 8-9-10. Staff hired from 18.12.1999. The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 120,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_SENIOR_CL4",
+          "description": "Indennità economica funzionari, Allegato 2/D, senior, classe 4 (11-12-13 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "914.58"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "950.59"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "979.40"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 4 11-12-13  12.804,16  10.188,31  7.340,78  12.804,16  7.340,78  2.847,53  |  1/14: 914,58  727,74  524,34  914,58  524,34  203,40"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 11-12-13. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 156,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_BUSINESS_CL4",
+          "description": "Indennità economica funzionari, Allegato 2/D, business, classe 4 (11-12-13 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "524.34"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "544.99"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "561.50"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 4 11-12-13  12.804,16  10.188,31  7.340,78  12.804,16  7.340,78  2.847,53  |  1/14: 914,58  727,74  524,34  914,58  524,34  203,40"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 11-12-13. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 156,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_ASSEGNO_EX_F2_CL4",
+          "description": "Indennità economica funzionari, Allegato 2/D, ad personam ex F2, classe 4 (11-12-13 anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "203.40"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "211.40"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "217.81"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 4 11-12-13  12.804,16  10.188,31  7.340,78  12.804,16  7.340,78  2.847,53  |  1/14: 914,58  727,74  524,34  914,58  524,34  203,40"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): 11-12-13. Staff hired from 18.12.1999. The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "service_months_until": 156,
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_SENIOR_CL5",
+          "description": "Indennità economica funzionari, Allegato 2/D, senior, classe 5 (oltre anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "994.21"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "1033.36"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "1064.67"
+              }
+            ]
+          },
+          "role": "funzionario_senior",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 156,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 5 oltre  13.918,99  11.262,20  8.356,56  13.918,99  8.356,56  2.905,64  |  1/14: 994,21  804,44  596,90  994,21  596,90  207,55"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): oltre. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_BUSINESS_CL5",
+          "description": "Indennità economica funzionari, Allegato 2/D, business, classe 5 (oltre anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "596.90"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "620.40"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "639.20"
+              }
+            ]
+          },
+          "role": "funzionario_business",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 156,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 5 oltre  13.918,99  11.262,20  8.356,56  13.918,99  8.356,56  2.905,64  |  1/14: 994,21  804,44  596,90  994,21  596,90  207,55"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): oltre. Staff hired from 18.12.1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        },
+        {
+          "code": "IND_FUNZ_2D_ASSEGNO_EX_F2_CL5",
+          "description": "Indennità economica funzionari, Allegato 2/D, ad personam ex F2, classe 5 (oltre anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "value": "207.55"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": "2028-01-01",
+                "value": "215.72"
+              },
+              {
+                "valid_from": "2028-01-01",
+                "valid_until": null,
+                "value": "222.25"
+              }
+            ]
+          },
+          "role": "funzionario_ex_f2",
+          "months_per_year": 14,
+          "level_service": true,
+          "service_months_threshold": 156,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ania-tabelle-stipendiali-2026",
+                "title": "CCNL ANIA, tabelle stipendiali allegate all'accordo del 13.5.2026 (First Cisl)",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+                "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+              },
+              "page": "8",
+              "section": "Allegato 2/D",
+              "quote": "cl 5 oltre  13.918,99  11.262,20  8.356,56  13.918,99  8.356,56  2.905,64  |  1/14: 994,21  804,44  596,90  994,21  596,90  207,55"
+            },
+            "transformation": "Annual amount of the Allegato 2/D over 14 (1/14 printed); class by the years as funzionario (Employment.level_started_on): oltre. Staff hired from 18.12.1999. The assegno ad personam is paid to the ex 2nd-grade funzionari on top of Business.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-assicurazioni-ania-funzionari"
+            }
+          },
+          "excluded_roles": [
+            "assunto_ante_18_12_1999"
+          ]
+        }
+      ],
       "category": "quadro",
       "provenance": {
         "status": "derived",
@@ -17659,7 +19523,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "4da945b7e2e07d4df40e3c2398baee8589110d0c1a80253a014083178a85a096",
+    "source_hash": "a212216855c73f7f1f5e2020277bd62f3dd8714afa1ea8b88edd3ef06b25fbaf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18347,6 +20211,27 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.accrual_fraction_silent"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-assicurazioni-ania-funzionari",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The indennità economica of the funzionari against the signed tables of 13.5.2026.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.firstcisl.it/wp-content/uploads/2026/05/Tabelle_stipendiali_Ania.pdf",
+            "sha256": "c6aa127119287673770396b2cd424bde1fd6b38e65bf62dc51bdb5ea4fb66d8d"
+          }
+        ],
+        "findings": [
+          "The indennità of the funzionari was an outside-input limitation; 33 allowances now carry it."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.L7.fixed_allowances"
         ]
       }
     ]
