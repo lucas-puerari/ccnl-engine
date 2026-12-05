@@ -10,12 +10,12 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 1 | 290 | 279 | 0 | `funzioni-centrali-aran` |
 | terziario | 46 | 5 257 055 | 3 | 934 | 2246 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 49 | 4 969 900 | 19 | 1198 | 3190 | 14 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 49 | 4 969 900 | 19 | 1198 | 3199 | 14 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 12 | 76 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 29 | 147 | 404 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 9 | 752 860 | 4 | 98 | 323 | 5 | `operai-agricoli-florovivaisti` |
 | edilizia | 4 | 710 000 | 2 | 73 | 160 | 0 | `edilizia-ance` |
-| credito | 3 | 348 000 | 1 | 19 | 111 | 0 | `bancari-abi` |
+| credito | 3 | 348 000 | 1 | 19 | 112 | 0 | `bancari-abi` |
 
 ## pubblica-amministrazione
 
@@ -111,7 +111,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`elettrico-elettricita-futura`](../contracts/elettrico-elettricita-futura.md) | 60 000 | exploratory | 0 | 1 | 85 | aggregator | none | none |
 | [`chimica-affini-pmi-unionchimica`](../contracts/chimica-affini-pmi-unionchimica.md) | 56 000 | exploratory | 1 | 13 | 41 | aggregator | none | none |
 | [`tessile-pmi-uniontessile`](../contracts/tessile-pmi-uniontessile.md) | 48 000 | exploratory | 5 | 0 | 43 | aggregator | none | none |
-| [`trasporto-aereo-assaeroporti`](../contracts/trasporto-aereo-assaeroporti.md) | 40 000 | exploratory | 0 | 50 | 46 | party or official | none | none |
+| [`trasporto-aereo-assaeroporti`](../contracts/trasporto-aereo-assaeroporti.md) | 40 000 | exploratory | 0 | 50 | 54 | party or official | none | none |
 | [`energia-petrolio-confindustria`](../contracts/energia-petrolio-confindustria.md) | 38 000 | exploratory | 0 | 31 | 154 | party or official | none | none |
 | [`alimentari-pmi-unionalimentari`](../contracts/alimentari-pmi-unionalimentari.md) | 35 000 | exploratory | 0 | 43 | 273 | party or official | none | none |
 | [`carta-cartone-assocarta`](../contracts/carta-cartone-assocarta.md) | 35 000 | exploratory | 0 | 62 | 21 | aggregator | none | none |
@@ -133,7 +133,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`autostrade-trafori`](../contracts/autostrade-trafori.md) | 15 000 | exploratory | 0 | 97 | 62 | party or official | none | none |
 | [`funivie-anef`](../contracts/funivie-anef.md) | 15 000 | exploratory | 0 | 16 | 39 | party or official | none | none |
 | [`marittimi-industria-armatoriale`](../contracts/marittimi-industria-armatoriale.md) | 15 000 | exploratory | 0 | 16 | 34 | party or official | none | none |
-| [`anas`](../contracts/anas.md) | 7 000 | exploratory | 0 | 22 | 35 | party or official | none | none |
+| [`anas`](../contracts/anas.md) | 7 000 | exploratory | 0 | 22 | 36 | party or official | none | none |
 | [`materiali-costruzione-lapidei-confapi`](../contracts/materiali-costruzione-lapidei-confapi.md) | 5 000 | exploratory | 0 | 9 | 67 | party or official | none | none |
 | [`attivita-minerarie-assorisorse`](../contracts/attivita-minerarie-assorisorse.md) | 3 000 | exploratory | 1 | 1 | 53 | party or official | none | none |
 | [`cinema-audiovisivi-industria`](../contracts/cinema-audiovisivi-industria.md) | 2 300 | exploratory | 0 | 7 | 68 | aggregator | none | none |
@@ -190,5 +190,5 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`bancari-abi`](../contracts/bancari-abi.md) (anchor) | 270 000 | exploratory | 0 | 2 | 50 | party or official | maintainer | 2027-03-31 |
-| [`assicurazioni-ania`](../contracts/assicurazioni-ania.md) | 45 000 | exploratory | 1 | 10 | 21 | party or official | none | none |
+| [`assicurazioni-ania`](../contracts/assicurazioni-ania.md) | 45 000 | exploratory | 1 | 10 | 22 | party or official | none | none |
 | [`bcc-credito-cooperativo`](../contracts/bcc-credito-cooperativo.md) | 33 000 | exploratory | 0 | 7 | 40 | party or official | maintainer | 2027-06-30 |
