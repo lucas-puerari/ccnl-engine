@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 50 verified / 0 derived / 5 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 51 verified / 0 derived / 5 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | The tredicesima articles of operai, intermedi, impiegati and quadri (PDF pp. 117, 122-123, 127) of the testo coordinato of 7 October 2013, OCR; renewals 2020 and 2025 checked. | corrected | Operai art. 13, intermedi art. 4, impiegati art. 5: a fraction of at least two weeks counts whole; recorded as accrual_rule. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Overtime, night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement or overtime band. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The hourly base of the supplements against arts. 40, 43 and 48 of the signed text (CNEL 101877). | corrected | The file had no hourly base method: the supplements are on the retribuzione di fatto over 173. |
 
 ## Salary table
 
