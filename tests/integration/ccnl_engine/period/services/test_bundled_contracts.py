@@ -74,6 +74,8 @@ _COMPUTED = frozenset({CalculationStatus.FINAL, CalculationStatus.PROVISIONAL})
 #: Hired on 1 September with no other employment in 2026: the September run
 #: is the first of the employment, so the zero opening state is the fact.
 _HIRED = EmploymentPeriod(date(2026, 9, 1))
+#: Work province of the CCNLs with provincial tables: Milano, Lodi and Monza.
+_MILANO = "IT-MI"
 #: First day of the oldest tax year the bundle computes.
 _FIRST_TAX_DAY = date(2026, 1, 1)
 _ONLY_EMPLOYMENT = CurrentYearTaxFacts.employment_only(2026, date(2026, 9, 1))
@@ -148,6 +150,36 @@ def _public_regime(ccnl: CCNL) -> PublicEndOfService | None:
 
 
 def _facts(slug: str, ccnl: CCNL) -> PeriodFacts:
+    """Return the facts of the scan, in Milano for a CCNL with provincial tables.
+
+    Returns:
+        :func:`_contract_facts`, with the work province of Milano, whose
+        table prices every element, and 20 days of presence for its daily
+        allowances on a CCNL that declares a territorial family.
+    """
+    facts = _contract_facts(slug, ccnl)
+    if ccnl.meta.territorial_family is None:
+        return facts
+    return replace(facts, work_province=_MILANO, presence_days=20)
+
+
+def _table_category(
+    ccnl: CCNL, category: WorkerCategory | None
+) -> WorkerCategory | None:
+    """Return the category a provincial table needs on a level that leaves it open.
+
+    Returns:
+        ``impiegato`` for a level without a category of a CCNL with a
+        territorial family (level 7 of the ANCE impiegati, quadri or
+        impiegati), whose table elements are restricted to categories;
+        ``None`` otherwise.
+    """
+    if ccnl.meta.territorial_family is None or category is not None:
+        return None
+    return WorkerCategory.IMPIEGATO
+
+
+def _contract_facts(slug: str, ccnl: CCNL) -> PeriodFacts:
     """Return the facts of the scan: a full month of hours where they are paid.
 
     Returns:
@@ -243,7 +275,9 @@ def test_every_level_computes_sane_totals(slug: str) -> None:
             continue  # abolished before the first tax year the bundle holds
         run_day = _run_day(level.valid_until)
         hired = _HIRED if run_day == _HIRED.started_on else EmploymentPeriod(run_day)
-        category = pricing_category(increments, level.code)
+        category = pricing_category(increments, level.code) or _table_category(
+            ccnl, level.category
+        )
         result = _ENGINE.calculate_period(
             PeriodInput(
                 run=PayrollRun.regular(year=run_day.year, month=run_day.month),

@@ -13,9 +13,12 @@ def _meta(**update: object) -> dict[str, object]:
     return {**meta, **update}
 
 
-def test_no_ccnl_declares_a_family_by_default() -> None:
-    """Without provincial tables the family is ``None``."""
-    assert load_ccnl("edilizia-ance").meta.territorial_family is None
+def test_the_ance_ccnls_read_the_edilizia_industria_tables() -> None:
+    """Operai and impiegati of the ANCE CCNL read one family; others none."""
+    assert load_ccnl("edilizia-ance").meta.territorial_family == "edilizia-industria"
+    impiegati = load_ccnl("edilizia-ance-impiegati").meta
+    assert impiegati.territorial_family == "edilizia-industria"
+    assert load_ccnl("edilizia-artigianato-cna").meta.territorial_family is None
 
 
 def test_a_kebab_case_family_is_accepted() -> None:

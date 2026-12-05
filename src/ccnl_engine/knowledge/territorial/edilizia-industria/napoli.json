@@ -1,0 +1,2484 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-NA"
+  ],
+  "description": "Cassa Edile di Napoli (CCNL edilizia industria)",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "document_id": "cip-napoli-2022-03-08",
+      "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+      "kind": "associazione",
+      "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+      "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+    },
+    {
+      "document_id": "cip-napoli-2026-10-01",
+      "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+      "kind": "associazione",
+      "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+      "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+    },
+    {
+      "document_id": "ance-napoli-costo-manodopera-2026-10",
+      "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+      "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+    },
+    {
+      "document_id": "cassa-edile-napoli-aliquote-2025-10",
+      "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+      "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+    },
+    {
+      "document_id": "cassa-edile-napoli-aliquote-2026-10",
+      "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2026.pdf",
+      "sha256": "24ccd3aeb3937e144f27c809a061ebf78cb6d57fea3233fd037ed5e6e908fba5"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore, inclusive of the elemento economico territoriale (contratto integrativo 2022 art. 2; 2026 art. 2). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1.111",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 1 (Operaio Comune) € 1,111",
+                  "page": "6",
+                  "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1.11",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2026-10-01",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+                    "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+                  },
+                  "quote": "- Livello 1 (Operaio Comune) € 1,11",
+                  "page": "5",
+                  "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1.290",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 2 (Operaio Qualificato) € 1,290",
+                  "page": "6",
+                  "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2026-10-01",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+                    "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+                  },
+                  "quote": "- Livello 2 (Operaio Qualificato) € 1,29",
+                  "page": "5",
+                  "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1.439",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 3 (Operaio Specializzato) € 1,439",
+                  "page": "6",
+                  "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1.44",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2026-10-01",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+                    "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+                  },
+                  "quote": "- Livello 3 (Operaio Specializzato) € 1,44",
+                  "page": "5",
+                  "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1.545",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 4 € 1,545",
+                  "page": "6",
+                  "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2026-10-01",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+                    "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+                  },
+                  "quote": "- Livello 4 € 1,55",
+                  "page": "5",
+                  "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cip-napoli-2022-03-08",
+            "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+            "kind": "associazione",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+            "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+          },
+          "quote": "- Livello 1 (Operaio Comune) € 1,111",
+          "page": "6",
+          "section": "Art. 2, Indennità territoriale di settore, operai di produzione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri, levels 7 and 7Q alike (contratto integrativo 2022 art. 2). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "186.01",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 1 (Primo impiego) € 186,01",
+                  "page": "7",
+                  "section": "Art. 2, Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "186.01",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A5 - Premio di produzione 186,01 216,35 239,11 259,45 283,16 337,80 369,87 369,87",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "216.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 2 (Categoria IV) € 216,35",
+                  "page": "7",
+                  "section": "Art. 2, Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "216.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A5 - Premio di produzione 186,01 216,35 239,11 259,45 283,16 337,80 369,87 369,87",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "239.11",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 3 (Categoria III) € 239,11",
+                  "page": "7",
+                  "section": "Art. 2, Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "239.11",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A5 - Premio di produzione 186,01 216,35 239,11 259,45 283,16 337,80 369,87 369,87",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "259.45",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 4 (Assistenti Tecnici) € 259,45",
+                  "page": "7",
+                  "section": "Art. 2, Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "259.45",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A5 - Premio di produzione 186,01 216,35 239,11 259,45 283,16 337,80 369,87 369,87",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "283.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 5 (Categoria II) € 283,16",
+                  "page": "7",
+                  "section": "Art. 2, Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "283.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A5 - Premio di produzione 186,01 216,35 239,11 259,45 283,16 337,80 369,87 369,87",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "337.80",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 6 (Categoria I) € 337,80",
+                  "page": "7",
+                  "section": "Art. 2, Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "337.80",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A5 - Premio di produzione 186,01 216,35 239,11 259,45 283,16 337,80 369,87 369,87",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "value": "369.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cip-napoli-2022-03-08",
+                    "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                    "kind": "associazione",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                    "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                  },
+                  "quote": "- Livello 7 e 7Q (Categoria I Super) € 369,87",
+                  "page": "7",
+                  "section": "Art. 2, Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "369.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A5 - Premio di produzione 186,01 216,35 239,11 259,45 283,16 337,80 369,87 369,87",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cip-napoli-2022-03-08",
+            "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+            "kind": "associazione",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+            "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+          },
+          "quote": "- Livello 1 (Primo impiego) € 186,01",
+          "page": "7",
+          "section": "Art. 2, Premio di produzione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per ordinary hour, the maximum the territory set from 1 October 2026 ('È un valore da quantificare a livello territoriale nella misura massima. I requisiti ed il valore dell'EVR andranno poi valutati dalla singola impresa.'); no amount found before. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "0.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A4 - Elemento Variabile della Retribuzione - E.V.R. (1) 0,25 0,29 0,32 0,35",
+                  "page": "3",
+                  "section": "Costo medio orario operai, A4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "0.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A4 - Elemento Variabile della Retribuzione - E.V.R. (1) 0,25 0,29 0,32 0,35",
+                  "page": "3",
+                  "section": "Costo medio orario operai, A4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A4 - Elemento Variabile della Retribuzione - E.V.R. (1) 0,25 0,29 0,32 0,35",
+                  "page": "3",
+                  "section": "Costo medio orario operai, A4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "0.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A4 - Elemento Variabile della Retribuzione - E.V.R. (1) 0,25 0,29 0,32 0,35",
+                  "page": "3",
+                  "section": "Costo medio orario operai, A4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-napoli-costo-manodopera-2026-10",
+            "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+            "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+          },
+          "quote": "A4 - Elemento Variabile della Retribuzione - E.V.R. (1) 0,25 0,29 0,32 0,35",
+          "page": "3",
+          "section": "Costo medio orario operai, A4"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-10-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly, the maximum the territory set from 1 October 2026; no amount found before. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "42.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A7 - E.V.R. (2) 42,69 49,95 55,50 59,77 64,04 76,85 85,39 85,39",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "49.95",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A7 - E.V.R. (2) 42,69 49,95 55,50 59,77 64,04 76,85 85,39 85,39",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "55.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A7 - E.V.R. (2) 42,69 49,95 55,50 59,77 64,04 76,85 85,39 85,39",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "59.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A7 - E.V.R. (2) 42,69 49,95 55,50 59,77 64,04 76,85 85,39 85,39",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "64.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A7 - E.V.R. (2) 42,69 49,95 55,50 59,77 64,04 76,85 85,39 85,39",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "76.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A7 - E.V.R. (2) 42,69 49,95 55,50 59,77 64,04 76,85 85,39 85,39",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "85.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-napoli-costo-manodopera-2026-10",
+                    "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+                    "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+                  },
+                  "quote": "A7 - E.V.R. (2) 42,69 49,95 55,50 59,77 64,04 76,85 85,39 85,39",
+                  "page": "5",
+                  "section": "Costo medio mensile impiegati, A7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-10-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-napoli-costo-manodopera-2026-10",
+            "title": "ACEN-ANCE Napoli, tabella nr. 373 costo della manodopera in vigore dal 1/10/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/11/ANCE_Napoli_Tabella_manodopera_ottobre_2026.pdf",
+            "sha256": "c67156ce53dcf77b93209ef52dbbd2d47583ded8574bbbd5fccd984dad45d6e6"
+          },
+          "quote": "A7 - E.V.R. (2) 42,69 49,95 55,50 59,77 64,04 76,85 85,39 85,39",
+          "page": "5",
+          "section": "Costo medio mensile impiegati, A7"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-10-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai per ordinary hour worked (6.48 EUR a day = 0.81 an hour from 1 March 2022; 7.52 = 0.94 from 1 October 2026), owed only where no canteen service can be set up; the exemption up to 5.29 EUR a day is not applied.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-10-01",
+            "value": "0.81",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cip-napoli-2022-03-08",
+                  "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                  "kind": "associazione",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                  "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                },
+                "quote": "a decorrere dal 01/03/2022 sarà corrisposta un’indennità sostitutiva di € 6,48 giornalieri pari a € 0,81 per ogni ora di lavoro ordinario prestata",
+                "page": "15",
+                "section": "Art. 11, Mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.94",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cip-napoli-2026-10-01",
+                  "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+                  "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+                },
+                "quote": "a decorrere dal 1° ottobre 2026 sarà corrisposta un’indennità sostitutiva di € 7,52 giornalieri pari a € 0,94 per ogni ora di lavoro ordinario prestata",
+                "page": "12",
+                "section": "Art. 10, Mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cip-napoli-2022-03-08",
+            "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+            "kind": "associazione",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+            "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+          },
+          "quote": "a decorrere dal 01/03/2022 sarà corrisposta un’indennità sostitutiva di € 6,48 giornalieri pari a € 0,81 per ogni ora di lavoro ordinario prestata",
+          "page": "15",
+          "section": "Art. 11, Mensa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto operai per ordinary hour actually worked (2.48 EUR a day = 0.31 an hour; 2.80 = 0.35 from 1 October 2026), not owed to workers using free company transport.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-10-01",
+            "value": "0.31",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cip-napoli-2022-03-08",
+                  "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                  "kind": "associazione",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                  "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                },
+                "quote": "Per gli operai in € 2,48/giorno pari a € 0,31 per ogni ora di lavoro ordinario effettivamente prestata",
+                "page": "14",
+                "section": "Art. 10, Trasporti"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.35",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cip-napoli-2026-10-01",
+                  "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+                  "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+                },
+                "quote": "Per gli operai in € 2,80/giorno pari a € 0,35 per ogni ora di lavoro ordinario effettivamente prestata",
+                "page": "11",
+                "section": "Art. 9, Trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cip-napoli-2022-03-08",
+            "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+            "kind": "associazione",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+            "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+          },
+          "quote": "Per gli operai in € 2,48/giorno pari a € 0,31 per ogni ora di lavoro ordinario effettivamente prestata",
+          "page": "14",
+          "section": "Art. 10, Trasporti"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa impiegati, monthly full time (140.13 EUR from 1 March 2022; 162.62 from 1 October 2026); not paid on the extra months; the part-time rules of the 2026 agreement are not applied.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-10-01",
+            "value": "140.13",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cip-napoli-2022-03-08",
+                  "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                  "kind": "associazione",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                  "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                },
+                "quote": "Per gli impiegati l’indennità sostitutiva dal 01/03/2022 è stabilita in € 140,13 mensili.",
+                "page": "15",
+                "section": "Art. 11, Mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "162.62",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cip-napoli-2026-10-01",
+                  "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+                  "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+                },
+                "quote": "Per gli impiegati full time l’indennità sostitutiva di mensa dal 1° ottobre 2026 è determinata in € 162,62 mensili.",
+                "page": "12",
+                "section": "Art. 10, Mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cip-napoli-2022-03-08",
+            "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+            "kind": "associazione",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+            "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+          },
+          "quote": "Per gli impiegati l’indennità sostitutiva dal 01/03/2022 è stabilita in € 140,13 mensili.",
+          "page": "15",
+          "section": "Art. 11, Mensa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto impiegati, monthly full time (53.63 EUR; 60.55 from 1 October 2026), not owed with free company transport; not paid on the extra months.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-10-01",
+            "value": "53.63",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cip-napoli-2022-03-08",
+                  "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+                  "kind": "associazione",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+                  "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+                },
+                "quote": "b. Per gli impiegati in € 53,63 mensili.",
+                "page": "14",
+                "section": "Art. 10, Trasporti"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "60.55",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cip-napoli-2026-10-01",
+                  "title": "Contratto integrativo provinciale edilizia industria di Napoli, 1 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2026/10/Contratto_Integrativo_provinciale_2026.pdf",
+                  "sha256": "bd3f31ee300be8a3cd6b0de8fd8ccf600d8cc47f89df6986ade62417e8923cfc"
+                },
+                "quote": "b) Per gli impiegati, con orario di lavoro full time, in € 60,55 mensili.",
+                "page": "11",
+                "section": "Art. 9, Trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cip-napoli-2022-03-08",
+            "title": "Contratto integrativo provinciale edilizia industria di Napoli, 8 marzo 2022",
+            "kind": "associazione",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+            "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+          },
+          "quote": "b. Per gli impiegati in € 53,63 mensili.",
+          "page": "14",
+          "section": "Art. 10, Trasporti"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (Cassa Edile di Napoli)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-10-01",
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2025-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+                  "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+                },
+                "quote": "Cassa Edile (5/6 impresa – 1/6 operai) 1,875 0,375 2,25",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2026-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2026.pdf",
+                  "sha256": "24ccd3aeb3937e144f27c809a061ebf78cb6d57fea3233fd037ed5e6e908fba5"
+                },
+                "quote": "Cassa Edile (5/6 impresa – 1/6 operai) 1,875 0,375 2,25",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2026-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-10-01",
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2025-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+                  "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+                },
+                "quote": "Cassa Edile (5/6 impresa – 1/6 operai) 1,875 0,375 2,25",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2026-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2026.pdf",
+                  "sha256": "24ccd3aeb3937e144f27c809a061ebf78cb6d57fea3233fd037ed5e6e908fba5"
+                },
+                "quote": "Cassa Edile (5/6 impresa – 1/6 operai) 1,875 0,375 2,25",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2026-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-napoli-aliquote-2025-10",
+            "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+            "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+          },
+          "quote": "Cassa Edile (5/6 impresa – 1/6 operai) 1,875 0,375 2,25",
+          "page": "1",
+          "section": "Aliquote contributive edili industria dal 2025-10-01"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "Anzianità professionale edile (A.P.E.) (Cassa Edile di Napoli)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-10-01",
+            "value": "0.0184",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2025-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+                  "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+                },
+                "quote": "Anzianità Professionale Edile (A.P.E.) 1,84 1,84",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.0184",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2026-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2026.pdf",
+                  "sha256": "24ccd3aeb3937e144f27c809a061ebf78cb6d57fea3233fd037ed5e6e908fba5"
+                },
+                "quote": "Anzianità Professionale Edile (A.P.E.) 1,84 1,84",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2026-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-napoli-aliquote-2025-10",
+            "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+            "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+          },
+          "quote": "Anzianità Professionale Edile (A.P.E.) 1,84 1,84",
+          "page": "1",
+          "section": "Aliquote contributive edili industria dal 2025-10-01"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "fondo_mutualizzazione_prevedi",
+      "description": "Fondo Mutualizzazione Oneri Imprese Prevedi (Fo.M.O.I.P.) (Cassa Edile di Napoli)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-10-01",
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2025-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+                  "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+                },
+                "quote": "Fondo Mutualizzazione Oneri Imprese Prevedi (Fo.M.O.I.P.) 0,10 0,10",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2026-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2026.pdf",
+                  "sha256": "24ccd3aeb3937e144f27c809a061ebf78cb6d57fea3233fd037ed5e6e908fba5"
+                },
+                "quote": "Fondo Mutualizzazione Oneri Imprese Prevedi (Fo.M.O.I.P.) 0,10 0,10",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2026-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-napoli-aliquote-2025-10",
+            "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+            "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+          },
+          "quote": "Fondo Mutualizzazione Oneri Imprese Prevedi (Fo.M.O.I.P.) 0,10 0,10",
+          "page": "1",
+          "section": "Aliquote contributive edili industria dal 2025-10-01"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "Formedil Napoli (Cassa Edile di Napoli)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-10-01",
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2025-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+                  "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+                },
+                "quote": "Formedil Napoli 1,00 1,00",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2026-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2026.pdf",
+                  "sha256": "24ccd3aeb3937e144f27c809a061ebf78cb6d57fea3233fd037ed5e6e908fba5"
+                },
+                "quote": "Formedil Napoli 1,00 1,00",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2026-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-napoli-aliquote-2025-10",
+            "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+            "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+          },
+          "quote": "Formedil Napoli 1,00 1,00",
+          "page": "1",
+          "section": "Aliquote contributive edili industria dal 2025-10-01"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Fondo prepensionamento, ex lavori usuranti e pesanti (Cassa Edile di Napoli)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-10-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2025-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+                  "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+                },
+                "quote": "Fondo prepensionamento (ex Lavori usuranti e pesanti) 0,20 0,20",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2026-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2026.pdf",
+                  "sha256": "24ccd3aeb3937e144f27c809a061ebf78cb6d57fea3233fd037ed5e6e908fba5"
+                },
+                "quote": "Fondo prepensionamento (ex Lavori usuranti e pesanti) 0,20 0,20",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2026-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-napoli-aliquote-2025-10",
+            "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+            "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+          },
+          "quote": "Fondo prepensionamento (ex Lavori usuranti e pesanti) 0,20 0,20",
+          "page": "1",
+          "section": "Aliquote contributive edili industria dal 2025-10-01"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Fondo territoriale per la qualificazione del settore (Cassa Edile di Napoli)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-10-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2025-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+                  "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+                },
+                "quote": "Fondo Territoriale per la qualificazione del settore 0,20 0,20",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2026-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2026.pdf",
+                  "sha256": "24ccd3aeb3937e144f27c809a061ebf78cb6d57fea3233fd037ed5e6e908fba5"
+                },
+                "quote": "Fondo Territoriale per la qualificazione del settore 0,20 0,20",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2026-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-napoli-aliquote-2025-10",
+            "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+            "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+          },
+          "quote": "Fondo Territoriale per la qualificazione del settore 0,20 0,20",
+          "page": "1",
+          "section": "Aliquote contributive edili industria dal 2025-10-01"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "fondo_premialita",
+      "description": "Fondo di premialità (Cassa Edile di Napoli), not in the rates from 1 October 2026",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-10-01",
+            "value": "0.0018",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-napoli-aliquote-2025-10",
+                  "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+                  "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+                },
+                "quote": "Fondo di premialità 0,18 0,18",
+                "page": "1",
+                "section": "Aliquote contributive edili industria dal 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          },
+          {
+            "valid_from": "2026-10-01",
+            "valid_until": null,
+            "gap_kind": "not_applicable"
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-napoli-aliquote-2025-10",
+            "title": "Cassa Edile di Napoli: aliquote contributive edili industria dal 1 ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2025/04/Aliquote_contributive_ottobre_2025.pdf",
+            "sha256": "bdf1d20ed6853c14dd458b8dbc67e077e63fa7dd50e5bf8f39b1a486e6e07f80"
+          },
+          "quote": "Fondo di premialità 0,18 0,18",
+          "page": "1",
+          "section": "Aliquote contributive edili industria dal 2025-10-01"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the imponibile salariale Cassa Edile; contratto integrativo 8 marzo 2022, art. 12 (p. 15): 'I contributi dovuti alla Cassa Edile vengono calcolati sulla retribuzione di cui al punto 3 dell’art. 24 del CCNL.' (paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    }
+  ]
+}

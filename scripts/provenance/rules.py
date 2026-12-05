@@ -592,6 +592,25 @@ def fiscal_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]
             )
 
 
+def _territorial_elements(
+    file: str, data: Mapping[str, object]
+) -> Iterator[PayableRule]:
+    """Yield the elements of a provincial table, one rule each.
+
+    Yields:
+        ``elements[<index>:<code>]`` with the record of the element: a
+        fund rate feeds the contractual funds, an allowance the territorial
+        supplement.
+    """
+    elements = data.get("elements")
+    for index, element in enumerate(elements if isinstance(elements, list) else []):
+        if isinstance(element, dict):
+            fund = element.get("kind") == "fund_rate"
+            capability = "contractual_funds" if fund else "territorial_supplement"
+            path = f"elements[{index}:{element.get('code')}]"
+            yield _rule(file, path, (capability,), element.get("provenance"))
+
+
 def _holidays(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     """Yield the national holidays, one rule each: INPS pays no sick day on them.
 
@@ -638,6 +657,7 @@ FISCAL_DATASETS = (
     "calendar",
     "absence",
     "termination",
+    "territorial",
 )
 
 
@@ -658,7 +678,8 @@ def inventory(root: Path = KNOWLEDGE_DIR) -> tuple[PayableRule, ...]:
     for group in FISCAL_DATASETS:
         for path in sorted((root / group).rglob("*.json")):
             data = json.loads(path.read_text(encoding="utf-8"))
-            rules.extend(fiscal_rules(path.relative_to(root).as_posix(), data))
+            scan = _territorial_elements if group == "territorial" else fiscal_rules
+            rules.extend(scan(path.relative_to(root).as_posix(), data))
     return tuple(rules)
 
 

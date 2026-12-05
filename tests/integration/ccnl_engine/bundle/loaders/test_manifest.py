@@ -16,6 +16,9 @@ from ccnl_engine.bundle.loaders import (
 
 _KNOWLEDGE = Path(__file__).parents[5] / "src" / "ccnl_engine" / "knowledge"
 _ENTRIES = json.loads((_KNOWLEDGE / MANIFEST).read_text("utf-8"))["resources"]
+#: Datasets with a family folder between the dataset and the scope
+#: (``territorial/<family>/scope.json``).
+_FAMILY_DATASETS = frozenset({"territorial"})
 
 
 def test_every_json_file_is_listed_once_and_exists() -> None:
@@ -62,13 +65,17 @@ def test_every_entry_has_integrity_and_explains_optional_metadata() -> None:
 
 
 def test_the_path_states_the_dataset_year_and_scope() -> None:
-    """``domain/dataset/year/scope.json``: no dimension repeated or hidden."""
+    """``domain/dataset/year/scope.json``: no dimension repeated or hidden.
+
+    A dataset of families puts the family folder before the scope.
+    """
     wrong = []
     for entry in _ENTRIES:
         path = str(entry["path"])
+        family = path.split("/")[1] if entry["dataset"] in _FAMILY_DATASETS else None
         expected = "/".join(
             str(part)
-            for part in (entry["dataset"], entry["year"], entry["scope"])
+            for part in (entry["dataset"], family, entry["year"], entry["scope"])
             if part is not None
         )
         if (path, entry["dataset_id"], entry["wheel_resource"]) != (

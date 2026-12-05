@@ -351,12 +351,14 @@ def test_verified_fiscal_rules_are_the_reviewed_tables() -> None:
     names its reviewer and date (``RuleProvenance`` rejects a verified
     record without them, so the bundle would not load otherwise).  Verified
     CCNL rules point to their review log instead, which the evidence gate
-    checks.
+    checks; so do the elements of the provincial tables, each period citing
+    the review that checked it.
     """
     verified = [
         (r.file, r.path)
         for r in _RULES
-        if r.status == "verified" and not r.file.startswith("agreement/")
+        if r.status == "verified"
+        and not r.file.startswith(("agreement/", "territorial/"))
     ]
     assert verified
     assert [rule for rule in verified if not _reviewed(*rule)] == []

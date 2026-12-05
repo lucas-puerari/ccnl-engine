@@ -159,18 +159,21 @@ def seeded_rows(
     """Return the seeded rows of *ccnl*.
 
     Returns:
-        One row per open limitation and per weak rule of the CCNL.
+        One row per open limitation and per weak rule of the CCNL and of
+        the provincial tables of its territorial family.
     """
     ccnl_id = ccnl.meta.ccnl_id
     shared = [lim for lim in _open(engine) if ccnl_id in lim.rulesets]
     file = f"agreement/{ccnl_id}.json"
+    family = ccnl.meta.territorial_family
+    tables = None if family is None else f"territorial/{family}/"
     covered = covered_rules(ccnl.limitations)
     return [
         *(limitation_row(lim) for lim in (*_open(ccnl.limitations), *shared)),
         *(
             rule_row(rule)
             for rule in rules
-            if rule.file == file
+            if (rule.file == file or (tables and rule.file.startswith(tables)))
             and rule.status in WEAK
             and rule_id(rule) not in covered
         ),
@@ -223,7 +226,8 @@ def build(root: Path = CENSUS_DIR) -> dict[Path, str]:
     """Return the text of every census file, by path.
 
     Returns:
-        One file per bundled CCNL and the common census.
+        One file per bundled CCNL and the common census, which leaves out
+        the provincial tables: their weak rules go to the CCNLs that read them.
     """
     rules = inventory()
     engine = load_engine_limitations()
@@ -236,7 +240,8 @@ def build(root: Path = CENSUS_DIR) -> dict[Path, str]:
     common = [
         rule_row(rule)
         for rule in rules
-        if rule.status in WEAK and not rule.file.startswith("agreement/")
+        if rule.status in WEAK
+        and not rule.file.startswith(("agreement/", "territorial/"))
     ]
     path = root / f"{COMMON}.json"
     files[path] = render(merge(_read(path), COMMON, common))

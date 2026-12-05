@@ -62,6 +62,19 @@ def test_weak_rules_are_split_by_the_ccnls_that_read_them() -> None:
     assert "agreement/anas.json#levels[1]" not in weak.ids
 
 
+def test_the_weak_rules_of_a_provincial_table_belong_to_its_family() -> None:
+    """A missing element of a table is no weak rule of every CCNL."""
+    weak = report.weakness([
+        _rule("territorial/edilizia-industria/roma.json", "elements[0:its]", "missing"),
+        _rule(
+            "territorial/edilizia-industria/milano.json", "elements[0:its]", "verified"
+        ),
+    ])
+
+    assert weak.by_family == {"edilizia-industria": 1}
+    assert weak.common == 0
+
+
 def test_a_ccnl_with_nothing_open_is_complete() -> None:
     """A census and no open item: complete."""
     assert _COMPLETE.complete

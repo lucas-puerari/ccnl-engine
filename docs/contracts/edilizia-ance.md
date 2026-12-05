@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-11-09 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-09 | claude-opus-5-5 (ai) | Art. 92 first-level failed-title extension, cached ANCE PDF p. 6, both first-level tracks. | confirmed | The maximum extension is one year; failure to obtain the title retains the previous year's pay, while competence consolidation progresses normally. |
 | 2026-11-09 | claude-opus-5-5 (ai) | Art. 19 n. 12 Sunday shift-worker exclusion, PDF page 40 | corrected | The 8% Sunday compensatory-rest premium excludes shift workers. |
 | 2026-11-09 | claude-opus-5-5 (ai) | Art. 78 scope of the supplementary rate for manual and clerical workers. | corrected | Art. 78, printed pp. 90-91: 'Per il personale operaio, le eventuali ore di lavoro supplementare ... maggiorata di una percentuale del 20%'; the subsequent paragraph gives clerical workers a distinct Art. 44 base and excludes TFR. Restricted the existing direct-pay band to manual workers; clerical base and manual-worker accrual incidence remain open. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of six Casse Edili (Milano, Roma, Torino, Napoli, Modena, Alessandria), each value checked on the cited page of the downloaded document, and the percentage base of Art. 24 in the CCNL of 19 April 2010. | corrected | The ITS, EVR, mensa, trasporto and Cassa Edile contributions of the operai are read from the provincial table of the work province.<br>Art. 24 point 3 puts the indennità territoriale di settore in the base of the 4.95% and 18.5%: include_territorial set on both, the ITS flagged in the tables; the EVR has no incidence (Art. 12).<br>Modena accrues 16.075% gross (gratifica 10%, riposi 6.075%) instead of 18.5% plus 4.95%: a limitation. |
 
 ## Salary table
 
@@ -117,19 +118,19 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "edilizia-ance/provincial_evr · territorial_supplement · impact yes · open"
-    Art. 46: the EVR set by the provincial agreements.
+!!! warning "edilizia-ance/provincial_evr_company_verification · territorial_supplement · impact yes · open"
+    EVR company verification (Art. 38): a company whose indicators are negative pays a reduced EVR (e.g. 65% in Roma, 2.34% instead of 3.6% in Torino) or none after the procedure of art. 38; the engine pays the territorial amount of the table. The substitute tax on productivity premiums (L. 208/2015 art. 1 c. 182) is not applied to it.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the provincial EVR as an input.
+    **Remediation:** Add the outcome of the company verification of art. 38 as an input and the substitute tax of the EVR.
 
 !!! warning "edilizia-ance/capisquadra_supplement · base_salary · impact yes · open"
-    CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra'), in the base of the riposi annui and Cassa Edile percentages. Not modelled: provincial EET/ITS and piecework minimum in the percentage base; assignment duration is supplied by the role input.
+    CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra'), in the base of the riposi annui and Cassa Edile percentages. The provincial ITS joins the base from the edilizia-industria table (include_territorial). Not modelled: the piecework minimum in the percentage base; assignment duration is supplied by the role input.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Supply provincial and piecework components of the percentage base and assignment duration.
+    **Remediation:** Supply the piecework components of the percentage base and the assignment duration.
 
 !!! warning "edilizia-ance/holiday_hours · base_salary · impact yes · open"
     Art. 17 point 3: eight hours of pay, with 4.95% and 18.5% on the holiday treatment, are included when the caller supplies paid_holiday_days; horizontal part time scales the hours by agreed weekly hours. An unknown count raises a missing-fact issue; zero confirms none. Not modelled: 9.6 hours for discontinuous workers, the separate 4 November treatment and holiday placement in vertical or mixed part-time schedules. The caller must resolve local patron saint dates, employment eligibility and any suspension; no automatic holiday calendar is applied.
@@ -159,12 +160,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Model the allowances of Artt. 20-21.
 
-!!! warning "edilizia-ance/provincial_meals_transport_travel · territorial_supplement · impact yes · open"
-    Mensa, trasporto and trasferta, set by the provincial agreements (verbale 2025).
+!!! warning "edilizia-ance/provincial_travel_and_meal_conditions · territorial_supplement · impact yes · open"
+    Provincial trasferta (kilometric diaria and car allowances, e.g. Alessandria accordo 2026 p. 16) is not modelled. The provincial mensa is paid whenever the table states it: the condition that the employer runs no canteen or equivalent service, the ticket the employer may give instead, and the exemption of the indennità sostitutiva di mensa up to 5.29 EUR a day for site workers (TUIR art. 51 c. 2 lett. c) are not applied; the trasporto is paid also to a worker using free company transport.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the provincial mensa, trasporto and trasferta as inputs.
+    **Remediation:** Add the provincial trasferta, the canteen and transport facts and the mensa exemption.
 
 !!! warning "edilizia-ance/contribution_reduction · base_salary · impact yes · open"
     Art. 29 L. 341/1995: the riduzione contributiva edile on the employer INPS contributions of full-time operai.
@@ -173,19 +174,19 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Model the riduzione contributiva edile of the year.
 
-!!! warning "edilizia-ance/territorial_sector_allowance · territorial_supplement · impact yes · open"
-    INDENNITÀ TERRITORIALE DI SETTORE: set by the provincial agreements (Art. 12) and owed to every operaio, also in the base of the 4.95% and 18.5% and in the TFR base of Art. 33. Not modelled: the net pay and the employer cost are short of it.
-
-    **Applies when:** `territorial_supplement` applies.
-
-    **Remediation:** Model the indennità territoriale di settore with a fact naming the province, then remove this note.
-
-!!! warning "edilizia-ance/cassa_edile_contribution · bilateral_funds · impact yes · open"
-    CASSA EDILE CONTRIBUTION: the contribution to the Cassa Edile, set by the provincial agreements and shared by employer and worker (5,47% on the hourly elements in the Agrigento table of the Ministry of Labour of May 2025), is not modelled; only the 18.5% accrual for ferie and gratifica is. The worker's share lowers the net pay.
+!!! warning "edilizia-ance/cassa_edile_contribution_partial · bilateral_funds · impact yes · open"
+    Cassa Edile contributions not modelled: the quote di adesione contrattuale (national and territorial, employer and worker shares; on the whole gross pay in Alessandria); the RLST contribution owed only by firms without an internal RLS (Roma, Napoli, Modena); Sanedil, the national health fund (0.60% operai, 0.26% impiegati) with its 10% INPS solidarity contribution; the Milano APE (requisiti A or B) and fondo sicurezza (cap of 1,500 EUR a year per firm); the Torino oneri mutualizzati (1.30%, reduced for compliant firms); every contribution of Modena (the documents state no base); the 15% INPS contribution on the Cassa Edile contributions (D.L. 82/1990 art. 3 c. 7, L. 166/1991); the superminimo of the 'paga base di fatto' in the base; the APE minimum of 160 hours or 45 EUR a month; the base rounded to the euro (Alessandria).
 
     **Applies when:** `bilateral_funds` applies.
 
-    **Remediation:** Pass the provincial Cassa Edile contribution as a bilateral fund event, or model the provincial rates.
+    **Remediation:** Model the conditional and shared contributions and the 15% INPS contribution of the Cassa Edile.
+
+!!! warning "edilizia-ance/modena_accrual_split · territorial_supplement · impact yes · open"
+    MODENA: the Casse Edili of Modena accrue the gratifica natalizia (10% gross, 7.83% net) and the riposi annui and 2 giugno (6.075% gross, 4.75% net), 16.075% gross and 12.58% net, while the engine pays the national 18.5% accrual (14.2% net) and the 4.95% riposi in cash (Casse Edili di Modena, contribuzione dal 01/02/2026, p. 1).
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Model the provincial split of the Cassa Edile accrual of Modena.
 
 !!! warning "edilizia-ance/edilizia_operai_sickness · sickness · impact yes · open"
     SICKNESS (Art. 26): direct employer integration uses hourly minimum and ex contingenza (plus territorial allowance where available), excluding EDR, times one sixth of contracted weekly hours on six days a week excluding holidays. Waiting days 1-3 are unpaid for episodes of at most six days, paid at 0.5495 above six and 1.0495 above twelve; INPS-covered days 4-20 use 0.3795 and days 21-180 use 0.1565; non-INPS-covered days 181-365 use 0.5495. Not modelled: the 4.95% annual-rest payment for waiting days of episodes up to six days and on the injury day (60% on injury days 1-3); Cassa Edile sickness and injury accruals (18.5% gross, 14.2% net for sickness waiting days and from day 4; 7.4% and 5.7% on injury days 4-90; 4.6% and 3.6% from day 91) and the no-direct-pay exception of Allegato D point 4. Provincial territorial pay and actual site hours are not bundled, so only known components enter the base. Sick hours do not deduct from hourly worked pay.
@@ -392,6 +393,14 @@ Each simplification below is a model limitation of the registry. An open limitat
     FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). Not modelled: the provincial elements of the base (indennità territoriale, premio di produzione, elemento variabile). The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions.
     
     FIRST-LEVEL FAILED-TITLE EXTENSION (Art. 92, p. 6): for up to one year after failing the qualification, use the previous year's apprenticeship pay phase. Set Apprentice.failed_title_extension_start_month to the first month of the extension; leave it unset for ordinary or competence-consolidation pay.
+    
+    EVR (Art. 12 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, per ordinary hour actually worked, outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). The table amount is the territorial one, owed in full when both company indicators are equal or positive. Bundled tables (knowledge/territorial/edilizia-industria): Milano, Lodi and Monza e Brianza; Roma; Torino; Napoli; Modena; Alessandria. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown.
+    
+    Mensa and trasporto of the operai: paid from the edilizia-industria provincial table as the agreement states them, per ordinary hour (Roma, Napoli, Torino 2025, Alessandria) or per day of presence (Milano: state PeriodFacts.presence_days); in the TFR base (Art. 33). Bundled tables (knowledge/territorial/edilizia-industria): Milano, Lodi and Monza e Brianza; Roma; Torino; Napoli; Modena; Alessandria. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown.
+    
+    INDENNITÀ TERRITORIALE DI SETTORE (Art. 12 nota verbale): paid per hour from the edilizia-industria provincial table of PeriodFacts.work_province, in the base of the 4.95% and 18.5% (Art. 24 point 3, include_territorial on both percentages) and in the TFR base (Art. 33). Amounts bundled for Milano, Napoli and Alessandria; the tables of Roma, Torino and Modena carry it as a missing gap, so their runs name it unpriced. Bundled tables (knowledge/territorial/edilizia-industria): Milano, Lodi and Monza e Brianza; Roma; Torino; Napoli; Modena; Alessandria. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown.
+    
+    CASSA EDILE CONTRIBUTIONS: the provincial contributions the tables state with their rate and base are contractual funds of the operai owed by the employer: the Cassa Edile contribution (2.25%, 1.875% or 1.87% employer and 0.375% or 0.38% worker, withheld), APE, formazione e sicurezza, prepensionamenti, qualificazione del settore, mutualizzazione Prevedi and the other provincial funds of the table, each on the minimo of the run (hours worked and paid festività) and the allowances its base names (CONTINGENZA, EDR where stated, its, mensa where stated). Bundled tables (knowledge/territorial/edilizia-industria): Milano, Lodi and Monza e Brianza; Roma; Torino; Napoli; Modena; Alessandria. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown.
     
 
 ## Raw data
