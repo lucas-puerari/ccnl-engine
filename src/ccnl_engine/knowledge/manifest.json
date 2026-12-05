@@ -439,7 +439,7 @@
       "valid_to": "2028-12-31",
       "ruleset_id": "ccnl/chimica-affini-pmi-unionchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "8442a8e9f70e10f34394ecf601b96260c62501df703bbeeaa697deb687dc9757",
+      "source_hash": "03148c905529326d51a22dca40673eb1d652dd41c90773a2f13415bb387a3f2a",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/chimica-affini-pmi-unionchimica.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "97f6453b1a96348e9fc47cb00571e354e51695f19388313ad804551974ae04f5",
+      "source_hash": "feed110f38f790031de9dd645ae006cce51ef3db6d4d28bdef4a476d9c38b2c2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
