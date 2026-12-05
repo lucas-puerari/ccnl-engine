@@ -2243,7 +2243,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "c0e3aaa850ad626c81cbdb509be0b2cfe49eb84cd23833522732a352edb7bea6",
+    "source_hash": "89016fba1975cd00f7e7bf57ed4234d5dddc5ece7fb0d9bed137e266fbd95a51",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2895,6 +2895,49 @@
           }
         }
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": "26",
+      "on_rest_day": true,
+      "on_saturday": true,
+      "on_coincident_holiday": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-D111-20201-2023",
+            "title": "CCNL per gli addetti alle industrie manifatturiere delle pelli e succedanei e ombrelli e ombrelloni, testo definitivo firmato il 22 dicembre 2023 (CNEL D111, accordo 20201)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179204",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          },
+          "page": "PDF 76–77 (art. 44, lett. A–B); 78 (lett. E)",
+          "section": "Art. 44, lett. A, B (n. 3–4), E",
+          "quote": "Sono giorni festivi i seguenti:\n\n1) Capodanno - 1° gennaio\n2) Epifania - 6 gennaio \\\n3). Giorno dell’Angelo - Lunedì successivo allalasdua\n\n4) Anniversario della Liberazione - 25 ap\n5) Festa del lavoro - 1° maggio\n\n\f\n===== PAGINA PDF 77 =====\n6) Festa della Repubblica - 2° giugno\n\n7) Assunzione Maria Vergine - 15 agosto\n\n8) Ognissanti - 1° novembre\n\n9) Immacolata Concezione - $ dicembre\n\n10) Santo Natale - 25 dicembre\n\n11) Santo Stefano - 26 dicembre\n\n12) Santo Patrono della località ove ha sede lo stabilimento, nel giorna di\ncalendario,\n\ncorrenza in\n\nB) Trattamento economico\nPer i giorni festivi anzidetti verrà applicato il seguente trattamento economica\n1- quando non vi sia prestazione lavorativa il trattamento è compreso nella retribu- zione\ndi fatto mensile:\n2 - in caso di prestazione di lavoro saranno corrisposte oltre la retribuzione mensile tante\nquote orarìe di retribuzione di fatto quante sono îe ore prestate, con la mag- giorazione\nprevista dallAct. 38 - Parte generale;\n3- in caso di festività coincidente con la domenica o con il riposo settimanale com-\npensativo 0 con il sebato 0 con il periodo feriale, verrà corrisposto un trattamento\neconomico corrispondente ad 1/26 della retribuzione di fatto mensile;\nA - la festività coincidente con altra festività sarà retribuita in aggiunta alla retribu- zione\nmensile sulla base di 1/26. Qualora due festività oltre che tra loro coincidano anche con il\nsabato 0 con la domenica 0 con il riposo settimanale compensativo, verranno aggiunti alla\nretribuzione mensile 2/26"
+        },
+        "transformation": "Art. 44 A–B: le festività elencate, comprese 25 aprile, 1° maggio e 2 giugno, se coincidono con domenica, sabato o riposo settimanale compensativo danno diritto a 1/26 della retribuzione di fatto mensile; 1/26 per coincidenza con altra festività (2/26 se coincide anche con sabato/domenica/riposo). Art. 44 E: il compenso del 4 novembre spostato alla domenica dal 2001 non è più corrisposto nel periodo di paga di novembre ma trasformato in 8 ore di riduzione oraria retribuite al godimento; non è quindi incluso come quota domenicale 11-04.",
+        "extraction": {
+          "method": "ai",
+          "effective_from": "2023-04-01",
+          "verification_status": "verified",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z"
+        }
+      }
     }
   },
   "verification": {
@@ -3060,6 +3103,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.capability_basis.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-sunday-holidays",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179204",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]

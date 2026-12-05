@@ -3998,7 +3998,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "0da15d5812ad755d1edbfaa208c9e7ec08d6ade7634c91698c35f033583370e4",
+    "source_hash": "569fdc9eba48dcb49051e316b6d653d37e50aaa7bbba34582bc15270f8875d33",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4171,6 +4171,48 @@
         },
         "transformation": "L'art. 100 limita la prestazione lavorativa residua ad almeno metà dell'orario giornaliero individuale, ma non stabilisce quante ore di congedo equivalgano a una giornata a tempo pieno: day_hours = null. Non prevede un riproporzionamento delle ore di equiparazione per il part-time: part_time_scaled = false. Non indica una decorrenza propria: effective_from = null.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "10-04",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": 26,
+      "on_rest_day": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "accordo-2025",
+            "title": "CCNL dipendenti da proprietari di fabbricati 2025–2028",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "PDF p. 56 (stampata p. 43)",
+          "section": "art. 79, commi 1–4",
+          "quote": "a) festività nazionali:\n\n— Anniversario della liberazione (25 aprile);\n\n- Festa del lavoro (1° maggio);\n\n- Proclamazione della Repubblica (2 giugno);\n\n- S. Francesco d'Assisi (4 ottobre);\n\nb) festività infrasettimanali:\n\n- Capodanno (1° gennaio);\n\n- Epifania (6 gennaio);\n\n- Lunedì di Pasqua (mobile);\n\n— Assunzione della Beata Vergine (15 agosto);\n\n— Ognissanti (1° novembre);\n\n- Immacolata Concezione (8 dicembre);\n\n- S. Natale (25 dicembre);\n\n— S. Stefano (26 dicembre);\n\nc) Patrono della città. Ò\n\n2. In caso di coincidenza della ricorrenza del Santo Patrono con una delle festività elencate\nsub a) o b) la stessa verrà spostata ad altro giorno.\n\n3. Il trattamento economico spettante, per la mancata prestazione conseguente alla fruizione\ndel riposo festivo, è il seguente:\n\na) per i lavoratori retribuiti in misura fissa mensile (profili professionali A), C) e D) dell'art. 18,\nla normale retribuzione mensile non subirà alcuna decurtazione;\n\nb) per i lavoratori retribuiti in misura oraria (profili professionali B), D2) e DA), dell'art. 18,\nverrà corrisposto un compenso pari ad 1/6 della normale retribuzione settimanale, rapportata\nall’orario medio effettuato.\n\n4. A tutti i lavoratori, assenti per riposo settimanale, sia esso cadente di domenica o in altro\ngiorno della settimana, e quando tale giorno coincida con una delle festività elencate al\ncomma 1 del presente articolo, dovrà essere corrisposta, in aggiunta alla normale\nretribuzione mensile, una giornata di retribuzione contrattuale (1/26 della retribuzione mensile\novvero 1/6 di quella settimanale), senza alcuna maggiorazione. La: stessa. giornata di\nretribuzione contrattuale, al netto di quanto corrisposto per tale giornata dagli istituti\nassicuratori nei casi di infortunio o maternità, dovrà essere corrisposta ai lavoratori assenti\nper malattia, infortunio, gravidanza e puerperio nelle stesse giornate di festività."
+        },
+        "transformation": "Il comma 4 paga una giornata aggiuntiva per il riposo settimanale, domenicale o in altro giorno, coincidente con le festività elencate al comma 1: 1/26 della retribuzione mensile oppure 1/6 di quella settimanale. L’elenco del comma 1 (PDF p. 56) comprende 25 aprile, 1° maggio, 2 giugno, 4 ottobre, 1 e 6 gennaio, lunedì di Pasqua, 15 agosto, 1 novembre, 8, 25 e 26 dicembre e il patrono. Il 4 novembre non è elencato: la nota a verbale (PDF p. 56) ne prevede la compensazione mediante permessi e orari, non una quota festiva. Citazione trascritta letteralmente dall’OCR italiano della pagina 56, compresi gli errori OCR.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
+          "effective_from": "2025-11-01",
+          "verification_status": "unverified"
+        }
       }
     }
   },
@@ -4392,6 +4434,27 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-sunday-holidays",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]

@@ -428,6 +428,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-sunday-holidays",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2022/11/20221013_Tpl_CCNL-Noleggio-autobus-con-conducente-e-attivita-correlate.pdf",
+            "sha256": "ab879154e167d0350bf0fa47e5ca356b42dd81fd20eab74d8caf847fe60b3e28"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ]
       }
     ]
   },
@@ -4339,7 +4360,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "d30a74d3a88edb35c87126c341300228fa454551893a13f1e4d5fb85522426f0",
+    "source_hash": "9eabe8730791cb3971fdfeb8ea5190e7adcb1edc060b0783f3058d72d3c66d00",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4993,6 +5014,48 @@
             "verification_status": "verified",
             "review_id": "2026-12-04-ai-noleggio-autobus-conducente-anav-time-supplements"
           }
+        }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron",
+        "06-29"
+      ],
+      "divisor": 26,
+      "on_rest_day": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-noleggio-autobus-conducente-anav-2022",
+            "title": "CCNL Noleggio autobus con conducente e attività correlate, 6 ottobre 2022",
+            "kind": "associazione",
+            "url": "https://www.fitcisl.org/wp-content/uploads/2022/11/20221013_Tpl_CCNL-Noleggio-autobus-con-conducente-e-attivita-correlate.pdf",
+            "sha256": "ab879154e167d0350bf0fa47e5ca356b42dd81fd20eab74d8caf847fe60b3e28"
+          },
+          "page": "55–56",
+          "section": "art. 29, commi 1, lett. b), e 3",
+          "quote": "1. Sono considerati giorni festivi:\n\na) le domeniche ovvero i prestabiliti giorni di riposo settimanale di cui all’articolo 27;\n\nb) le seguenti festività nazionali ed infrasettimanali:\n\n1) Capodanno (1° gennaio)\n\n2) Epifania (6 gennaio)\n\n3) Lunedì dopo Pasqua\n\n4) Anniversario liberazione (25 Aprile)\n\n5) Festa del lavoro (1° Maggio)\n\n6) Festa della Repubblica (2 Giugno)\n\n7) Assunzione (15 Agosto)\n\n8) Ognissanti (1° Novembre)\n\n9) Immacolata Concezione (8 Dicembre)\n\n10) Santo Natale (25 Dicembre)\n\n11) Santo Stefano (26 Dicembre) 9 /\\\n12) Festività del Santo Patrono grip\n\n54\n13) SS Pietro e Paolo (29 giugno per il solo Comune di Roma)\n\n2. Per le festività su indicate, trovano applicazione le norme di legge e quelle previste dall’Accordo\nInterconfederale del 3 Dicembre 1969.\n\n3. Nel caso in cui le ricorrenze festive di cui al punto b) cadano in giornate di riposo settimanale\n(secondo giorno nell'eventualità di settimana corta) in aggiunta al normale trattamento\neconomico, al lavoratore spetta un importo pari ad un ventiseiesimo della retribuzione globale.\nDetto compenso spetta pure nel caso di spostamento del riposo settimanale per esigenze di\nservizio, fermo restando il trattamento contrattuale previsto."
+        },
+        "transformation": "Le festività della lett. b) diventano i codici in holidays, inclusi 25 aprile, 1° maggio e 2 giugno; il 29 giugno vale solo per il Comune di Roma. Il comma 3 riconosce 1/26 della retribuzione globale se la festività coincide con il riposo settimanale, anche il secondo giorno della settimana corta o il riposo spostato per servizio: divisor=26 e on_rest_day=true. Il 4 novembre non figura nella lett. b).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
+          "effective_from": "2022-10-06",
+          "verification_status": "unverified"
         }
       }
     }
