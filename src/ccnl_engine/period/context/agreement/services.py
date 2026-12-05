@@ -14,11 +14,6 @@ from ccnl_engine.compensation.fixed_term.rules import (
     with_fixed_term_tfr,
 )
 from ccnl_engine.compensation.hourly.inclusive import with_all_inclusive_rate
-from ccnl_engine.compensation.individual.rules import with_individual_elements
-from ccnl_engine.compensation.provincial_element.services import (
-    without_replaced_elements,
-)
-from ccnl_engine.compensation.second_level.rules import with_second_level_elements
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.cigs.models import with_cigs_indotto
 from ccnl_engine.contribution.fis.models import with_fis_reduction
@@ -31,14 +26,13 @@ from ccnl_engine.fund.solidarity.models import (
     with_solidarity_headcount,
     with_solidarity_tiers,
 )
-from ccnl_engine.period.context.agreement.commission import with_commission_pay
+from ccnl_engine.period.context.agreement.elements import with_pay_elements
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
 from ccnl_engine.sickness.counting.rules import with_window_counting
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
 from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
 from ccnl_engine.working_time.rota.rules import with_rota
 from ccnl_engine.working_time.subsector.rules import with_subsector
-from ccnl_engine.working_time.supplement.employer.rules import with_second_level_rates
 from ccnl_engine.working_time.week.rules import with_week_days, with_week_divisor
 
 if TYPE_CHECKING:
@@ -167,33 +161,8 @@ def load_contract(
         raise InvalidInputError(
             msg, field="Employment.level_code", feature="base_salary"
         )
-    employer = request.employer
-    ccnl, provincial_unknown = without_replaced_elements(
-        ccnl,
-        request.level_code,
-        "provincial_element",
-        employer.provincial_pay_element,
-        tctx.competence,
-    )
-    ccnl, premium_unknown = without_replaced_elements(
-        ccnl,
-        request.level_code,
-        "second_level_premium",
-        employer.second_level_premium,
-        tctx.competence,
-    )
-    ccnl = with_individual_elements(
-        ccnl, request.level_code, request.individual_elements, tctx.competence
-    )
-    ccnl = with_second_level_elements(
-        ccnl,
-        request.level_code,
-        request.employer.second_level_elements,
-        tctx.competence,
-    )
-    ccnl = with_commission_pay(ccnl, request, tctx.competence)
-    ccnl = with_second_level_rates(
-        ccnl, request.level_code, request.employer.second_level_rates, tctx.competence
+    ccnl, provincial_unknown, premium_unknown = with_pay_elements(
+        ccnl, request, tctx.competence
     )
     ccnl = select_solidarity_fund(ccnl, tctx.competence)
     ccnl = with_solidarity_headcount(ccnl, request.employer.headcount.value)
