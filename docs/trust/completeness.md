@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 78/136 CCNLs**; complete except declared residuals: 11. Bundle: 44 weak rules, 171 open limitations (171 with a monetary impact), 32 declared residuals.
+**Complete: 80/136 CCNLs**; complete except declared residuals: 9. Bundle: 44 weak rules, 171 open limitations (171 with a monetary impact), 30 declared residuals.
 
 ## Declared window
 
@@ -124,7 +124,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [energia-petrolio-confindustria](../contracts/energia-petrolio-confindustria.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [enti-ricerca-aran](../contracts/enti-ricerca-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [esercizi-cinematografici-anec](../contracts/esercizi-cinematografici-anec.md) | `spettacolo-media` | exploratory | — | 5 rows | 5 open requirements; 3 monetary limitations; 2 outside_input limitations; 2 non-native capabilities |
-| [farmacie-municipalizzate-assofarm](../contracts/farmacie-municipalizzate-assofarm.md) | `farmacie` | exploratory | — | 0 rows | complete except 1 declared residual |
+| [farmacie-municipalizzate-assofarm](../contracts/farmacie-municipalizzate-assofarm.md) | `farmacie` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [farmacie-private-h121](../contracts/farmacie-private-h121.md) | `farmacie` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [farmacie-rurali-sussidiate-h121](../contracts/farmacie-rurali-sussidiate-h121.md) | `farmacie` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 0 rows | complete except 2 declared residuals |
@@ -206,6 +206,6 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [universita-tecnologi-aran](../contracts/universita-tecnologi-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vetro-meccanizzato-assovetro](../contracts/vetro-meccanizzato-assovetro.md) | `chimica` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 7 non-native capabilities |
 | [vigilanza-privata-assiv](../contracts/vigilanza-privata-assiv.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [vigilanza-privata-assiv-sf](../contracts/vigilanza-privata-assiv-sf.md) | `vigilanza` | exploratory | — | 0 rows | complete except 1 declared residual |
+| [vigilanza-privata-assiv-sf](../contracts/vigilanza-privata-assiv-sf.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vigilanza-privata-federdat-gpg](../contracts/vigilanza-privata-federdat-gpg.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vigilanza-privata-federdat-sf](../contracts/vigilanza-privata-federdat-sf.md) | `vigilanza` | exploratory | — | 4 rows | tables until 2026-06-30; 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 2 non-native capabilities |
