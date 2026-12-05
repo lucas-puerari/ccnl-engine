@@ -162,21 +162,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: art. 54 (PDF p. 55, https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf, sha256 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c) grants a biennial increment to 'gli operai a tempo indeterminato', and the apprenticeship is a contract 'a tempo indeterminato' (art. 41 c. 1 D.Lgs. 81/2015, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-06-15;81~art41): the apprentice accrues the increments of the level of their classification (Allegato 10, p. 123), with no amount of their own.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Resolved: art. 54 and art. 41 D.Lgs. 81/2015 read on 2026-11-14.",
-          "status": "resolved"
-        }
+        "kind": "source",
+        "text": "APPRENTICE SENIORITY: art. 54 (PDF p. 55, https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf, sha256 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c) grants a biennial increment to 'gli operai a tempo indeterminato', and the apprenticeship is a contract 'a tempo indeterminato' (art. 41 c. 1 D.Lgs. 81/2015, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-06-15;81~art41): the apprentice accrues the increments of the level of their classification (Allegato 10, p. 123), with no amount of their own. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "simplification",
@@ -1364,7 +1351,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "cfceda6165afcbee8393e4cb34658f972a5f64742ba140b08af4fe30a0b43bf3",
+    "source_hash": "decbd433e2bbc459a732809294a8df475269ff8803c34d005033ba0e1a708478",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3100,6 +3087,22 @@
         "checked": [
           "work_rules.sunday_holidays",
           "work_rules.subsector_rules.florovivaisti.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-operai-agricoli-florovivaisti-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.apprentice_seniority"
         ]
       }
     ],

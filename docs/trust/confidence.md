@@ -119,7 +119,7 @@ Without the residence or the family, each run also carries a
 the capabilities the engine does not compute (INAIL, health funds, maternity,
 ...) do not apply to an ordinary month or are outside the request (see the
 [capability matrix](../contracts/capability-matrix.md)). The bundle holds
-<!-- trust:rules-missing -->6<!-- /trust:rules-missing --> `missing` rules
+<!-- trust:rules-missing -->0<!-- /trust:rules-missing --> `missing` rules
 (see [Provenance](provenance.md#current-counts)); a run that reads one also
 raises a `rule_source_missing` issue and is `incomplete`.
 
@@ -203,7 +203,7 @@ is `False` on its closing state). See
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->396<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->358<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
 amount, and <!-- trust:limitations-engine -->33<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
@@ -220,11 +220,11 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->416<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->378<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->230<!-- /trust:simplification-yes --> `yes`,
-<!-- trust:simplification-unknown -->133<!-- /trust:simplification-unknown --> `unknown`
+<!-- trust:simplification-yes -->216<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-unknown -->109<!-- /trust:simplification-unknown --> `unknown`
 and <!-- trust:simplification-no -->53<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
 note can move an amount without declaring a limitation does not load, so the

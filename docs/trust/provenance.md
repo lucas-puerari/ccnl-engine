@@ -180,14 +180,14 @@ when they drift.
 | Status | CCNL rules | Fiscal blocks | Total |
 |---|---:|---:|---:|
 | `verified` | 6 808 | 97 | 6 905 |
-| `derived` | 2 771 | 50 | 2 821 |
+| `derived` | 2 777 | 50 | 2 827 |
 | `assumed` | 53 | 116 | 169 |
-| `missing` | 6 | 0 | 6 |
+| `missing` | 0 | 0 | 0 |
 
 <!-- /trust:provenance-table -->
 
-Of the <!-- trust:rules-missing -->6<!-- /trust:rules-missing --> `missing`
-rules, <!-- trust:accrual-missing -->6<!-- /trust:accrual-missing --> are
+Of the <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> `missing`
+rules, <!-- trust:accrual-missing -->0<!-- /trust:accrual-missing --> are
 extra-month accrual thresholds of CCNLs whose signed clause is not in the
 bundle. `assumed` covers every rule of a ruleset that declares
 `source_type: "estimated"` (the 2026 sector tax and INPS files and a few

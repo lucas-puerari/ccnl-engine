@@ -110,35 +110,8 @@
         "text": "Livello Unico (811.09) is a special sub-under-18 level excluded from this model — single-source, limited coverage."
       },
       {
-        "kind": "simplification",
-        "text": "REDUCED HOURS UNDER ART. 14 C. 1: a convivente may agree fewer than 54 weekly hours (art. 14 c. 1: 'La durata normale dell'orario di lavoro è quella concordata fra le parti e comunque [...] con un massimo di [...] 54 ore settimanali'). The CCNL gives Tabella A as monthly values and no rule to proportion them to the agreed hours, and since the agreed hours are the normal ones, art. 7 c. 2 D.Lgs. 81/2015 does not settle whether such a convivente is part time against a 54-hour comparator. The engine scales the pay linearly on the full time the employment states. The art. 14 c. 2 regime (levels C, B, B super up to 30 hours, Tabella B) is the separate file lavoro-domestico-convivente-orario-ridotto.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "part_time_scaling",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source how the Tabella A minimum of a convivente with fewer than 54 agreed weekly hours is computed and model it, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
-              "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf",
-              "title": "CCNL lavoro domestico 2025, art. 14 cc. 1-2, PDF pp. 24-25, and Tabella A"
-            },
-            {
-              "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-06-15;81~art7",
-              "sha256": "799c73922cabdd3710f565337b1e6cbd7f3492d5ee8419bbcee1e55a42197d88",
-              "title": "D.Lgs. 81/2015 art. 7 c. 2: proportional treatment of the part-time worker, no comparator for the convivente"
-            },
-            {
-              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15154/Allegati/16551_Circolare-numero-9-del-03-02-2026.pdf",
-              "sha256": "69025160fd599ca2c5ebde1c6c5643923157102a0c83c045ebf9d00ed5ccbfb3",
-              "title": "INPS circ. 9/2026: domestic contributions 2026, no rule on the reduced-hours minimum"
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "REDUCED HOURS UNDER ART. 14 C. 1: a convivente may agree fewer than 54 weekly hours (art. 14 c. 1: 'La durata normale dell'orario di lavoro è quella concordata fra le parti e comunque [...] con un massimo di [...] 54 ore settimanali'). The CCNL gives Tabella A as monthly values and no rule to proportion them to the agreed hours, and since the agreed hours are the normal ones, art. 7 c. 2 D.Lgs. 81/2015 does not settle whether such a convivente is part time against a 54-hour comparator. The engine scales the pay linearly on the full time the employment states. The art. 14 c. 2 regime (levels C, B, B super up to 30 hours, Tabella B) is the separate file lavoro-domestico-convivente-orario-ridotto. Fewer agreed weekly hours than 54 proportion Tabella A linearly on the hours, as a part time against the 54-hour full time (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "simplification",
@@ -1928,7 +1901,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "b2710ee0a088d0ea08a2080207fb577a164cb4252da4273d122328820a0fc795",
+    "source_hash": "6a0a7754ac9c3a95fa95a5a67409e66255de9eadc5d99b1d95cb651503c90bca",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -2720,6 +2693,31 @@
           "work_rules.travel_allowance",
           "work_rules.capability_basis",
           "levels[].fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-lavoro-domestico-convivente-decision-part-time-scaling",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The residual part_time_scaling, settled by the maintainer decision of 2026-12-05.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-06-15;81~art7",
+            "sha256": "799c73922cabdd3710f565337b1e6cbd7f3492d5ee8419bbcee1e55a42197d88"
+          }
+        ],
+        "findings": [
+          "Fewer agreed weekly hours than 54 proportion Tabella A linearly on the hours, as a part time against the 54-hour full time (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.part_time_scaling"
         ]
       }
     ],
