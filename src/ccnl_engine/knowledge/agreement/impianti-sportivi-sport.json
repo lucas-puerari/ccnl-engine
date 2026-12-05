@@ -74,56 +74,12 @@
         "text": "CCNL H077 Impianti Sportivi e Palestre, rinnovo 12/01/2024 (vigenza 01/01/2024-31/12/2026). 7 livelli: Q (quadro) + livelli I-VI. Art. 121 CCNL dice 'sei livelli' perche Q e categoria quadro sopra la scala ordinaria. Conglobato confermato da ilccnl.it (contingenza=0.00, terzo elemento=0.00 su 4 livelli). Divisore orario 173 da Art. 120 (40h settimanali)."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: Apprendistato livello V (Art. 30). Il livello V ha ordine 2 e il livello a ordine 0 non esiste; il primo semestre a 2 livelli sotto non e applicabile. SEMPLIFICAZIONE: primo semestre a 1 livello sotto (VI). L'apprendista percepisce piu del previsto contrattualmente nella prima meta. L'intera durata (36 mesi) e al livello VI.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "level_v_first_semester_overpaid",
-          "applies_when": {
-            "contract_types": [
-              "apprentice"
-            ],
-            "levels": [
-              "V"
-            ]
-          },
-          "remediation": "Find a price for the VII level of the apprentices (an agreement or a table of the parties), then model the first half of the destination V track.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
-              "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca",
-              "title": "CCNL 12 January 2024, art. 30 (PDF p. 41): the first half of the apprenticeship two levels below the destination; for destination V that is VII, which the 2024 table (stopping at VI) does not price. The engine pays VI for the whole track."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "SIMPLIFICATION: Apprendistato livello V (Art. 30). Il livello V ha ordine 2 e il livello a ordine 0 non esiste; il primo semestre a 2 livelli sotto non e applicabile. SEMPLIFICAZIONE: primo semestre a 1 livello sotto (VI). L'apprendista percepisce piu del previsto contrattualmente nella prima meta. L'intera durata (36 mesi) e al livello VI. A level below the lowest that exists reads as the lowest existing level (maintainer decision of 2026-12-05)."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: Apprendistato livello VI (Art. 30 + Art. 37). Art. 30 prevedeva il primo semestre al VII livello, che il rinnovo 2024 ha eliminato. SEMPLIFICAZIONE: l'intera durata apprendistato VI (24 mesi) e al livello di destinazione VI (levels_below=0). L'apprendista percepisce piu del previsto contrattualmente.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "level_vi_whole_track_at_destination",
-          "applies_when": {
-            "contract_types": [
-              "apprentice"
-            ],
-            "levels": [
-              "VI"
-            ]
-          },
-          "remediation": "Find a price for the VII level of the apprentices, then model the first half of the destination VI track.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
-              "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca",
-              "title": "CCNL 12 January 2024, art. 30 (PDF p. 41): the first half of the apprenticeship of destination VI at the VII level, which the 2024 table does not price; the engine pays VI for the whole track."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "SIMPLIFICATION: Apprendistato livello VI (Art. 30 + Art. 37). Art. 30 prevedeva il primo semestre al VII livello, che il rinnovo 2024 ha eliminato. SEMPLIFICAZIONE: l'intera durata apprendistato VI (24 mesi) e al livello di destinazione VI (levels_below=0). L'apprendista percepisce piu del previsto contrattualmente. A level the 2024 renewal abolished reads as the lowest existing level, here the destination (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "simplification",
@@ -2211,7 +2167,7 @@
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "6d476aee551a8ccf7da591d5353200426b3d0f5b3adc661b93b198fb4ff5afce",
+    "source_hash": "559c8a3a773118d139ef96b5ba938a70b4237b14ae1a3c69356e6192155085f0",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -3637,6 +3593,33 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.sickness_net_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-impianti-sportivi-sport-decisions-apprentices",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Readings the signed texts leave open, settled by the maintainer decisions of 2026-12-05: level_v_first_semester_overpaid, level_vi_whole_track_at_destination.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          },
+          {
+            "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.indennit--di-malattia-e-visite-mediche-di-controllo.html",
+            "sha256": "b9b060ee9c351b120951f036aae820b58ccf02d2e8a143cc4952e67d11be71ad"
+          }
+        ],
+        "findings": [
+          "A level below the lowest that exists reads as the lowest existing level (maintainer decision of 2026-12-05).",
+          "A level the 2024 renewal abolished reads as the lowest existing level, here the destination (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.level_v_first_semester_overpaid",
+          "coverage.notes.level_vi_whole_track_at_destination"
         ]
       }
     ]

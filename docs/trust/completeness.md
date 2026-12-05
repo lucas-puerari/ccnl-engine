@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 76/136 CCNLs**; complete except declared residuals: 13. Bundle: 44 weak rules, 171 open limitations (171 with a monetary impact), 35 declared residuals.
+**Complete: 78/136 CCNLs**; complete except declared residuals: 11. Bundle: 44 weak rules, 171 open limitations (171 with a monetary impact), 32 declared residuals.
 
 ## Declared window
 
@@ -104,7 +104,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [comunicazione-artigianato-confartigianato](../contracts/comunicazione-artigianato-confartigianato.md) | `carta-grafica` | exploratory | — | 4 rows | 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 2 non-native capabilities; 1 declared residual |
 | [concia-unic](../contracts/concia-unic.md) | `pelli-calzature` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [consorzi-agrari-assocap](../contracts/consorzi-agrari-assocap.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [consorzi-di-bonifica-snebi](../contracts/consorzi-di-bonifica-snebi.md) | `bonifica-forestazione` | exploratory | — | 0 rows | complete except 1 declared residual |
+| [consorzi-di-bonifica-snebi](../contracts/consorzi-di-bonifica-snebi.md) | `bonifica-forestazione` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [contoterzismo-caiagromec](../contracts/contoterzismo-caiagromec.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [cooperative-consorzi-agricoli](../contracts/cooperative-consorzi-agricoli.md) | `agricoltura` | exploratory | — | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 1 non-native capability |
 | [cooperative-sociali](../contracts/cooperative-sociali.md) | `socio-sanitario` | reviewed | — | 4 rows | 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 3 non-native capabilities |
@@ -138,7 +138,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [gomma-plastica-federazione-gomma-plastica](../contracts/gomma-plastica-federazione-gomma-plastica.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [grafica-editoria-aieg](../contracts/grafica-editoria-aieg.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 3 rows | tables from 2026-02-01; 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 5 non-native capabilities; 1 declared residual |
-| [impianti-sportivi-sport](../contracts/impianti-sportivi-sport.md) | `sport` | exploratory | — | 0 rows | complete except 2 declared residuals |
+| [impianti-sportivi-sport](../contracts/impianti-sportivi-sport.md) | `sport` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [impiegati-tecnici-agricoli](../contracts/impiegati-tecnici-agricoli.md) | `agricoltura` | exploratory | — | 0 rows | complete except 2 declared residuals |
 | [industria-turistica-federturismo](../contracts/industria-turistica-federturismo.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [informatica-pmi-unimatica](../contracts/informatica-pmi-unimatica.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

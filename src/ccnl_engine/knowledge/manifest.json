@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "b44e33a8efa14327d6a7067c7f4a73e30c299ebe8102383fc848739212e3d2eb",
+      "source_hash": "e456484a71a678977b54246999988c024bdb97fa08a77a35db02bc34cfca74c6",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "6d476aee551a8ccf7da591d5353200426b3d0f5b3adc661b93b198fb4ff5afce",
+      "source_hash": "559c8a3a773118d139ef96b5ba938a70b4237b14ae1a3c69356e6192155085f0",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
