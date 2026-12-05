@@ -9,7 +9,7 @@ only the first (:func:`overrides`).
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Protocol
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Hashable, Sequence
@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.supplement.models import SupplementBand
 
 __all__ = [
+    "Scoped",
     "bands_overlap",
     "overrides",
     "overtime_terms",
@@ -25,10 +26,26 @@ __all__ = [
     "supplement_terms",
 ]
 
-_KEYS = ("levels", "subsectors", "categories")
+
+class Scoped(Protocol):
+    """A band restricted by level, sub-sector and worker category."""
+
+    @property
+    def levels(self) -> Sequence[object]:
+        """Level codes the band is reserved to; empty for every level."""
+
+    @property
+    def subsectors(self) -> Sequence[object]:
+        """Sub-sectors the band is reserved to; empty for every one."""
+
+    @property
+    def categories(self) -> Sequence[object]:
+        """Worker categories the band is reserved to; empty for every one."""
 
 
-def bands_overlap(bands: Sequence[object], terms: Callable[[Any], Hashable]) -> bool:
+def bands_overlap[B: Scoped](
+    bands: Sequence[B], terms: Callable[[B], Hashable]
+) -> bool:
     """Return whether two of ``bands`` can apply to the same worker.
 
     Args:
@@ -43,13 +60,14 @@ def bands_overlap(bands: Sequence[object], terms: Callable[[Any], Hashable]) -> 
     return any(
         not overrides(band, other, terms)
         and not overrides(other, band, terms)
-        and all(_meet(getattr(band, k, ()), getattr(other, k, ())) for k in _KEYS)
+        and _meet(band.subsectors, other.subsectors)
+        and _scope_meets(band, other)
         for i, band in enumerate(bands)
         for other in bands[i + 1 :]
     )
 
 
-def overrides(band: object, other: object, terms: Callable[[Any], Hashable]) -> bool:
+def overrides[B: Scoped](band: B, other: B, terms: Callable[[B], Hashable]) -> bool:
     """Return whether ``band`` takes the place of ``other`` in its sub-sectors.
 
     Args:
@@ -62,17 +80,16 @@ def overrides(band: object, other: object, terms: Callable[[Any], Hashable]) -> 
         share a level and a category and ``terms`` are equal.
     """
     return (
-        bool(getattr(band, "subsectors", ()))
-        and not getattr(other, "subsectors", ())
-        and all(
-            _meet(getattr(band, k, ()), getattr(other, k, ()))
-            for k in ("levels", "categories")
-        )
+        bool(band.subsectors)
+        and not other.subsectors
+        and _scope_meets(band, other)
         and terms(band) == terms(other)
     )
 
 
-def remaining[B](bands: tuple[B, ...], terms: Callable[[B], Hashable]) -> tuple[B, ...]:
+def remaining[B: Scoped](
+    bands: tuple[B, ...], terms: Callable[[B], Hashable]
+) -> tuple[B, ...]:
     """Return the bands of a run less those a band of its sub-sector replaces.
 
     Args:
@@ -116,6 +133,10 @@ def supplement_terms(band: SupplementBand) -> Hashable:
         band.excludes_periodic_shift,
         band.added,
     )
+
+
+def _scope_meets(band: Scoped, other: Scoped) -> bool:
+    return _meet(band.levels, other.levels) and _meet(band.categories, other.categories)
 
 
 def _meet(first: Sequence[object], second: Sequence[object]) -> bool:
