@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 38 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 41 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-22 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2025-12-01 |
 
 ## Review history
@@ -63,6 +63,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 79 (PDF p. 121), 87 (p. 126) and 95 (p. 132) of the testo sottoscritto of 22 December 2023, OCR. | corrected | Art. 79: operai, a fraction of at least two working weeks counts whole (12 days Monday to Saturday); art. 95: impiegati and quadri, at least two weeks. Recorded as accrual_rule_by_category[operaio] and accrual_rule. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Every rule cited from the CNEL PDF 2023/20098, which is a CCNL of UNIPEL, UNILAVORO PMI, FILP and Confsal Fisals, moved to the signed Assopellettieri text CNEL 2023/20201; values read against the scanned pages. | corrected | Minimi, scatti, 13 monthly pays and apprenticeship periods equal to the signed text.<br>Overtime 27/40/50/70% (was 25/50/60/70%) on the retribuzione normale di fatto over 173; ordinary night 30%, festivo 45%, night festivo 55% added (art. 38, p. 71, read on the page image).<br>Level 1 abolished from 1 January 2024 (art. 48, art. 102): the minimi of December 2024 and 2025 came from the 2023 ipotesi and are removed.<br>Unpaid absences deducted by the hours of the month (art. 46, coefficiente mobile), not 1/26.<br>Declared: fifth week of leave for impiegati and quadri only; ombrelli minimi not held.<br>Ombrelli minimi (art. 101 p. 137) added as the sub-sector 'ombrelli'. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:sunday], bands[3:rest_day], bands[5:night_holiday_compensatory_rest], none.shift_work.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[4:night_holiday]: the bundle already has a night_holiday band; travel: kind delegated applied by hand. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The trasferta basis from a pi proposal with its quote checked on the signed text. | corrected | The file had no travel allowance and no basis for its absence. |
 
 ## Salary table
 

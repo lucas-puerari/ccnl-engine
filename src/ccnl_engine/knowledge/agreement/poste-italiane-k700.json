@@ -340,6 +340,29 @@
         "checked": [
           "parameters.una_tantum"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-poste-italiane-k700-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:holiday]: more holiday bands the engine cannot tell apart; bands[1:holiday]: more holiday bands the engine cannot tell apart; bands[4:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; bands[9:holiday]: more holiday bands the engine cannot tell apart; bands[12:holiday]: more holiday bands the engine cannot tell apart; bands[13:holiday]: more holiday bands the engine cannot tell apart; bands[16:holiday]: more holiday bands the engine cannot tell apart; bands[17:holiday]: more holiday bands the engine cannot tell apart; bands[20:holiday]: more holiday bands the engine cannot tell apart; bands[21:holiday]: more holiday bands the engine cannot tell apart; bands[24:holiday]: more holiday bands the engine cannot tell apart; bands[25:holiday]: more holiday bands the engine cannot tell apart; travel: kind bands applied by hand; none.shift_work: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
       }
     ]
   },
@@ -2355,7 +2378,7 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "68bd48f6c11816443d5943deabe48f4d5eb05d6d5b05c557266715f93365d637",
+    "source_hash": "2df1077a5d53a57962da193f78c3399e92bc101522f9285af45c781cb4617566",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2526,12 +2549,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
+          "review_id": "2026-12-05-ai-poste-italiane-k700-time-supplements"
         }
       },
       "supplement_bands": [

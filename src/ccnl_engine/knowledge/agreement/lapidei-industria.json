@@ -3189,7 +3189,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "d75e68ec747453c7f254971ee503904dc1a6ccd10afe8a2b7523772d5200e0dd",
+    "source_hash": "b12b5fe63721e8f3ed37178cab49e21cfa74560b34cc05316ff1ae09da8647db",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3360,12 +3360,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
+          "review_id": "2026-12-05-ai-lapidei-industria-time-supplements"
         }
       },
       "supplement_bands": [
@@ -3571,6 +3571,47 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Domenica festiva senza riposo compensativo.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 3; definizione: comma 5, pag. 25",
+              "quote": "3) Lavoro festivo, lavoro straordinario festivi: 50%"
+            },
+            "transformation": "Domenica festiva senza riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-lapidei-industria-time-supplements"
             }
           }
         }
@@ -4006,6 +4047,29 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.accrual_fraction_silent"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-lapidei-industria-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[3:sunday].",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:night_shift]: the bundle already has a night_shift band; bands[2:holiday]: the bundle already has a holiday band; bands[4:rest_day]: the bundle already has a rest_day band; bands[5:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
         ]
       }
     ]

@@ -393,6 +393,27 @@
         "checked": [
           "coverage.notes.apprentice_seniority"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-edilizia-cooperative-ancpl-travel-basis",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta basis from a pi proposal with its quote checked on the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/sites/default/files/verbale-di-accordo-ccnl-cooperative_0.pdf",
+            "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance and no basis for its absence."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.capability_basis.travel_allowance"
+        ]
       }
     ]
   },
@@ -2805,7 +2826,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "3a08a1eef12bfdabf51f36264ffaf2dfc6e7c209a46985e7d0269aefe5d0579a",
+    "source_hash": "549291a417f27eeb8128110fee565e81925f281458d3e94c1891337d263a99c0",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3258,6 +3279,37 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": null,
           "verification_status": "unverified"
+        }
+      }
+    },
+    "capability_basis": {
+      "travel_allowance": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-cooperative-ancpl-travel-source",
+              "title": "https://www.fenealuil.it/sites/default/files/verbale-di-accordo-ccnl-cooperative_0.pdf",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/sites/default/files/verbale-di-accordo-ccnl-cooperative_0.pdf",
+              "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+            },
+            "page": "5",
+            "section": "Allegato 3, Art. 6, lett. A, f",
+            "quote": "f) aspetti applicativi della disciplina della trasferta, nell'ambito della regolamentazione di cui agli artt. 61 e 91 del c.c.n.l.;"
+          },
+          "transformation": "travel_allowance: the applicative aspects of the trasferta are left to the second-level bargaining (Allegato 3, art. 6 lett. A f).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2020-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-05-ai-edilizia-cooperative-ancpl-travel-basis"
+          }
         }
       }
     }
