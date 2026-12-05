@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 95/136 CCNLs**; complete except declared residuals: 0. Bundle: 44 weak rules, 161 open limitations (161 with a monetary impact), 11 declared residuals.
+**Complete: 95/136 CCNLs**; complete except declared residuals: 0. Bundle: 44 weak rules, 162 open limitations (162 with a monetary impact), 11 declared residuals.
 
 ## Declared window
 
@@ -206,7 +206,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [uneba-uneba](../contracts/uneba-uneba.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [universita-aran](../contracts/universita-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [universita-tecnologi-aran](../contracts/universita-tecnologi-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [vetro-meccanizzato-assovetro](../contracts/vetro-meccanizzato-assovetro.md) | `chimica` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 2 non-native capabilities |
+| [vetro-meccanizzato-assovetro](../contracts/vetro-meccanizzato-assovetro.md) | `chimica` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 2 non-native capabilities |
 | [vigilanza-privata-assiv](../contracts/vigilanza-privata-assiv.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vigilanza-privata-assiv-sf](../contracts/vigilanza-privata-assiv-sf.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vigilanza-privata-federdat-gpg](../contracts/vigilanza-privata-federdat-gpg.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
