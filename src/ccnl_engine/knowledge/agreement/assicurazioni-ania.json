@@ -159,38 +159,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Fraction of a month of the extra-month ratei: Arts. 112, 148 and 167 of the testo coordinato of 22 February 2017 give the two additional months 'in proporzione al periodo di servizio prestato' to a worker hired or leaving in the year, without saying when a fraction of a month counts; the renewals of 2022 and 2026 do not amend them (Allegato 13, a 15-day rule, concerns the pension fund only). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "accrual_fraction_silent",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "status": "unsourced",
-          "remediation": "Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.",
-          "searched": [
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
-              "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51",
-              "title": "Testo coordinato CCNL ANIA 22 February 2017 (CNEL 224217), arts. 112, 148, 167 (PDF pp. 80-81, 97, 110-111): proportion to the period served, no fraction rule."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/161496",
-              "sha256": "82e6df002f793120bbd0c7e09c46df35b367db136bc7874e133fe1076af9104b",
-              "title": "Renewal of 16 November 2022 (CNEL 161496): no change to the additional months."
-            },
-            {
-              "url": "https://www.fisac-cgil.it/wp-content/uploads/CCNL-ANIA_compressed.pdf",
-              "sha256": "b93a0549d28901da9a9c4d5d50b5a76e659cdead9e8d89313fa240b194f202ae",
-              "title": "Renewal of 13 May 2026 (FISAC-CGIL): no rule on the ratei."
-            }
-          ],
-          "covers": [
-            "accrual_rule"
-          ]
-        }
+        "kind": "source",
+        "text": "Fraction of a month of the extra-month ratei: Arts. 112, 148 and 167 of the testo coordinato of 22 February 2017 give the two additional months 'in proporzione al periodo di servizio prestato' to a worker hired or leaving in the year, without saying when a fraction of a month counts; the renewals of 2022 and 2026 do not amend them (Allegato 13, a 15-day rule, concerns the pension fund only). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
       }
     ]
   },
@@ -412,6 +382,31 @@
         },
         "transformation": "0.20% employer and 0.10% worker of the INPS taxable pay of every permanent worker; the CCNL ANIA has no dirigenti level.",
         "note": "The circular is of 2015: no 2026 source found confirms the rate, nor whether the fund changed it when funds adapted to D.Lgs. 148/2015 art. 26 c. 7-bis."
+      }
+    },
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "assicurazioni-ania-maintainer-decision-2026-12-05",
+            "title": "Maintainer decision of 2026-12-05 on the fraction of a month of the ratei",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          },
+          "section": "extra-month clause, silent on a fraction of a month"
+        },
+        "transformation": "A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "1900-01-01",
+          "verification_status": "unverified"
+        }
       }
     }
   },
@@ -17664,7 +17659,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "7c3b5c603d536a21f3acd927e6887971c7a39398c393981aa1067d2d4b73631a",
+    "source_hash": "4da945b7e2e07d4df40e3c2398baee8589110d0c1a80253a014083178a85a096",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18323,6 +18318,35 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-assicurazioni-ania-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/161496",
+            "sha256": "82e6df002f793120bbd0c7e09c46df35b367db136bc7874e133fe1076af9104b"
+          },
+          {
+            "url": "https://www.fisac-cgil.it/wp-content/uploads/CCNL-ANIA_compressed.pdf",
+            "sha256": "b93a0549d28901da9a9c4d5d50b5a76e659cdead9e8d89313fa240b194f202ae"
+          }
+        ],
+        "findings": [
+          "A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.accrual_fraction_silent"
         ]
       }
     ]

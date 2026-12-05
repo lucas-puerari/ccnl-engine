@@ -35,7 +35,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | base_salary, inps_employer, sickness |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 25 verified / 10 derived / 0 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 25 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: none.shift_work.<br>Left out: bands[0:holiday]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[1:sunday]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[2:rest_day]: work/role/rate not applicable (personale della Disciplina Speciale, Parte prima); bands[3:night_early]: quote quote_not_in_file; travel: kind delegated applied by hand. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:holiday], bands[1:sunday], bands[2:rest_day], none.night_work.<br>Left out: travel: kind delegated applied by hand; none.shift_work: skipped. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
 
 ## Salary table
 
@@ -141,13 +142,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Model the life-saving therapy extension, the 150-day stay exclusion of art. 44 c. 2 and the apprentice comporto of the apprenticeship agreement.
-
-!!! warning "assicurazioni-ania/accrual_fraction_silent · base_salary · impact yes · unsourced"
-    Fraction of a month of the extra-month ratei: Arts. 112, 148 and 167 of the testo coordinato of 22 February 2017 give the two additional months 'in proporzione al periodo di servizio prestato' to a worker hired or leaving in the year, without saying when a fraction of a month counts; the renewals of 2022 and 2026 do not amend them (Allegato 13, a 15-day rule, concerns the pension fund only). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -338,6 +332,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Apprenticeship: Art. 5, Allegato 18 (Accordo apprendistato professionalizzante), CCNL testo 2017/2018, confirmed applicable post-rinnovo 2026.
     
     Class cadence: Art. 113 CCNL + column 'Anni serv.' Allegato 2/B.
+    
+    Fraction of a month of the extra-month ratei: Arts. 112, 148 and 167 of the testo coordinato of 22 February 2017 give the two additional months 'in proporzione al periodo di servizio prestato' to a worker hired or leaving in the year, without saying when a fraction of a month counts; the renewals of 2022 and 2026 do not amend them (Allegato 13, a 15-day rule, concerns the pension fund only). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
     
 
 ## Raw data

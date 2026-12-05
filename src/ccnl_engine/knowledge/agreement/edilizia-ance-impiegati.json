@@ -89,53 +89,8 @@
         "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). Not modelled: the provincial elements of the base (indennità territoriale, premio di produzione, elemento variabile). The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions."
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
-              "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
-              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
-              "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://ance.it/wp-content/uploads/allegati/tabelle_retributive_apprendistato__IMPIEGATI.pdf",
-              "sha256": "1f1509086f8f43ded6b9e26052f44a16ce3b897621bcfc57efc938ffbc4be8c8",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
-              "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db",
-              "title": "PDF p. 28 (stampata p. 24), d.lgs. 81/2015, art. 42, comma 5 e lett. b. Nessun importo di scatto è previsto in questa disposizione."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "simplification",
@@ -640,7 +595,8 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -2810,7 +2766,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "c41843af4b5b537d94f2045db05f8a77993e41ed2ab20621c82798acbde82e1d",
+    "source_hash": "75b8ae9a13109e587bb54e9582c3c04e7f6fff15bff779e9ee4a88b47263bcf1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3787,6 +3743,35 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-edilizia-ance-impiegati-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
+            "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          }
+        ],
+        "findings": [
+          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.apprentice_seniority"
         ]
       }
     ],

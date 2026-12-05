@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, bilateral_funds, inps_employer, seniority, sickness |
+| **Limits of this contract** | base_salary, bilateral_funds, inps_employer, sickness |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-20 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -77,6 +77,7 @@ centuali sottoindicate sul minimo di paga, indennità di contingenza, indennità
 territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:night]: more night bands the engine cannot tell apart; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night]: more night bands the engine cannot tell apart; bands[6:night_holiday]: the bundle already has a night_holiday band; bands[7:sunday]: the bundle already has a sunday band; bands[8:rest_day]: the bundle already has a rest_day band; bands[9:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[10:holiday]: the bundle already has a holiday band; bands[11:night]: the bundle already has a night band; bands[12:night_shift]: the bundle already has a night_shift band; bands[13:night_holiday]: the bundle already has a night_holiday band; travel: kind share applied by hand. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:night]: more night bands the engine cannot tell apart; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night]: more night bands the engine cannot tell apart; bands[6:night_holiday]: the bundle already has a night_holiday band; bands[7:sunday]: the bundle already has a sunday band; bands[8:rest_day]: the bundle already has a rest_day band; bands[9:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[10:holiday]: the bundle already has a holiday band; bands[11:night]: the bundle already has a night band; bands[12:night_shift]: the bundle already has a night_shift band; bands[13:night_holiday]: the bundle already has a night_holiday band; travel: kind share applied by hand. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 
 ## Salary table
 
@@ -141,13 +142,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `bilateral_funds` applies; category in operaio.
 
     **Remediation:** Pass the Cassa Edile contributions as a bilateral fund event, or model the Cassa Edile system.
-
-!!! warning "edilizia-artigianato-cna/apprentice_seniority · seniority · impact unknown · unsourced"
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
-
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.
 
 !!! warning "edilizia-artigianato-cna/inps_sector_rates_unsourced · inps_employer · impact unknown · unsourced"
     INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.
@@ -369,6 +363,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
     
     COMPORTO OF SEVERAL ILLNESSES, OPERAI (Operai, malattia (CNEL 224212, scanned), PDF p. 44, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212, sha256 2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati keep the base rule: their 9, 12 and 15 months within 30 months by seniority and their pay steps are not modelled (engine limitation sickness_cumulation_window).
+    
+    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
 
 ## Raw data

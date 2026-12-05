@@ -35,7 +35,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | base_salary, bilateral_funds, seniority |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ calcolata su minimo di paga base o stipendio mensile, ex indennità di contingen
 operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello per
 il quale è finalizzato il rela |
 | 2026-12-04 | claude-opus-5-5 (ai) | Rules cited from consulting sites moved to signed texts or official tables of the signatories; quotes located by sha256 and page by a pi job. | corrected | Contingenza of level I corrected from 513.60 to 513.73 (Fillea table 2025-2027, p. 1, rows sum to the total).<br>33 provenance blocks moved to signed sources.<br>Left as they were (10): /parameters/seniority_increments/provenance, /levels[0]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[1]/provenance, /levels[9]/fixed_allowances[0]/provenance, /levels[9]/fixed_allowances[1]/provenance, /work_rules/time_supplements/overtime_bands[0]/provenance, /work_rules/time_supplements/overtime_bands[1]/provenance, /work_rules/time_supplements/overtime_bands[2]/provenance, /work_rules/time_supplements/overtime_bands[3]/provenance |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 
 ## Salary table
 
@@ -129,13 +130,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `bilateral_funds` applies; level in 1, 2, 3, 4.
 
     **Remediation:** Model the operai with 12 monthly payments and the 18.5% Cassa Edile accrual (plus the provincial Cassa Edile contribution), as edilizia-ance does, then remove this limitation.
-
-!!! warning "edilizia-cooperative-ancpl/apprentice_seniority · seniority · impact unknown · unsourced"
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
-
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.
 
 !!! warning "edilizia-cooperative-ancpl/cooperative_legacy_loyalty · base_salary · impact yes · open"
     The 2000 text, Art. 98 (PDF p. 97), preserves an annual one-month award for clerical employees with 20 years of actual uninterrupted service at the same company or group by 30 April 1982 (hired no later than 30 April 1962). A worker still employed in 2026 could belong to this cohort; the rule cannot be dismissed solely for age. The award uses Art. 80 items 1–14 at their 30 April 1982 values and pays whole-month fractions on non-disciplinary departure. Continued force in the current agreement is not established by the cached 2000 text. The missing calculation is cohort eligibility, worker-specific frozen pay and annual/departure payment; current salary cannot replace the frozen base.
@@ -315,6 +309,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICESHIP: single standard percentage track (Art. 92 CCNL), destination levels 2-8 (level 1 and Q levels excluded). Schedule: 72%/72%/78%/78%/85%/90% over 36 months then 100%. Same framework as jointly-renewed ANCE-cooperative CCNL.
     
     T3 INCREASES (01/03/2027) DERIVED: the studiocani.com source confirms T1 and T2 values; T3 amounts are computed from the parametro structure (L1=+50, L2=+57, L3=+63.50, L4=+68.25, L5=+76.50, L6=+90, L7=+105, L8=+125) — same as T2 amounts per the 3-tranche renewal.
+    
+    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
 
 ## Raw data

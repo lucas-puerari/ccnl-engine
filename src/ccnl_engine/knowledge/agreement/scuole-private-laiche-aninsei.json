@@ -94,38 +94,8 @@
         "text": "APPRENTICESHIP (Art. 9.7): percentages 85/90/100% over 36 months confirmed from Art. 9.7 of ANINSEI CCNL 2024-2027 PDF. Destination level list not specified in available pages; all nine levels modelled as destinations (conservative assumption — no restriction applied). This may overstate eligible levels but never understates payroll cost."
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
-              "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65",
-              "title": "PDF p. 43 (stampata p. 43), art. 9.7. Citazione con le parole ricomposte dalle sillabazioni di fine riga del PDF."
-            },
-            {
-              "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-06-15",
-              "sha256": "1ab4eb7e8eb45b2dc55286d2e5ca771a0c5ff5910466c7445c1c32a99d1bcbc7",
-              "title": "norma generale letta; non stabilisce l’importo degli scatti degli apprendisti."
-            },
-            {
-              "url": "https://foe.it/?s=ANINSEI+apprendistato+anzianit%C3%A0",
-              "sha256": "7b8892119ece537d5a0d48a970464ba07155f9570597e564c0e9831089d9d306",
-              "title": "ricerca nel sito dell’associazione, nessun risultato; non è un documento contrattuale."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       }
     ]
   },
@@ -277,7 +247,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -5486,7 +5457,7 @@
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
     "verification_status": "unverified",
-    "source_hash": "532d0b1c28c0b290d5db5eefff51fb5e46c16118859b7faf76e45b6f1edc43bc",
+    "source_hash": "12715038abedc45ef31b497ec03cbb0640fb52bcff6118bb993f3f9aa0692cf1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6226,6 +6197,35 @@
           "work_rules.time_supplements.overtime_bands",
           "coverage.notes[salario_di_anzianita]",
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-scuole-private-laiche-aninsei-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+            "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-06-15",
+            "sha256": "1ab4eb7e8eb45b2dc55286d2e5ca771a0c5ff5910466c7445c1c32a99d1bcbc7"
+          },
+          {
+            "url": "https://foe.it/?s=ANINSEI+apprendistato+anzianit%C3%A0",
+            "sha256": "7b8892119ece537d5a0d48a970464ba07155f9570597e564c0e9831089d9d306"
+          }
+        ],
+        "findings": [
+          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.apprentice_seniority"
         ]
       }
     ]

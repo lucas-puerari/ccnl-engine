@@ -39,7 +39,7 @@ def test_ccnl_limits_and_sources() -> None:
     assert "night_work" in rows["pulizia-artigianato-confartigianato"].cells.limits
     logistica = rows["logistica-trasporto-confetra"].cells.limits
     assert logistica == "—"
-    assert rows["ceramica-industria-confindustria"].cells.limits == "seniority"
+    assert rows["agenzie-marittime-i481"].cells.limits == "base_salary"
     assert rows["gas-acqua-utilitalia"].cells.limits == "—"
     assert len(rows["anas"].sources.split(" / ")) == 4
 
@@ -50,7 +50,7 @@ def test_core_is_partial_only_when_the_contract_limits_a_core_capability() -> No
     rows = {row.ccnl_id: row for row in build_coverage_report(year).ccnl_rows}
 
     assert rows["energia-petrolio-confindustria"].cells.core == "✅"
-    assert rows["ceramica-industria-confindustria"].cells.core == "⚠️"
+    assert rows["agenzie-marittime-i481"].cells.core == "⚠️"
     assert len({row.cells.core for row in rows.values()}) == 2
 
 

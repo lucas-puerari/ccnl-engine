@@ -218,22 +218,28 @@ _COMPLETE_CCNLS = [
     "alimentari-federalimentare",
     "alimentari-pmi-unionalimentari",
     "alimentaristi-cooperative-e016",
+    "attivita-minerarie-assorisorse",
     "autorimesse-ic35",
     "autoscuole-unasca",
     "autostrade-trafori",
     "calzaturiero-assocalzaturifici",
     "carta-cartone-assocarta",
     "cemento-calce-gesso-industria",
+    "ceramica-industria-confindustria",
     "ceramica-sanitaria-stoviglieria-confindustria",
     "concia-unic",
     "contoterzismo-caiagromec",
     "dirigenza-funzioni-centrali-aran",
     "dirigenza-funzioni-locali-aran",
     "dirigenza-sanitaria-area-sanita-aran",
+    "dmo-federdistribuzione",
     "elettrico-elettricita-futura",
     "energia-petrolio-confindustria",
     "enti-ricerca-aran",
     "farmacie-private-h121",
+    "farmacie-rurali-sussidiate-h121",
+    "fiori-recisi-ancef",
+    "formazione-professionale",
     "funivie-anef",
     "funzioni-centrali-aran",
     "funzioni-locali-aran",
@@ -259,15 +265,19 @@ _COMPLETE_CCNLS = [
     "panificazione-assipan",
     "recapito-corrispondenza-fise",
     "sanita-aran",
+    "scuole-materne-fism",
     "scuole-private-agidae",
+    "scuole-private-laiche-aninsei",
     "servizi-postali-appalto-fise",
     "studi-professionali-confprofessioni",
     "telecomunicazioni-asstel",
+    "terziario-confesercenti",
     "tessile-smi",
     "trasporto-ferroviario-agens",
     "uneba-uneba",
     "universita-aran",
     "universita-tecnologi-aran",
+    "vigilanza-privata-assiv",
     "vigilanza-privata-federdat-gpg",
 ]
 
@@ -289,8 +299,8 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 57/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 30." in page
+    assert f"**Complete: 67/{len(built.rows)} CCNLs**" in page
+    assert "complete except declared residuals: 20." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
@@ -307,7 +317,7 @@ def test_check_and_strict_modes(
     assert page.is_file()
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
-    assert "Complete: 57/136 CCNLs." in capsys.readouterr().out
+    assert "Complete: 67/136 CCNLs." in capsys.readouterr().out
 
 
 def test_a_census_error_fails_every_mode(

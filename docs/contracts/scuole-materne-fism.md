@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | sickness |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-28 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-09-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Durata 24 mesi: QQ
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday_compensatory_rest], bands[2:sunday], none.shift_work.<br>Left out: travel: kind bands applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 46 (PDF pp. 35-36, OCR and page images) against the encoding of the salario di anzianità: the level held and the uninterrupted service with the same Ente on 1 September 2025. | corrected | Corrected: the amount follows the level held on 1 September 2025 ('in base al livello di inquadramento alla data del 1° settembre 2025'), not the level of the run; every level carries the 15 EUR and the 20 EUR allowance, each paid to the role that states the group of the level held on that day.<br>Corrected: the two years of 'servizio ininterrotto presso lo stesso Ente' are stated by the same role, not read from the start of the employment period; the hire by 1 September 2023 stays a condition.<br>Resolved the limitation salario_di_anzianita: the preserved balances of earlier renewals are worker facts (IndividualElement). |
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 50 (PDF p. 37) and Art. 93 (PDF p. 56), OCR and page images, for the mission allowance. | corrected | Added: EUR 10 a day for a mission over 8 and up to 24 hours, EUR 20 a day over 24 hours, read on the hours of the whole mission; no distinction between Italy and abroad.<br>Art. 50 states no TFR rule; Art. 93 excludes the refunds and includes the pay of a non-occasional title: the event states tfr_base. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -127,13 +128,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved (2026-11-28): the Art. 46 entitlement and the level group held on 1 September 2025 are worker facts, stated by the roles salario_anzianita_2025_i_iv and salario_anzianita_2025_v_viii; the preserved balances of the earlier renewals are worker facts (IndividualElement).
-
-!!! warning "scuole-materne-fism/sickness_net_basis · sickness · impact unknown · unsourced"
-    SICKNESS (Art. 69): the CCNL integrates up to 100% of the net monthly pay ('retribuzione mensile netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled.
-
-    **Applies when:** `sickness` applies.
-
-    **Remediation:** Find a source (an interpretation of the parties, an INPS or Ministry text) that defines the net daily pay of Art. 69, align the computation, then resolve this limitation.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -311,6 +305,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICESHIP (art. 27.8, signed text of 28 May 2025, scanned p. 23 read on the image): 'Durata 24 mesi: primo semestre: 90% della retribuzione globale in atto; secondo semestre: 95% [...]; dal terzo semestre: 100% [...]; Durata 36 mesi: Primo anno: 90% [...]; dal secondo anno: 100%'. Art. 27.4: 24 months for levels I-III, 36 beyond level III (18 and 30 with a relevant diploma or degree, the same percentages up to the shorter end): tracks livelli_1_3 and livelli_4_8. The percentage reads the pay of the destination level with the allowances it applies to (retribuzione globale in atto).
     
     APPRENTICE SENIORITY: the aumenti periodici are abolished for every worker since the CCNL 2016-2018 (Art. 44, p. 34 of the CCNL 2024-2027), so an apprentice matures none (seniority_increments.apprentice_amount 0.00).
+    
+    SICKNESS (Art. 69): the CCNL integrates up to 100% of the net monthly pay ('retribuzione mensile netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
     
 
 ## Raw data
