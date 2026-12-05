@@ -149,8 +149,9 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         "parental_month_split",
         "parental_extra_month_share",
         "pension_extra_deduction_first_employed",
+        CUMULATION_EQUITY,
     }
-    assert by_status[LimitationStatus.UNSOURCED] == {CUMULATION_EQUITY}
+    assert by_status[LimitationStatus.UNSOURCED] == set()
 
 
 def _has_midpoint(ccnl: CCNL) -> bool:

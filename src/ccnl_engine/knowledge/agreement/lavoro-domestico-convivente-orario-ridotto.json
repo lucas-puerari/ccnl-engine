@@ -53,30 +53,8 @@
         "text": "SENIORITY: biennale, 4% of the Tabella B minimum (art. 37 c. 1: 'sulla retribuzione minima contrattuale'), maximum 7 scatti: B 28,09, BS 29,50, C 32,58."
       },
       {
-        "kind": "simplification",
-        "text": "NOT MODELLED: students aged 16 to 40 (art. 14 c. 2) at levels other than C, B and B super, for whom Tabella B has no value. The 2026 monthly allowances of Tables H (BS, 97.06) and L (B and BS, 30.27) are encoded for caller-attested eligible roles; child age, certification validity and absorption by better individual pay cannot be inferred from the role alone.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "students_other_levels",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Source the Tabella B values for the other student levels. For modeled levels, supply eligible roles only after checking child age, certification conditions and any offset against individual pay.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
-              "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf",
-              "title": "CCNL lavoro domestico 2025: art. 14 c. 2 (PDF p. 24) pays the students 'una retribuzione pari a quella prevista dalla tabella B'; Tabella B (PDF p. 59) has values for levels C, B and B super only."
-            },
-            {
-              "url": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
-              "sha256": "bf881702d838dc9c721f07140f17ee6f7cc8b7eb920b4e7647bfa2176ee3d387",
-              "title": "Minimi retributivi 2026 (DOMINA): Tabella B, the same three levels; no value for a student of another level."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "NOT MODELLED: students aged 16 to 40 (art. 14 c. 2) at levels other than C, B and B super, for whom Tabella B has no value. The 2026 monthly allowances of Tables H (BS, 97.06) and L (B and BS, 30.27) are encoded for caller-attested eligible roles; child age, certification validity and absorption by better individual pay cannot be inferred from the role alone. The regime of art. 14 c. 2 exists only for the levels of Tabella B (C, B, B super): a student of another level follows the ordinary regime of the lavoro-domestico-convivente file (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -1072,7 +1050,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "761ff5b1b89041d3a6e0e4032e0e93ef0c9450db8144bae7f4e195b699203393",
+    "source_hash": "1c53b071045400ce1b8f117471044106d128ee360eda14f78bad3271f64dfcb1",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -1920,6 +1898,27 @@
           "work_rules.travel_allowance",
           "work_rules.capability_basis",
           "levels[].fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-lavoro-domestico-convivente-orario-ridotto-decision",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "A reading the texts leave open, settled by the maintainer decision of 2026-12-05: students_other_levels.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cassacolf.it/wp-content/uploads/2026/09/CCNL-sulla-disciplina-del-rapporto-di-lavoro-domestico-28ott25.pdf",
+            "sha256": "1c5868b1d9f78acb5e89c9a1c8757ff0dbda7af92dae02fd99036ec02ab11837"
+          }
+        ],
+        "findings": [
+          "The regime of art. 14 c. 2 exists only for the levels of Tabella B (C, B, B super): a student of another level follows the ordinary regime of the lavoro-domestico-convivente file (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.students_other_levels"
         ]
       }
     ],

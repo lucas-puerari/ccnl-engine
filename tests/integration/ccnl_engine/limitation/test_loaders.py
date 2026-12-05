@@ -39,7 +39,6 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
     assert blocking == {
         "apprenticeship_pct_undeclared_components",
         "sickness_cumulation_window",
-        "sickness_cumulation_equity",
         "provisional_ruleset",
         "provisional_inps_ruleset",
         "parental_income_condition",
@@ -48,6 +47,7 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
         "sunday_holiday_ccnl_clause",
     }
     assert {lim.id for lim in limitations} - blocking == {
+        "sickness_cumulation_equity",
         "dual_apprenticeship_contributions",
         "dual_final_settlement_hours",
         "inps_minimum_base_exempt_category",

@@ -30,12 +30,14 @@ _TEXT = {"id": "b", "origin": "text", "state": "implemented"}
 
 def test_a_limitation_row_links_its_limitation() -> None:
     """The row of a CCNL limitation takes its variant as id and links it."""
-    ccnl = load_ccnl("tabacco-apti")
-    limitation = next(lim for lim in ccnl.limitations if lim.variant == "edr_unsourced")
+    ccnl = load_ccnl("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
+    limitation = next(
+        lim for lim in ccnl.limitations if lim.variant == "guarantee_premium_2027"
+    )
 
     row = generate.limitation_row(limitation)
 
-    assert row["id"] == "edr_unsourced"
+    assert row["id"] == "guarantee_premium_2027"
     assert row["remediation"] == limitation.remediation
     assert row["links"] == {"limitations": [limitation.id]}
     assert row["origin"] == "seeded"
