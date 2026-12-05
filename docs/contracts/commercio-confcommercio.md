@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-8 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -89,6 +89,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 2 holiday clauses that name the festività without a closed list. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 217 minimum of the staff paid by commission and its fixed part; the note that held it met by construction. | corrected | Art. 217 cc. 2-3 (PDF pp. 199-200): the minimum is 105% of the paga base of art. 212 and is paid monthly when the fixed part and the commissions fall short; the earlier note counted the contingenza towards it, which art. 206 lists apart. The protocol for the operatori di vendita reads 'paga base' as their fixed monthly.<br>Modelled as work_rules.commission_guarantee with the caller-stated PeriodFacts.commission_fixed_part; the year-end conguaglio is not modelled, the clause states no recovery. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Tables, overtime and supplements against the signed 2026 text: 122 of 123 values equal (pi job); the part-time supplementary rate of art. 96 was missing. | corrected | Added: part-time supplementary hours at 35% (art. 96, p. 97). |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis, apprentice_hospital_share. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).<br>The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05). |
+| 2026-12-05 | claude-opus-5-5 (ai) | The residual ov_company_premium, settled by the maintainer decision of 2026-12-05. | corrected | The premium is not paid: its base, the minimi of art. 38 CCNL 5 March 1975, no longer exists in the texts in force; a firm that pays it states it as an individual element (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -153,26 +155,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: track 'farmacista_parafarmacia' (second level for the 36 months, accordo 31 October 2024, edizione Confcommercio 2026 p. 368) (review of 2026-11-16).
 
-!!! warning "commercio-confcommercio/sickness_net_basis · sickness · impact unknown · unsourced"
-    SICKNESS (Art. 187): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled.
-
-    **Applies when:** `sickness` applies.
-
-    **Remediation:** Find a source (an interpretation of the parties, an INPS or Ministry text) that defines the net daily pay of Art. 187, align the computation, then resolve this limitation.
-
 !!! note "commercio-confcommercio/local_patron_holiday · sickness · impact yes · resolved"
     Art. 191 covers the patron saint holiday of art. 154 during sickness and injury when EmployerProfile.patron_saint_day is stated. Without that workplace-specific date, the local holiday cannot be determined from the national calendar.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved: the art. 191 holiday top-ups count the art. 154 local patron saint day the employer states (EmployerProfile.patron_saint_day), read on 2026-11-10.
-
-!!! warning "commercio-confcommercio/apprentice_hospital_share · sickness · impact yes · unsourced"
-    Art. 54 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants.
-
-    **Applies when:** `sickness` applies; contract type in apprentice.
-
-    **Remediation:** Source the reading of the hospital indemnity of the apprentice (a joint interpretation of the parties or a ruling) and apply it; then resolve this limitation.
 
 !!! note "commercio-confcommercio/sales_operators_commissions · base_salary · impact yes · resolved"
     Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base; the tredicesima and quattordicesima hold the monthly average of the commissions stated as PeriodFacts.commission_average (artt. 220-221, protocol art. 15). The minimum of art. 217 (105% of the paga base, for an operatore of its fixed monthly) is paid as work_rules.commission_guarantee: a month with commissions states PeriodFacts.commission_fixed_part (the table for an operatore paid the table), and the run tops the fixed part and the commissions up to it. The contingenza does not count towards the minimum.
@@ -187,13 +175,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `termination_notice` applies.
 
     **Remediation:** Resolved by the maintainer decision of 2026-11-15: a day of notice is a calendar day of the month, paid at the monthly pay over 30, as art. 209 refers the monthly pay to all the days of the calendar month; the 1/26 daily quota of art. 210 measures the working days of the absences and deductions, not the calendar days of a notice.
-
-!!! warning "commercio-confcommercio/ov_company_premium · base_salary · impact yes · unsourced"
-    Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the "minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so the premium is not paid.
-
-    **Applies when:** `base_salary` applies; level in OV1, OV2.
-
-    **Remediation:** Source the minimi garantiti of art. 38 of the CCNL of 5 March 1975 and pay 10% of them to the operatori of a firm with more than seven.
 
 !!! note "commercio-confcommercio/commission_fixed_part · base_salary · impact yes · resolved"
     Art. 217 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as PeriodFacts.commission_fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.
@@ -399,6 +380,12 @@ Each simplification below is a model limitation of the registry. An open limitat
     Salary tables: five tranches of the rinnovo 22/03/2024 (paga base dal 1/4/2024, 1/3/2025, 1/11/2025, 1/11/2026, 1/2/2027) taken from the official tabelle retributive as perfected by the Accordo integrativo 28/03/2024 (rounding fixes on Q, I, II, VI vs the 22/03 ipotesi), read in the signed text published by Uiltucs (pp. 63-65 of the 2024 PDF).
     
     Seniority (Art. 205): ten triennial scatti; amounts Q 25,46, I 24,84, II 22,83, III 21,95, IV 20,66, V 20,30, VI 19,73, VII 19,47 (dal 1/1/1990, unchanged by the 2024 renewal).
+    
+    SICKNESS (Art. 187): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
+    
+    Art. 54 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05).
+    
+    Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the "minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so the premium is not paid. The premium is not paid: its base, the minimi of art. 38 CCNL 5 March 1975, no longer exists in the texts in force; a firm that pays it states it as an individual element (maintainer decision of 2026-12-05).
     
 
 ## Raw data

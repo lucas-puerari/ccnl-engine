@@ -93,14 +93,8 @@
         "text": "SICKNESS INPS REGIME: the employees insured with the Fondo pensioni lavoratori dello spettacolo, operai and impiegati alike, have their own INPS sickness indemnity (INPS circ. 132/2021): from the fourth day, 60% up to the 20th day and 80% from the 21st to the 180th (regime 'spettacolo'), with 40 daily contributions from 1 January of the year before (SicknessEpisode.daily_contributions)."
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (Art. 64): the CCNL integrates up to 100% of the normal net pay ('normale retribuzione netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled.",
-        "capability": "sickness",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "sickness_net_basis",
-          "remediation": "Find a source (an interpretation of the parties, an INPS or Ministry text) that defines the net daily pay of Art. 64, align the computation, then resolve this limitation."
-        }
+        "kind": "source",
+        "text": "SICKNESS (Art. 64): the CCNL integrates up to 100% of the normal net pay ('normale retribuzione netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -389,6 +383,22 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-esercizi-cinematografici-anec-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.sickness_net_basis"
         ]
       }
     ]
@@ -2986,7 +2996,7 @@
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "0cdbf4f2793d2d847df5f1b14181e561e3874f60f907511b2477ca85dff1f35e",
+    "source_hash": "93b2f49f56db8f2eef68f38e016fdc840cddc421ad6ad7a70955d7d00e03652e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -97,28 +97,8 @@
         "capability": "base_salary"
       },
       {
-        "kind": "simplification",
-        "text": "Fraction of a month of the extra-month ratei: Art. 27 of the CCNL 2024-2027 pays the tredicesima on 16 December without a rule for a year served in part or for a fraction of a month (art. 43 c. 3, more than 15 days, concerns the ferie only). The text read is the revision of 18 December 2023; the signed text of 1 March 2024 was not found. The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "accrual_fraction_silent",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "status": "unsourced",
-          "remediation": "Find a signed text that states when a fraction of a month counts for the extra-month ratei, record it as parameters.accrual_rule, then remove this note.",
-          "searched": [
-            {
-              "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
-              "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095",
-              "title": "CCNL formazione professionale 2024-2027, text of 18 December 2023 (CISL Scuola), arts. 27 (PDF p. 22) and 43 (p. 30): no fraction rule for the tredicesima."
-            }
-          ],
-          "covers": [
-            "accrual_rule"
-          ]
-        }
+        "kind": "source",
+        "text": "Fraction of a month of the extra-month ratei: Art. 27 of the CCNL 2024-2027 pays the tredicesima on 16 December without a rule for a year served in part or for a fraction of a month (art. 43 c. 3, more than 15 days, concerns the ferie only). The text read is the revision of 18 December 2023; the signed text of 1 March 2024 was not found. The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
       }
     ]
   },
@@ -259,6 +239,31 @@
           "extraction_timestamp": "2026-09-11T00:00:00",
           "verification_status": "verified",
           "effective_from": "2024-01-01"
+        }
+      }
+    },
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "formazione-professionale-maintainer-decision-2026-12-05",
+            "title": "Maintainer decision of 2026-12-05 on the fraction of a month of the ratei",
+            "kind": "associazione",
+            "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
+            "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095"
+          },
+          "section": "extra-month clause, silent on a fraction of a month"
+        },
+        "transformation": "A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "1900-01-01",
+          "verification_status": "unverified"
         }
       }
     }
@@ -1146,7 +1151,7 @@
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
     "verification_status": "verified",
-    "source_hash": "a3a6fa4cfc5db729df6c48b6da6c09db58641041e7d6ba84668ff6728ad2d8bd",
+    "source_hash": "63a94a5391a03fdeebb79354a4cfa4cddc38b0fe12e3c6f54585f155c35d4cca",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -1981,6 +1986,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-formazione-professionale-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cislscuola.it/uploads/media/OS_CCNL-FP-2023-testo-fine-no-allegati_V181223.pdf",
+            "sha256": "4ebfebb1bc06c3a8f7c60f2d65a68b8f04dcc4188b695566a8c1b1fa0cd10095"
+          }
+        ],
+        "findings": [
+          "A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.accrual_fraction_silent"
         ]
       }
     ]

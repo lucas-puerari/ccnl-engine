@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | sickness |
+| **Limits of this contract** | — |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-09-29 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -83,6 +83,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Shift work: artt. 12, 115 and 134 read in the cited file by sha256. | corrected | Applied: shift work none_in_ccnl; the night hours keep the 15% of art. 134. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The minimum of the commission-paid staff, and the net basis of the sickness integration. | corrected | Art. 201 cc. 1-3 (PDF p. 59): the same clause as Commercio art. 217, 105% of the paga base of art. 195, paid monthly with a year-end conguaglio: modelled with the commission guarantee of #1924.<br>Art. 170 (PDF p. 52): the integration targets the net daily pay without a formula; no joint interpretation or INPS act found: sickness_net_basis declared an unsourced residual, as for Commercio. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 70 of the Testo Unico of 29 September 2025 (PDF pp. 28-29), text layer. | corrected | Art. 70 cc. 5-7: the reduced level is the level the request states; c. 8: Fon.Te. at 1.05% for the contract and 24 months after the conversion, recorded as support_contract_rate. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis, apprentice_hospital_share. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).<br>The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -137,13 +138,6 @@ Destination levels: `IV`
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "dmo-federdistribuzione/sickness_net_basis · sickness · impact yes · unsourced"
-    SICKNESS (Art. 170): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate and tops it up to the measure of the gross daily quota, as for the Commercio file. The exempt events of c. 3 are an input (SicknessEpisode.short_absence_exempt, read with carenza_by_event) (review of 2026-10-30).
-
-    **Applies when:** `sickness` applies.
-
-    **Remediation:** Model the net daily pay of Art. 170.
-
 !!! note "dmo-federdistribuzione/commission_guarantee · base_salary · impact yes · resolved"
     Art. 201: the fixed part of the commission-paid staff is stated as PeriodFacts.commission_fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
 
@@ -157,13 +151,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `bilateral_funds` applies.
 
     **Remediation:** Resolved: parameters.health_funds ebidim, fondo_est and quas, read on 2026-11-05.
-
-!!! warning "dmo-federdistribuzione/apprentice_hospital_share · sickness · impact yes · unsourced"
-    Art. 47 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants.
-
-    **Applies when:** `sickness` applies; contract type in apprentice.
-
-    **Remediation:** Source the reading of the hospital indemnity of the apprentice (a joint interpretation of the parties or a ruling) and apply it; then resolve this limitation.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -353,6 +340,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     OPERATORI DI VENDITA (protocollo aggiuntivo, allegato 3 art. 14, TU 2025 PDF p. 74): ten three-year increments of 15,50 (I categoria) and 14,46 (II categoria) from 1 October 1986, the cadence and count of the other levels; levels OV1 and OV2, ladder operatori_vendita.
     
     LEAVE, DEADLINE (Art. 141 c. 6, TU 2025 p. 85): the permits not taken within the year are paid with the retribuzione di fatto of art. 191 at the deadline, or taken by 30 June of the next year, as the employer states (EmployerProfile.permit_carryover).
+    
+    SICKNESS (Art. 170): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate and tops it up to the measure of the gross daily quota, as for the Commercio file. The exempt events of c. 3 are an input (SicknessEpisode.short_absence_exempt, read with carenza_by_event) (review of 2026-10-30). The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
+    
+    Art. 47 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05).
     
 
 ## Raw data

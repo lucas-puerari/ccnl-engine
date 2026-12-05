@@ -3699,17 +3699,8 @@
         "text": "CNEL code H052 is shared with CCNL Agenzie di Viaggio Fiavet: the engine allows duplicates."
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (art. 228, 2010 text p. 184): the CCNL integrates up to a share of the net daily pay without saying how the net pay is computed; the engine grosses up the INPS indemnity by the worker's INPS rate, as for the Commercio file. For fixed-term and seasonal workers no integration is due past the end of the contract (c.2).",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "sickness_net_basis",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Model the net daily pay of art. 228 and the end of a fixed-term contract."
-        }
+        "kind": "source",
+        "text": "SICKNESS (art. 228, 2010 text p. 184): the CCNL integrates up to a share of the net daily pay without saying how the net pay is computed; the engine grosses up the INPS indemnity by the worker's INPS rate, as for the Commercio file. For fixed-term and seasonal workers no integration is due past the end of the contract (c.2). The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "simplification",
@@ -3878,7 +3869,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "44c4017cf013039b48e16199df0658b4c67ae72ad605c1eafefed1516f3dcaae",
+    "source_hash": "d013b3908a8bd7fc6e37fee9822e71d7910bbdb27226e2a1956966527885d328",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5345,6 +5336,22 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-turismo-federalberghi-alberghi-minori-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.sickness_net_basis"
         ]
       }
     ]

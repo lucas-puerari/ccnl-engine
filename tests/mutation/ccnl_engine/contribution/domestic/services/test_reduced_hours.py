@@ -90,17 +90,16 @@ def test_more_than_30_hours_is_not_the_reduced_regime() -> None:
         _march(_REDUCED, "BS", 31, None)
 
 
-def test_fewer_agreed_hours_under_c_1_block_the_run() -> None:
+def test_fewer_agreed_hours_under_c_1_scale_linearly() -> None:
     """C super, 40 of 54 hours: 1,193.84 x 40 / 54 = 884.3259 -> 884.33.
 
-    The CCNL gives no rule for it: the linear amount is shown and the open
-    limitation keeps the run from being paid.
+    The CCNL gives no rule for it: the maintainer decision of 2026-12-05
+    proportions Tabella A linearly, so no limitation is recorded.
     """
     result = _march(_CONVIVENTE, "CS", 40, 54)
     ids = {limitation.id for limitation in result.assurance.limitations}
     assert result.period_gross == Decimal("884.33")
-    assert "lavoro-domestico-convivente/part_time_scaling" in ids
-    assert not result.is_payable
+    assert "lavoro-domestico-convivente/part_time_scaling" not in ids
 
 
 def test_full_time_convivente_traverses_no_scaling() -> None:

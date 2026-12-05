@@ -76,30 +76,8 @@
         "text": "APPRENTICESHIP PROFILES OF TABELLA B (Art. 61): 48 months for the listed profiles ending at levels II and III (track tabella_b_48_mesi), 42 months for those ending at level IV (tabella_b_42_mesi), two levels below for the first half and one below for the second. An apprentice of levels II, III and IV states Apprentice.track: standard_II_V for the 36 months of the other profiles."
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (Art. 170): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate and tops it up to the measure of the gross daily quota, as for the Commercio file. The exempt events of c. 3 are an input (SicknessEpisode.short_absence_exempt, read with carenza_by_event) (review of 2026-10-30).",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "sickness_net_basis",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Model the net daily pay of Art. 170.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf",
-              "title": "Testo Unico 29 settembre 2025: art. 170 (PDF p. 52) sets the net daily pay as the target, arts. 191 and 193 (pp. 57-58) the retribuzione di fatto and the divisor 26; no formula for the net pay, which the declaration n. 3 leaves to company agreements."
-            },
-            {
-              "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Nota-FD-Testo-Unico-CCNL-DMO-29-settembre-2025.pdf",
-              "sha256": "f1f98f131ec1e62e6206d0ade270e173f41911fe77813cb95031c3b4d277c758",
-              "title": "Nota Federdistribuzione on the Testo Unico: does not treat the sickness integration."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "SICKNESS (Art. 170): the CCNL integrates up to a share of the net daily pay ('retribuzione giornaliera netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate and tops it up to the measure of the gross daily quota, as for the Commercio file. The exempt events of c. 3 are an input (SicknessEpisode.short_absence_exempt, read with carenza_by_event) (review of 2026-10-30). The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -143,28 +121,8 @@
         "text": "ORDINARY HOUR PREMIUMS (Testo Unico 29 September 2025, pp. 43-44): ordinary night 15% (art. 134), Sunday 30% (art. 136 c. 7, without a better second-level treatment), weekly rest day 30% (art. 139), holidays as straordinario festivo 30% with the hour paid apart (art. 138): work_rules.time_supplements.supplement_bands DMO_*."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 47 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants.",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "apprentice_hospital_share",
-          "applies_when": {
-            "trigger": "run",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the reading of the hospital indemnity of the apprentice (a joint interpretation of the parties or a ruling) and apply it; then resolve this limitation.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-              "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf",
-              "title": "PDF p. 24 (stampata p. 45), art. 47, comma 1. L’omissione segnalata da «[…]» riguarda soltanto la lettera a), relativa ai primi tre giorni di malattia."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "Art. 47 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -4599,7 +4557,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "a3270c521de28fd9c803c06a1a8cd1a45346d811152285449620672cdbb5ff00",
+    "source_hash": "5400374fc81fbe2fe65822eb22c1090efdc35296a0abdd40298f21e9c5d13174",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6723,6 +6681,33 @@
         "independence": "same_process",
         "checked": [
           "parameters.employer_funds"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-dmo-federdistribuzione-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis, apprentice_hospital_share.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          {
+            "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Nota-FD-Testo-Unico-CCNL-DMO-29-settembre-2025.pdf",
+            "sha256": "f1f98f131ec1e62e6206d0ade270e173f41911fe77813cb95031c3b4d277c758"
+          }
+        ],
+        "findings": [
+          "The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).",
+          "The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.sickness_net_basis",
+          "coverage.notes.apprentice_hospital_share"
         ]
       }
     ],
