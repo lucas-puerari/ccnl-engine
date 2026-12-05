@@ -41,6 +41,7 @@ from ccnl_engine.run.types import PeriodId
 from ccnl_engine.seniority.inputs import SeniorityFact
 from ccnl_engine.severance.provision.models import TfrFundBalance
 from ccnl_engine.surtax.jurisdiction.types import check_surtax_codes
+from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import require_decimal, require_instances
 
 if TYPE_CHECKING:
@@ -88,14 +89,11 @@ class PeriodCalculationRequest:
             is derived from.  ``None`` means not known: a run whose INPS base
             crosses the massimale gives a ``missing_fact`` blocker.
         events: Variable work events of the period (overtime, absences...).
-        regione: ISO 3166-2:IT region code for the regional surtax, e.g.
-            ``"IT-45"``, with ``"IT-BZ"`` / ``"IT-TN"`` for the autonomous
-            provinces (:data:`~ccnl_engine.surtax.jurisdiction.types.REGION_CODES`).
-            ``None`` is unknown: when the employer withholds,
-            a ``residence_unknown`` decision and a ``requirement_unresolved``
-            blocker on ``addizionale_regionale``.
-        comune_belfiore: Belfiore code for the municipal surtax (``"F257"``),
-            ``None`` unknown as for ``regione``, on ``addizionale_comunale``.
+        regione: ISO 3166-2:IT region code for the regional surtax (``"IT-45"``,
+            ``"IT-BZ"``); ``None`` unknown, a ``requirement_unresolved`` blocker
+            on ``addizionale_regionale`` when the employer withholds.
+        comune_belfiore: Belfiore code of the municipal surtax, ``None`` as ``regione``.
+        work_province: ISO 3166-2:IT province of work (``"IT-RG"``), ``None`` unknown.
         weekly_hours: Contracted weekly hours, positive: the INPS bracket of
             a domestic CCNL, the part time below ``full_time_weekly_hours``.
         contributable_hours: Hours worked and paid subject to INPS
@@ -193,6 +191,7 @@ class PeriodCalculationRequest:
     events: tuple[WorkEvent, ...] = field(default_factory=tuple)
     regione: str | None = None
     comune_belfiore: str | None = None
+    work_province: str | None = None
     family_composition: FamilyComposition | None = None
     run: PayrollRun | None = None
     weekly_hours: WeeklyHours | None = None
@@ -278,6 +277,7 @@ class PeriodCalculationRequest:
         check_week_days(self.full_time_week_days)
         check_pattern_hours(self.weekly_hours, self.work_pattern)
         check_surtax_codes(self.regione, self.comune_belfiore)
+        check_province_code(self.work_province)
         check_prior_extra_amount(self.prior_extra_month_amount)
         check_day_counts(self)
         validate_tax_year(
