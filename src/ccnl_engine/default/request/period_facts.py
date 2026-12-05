@@ -109,6 +109,10 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         _PERIOD_REQUIREMENT,
         "unknown residence: the municipal surtax is not ruled out",
     ),
+    "PeriodFacts.work_province": absence_is_fact(
+        "no CCNL of the bundle declares a territorial family yet: the province "
+        "selects no table and its absence changes no result"
+    ),
     "PeriodFacts.family_composition": requires_fact(
         "family_deductions",
         "facts.family_composition",
