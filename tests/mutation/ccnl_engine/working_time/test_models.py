@@ -68,3 +68,53 @@ class TestMiscCoverageGaps:
         )
         with pytest.raises(ValueError, match="Ambiguous SupplementBand collisions"):
             TimeSupplements(supplement_bands=bands)
+
+
+def _band(
+    code: str, kinds: tuple[WorkKind, ...], subsectors: tuple[str, ...] = ()
+) -> OvertimeBand:
+    return OvertimeBand(
+        code=code,
+        description=code,
+        kind=TimeSupplementKind.PERCENTAGE,
+        rate=_time_series("0.40"),
+        applies_to_kinds=kinds,
+        subsectors=subsectors,
+    )
+
+
+class TestSubsectorOverride:
+    """A band of some sub-sectors takes the place of the general one."""
+
+    def test_a_subsector_band_of_the_same_terms_does_not_collide(self) -> None:
+        """Turismo Confesercenti art. 394: the agenzie festivo band."""
+        general = _band("G", (WorkKind.HOLIDAY,))
+        own = _band("A", (WorkKind.HOLIDAY,), ("agenzie",))
+        assert TimeSupplements(overtime_bands=(general, own)).overtime_bands == (
+            general,
+            own,
+        )
+
+    def test_a_subsector_band_of_other_kinds_still_collides(self) -> None:
+        """A band covering only part of the general one's kinds is ambiguous."""
+        general = _band("G", (WorkKind.HOLIDAY, WorkKind.SUNDAY))
+        own = _band("A", (WorkKind.HOLIDAY,), ("agenzie",))
+        with pytest.raises(ValueError, match="Ambiguous OvertimeBand collisions"):
+            TimeSupplements(overtime_bands=(general, own))
+
+    def test_a_subsector_supplement_band_does_not_collide(self) -> None:
+        """Art. 395: the agenzie ordinary festivo beside the general one."""
+        provenance = RuleProvenance(status=ProvenanceStatus.MISSING)
+        bands = tuple(
+            SupplementBand(
+                code=code,
+                description=code,
+                work=SupplementWork.HOLIDAY,
+                rate=_time_series(rate),
+                hours_paid_apart=True,
+                subsectors=subsectors,
+                provenance=provenance,
+            )
+            for code, rate, subsectors in (("G", "0.20", ()), ("A", "0.40", ("x",)))
+        )
+        assert len(TimeSupplements(supplement_bands=bands).supplement_bands) == 2
