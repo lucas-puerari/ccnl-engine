@@ -5,7 +5,7 @@
 | **CNEL code** | `G111` |
 | **Sector** | Cinema e audiovisivo |
 | **Family** | `spettacolo-media` |
-| **Tax sector** | `industria` |
+| **Tax sector** | `spettacolo` |
 | **Last renewal** | 2025-07-23 |
 | **Workers (est.)** | ~2.3k |
 | **Ruleset version** | `2025.1` |
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-23 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 70 (Asfor Cinema) and Allegato n. 1 (Salute Sempre) of the CCNL of 23 July 2025. | corrected | Read both clauses on the page images. The file modelled no fund and stated that no public data existed: added the Asfor Cinema contribution (0,2% of the minimo, twelve months) and the Salute Sempre health fund (10 EUR a month, permanent workers after probation), and closed bilateral_funds_not_modelled. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night_early], bands[8:night_shift], bands[9:night_early].<br>Left out: bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:holiday]: more holiday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:rest_day]: more rest_day bands the engine cannot tell apart; bands[7:rest_day]: more rest_day bands the engine cannot tell apart.<br>Sector agreements as EmployerProfile.subsector: distribuzione, produzione, doppiaggio, sviluppo_stampa, teatri_di_posa. Holiday, Sunday with moved rest and rest-day work 60% in the other sectors and 50% in the doppiaggio; the night from 21 in distribuzione, produzione and doppiaggio (from 22 in sviluppo e stampa); the 30% periodic night shift of the impiegati in the teatri di posa only. Hours paid apart: holiday and rest day; night, early night, night shift and Sunday with moved rest pay the premium only.<br>Art. 48 lett. d (PDF p. 34): trasferta 10% of the daily pay for a mission from 12 to 24 hours, times the days beyond. |
+| 2026-12-05 | claude-opus-5-5 (ai) | INPS regime of the film and audiovisual production employees: FPLS rates and wage-integration fund. | corrected | Cinema production employees are FPLS-insured and in the FIS, not the CIGO: tax_sector spettacolo. The fixed-term IDIS and additional NASpI of the FPLS remain a narrow limitation. |
 
 ## Salary table
 
@@ -106,12 +107,12 @@ Latest effective values per level (monthly gross, EUR).
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "cinema-audiovisivi-industria/fpls_rates_approximated · inps_employer · impact unknown · open"
-    SIMPLIFICATION: the employees of film and audiovisual production are insured with the Fondo pensioni lavoratori dello spettacolo (FPLS, ex ENPALS) of INPS, whose contribution regime differs from the ordinary one; the industria rates are used as an approximation pending a dedicated FPLS contribution ruleset. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions.
+!!! warning "cinema-audiovisivi-industria/fpls_fixed_term_rates · inps_employer · impact yes · open"
+    FPLS FIXED TERM (INPS circ. 56/2024 pp. 3, 6-7): a fixed-term worker of group A, or of the qualifications of group B the circular admits, owes the IDIS discontinuity contribution of 1% (employer) and an additional NASpI of 1.10% in place of 1.40%; the run charges the fixed term the rates of a permanent worker plus the ordinary additional NASpI, because the request does not state the FPLS group of the worker.
 
-    **Applies when:** `inps_employer` applies.
+    **Applies when:** `inps_employer` applies; contract type in fixed_term.
 
-    **Remediation:** Add a dedicated FPLS contribution ruleset for film and audiovisual production employees.
+    **Remediation:** Add the FPLS group of the worker and charge the IDIS 1% and the 1.10% additional NASpI of the admitted fixed terms.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -287,6 +288,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     FUNDS (CCNL of 23 July 2025, ANICA): Asfor Cinema (art. 70, p. 41), 0,2% of the minimo tabellare for every employee 'per ogni mese solare', paid by the employer (twelve months); Salute Sempre (Allegato n. 1, p. 56), 10 EUR a month (120 a year) paid by the employer for the workers 'a tempo indeterminato al superamento del periodo di prova' (apprentices included: their contract is permanent, D.Lgs. 81/2015 art. 41), with the 10% INPS solidarity contribution. The employer names the funds it pays (EmployerProfile.contractual_funds); a firm with its own health plan 'non inferiore' is exempt from Salute Sempre, and neither fund owes an element in its place.
     
     SICKNESS INPS REGIME: the employees insured with the Fondo pensioni lavoratori dello spettacolo, operai and impiegati alike, have their own INPS sickness indemnity (INPS circ. 132/2021): from the fourth day, 60% up to the 20th day and 80% from the 21st to the 180th (regime 'spettacolo'), with 40 daily contributions from 1 January of the year before (SicknessEpisode.daily_contributions).
+    
+    INPS: the employees of film and audiovisual production are insured with the Fondo pensioni lavoratori dello spettacolo (FPLS): IVS 33% (23.81 employer, 9.19 worker; INPS circ. 154/2014 pp. 3-4) up to the annual massimale, and for the workers enrolled before 1996 the daily massimale of 892 euro in 2026 with the 5% solidarity above it (circ. 6/2026 p. 10); sickness 2.22% (circ. 124/2017 p. 6). Film production is not in the CIGO of art. 10 D.Lgs. 148/2015, whose letter e) names only the 'noleggio e distribuzione dei film e di sviluppo e stampa di pellicola cinematografica': a producer with at least one employee is in the FIS (art. 29 c. 2-bis), which INPS lists for the FPLS workers (circ. 56/2024 p. 6: 0.50% up to five employees, 0.80% above). The spettacolo sector holds these rates (contribution/<year>/spettacolo.json).
     
 
 ## Raw data

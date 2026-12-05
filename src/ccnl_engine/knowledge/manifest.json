@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "6fa88828e913f175882e60320e183ec6ed7918a22660cdc4855269666f9961b3",
+      "source_hash": "79303b7deb8f5ad970808fc4a0809f216bb060ddfe380744d2263d7bc51a58cd",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
@@ -2941,7 +2941,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d8ee466a3f1b910881f8d323f870397a4b8aad39b1017d765e012ebddafa7050",
+      "source_hash": "2dd152704262144bcd85d120b8b3c9e12ab17df1aa568d5bad24993fe23b1174",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/cinema-audiovisivi-industria.json.gz",
