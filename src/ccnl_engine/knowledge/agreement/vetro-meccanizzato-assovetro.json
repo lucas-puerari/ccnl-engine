@@ -4642,6 +4642,27 @@
         "checked": [
           "work_rules.time_supplements.supplement_bands"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime of art. 19 against the page image of the signed text (CNEL 135749, p. 91).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          }
+        ],
+        "findings": [
+          "The file had no overtime band."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
       }
     ]
   },
@@ -4654,7 +4675,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "ea7fb7a58bd582179be1ca714174feece830cb44dff0dd86bf38ca8649a641ba"
+    "source_hash": "8d1d2e71e4512d459ea2d5d839a6ba2dda7705ffdab446eb1eaaf04953b1d085"
   },
   "work_rules": {
     "parental_hourly": {
@@ -4967,6 +4988,271 @@
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-night-shift"
+            }
+          }
+        }
+      ],
+      "overtime_bands": [
+        {
+          "code": "OT_41_48",
+          "description": "Straordinario dalla 41a alla 48a ora",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.18"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "Le percentuali di maggiorazione sono stabilite come segue: - lavoro straordinario (dalla 41a alla 48a) 18% - lavoro straordinario diurno feriale (49a ora) 22% - lavoro straordinario diurno feriale (ore successive) 30% - lavoro straordinario notturno 50% - lavoro in giorni festivi 55% - lavoro notturno non compreso in turni avvicendati 32% - lavoro straordinario festivo 65% [...] Le maggiorazioni in percentuale sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Weekly overtime beyond 40 hours (art. 19 c. 1: 'oltre l'orario di legge di 40 ore settimanali'): 18% up to the 48th hour, 22% the 49th, 30% beyond, night 50%, holiday (festivi, Sunday without rest, the compensatory rest day) 65%; the higher absorbs the lower.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_49",
+          "description": "Straordinario diurno feriale, 49a ora",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.22"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "Le percentuali di maggiorazione sono stabilite come segue: - lavoro straordinario (dalla 41a alla 48a) 18% - lavoro straordinario diurno feriale (49a ora) 22% - lavoro straordinario diurno feriale (ore successive) 30% - lavoro straordinario notturno 50% - lavoro in giorni festivi 55% - lavoro notturno non compreso in turni avvicendati 32% - lavoro straordinario festivo 65% [...] Le maggiorazioni in percentuale sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Weekly overtime beyond 40 hours (art. 19 c. 1: 'oltre l'orario di legge di 40 ore settimanali'): 18% up to the 48th hour, 22% the 49th, 30% beyond, night 50%, holiday (festivi, Sunday without rest, the compensatory rest day) 65%; the higher absorbs the lower.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
+            }
+          },
+          "hour_threshold_per_week": "8"
+        },
+        {
+          "code": "OT_OLTRE_49",
+          "description": "Straordinario diurno feriale, ore successive alla 49a",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "Le percentuali di maggiorazione sono stabilite come segue: - lavoro straordinario (dalla 41a alla 48a) 18% - lavoro straordinario diurno feriale (49a ora) 22% - lavoro straordinario diurno feriale (ore successive) 30% - lavoro straordinario notturno 50% - lavoro in giorni festivi 55% - lavoro notturno non compreso in turni avvicendati 32% - lavoro straordinario festivo 65% [...] Le maggiorazioni in percentuale sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Weekly overtime beyond 40 hours (art. 19 c. 1: 'oltre l'orario di legge di 40 ore settimanali'): 18% up to the 48th hour, 22% the 49th, 30% beyond, night 50%, holiday (festivi, Sunday without rest, the compensatory rest day) 65%; the higher absorbs the lower.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
+            }
+          },
+          "hour_threshold_per_week": "9"
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "Le percentuali di maggiorazione sono stabilite come segue: - lavoro straordinario (dalla 41a alla 48a) 18% - lavoro straordinario diurno feriale (49a ora) 22% - lavoro straordinario diurno feriale (ore successive) 30% - lavoro straordinario notturno 50% - lavoro in giorni festivi 55% - lavoro notturno non compreso in turni avvicendati 32% - lavoro straordinario festivo 65% [...] Le maggiorazioni in percentuale sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Weekly overtime beyond 40 hours (art. 19 c. 1: 'oltre l'orario di legge di 40 ore settimanali'): 18% up to the 48th hour, 22% the 49th, 30% beyond, night 50%, holiday (festivi, Sunday without rest, the compensatory rest day) 65%; the higher absorbs the lower.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday",
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "Le percentuali di maggiorazione sono stabilite come segue: - lavoro straordinario (dalla 41a alla 48a) 18% - lavoro straordinario diurno feriale (49a ora) 22% - lavoro straordinario diurno feriale (ore successive) 30% - lavoro straordinario notturno 50% - lavoro in giorni festivi 55% - lavoro notturno non compreso in turni avvicendati 32% - lavoro straordinario festivo 65% [...] Le maggiorazioni in percentuale sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Weekly overtime beyond 40 hours (art. 19 c. 1: 'oltre l'orario di legge di 40 ore settimanali'): 18% up to the 48th hour, 22% the 49th, 30% beyond, night 50%, holiday (festivi, Sunday without rest, the compensatory rest day) 65%; the higher absorbs the lower.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Straordinario festivo notturno (la maggiore assorbe la minore)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "91",
+              "section": "Art. 19, elenco maggiorazioni",
+              "quote": "Le percentuali di maggiorazione sono stabilite come segue: - lavoro straordinario (dalla 41a alla 48a) 18% - lavoro straordinario diurno feriale (49a ora) 22% - lavoro straordinario diurno feriale (ore successive) 30% - lavoro straordinario notturno 50% - lavoro in giorni festivi 55% - lavoro notturno non compreso in turni avvicendati 32% - lavoro straordinario festivo 65% [...] Le maggiorazioni in percentuale sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Weekly overtime beyond 40 hours (art. 19 c. 1: 'oltre l'orario di legge di 40 ore settimanali'): 18% up to the 48th hour, 22% the 49th, 30% beyond, night 50%, holiday (festivi, Sunday without rest, the compensatory rest day) 65%; the higher absorbs the lower.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
             }
           }
         }
