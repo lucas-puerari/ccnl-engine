@@ -157,19 +157,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the worker's choice to pay the amount to Fon.Te. (comma 12) and the crisis exemption of comma 13. Unlike the Federalberghi clause, art. 13 has no territorial floor.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "guarantee_premium_2027",
-          "applies_when": {
-            "trigger": "outside_input",
-            "effective_from": "2027-11-01",
-            "effective_until": "2027-12-01"
-          },
-          "remediation": "State the comma 10 condition, the eligibility date and the days worked in 2026 as facts, take every treatment granted after 1 June 2024 (but the pre-1993 fixed amounts) into the absorption, and model commi 11, 12 and 13."
-        }
+        "kind": "source",
+        "text": "Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the worker's choice to pay the amount to Fon.Te. (comma 12) and the crisis exemption of comma 13. Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -4404,7 +4393,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "b50de2a4ea8bc8370dd43c223d672e863b301a525ab0b6ab06336d198cc123d9",
+    "source_hash": "efbda2196d02fe51526558ce1919fab14f524c526ac358554061b313c9e8920a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6018,6 +6007,31 @@
         "checked": [
           "work_rules.capability_basis",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-pubblici-esercizi-fipe-angem-decision-b",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "A reading the texts leave open, settled by the maintainer decision of 2026-12-05: guarantee_premium_2027.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2021/12/CCNL-FIPE-FIRMATO-completo-low.pdf",
+            "sha256": "fd96943d477e6cfee703c130723cdf61bf39935d3deef58791032616f9ef9520"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          }
+        ],
+        "findings": [
+          "The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.guarantee_premium_2027"
         ]
       }
     ],

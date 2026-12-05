@@ -85,31 +85,8 @@
         "monetary_impact": "no"
       },
       {
-        "kind": "simplification",
-        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the Veneto regional agreement for the artisan bakeries; no signed regional agreement was found to read its amounts, months, effects and validity, so it is not modelled.",
-        "capability": "territorial_supplement",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "ert_veneto",
-          "applies_when": {
-            "trigger": "outside_input",
-            "effective_until": "2026-01-01"
-          },
-          "remediation": "Source the signed Veneto regional agreement of the ERT and add it as a territorial element, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Alimentazione-Panificazione.pdf",
-              "sha256": "2ab763f9e92d2d073e953d39dbdf07deed118041b23094861394b148d2508966",
-              "title": "CNA, CCNL area alimentazione-panificazione 2010-2012: the regional level of bargaining (p. 34), no Veneto ERT"
-            },
-            {
-              "url": "https://www.cna.it/wp-content/uploads/2024/06/Accordo-di-rinnovo-CCNL-Area-Alimentazione-Panificazione-6-giugno-2024.pdf",
-              "sha256": "7956010f0f2b28a072c68bf7fb7cfd2c957aff893ecedfa916eb619a540afaae",
-              "title": "CNA, accordo di rinnovo 6 giugno 2024 (file unreadable); also read: the CNA index of the CCNLs and the EBAV documentation page, which hold no Veneto ERT agreement (search of 2026-12-02)"
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the Veneto regional agreement for the artisan bakeries; no signed regional agreement was found to read its amounts, months, effects and validity, so it is not modelled. The ERT is an element of the Veneto territorial agreement: a fact of the employer the caller states as a second-level element (EmployerProfile.second_level_elements), as every territorial supplement (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -2164,7 +2141,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "c55279e15a6e371251eaf379848d98e057e4be05730618570cb2649c1dda2b0d",
+    "source_hash": "114658265dff2e4df22ca175506b215f5f700d376b5d77c8a8fa7af59dee66b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2806,6 +2783,31 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.inps_sector_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-panificazione-artigianato-confartigianato-decision-b",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "A reading the texts leave open, settled by the maintainer decision of 2026-12-05: ert_veneto.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf",
+            "sha256": "3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/07/Circolare_14230/Allegati/14318_Circolare-numero-70-del-26-07-2023.pdf",
+            "sha256": "e464509f94b52b0a74e5cecddbb9f809f82a5fff2a0cfe7990f13fc666fe1431"
+          }
+        ],
+        "findings": [
+          "The ERT is an element of the Veneto territorial agreement: a fact of the employer the caller states as a second-level element (EmployerProfile.second_level_elements), as every territorial supplement (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.ert_veneto"
         ]
       }
     ],
