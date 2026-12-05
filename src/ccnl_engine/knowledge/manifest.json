@@ -541,7 +541,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-agrari-assocap",
       "ruleset_version": "2026.2",
-      "source_hash": "4147c9ade4c2bf8466ecf9fb28dc9499321084a986d2886d9f53f701b329fe09",
+      "source_hash": "524b9f5b55bbe7b2e9cb23a27e34b5589c9ec60b78ac6187c0c2e70dbc080558",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-agrari-assocap.json.gz"
@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "4038af11464a5adbf1f1ed124da6483c65044f0f227c681d5e8a15248470e071",
+      "source_hash": "293aecfe527d6c1b2868bd001953942713d772636c139ce229d3fa46ab135ee9",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -1649,7 +1649,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "92c8f340df7497589b3c4f092db86f029e97ab9fecd60305bdac3e8a4c8e1970",
+      "source_hash": "f2cdb6476f51952ba825f17ef61914cc4b1cef4ca2c8ecf5ea54f2c6673ffc0c",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "c718c4e7b9386ef0ed35fda5bf7f79cc16576e16128f827dd1c63e811d5d9b46",
+      "source_hash": "b65cb1e64a77e2daf84678b46bdde1e3640bae10f2c3351a7d31b0ce5e9af331",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -2006,7 +2006,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-operai",
       "ruleset_version": "2026.1",
-      "source_hash": "d27b62cdc9c99e4238c4e72f79e77324fd75d78484f6e6cf9c48f343debe148c",
+      "source_hash": "f7961cb48372175c7febe720fc84e557b76c6d8416afbf2596da474dc3de58c2",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-operai.json.gz"
