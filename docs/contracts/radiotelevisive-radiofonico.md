@@ -5,7 +5,7 @@
 | **CNEL code** | `G091` |
 | **Sector** | radiotelevisione — settore radiofonico |
 | **Family** | `spettacolo-media` |
-| **Tax sector** | `industria` |
+| **Tax sector** | `terziario` |
 | **Last renewal** | 2026-01-08 |
 | **Workers (est.)** |  |
 | **Ruleset version** | `2026.2` |
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Values without a verified source, read against the signed texts by a pi job; quotes located by sha256 and page. | confirmed | 8 values equal to the signed texts: additional_months[2026-01-01], levels[1].fixed_allowances[CONTINGENZA], levels[2].fixed_allowances[CONTINGENZA], levels[3].fixed_allowances[CONTINGENZA], levels[4].fixed_allowances[CONTINGENZA], levels[5].fixed_allowances[CONTINGENZA], levels[6].fixed_allowances[CONTINGENZA], seniority_increments |
 | 2026-12-05 | claude-opus-5-5 (ai) | The quote of pay per day and per hour (art. 45 of the CCNL 2023, art. 43 of the text of 8 January 2026) and, for the radiofonico sector, the supplements of arts. 41-44. | corrected | The file had no overtime band, no night, holiday or shift supplement and no rule for holidays on Sunday.<br>Arts. 41-45 of the CCNL 2023 (arts. 41-43 of the text of 8 January 2026) are common to the televisivo and radiofonico sectors: the bands are those of the televisivo file.<br>The file had no absence rule and the hourly divisor 173 was assumed. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-05 | claude-opus-5-5 (ai) | The INPS position of the broadcasters' employees: FPLS enrolment, CIGO or FIS, minor rates. | corrected | The file used the industria rates, with CIGO and no malattia for impiegati; the broadcasters pay FIS and CIGS and every FPLS worker pays malattia: the terziario totals match. |
 
 ## Salary table
 
@@ -109,12 +110,12 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "radiotelevisive-radiofonico/inps_rates_reused_unverified · inps_employer · impact unknown · open"
-    INPS rates reuse existing 2026-industria.json (tax_sector=industria). No bilateral fund substitution for broadcasting sector identified; standard Confindustria INPS rates apply.
+!!! warning "radiotelevisive-radiofonico/fpls_high_pay_contributions · inps_employer · impact unknown · open"
+    INPS: the employees of radio and television companies, administrative and technical staff included, are insured with the FPLS (D.M. 15 March 2005, G.U. 80/2005, voce 17: 'impiegati amministrativi e tecnici dipendenti [...] dalle imprese radiofoniche, televisive o di audiovisivi'). The broadcasters have CSC 1.18.08 (ATECO 60.10/60.20, INPS circ. 80/2014 all. 1, p. 201) but are outside the CIGO of art. 10 D.Lgs. 148/2015, so they pay the FIS and, over 15 employees, the CIGS. The FPLS minor rates of a permanent worker (malattia 2.22 for every category, maternità 0.46, CUAF 0.68, NASpI 1.61, Fondo garanzia 0.20; INPS circ. 124/2017 and 56/2024) with FIS and CIGS give the same totals as the terziario file (malattia 2.44 + maternità 0.24), which is used. Not modelled: the FPLS solidarity of 5% (2.5 employer, 2.5 worker) plus 0.5% worker on the pay above the annual massimale of the workers enrolled after 1995, and the daily massimale bands (892 euro a day and its multiples) of those enrolled before 1996 (INPS circ. 6/2026 pp. 6-10): they concern only pay above those thresholds.
 
     **Applies when:** `inps_employer` applies.
 
-    **Remediation:** Confirm the 2026 INPS rates of the broadcasters (industria, CIGO vs FIS by size) against the INPS circular, and route the roles insured in the ex-ENPALS FPLS to that regime.
+    **Remediation:** Model the FPLS solidarity above the annual massimale and the daily bands of the workers enrolled before 1996, then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

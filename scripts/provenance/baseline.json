@@ -429,10 +429,10 @@
       "pulizia-artigianato-confartigianato/special_collection_allowance"
     ],
     "agreement/radiotelevisive-radiofonico.json": [
-      "radiotelevisive-radiofonico/inps_rates_reused_unverified"
+      "radiotelevisive-radiofonico/fpls_high_pay_contributions"
     ],
     "agreement/radiotelevisive-televisivo.json": [
-      "radiotelevisive-televisivo/inps_rates_reused_unverified"
+      "radiotelevisive-televisivo/fpls_high_pay_contributions"
     ],
     "agreement/sanita-privata-aiop-aris.json": [
       "sanita-privata-aiop-aris/daily_rotating_shift_allowances",

@@ -10,7 +10,7 @@
       "reason": "Private radio and television broadcasters, radio section.",
       "related": []
     },
-    "tax_sector": "industria",
+    "tax_sector": "terziario",
     "signatories": [
       "Confindustria Radio Televisioni",
       "ANICA",
@@ -66,15 +66,15 @@
       },
       {
         "kind": "simplification",
-        "text": "INPS rates reuse existing 2026-industria.json (tax_sector=industria). No bilateral fund substitution for broadcasting sector identified; standard Confindustria INPS rates apply.",
+        "text": "INPS: the employees of radio and television companies, administrative and technical staff included, are insured with the FPLS (D.M. 15 March 2005, G.U. 80/2005, voce 17: 'impiegati amministrativi e tecnici dipendenti [...] dalle imprese radiofoniche, televisive o di audiovisivi'). The broadcasters have CSC 1.18.08 (ATECO 60.10/60.20, INPS circ. 80/2014 all. 1, p. 201) but are outside the CIGO of art. 10 D.Lgs. 148/2015, so they pay the FIS and, over 15 employees, the CIGS. The FPLS minor rates of a permanent worker (malattia 2.22 for every category, maternità 0.46, CUAF 0.68, NASpI 1.61, Fondo garanzia 0.20; INPS circ. 124/2017 and 56/2024) with FIS and CIGS give the same totals as the terziario file (malattia 2.44 + maternità 0.24), which is used. Not modelled: the FPLS solidarity of 5% (2.5 employer, 2.5 worker) plus 0.5% worker on the pay above the annual massimale of the workers enrolled after 1995, and the daily massimale bands (892 euro a day and its multiples) of those enrolled before 1996 (INPS circ. 6/2026 pp. 6-10): they concern only pay above those thresholds.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
-          "variant": "inps_rates_reused_unverified",
+          "variant": "fpls_high_pay_contributions",
           "applies_when": {
             "trigger": "run"
           },
-          "remediation": "Confirm the 2026 INPS rates of the broadcasters (industria, CIGO vs FIS by size) against the INPS circular, and route the roles insured in the ex-ENPALS FPLS to that regime."
+          "remediation": "Model the FPLS solidarity above the annual massimale and the daily bands of the workers enrolled before 1996, then remove this note."
         }
       },
       {
@@ -297,6 +297,36 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.apprentice_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-radiotelevisive-radiofonico-fpls",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS position of the broadcasters' employees: FPLS enrolment, CIGO or FIS, minor rates.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.dataPubblicazioneGazzetta=2005-04-07&atto.codiceRedazionale=05A03172&tipoSerie=serie_generale&tipoVigenza=originario",
+            "sha256": "9015356c162b126fc12d96141eb7ae84d95cc108de7268f077bd963f8d59a36b"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2015/09/23/221/so/53/sg/pdf",
+            "sha256": "91bc55c2a8e75e4b04579d9347b9e7282cf6577768dfa77c85dc46d0a31abd52"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2080%20del%2025-06-2014_Allegato%20n%201.pdf",
+            "sha256": "27f5b6930027bd91009249b2ffbeb6e347bdb98f74207c70c0256b1aaf23251d"
+          }
+        ],
+        "findings": [
+          "The file used the industria rates, with CIGO and no malattia for impiegati; the broadcasters pay FIS and CIGS and every FPLS worker pays malattia: the terziario totals match."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.tax_sector",
+          "coverage.notes.inps_rates_reused_unverified"
         ]
       }
     ]
@@ -1595,7 +1625,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "b0a10ef70448e462251055307003be924eb47919aecca6c830aef923e7bd2115"
+    "source_hash": "c2bd497e259dc26ceab2219b868dde941999d945d9a3159da69d084d94be52ab"
   },
   "work_rules": {
     "notice": {
