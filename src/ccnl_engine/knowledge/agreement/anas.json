@@ -283,6 +283,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-anas-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta of art. 50 against the signed text, read by the maintainer decision of 2026-12-05.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -2131,7 +2152,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "56f73d9d84da291e27b8227c6982cc07dd92b0f3416d61a33059a3361bdfb198",
+    "source_hash": "5cba419bf36a5fc040ff1abd8e6161bdea40c5d59cac9de6dfb09e8a471675ee",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2781,6 +2802,42 @@
           "verified_at": "2026-11-29T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-29-ai-anas-sunday-holidays"
+        }
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.02",
+        "base": "pay",
+        "divisor": "1",
+        "partial_from_hours": "7.5",
+        "partial_rate": "0.006667"
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "anas-ccnl-2025-2027",
+            "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "kind": "associazione",
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          },
+          "page": "68",
+          "section": "Art. 50 c. 1 lett. A-B",
+          "quote": "b. indennità giornaliera pari a 12 ore commisurata al 2 % del minimo tabellare ed indennità integrativa speciale media per ciascuna area; [...] B. Trasferte superiori alle 7 ore e 30 minuti e fino alle 24 ore comprensive del tempo necessario per il viaggio; a. 1/3 della diaria giornaliera di cui al punto A, b);"
+        },
+        "transformation": "Reading R1 (maintainer decision of 2026-12-05): the diaria of a mission over 24 hours is 2% of the monthly minimo plus IIS (the CCNL 1994 art. 42 makes the hourly unit 1/12 of it); a mission of more than 7h30 up to 24 hours takes a third. The IIS of the worker's level stands for the average IIS of the area (a difference of a few cents a day); the third for a fraction over 7h30 of a longer mission is not modelled.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2024-09-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-anas-travel"
         }
       }
     }

@@ -167,7 +167,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/anas",
       "ruleset_version": "2026.2",
-      "source_hash": "56f73d9d84da291e27b8227c6982cc07dd92b0f3416d61a33059a3361bdfb198",
+      "source_hash": "5cba419bf36a5fc040ff1abd8e6161bdea40c5d59cac9de6dfb09e8a471675ee",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/anas.json.gz"
