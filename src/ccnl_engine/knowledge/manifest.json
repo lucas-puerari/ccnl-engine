@@ -660,7 +660,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "4a113c20542e1f2d2fcd2e0f06de5266c68368750f00d6bcd6a94aa5f3ee6bb2",
+      "source_hash": "13e880e4ea04adcd36d998de86938285ae74e9f5dbb50c5c5ea0ff526b975869",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-istruzione-ricerca-aran.json.gz"
@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "761ff5b1b89041d3a6e0e4032e0e93ef0c9450db8144bae7f4e195b699203393",
+      "source_hash": "1c53b071045400ce1b8f117471044106d128ee360eda14f78bad3271f64dfcb1",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
