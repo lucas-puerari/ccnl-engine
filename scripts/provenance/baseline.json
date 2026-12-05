@@ -478,7 +478,8 @@
       "turismo-federalberghi/quadri_absorption_extra_months"
     ],
     "agreement/vetro-meccanizzato-assovetro.json": [
-      "vetro-meccanizzato-assovetro/other_subsectors_tables"
+      "vetro-meccanizzato-assovetro/lampade_display_overtime",
+      "vetro-meccanizzato-assovetro/subsector_a_levels_seniority"
     ],
     "agreement/vigilanza-privata-federdat-sf.json": [
       "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",
