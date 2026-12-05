@@ -1869,7 +1869,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "28927061245091556ea9de37156c271282a21461761650d78410dfb3f82dd290",
+    "source_hash": "c0971bdb0ab75e01733e64a65504325b4d60dc557ff28f0e5ad6c0ecefb1e8fb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2630,6 +2630,78 @@
           }
         }
       }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "0",
+          "hours_until": null,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2005-01-01",
+                "valid_until": null,
+                "value": "79.40"
+              }
+            ]
+          }
+        }
+      ],
+      "tfr_base": "none",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "by_category": {
+        "quadro": {
+          "bands": [
+            {
+              "hours_from": "0",
+              "hours_until": null,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2005-01-01",
+                    "valid_until": null,
+                    "value": "133.66"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "none",
+          "categories": [
+            "quadro"
+          ]
+        }
+      },
+      "outside_municipality_only": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "bancari-abi-travel-source",
+            "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/accordo-di-rinnovo-23-11-2023.pdf",
+            "kind": "associazione",
+            "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/accordo-di-rinnovo-23-11-2023.pdf",
+            "sha256": "0e9f61004ff3d713f586e3805772eff0fe23f017f37d85edd804668eba87bae7"
+          },
+          "page": "30",
+          "section": "Art. 14, sostituzione art. 74, c. 4",
+          "quote": "4. Il trattamento di diaria è corrisposto per intero quando vi sia la\nconsumazione dei due pasti principali ed il pernottamento fuori residenza. In\ncaso diverso, viene corrisposto in proporzione di un terzo, rispettivamente"
+        },
+        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2023-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-bancari-abi-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -3012,6 +3084,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-bancari-abi-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta allowance against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/accordo-di-rinnovo-23-11-2023.pdf",
+            "sha256": "0e9f61004ff3d713f586e3805772eff0fe23f017f37d85edd804668eba87bae7"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]

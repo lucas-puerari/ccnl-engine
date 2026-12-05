@@ -2153,7 +2153,7 @@
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
     "verification_status": "unverified",
-    "source_hash": "efbab9e917faae26b3ca33c6b0fc6a56d9d592b01dae168160712c9fe4eb7e62",
+    "source_hash": "bb2a32f7acfe8cbf332b77e3c066c31455c49b95cfdd1b83fd3ec12d2694f86d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2687,6 +2687,65 @@
         },
         "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only (documents read: https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf, sha256 183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442)"
       }
+    },
+    "travel_allowance": {
+      "quotas": {
+        "meal": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2020-10-09",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2020-10-09",
+              "valid_until": null,
+              "value": "16.42"
+            }
+          ]
+        },
+        "overnight": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2020-10-09",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2020-10-09",
+              "valid_until": null,
+              "value": "32.84"
+            }
+          ]
+        }
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "sanita-privata-aiop-aris-travel-source",
+            "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "133",
+          "section": "Allegato 6, integrazione Art. 68, paragrafo Missioni e trasferte",
+          "quote": "Ai lavoratori dei Centri di Riabilitazione comandati in servizio fuori sede in località distanti oltre 20 chilometri, ad eccezione del servizio che il lavoratore è tenuto a fare per l'assistenza ai minori in colonie marine e montane, spetta il rimborso delle spese di trasporto, nonché il rimborso delle spese per vitto e alloggio nella misura forfettaria appresso indicata: - euro 2,19 per prima colazione; - euro 16,42 per ogni pasto; - euro 32,84 in caso di pernottamento fuori sede."
+        },
+        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2020-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-sanita-privata-aiop-aris-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -2987,6 +3046,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-sanita-privata-aiop-aris-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta allowance against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]

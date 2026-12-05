@@ -303,7 +303,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bancari-abi",
       "ruleset_version": "2026.2",
-      "source_hash": "28927061245091556ea9de37156c271282a21461761650d78410dfb3f82dd290",
+      "source_hash": "c0971bdb0ab75e01733e64a65504325b4d60dc557ff28f0e5ad6c0ecefb1e8fb",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bancari-abi.json.gz"
@@ -320,7 +320,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bcc-credito-cooperativo",
       "ruleset_version": "2026.2",
-      "source_hash": "ba2ae5c51b82bfaa23f84fb3db33b810cecd7b89da20d0a699a0bf1448101419",
+      "source_hash": "37ce14a052022ef93f49fa060b608905f6e9792091ef6e1bb96e3b215a57d656",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bcc-credito-cooperativo.json.gz"
@@ -1139,7 +1139,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/igiene-ambientale-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "08bab68af8f6af1a734e5ccb466e5ee197204ee00d6369b230e64dcfd3175e79",
+      "source_hash": "3b8402bc63c00dd5b2ef070cd694b8c93597b309a612fdf2902fd5f6f04f386d",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/igiene-ambientale-utilitalia.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "a09c5c1a301c5839ab966821f0352d716edb59abb87299959f711d1ca0b4d97e",
+      "source_hash": "6cdd199eac6491e4f29779748c368ff4d86506c16150802a4588958f79a09a8e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -1751,7 +1751,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/poste-italiane-k700",
       "ruleset_version": "2026.2",
-      "source_hash": "2df1077a5d53a57962da193f78c3399e92bc101522f9285af45c781cb4617566",
+      "source_hash": "6516649bfb0ad6911696b19af1e9d58d8bff293ff114bb97253a1cba5ef1ab53",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/poste-italiane-k700.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "efbab9e917faae26b3ca33c6b0fc6a56d9d592b01dae168160712c9fe4eb7e62",
+      "source_hash": "bb2a32f7acfe8cbf332b77e3c066c31455c49b95cfdd1b83fd3ec12d2694f86d",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
