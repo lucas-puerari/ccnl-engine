@@ -17,6 +17,7 @@ from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
 from ccnl_engine.contribution.cigs.models import CigsIndotto
 from ccnl_engine.contribution.exemption.models import ReliefExclusion
 from ccnl_engine.contribution.fis.models import FisReduction
+from ccnl_engine.contribution.fpls.models import FplsRules
 from ccnl_engine.contribution.minimum_base.models import MinimumBaseRule
 from ccnl_engine.contribution.zone.models import ZoneReduction
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -176,8 +177,7 @@ class InpsRates(BaseModel):
     ``employer_fixed_term_rate_by_category`` overrides the employer rate of
     a fixed-term worker of a category (the operai agricoli a tempo
     determinato owe no Fondo di garanzia TFR); ``zone_reduction`` is the cut
-    of the agricultural disadvantaged zones and ``zone_reduction_open``
-    flags rates of an employer that does not say its zone.
+    of the agricultural zones, ``zone_reduction_open`` flags an unsaid zone.
     ``sick_pay_supplements`` are the additional sickness contributions of
     the employers of an INPS sick-pay regime, by regime id;
     ``relief_excluded`` the part of the rate no exemption cuts.
@@ -216,6 +216,7 @@ class InpsRates(BaseModel):
     zone_reduction: ZoneReduction | None = None
     zone_reduction_open: bool = False
     sick_pay_supplements: dict[str, SickPaySupplement] = {}
+    fpls: FplsRules | None = None
 
     @property
     def ceiling_record(self) -> RuleProvenance | None:
