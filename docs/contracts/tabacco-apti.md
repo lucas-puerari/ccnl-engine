@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 44 verified / 20 derived / 9 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 44 verified / 29 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-02 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 6 (apprentices) and Art. 34 (comporto extensions) of the 2 July 2025 renewal, read on the page images of p. 4 and p. 8-9. | corrected | The renewal raises the apprentice sickness treatment of Art. 6 from 50% to 100% of the normal pay; the file kept 50% and said the renewal left it unchanged.<br>The serious-illness and L. 68/99 comporto extensions are unpaid: the sickness_rules limitation is narrowed to the life-saving therapy days. |
 | 2026-11-14 | claude-opus-5-5 (ai) | Art. 6 table of durations and the level 5 sentence, CCNL 2021-2024 p. 23, kept by the 2025 renewal. | corrected | Destination level 5 had no apprenticeship track; added the 24-month track (level 6 for 6 months, then level 5). |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:night_shift], none.shift_work.<br>Left out: travel: kind share applied by hand. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: edr_unsourced. | corrected | The EDR is that of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro), as the tables in use show it (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -115,13 +116,6 @@ Destination levels: `5`
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "tabacco-apti/edr_unsourced · base_salary · impact yes · unsourced"
-    EDR 10.33 a month on every level (the elemento distinto della retribuzione of the Protocollo of 31 July 1992, lire 20,000): kept as the salary tables in use show it, but no signed text of the CCNL, of its renewals or of the parties' tables quantifies it, and art. 23 lists only minimo, contingenza and scatti.
-
-    **Applies when:** `base_salary` applies.
-
-    **Remediation:** Find a signed text or table of the parties that sets the EDR of the tabacco sciolto, record it, then remove this note.
-
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
 
@@ -129,8 +123,8 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
-!!! warning "sickness_cumulation_equity · sickness · impact unknown · unsourced"
-    The CCNL sets the comporto (180 days, arts. 61-62 of the operai agricoli e florovivaisti) without saying whether separate episodes are summed or over which window, and the law gives no default: art. 2110 c. 2 c.c. leaves the period to the law, the usages or equity, and Cass. 23596/2018 has the judge set both limits of the comporto per sommatoria by equity. The engine counts the comporto over one episode and its relapses; a judge may sum separate episodes. The run is affected when an earlier episode outside the relapse chain is recorded.
+!!! note "sickness_cumulation_equity · sickness · impact unknown · resolved"
+    The CCNL sets the comporto (180 days, arts. 61-62 of the operai agricoli e florovivaisti) without saying whether separate episodes are summed or over which window, and the law gives no default: art. 2110 c. 2 c.c. leaves the period to the law, the usages or equity, and Cass. 23596/2018 has the judge set both limits of the comporto per sommatoria by equity. The engine counts the comporto over one episode and its relapses; a judge may sum separate episodes. The run is affected when an earlier episode outside the relapse chain is recorded. The comporto counted over one episode and its relapses is the rule where the CCNL does not sum separate episodes (maintainer decision of 2026-12-05).
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
@@ -295,6 +289,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SICKNESS (Art. 34, renewal 2 July 2025 p. 8-9, CCNL 2021-2024 p. 44-45): modelled the operai rule (100% of the retribuzione normale from day 1 to day 180, comporto 180 days), the permanent impiegati and quadri rule (12 months, full and half stipendio 4+4, 5+5 or 6+6 months by seniority, interruptions summed unless one year apart) and the apprentices' 100% of the normal pay for at most 6 months a year (art. 6 as amended by the renewal). The serious-illness extension of the fixed operai to 12 months and the +90 days for certified disability (L. 68/99) keep the job 'senza corresponsione della retribuzione': they change no amount of the payslip. The certified life-saving therapy days are left out of the comporto ('non sono considerati ed inclusi ... ai fini del computo dei periodi di comporto', CCNL 2021-2024 p. 45): the operai are paid 'fino al termine massimo del 180° giorno di malattia', a count of sick days the clause does not touch, so for them it keeps the job without pay. For the impiegati those days leave the comporto only: the full and half stipendio months count every sick day, therapy included, as the clause speaks of the comporto alone (maintainer's decision of 2026-11-29). The sentence 'per le malattie che superano i sei giorni ... 100% della retribuzione normale netta anche per i giorni di carenza' was left unchanged by the renewal, while the main clause dropped 'netta': the gross basis of the main clause is used.
     
     SENIORITY: cadence 24 months, maximum 5 scatti. Amounts from Article 32 of the 2025 renewal. Operai amounts roughly doubled vs 2021 CCNL (4A/B: 5.68->12.00, 5: 5.42->11.00, 6: 5.16->10.00).
+    
+    EDR 10.33 a month on every level (the elemento distinto della retribuzione of the Protocollo of 31 July 1992, lire 20,000): kept as the salary tables in use show it, but no signed text of the CCNL, of its renewals or of the parties' tables quantifies it, and art. 23 lists only minimo, contingenza and scatti. The EDR is that of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro), as the tables in use show it (maintainer decision of 2026-12-05).
     
 
 ## Raw data

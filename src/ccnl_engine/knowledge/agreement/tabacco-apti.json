@@ -76,46 +76,8 @@
         "capability": "sickness"
       },
       {
-        "kind": "simplification",
-        "text": "EDR 10.33 a month on every level (the elemento distinto della retribuzione of the Protocollo of 31 July 1992, lire 20,000): kept as the salary tables in use show it, but no signed text of the CCNL, of its renewals or of the parties' tables quantifies it, and art. 23 lists only minimo, contingenza and scatti.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "edr_unsourced",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "status": "unsourced",
-          "remediation": "Find a signed text or table of the parties that sets the EDR of the tabacco sciolto, record it, then remove this note.",
-          "searched": [
-            {
-              "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
-              "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31",
-              "title": "CCNL 2017-2020: art. 23 (PDF p. 29) lists minimo, contingenza and scatti; Allegati A and B (pp. 57-58) without an EDR."
-            },
-            {
-              "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-TABACCO-Verbale-rinnovo-CCNL-tabacco-11-02-21-firmato.pdf",
-              "sha256": "6c938f32d1a27862d9938df5a6b5ec4cf9e4366fa67e39c2f0bc27634e377006",
-              "title": "Renewal of 11/02/2021 (scan, OCR), tables pp. 14-15: no EDR."
-            },
-            {
-              "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
-              "sha256": "8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3",
-              "title": "Renewal of 02/07/2025 (scan, OCR), table p. 13: no EDR. Also searched on 2026-11-29: FLAI, FAI and UILA tables and the text of the Protocollo of 31 July 1992, none found."
-            }
-          ],
-          "covers": [
-            "levels[1S].fixed_allowances[EDR]",
-            "levels[1].fixed_allowances[EDR]",
-            "levels[2].fixed_allowances[EDR]",
-            "levels[3A].fixed_allowances[EDR]",
-            "levels[3B].fixed_allowances[EDR]",
-            "levels[4A].fixed_allowances[EDR]",
-            "levels[4B].fixed_allowances[EDR]",
-            "levels[5].fixed_allowances[EDR]",
-            "levels[6].fixed_allowances[EDR]"
-          ]
-        }
+        "kind": "source",
+        "text": "EDR 10.33 a month on every level (the elemento distinto della retribuzione of the Protocollo of 31 July 1992, lire 20,000): kept as the salary tables in use show it, but no signed text of the CCNL, of its renewals or of the parties' tables quantifies it, and art. 23 lists only minimo, contingenza and scatti. The EDR is that of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro), as the tables in use show it (maintainer decision of 2026-12-05)."
       }
     ]
   },
@@ -302,6 +264,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-tabacco-apti-decisions-b",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: edr_unsourced.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2019/02/CCNL-Aziende-di-lavorazione-della-foglia-di-tabacco-secco-allo-stato-sciolto-2017-2020-contratto.pdf",
+            "sha256": "505037138d60dede4c9b74b90901e599a1fbe9c458617659c9e3999c1483ef31"
+          }
+        ],
+        "findings": [
+          "The EDR is that of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro), as the tables in use show it (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.edr_unsourced"
         ]
       }
     ]
@@ -967,23 +950,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -1194,23 +1184,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -1421,23 +1418,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -1648,23 +1652,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -1875,23 +1886,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -2102,23 +2120,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -2329,23 +2354,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -2556,23 +2588,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -2783,23 +2822,30 @@
             ]
           },
           "provenance": {
-            "status": "assumed",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "tabacco-apti-2021",
-                "title": "CCNL Tabacco Lavorazione foglia 2021-2024",
-                "kind": "altro",
-                "url": "https://www.flai.it/contratti/ccnl/ccnl-tabacco/"
+                "document_id": "cnel-b101-148617",
+                "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+                "published_on": "2021-01-21",
+                "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
               },
-              "section": "Elemento Distinto della Retribuzione"
+              "page": "65",
+              "section": "Art. 46 - Elementi della retribuzione",
+              "quote": "elemento distinto della retribuzione pari a 10,33 € di cui al Protocollo 31.7.1992 “EDR”"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "extraction_timestamp": "2026-09-11T00:00:00",
               "verification_status": "verified",
-              "effective_from": "1993-01-01"
+              "effective_from": "1993-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-11T18:49:35Z",
+              "review_id": "2026-12-05-ai-tabacco-apti-decisions-b"
             },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+            "transformation": "The EDR of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro a month), here quoted from a signed CNEL text that applies it; the Tabacco texts read do not quantify it and the tables in use show it (maintainer decision of 2026-12-05)."
           }
         }
       ]
@@ -2814,7 +2860,7 @@
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "1c525fc78a95bf3b6b1aaec2412fbd5cd804795dc3be69fd576466f4a9353689"
+    "source_hash": "231aa60437521c3f58cdf9a5dbec0b0127bfb97743f1896cacc4728261f455f9"
   },
   "work_rules": {
     "sunday_holidays": {

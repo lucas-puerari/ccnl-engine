@@ -812,12 +812,12 @@ class TestCommercioApprentice:
         } <= self._codes(result)
 
 
-def test_the_agricultural_comporto_is_a_residual_left_to_equity() -> None:
+def test_the_agricultural_comporto_left_to_equity_counts_one_episode() -> None:
     """Operai agricoli arts. 61-62: 180 days, no window, none in the law.
 
-    Art. 2110 c. 2 c.c. leaves the period to equity and Cass. 23596/2018
-    to the judge: the same path records the declared residual, not the
-    open window limitation.
+    Art. 2110 c. 2 c.c. leaves the period to equity; the maintainer decision
+    of 2026-12-05 counts it over the episode and its relapses, so the path
+    records neither the equity residual nor the window limitation.
     """
     relapse = sickness_episode("m", date(2026, 3, 2), date(2026, 3, 3), "f")
     result = calculate_period(
@@ -833,5 +833,5 @@ def test_the_agricultural_comporto_is_a_residual_left_to_equity() -> None:
         resolver=bundled_policies(),
     )
     found = {lim.id for lim in result.limitations}
-    assert "sickness_cumulation_equity" in found
+    assert "sickness_cumulation_equity" not in found
     assert "sickness_cumulation_window" not in found

@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | inps_employer, sickness, travel_allowance |
+| **Limits of this contract** | inps_employer |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-05 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2026-10-01 |
 
 ## Review history
@@ -77,6 +77,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime and ordinary night, shift and holiday rates of arts. 29 and 29 bis, read on the page image of the signed 2014 text (CNEL 83, p. 32). | corrected | Overtime 28% in both sectors (was 0.25).<br>Night, shift and holiday bands by sub-sector (legno, lapidei); the festivo with compensatory rest 12% is lapidei only.<br>The 2022 and 2024 renewals do not change these rates (pi job w-src-legno-lapidei). |
 | 2026-12-04 | claude-opus-5-5 (ai) | Sickness pay and comporto of art. 49 by sub-sector and category, read on the page images of the signed 2014 text (CNEL 83) and of the 2022 renewal (CNEL 151126); the 2024 renewal leaves them unchanged. | corrected | The file paid 100% for 180 days from a consulting page; art. 49 sets the carenza only past 7 (legno) or 6 (lapidei) days for the operai, full gross pay for the impiegati, 34% or 45% from day 181 to 270, and a comporto of 12 months over 18 or 24 months. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Trasferta of arts. 48 (legno) and 48 bis (lapidei) of the signed 2014 text (CNEL 83); the 2022 and 2024 renewals leave them unchanged. | corrected | The file had no trasferta; arts. 48 and 48 bis set a share of the daily or hourly pay by sector. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_sickness_after_180, travel_daily_divisor. | corrected | After the 180th day the apprentice takes the sickness pay of the category (maintainer decision of 2026-12-05).<br>The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -190,20 +191,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `inps_employer` applies.
 
     **Remediation:** Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.
-
-!!! warning "legno-lapidei-artigianato-confartigianato/apprentice_sickness_after_180 · sickness · impact unknown · unsourced"
-    APPRENTICE SICKNESS (art. 54 § 13, p. 58): the apprentice takes the sickness pay of the category up to the 180th day of the illness; the text is silent after it, so the engine applies the 34% / 45% of the category. The comporto of the apprentice (9 months, or 9 over 12 months in the legno and over 18 in the lapidei) is not modelled: the rules of the category hold.
-
-    **Applies when:** `sickness` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Find a signed text that states the apprentice sickness pay after the 180th day and record the 9-month comporto, then remove this note.
-
-!!! warning "legno-lapidei-artigianato-confartigianato/travel_daily_divisor · travel_allowance · impact unknown · unsourced"
-    TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the "retribuzione giornaliera", which the CCNL does not define; the engine takes the monthly pay over 26.
-
-    **Applies when:** `travel_allowance` applies; the run takes the engine code path.
-
-    **Remediation:** Find a signed text that defines the retribuzione giornaliera of the trasferta and record its divisor, then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -395,6 +382,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     INPS: reuses 2026-artigianato.json (ARTIGIANATO sector).
     
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
+    
+    APPRENTICE SICKNESS (art. 54 § 13, p. 58): the apprentice takes the sickness pay of the category up to the 180th day of the illness; the text is silent after it, so the engine applies the 34% / 45% of the category. The comporto of the apprentice (9 months, or 9 over 12 months in the legno and over 18 in the lapidei) is not modelled: the rules of the category hold. After the 180th day the apprentice takes the sickness pay of the category (maintainer decision of 2026-12-05).
+    
+    TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the "retribuzione giornaliera", which the CCNL does not define; the engine takes the monthly pay over 26. The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05).
     
 
 ## Raw data
