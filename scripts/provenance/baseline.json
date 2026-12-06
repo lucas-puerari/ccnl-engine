@@ -322,9 +322,6 @@
     "agreement/assicurazioni-ania.json": [
       "assicurazioni-ania/sickness_serious_extensions"
     ],
-    "agreement/autoferrotranvieri-internavigatori.json": [
-      "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
-    ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
       "bancari-abi/apprentice_net_equivalent_allowance",
@@ -442,10 +439,6 @@
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
-    "agreement/materiali-costruzione-lapidei-confapi.json": [
-      "materiali-costruzione-lapidei-confapi/contractual_fund_partial",
-      "materiali-costruzione-lapidei-confapi/parental_top_up_scope"
-    ],
     "agreement/metalmeccanico-confapi.json": [
       "metalmeccanico-confapi/child_sickness_and_oncological_permits",
       "metalmeccanico-confapi/flexibility_and_hours_bank",
@@ -484,10 +477,6 @@
       "poste-italiane-k700/edr_pre_privatization",
       "poste-italiane-k700/fondo_quiescenza_poste_rates",
       "poste-italiane-k700/legacy_individual_seniority"
-    ],
-    "agreement/pubblici-esercizi-fipe-angem.json": [
-      "pubblici-esercizi-fipe-angem/balneari_and_seasonal_hours",
-      "pubblici-esercizi-fipe-angem/balneari_diurni_rules"
     ],
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",

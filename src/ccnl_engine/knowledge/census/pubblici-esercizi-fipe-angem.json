@@ -1,38 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "pubblici-esercizi-fipe-angem",
-  "requirements": [
-    {
-      "id": "balneari_and_seasonal_hours",
-      "institute": "leave",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "LEAVE, STABILIMENTI BALNEARI (Art. 114 cc.2 and 4): 108 hours a year and 38 more hours after two years for the new hires, instead of 104 and 36; the seasonal contracts of Artt. 89-90 keep the whole reduction. The engine accrues the hours of the generalità.",
-      "calculation": "ccnl/pubblici-esercizi-fipe-angem:coverage.notes",
-      "state": "absent",
-      "remediation": "Add employer and contract facts for the balneari and the seasonal contracts.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "pubblici-esercizi-fipe-angem/balneari_and_seasonal_hours"
-        ]
-      }
-    },
-    {
-      "id": "balneari_diurni_rules",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "BALNEARI AND ALBERGHI DIURNI (artt. 245, 250, 266 of the text of 8 February 2018): for an employer of the sub-sector stabilimenti_balneari or alberghi_diurni (EmployerProfile.subsector) the sickness pays the whole pay for the three days of carenza and 28% of the pay from the employer over the INPS indemnity (work_rules.subsector_rules); the non impiegati of the balneari have the hourly divisor 190 of the 44-hour week. The 44-hour week reaches the engine through the divisor alone: the caller states the overtime hours (OvertimeEvent). Not modelled: an INPS indemnity that INPS itself reduces (art. 250 c. 3: the employer does not make up the difference); the 28% is added to the rate the engine computes.",
-      "calculation": "ccnl/pubblici-esercizi-fipe-angem:coverage.notes",
-      "state": "absent",
-      "remediation": "Let the caller state an INPS indemnity reduced by INPS and leave the difference unpaid.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "pubblici-esercizi-fipe-angem/balneari_diurni_rules"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

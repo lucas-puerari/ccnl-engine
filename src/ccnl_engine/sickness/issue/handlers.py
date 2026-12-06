@@ -17,8 +17,8 @@ from ccnl_engine.sickness.cumulation.handlers import (
     year_issues,
 )
 from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.issue import daily_share as share
 from ccnl_engine.sickness.issue.condition import condition_issues
-from ccnl_engine.sickness.issue.daily_share import daily_share_issues
 from ccnl_engine.sickness.issue.rules import fixed_term_fact
 
 if TYPE_CHECKING:
@@ -106,7 +106,10 @@ def episode_issues(
     """
     if pay is None:
         return (_missing(episode, terms),)
-    issues: list[CalculationIssue] = list(daily_share_issues(episode, pay, terms))
+    issues: list[CalculationIssue] = [
+        *share.daily_share_issues(episode, pay, terms),
+        *share.share_recognition_issues(episode, pay, terms),
+    ]
     rules = terms.rules
     kinds = {segment.kind for segment in pay.segments}
     if SickDayKind.BEYOND_COMPORTO in kinds:
