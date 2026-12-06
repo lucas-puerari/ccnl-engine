@@ -3,18 +3,18 @@
   "ccnl_id": "cinema-audiovisivi-industria",
   "requirements": [
     {
-      "id": "fpls_fixed_term_rates",
+      "id": "fpls_fixed_term_minor_ceiling",
       "institute": "inps_employer",
-      "variant": "operaio",
-      "discriminant": "applies_when.trigger = owed",
-      "rule": "FPLS FIXED-TERM OPERAI (INPS circ. 56/2024 pp. 4, 8): a fixed-term operaio outside film distribution owes the IDIS 1% and the 1.10% additional NASpI when its qualification is of group A (technicians and maestranze of the production, circ. 83/2016 all. 1 codes 111-127) or a group B one the D.M. 25 July 2023 names (cabin operators, custodi, cleaning and porterage staff, autisti: codes 155-158, 204); the generic operai of the production, dubbing and development firms (code 205) are not in the decree's list, yet circ. 56/2024 par. 3 excludes from the IDIS only codes 154, 211-219, 235-238 and the sport codes. The run charges these fixed terms the rates of a permanent worker plus the ordinary 1.40% additional NASpI, because the CCNL levels mix those qualifications and the request does not state the FPLS qualification; the limitation also flags the operai of a distribution firm, which the run already charges.",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = path",
+      "rule": "FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). The run charges them on the whole base; a fixed term whose pay exceeds the ceiling of its days (120 x 26 in a full regular month, one day otherwise) traverses this limitation.",
       "calculation": "ccnl/cinema-audiovisivi-industria:coverage.notes",
       "state": "absent",
-      "remediation": "Add the FPLS qualification of a fixed-term operaio and settle whether code 205 owes the regime (D.M. 25 July 2023 list or circ. 56/2024 par. 3 code list).",
+      "remediation": "Recover the sickness and maternity contributions above the daily ceiling times the FPLS days of the run as a credit apart from the whole-rate contribution.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "cinema-audiovisivi-industria/fpls_fixed_term_rates"
+          "cinema-audiovisivi-industria/fpls_fixed_term_minor_ceiling"
         ]
       }
     }

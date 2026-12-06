@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-16 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base; night, festività and rest day bands up to 8 hours a day (art. 60 c. 7 lett. c, e, g).<br>The bands past 8 ordinary hours a day (lett. d, f, h) are a declared limitation: the request has no fact for them.<br>Travel: art. 26 leaves the daily allowance to the agreement of the parties (employer_discretion). No shift supplement: art. 17 sets rest shifts, not a shift allowance; the bundle already says so. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
+| 2026-12-06 | claude-opus-5-5 (ai) | FPLS fixed terms of cinema exhibition: IDIS, additional NASpI and the sickness and maternity ceiling. | corrected | The CCNL stays on the terziario approximation: the fixed-term IDIS 1%, the 1.10% additional NASpI and the 120 euro daily ceiling are named in the open limitation fpls_rates_approximated. |
 
 ## Salary table
 
@@ -126,11 +127,11 @@ percentage: 0.90
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! warning "esercizi-cinematografici-anec/fpls_rates_approximated · inps_employer · impact unknown · open"
-    SIMPLIFICATION: tax_sector=TERZIARIO. Cinema exhibition employees (esercizio cinematografico) were historically under ENPALS (now FPLS — Fondo Pensione Lavoratori dello Spettacolo dell'INPS, Art. 12 comma 6 of this CCNL). The FPLS contribution regime differs from ordinary terziario. terziario rates are used as an approximation pending a dedicated cinema-FPLS tax file. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions.
+    SIMPLIFICATION: tax_sector=TERZIARIO. Cinema exhibition employees (esercizio cinematografico) were historically under ENPALS (now FPLS — Fondo Pensione Lavoratori dello Spettacolo dell'INPS, Art. 12 comma 6 of this CCNL). The FPLS contribution regime differs from ordinary terziario. terziario rates are used as an approximation pending a dedicated cinema-FPLS tax file. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions. Also approximated for the fixed terms: the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8: every FPLS qualification of cinema exhibition staff, codes 155, 157, 202 and 205, owes it by maintainer decision of 2026-12-06), and the 120 euro daily ceiling of their sickness and maternity contributions (INPS circ. 6/2026 p. 11); the run charges a fixed term the terziario rates plus the ordinary 1.40%.
 
     **Applies when:** `inps_employer` applies.
 
-    **Remediation:** Add a dedicated FPLS contribution ruleset for cinema exhibition employees.
+    **Remediation:** Move the CCNL to the spettacolo sector, with parameters.fpls_discontinuity admitting all fixed terms.
 
 !!! warning "esercizi-cinematografici-anec/other_holiday_during_absence · sickness · impact yes · open"
     Art. 61: national weekday holidays and the stated weekday patron saint day during sickness, injury and compulsory maternity have a full daily-pay target. Easter Sunday and other Sunday holidays are not calculated by the weekday-only absence holiday mechanisms; optional leave and other absence treatments are not modelled.

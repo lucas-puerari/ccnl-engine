@@ -30,6 +30,7 @@ __all__ = [
     "FplsDailyBand",
     "FplsDiscontinuity",
     "FplsDiscontinuousWorkers",
+    "FplsMinorCeiling",
     "FplsRules",
 ]
 
@@ -69,11 +70,13 @@ class FplsDiscontinuity(BaseModel):
 class FplsDiscontinuousWorkers(BaseModel):
     """The workers of a CCNL whose fixed term owes the IDIS regime.
 
-    A fixed-term worker is admitted when its category is in
-    :attr:`categories` whatever the subsector, or its employer is of a
-    subsector in :attr:`subsectors` whatever the category.
+    A fixed-term worker is admitted when the CCNL admits all its fixed
+    terms, its category is in :attr:`categories` whatever the subsector, or
+    its employer is of a subsector in :attr:`subsectors` whatever the
+    category.
 
     Attributes:
+        all_fixed_terms: Every fixed term of the CCNL is admitted.
         categories: Categories whose every FPLS qualification is admitted.
         subsectors: Employer subsectors (``EmployerProfile.subsector``)
             whose every employee is admitted.
@@ -82,6 +85,7 @@ class FplsDiscontinuousWorkers(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
+    all_fixed_terms: bool = False
     categories: frozenset[WorkerCategory] = frozenset()
     subsectors: frozenset[str] = frozenset()
     provenance: RuleProvenance | None = None
@@ -94,10 +98,11 @@ class FplsDiscontinuousWorkers(BaseModel):
             The validated instance.
 
         Raises:
-            ValueError: When neither categories nor subsectors are given.
+            ValueError: When it admits neither all fixed terms nor any
+                category or subsector.
         """
-        if not self.categories and not self.subsectors:
-            msg = "fpls_discontinuity needs categories or subsectors"
+        if not (self.all_fixed_terms or self.categories or self.subsectors):
+            msg = "fpls_discontinuity needs all_fixed_terms, categories or subsectors"
             raise ValueError(msg)
         return self
 
@@ -105,9 +110,33 @@ class FplsDiscontinuousWorkers(BaseModel):
         """Return whether a worker of ``category`` and ``subsector`` is admitted.
 
         Returns:
-            ``True`` when either fact is in its admitted set.
+            ``True`` when all fixed terms are, or either fact is in its
+            admitted set.
         """
-        return category in self.categories or subsector in self.subsectors
+        return (
+            self.all_fixed_terms
+            or category in self.categories
+            or subsector in self.subsectors
+        )
+
+
+class FplsMinorCeiling(BaseModel):
+    """The daily base of the sickness and maternity contributions of a fixed term.
+
+    L. 106/2022 art. 10 c. 1 (INPS circ. 6/2026 par. 10.4): the sickness
+    and maternity contributions of a fixed-term FPLS worker fall on the
+    daily pay up to this amount; the employer recovers the excess paid
+    (UniEmens codes R808 and R809).
+
+    Attributes:
+        daily: Daily base ceiling.
+        provenance: Where it is read from.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    daily: Decimal = Field(gt=Decimal(0))
+    provenance: RuleProvenance | None = None
 
 
 class FplsRules(BaseModel):
@@ -122,6 +151,8 @@ class FplsRules(BaseModel):
         days_per_month: Days the monthly pay is spread over to give the daily
             pay (maintainer decision of 2026-12-05: 26).
         discontinuity: The IDIS regime of the admitted fixed terms.
+        fixed_term_minor_ceiling: The daily ceiling of the sickness and
+            maternity contributions of a fixed term.
         provenance: Where the rules are read from.
     """
 
@@ -132,4 +163,5 @@ class FplsRules(BaseModel):
     daily_bands: tuple[FplsDailyBand, ...] = Field(min_length=1)
     days_per_month: int = Field(default=26, ge=1)
     discontinuity: FplsDiscontinuity | None = None
+    fixed_term_minor_ceiling: FplsMinorCeiling | None = None
     provenance: RuleProvenance | None = None

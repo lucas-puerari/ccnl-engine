@@ -78,25 +78,22 @@
       },
       {
         "kind": "source",
-        "text": "FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-7): from 1 January 2024 the employer of a fixed-term worker of group A (D.Lgs. 182/1997 art. 2 c. 1 lett. a) or of the group B qualifications of D.M. 25 July 2023 (GU 234/2023 p. 18) owes the discontinuity contribution IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (0.5 points more at each renewal, the c. 29 exclusions unchanged), both on the whole INPS base without the massimale. Every FPLS qualification an impiegato or quadro of these firms can hold (INPS circ. 83/2016 all. 1: 201, 203; 231 in distribution) is in the decree's list, and so is every employee of a film distribution firm ('lavoratori dipendenti dalle imprese esercenti il noleggio e la distribuzione dei film'): their fixed terms owe the regime (parameters.fpls_discontinuity, EmployerProfile.subsector distribuzione). Permanent workers keep their rates (circ. 56/2024 p. 7)."
+        "text": "FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): from 1 January 2024 the employer of a fixed-term FPLS worker owes the discontinuity contribution IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (0.5 points more at each renewal, the c. 29 exclusions unchanged), both on the whole INPS base without the massimale. Circ. 56/2024 p. 8 excludes only the qualification codes of racecourses, gaming, betting and sport; the FPLS qualifications of the film production, distribution, dubbing, development and sound-stage employees (group A 011-142, 155-158, 201, 203-205, 231, 232, INPS circ. 83/2016 all. 1) are none of them. By maintainer decision of 2026-12-06 every fixed term of this CCNL owes the regime, the generic operai of code 205 included, which the D.M. 25 July 2023 list does not name (parameters.fpls_discontinuity). Permanent workers keep their rates (circ. 56/2024 p. 7)."
       },
       {
         "kind": "simplification",
-        "text": "FPLS FIXED-TERM OPERAI (INPS circ. 56/2024 pp. 4, 8): a fixed-term operaio outside film distribution owes the IDIS 1% and the 1.10% additional NASpI when its qualification is of group A (technicians and maestranze of the production, circ. 83/2016 all. 1 codes 111-127) or a group B one the D.M. 25 July 2023 names (cabin operators, custodi, cleaning and porterage staff, autisti: codes 155-158, 204); the generic operai of the production, dubbing and development firms (code 205) are not in the decree's list, yet circ. 56/2024 par. 3 excludes from the IDIS only codes 154, 211-219, 235-238 and the sport codes. The run charges these fixed terms the rates of a permanent worker plus the ordinary 1.40% additional NASpI, because the CCNL levels mix those qualifications and the request does not state the FPLS qualification; the limitation also flags the operai of a distribution firm, which the run already charges.",
+        "text": "FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). The run charges them on the whole base; a fixed term whose pay exceeds the ceiling of its days (120 x 26 in a full regular month, one day otherwise) traverses this limitation.",
         "capability": "inps_employer",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "fpls_fixed_term_rates",
+          "variant": "fpls_fixed_term_minor_ceiling",
           "applies_when": {
-            "trigger": "owed",
+            "trigger": "path",
             "contract_types": [
               "fixed_term"
-            ],
-            "worker_categories": [
-              "operaio"
             ]
           },
-          "remediation": "Add the FPLS qualification of a fixed-term operaio and settle whether code 205 owes the regime (D.M. 25 July 2023 list or circ. 56/2024 par. 3 code list)."
+          "remediation": "Recover the sickness and maternity contributions above the daily ceiling times the FPLS days of the run as a credit apart from the whole-rate contribution."
         }
       },
       {
@@ -302,7 +299,7 @@
         "date": "2026-12-06",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
-        "scope": "FPLS discontinuity regime of the fixed-term workers: IDIS 1% and the 1.10% additional NASpI, and which workers of the CCNL it admits.",
+        "scope": "FPLS fixed terms: IDIS 1%, 1.10% additional NASpI, the workers admitted, and the sickness and maternity ceiling of 120 euro a day.",
         "outcome": "corrected",
         "sources": [
           {
@@ -318,18 +315,19 @@
             "sha256": "00027cbd1aeead783c5b81bfbdec4e7ca9da4552d9dc46f9a9684f897769cfcf"
           },
           {
-            "url": "https://www.uilfpc.it/wp-content/uploads/2025/07/CCNL-Cineaudiovisivo-23-lugllio-2025-con-firme.pdf",
-            "sha256": "04cc8516569fb71baf9aa5165fc4d0c83ff1018fe00ee98feaf546de93c7d02e"
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf",
+            "sha256": "8aa128760d2c08d5d2276936e9681310c7c63d71222f37b7e095145c5f8df763"
           }
         ],
         "findings": [
-          "Fixed-term impiegati and quadri, and every fixed-term employee of a distribution firm, owe the IDIS 1% and the 1.10% additional NASpI: modelled (parameters.fpls_discontinuity, spettacolo inps.fpls.discontinuity).",
-          "Fixed-term operai outside distribution stay a narrowed limitation: the levels mix group A, admitted group B and code 205 qualifications, and code 205 is admitted by the circ. 56/2024 code list but not by the D.M. 25 July 2023 list."
+          "Every fixed term owes the IDIS 1% and the 1.10% additional NASpI by maintainer decision of 2026-12-06 (circ. 56/2024 p. 8 code list): modelled, limitation fpls_fixed_term_rates closed.",
+          "The 120 euro daily ceiling of the fixed-term sickness and maternity contributions (circ. 6/2026 p. 11) is a recovery apart from the whole-rate contribution: a path limitation flags the fixed terms above it."
         ],
         "independence": "separate_model",
         "checked": [
           "parameters.fpls_discontinuity",
-          "coverage.notes.fpls_fixed_term_rates"
+          "coverage.notes.fpls_fixed_term_rates",
+          "coverage.notes.fpls_fixed_term_minor_ceiling"
         ]
       }
     ]
@@ -616,30 +614,24 @@
       }
     ],
     "fpls_discontinuity": {
-      "categories": [
-        "impiegato",
-        "quadro"
-      ],
-      "subsectors": [
-        "distribuzione"
-      ],
+      "all_fixed_terms": true,
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gu-234-2023-dm-25-07-2023-lavoratori-discontinui-spettacolo",
-            "title": "D.M. 25 luglio 2023, Individuazione dei lavoratori discontinui del settore dello spettacolo (GU Serie generale n. 234 del 6 ottobre 2023)",
-            "kind": "gazzetta",
-            "url": "https://www.gazzettaufficiale.it/eli/gu/2023/10/06/234/sg/pdf",
-            "published_on": "2023-10-06",
-            "sha256": "f672e2c8ad34613db53921ac061735847b351a7c5a7a5e4fe376519ceee31dfe"
+            "document_id": "inps-circolare-56-2024",
+            "title": "INPS Circolare n. 56 dell'8 aprile 2024",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/04/Circolare_14543/Allegati/14889_Circolare-numero-56-del-08-04-2024.pdf",
+            "published_on": "2024-04-08",
+            "sha256": "05736c2520ed94195c8b3b9061112e0ffa7a8e1f1c43db2d58939a9e13622f2d"
           },
-          "page": "20",
-          "section": "Art. 1",
-          "quote": "sono individuati quali lavoratori discontinui del settore dello spettacolo, nell’ambito delle categorie di soggetti rientranti nel gruppo di cui alla lettera b), dell’art. 2, comma 1, del decreto legislativo 30 aprile 1997, n. 182, come definite dal decreto interministeriale 15 marzo 2005, quelli appartenenti alle seguenti categorie: [...] - impiegati amministrativi e tecnici dipendenti dagli enti ed imprese esercenti pubblici spettacoli, dalle imprese radiofoniche, televisive o di audiovisivi, dalle imprese della produzione cinematografica, del doppiaggio e dello sviluppo e stampa; [...] - lavoratori dipendenti dalle imprese esercenti il noleggio e la distribuzione dei film."
+          "page": "8",
+          "section": "par. 3, Istruzioni operative, lett. A",
+          "quote": "lavoratori con contratto di lavoro subordinato a tempo determinato ad eccezione dei casi in cui vengono valorizzati i seguenti codici qualifica: “154”, “211”, “212”, “215”, “216”, “217”, “218”, “219”, “235”, “236”, “237”, “238”, “791”, “772”, “773”, “774”, “795”, “762”, “797”"
         },
-        "transformation": "The CCNL covers impiegati, quadri and operai of film production, distribution, dubbing, development and printing and sound stages (Premesse and point 1). The levels mix operai and impiegati (art. 10: 'la distinzione tra operai e impiegati quindi viene mantenuta agli effetti di tutte quelle norme (legislative, contrattuali, fiscali, previdenziali, ecc.)'), so the admission follows the category and the subsector, not the level. A fixed-term impiegato or quadro is either group A or group B code 201/203 (INPS circ. 83/2016 all. 1), both admitted; every employee of a distribution firm is group A or code 231/232, admitted. A fixed-term operaio outside distribution stays out: group A or the admitted codes 155-158/204 owe the regime, code 205 is not in the decree's list.",
-        "note": "Printed page 18 of the GU (PDF page 20). INPS circ. 83/2016 all. 1 (https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2083%20del%2020-05-2016_Allegato%20n%201.pdf, sha256 00027cbd1aeead783c5b81bfbdec4e7ca9da4552d9dc46f9a9684f897769cfcf, pp. 3-6) lists the FPLS qualification codes; INPS circ. 56/2024 p. 8 excludes from the IDIS only codes 154, 211, 212, 215-219, 235-238, 762/776, 772-774, 791, 795, 797 (racecourses, gaming, betting and sport), none of which a worker of this CCNL holds.",
+        "transformation": "Maintainer decision of 2026-12-06 (reading of the circular's code list): every fixed term of the film production, distribution, dubbing, development and sound-stage employees owes the IDIS 1% and the 1.10% additional NASpI. The excluded codes are those of racecourses, gaming and betting halls, sport facilities and clubs and the sportsmen (INPS circ. 83/2016 all. 1, pp. 5-6); the FPLS qualifications of these employees (group A 011-142, 155-158, 201, 203-205, 231, 232) are none of them.",
+        "note": "Codes from INPS circ. 83/2016 all. 1 (https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2083%20del%2020-05-2016_Allegato%20n%201.pdf, sha256 00027cbd1aeead783c5b81bfbdec4e7ca9da4552d9dc46f9a9684f897769cfcf, pp. 3-6). The D.M. 25 July 2023 (GU 234/2023, PDF p. 20) does not name the generic operai of code 205; the maintainer follows the circular's operational list, which does not exclude them.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2621,7 +2613,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "8f47241b64b7aee8e9c33fb761940b3828ff3b6752af397fae900ec97e6142a4",
+    "source_hash": "314214679d1c5499c39674d6d5d75f1c88282d6ea77964000d3346552a807458",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },

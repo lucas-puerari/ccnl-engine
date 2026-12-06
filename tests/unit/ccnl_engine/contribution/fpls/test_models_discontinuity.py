@@ -34,7 +34,9 @@ def test_a_category_or_a_subsector_admits(
 
 def test_a_mapping_admitting_nobody_is_rejected() -> None:
     """No category and no subsector would never admit anyone."""
-    with pytest.raises(ValidationError, match="needs categories or subsectors"):
+    with pytest.raises(
+        ValidationError, match="needs all_fixed_terms, categories or subsectors"
+    ):
         FplsDiscontinuousWorkers()
 
 
@@ -43,8 +45,16 @@ def test_a_mapping_admitting_nobody_is_rejected() -> None:
     [
         FplsDiscontinuousWorkers(categories=frozenset({WorkerCategory.IMPIEGATO})),
         FplsDiscontinuousWorkers(subsectors=frozenset({"distribuzione"})),
+        FplsDiscontinuousWorkers(all_fixed_terms=True),
     ],
 )
 def test_one_set_is_enough(workers: FplsDiscontinuousWorkers) -> None:
-    """A mapping by category alone, or by subsector alone, is valid."""
+    """A mapping by category, by subsector or of all fixed terms is valid."""
     assert workers.provenance is None
+
+
+@pytest.mark.parametrize("category", [None, *WorkerCategory])
+def test_all_fixed_terms_admits_everyone(category: WorkerCategory | None) -> None:
+    """Whatever the category and the subsector."""
+    workers = FplsDiscontinuousWorkers(all_fixed_terms=True)
+    assert workers.admits(category, None) is True

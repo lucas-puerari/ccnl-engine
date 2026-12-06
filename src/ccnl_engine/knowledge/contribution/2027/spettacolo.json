@@ -303,6 +303,33 @@
           }
         }
       },
+      "fixed_term_minor_ceiling": {
+        "daily": "120.00",
+        "provenance": {
+          "status": "assumed",
+          "location": {
+            "source_document": {
+              "document_id": "inps-circolare-6-2026",
+              "title": "INPS Circolare n. 6 del 30 gennaio 2026",
+              "kind": "inps_circolare",
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf",
+              "sha256": "8aa128760d2c08d5d2276936e9681310c7c63d71222f37b7e095145c5f8df763"
+            },
+            "page": "11",
+            "section": "par. 10.4, Massimale giornaliero per i contributi di malattia e maternità dei lavoratori dello spettacolo con contratto a tempo determinato",
+            "quote": "Con l’articolo 10, comma 1, della legge 15 luglio 2022, n. 106, è stato disposto, a decorrere dal 1° luglio 2022, l’innalzamento del massimale contributivo giornaliero, previsto dall’articolo 6, comma 15, del decreto-legge 30 dicembre 1987, n. 536, convertito, con modificazioni, dalla legge 29 febbraio 1988, n. 48, da prendere a riferimento ai fini del calcolo della contribuzione di finanziamento dell’indennità economica di malattia e di maternità per i lavoratori dello spettacolo con contratto a tempo determinato[21]. Il predetto massimale giornaliero, per l’anno 2026, è pari a 120,00 euro."
+          },
+          "transformation": "Fixed-term FPLS workers: the sickness and maternity contributions fall on the daily pay up to 120 euro.",
+          "note": "Assumed, not derived: its ruleset declares source_type 'estimated'; the 2026 amount is kept. The employer pays the contributions on the whole pay and recovers the excess in the UniEmens flow (<MalACredAltre> code R808, <MatACredAltre> code R809; same page). Sickness 2.22% and maternity 0.46% of the FPLS (circ. 56/2024 p. 6). The engine charges them on the whole base: a fixed term above the ceiling traverses the limitation path fpls_fixed_term_minor_ceiling.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2027-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
       "provenance": {
         "status": "assumed",
         "location": {
@@ -381,7 +408,7 @@
     "published_at": "2026-10-14",
     "source": "unavailable",
     "verification_status": "unverified",
-    "source_hash": "fe7a41eb966ac0c65b86c0a75017363735b9d61f5a518c4cce271665e47247e2",
+    "source_hash": "266000b1afda8f0759bdadb955a63d70916fbaffe602c38c2f185a233c29fa0f",
     "source_type": "estimated",
     "provisional": true
   }

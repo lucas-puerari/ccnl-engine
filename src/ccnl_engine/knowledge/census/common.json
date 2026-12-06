@@ -678,6 +678,21 @@
       }
     },
     {
+      "id": "rule_contribution_2027_spettacolo_inps_fpls_fixed_term__08933d94",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/spettacolo.json#inps.fpls.fixed_term_minor_ceiling",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/spettacolo.json#inps.fpls.fixed_term_minor_ceiling"
+        ]
+      }
+    },
+    {
       "id": "rule_contribution_2027_spettacolo_inps_minimum_base",
       "institute": "inps_employee",
       "variant": "all",

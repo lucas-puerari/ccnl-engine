@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.assurance.ruleset.services import provisional_paths
 from ccnl_engine.capability.results import CapabilityScope
 from ccnl_engine.compensation.sunday_holiday.issues import patron_permit_paths
+from ccnl_engine.contribution.fpls.services import minor_ceiling_paths
 from ccnl_engine.fund.contractual.rules import contractual_paths
 from ccnl_engine.fund.health.rules import partial_year_paths
 from ccnl_engine.limitation.scope.models import LimitationFacts
@@ -75,7 +76,8 @@ def run_limitations(
         report: Capability report of the run.
         events: Totals of the events of the run: the engine limitations
             whose path they took, besides those of the pay chain, and the
-            INPS base they add (:func:`paid_month_paths`).
+            INPS base they add (:func:`paid_month_paths`,
+            :func:`minor_ceiling_paths`).
 
     Returns:
         The applicable limitations, each once.
@@ -86,6 +88,7 @@ def run_limitations(
         | provisional_paths(ctx)
         | partial_year_paths(ctx)
         | patron_permit_paths(ctx)
+        | minor_ceiling_paths(ctx, events.inps_base)
     )
     facts = limitation_facts(ctx, report, traversed)
     candidates = (*ctx.repo.load_engine_limitations(), *ctx.contract.ccnl.limitations)

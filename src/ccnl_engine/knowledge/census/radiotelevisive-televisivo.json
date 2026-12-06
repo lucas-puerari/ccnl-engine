@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "ccnl_id": "radiotelevisive-televisivo",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "fpls_fixed_term_minor_ceiling",
+      "institute": "inps_employer",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = path",
+      "rule": "FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). The run charges them on the whole base; a fixed term whose pay exceeds the ceiling of its days (120 x 26 in a full regular month, one day otherwise) traverses this limitation.",
+      "calculation": "ccnl/radiotelevisive-televisivo:coverage.notes",
+      "state": "absent",
+      "remediation": "Recover the sickness and maternity contributions above the daily ceiling times the FPLS days of the run as a credit apart from the whole-rate contribution.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "radiotelevisive-televisivo/fpls_fixed_term_minor_ceiling"
+        ]
+      }
+    }
+  ]
 }
