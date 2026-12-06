@@ -213,7 +213,7 @@
       },
       {
         "kind": "source",
-        "text": "CASSA EDILE CONTRIBUTIONS: the provincial contributions the tables state with their rate and base are contractual funds of the operai owed by the employer: the Cassa Edile contribution (2.25%, 1.875% or 1.87% employer and 0.375% or 0.38% worker, withheld), APE, formazione e sicurezza, prepensionamenti, qualificazione del settore, mutualizzazione Prevedi and the other provincial funds of the table, each on the minimo of the run (hours worked and paid festività) and the allowances its base names (CONTINGENZA, EDR where stated, its, mensa where stated). Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Roma; Torino; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
+        "text": "CASSA EDILE CONTRIBUTIONS: the provincial contributions the tables state with their rate and base are contractual funds of the operai owed by the employer: the Cassa Edile contribution (2.25%, 1.875%, 1.88% or 1.87% employer and 0.375%, 0.37% or 0.38% worker, withheld), APE, formazione e sicurezza, prepensionamenti, qualificazione del settore, mutualizzazione Prevedi and the other provincial funds of the table, each on the minimo of the run (hours worked and paid festività) and the allowances its base names (CONTINGENZA, EDR where stated, its, mensa where stated). Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Roma; Torino; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
       {
         "kind": "simplification",
@@ -1969,7 +1969,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "21eb3700dbb90fbff1d5d63afed09de969c48f5bfdc090ab87d8ba50bf56a541",
+    "source_hash": "44ab98a7cff4e5a41a49b3bf6fc2cbd80824f30c31477aae3e01d94e3fa8e018",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
