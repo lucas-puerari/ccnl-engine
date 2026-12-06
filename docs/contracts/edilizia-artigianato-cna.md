@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, bilateral_funds, inps_employer, sickness |
+| **Limits of this contract** | base_salary, bilateral_funds, sickness |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-20 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:night]: more night bands the engine cannot tell apart; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night]: more night bands the engine cannot tell apart; bands[6:night_holiday]: the bundle already has a night_holiday band; bands[7:sunday]: the bundle already has a sunday band; bands[8:rest_day]: the bundle already has a rest_day band; bands[9:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[10:holiday]: the bundle already has a holiday band; bands[11:night]: the bundle already has a night band; bands[12:night_shift]: the bundle already has a night_shift band; bands[13:night_holiday]: the bundle already has a night_holiday band; travel: kind share applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 10 bands had no hours_paid_apart. |
+| 2026-12-06 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees item by item against the statutes, the INPS tables of 2007 and the INPS circulars 140/2012, 70/2023 and 3/2006. | confirmed | INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, INPS circ. 76/2022) is added through meta.cigo_activities. Resting only on the derivation: the IVS split, the gross CUAF 0.43, the maternità 0.46 and the malattia 2.22. |
 
 ## Salary table
 
@@ -144,13 +145,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `bilateral_funds` applies; category in operaio.
 
     **Remediation:** Pass the Cassa Edile contributions as a bilateral fund event, or model the Cassa Edile system.
-
-!!! warning "edilizia-artigianato-cna/inps_sector_rates_unsourced · inps_employer · impact unknown · unsourced"
-    INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.
 
 !!! warning "edilizia-artigianato-cna/loyalty_service_count · base_salary · impact yes · unsourced"
     Art. 65 does not specify the anniversary of a hire on 29 February in a common year; the engine uses 28 February.
@@ -367,6 +361,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     COMPORTO OF SEVERAL ILLNESSES, OPERAI (Operai, malattia (CNEL 224212, scanned), PDF p. 44, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212, sha256 2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati keep the base rule: their 9, 12 and 15 months within 30 months by seniority and their pay steps are not modelled (engine limitation sickness_cumulation_window).
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+    
+    INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, INPS circ. 76/2022) is added through meta.cigo_activities. Resting only on the derivation: the IVS split, the gross CUAF 0.43, the maternità 0.46 and the malattia 2.22.
     
 
 ## Raw data

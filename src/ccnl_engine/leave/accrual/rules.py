@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.permit.models import PermitRules, RampStep
+    from ccnl_engine.leave.permit.models import NewHireRamp, PermitRules, RampStep
     from ccnl_engine.leave.types import MonthCredit
 
 __all__ = ["AccrualFacts", "MonthService", "accrue_month", "month_service"]
@@ -87,6 +87,8 @@ class AccrualFacts:
         entry_pay: Whether the worker was hired on the entry pay of the CCNL
             (``Permanent.entry_pay``; Studi art. 56, the contratto di
             reimpiego).
+        seasonal_term: Whether the contract is a seasonal or peak fixed term
+            (Pubblici esercizi artt. 89-90), ``None`` when not known.
     """
 
     year: int
@@ -102,6 +104,7 @@ class AccrualFacts:
     weekly_shifts: int | None = None
     roles: frozenset[str] | None = None
     entry_pay: bool = False
+    seasonal_term: bool | None = False
 
     @property
     def last_day(self) -> date:
@@ -222,15 +225,47 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
     if facts.entry_pay and permit.entry_ramp:
         hours *= _step_share(permit.entry_ramp, months)
         exact = exact and months is not None
-    elif ramp is not None and ramp.covers(facts.headcount, facts.subsector):
+    elif ramp is not None and _ramp_applies(ramp, facts):
         if facts.hired_on is None or months is None:
             hours *= ramp.steps[0].share
             exact = False
         else:
-            hours *= ramp.share(facts.hired_on, months)
+            share = ramp.share(facts.hired_on, _ramp_months(ramp, facts, months))
+            hours *= share
+            unknown = ramp.seasonal_terms_excluded and facts.seasonal_term is None
+            exact = exact and not (unknown and share < _ONE)
     if facts.part_time_ratio is not None:
         hours *= facts.part_time_ratio
     return (hours if credited else _ZERO), exact
+
+
+def _ramp_applies(ramp: NewHireRamp, facts: AccrualFacts) -> bool:
+    """Return whether the new-hire ramp reaches the worker of ``facts``.
+
+    Pubblici esercizi art. 114 c. 5: the ramp "si applica anche ai contratti
+    a tempo determinato ad esclusione dei contratti [...] di cui
+    all'articolo 89 e [...] all'articolo 90".
+
+    Returns:
+        ``True`` for a ramp that covers the employer and does not spare a
+        seasonal or peak fixed term the worker is known to have.
+    """
+    if not ramp.covers(facts.headcount, facts.subsector):
+        return False
+    return not (ramp.seasonal_terms_excluded and facts.seasonal_term)
+
+
+def _ramp_months(ramp: NewHireRamp, facts: AccrualFacts, months: int) -> int:
+    """Return the months of service the new-hire ramp reads (art. 114 c. 6).
+
+    Returns:
+        The months since the hire, or the recognised seniority
+        (``SeniorityFact``) when the ramp counts it and it is longer.
+    """
+    seniority = facts.seniority_months
+    if not ramp.sector_seniority or seniority is None:
+        return months
+    return max(months, seniority)
 
 
 def _step_share(steps: tuple[RampStep, ...], months: int | None) -> Decimal:

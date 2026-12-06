@@ -184,6 +184,9 @@ class ContractualFundContribution(BaseModel):
         part_time_proportional: Whether a part-time worker owes the amount
             in proportion to the weekly hours; ``None`` when the clause
             gives no rule (the full amount, with an open limitation).
+        whole_in_partial_month: Whether a partly employed month owes the
+            full amount, a rule rather than an open limitation (Materiali da
+            costruzione art. 39, by maintainer decision).
         permanent_only: Whether a worker not enrolled voluntarily owes it
             only on a permanent contract or an apprenticeship (Previambiente
             art. 65 c. 11).
@@ -212,6 +215,7 @@ class ContractualFundContribution(BaseModel):
     minimum_days_in_month: int | None = Field(default=None, ge=1, le=31)
     extra_months: bool = False
     part_time_proportional: bool | None = None
+    whole_in_partial_month: bool = False
     minimum_fixed_term_months: int | None = Field(default=None, ge=1)
     hourly_by_level: dict[str, TimeSeries] | None = None
     hourly_categories: tuple[WorkerCategory, ...] | None = None

@@ -320,17 +320,14 @@
   },
   "open_limitations": {
     "agreement/assicurazioni-ania.json": [
-      "assicurazioni-ania/inps_sector_rates_unsourced",
       "assicurazioni-ania/sickness_serious_extensions"
     ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
       "bancari-abi/apprentice_net_equivalent_allowance",
-      "bancari-abi/inps_sector_rates_unsourced",
       "bancari-abi/scatti_freeze_2013_2014"
     ],
     "agreement/bcc-credito-cooperativo.json": [
-      "bcc-credito-cooperativo/inps_sector_rates_unsourced",
       "bcc-credito-cooperativo/movement_loyalty_award",
       "bcc-credito-cooperativo/pre_1998_cohort_scatti"
     ],
@@ -362,10 +359,6 @@
       "comunicazione-artigianato-confartigianato/level_category_not_declared",
       "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables",
       "comunicazione-artigianato-confartigianato/travel_monthly_day_cap"
-    ],
-    "agreement/cooperative-consorzi-agricoli.json": [
-      "cooperative-consorzi-agricoli/apprenticeship_passthrough",
-      "cooperative-consorzi-agricoli/otd_terzo_elemento_missing"
     ],
     "agreement/cooperative-sociali.json": [
       "cooperative-sociali/coop_sociali_unmodelled_elements",
@@ -446,10 +439,6 @@
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
-    "agreement/materiali-costruzione-lapidei-confapi.json": [
-      "materiali-costruzione-lapidei-confapi/contractual_fund_partial",
-      "materiali-costruzione-lapidei-confapi/parental_top_up_scope"
-    ],
     "agreement/metalmeccanico-confapi.json": [
       "metalmeccanico-confapi/child_sickness_and_oncological_permits",
       "metalmeccanico-confapi/flexibility_and_hours_bank",
@@ -488,10 +477,6 @@
       "poste-italiane-k700/edr_pre_privatization",
       "poste-italiane-k700/fondo_quiescenza_poste_rates",
       "poste-italiane-k700/legacy_individual_seniority"
-    ],
-    "agreement/pubblici-esercizi-fipe-angem.json": [
-      "pubblici-esercizi-fipe-angem/balneari_and_seasonal_hours",
-      "pubblici-esercizi-fipe-angem/balneari_diurni_rules"
     ],
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
@@ -536,10 +521,6 @@
       "turismo-federalberghi/extras_hourly_table",
       "turismo-federalberghi/guarantee_element_2027",
       "turismo-federalberghi/quadri_absorption_extra_months"
-    ],
-    "agreement/vetro-meccanizzato-assovetro.json": [
-      "vetro-meccanizzato-assovetro/lampade_display_overtime",
-      "vetro-meccanizzato-assovetro/subsector_a_levels_seniority"
     ],
     "agreement/vigilanza-privata-federdat-sf.json": [
       "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",

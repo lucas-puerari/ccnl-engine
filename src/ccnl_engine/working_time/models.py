@@ -34,9 +34,9 @@ class WorkKind(StrEnum):
 
     ``NIGHT_HOLIDAY`` represents hours worked at night *on* a public holiday
     (lavoro straordinario festivo-notturno).  The caller must declare these
-    hours separately in :attr:`OvertimeHours.night_holiday_hours`; they do
-    not overlap with ``night_hours`` or ``holiday_hours``.  ``REST_DAY`` and
-    ``NIGHT_SUNDAY`` are paid apart where the CCNL has a band for them.
+    hours separately in :attr:`OvertimeHours.night_holiday_hours`; they do not overlap
+    with ``night_hours`` or ``holiday_hours``.  ``REST_DAY`` and ``NIGHT_SUNDAY`` are
+    paid apart where the CCNL has a band for them.
     """
 
     WEEKDAY = "weekday"
@@ -78,7 +78,10 @@ class OvertimeBand(BaseModel):
     ``subsectors`` (``EmployerProfile.subsector``) and ``categories`` restrict
     it alike (Alimentari art. 31: tables by industry and category).
     ``premium_base`` selects the monthly elements for the percentage premium
-    when they differ from those used to pay the ordinary hour.
+    when they differ from those used to pay the ordinary hour; ``hour_base``
+    those of the hour itself in place of the CCNL method (Cooperative
+    agricole art. 48: the impiegati overtime on minimo, integrativo and
+    seniority).
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) when ``True``, to the others when
     ``False`` (Federmeccanica art. 7: a column for each); ``None``, to all;
@@ -102,6 +105,7 @@ class OvertimeBand(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     role: str | None = None
     premium_base: HourlyBaseMethod | None = None
+    hour_base: HourlyBaseMethod | None = None
     shift_workers: bool | None = None
     occasional: bool | None = None
     provenance: RuleProvenance | None = None
@@ -123,10 +127,7 @@ def _unconditional_keys(band: OvertimeBand) -> list[str]:
 
 
 def _has_threshold(band: OvertimeBand) -> bool:
-    return (
-        band.hour_threshold_per_week is not None
-        or band.hour_threshold_per_day is not None
-    )
+    return (band.hour_threshold_per_week, band.hour_threshold_per_day) != (None, None)
 
 
 class WeekDivisor(BaseModel):
@@ -261,9 +262,7 @@ class TimeSupplements(BaseModel):
             if overlap.bands_overlap(found, overlap.overtime_terms)
         }
         if collisions:
-            details = "; ".join(
-                f"{k}: {codes}" for k, codes in sorted(collisions.items())
-            )
+            details = "; ".join(f"{k}: {c}" for k, c in sorted(collisions.items()))
             msg = (
                 "Ambiguous OvertimeBand collisions (missing threshold or predicate): "
                 + details
