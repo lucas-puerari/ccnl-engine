@@ -82,6 +82,8 @@ class NewHireRamp(BaseModel):
         steps: Shares by months since the hire; the first starts at 0.
         seasonal_terms_excluded: The ramp does not reach a seasonal or peak
             fixed-term contract (Pubblici esercizi art. 114 c. 5).
+        sector_seniority: The ramp counts the recognised seniority when
+            longer than the months since the hire (art. 114 c. 6).
         provenance: Source of the ramp.
     """
 
@@ -93,6 +95,7 @@ class NewHireRamp(BaseModel):
     excluded_subsectors: tuple[str, ...] = ()
     steps: tuple[RampStep, ...] = Field(min_length=1)
     seasonal_terms_excluded: bool = False
+    sector_seniority: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

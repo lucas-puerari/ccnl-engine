@@ -230,7 +230,7 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
             hours *= ramp.steps[0].share
             exact = False
         else:
-            share = ramp.share(facts.hired_on, months)
+            share = ramp.share(facts.hired_on, _ramp_months(ramp, facts, months))
             hours *= share
             unknown = ramp.seasonal_terms_excluded and facts.seasonal_term is None
             exact = exact and not (unknown and share < _ONE)
@@ -253,6 +253,19 @@ def _ramp_applies(ramp: NewHireRamp, facts: AccrualFacts) -> bool:
     if not ramp.covers(facts.headcount, facts.subsector):
         return False
     return not (ramp.seasonal_terms_excluded and facts.seasonal_term)
+
+
+def _ramp_months(ramp: NewHireRamp, facts: AccrualFacts, months: int) -> int:
+    """Return the months of service the new-hire ramp reads (art. 114 c. 6).
+
+    Returns:
+        The months since the hire, or the recognised seniority
+        (``SeniorityFact``) when the ramp counts it and it is longer.
+    """
+    seniority = facts.seniority_months
+    if not ramp.sector_seniority or seniority is None:
+        return months
+    return max(months, seniority)
 
 
 def _step_share(steps: tuple[RampStep, ...], months: int | None) -> Decimal:

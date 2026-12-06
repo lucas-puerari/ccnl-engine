@@ -19,12 +19,23 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
+from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.leave.accrual.rules import AccrualFacts, MonthService, accrue_month
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.types import PeriodId
 
 _YEAR = 2026
 _BALNEARI = "stabilimenti_balneari"
@@ -36,8 +47,10 @@ def _year_balance(
     hired_on: date | None,
     subsector: str | None = None,
     seasonal: bool | None = False,
+    seniority_months: int | None = None,
+    ccnl_id: str = "pubblici-esercizi-fipe-angem",
 ) -> LeaveBalance:
-    work = load_ccnl("pubblici-esercizi-fipe-angem").work_rules
+    work = load_ccnl(ccnl_id).work_rules
     assert work is not None
     rules = work.leave_rules
     assert rules is not None
@@ -55,6 +68,7 @@ def _year_balance(
                 hired_on=hired_on,
                 subsector=subsector,
                 seasonal_term=seasonal,
+                seniority_months=seniority_months,
             ),
         )
     (balance,) = [b for b in account.balances if b.bucket is bucket]
@@ -141,3 +155,80 @@ def test_the_peak_period_is_a_bool() -> None:
     """A non-bool fact is refused."""
     with pytest.raises(InvalidInputError, match="peak_period"):
         FixedTerm(peak_period="yes")  # type: ignore[arg-type]
+
+
+def _run_rol(contract: Permanent | FixedTerm) -> LeaveBalance:
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(10)),
+            period_id=PeriodId(year=2026, month=1),
+            payment_date=date(2026, 1, 27),
+            ccnl_id="pubblici-esercizi-fipe-angem",
+            level_code="5",
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 12, 1)),
+            contract_type=contract,
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    (rol,) = [
+        b
+        for b in result.closing_state.accrual.leave.balances
+        if b.bucket is LeaveBucket.ROL
+    ]
+    return rol
+
+
+@pytest.mark.parametrize(
+    ("contract", "twelfths", "exact"),
+    [
+        (Permanent(), "0", True),
+        (FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.SEASONAL), "72", True),
+        (FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.NONE), "0", False),
+    ],
+)
+def test_the_run_reads_the_cause_of_the_contract(
+    contract: Permanent | FixedTerm, twelfths: str, exact: bool
+) -> None:
+    """A hire of December 2025: the ramp, spared for the seasonal fixed term."""
+    rol = _run_rol(contract)
+    assert rol.accrued_twelfths == Decimal(twelfths)
+    assert rol.exact is exact
+
+
+@pytest.mark.parametrize(
+    ("seniority", "hours"), [(None, "0"), (10, "0"), (30, "36"), (60, "72")]
+)
+def test_the_sector_seniority_counts_for_the_ramp(
+    seniority: int | None, hours: str
+) -> None:
+    """C. 6: the seniority of a cambio di gestione, when longer than the hire."""
+    balance = _year_balance(
+        LeaveBucket.ROL, hired_on=date(2025, 12, 1), seniority_months=seniority
+    )
+    assert balance.accrued == Decimal(hours)
+
+
+def test_the_ristorazione_collettiva_ramp_spares_the_seasonal_terms() -> None:
+    """The same art. 114 c. 5 in the ristorazione collettiva ruleset."""
+    collettiva = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
+    hired = date(2025, 12, 1)
+    seasonal = _year_balance(
+        LeaveBucket.ROL, hired_on=hired, seasonal=True, ccnl_id=collettiva
+    )
+    assert seasonal.accrued == Decimal(72)
+    ramp = _year_balance(LeaveBucket.ROL, hired_on=hired, ccnl_id=collettiva)
+    assert ramp.accrued == 0
+
+
+@pytest.mark.parametrize(
+    ("code", "rate"), [("OT_FESTIVO", "0.5"), ("OT_NOTTURNO_FESTIVO", "0.8")]
+)
+def test_the_holiday_overtime_adds_the_twenty_percent(code: str, rate: str) -> None:
+    """Art. 126 (30%, 60%) plus art. 132 (20%) on a festività."""
+    work = load_ccnl("pubblici-esercizi-fipe-angem").work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    (band,) = [b for b in work.time_supplements.overtime_bands if b.code == code]
+    assert band.rate.value_at(date(2026, 1, 6)) == Decimal(rate)
