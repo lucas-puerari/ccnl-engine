@@ -63,6 +63,10 @@
         "text": "OTD (art. 60, PDF pp. 110-111, and art. 66 with its dichiarazioni a verbale, PDF pp. 119-120, of the CCNL of 19 July 2024, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e; verbale of 19 July 2024, pp. 14-15): a fixed-term operaio is paid the hours worked (PeriodFacts.ordinary_hours_worked, minimo over 169) with the terzo elemento of 30.44% on them and on the overtime hours, outside the TFR base; TFR 8.63% 'sull'insieme del minimo contrattuale nazionale conglobato e del salario integrativo', also on the salario of the overtime hours worked with 'costanza e continuità' (OvertimeEvent.non_occasional); no extra month and no leave pay accrue (parameters.fixed_term_pay). The salario integrativo is 'fissato in sede di contratto di II livello' (territoriale, di settore merceologico, aziendale o consortile, art. 3, PDF p. 14), which the bundle does not hold: the employer states it as EmployerProfile.second_level_elements (territorial or company, TFR-relevant), paid by the hour with the minimo; 'Sul salario integrativo si applica il terzo elemento' (TERZO_ELEMENTO include_territorial and include_company), and it joins the salario of the overtime TFR (fixed_term_pay.overtime_tfr_second_level). The ferie the OTD takes are hours not worked, unpaid: the terzo elemento is their 'mera anticipazione economica'. The overtime hour of the operai is paid on the minimo and the salario integrativo, its maggiorazione on the minimo (art. 60 'lavoro straordinario [...] su entrambe le voci salariali'; art. 58 'Le maggiorazioni [...] opereranno sulla retribuzione (minimo contrattuale nazionale conglobato)'; time_supplements.hourly_base_method minimo_e_secondo_livello, premium_base minimo_tabellare): maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The night, holiday and shift supplements stay on the minimo."
       },
       {
+        "kind": "source",
+        "text": "OVERTIME (art. 58, PDF p. 107, for the operai; art. 46, PDF p. 94, with art. 48, PDF pp. 95-96, for the impiegati; https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e): operai 25% weekday, 50% holiday, impiegati 30% and 60%, by worker category (the bands of a category need Employment.category). The operai hour is paid on the minimo and the salario integrativo, the maggiorazione on the minimo; the impiegati hour and maggiorazione on the minimo, the minimo di stipendio integrativo and the seniority (OvertimeBand.hour_base and premium_base). The text lists no overtime at night: 50%, the rate of the lavoro notturno; overtime on a holiday night 65%, the rate of the lavoro festivo notturno (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The earlier bands (20%, 15%, 40%) came from a secondary source and were corrected."
+      },
+      {
         "kind": "info",
         "text": "APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%."
       },
@@ -2068,7 +2072,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "d73c2144eb2aa9c61ee886d373f1e038e62b25ae4424bbeff1a7b020129265bd",
+    "source_hash": "77e8bbbf23c331b246afc4814e360436e7bb6857c7bdac1f56d244bcab6d56bb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2078,114 +2082,383 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "description": "Straordinario feriale, operai",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-07-19",
-                "value": "0.20",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.25"
               }
             ]
           },
           "applies_to_kinds": [
             "weekday"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cooperative-consorzi-agricoli",
-                "title": "CCNL Cooperative e Consorzi Agricoli (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/agricoltura---cooperative-dal-010706"
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
               },
-              "section": "Straordinario diurno feriale (cooperative agricole)"
+              "page": "107",
+              "section": "Art. 58 (operai)",
+              "quote": "Le percentuali di maggiorazione sono le seguenti: a) lavoro straordinario 25% b) lavoro festivo 40% c) lavoro notturno 50% d) lavoro straordinario festivo 50% e) lavoro festivo notturno 65% f) lavoro supplementare 10%"
             },
+            "transformation": "The hour on the minimo and the second-level elements, the maggiorazione on the minimo (art. 58 PDF p. 108, art. 60 PDF p. 111).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-19"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "effective_from": "2024-07-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
             }
           },
           "premium_base": "minimo_tabellare"
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Lavoro notturno in turni",
+          "description": "Straordinario notturno, operai",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-07-19",
-                "value": "0.15",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cooperative-consorzi-agricoli",
-                "title": "CCNL Cooperative e Consorzi Agricoli (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/agricoltura---cooperative-dal-010706"
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
               },
-              "section": "Lavoro notturno in turni regolari — 15%"
+              "page": "107",
+              "section": "Art. 58 (operai)",
+              "quote": "Le percentuali di maggiorazione sono le seguenti: a) lavoro straordinario 25% b) lavoro festivo 40% c) lavoro notturno 50% d) lavoro straordinario festivo 50% e) lavoro festivo notturno 65% f) lavoro supplementare 10%"
             },
+            "transformation": "The hour on the minimo and the second-level elements, the maggiorazione on the minimo (art. 58 PDF p. 108, art. 60 PDF p. 111). The text lists no overtime at night: the 50% of the lavoro notturno, the higher rate the hour meets, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-19"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "effective_from": "2024-07-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
             }
           },
           "premium_base": "minimo_tabellare"
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario festivo, operai",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2024-07-19",
-                "value": "0.40",
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
           "applies_to_kinds": [
             "holiday"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "cooperative-consorzi-agricoli",
-                "title": "CCNL Cooperative e Consorzi Agricoli (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/agricoltura---cooperative-dal-010706"
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
               },
-              "section": "Straordinario festivo — 40% (vigore dal 01/08/2024)"
+              "page": "107",
+              "section": "Art. 58 (operai)",
+              "quote": "Le percentuali di maggiorazione sono le seguenti: a) lavoro straordinario 25% b) lavoro festivo 40% c) lavoro notturno 50% d) lavoro straordinario festivo 50% e) lavoro festivo notturno 65% f) lavoro supplementare 10%"
             },
+            "transformation": "The hour on the minimo and the second-level elements, the maggiorazione on the minimo (art. 58 PDF p. 108, art. 60 PDF p. 111).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-19"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "effective_from": "2024-07-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
             }
           },
           "premium_base": "minimo_tabellare"
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Straordinario festivo notturno, operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-19",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "107",
+              "section": "Art. 58 (operai)",
+              "quote": "Le percentuali di maggiorazione sono le seguenti: a) lavoro straordinario 25% b) lavoro festivo 40% c) lavoro notturno 50% d) lavoro straordinario festivo 50% e) lavoro festivo notturno 65% f) lavoro supplementare 10%"
+            },
+            "transformation": "The hour on the minimo and the second-level elements, the maggiorazione on the minimo (art. 58 PDF p. 108, art. 60 PDF p. 111). The 65% of the lavoro festivo notturno, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "effective_from": "2024-07-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
+            }
+          },
+          "premium_base": "minimo_tabellare"
+        },
+        {
+          "code": "OT_IMP_FERIALE",
+          "description": "Straordinario feriale, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-19",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "94",
+              "section": "Art. 46 (impiegati)",
+              "quote": "Le percentuali di maggiorazione, da applicare sugli elementi della retribuzione indicati al 1° comma dell'art. 48, sono le seguenti: a) lavoro straordinario 30% b) lavoro notturno 50% c) lavoro festivo 50% d) lavoro straordinario festivo 60% e) lavoro festivo notturno 65% f) lavoro supplementare 10%"
+            },
+            "transformation": "The hour and the maggiorazione on the minimo, the minimo di stipendio integrativo (a second-level element) and the aumenti periodici di anzianità of art. 48 (PDF pp. 95-96), without the indennità di funzione of the quadri (hourly_base_excluded).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "effective_from": "2024-07-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
+            }
+          },
+          "hour_base": "gross_incl_allowances",
+          "premium_base": "gross_incl_allowances"
+        },
+        {
+          "code": "OT_IMP_NOTTURNO",
+          "description": "Straordinario notturno, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-19",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "94",
+              "section": "Art. 46 (impiegati)",
+              "quote": "Le percentuali di maggiorazione, da applicare sugli elementi della retribuzione indicati al 1° comma dell'art. 48, sono le seguenti: a) lavoro straordinario 30% b) lavoro notturno 50% c) lavoro festivo 50% d) lavoro straordinario festivo 60% e) lavoro festivo notturno 65% f) lavoro supplementare 10%"
+            },
+            "transformation": "The hour and the maggiorazione on the minimo, the minimo di stipendio integrativo (a second-level element) and the aumenti periodici di anzianità of art. 48 (PDF pp. 95-96), without the indennità di funzione of the quadri (hourly_base_excluded). The text lists no overtime at night: the 50% of the lavoro notturno, the higher rate the hour meets, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "effective_from": "2024-07-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
+            }
+          },
+          "hour_base": "gross_incl_allowances",
+          "premium_base": "gross_incl_allowances"
+        },
+        {
+          "code": "OT_IMP_FESTIVO",
+          "description": "Straordinario festivo, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-19",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "94",
+              "section": "Art. 46 (impiegati)",
+              "quote": "Le percentuali di maggiorazione, da applicare sugli elementi della retribuzione indicati al 1° comma dell'art. 48, sono le seguenti: a) lavoro straordinario 30% b) lavoro notturno 50% c) lavoro festivo 50% d) lavoro straordinario festivo 60% e) lavoro festivo notturno 65% f) lavoro supplementare 10%"
+            },
+            "transformation": "The hour and the maggiorazione on the minimo, the minimo di stipendio integrativo (a second-level element) and the aumenti periodici di anzianità of art. 48 (PDF pp. 95-96), without the indennità di funzione of the quadri (hourly_base_excluded).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "effective_from": "2024-07-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
+            }
+          },
+          "hour_base": "gross_incl_allowances",
+          "premium_base": "gross_incl_allowances"
+        },
+        {
+          "code": "OT_IMP_FESTIVO_NOTTURNO",
+          "description": "Straordinario festivo notturno, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-19",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+                "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+                "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+              },
+              "page": "94",
+              "section": "Art. 46 (impiegati)",
+              "quote": "Le percentuali di maggiorazione, da applicare sugli elementi della retribuzione indicati al 1° comma dell'art. 48, sono le seguenti: a) lavoro straordinario 30% b) lavoro notturno 50% c) lavoro festivo 50% d) lavoro straordinario festivo 60% e) lavoro festivo notturno 65% f) lavoro supplementare 10%"
+            },
+            "transformation": "The hour and the maggiorazione on the minimo, the minimo di stipendio integrativo (a second-level element) and the aumenti periodici di anzianità of art. 48 (PDF pp. 95-96), without the indennità di funzione of the quadri (hourly_base_excluded). The 65% of the lavoro festivo notturno, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T15:00:00Z",
+              "effective_from": "2024-07-19",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
+            }
+          },
+          "hour_base": "gross_incl_allowances",
+          "premium_base": "gross_incl_allowances"
         }
       ],
       "hourly_base_provenance": {
@@ -2621,6 +2894,10 @@
           "role": "florovivaista",
           "base": "minimo_tabellare"
         }
+      ],
+      "hourly_base_excluded": [
+        "IND_FUNZIONE_1",
+        "IND_FUNZIONE_2"
       ]
     },
     "absence_rules": {
@@ -3034,7 +3311,8 @@
         "findings": [
           "The impiegati apprentices skip the 5th level (skipped_levels); the seasonal-cycle tracks of operai (3rd-5th) and impiegati (1st-4th) pay one level below for the first half, then the destination.",
           "The terzo elemento and the overtime TFR of an OTD include the salario integrativo the employer states as a second-level element.",
-          "Settled by the maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the impiegato apprentice to the 6th starts at the 7th; the seasonal operai apprentices keep the permanent treatment; the overtime hour is paid on the minimo and the salario integrativo, its maggiorazione on the minimo."
+          "Settled by the maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the impiegato apprentice to the 6th starts at the 7th; the seasonal operai apprentices keep the permanent treatment; the overtime hour is paid on the minimo and the salario integrativo, its maggiorazione on the minimo.",
+          "Corrected: the overtime bands of art. 58 (operai 25% and 50%) and of art. 46 (impiegati 30% and 60%, on the elements of art. 48) by worker category."
         ],
         "independence": "separate_model",
         "checked": [

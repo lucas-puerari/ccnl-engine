@@ -148,12 +148,16 @@ def test_the_element_is_marked_by_its_agreement(
     assert (allowance.territorial, allowance.company) == (territorial, company)
 
 
-def _overtime(elements: tuple[SecondLevelElement, ...]) -> Decimal:
+def _overtime(
+    elements: tuple[SecondLevelElement, ...],
+    category: WorkerCategory = WorkerCategory.OPERAIO,
+    level: str = "5",
+) -> Decimal:
     result = regular_period(
         employment=Employment(
             ccnl_id=_CCNL_ID,
-            level_code="5",
-            category=WorkerCategory.OPERAIO,
+            level_code=level,
+            category=category,
             seniority=new_hire(),
             pension_fund=NoPensionFund(),
             contract_type=Permanent(),
@@ -167,11 +171,23 @@ def _overtime(elements: tuple[SecondLevelElement, ...]) -> Decimal:
     return next(i.amount for i in result.pay_items if i.item_id.endswith("_evt0"))
 
 
-def test_the_overtime_hour_takes_the_integrativo_not_its_maggiorazione() -> None:
-    """Art. 60 for the hour, art. 58 for the 20% (worker-favourable reading).
+def test_the_operai_overtime_hour_takes_the_integrativo_not_its_maggiorazione() -> None:
+    """Art. 58: 25% on the minimo; art. 60: the hour on both voci.
 
-    10 hours of 1,635.38 / 169 x 1.20 = 116.12; the integrativo adds 1.00 an
-    hour on the hour alone: 126.12.
+    10 hours of 1,635.38 / 169 x 1.25 = 120.96; the integrativo adds 1.00 an
+    hour on the hour alone: 130.96.
     """
-    assert _overtime(()) == Decimal("116.12")
-    assert _overtime((_element(SecondLevelAgreement.COMPANY),)) == Decimal("126.12")
+    assert _overtime(()) == Decimal("120.96")
+    assert _overtime((_element(SecondLevelAgreement.COMPANY),)) == Decimal("130.96")
+
+
+def test_the_impiegati_overtime_is_on_the_elements_of_art_48() -> None:
+    """Art. 46: 30% on minimo, integrativo and seniority, hour and maggiorazione.
+
+    Level 4: 10 hours of 1,719.73 / 169 x 1.30 = 132.29; the integrativo adds
+    1.00 x 1.30 an hour: 145.29.
+    """
+    impiegato = WorkerCategory.IMPIEGATO
+    assert _overtime((), impiegato, "4") == Decimal("132.29")
+    company = (_element(SecondLevelAgreement.COMPANY),)
+    assert _overtime(company, impiegato, "4") == Decimal("145.29")
