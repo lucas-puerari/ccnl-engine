@@ -183,10 +183,10 @@ def test_end_on_the_last_day_makes_the_month_past_service() -> None:
 
 
 def test_run_absences_count_the_days_not_of_effective_service() -> None:
-    """Sickness, extraordinary leave and whole-day absences only.
+    """Extraordinary leave and whole-day unpaid absences only.
 
-    Maternity, paternity, parental leave and injury are service (art. 22
-    c. 3 and art. 29 c. 1 D.Lgs. 151/2001, art. 2110 c. 3 c.c.).
+    Sickness, injury, maternity, paternity and parental leave are service
+    (art. 2110 c. 3 c.c., art. 22 c. 3 and art. 29 c. 1 D.Lgs. 151/2001).
     """
     events = (
         SicknessEpisode("s", date(2026, 3, 2), date(2026, 3, 3)),
@@ -206,8 +206,6 @@ def test_run_absences_count_the_days_not_of_effective_service() -> None:
         LeaveTakenEvent.__new__(LeaveTakenEvent),
     )
     assert run_absences(events) == {
-        date(2026, 3, 2),
-        date(2026, 3, 3),
         date(2026, 4, 10),
         date(2026, 6, 8),
         date(2026, 6, 9),
@@ -273,13 +271,11 @@ def test_a_run_on_the_entry_level_records_its_absences() -> None:
 
 
 def test_recorded_absences_move_a_later_run() -> None:
-    """Sick 20 days in February and 20 in March: end 10 September 2026."""
-    february = _run(
-        2, events=(SicknessEpisode("f", date(2026, 2, 2), date(2026, 2, 21)),)
-    )
+    """Unpaid 20 days in February and 20 in March: end 10 September 2026."""
+    february = _run(2, events=(_absence(date(2026, 2, 2), date(2026, 2, 21), 14),))
     march = _run(
         3,
-        events=(SicknessEpisode("m", date(2026, 3, 2), date(2026, 3, 21)),),
+        events=(_absence(date(2026, 3, 2), date(2026, 3, 21), 14),),
         opening=february.closing_state,
     )
     april = _run(4, opening=march.closing_state)
@@ -307,7 +303,7 @@ def test_another_level_records_nothing() -> None:
 
 
 def test_imported_history_moves_the_end() -> None:
-    """An import with 20 sick days and 20 other absent days: end 10 September."""
+    """An import of 40 absent days: end 10 September; its sickness moves nothing."""
     opening = _ENGINE.import_opening_balances(
         OpeningBalances(
             tax_year=2026,
@@ -315,7 +311,10 @@ def test_imported_history_moves_the_end() -> None:
             sickness_episodes=(
                 SicknessEpisode("a", date(2026, 2, 2), date(2026, 2, 21)),
             ),
-            entry_absence_days=_days(date(2026, 3, 2), 20),
+            entry_absence_days=(
+                *_days(date(2026, 4, 1), 20),
+                *_days(date(2026, 3, 2), 20),
+            ),
             inps_bases=(InpsBaseYtd(2026, other_employers=Decimal(0)),),
             recoveries=(),
             surtax_obligations=(),
@@ -332,7 +331,7 @@ def test_hire_date_is_required() -> None:
 
 
 def test_a_2026_hire_moves_to_c4_in_2027_across_the_tax_year() -> None:
-    """Hired 1 March 2026, sick 20 days in May: C4 from March 2027.
+    """Hired 1 March 2026, unpaid 20 days in May: C4 from March 2027.
 
     The competence year chains the absences of May into December; the
     closing of the tax year keeps them for January 2027, still entry.
@@ -351,9 +350,7 @@ def test_a_2026_hire_moves_to_c4_in_2027_across_the_tax_year() -> None:
             employer=EmployerProfile(headcount=Headcount(1)),
             periods={
                 5: PeriodFacts(
-                    events=(
-                        SicknessEpisode("may", date(2026, 5, 4), date(2026, 5, 23)),
-                    )
+                    events=(_absence(date(2026, 5, 4), date(2026, 5, 23), 14),)
                 )
             },
             payment_day=27,
@@ -457,3 +454,16 @@ def test_hours_of_the_run_move_the_end() -> None:
         for day in range(3, 13)
     )
     assert _base(_run(8, date(2025, 8, 25), hours)) == _ENTRY
+
+
+def test_sickness_does_not_move_the_end() -> None:
+    """Hired 25 August 2025, sick 3-12 August 2026: C4 in August all the same.
+
+    Maintainer decision of 2026-12-06: sickness is service (art. 2110 c. 3
+    c.c.); an unpaid absence of the same days keeps the entry rate.
+    """
+    hired = date(2025, 8, 25)
+    sick = SicknessEpisode("s", date(2026, 8, 3), date(2026, 8, 12))
+    result = _run(8, hired, (sick,))
+    assert _base(result) == _C4
+    assert result.closing_state.accrual.entry_absence_days == ()
