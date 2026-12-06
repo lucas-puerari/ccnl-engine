@@ -138,11 +138,10 @@ def _children_within_limit(ctx: RunContext) -> bool | None:
 def _public_terms(ctx: RunContext) -> PublicTerms:
     """Return what the contributions of a public employee depend on.
 
-    The Assicurazione Sociale Vita is the employer's statement, else the
-    value the CCNL fixes.
+    The Assicurazione Sociale Vita is the employer's statement, else the CCNL's.
 
     Returns:
-        The regime, the ASV and the ENAM stipendio of the run.
+        The regime, the ASV, the ENAM stipendio and the special fund.
     """
     stated = ctx.request.employer.public_life_insurance
     fixed = ctx.contract.ccnl.meta.public_life_insurance
@@ -150,6 +149,7 @@ def _public_terms(ctx: RunContext) -> PublicTerms:
         end_of_service=ctx.request.public_end_of_service,
         life_insurance=fixed if stated is None else stated,
         enam_stipendio=enam_stipendio(ctx),
+        special_fund=ctx.contract.ccnl.parameters.special_pension_fund,
     )
 
 
