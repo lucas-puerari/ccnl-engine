@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "3fe621e22ea53d7fcba5a0b7fc0c7305c762a954fe77317d68b395857bb89d97",
+      "source_hash": "dc60af92b2fe2403221b0ff959c37fca45b8c6dc852c618557ec5edf66017844",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"
