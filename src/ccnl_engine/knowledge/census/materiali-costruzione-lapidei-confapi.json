@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "materiali-costruzione-lapidei-confapi",
-  "requirements": [
-    {
-      "id": "parental_top_up_scope",
-      "institute": "parental_leave",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 52 (PDF p. 151) tops up the parental leave indemnity to 50%, but the CCNL sets no daily quota the days of an absence are deducted and paid with: art. 24 (p. 91) gives the hourly quota only ('dividendo gli elementi stessi per 174'), the 1/25 of the nota a verbale (p. 86) is the pay of a holiday on a Sunday, and art. 51 states the sickness treatment as shares of the retribuzione. Without it the leave handler posts nothing (insured_absence_without_daily_quota), for the leave by the day and by the hour. A daily quota (work_rules.absence_rules) would also drive the partial-month proration and the other absences of the CCNL, so it is left to the maintainer.",
-      "calculation": "ccnl/materiali-costruzione-lapidei-confapi:coverage.notes",
-      "state": "absent",
-      "remediation": "Maintainer decision: the daily quota of an absence (26 working days, 174 hours over 8 a day, or 30 calendar days).",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "materiali-costruzione-lapidei-confapi/parental_top_up_scope"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
