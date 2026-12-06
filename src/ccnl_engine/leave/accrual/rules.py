@@ -38,7 +38,6 @@ if TYPE_CHECKING:
 __all__ = ["AccrualFacts", "MonthService", "accrue_month", "month_service"]
 
 _ZERO = Decimal(0)
-_ONE = Decimal(1)
 _TWELVE = Decimal(12)
 
 
