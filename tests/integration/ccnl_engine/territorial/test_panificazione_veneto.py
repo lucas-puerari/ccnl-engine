@@ -36,6 +36,7 @@ from ccnl_engine.inputs import (
 )
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.results import result_to_json
+from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.territorial.loaders import load_territorial_tables
 from ccnl_engine.territorial.rules import with_territorial_elements
 from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
@@ -231,6 +232,47 @@ def test_a_part_time_worker_loses_the_days_after_the_proration() -> None:
     assert ert == Decimal("7.27")
     whole = _territorial(_run("IT-VR", weekly_hours=20))
     assert whole["allowance_ert_veneto_2026-03-regular"] == Decimal("8.21")
+
+
+def _rol(hours: int) -> LeaveTakenEvent:
+    return LeaveTakenEvent(date(2026, 3, 10), "rol", Decimal(hours))  # type: ignore[arg-type]
+
+
+def _ert(result: PeriodResult) -> Decimal:
+    return _territorial(result)["allowance_ert_veneto_2026-03-regular"]
+
+
+def test_four_hours_of_rol_take_a_share_of_a_day() -> None:
+    """40 h a week: 4 / (40/6) = 0.6 day, 16.42 x 25.4/26 = 16.04.
+
+    Without stated hours the day is the divisor over 26 (173/26): 0.6012
+    day, 16.0403, the same 16.04.
+    """
+    stated = _run("IT-VR", events=(_rol(4),), weekly_hours=40)
+    assert _ert(stated) == Decimal("16.04")
+    assert _ert(_run("IT-VR", events=(_rol(4),))) == Decimal("16.04")
+
+
+def test_a_part_timer_reads_hours_on_its_own_day() -> None:
+    """20 h a week, a day of 20/6 h.
+
+    Two hours: 0.6 day, 16.42 x 25.4/26 = 16.04, half time 8.02.  Four
+    hours fill the day, at most one: 16.42 x 25/26 = 15.79, half 7.90.
+    """
+    two = _run("IT-VR", events=(_rol(2),), weekly_hours=20)
+    assert _ert(two) == Decimal("8.02")
+    four = _run("IT-VR", events=(_rol(4),), weekly_hours=20)
+    assert _ert(four) == Decimal("7.90")
+
+
+def test_overlapping_sickness_counts_each_date_once() -> None:
+    """An episode 9-11 March and ferie on 10 and 11: three days, 14.53."""
+    episode = SicknessEpisode(
+        episode_id="s1", started_on=date(2026, 3, 9), ended_on=date(2026, 3, 11)
+    )
+    ferie = LeaveTakenEvent(date(2026, 3, 10), "ferie", Decimal(2))  # type: ignore[arg-type]
+    result = _run("IT-VR", events=(episode, ferie))
+    assert _ert(result) == Decimal("14.53")
 
 
 def test_ferie_outside_veneto_change_no_territorial_element() -> None:
