@@ -54,6 +54,10 @@ class HourlyPercentage(BaseModel):
         include_territorial: Whether the elements of a territorial agreement
             join the base: the salario contrattuale of the contratto
             provinciale (operai agricoli OTD, art. 50).
+        include_company: Whether the elements of a company agreement join
+            the base: the salario integrativo of a contratto aziendale or
+            consortile (Cooperative agricole OTD, art. 60: "Sul salario
+            integrativo si applica il terzo elemento").
         settlement: Who it is paid to.
         net_rate: Share of the base withheld from the pay and accrued with
             the Cassa Edile; set for ``cassa_edile`` alone.
@@ -78,6 +82,7 @@ class HourlyPercentage(BaseModel):
     base_allowances: tuple[str, ...] = ()
     include_individual: bool = False
     include_territorial: bool = False
+    include_company: bool = False
     settlement: PercentageSettlement
     net_rate: TimeSeries | None = None
     tfr_relevant: bool = True

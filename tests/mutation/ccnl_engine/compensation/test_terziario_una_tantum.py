@@ -77,6 +77,7 @@ def _request(
             weekly_hours=None if hours is None else WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),
             contract_type=contract or Permanent(),
+            category=None,
             prior_year=PriorYearTaxFacts(),
             una_tantum_reduced_months=reduced,
         ),

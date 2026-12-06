@@ -13,6 +13,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.types import validate_open_sequence
 
@@ -136,6 +137,17 @@ class ApprenticeshipUnderClassification(BaseModel):
     inferiore per più di due livelli"): the apprentice states the levels
     below (``Apprentice.levels_below``) and the ``levels_below`` of each
     period is the most the CCNL allows from its month.
+
+    ``skipped_levels`` names, by worker category, the levels an apprentice
+    of that category does not count below the destination (Cooperative
+    agricole art. 24: "Per gli apprendisti con qualifica di impiegato non
+    si terrà conto del 5° livello riferito soltanto a qualifiche operaie").
+    ``categories`` limits the track to apprentices of those categories;
+    empty covers every one.  ``seasonal`` marks the track of the
+    apprentices hired for seasonal cycles through fixed-term contracts
+    (D.Lgs. 81/2015 art. 44 c. 5): a CCNL with such a track pays it to a
+    fixed-term apprentice (``Apprentice.fixed_term``) and its other tracks
+    to the permanent ones.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -146,6 +158,9 @@ class ApprenticeshipUnderClassification(BaseModel):
     periods: tuple[UnderClassificationPeriod, ...]
     subsectors: tuple[str, ...] = ()
     stated_by_contract: bool = False
+    skipped_levels: dict[WorkerCategory, tuple[str, ...]] = Field(default_factory=dict)
+    categories: tuple[WorkerCategory, ...] = ()
+    seasonal: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
