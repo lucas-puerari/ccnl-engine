@@ -97,40 +97,9 @@
         "text": "APPRENTICE SENIORITY (art. 14 cc. 1, 6 and art. 30 c. 1, CCNL 18 maggio 2022, PDF pp. 50-51, 97, https://www.fitcisl.org/wp-content/uploads/2022/05/2022.05.18_S.A._CCNL-SERVIZI-AMBIENTALI-2022_2024-1.pdf, sha256 f50a44aeda6969580ac4219f6f0325c56144655e6cf98475d5a529d3ac365e31): the apprenticeship is 'un contratto di lavoro a tempo indeterminato', the apprentice takes 'le norme del presente CCNL che disciplinano il rapporto di lavoro dei dipendenti con contratto a tempo indeterminato comparabili, intendendosi per tali quelli inquadrati nello stesso livello', and art. 30 gives 'Il lavoratore assunto a tempo indeterminato' an increment every three years by level: seniority_increments.apprentice_level_amount."
       },
       {
-        "kind": "simplification",
-        "text": "Previambiente is due on the pay of the month (art. 65 c. 8): none for a month without pay, and 'commisurato alla retribuzione corrisposta' for a month with a paid absence, a rule the engine does not compute. A month paid in part (an unpaid absence, sickness, a partial month) keeps the full contributions of an enrolled worker.",
-        "capability": "pension_fund_contribution",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "fund_paid_month",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source how the contributions are proportioned to the pay of a month paid in part, model it, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
-              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756",
-              "title": "PDF p. 160 (nessuna pagina stampata rilevabile), art. 65, lett. A, comma 6."
-            },
-            {
-              "url": "https://www.previambiente.it/wp-content/uploads/2026/04/Parte-I-Le-informazioni-chiave-per-laderente-Scheda-i-destinatari-e-i-contributi.pdf",
-              "sha256": "3e52850cf46864dc50f3a4d3e68583b92b3d446342c0af0bdf39729fb0cdcbc8",
-              "title": "scheda ufficiale del Fondo, elenca misure e basi contributive, senza regola per mese parzialmente retribuito."
-            },
-            {
-              "url": "https://www.previambiente.it/wp-content/uploads/2026/07/Statuto-PreviAmbiente.pdf",
-              "sha256": "b81d4df488899a0660bce8b0eb93e0a4e4cf2445501952083c83ac8b6b17b78f",
-              "title": "art. 8 rinvia alle fonti istitutive per le misure; nessuna formula per assenze parziali."
-            },
-            {
-              "url": "https://www.previambiente.it/wp-content/uploads/2026/04/Regolamento-adesioni.pdf",
-              "sha256": "57b3f8ae602eeb018eb05341829851c36404ec5858e1893113a4ca0204fb6bb2",
-              "title": "disciplina adesioni, non il riproporzionamento in mese misto."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "Previambiente is due on the pay of the month (art. 65 c. 8, testo consolidato, PDF p. 160, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'In caso di assenza non retribuita per il mese, non sussiste l'obbligo del versamento dei contributi di cui al comma 5; mentre, in caso di assenza retribuita, il contributo di cui al comma 5 è commisurato alla retribuzione corrisposta'. The text is explicit (maintainer decision of 2026-12-06): a month without pay owes none of the contributions of c. 5, and a month paid in part (an unpaid absence, sickness, a partial month) owes them in the share of the pay the month pays, the INPS base of the run over the gross of a fully employed regular month (paid_month_only): the 2.033% and the 1.30% on the conventional base of c. 6 and the 22 EUR (30.50 from 2027) of c. 5 lett. e. An INPS indemnity is not retribuzione, so the sick days it pays lower the share. The converted seniority of lett. A bis, the 10 EUR of c. 11 and the 5 EUR of c. 13 are not contributions of c. 5 and stay whole; a higher voluntary employee rate (c. 9) is on the TFR base of the month.",
+        "capability": "pension_fund_contribution"
       },
       {
         "kind": "source",
@@ -5261,7 +5230,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "aa8399b1c6b4dd9c3f743aa6cd62073f4ea09c4fc7256980ddfc4b8703887656",
+    "source_hash": "dfbf1b3df008d55060f5d62dbc2ab3ea403e4ef3906ad546e3e7e13f1a6704b9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6258,6 +6227,28 @@
         "checked": [
           "parameters.contractual_fund_contribution.whole_in_partial_month",
           "coverage.notes.contractual_fund_partial"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-fund-paid-month",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Previambiente on a month paid in part, art. 65 c. 8; closes fund_paid_month.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The contributions of c. 5 were owed in full on a month paid in part, an open limitation; c. 8 proportions them to the pay the month pays, now computed on the conventional base and the fixed 22 EUR (maintainer decision of 2026-12-06: the text is explicit)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.employer_funds.PREVIAMBIENTE.paid_month_only",
+          "coverage.notes.fund_paid_month"
         ]
       }
     ]

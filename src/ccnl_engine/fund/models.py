@@ -105,9 +105,10 @@ class EmployerFund(BaseModel):
     enrolled voluntarily, on the monthly payments the rates are due on
     (Previambiente: 22 EUR, 30.50 EUR from January 2027).  ``paid_month_only``
     is true when the rates and that amount are due only on the pay of the
-    month: none for a month without pay; a month paid in part (an unpaid
-    absence, sickness, a partial month) traverses the open limitation
-    ``fund_paid_month`` the CCNL declares (Previambiente art. 65 c. 8).
+    month: none for a month without pay, and on a month paid in part (an
+    unpaid absence, sickness, a partial month) in the share of the pay the
+    month pays (Previambiente art. 65 c. 8: "commisurato alla retribuzione
+    corrisposta").
     ``seniority_conversion`` is the conversion of the seniority increments
     a worker may opt for (``PensionFundEnrolment.seniority_to_fund``).
     ``minimum_allowances`` names the allowances a ``CONTRACTUAL_MINIMUM``

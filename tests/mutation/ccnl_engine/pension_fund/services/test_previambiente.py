@@ -11,6 +11,11 @@ employee): employer 2077.84 x 2.033% = 42.2424 -> 42.24, plus 22 + 5 =
 27.01.  At 2% the employee rate goes on the TFR base (c. 9): March 2026,
 3518.41 + 10.33 EDR + 50.00 indennita integrativa = 3578.74 x 2% =
 71.5748 -> 71.57.  Not enrolled: 15.00, solidarity 1.50.
+
+A month paid in part (c. 8, "commisurato alla retribuzione corrisposta"):
+one unpaid day of 8 hours at 20 EUR leaves 3418.74 of 3578.74, a share of
+0.955291527...; the conventional base 1984.94..., employer 40.35 + 21.02
+(22 in that share) + 5 = 66.37, employee 25.80.
 """
 
 from __future__ import annotations
@@ -30,6 +35,8 @@ from ccnl_engine.inputs import (
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
+    SeniorityFact,
+    SenioritySource,
 )
 from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
     employment_only,
@@ -44,7 +51,6 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.legal_scenario
 
 _SLUG = "igiene-ambientale-utilitalia"
-_PAID_MONTH = f"{_SLUG}/fund_paid_month"
 _FIXED_TERM = FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.NONE)
 
 
@@ -98,7 +104,7 @@ def test_enrolled_on_the_conventional_base(contract: Permanent | FixedTerm) -> N
         d for d in result.decisions if d.capability == "pension_fund_contribution"
     ]
     assert decision.inputs["solidarity"] == Decimal("6.92")
-    assert _PAID_MONTH not in _limitations(result)
+    assert decision.inputs["paid_share"] == 1
 
 
 def test_higher_employee_rate_on_the_tfr_base() -> None:
@@ -144,11 +150,10 @@ def test_month_without_pay_owes_the_insurance_alone() -> None:
     result = _march(_enrolled(), events=(absence,))
     assert _entry(result, "pension_fund_employer") == Decimal("5.00")
     assert _entry(result, "pension_fund_employee") == 0
-    assert _PAID_MONTH not in _limitations(result)
 
 
-def test_month_paid_in_part_is_an_open_limitation() -> None:
-    """An unpaid day: c. 8 proportions to the pay, which is not computed."""
+def test_month_paid_in_part_owes_the_share_paid() -> None:
+    """An unpaid day: the rates and the 22 EUR in the share of the pay paid."""
     absence = AbsenceEvent(
         event_date=date(2026, 3, 10),
         hours=Decimal(8),
@@ -157,5 +162,44 @@ def test_month_paid_in_part_is_an_open_limitation() -> None:
         no_pay_due=True,
     )
     result = _march(_enrolled(), events=(absence,))
-    assert _PAID_MONTH in _limitations(result)
-    assert not result.is_payable
+    assert _entry(result, "pension_fund_employer") == Decimal("66.37")
+    assert _entry(result, "pension_fund_employee") == Decimal("25.80")
+    (decision,) = [
+        d for d in result.decisions if d.capability == "pension_fund_contribution"
+    ]
+    assert decision.inputs["paid_share"] == Decimal("3418.74") / Decimal("3578.74")
+    assert not any("fund_paid_month" in i for i in _limitations(result))
+
+
+def test_converted_seniority_stays_whole_in_a_month_paid_in_part() -> None:
+    """Lett. A bis is not a contribution of c. 5: 66.37 + 50.27 = 116.64."""
+    since = date(2022, 3, 1)
+    enrolment = PensionFundEnrolment(
+        "PREVIAMBIENTE",
+        Decimal("0.013"),
+        tfr_to_fund=True,
+        conventional_base=Decimal("2077.84"),
+        seniority_to_fund=True,
+    )
+    employment = Employment(
+        ccnl_id=_SLUG,
+        level_code="Q",
+        seniority=SeniorityFact.since(since, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(since),
+        pension_fund=enrolment,
+        contract_type=Permanent(),
+    )
+    absence = AbsenceEvent(
+        event_date=date(2026, 3, 10),
+        hours=Decimal(8),
+        hourly_rate=Decimal(20),
+        suspends_accrual=False,
+        no_pay_due=True,
+    )
+    result = regular_period(
+        employment=employment,
+        month=3,
+        events=(absence,),
+        current_year=employment_only(),
+    )
+    assert _entry(result, "pension_fund_employer") == Decimal("116.64")

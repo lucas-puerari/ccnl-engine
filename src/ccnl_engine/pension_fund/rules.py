@@ -81,6 +81,9 @@ class PensionFundTerms:
         enrolled_monthly: Fixed employer amount of an enrolled worker.
         fixed_level_base: Historical fixed base of the worker's level, if set.
         extra_deduction: Deduction above the cap the worker states, if any.
+        paid_share: Share of the pay of its month the run pays, which a fund
+            due on the pay of the month (``paid_month_only``) applies to
+            ``conventional_base`` and ``enrolled_monthly``; one otherwise.
     """
 
     fund: EmployerFund
@@ -100,6 +103,7 @@ class PensionFundTerms:
     enrolled_monthly: Decimal = _ZERO
     fixed_level_base: Decimal = _ZERO
     extra_deduction: Decimal | None = None
+    paid_share: Decimal = Decimal(1)
 
 
 @dataclass(frozen=True)
