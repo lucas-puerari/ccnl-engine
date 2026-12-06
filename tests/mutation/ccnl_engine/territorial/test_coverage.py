@@ -106,22 +106,24 @@ def test_an_unknown_coverage_is_rejected() -> None:
 
 
 @pytest.mark.parametrize("kind", ["hourly_allowance", "daily_allowance"])
-def test_only_a_monthly_allowance_is_owed_per_hour_worked(kind: str) -> None:
-    """The flag names a monthly amount paid on the hours worked."""
-    with pytest.raises(ValidationError, match="only a monthly allowance"):
+def test_only_a_monthly_allowance_loses_days_of_absence(kind: str) -> None:
+    """The divisor splits a monthly amount into days."""
+    with pytest.raises(ValidationError, match="only a monthly allowance loses"):
         TerritorialElement.model_validate({
             "code": "ert",
             "description": "ERT",
             "kind": kind,
             "value": series("1.00"),
-            "worked_hours_only": True,
+            "absence_day_divisor": 26,
             "provenance": PROVENANCE,
         })
 
 
-def test_a_monthly_allowance_may_be_owed_per_hour_worked() -> None:
-    """A monthly allowance takes the flag; it is off by default."""
+def test_a_monthly_allowance_may_lose_days_of_absence() -> None:
+    """A monthly allowance takes a divisor of at least one; none by default."""
     data = element("ert", "monthly_allowance", value=series("1.00"))
-    assert TerritorialElement.model_validate(data).worked_hours_only is False
-    flagged = TerritorialElement.model_validate({**data, "worked_hours_only": True})
-    assert flagged.worked_hours_only is True
+    assert TerritorialElement.model_validate(data).absence_day_divisor is None
+    flagged = TerritorialElement.model_validate({**data, "absence_day_divisor": 26})
+    assert flagged.absence_day_divisor == 26
+    with pytest.raises(ValidationError):
+        TerritorialElement.model_validate({**data, "absence_day_divisor": 0})

@@ -37,7 +37,7 @@
   "elements": [
     {
       "code": "ert_veneto",
-      "description": "Elemento regionale transitorio (CCRL Veneto 25/7/2022 art. 29, extended to 31/12/2025 by the verbale of 17/12/2024), consolidated from January 2026 as Elemento Retributivo Territoriale (CCRL 26/1/2026 art. 32 A): monthly by level, omnicomprensivo (it includes the incidence on ferie and tredicesima, so it is paid on no extra month), out of the TFR base; professionalizzante apprentices at their percentage. Paid 'per le ore effettivamente lavorate' (assemblee, cariche sindacali, terapie salvavita, INAIL injury, the first 5 months of maternity and L. 104/1992 hours count as worked).",
+      "description": "Elemento regionale transitorio (CCRL Veneto 25/7/2022 art. 29, extended to 31/12/2025 by the verbale of 17/12/2024), consolidated from January 2026 as Elemento Retributivo Territoriale (CCRL 26/1/2026 art. 32 A): monthly by level, omnicomprensivo (it includes the incidence on ferie and tredicesima, so it is paid on no extra month), out of the TFR base; professionalizzante apprentices at their percentage. Paid 'per le ore effettivamente lavorate' (assemblee, cariche sindacali, terapie salvavita, INAIL injury, the first 5 months of maternity and L. 104/1992 hours count as worked): by the maintainer decision of 2026-12-06 the monthly amount loses 1/26 for each other day of absence of the month (ferie, sickness, unpaid and any other leave), floored at zero; the festività are not absences.",
       "kind": "monthly_allowance",
       "amount_by_level": {
         "A1S": {
@@ -1004,7 +1004,7 @@
       "tfr_relevant": false,
       "extra_months": false,
       "apprenticeship_pct_relevant": true,
-      "worked_hours_only": true,
+      "absence_day_divisor": 26,
       "provenance": {
         "status": "verified",
         "location": {

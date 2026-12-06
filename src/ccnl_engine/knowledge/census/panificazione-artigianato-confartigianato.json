@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "panificazione-artigianato-confartigianato",
-  "requirements": [
-    {
-      "id": "territorial_worked_hours",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "ERT WORKED HOURS: the CCRL Veneto pays the ERT 'per le ore effettivamente lavorate' (CCRL 2022 art. 29 p. 19; CCRL 2026 art. 32 A p. 22), counting as worked the assemblee, the cariche sindacali, the terapie salvavita, an INAIL injury, the first 5 months of maternity leave and the L. 104/1992 hours. The engine pays its monthly amount reduced like the base salary by the part-time fraction and an unpaid absence, whole in a month of ferie or permits and in the daily quota of a sickness or a leave: a month with an absence or a leave can pay more or less ERT than the hours worked give (at most the monthly amount of the level). The rule is not modelled: the request has no input for the hours of assemblee, cariche sindacali and terapie salvavita, and the CCRL states no formula from the monthly amount to the hours (PeriodFacts.ordinary_hours_worked leaves out every paid absence and the festività; the hourly divisor 173 of the CCNL, which the E.R.R. of 0.44 = 0.00254 an hour follows, would pay more than the table in a month of more than 173 hours). The E.R.R. is not paid per hour: 'con le medesime modalità' of art. 32 B extends it to the dual apprentices.",
-      "calculation": "ccnl/panificazione-artigianato-confartigianato:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the ERT on the hours worked and the absences the CCRL counts as worked, from the hours of the month.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "panificazione-artigianato-confartigianato/territorial_worked_hours"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

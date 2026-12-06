@@ -17,6 +17,7 @@ from ccnl_engine.compensation.provincial_element.services import (
 )
 from ccnl_engine.compensation.second_level.rules import with_second_level_elements
 from ccnl_engine.period.context.agreement.commission import with_commission_pay
+from ccnl_engine.territorial.absence import deducted_days
 from ccnl_engine.territorial.rules import with_territorial_elements
 from ccnl_engine.working_time.supplement.employer.rules import with_second_level_rates
 
@@ -82,7 +83,13 @@ def with_pay_elements(
         competence,
     )
     territorial = with_territorial_elements(
-        ccnl, tables, request.work_province, category, level_code, competence
+        ccnl,
+        tables,
+        request.work_province,
+        category,
+        level_code,
+        competence,
+        deducted_days(request.events, competence),
     )
     ccnl = with_individual_elements(
         territorial.ccnl,

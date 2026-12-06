@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -23,9 +24,16 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.inputs import NoPensionFund, PeriodState, Permanent, WorkerCategory
+from ccnl_engine.inputs import (
+    NoPensionFund,
+    PeriodState,
+    Permanent,
+    WeeklyHours,
+    WorkerCategory,
+)
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.results import result_to_json
 from ccnl_engine.territorial.loaders import load_territorial_tables
@@ -35,9 +43,17 @@ from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
 from tests.knowledge.ccnl_engine.support import EMPLOYER
 
+if TYPE_CHECKING:
+    from ccnl_engine.event.types import WorkEvent
+
 _ENGINE = PayrollEngine.bundled()
+
+
+def _ferie(days: int) -> LeaveTakenEvent:
+    return LeaveTakenEvent(date(2026, 3, 9), "ferie", Decimal(days))  # type: ignore[arg-type]
+
+
 _CCNL = "panificazione-artigianato-confartigianato"
-_LIMITATION = f"{_CCNL}/territorial_worked_hours"
 _VENETO = frozenset({"IT-BL", "IT-PD", "IT-RO", "IT-TV", "IT-VE", "IT-VI", "IT-VR"})
 _ERT = {
     "A1S": "23.53",
@@ -58,10 +74,12 @@ def _run(
     level: str = "A2",
     month: tuple[int, int] = (2026, 3),
     *,
-    ferie: bool = False,
+    events: tuple[WorkEvent, ...] = (),
+    weekly_hours: int | None = None,
 ) -> PeriodResult:
     year, number = month
-    events = (LeaveTakenEvent(date(year, number, 9), "ferie", Decimal(2)),)  # type: ignore[arg-type]
+    hours = None if weekly_hours is None else WeeklyHours(Decimal(weekly_hours))
+    full = None if weekly_hours is None else WeeklyHours(Decimal(40))
     return _ENGINE.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year, number),
@@ -78,9 +96,11 @@ def _run(
                 tfr_treasury_fund=False,
                 contract_type=Permanent(),
                 pension_fund=NoPensionFund(),
+                weekly_hours=hours,
+                full_time_weekly_hours=full,
             ),
             employer=EMPLOYER,
-            facts=PeriodFacts(work_province=province, events=events if ferie else ()),
+            facts=PeriodFacts(work_province=province, events=events),
             prior_year=RENEWAL_WAIVED,
             opening_state=PeriodState.zero(),
         )
@@ -121,7 +141,6 @@ def test_a_verona_worker_is_paid_the_ert_of_the_level(level: str, ert: str) -> N
     }
     assert _territorial_issues(result) == []
     assert _territorial_blockers(result) == set()
-    assert _LIMITATION not in {lim.id for lim in result.limitations}
 
 
 def test_the_2022_amounts_are_paid_in_2025() -> None:
@@ -186,24 +205,37 @@ def test_no_province_leaves_the_run_provisional() -> None:
     assert '"blocks": false' in json.dumps(notice)
 
 
-def test_a_month_with_ferie_records_the_worked_hours_limitation() -> None:
-    """Ferie in Verona: the ERT kept whole, the per-hour limitation named."""
-    result = _run("IT-VR", ferie=True)
-    assert _territorial(result)["allowance_ert_veneto_2026-03-regular"] == Decimal(
-        "16.42"
-    )
-    (limitation,) = [lim for lim in result.limitations if lim.id == _LIMITATION]
-    assert limitation.capability == "base_salary"
-    assert limitation.blocks
-    assert ("open_limitation", _LIMITATION) in {
-        (b.code.value, b.detail) for b in result.blockers
+def test_three_days_of_ferie_take_three_26ths() -> None:
+    """Verona A2, 3 days of ferie: 16.42 - 3 x 16.42 / 26 = 14.5254, 14.53."""
+    result = _run("IT-VR", events=(_ferie(3),))
+    assert _territorial(result) == {
+        "allowance_ert_veneto_2026-03-regular": Decimal("14.53"),
+        "allowance_err_veneto_2026-03-regular": Decimal("0.44"),
     }
+    ids = {lim.id for lim in result.limitations}
+    assert not any(i.endswith("territorial_worked_hours") for i in ids)
 
 
-def test_ferie_outside_veneto_record_no_limitation() -> None:
-    """Ferie in Milano: no ERT paid, so no per-hour limitation."""
-    result = _run("IT-MI", ferie=True)
-    assert _LIMITATION not in {lim.id for lim in result.limitations}
+def test_an_injury_counts_as_worked() -> None:
+    """An INAIL injury of five days: the ERT whole."""
+    injury = WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 13))
+    result = _run("IT-VR", events=(injury,))
+    ert = _territorial(result)["allowance_ert_veneto_2026-03-regular"]
+    assert ert == Decimal("16.42")
+
+
+def test_a_part_time_worker_loses_the_days_after_the_proration() -> None:
+    """Half time, 3 days of ferie: 16.42 x 23/26 = 14.53, then x 20/40 = 7.27."""
+    result = _run("IT-VR", events=(_ferie(3),), weekly_hours=20)
+    ert = _territorial(result)["allowance_ert_veneto_2026-03-regular"]
+    assert ert == Decimal("7.27")
+    whole = _territorial(_run("IT-VR", weekly_hours=20))
+    assert whole["allowance_ert_veneto_2026-03-regular"] == Decimal("8.21")
+
+
+def test_ferie_outside_veneto_change_no_territorial_element() -> None:
+    """Ferie in Milano: no ERT to reduce."""
+    assert _territorial(_run("IT-MI", events=(_ferie(3),))) == {}
 
 
 def test_the_table_of_the_family_is_bundled() -> None:
@@ -220,7 +252,7 @@ def test_the_table_of_the_family_is_bundled() -> None:
         True,
         False,
     )
-    assert (ert.worked_hours_only, err.worked_hours_only) == (True, False)
+    assert (ert.absence_day_divisor, err.absence_day_divisor) == (26, None)
     assert ert.categories is None
     assert err.categories is None
     assert ert.amount_by_level is not None

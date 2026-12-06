@@ -67,11 +67,13 @@ class TerritorialElement(BaseModel):
         day_kind: Days a daily allowance is paid on: days at work
             (``PeriodFacts.presence_days``) or at the site
             (``PeriodFacts.site_presence_days``).
-        worked_hours_only: Whether a monthly allowance is owed only for
-            the hours actually worked (CCRL Veneto panificazione ERT, "per
-            le ore effettivamente lavorate"): the run pays the monthly
-            amount and, in a month with an absence or a leave, records the
-            limitation ``<ccnl id>/territorial_worked_hours``.
+        absence_day_divisor: Days of the month a monthly allowance paid on
+            the days worked is divided into: it loses one of them for each
+            day of absence the clause does not count as worked
+            (:mod:`~ccnl_engine.territorial.absence`; 26 for the ERT of the
+            CCRL Veneto panificazione, maintainer decision of 2026-12-06);
+            ``None`` pays it whole.  An allowance with a divisor is left out
+            of the daily quota of an absence, which would deduct it again.
         provenance: Source of the element; a period may carry its own.
     """
 
@@ -91,7 +93,7 @@ class TerritorialElement(BaseModel):
     extra_months: bool = False
     apprenticeship_pct_relevant: bool | None = None
     day_kind: Literal["work", "site"] = "work"
-    worked_hours_only: bool = False
+    absence_day_divisor: int | None = Field(None, ge=1)
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -111,8 +113,8 @@ class TerritorialElement(BaseModel):
         if self.percentage_base and self.kind not in _PAY_ALLOWANCES:
             msg = f"{self.code}: only a pay allowance joins the percentage base"
             raise ValueError(msg)
-        if self.worked_hours_only and self.kind != "monthly_allowance":
-            msg = f"{self.code}: only a monthly allowance is owed per hour worked"
+        if self.absence_day_divisor is not None and self.kind != "monthly_allowance":
+            msg = f"{self.code}: only a monthly allowance loses days of absence"
             raise ValueError(msg)
         if self.kind == "daily_allowance" and self.extra_months:
             msg = f"{self.code}: a daily allowance is not paid on extra months"

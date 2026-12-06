@@ -27,6 +27,7 @@ from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.errors import DataIntegrityError
 from ccnl_engine.fund.health.models import ContractualFund, FundAmount
+from ccnl_engine.territorial.absence import less_absences
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -104,8 +105,12 @@ def _series(element: TerritorialElement, level_code: str) -> TimeSeries | None:
 
 
 def _allowance(
-    element: TerritorialElement, series: TimeSeries, table: str
+    element: TerritorialElement,
+    series: TimeSeries,
+    table: str,
+    absent_days: Decimal,
 ) -> Allowance:
+    series = less_absences(element.absence_day_divisor, series, absent_days)
     hourly = element.kind == "hourly_allowance"
     zero = TimeSeries(
         periods=(
@@ -124,6 +129,9 @@ def _allowance(
         months_per_year=None if element.extra_months else _MONTHS,
         tfr_relevant=element.tfr_relevant,
         territorial=element.percentage_base,
+        # Its days of absence are taken off already: no daily quota of an
+        # absence deducts it again.
+        absence_relevant=element.absence_day_divisor is None,
         provenance=element.provenance,
     )
     declared = element.apprenticeship_pct_relevant
@@ -171,8 +179,13 @@ def with_territorial_elements(
     category: WorkerCategory | None,
     level_code: str,
     day: date,
+    absent_days: Decimal = Decimal(0),
 ) -> TerritorialOutcome:
     """Return ``ccnl`` with the elements of the table of ``province``.
+
+    ``absent_days`` are the days of absence of the month not counted as
+    worked (:func:`~ccnl_engine.territorial.absence.deducted_days`): an
+    element with an ``absence_day_divisor`` loses them.
 
     Returns:
         The outcome: ``ccnl`` unchanged and no gap when the CCNL has no
@@ -210,7 +223,9 @@ def with_territorial_elements(
         elif element.kind == "daily_allowance":
             daily.append(_daily(element, series))
         else:
-            allowances.append(_allowance(element, series, table.description))
+            allowances.append(
+                _allowance(element, series, table.description, absent_days)
+            )
     return TerritorialOutcome(
         _with(ccnl, level_code, allowances, daily, funds),
         table=table.description,
