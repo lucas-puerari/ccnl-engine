@@ -91,7 +91,7 @@ class TestLoadMetalmeccanico:
         assert by_name["professionalizzante_24"].destination_levels == ("D2",)
         # All tracks have 85/90/95/100% progression
         for track in ccnl.apprenticeship:
-            pcts = [p.percentage for p in track.periods]  # type: ignore[union-attr]
+            pcts = [p.percentage for p in track.periods]
             assert pcts[0] == Decimal("0.85")
             assert pcts[1] == Decimal("0.90")
             assert pcts[2] == Decimal("0.95")
