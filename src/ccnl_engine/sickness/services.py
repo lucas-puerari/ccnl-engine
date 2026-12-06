@@ -48,6 +48,7 @@ _CATEGORY = "category"
 _PAYING_KINDS = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 _FIXED_DIVISORS = {
     DailyDivisorMethod.BY_22: Decimal(22),
+    DailyDivisorMethod.BY_25: Decimal(25),
     DailyDivisorMethod.BY_26: Decimal(26),
     DailyDivisorMethod.BY_30: Decimal(30),
 }
@@ -77,12 +78,11 @@ def _quota(ccnl: CCNL, day: date) -> DailyQuota | None:
     """Return the daily quota of a sick day in force on ``day``.
 
     Returns:
-        The quota, ``None`` without a method, for ``by_25``, whose payable
-        days are not defined, or for ``by_hourly`` without the hourly
-        divisor or the daily hours.
+        The quota, ``None`` without a method, or for ``by_hourly`` without
+        the hourly divisor or the daily hours.
     """
     method = _method(ccnl)
-    if method is None or method is DailyDivisorMethod.BY_25:
+    if method is None:
         return None
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
         return DailyQuota(method, month_working_days(day))

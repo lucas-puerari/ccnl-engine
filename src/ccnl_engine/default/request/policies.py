@@ -169,7 +169,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "base_salary",
         "seniority.career_months",
         _PENDING,
-        "the service months stand for the career of a career-gated allowance",
+        "the service months stand for the career of a career-gated allowance "
+        "or loyalty award",
     ),
     "SeniorityFact.apprenticeship_months": requires_fact(
         "seniority",

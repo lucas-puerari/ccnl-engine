@@ -296,14 +296,14 @@ class TestEmploymentPeriodRuns:
     def test_year_assurance_combines_the_runs(self) -> None:
         """A CCNL without a partial-month rule blocks March and the year once.
 
-        The vetro CCNL records no daily divisor: the hire month is not paid
+        Tessile PMI records no daily divisor: the hire month is not paid
         as a full month, its blocker reaches the year exactly once.
         """
         result = calculate_competence_year(
             year_plan(
                 _YEAR,
-                "vetro-meccanizzato-assovetro",
-                "C",
+                "tessile-pmi-uniontessile",
+                "3",
                 employment_period=EmploymentPeriod(date(_YEAR, 3, 15)),
             ),
             repo=bundled_repository(),

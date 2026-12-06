@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-07-13 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2025-01-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | The scatti di anzianità across the texts of 2000 and 2004 and the renewals of 2002-2025. | corrected | Renewal of 15 February 2017, p. 16: the scatti are abolished from 1 April 2017; no later renewal restores them. seniority_increments (none) is now sourced. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 24 (parte comune), artt. 10 and 14 (operai), artt. 6 and 10 (impiegati) of the testo coordinato of 6 July 2004; the 2017 renewal checked. | corrected | Hourly divisor 173.33 (not 173); overtime, night, holiday and shift premiums of art. 24; trasferta 15% of the daily pay over 25; absences over 25. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
+| 2026-12-06 | claude-opus-5-5 (ai) | The daily quota of 1/25 and the partial month of the operai (art. 9 c. 3-5, art. 10), impiegati (art. 6) and intermedi (art. 8) on the CNEL 605 text. | corrected | The engine had no 25-day rule: a partly employed month, the sick days and an unpaid absence were refused. The text counts daily quotas of presences and absences (art. 9 c. 5) at a 25th (art. 10 c. 2, art. 6 c. 2): now derived on the Mondays to Saturdays, capped at the monthly pay.<br>Operai: past half the month the absent days are deducted (half_month_categories operaio); impiegati and intermedi (art. 8 refers to art. 6 of the impiegati) are paid the days present.<br>The unpaid-absence deduction at a 25th per stated day is supported by art. 9 c. 5 and art. 10 c. 2: a fix, not a side effect. |
 
 ## Salary table
 
@@ -275,6 +276,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Underground daytime overtime is 30% (art. 24 c. 9 f), not modelled apart: the worker underground states the hours as overtime and the 3 points are paid outside. Rotating shifts on a 7 day cycle take the role turni_7_su_7 (Employment.roles).
     
     Fraction of a month of the extra-month ratei: art. 11 c. 4 of the operai gives 'tanti 12simi della gratifica natalizia quanto sono i mesi di servizio prestato' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 (art. 17) is silent too; the apprentices have a clause (n. 10, more than 15 days) the engine does not tell apart. For the operai and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
+    
+    DAILY QUOTA (CNEL 605, operai art. 9 c. 5 and art. 10 c. 2, impiegati art. 6 c. 2, intermedi art. 8): a day is the monthly pay over 25, counted on the Mondays to Saturdays as the twenty-sixth is, never more than one monthly pay. The engine used to refuse a partly employed month, the sick days and an unpaid absence under this quota; they are now derived from the text: a hire or termination mid-month is paid in daily quotas, the operai deducting the absent days once the days present reach half the month; an unpaid absence of whole days is deducted at a 25th a day ('detrazione ... delle quote giornaliere corrispondenti alle assenze'), a fix of the earlier refusal; the sick days take the same quota.
     
 
 ## Raw data
