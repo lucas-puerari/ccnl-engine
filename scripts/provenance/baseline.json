@@ -526,9 +526,6 @@
       "trasporto-aereo-assaeroporti/role_conditional_allowances",
       "trasporto-aereo-assaeroporti/sickness_hospital_and_serious_illness"
     ],
-    "agreement/turismo-confesercenti.json": [
-      "turismo-confesercenti/agenzie_pre_1993_reproportioning"
-    ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
       "turismo-federalberghi-alberghi-minori/apprenticeship_durations_unsourced",
       "turismo-federalberghi-alberghi-minori/extra_months_during_leave",
