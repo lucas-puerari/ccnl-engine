@@ -67,6 +67,11 @@ class TerritorialElement(BaseModel):
         day_kind: Days a daily allowance is paid on: days at work
             (``PeriodFacts.presence_days``) or at the site
             (``PeriodFacts.site_presence_days``).
+        worked_hours_only: Whether a monthly allowance is owed only for
+            the hours actually worked (CCRL Veneto panificazione ERT, "per
+            le ore effettivamente lavorate"): the run pays the monthly
+            amount and, in a month with an absence or a leave, records the
+            limitation ``<ccnl id>/territorial_worked_hours``.
         provenance: Source of the element; a period may carry its own.
     """
 
@@ -86,6 +91,7 @@ class TerritorialElement(BaseModel):
     extra_months: bool = False
     apprenticeship_pct_relevant: bool | None = None
     day_kind: Literal["work", "site"] = "work"
+    worked_hours_only: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -104,6 +110,9 @@ class TerritorialElement(BaseModel):
             raise ValueError(msg)
         if self.percentage_base and self.kind not in _PAY_ALLOWANCES:
             msg = f"{self.code}: only a pay allowance joins the percentage base"
+            raise ValueError(msg)
+        if self.worked_hours_only and self.kind != "monthly_allowance":
+            msg = f"{self.code}: only a monthly allowance is owed per hour worked"
             raise ValueError(msg)
         if self.kind == "daily_allowance" and self.extra_months:
             msg = f"{self.code}: a daily allowance is not paid on extra months"

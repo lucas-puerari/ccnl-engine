@@ -21,7 +21,8 @@ def territorial_issue(ctx: RunContext) -> CalculationIssue | None:
 
     Returns:
         An incomplete issue naming ``work_province`` when the CCNL declares
-        a territorial family and the province is unknown; an incomplete
+        a territorial family of ``every_province`` and the province is
+        unknown, a provisional one for a family of ``listed_provinces``; an incomplete
         rule issue when no table of the family covers the province, or the
         table leaves elements of the worker unpriced; else ``None``.
     """
@@ -29,6 +30,8 @@ def territorial_issue(ctx: RunContext) -> CalculationIssue | None:
     family = contract.ccnl.meta.territorial_family
     province = ctx.request.work_province
     if contract.territorial_gap == "work_province_unknown":
+        if contract.ccnl.meta.territorial_coverage == "listed_provinces":
+            return _listed_province_issue(ctx, family or "")
         return CalculationIssue(
             code="work_province_unknown",
             capability=CAPABILITY,
@@ -65,3 +68,26 @@ def territorial_issue(ctx: RunContext) -> CalculationIssue | None:
             cause=IssueCause.RULE,
         )
     return None
+
+
+def _listed_province_issue(ctx: RunContext, family: str) -> CalculationIssue:
+    """Return the provisional issue of a family with tables in some provinces.
+
+    Returns:
+        A provisional issue naming ``work_province`` and the provinces of
+        the tables: a place of work in one of them adds their elements.
+    """
+    tables = ctx.repo.load_territorial_tables(family)
+    provinces = sorted({p for table in tables for p in table.provinces})
+    return CalculationIssue(
+        code="work_province_unknown",
+        capability=CAPABILITY,
+        message=(
+            f"the CCNL pays the elements of the {family} tables to a worker "
+            f"whose place of work is in {', '.join(provinces)}; the province "
+            "of work is not stated, so the amounts shown leave them out and "
+            "hold elsewhere: state PeriodFacts.work_province"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact=WORK_PROVINCE_FACT,
+    )

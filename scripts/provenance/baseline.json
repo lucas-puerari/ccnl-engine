@@ -461,6 +461,9 @@
       "operai-agricoli-florovivaisti/provincial_profile_scatti",
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
     ],
+    "agreement/panificazione-artigianato-confartigianato.json": [
+      "panificazione-artigianato-confartigianato/territorial_worked_hours"
+    ],
     "agreement/portieri-fabbricati-confedilizia.json": [
       "portieri-fabbricati-confedilizia/c4_first_employment_eligibility",
       "portieri-fabbricati-confedilizia/unpriced_accommodation_and_excluded_profiles"

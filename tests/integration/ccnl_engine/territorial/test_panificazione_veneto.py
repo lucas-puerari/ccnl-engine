@@ -1,0 +1,231 @@
+"""The Veneto table of CCNL panificazione artigianato, priced by hand.
+
+Operaio of a Veneto bakery: the ERT of CCRL Veneto 26/1/2026 art. 32 A
+(p. 22) by level and the E.R.R. of 0.44 a month (art. 32 B, p. 23); in
+2025 the amounts of CCRL 25/7/2022 art. 29 (p. 19) extended by the verbale
+of 17/12/2024.  A province outside Veneto owes neither and raises no issue;
+no province leaves the run provisional.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+    PeriodResult,
+)
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
+from ccnl_engine.inputs import NoPensionFund, PeriodState, Permanent, WorkerCategory
+from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.territorial.loaders import load_territorial_tables
+from ccnl_engine.territorial.rules import with_territorial_elements
+from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.ccnl_engine.support import EMPLOYER
+
+_ENGINE = PayrollEngine.bundled()
+_CCNL = "panificazione-artigianato-confartigianato"
+_LIMITATION = f"{_CCNL}/territorial_worked_hours"
+_VENETO = frozenset({"IT-BL", "IT-PD", "IT-RO", "IT-TV", "IT-VE", "IT-VI", "IT-VR"})
+_ERT = {
+    "A1S": "23.53",
+    "A1": "19.64",
+    "A2": "16.42",
+    "A3": "12.54",
+    "A4": "10.43",
+    "B1": "14.43",
+    "B2": "7.65",
+    "B3S": "6.43",
+    "B3": "6.21",
+    "B4": "5.00",
+}
+
+
+def _run(
+    province: str | None,
+    level: str = "A2",
+    month: tuple[int, int] = (2026, 3),
+    *,
+    ferie: bool = False,
+) -> PeriodResult:
+    year, number = month
+    events = (LeaveTakenEvent(date(year, number, 9), "ferie", Decimal(2)),)  # type: ignore[arg-type]
+    return _ENGINE.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(year, number),
+            payment_date=date(year, number, 27),
+            employment=Employment(
+                ccnl_id=_CCNL,
+                level_code=level,
+                category=(
+                    WorkerCategory.QUADRO if level == "A1S" else WorkerCategory.OPERAIO
+                ),
+                seniority=new_hire(year),
+                roles=frozenset(),
+                tfr_fund=no_tfr_fund(year),
+                tfr_treasury_fund=False,
+                contract_type=Permanent(),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EMPLOYER,
+            facts=PeriodFacts(work_province=province, events=events if ferie else ()),
+            prior_year=RENEWAL_WAIVED,
+            opening_state=PeriodState.zero(),
+        )
+    )
+
+
+def _territorial(result: PeriodResult) -> dict[str, Decimal]:
+    return {
+        item.item_id: item.amount
+        for item in result.pay_items
+        if item.item_id.startswith(("allowance_ert_", "allowance_err_"))
+    }
+
+
+def _territorial_issues(result: PeriodResult) -> list[tuple[str, str]]:
+    return [
+        (i.code, i.status.value)
+        for i in result.issues
+        if i.capability == "territorial_supplement"
+    ]
+
+
+def _territorial_blockers(result: PeriodResult) -> set[tuple[str, str]]:
+    return {
+        (b.code.value, b.detail)
+        for b in result.blockers
+        if b.feature == "territorial_supplement"
+    }
+
+
+@pytest.mark.parametrize(("level", "ert"), sorted(_ERT.items()))
+def test_a_verona_worker_is_paid_the_ert_of_the_level(level: str, ert: str) -> None:
+    """March 2026, Verona: the ERT of art. 32 A and the E.R.R. of art. 32 B."""
+    result = _run("IT-VR", level)
+    assert _territorial(result) == {
+        "allowance_ert_veneto_2026-03-regular": Decimal(ert),
+        "allowance_err_veneto_2026-03-regular": Decimal("0.44"),
+    }
+    assert _territorial_issues(result) == []
+    assert _territorial_blockers(result) == set()
+    assert _LIMITATION not in {lim.id for lim in result.limitations}
+
+
+def test_the_2022_amounts_are_paid_in_2025() -> None:
+    """June 2025, Padova: the art. 29 amount extended by the verbale of 2024.
+
+    The bundle has no tax tables of 2025 for the sector: the transformer
+    alone, on the bundled CCNL and table.
+    """
+    ccnl = load_ccnl(_CCNL)
+    outcome = with_territorial_elements(
+        ccnl,
+        load_territorial_tables("panificazione-artigianato"),
+        "IT-PD",
+        WorkerCategory.QUADRO,
+        "A1S",
+        date(2025, 6, 1),
+    )
+    assert (outcome.gap, outcome.unpriced) == (None, ())
+    paid = {
+        a.code: a.monthly.value_at(date(2025, 6, 1))
+        for a in outcome.ccnl.level_by_code("A1S").fixed_allowances
+        if a.code.endswith("_veneto")
+    }
+    assert paid == {"ert_veneto": Decimal("23.53"), "err_veneto": Decimal("0.44")}
+
+
+def test_a_milano_worker_owes_no_veneto_element_and_no_issue() -> None:
+    """Outside Veneto: same pay as before the table, no provincial issue."""
+    milano, verona = _run("IT-MI"), _run("IT-VR")
+    assert _territorial(milano) == {}
+    assert _territorial_issues(milano) == []
+    assert _territorial_blockers(milano) == set()
+    assert milano.assurance.calculation is verona.assurance.calculation
+    gross = {i.item_id: i.amount for i in milano.pay_items}
+    assert gross["base_salary_2026-03-regular"] == Decimal("1883.17")
+
+
+def test_no_province_leaves_the_run_provisional() -> None:
+    """No province: the Veneto elements left out, a provisional missing fact."""
+    result = _run(None)
+    assert _territorial(result) == {}
+    (issue,) = [i for i in result.issues if i.capability == "territorial_supplement"]
+    assert issue.code == "work_province_unknown"
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.fact == "work_province"
+    assert issue.cause is IssueCause.FACT
+    assert issue.message == (
+        "the CCNL pays the elements of the panificazione-artigianato tables "
+        "to a worker whose place of work is in IT-BL, IT-PD, IT-RO, IT-TV, "
+        "IT-VE, IT-VI, IT-VR; the province of work is not stated, so the "
+        "amounts shown leave them out and hold elsewhere: state "
+        "PeriodFacts.work_province"
+    )
+    assert _territorial_blockers(result) == {("missing_fact", "work_province")}
+
+
+def test_a_month_with_ferie_records_the_worked_hours_limitation() -> None:
+    """Ferie in Verona: the ERT kept whole, the per-hour limitation named."""
+    result = _run("IT-VR", ferie=True)
+    assert _territorial(result)["allowance_ert_veneto_2026-03-regular"] == Decimal(
+        "16.42"
+    )
+    (limitation,) = [lim for lim in result.limitations if lim.id == _LIMITATION]
+    assert limitation.capability == "base_salary"
+    assert limitation.blocks
+    assert ("open_limitation", _LIMITATION) in {
+        (b.code.value, b.detail) for b in result.blockers
+    }
+
+
+def test_ferie_outside_veneto_record_no_limitation() -> None:
+    """Ferie in Milano: no ERT paid, so no per-hour limitation."""
+    result = _run("IT-MI", ferie=True)
+    assert _LIMITATION not in {lim.id for lim in result.limitations}
+
+
+def test_the_table_of_the_family_is_bundled() -> None:
+    """One Veneto table: the ERT per level, the E.R.R. flat, both open-ended."""
+    (table,) = load_territorial_tables("panificazione-artigianato")
+    assert table.provinces == _VENETO
+    assert table.checked_on == date(2026, 12, 6)
+    ert, err = table.elements
+    assert (ert.code, err.code) == ("ert_veneto", "err_veneto")
+    assert (ert.kind, err.kind) == ("monthly_allowance", "monthly_allowance")
+    assert (ert.tfr_relevant, err.tfr_relevant) == (False, False)
+    assert (ert.extra_months, err.extra_months) == (False, False)
+    assert (ert.apprenticeship_pct_relevant, err.apprenticeship_pct_relevant) == (
+        True,
+        False,
+    )
+    assert (ert.worked_hours_only, err.worked_hours_only) == (True, False)
+    assert ert.categories is None
+    assert err.categories is None
+    assert ert.amount_by_level is not None
+    march = date(2026, 3, 1)
+    by_level = ert.amount_by_level.items()
+    assert {code: str(s.value_at(march)) for code, s in by_level} == _ERT
+    a1s = ert.amount_by_level["A1S"]
+    assert [p.valid_from for p in a1s.periods] == [
+        date(2022, 7, 1),
+        date(2025, 1, 1),
+        date(2026, 1, 1),
+    ]
+    assert a1s.periods[-1].valid_until is None
+    assert a1s.period_at(date(2022, 6, 30)) is None
+    assert err.value is not None
+    assert err.value.periods[0].valid_from == date(2021, 1, 1)
+    assert err.value.periods[-1].valid_until is None
+    assert {str(p.value) for p in err.value.periods} == {"0.44"}

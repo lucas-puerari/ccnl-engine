@@ -8,6 +8,8 @@ of the level, a daily allowance a
 a fund rate a :class:`~ccnl_engine.fund.health.models.ContractualFund` the
 CCNL owes.  A CCNL with a family and no province, or a province no table
 covers, is priced without them and names the gap; never a guessed province.
+A family of ``listed_provinces`` (``CCNLMeta.territorial_coverage``) owes
+nothing in a province no table covers: no gap.
 """
 
 from __future__ import annotations
@@ -174,8 +176,9 @@ def with_territorial_elements(
 
     Returns:
         The outcome: ``ccnl`` unchanged and no gap when the CCNL has no
-        family; unchanged with the gap when the province is unknown or no
-        table covers it; else a copy paying the elements of the table that
+        family, or its family lists its provinces and none covers
+        ``province``; unchanged with the gap when the province is unknown
+        or no table covers it; else a copy paying the elements of the table that
         apply to the category and the level on ``day``.  An element that
         repeats the code of an allowance of the level, a fund or a daily
         allowance of the CCNL raises
@@ -187,7 +190,7 @@ def with_territorial_elements(
         return TerritorialOutcome(ccnl, gap="work_province_unknown")
     table = table_for(tables, province)
     if table is None:
-        return TerritorialOutcome(ccnl, gap="territorial_table_missing")
+        return _without_table(ccnl)
     allowances: list[Allowance] = []
     daily: list[DailyPresenceAllowance] = []
     funds: list[ContractualFund] = []
@@ -213,6 +216,18 @@ def with_territorial_elements(
         table=table.description,
         unpriced=tuple(unpriced),
     )
+
+
+def _without_table(ccnl: CCNL) -> TerritorialOutcome:
+    """Return the outcome of a province no table of the family covers.
+
+    Returns:
+        No gap for a family of ``listed_provinces``, which owes nothing
+        there; ``territorial_table_missing`` for one of ``every_province``.
+    """
+    if ccnl.meta.territorial_coverage == "listed_provinces":
+        return TerritorialOutcome(ccnl)
+    return TerritorialOutcome(ccnl, gap="territorial_table_missing")
 
 
 def _with(

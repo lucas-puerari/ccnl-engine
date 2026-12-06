@@ -1,0 +1,1136 @@
+{
+  "family": "panificazione-artigianato",
+  "provinces": [
+    "IT-BL",
+    "IT-PD",
+    "IT-RO",
+    "IT-TV",
+    "IT-VE",
+    "IT-VI",
+    "IT-VR"
+  ],
+  "description": "CCRL Veneto panificazione (CCNL panificazione artigianato)",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+      "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+      "kind": "associazione",
+      "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+      "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+    },
+    {
+      "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+      "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+      "kind": "associazione",
+      "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+      "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+    },
+    {
+      "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+      "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+      "kind": "associazione",
+      "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+      "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+    }
+  ],
+  "elements": [
+    {
+      "code": "ert_veneto",
+      "description": "Elemento regionale transitorio (CCRL Veneto 25/7/2022 art. 29, extended to 31/12/2025 by the verbale of 17/12/2024), consolidated from January 2026 as Elemento Retributivo Territoriale (CCRL 26/1/2026 art. 32 A): monthly by level, omnicomprensivo (it includes the incidence on ferie and tredicesima, so it is paid on no extra month), out of the TFR base; professionalizzante apprentices at their percentage. Paid 'per le ore effettivamente lavorate' (assemblee, cariche sindacali, terapie salvavita, INAIL injury, the first 5 months of maternity and L. 104/1992 hours count as worked).",
+      "kind": "monthly_allowance",
+      "amount_by_level": {
+        "A1S": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "23.53",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "A1 S 23,53",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row A1 S"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "23.53",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row A1 S: 23,53), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "23.53",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "A1 S 23,53",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row A1 S"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "A1": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "19.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "A1 19,64",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row A1"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "19.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row A1: 19,64), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "19.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "A1 19,64",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row A1"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "A2": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "16.42",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "A2 16,42",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row A2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "16.42",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row A2: 16,42), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "16.42",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "A2 16,42",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row A2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "A3": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "12.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "A3 12,54",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row A3"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "12.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row A3: 12,54), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "12.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "A3 12,54",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row A3"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "A4": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "10.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "A4 10,43",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row A4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "10.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row A4: 10,43), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "10.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "A4 10,43",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row A4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "B1": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "14.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "B1 14,43",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row B1"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "14.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row B1: 14,43), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "14.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "B1 14,43",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row B1"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "B2": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "7.65",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "B2 7,65",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row B2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "7.65",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row B2: 7,65), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "7.65",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "B2 7,65",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row B2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "B3S": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "6.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "B3 S 6,43",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row B3 S"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "6.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row B3 S: 6,43), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "6.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "B3 S 6,43",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row B3 S"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "B3": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "6.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "B3 6,21",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row B3"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "6.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row B3: 6,21), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "6.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "B3 6,21",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row B3"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        },
+        "B4": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": "2025-01-01",
+              "value": "5.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                    "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                  },
+                  "quote": "B4 5,00",
+                  "page": "19",
+                  "section": "Art. 29 (parte panificazione), table Valore ERT mensile, row B4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2022-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "5.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-proroga-2024-12-17",
+                    "title": "Verbale di accordo per la proroga del CCRL Veneto alimentare e panificazione, signed 17 December 2024",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+                    "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+                  },
+                  "quote": "viene prorogata l'erogazione dell'elemento regionale transitorio (ERT) fino al 31/12/2025 da corrispondere negli importi e secondo le modalità previste dal medesimo articolo",
+                  "page": "2",
+                  "section": "Point 2 (art. 29 CCRL 25/07/2022)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "The amount of art. 29 CCRL 2022 (p. 19, row B4: 5,00), extended unchanged to 31/12/2025."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "5.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                    "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                    "kind": "associazione",
+                    "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                    "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                  },
+                  "quote": "B4 5,00",
+                  "page": "22",
+                  "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row B4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+              }
+            }
+          ]
+        }
+      },
+      "tfr_relevant": false,
+      "extra_months": false,
+      "apprenticeship_pct_relevant": true,
+      "worked_hours_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+            "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+            "kind": "associazione",
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+            "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+          },
+          "quote": "A1 S 23,53",
+          "page": "22",
+          "section": "Art. 32 A (parte panificazione), table Valore ERT mensile, row A1 S"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+      }
+    },
+    {
+      "code": "err_veneto",
+      "description": "Elemento retributivo regionale of the Veneto interconfederal agreement of 23/8/1989 (CCRL 25/7/2022 art. 36; CCRL 26/1/2026 art. 32 B): 0.44 a month to every employee, on its own payslip line; apprentices at a fixed 100%. Out of the TFR base and paid on no extra month like the ERT (maintainer decision of 2026-12-06: the texts state neither).",
+      "kind": "monthly_allowance",
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2021-01-01",
+            "valid_until": "2026-01-01",
+            "value": "0.44",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccrl-veneto-alimentazione-panificazione-2022-07-25",
+                  "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 25 July 2022",
+                  "kind": "associazione",
+                  "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+                  "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+                },
+                "quote": "Viene confermata altresì l'erogazione dell'ERR (elemento retributivo regionale) previsto dall'accordo interconfederale del 23 agosto 1989, da corrispondere a tutti i dipendenti, ivi compresi gli apprendisti (in misura fissa 100%) e pari ad € 0,44 mensili (€ 0,00254 orarie).",
+                "page": "22",
+                "section": "Art. 36 ERR (disposizioni finali)"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                "effective_from": "2021-01-01"
+              },
+              "transformation": "The CCRL runs from 1/1/2021 (art. 2, p. 4) and keeps its effects until the renewal, which the CCRL of 26/1/2026 is."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.44",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+                  "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+                  "kind": "associazione",
+                  "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+                  "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+                },
+                "quote": "È confermata l'erogazione dell'E.R.R. (Elemento Retributivo Regionale) previsto dall'accordo interconfederale 23/08/1989, da corrispondere a tutti i dipendenti, ivi compresi gli apprendisti professionalizzanti (in misura fissa 100%) e pari a € 0,44 mensili (€ 0,00254 orari).",
+                "page": "23",
+                "section": "Art. 32 B (parte panificazione)"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+            }
+          }
+        ]
+      },
+      "tfr_relevant": false,
+      "extra_months": false,
+      "apprenticeship_pct_relevant": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccrl-veneto-alimentazione-panificazione-2026-01-26",
+            "title": "CCRL Veneto alimentare artigiano, alimentare non artigiano fino a 15 dipendenti, panificazione e altre attività, signed 26 January 2026",
+            "kind": "associazione",
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+            "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+          },
+          "quote": "È confermata l'erogazione dell'E.R.R. (Elemento Retributivo Regionale) previsto dall'accordo interconfederale 23/08/1989, da corrispondere a tutti i dipendenti, ivi compresi gli apprendisti professionalizzanti (in misura fissa 100%) e pari a € 0,44 mensili (€ 0,00254 orari).",
+          "page": "23",
+          "section": "Art. 32 B (parte panificazione)"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-panificazione-ert-veneto-table",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "The CCRL runs to 31/12/2028 and keeps its effects until the renewal (art. 2, p. 4): open end."
+      }
+    }
+  ]
+}

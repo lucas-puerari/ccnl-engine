@@ -1,0 +1,127 @@
+"""Where a family has tables: in every province, or in the listed ones only."""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import TYPE_CHECKING
+
+import pytest
+from pydantic import ValidationError
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.territorial.models import TerritorialElement
+from ccnl_engine.territorial.rules import with_territorial_elements
+from tests.mutation.ccnl_engine.territorial.builders import (
+    PROVENANCE,
+    element,
+    series,
+    table,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.territorial.rules import TerritorialOutcome
+
+_DAY = date(2026, 3, 1)
+
+
+def _ccnl(coverage: str) -> CCNL:
+    ccnl = load_ccnl("edilizia-ance")
+    meta = ccnl.meta.model_copy(update={"territorial_coverage": coverage})
+    return ccnl.model_copy(update={"meta": meta})
+
+
+def _apply(ccnl: CCNL, province: str | None) -> TerritorialOutcome:
+    evr = element("evr", "monthly_allowance", value=series("50.00"))
+    return with_territorial_elements(
+        ccnl, (table(evr),), province, WorkerCategory.OPERAIO, "1", _DAY
+    )
+
+
+def test_every_province_is_the_default() -> None:
+    """Edilizia ANCE keeps a gap for a province without a Cassa Edile."""
+    assert load_ccnl("edilizia-ance").meta.territorial_coverage == "every_province"
+
+
+def test_panificazione_lists_its_provinces() -> None:
+    """Panificazione reads the Veneto table and owes nothing elsewhere."""
+    meta = load_ccnl("panificazione-artigianato-confartigianato").meta
+    assert meta.territorial_family == "panificazione-artigianato"
+    assert meta.territorial_coverage == "listed_provinces"
+
+
+def test_a_listed_family_owes_nothing_in_an_uncovered_province() -> None:
+    """Ragusa under listed provinces: the CCNL unchanged, no gap."""
+    ccnl = _ccnl("listed_provinces")
+    outcome = _apply(ccnl, "IT-RG")
+    assert outcome.ccnl is ccnl
+    assert (outcome.gap, outcome.table, outcome.unpriced) == (None, None, ())
+
+
+def test_every_province_names_an_uncovered_province() -> None:
+    """Ragusa under every province: the CCNL unchanged, the table missing."""
+    ccnl = _ccnl("every_province")
+    outcome = _apply(ccnl, "IT-RG")
+    assert outcome.ccnl is ccnl
+    assert outcome.gap == "territorial_table_missing"
+
+
+def test_a_listed_family_still_names_an_unknown_province() -> None:
+    """No province: the gap stays, the issue decides how much it weighs."""
+    ccnl = _ccnl("listed_provinces")
+    outcome = _apply(ccnl, None)
+    assert outcome.ccnl is ccnl
+    assert outcome.gap == "work_province_unknown"
+
+
+def test_a_listed_family_pays_a_covered_province() -> None:
+    """Modena under listed provinces: the EVR of the table is paid."""
+    outcome = _apply(_ccnl("listed_provinces"), "IT-MO")
+    assert outcome.gap is None
+    codes = [a.code for a in outcome.ccnl.level_by_code("1").fixed_allowances]
+    assert codes[-1] == "evr"
+
+
+def test_listed_provinces_needs_a_family() -> None:
+    """A coverage without a family has no tables to list."""
+    meta = load_ccnl("edilizia-ance").meta
+    data = meta.model_dump(mode="json")
+    with pytest.raises(ValidationError, match="needs a territorial_family"):
+        type(meta).model_validate({
+            **data,
+            "territorial_family": None,
+            "territorial_coverage": "listed_provinces",
+        })
+    unlisted = type(meta).model_validate({**data, "territorial_family": None})
+    assert unlisted.territorial_coverage == "every_province"
+
+
+def test_an_unknown_coverage_is_rejected() -> None:
+    """Only the two coverages exist."""
+    meta = load_ccnl("edilizia-ance").meta
+    data = meta.model_dump(mode="json")
+    with pytest.raises(ValidationError):
+        type(meta).model_validate({**data, "territorial_coverage": "some"})
+
+
+@pytest.mark.parametrize("kind", ["hourly_allowance", "daily_allowance"])
+def test_only_a_monthly_allowance_is_owed_per_hour_worked(kind: str) -> None:
+    """The flag names a monthly amount paid on the hours worked."""
+    with pytest.raises(ValidationError, match="only a monthly allowance"):
+        TerritorialElement.model_validate({
+            "code": "ert",
+            "description": "ERT",
+            "kind": kind,
+            "value": series("1.00"),
+            "worked_hours_only": True,
+            "provenance": PROVENANCE,
+        })
+
+
+def test_a_monthly_allowance_may_be_owed_per_hour_worked() -> None:
+    """A monthly allowance takes the flag; it is off by default."""
+    data = element("ert", "monthly_allowance", value=series("1.00"))
+    assert TerritorialElement.model_validate(data).worked_hours_only is False
+    flagged = TerritorialElement.model_validate({**data, "worked_hours_only": True})
+    assert flagged.worked_hours_only is True
