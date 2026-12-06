@@ -181,3 +181,22 @@ def test_a_partial_month_without_a_rule_stays_open() -> None:
     assert "igiene-ambientale-utilitalia/contractual_fund_partial" in {
         limitation.id for limitation in result.assurance.limitations
     }
+
+
+def test_part_time_with_a_rule_is_not_open() -> None:
+    """Previambiente: not reproportioned for part time, a rule, not a gap."""
+    employment = Employment(
+        ccnl_id="igiene-ambientale-utilitalia",
+        level_code="D1",
+        seniority=new_hire(),
+        pension_fund=NoPensionFund(),
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        contract_type=Permanent(),
+    )
+    result = regular_period(
+        employment=employment, month=3, current_year=employment_only()
+    )
+    assert "igiene-ambientale-utilitalia/contractual_fund_partial" not in {
+        limitation.id for limitation in result.assurance.limitations
+    }
