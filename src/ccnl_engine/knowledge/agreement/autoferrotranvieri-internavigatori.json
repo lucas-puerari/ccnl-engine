@@ -10,7 +10,7 @@
       "reason": "Local public transport by bus, tram, metro and inland navigation.",
       "related": []
     },
-    "tax_sector": "terziario",
+    "tax_sector": "industria",
     "signatories": [
       "AGENS",
       "ASSTRA",
@@ -116,17 +116,8 @@
         "text": "APPRENTICESHIP: CCNL Art. 36-bis (apprendistato professionalizzante). No wage reduction: the apprentice earns 100% of the destination parametro from day one; the track therefore covers every parametro. Source: Art. 36-bis per AGENS circular 20/03/2025."
       },
       {
-        "kind": "simplification",
-        "text": "INPS reuses 2026-terziario.json. The Autoferrotranvieri sector (TPL) includes both public-owned (ex-gestione governativa) and private operators. INPS classification is TERZIARIO for private TPL companies (confirmed by ASSTRA/ANAV membership profile and INPS contribution circulars for the trasporti locali sector). SIMPLIFICATION: some publicly-owned TPL operators may have different INPS contribution schemes; this file models private-sector employers.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "public_operator_inps_scheme",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the INPS contribution scheme of publicly-owned TPL operators and a request field to select it."
-        }
+        "kind": "source",
+        "text": "INPS: the TPL companies are classified in the industria, c.s.c. 1.15.01 and 1.15.03 (INPS circ. 27/2016 p. 7: the companies 'sia pubbliche che private' of the autofiloferrotranviari and inland navigation services), and read the 2026 and 2027 industria rates with these changes. Outside the cassa integrazione guadagni, they pay the Fondo di solidarietà per il personale delle aziende di trasporto pubblico (art. 26 D.Lgs. 148/2015, circ. 27/2016 p. 3) in place of CIGO, CIGS and FIS (the assegno of the fund covers the ordinary and the extraordinary causes, circ. 38/2024 p. 6): 0.50%, two thirds employer and one third worker, at every headcount, every employee but the dirigenti (circ. 38/2024 p. 4; parameters.solidarity_fund). Sickness: since 1 January 2005 the INPS sickness treatment of the workers of R.D. 148/1931 follows the industria (L. 311/2004 art. 1 c. 148): the operai are covered and pay the 2.22% (at the industria level since L. 488/1999 art. 49 c. 4), the impiegati are not covered and pay no sickness contribution (INPS circ. 102/2005 pp. 2-3), so the run reads the INPS qualifica of the worker (Employment.category, operaio or impiegato: the CCNL levels name none); the employer-paid treatment of the CCNL does not exempt the operai, as D.L. 112/2008 art. 20 c. 1-bis charges the contribution from 1 May 2011 to the employers who pay the treatment themselves. Public ownership: no rate depends on it in 2026; the companies of the State, of public bodies and of local bodies privatised or of mixed capital pay maternity and the operai sickness from 2009 (D.L. 112/2008 art. 20 c. 2); no source read gives them a NASpI, CUAF or maternity rate of their own: they are the industria ones. IVS 33% (23.81 employer, 9.19 worker), the FPLD with the separate account of the autoferrotranvieri (INPS circ. 134/2019 p. 6). The 32.65% of the gestioni governative or regionali with c.a. 3G (same circular, p. 7) is the rate of the contribuzione correlata of their staff hired after 1995, not a rate of the pay, and no current source gives such employers a different rate: they read the ordinary rates (maintainer decision of 2026-12-06 (general criterion: closest existing input for a rare case))."
       },
       {
         "kind": "info",
@@ -910,6 +901,44 @@
           "verified_at": "2026-11-14T22:30:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-14-ai-autoferrotranvieri-priamo"
+        }
+      }
+    },
+    "solidarity_fund": {
+      "code": "FONDO_SOLIDARIETA_TRASPORTO_PUBBLICO",
+      "wage_integration_tiers": [
+        {
+          "max_employees": null,
+          "employer_rate": "0.0033333",
+          "employee_rate": "0.0016667"
+        }
+      ],
+      "covers_executives": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-38-2024",
+            "title": "INPS Circolare n. 38 del 27 febbraio 2024, Fondo di solidarietà per il personale delle aziende di trasporto pubblico",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/02/Circolare_14492/Allegati/14773_Circolare-numero-38-del-27-02-2024.pdf",
+            "published_on": "2024-02-27",
+            "sha256": "228ea892ec4cefc624770be896d7e0258291e9c1e0c66bf22fe258979dd44ced"
+          },
+          "page": "4",
+          "section": "Par. 2, Ambito di applicazione e contribuzione ordinaria",
+          "quote": "dalle aziende del trasporto pubblico, a prescindere dal numero dei dipendenti, è dovuto mensilmente al Fondo – per il finanziamento delle prestazioni di cui all’articolo 5, comma 1, lettere a) e b), del D.I. del 29 agosto 2023, e per la relativa contribuzione correlata – un contributo ordinario dello 0,50% (di cui due terzi a carico del datore di lavoro e un terzo a carico dei lavoratori), calcolato sulla retribuzione imponibile ai fini previdenziali di tutti i lavoratori dipendenti, compresi gli apprendisti con qualsiasi tipo di contratto e i lavoratori a domicilio, a esclusione dei dirigenti"
+        },
+        "transformation": "Thirds of 0.50%, 0.33333 employer and 0.16667 worker, for every headcount (from October 2023 also up to 5 employees, who left the FIS, same page), in place of the CIGO and CIGS shares of the industria rates (1.70 up to 15 employees; 2.00 and 0.60 plus 0.30 worker of CIGS up to 50; 2.00, 0.60 and 0.30 above): the TPL companies are a sector outside the cassa integrazione guadagni whose fund is that of art. 26 D.Lgs. 148/2015 (INPS circ. 27/2016 p. 3), and the assegno of the fund covers both the ordinary causes of art. 11 and the extraordinary ones of art. 21 D.Lgs. 148/2015, also above 15 employees (circ. 38/2024 p. 6: 'possono presentare istanze al Fondo per tutte le causali straordinarie'), so no CIGS is due either. Every employee but the dirigenti, apprentices and fixed terms included.",
+        "note": "Only the ordinary contribution: the additional contribution of 1.5% to 12% on a benefit paid (circ. 38/2024 pp. 8-9) is not a rate of the pay.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-tpl-inps"
         }
       }
     }
@@ -6284,7 +6313,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "905d63797b8016af85759ea034c106e11e53000140383d1a9058373d5bd9842d",
+    "source_hash": "66f82f61f9350c7c655da35c7b6b5524cdc925e7694ddbf28492a5c0120a0dd0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6682,6 +6711,47 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-autoferrotranvieri-internavigatori-tpl-inps",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS position of the TPL companies: sector, solidarity fund, sickness, public ownership and the c.a. 3G; closes public_operator_inps_scheme.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/02/Circolare_14492/Allegati/14773_Circolare-numero-38-del-27-02-2024.pdf",
+            "sha256": "228ea892ec4cefc624770be896d7e0258291e9c1e0c66bf22fe258979dd44ced"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2016/02/Circolare_5114/Allegati/6473_Circolare-numero-27-del-11-02-2016.pdf",
+            "sha256": "e6acdff529af21113bb78578879034a90b7da5051760ef25e5361f0973987a55"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20102%20del%205-9-2005.pdf",
+            "sha256": "46c2cc47d9e62cda33ee778097c39f93a4e5bff8381d5e9efbe2bbbf611d7448"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2019/11/Circolare_1459/Allegati/5437_Circolare-numero-134-del-13-11-2019.pdf",
+            "sha256": "73c2fcc8dc582b01810801b1a4b43a4c32de1d034135a9772fbe4badcc4794d1"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2008-06-25;112~art20!vig=2026-12-06",
+            "sha256": "574b463e55031bdca0d793b625da46261fd085562ee5b43b90287b19c2ba4b9a"
+          }
+        ],
+        "findings": [
+          "The file read the terziario rates: FIS and CIGS of the terziario, maternity 0.24 and a 2.44 sickness for the impiegati too. The TPL companies are industria (c.s.c. 1.15.01, 1.15.03), outside the CIG, in the Fondo TPL at 0.50% at every headcount: the industria rates with the fund in place of CIGO and CIGS.",
+          "Sickness follows the industria since 2005 (L. 311/2004 art. 1 c. 148; circ. 102/2005): operai 2.22, impiegati none; D.L. 112/2008 art. 20 c. 1-bis and c. 2 leave no exemption for the employer-paid treatment nor for the public companies.",
+          "The c.a. 3G rate of circ. 134/2019 is a contribuzione correlata rate: the ordinary rates apply, by maintainer decision of 2026-12-06 (general criterion: closest existing input for a rare case)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.tax_sector",
+          "parameters.solidarity_fund",
+          "coverage.notes.public_operator_inps_scheme"
         ]
       }
     ]

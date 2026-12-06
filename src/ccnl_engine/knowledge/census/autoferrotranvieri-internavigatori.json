@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "autoferrotranvieri-internavigatori",
-  "requirements": [
-    {
-      "id": "public_operator_inps_scheme",
-      "institute": "inps_employer",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "INPS reuses 2026-terziario.json. The Autoferrotranvieri sector (TPL) includes both public-owned (ex-gestione governativa) and private operators. INPS classification is TERZIARIO for private TPL companies (confirmed by ASSTRA/ANAV membership profile and INPS contribution circulars for the trasporti locali sector). SIMPLIFICATION: some publicly-owned TPL operators may have different INPS contribution schemes; this file models private-sector employers.",
-      "calculation": "ccnl/autoferrotranvieri-internavigatori:coverage.notes",
-      "state": "unverified",
-      "remediation": "Model the INPS contribution scheme of publicly-owned TPL operators and a request field to select it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
