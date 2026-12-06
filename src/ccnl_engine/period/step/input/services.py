@@ -247,7 +247,7 @@ def amounts_input(
         ulteriore_plan=ulteriore,
         installment_run=ctx.installment_run,
         withholding_agent=ctx.withholding_agent,
-        pension=pension_terms(ctx, totals.irpef_base),
+        pension=pension_terms(ctx, totals.irpef_base + totals.paid_sick_gap),
         contractual_fund=contractual_run(ctx),
         conguaglio=ctx.conguaglio,
         surtax_obligations=ctx.opening.cash.obligations.surtax,

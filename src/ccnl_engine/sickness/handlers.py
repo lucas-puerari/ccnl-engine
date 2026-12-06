@@ -213,5 +213,6 @@ def _handle_sickness_episode(
         SickDayKind.CARENZA
     )
     effect.sick_days = pay.sick_days
+    effect.paid_sick_gap = pay.paid_gap
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
     return effect

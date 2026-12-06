@@ -71,8 +71,8 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
 
     Args:
         ctx: Context of the run.
-        event_pay: Pay the events of the run add or take away (their IRPEF
-            base: the INPS indemnities the payslip advances included).
+        event_pay: Pay the events of the run add or take away, a sick day
+            the payslip pays counted as paid.
 
     Returns:
         ``None`` when the worker is not enrolled or the enrolment is
@@ -163,10 +163,10 @@ def paid_share(ctx: RunContext, event_pay: Decimal) -> Decimal:
 
     Previambiente art. 65 c. 8: with a paid absence the contribution "è
     commisurato alla retribuzione corrisposta": the gross of the pay chain
-    and what the events add or take away (``event_pay``), the INPS
-    indemnities the payslip advances included (art. 43 C: the whole net pay
-    "mediante integrazione delle indennità [...] anticipate"; maintainer
-    decision of 2026-12-06, worker-favourable reading).
+    and what the events add or take away (``event_pay``), a sick day the
+    payslip pays, by the employer or as an advance of the INPS indemnity,
+    counted as paid (maintainer decision of 2026-12-06), so such a month
+    is paid in full.
 
     Returns:
         That pay over the gross of a fully employed regular month, from
