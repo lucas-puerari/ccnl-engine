@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
 from ccnl_engine.compensation.cohort.rules import with_hire_cohort
+from ccnl_engine.compensation.entry.absences import known_absences
 from ccnl_engine.compensation.entry.transition import require_effective_salary
 from ccnl_engine.compensation.fixed_term.rules import (
     with_fixed_term_pay,
@@ -194,6 +195,7 @@ def load_contract(
             request.employment_period.started_on if request.employment_period else None
         ),
         seniority=request.seniority,
+        absent=known_absences(request, ccnl, level),
     )
     date_ctx = EffectiveDateContext.from_period(
         period_id.year, period_id.month, tctx.payment

@@ -39,6 +39,7 @@ def earned_seniority(
     *,
     worker_category: WorkerCategory | None,
     roles: frozenset[str] = frozenset(),
+    months_at_change: int | None = None,
 ) -> Decimal:
     """Return the seniority of a worker who stated the increments matured.
 
@@ -51,16 +52,27 @@ def earned_seniority(
         as_of: Date the CCNL amounts are read at.
         worker_category: Category of the worker.
         roles: Professional profiles of the worker.
+        months_at_change: Months on the eve of a cadence change, if any.
 
     Returns:
         The stated amount plus the CCNL amount of the increments matured
         since the fact date, never beyond the maximum count of the level.
     """
     then = _resolve_seniority_count(
-        increments, level_code, None, months_then, worker_category=worker_category
+        increments,
+        level_code,
+        None,
+        months_then,
+        worker_category=worker_category,
+        months_at_change=months_at_change,
     )
     now = _resolve_seniority_count(
-        increments, level_code, None, months_now, worker_category=worker_category
+        increments,
+        level_code,
+        None,
+        months_now,
+        worker_category=worker_category,
+        months_at_change=months_at_change,
     )
     room = seniority_maximum(increments, level_code, worker_category) - earned.count
     extra = max(0, min(now - then, room))
@@ -92,6 +104,7 @@ def promoted_seniority(
     *,
     worker_category: WorkerCategory | None,
     roles: frozenset[str] = frozenset(),
+    months_at_change: int | None = None,
 ) -> Decimal:
     """Return the seniority of a worker promoted since the last increment.
 
@@ -109,6 +122,7 @@ def promoted_seniority(
         as_of: Date the CCNL amounts are read at.
         worker_category: Category of the worker.
         roles: Professional profiles of the worker.
+        months_at_change: Months on the eve of a cadence change, if any.
 
     Returns:
         The increments matured on the promotion at the amounts of
@@ -116,10 +130,20 @@ def promoted_seniority(
         increment at the amounts of ``level_code``.
     """
     then = _resolve_seniority_count(
-        increments, from_level, None, months_then, worker_category=worker_category
+        increments,
+        from_level,
+        None,
+        months_then,
+        worker_category=worker_category,
+        months_at_change=months_at_change,
     )
     now = _resolve_seniority_count(
-        increments, level_code, None, months_now, worker_category=worker_category
+        increments,
+        level_code,
+        None,
+        months_now,
+        worker_category=worker_category,
+        months_at_change=months_at_change,
     )
     level, count = (from_level, then) if now <= then else (level_code, now)
     return _seniority_amount(

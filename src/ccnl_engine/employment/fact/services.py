@@ -34,6 +34,7 @@ from ccnl_engine.employment.fact.province import territorial_issue
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
 from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issue
 from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.employment.lodging.rules import lodging_issues
 from ccnl_engine.event.facade import AbsenceEvent
 
 if TYPE_CHECKING:
@@ -271,8 +272,8 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
 
     Returns:
         The full time, no-pay, roles, provincial element, company premium,
-        INPS sector, CIGO activity, sub-sector, provincial table and patron
-        option issues, each ``None`` when not raised.
+        INPS sector, CIGO activity, sub-sector, provincial table, patron
+        option and service lodging issues, each ``None`` when not raised.
     """
     return (
         level_start_issue(ctx),
@@ -289,4 +290,5 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         subsector_issue(ctx),
         territorial_issue(ctx),
         patron_option_issue(ctx),
+        *lodging_issues(ctx),
     )

@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 68 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 101 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-30 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement band. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The normale paga oraria of art. 117 against the signed renewal of 30.10.2025. | corrected | The file divided every profile by 173 on the minimo only; art. 117 divides the profiles A by 208 or 195 and takes the elements of art. 119. |
+| 2026-12-06 | claude-opus-5-5 (ai) | Closure of the open items by maintainer decision of 2026-12-06 against the signed renewal of 30.10.2025. | corrected | Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06).<br>C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06).<br>A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority.<br>C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06).<br>The pre-2004 frozen scatti of art. 125 c. 5 are the worker's EarnedIncrements (SeniorityFact.earned); the limitation no longer lists them.<br>C4 1° impiego: maternity, paternity, parental leave and injury count as effective service by law and by art. 95 c. 2; absences of hours add up to days at the worker's daily hours (coordinator correction of 2026-12-06).<br>Art. 44 c. 9: the 27% rotating-shift premium of the porters with lodging modelled as day and night shift bands on the salario; the C1/C2 premiums of art. 63 recorded as the text's reading (coordinator correction of 2026-12-06).<br>Service lodging substitutes modelled (heating 33.96 by heating months, probation housing 123.31, non-resident 11.50 a room, stated energy value and autonomous refund); art. 115 allowances are individual elements; the limitation unpriced_accommodation_and_excluded_profiles is closed (coordinator correction of 2026-12-06).<br>C4 1° impiego: sickness counts as service (art. 2110 c. 3 c.c.) and no longer pushes the end of the entry pay; only unpaid absences and extraordinary leave do (maintainer decision of 2026-12-06). |
 
 ## Salary table
 
@@ -77,6 +78,8 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
+| `C1` | C1 — quadro (administrative manager, art. 18); monthly stipendio, no hours limit under art. 62 c. 2, no overtime | € 2,326.44 | 2028-01-01 |
+| `C2` | C2 — impiegato con funzioni ad alto contenuto professionale (art. 18); monthly stipendio, no hours limit under art. 62 c. 2, no overtime | € 2,133.41 | 2028-01-01 |
 | `C3` | C3 — custode qualificato (qualified custodian, senior grade) | € 1,868.50 | 2028-01-01 |
 | `B1` | B1 — portiere con mansioni di custodia (senior doorman with custody duties) | € 1,580.47 | 2028-01-01 |
 | `C4` | C4 — custode (custodian, 40 h/week without accommodation) | € 1,573.72 | 2028-01-01 |
@@ -93,7 +96,7 @@ Latest effective values per level (monthly gross, EUR).
 | `B4` | B4 — addetto pulizie aree comuni (common areas cleaner) | € 1,396.57 | 2028-01-01 |
 | `A7` | A7 — porter with service accommodation (48 hours/week); full-time monthly base and level-specific hourly divisor | € 1,352.29 | 2028-01-01 |
 | `A6` | A6 — porter without service accommodation (45 hours/week); full-time monthly base and level-specific hourly divisor | € 1,352.29 | 2028-01-01 |
-| `C4_PRIMO_IMPIEGO` | C4 first-employment office clerk; caller selects only during the first 12 months of effective service, then switches to C4 | € 1,342.66 | 2028-01-01 |
+| `C4_PRIMO_IMPIEGO` | C4 first-employment office clerk: the caller states the first job by selecting it; the engine pays C4 once 12 months of effective service from the hire date are past | € 1,342.66 | 2028-01-01 |
 | `B5` | B5 — pulitore/lavascale (cleaner/stair cleaner) | € 1,315.60 | 2028-01-01 |
 | `A5` | A5 — porter without service accommodation (45 hours/week); full-time monthly base and level-specific hourly divisor | € 1,290.53 | 2028-01-01 |
 | `A2` | A2 — porter with service accommodation (48 hours/week); full-time monthly base and level-specific hourly divisor | € 1,290.53 | 2028-01-01 |
@@ -126,6 +129,8 @@ Latest effective values per level (monthly gross, EUR).
 | `D2` | € 10.00 |
 | `D3` | € 10.00 |
 | `D4` | € 10.00 |
+| `C1` | € 23.33 |
+| `C2` | € 20.00 |
 
 ## Apprenticeship
 
@@ -140,20 +145,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "portieri-fabbricati-confedilizia/unpriced_accommodation_and_excluded_profiles · base_salary · impact yes · open"
-    A1-A9: monthly conglobated salary and ordinary hourly base are available for full-time workers; other pay elements remain limited. A1, A3, A5, A6, A8 work 45 hours/week (Art. 49; hourly divisor 195 under Art. 117(2)); A2, A4, A7, A9 with accommodation work 48 hours/week (Art. 43; hourly divisor 208 under Art. 117(1)). The A-profile hourly coefficients are modelled per level. Free accommodation, electricity, water and heating under Art. 119 are not fully priced: Table A-bis prints only conventional TFR values (accommodation EUR 19.34, energy EUR 1.72, heating EUR 1.72), not a general monthly remuneration value; modelling these as an in-kind allowance would incorrectly include them in other bases. Substitute accommodation and heating depend on conditions not represented here. A-profile post-2004 seniority steps are EUR 10.00 per triennium (Art. 125); the pre-2004 frozen value and historical maturation rules require individual history. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate. C1 and C2 remain excluded (technical or administrative managers without a fixed hourly ceiling under Art. 62(2)).
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** A-profile hourly coefficients and ordinary hourly base are modelled; accommodation-dependent bases need TFR-only in-kind valuation. C1/C2 need separate schedule evidence.
-
-!!! warning "portieri-fabbricati-confedilizia/c4_first_employment_eligibility · base_salary · impact yes · open"
-    FIRST-EMPLOYMENT C4: select C4_PRIMO_IMPIEGO only for a first-employment office clerk during at most 12 months of effective service. The engine cannot measure effective service or verify first employment; the caller must switch to C4 when eligibility expires. Elapsed calendar months are not a substitute for effective service. The published entry-rate table ends on 31 December 2028; the data model requires an open-ended final period, so a mandatory cutoff redirects to regular C4 on 1 January 2029 rather than paying the entry rate after its published end. The source does not specify an entry rate for 2029.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Caller verifies first employment and effective service and switches to C4 after at most 12 months; elapsed-month transition does not measure effective service.
 
 !!! note "portieri-fabbricati-confedilizia/b5_short_schedule_premium · base_salary · impact yes · resolved"
     B5 SHORT SCHEDULE (art. 122 c. 2, PDF p. 75): a B5 worker with stated weekly hours below 8 receives 15% of the salario conglobato as allowance B5_ORARIO_RIDOTTO, proportioned to the hours like the conglobato. The percentage base is the conglobato alone, without scatti or individual elements (art. 122 c. 1 lett. a); a worker without stated weekly hours is treated as full time and receives nothing.
@@ -341,6 +332,14 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Artt. 126, 127, 128 c. 3 - Scatti di anzianità (profili B, C, D), p. 76-78): no increment during the apprenticeship: 'L'eventuale periodo di apprendistato non sarà considerato utile agli effetti degli scatti di anzianità.' seniority_increments.apprentice_amount 0. OCR of the scan; art. 36 c. 5 admits apprentices only to profiles B, C and D, whose three articles carry the same comma.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 105 c. 7, CCNL (CNEL archive, PDF in base64), PDF p. 55, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/238224, sha256 8e06dc0540dce0b2e2d06329ea732f7ae5e0eabc1df519ba1eac6e1d6d16d2b6): 'Durante la malattia il lavoratore ha diritto alla conservazione del posto fino a 180 giorni di calendario per ogni evento, con il massimo di 180 giorni nell'arco di un anno civile, per tale intendendosi il periodo dal 1° gennaio al 31 dicembre di ogni anno.' Modelled as sickness_rules.comporto_calendar_year with max_duration_days 180.
+    
+    SERVICE LODGING SUBSTITUTES (coordinator correction of 2026-12-06): Tables A to A-quater (PDF pp. 3, 5, 7, 9) print the substitutes: heating EUR 33.96 a month of the local heating period (art. 119 c. 2), housing EUR 123.31 before the lodging is taken (art. 33 c. 2), EUR 11.50 a room for a non-resident substitute (art. 27 c. 5) and the energy as 40 kWh at the supplier's first band, with no EUR amount. Employment.service_lodging states heating_months, lodging_from and non_resident_rooms, and the amounts the tables do not print: energy_substitute (in the TFR, an indemnity, art. 2120 c.c.) and autonomous_heating_refund (art. 119 c. 3, analytic under C.P.N. 1/2019: pay, out of the TFR as a refund of expenses and out of the extra months; art. 134 is silent on it). An unheated lodging without heating_months, an autonomous heating without its refund and a non-resident substitute without the energy value carry a non-blocking notice. The extra allowances of art. 115 (Tables A to A-quater: per 10 vani, lift, staircase, intercom, offices, stair and courtyard cleaning, gardens, collection, boilers, registered mail and parcels, lift intervention, door opening and closing, standby, entrances, keys) depend on the building and are stated as Employment.individual_elements. The pre-2004 frozen scatti of art. 125 c. 5 are SeniorityFact.earned. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate.
+    
+    FIRST-EMPLOYMENT C4 (maintainer decision of 2026-12-06): Tabella C note (PDF p. 11): 'Le retribuzioni indicate alla colonna C4) - 1° impiego, sono dovute all'impiegato d'ordine di 1° impiego, per un periodo massimo di 12 mesi di effettivo servizio.' Selecting C4_PRIMO_IMPIEGO states the first job. Level.transition_service_months 12: the months run from Employment.employment_period start, pushed one day later per day not of effective service, those inside the extension too; the run of the month holding the end pays C4 for the whole month, so the entry rate never exceeds 12 months. Not effective service: the extraordinary leave of art. 42 c. 5 D.Lgs. 151/2001 (c. 5-quinquies refers to art. 4 c. 2 L. 53/2000: 'Il congedo non è computato nell'anzianità di servizio'), unpaid absences of whole days, and the hours of unpaid absences of hours, added up to days at the worker's daily hours (stated weekly hours, else 40 from the 173 divisor, over the stated week days, else 5 under art. 62 c. 1). Effective service, so they do not push the end: sickness (art. 2110 c. 3 c.c., maintainer decision of 2026-12-06), maternity (art. 22 c. 3 D.Lgs. 151/2001, 'computati nell'anzianità di servizio a tutti gli effetti'; Portieri art. 95 c. 2, PDF p. 63), paternity (art. 29 c. 1, which applies art. 22), parental leave (art. 34 c. 5) and work injury (art. 2110 c. 3 c.c.). The time comes from the run's events and the absences recorded by earlier runs on the entry level (EmploymentAccrualState.entry_absence_days and entry_absence_hours); an employment imported mid-way states its earlier absences in OpeningBalances.entry_absence_days and entry_absence_hours. A missing hire date rejects the run. The published entry-rate table ends on 31 December 2028 and no 2029 entry rate is printed, so transition_by redirects to regular C4 on 1 January 2029.
+    
+    C1 AND C2 (maintainer decision of 2026-12-06): monthly stipendio of Tabella C (PDF p. 11) 2236.10/2280.82/2326.44 (C1) and 2050.57/2091.58/2133.41 (C2) for 2026/2027/2028; overtime is not due (art. 62 c. 2, PDF p. 48, lifts the hours limits for them), so the overtime bands leave them out and an overtime event on C1 or C2 without a stated multiplier is rejected. C1 is the Quadri profile (art. 18) and takes the art. 30 indennità di funzione of EUR 155.00 for 13 months, absorbable; post-2004 scatti EUR 23.33 (C1) and 20.00 (C2) under art. 127 c. 4 (PDF p. 77). The night, Sunday and holiday premiums of art. 63 c. 2-3 (PDF pp. 48-49) and the coefficient 173 of art. 117 c. 3 (PDF p. 72) name every profile C, C1 and C2 included: the supplement bands and the hourly divisor apply to them as the text reads.
+    
+    SERVICE LODGING (maintainer decision of 2026-12-06): A2, A4, A7 and A9 carry the conventional TFR values of Tables A to A-quater (alloggio 19.34, energia 1.72, riscaldamento 1.72 a month; PDF pp. 3, 5, 7, 9) as in-kind allowances with Allowance.lodging: in the TFR base only (art. 134 c. 3, PDF p. 80), never in pay, INPS or tax, and dropped from the tredicesima, so the TFR counts them twelve times a year. Employment.service_lodging states the heating: central keeps the heating value; substitute (art. 119 c. 2) and autonomous (c. 3) drop it, the substitute being counted by the TFR in its place (art. 134 c. 4) when the caller pays it. The tax and INPS value is the fringe benefit of art. 51 c. 4 lett. c TUIR: 30% of the annual rendita catastale plus the employer's expenses and utilities less the rent paid, over 12 (Min. Finanze circ. 326/E/1997 par. 2.3.2.3 names the porter), added on each regular run as a FringeEvent in proportion to the days employed, so it goes through the threshold of art. 51 c. 3 into the tax and the harmonised INPS base (art. 6 D.Lgs. 314/1997). Without the rendita or the expenses the run carries the non-blocking notice service_lodging_fringe_unstated and nothing blocks.
     
 
 ## Raw data

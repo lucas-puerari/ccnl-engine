@@ -102,3 +102,10 @@ def test_a_state_before_schema_18_carries_no_730_installment(schema: int) -> Non
     """Written before the 730 settlement, a state carries no installment."""
     state = period_state_from_json(_stored(schema))
     assert state.cash.obligations.form730 == ()
+
+
+@pytest.mark.parametrize("schema", range(FIRST_SCHEMA_VERSION, 19))
+def test_a_state_before_schema_19_records_no_entry_absence(schema: int) -> None:
+    """Written before the effective service was counted, a state records none."""
+    state = period_state_from_json(_stored(schema))
+    assert state.accrual.entry_absence_days == ()

@@ -1,38 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "portieri-fabbricati-confedilizia",
-  "requirements": [
-    {
-      "id": "c4_first_employment_eligibility",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "FIRST-EMPLOYMENT C4: select C4_PRIMO_IMPIEGO only for a first-employment office clerk during at most 12 months of effective service. The engine cannot measure effective service or verify first employment; the caller must switch to C4 when eligibility expires. Elapsed calendar months are not a substitute for effective service. The published entry-rate table ends on 31 December 2028; the data model requires an open-ended final period, so a mandatory cutoff redirects to regular C4 on 1 January 2029 rather than paying the entry rate after its published end. The source does not specify an entry rate for 2029.",
-      "calculation": "ccnl/portieri-fabbricati-confedilizia:coverage.notes",
-      "state": "absent",
-      "remediation": "Caller verifies first employment and effective service and switches to C4 after at most 12 months; elapsed-month transition does not measure effective service.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "portieri-fabbricati-confedilizia/c4_first_employment_eligibility"
-        ]
-      }
-    },
-    {
-      "id": "unpriced_accommodation_and_excluded_profiles",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "A1-A9: monthly conglobated salary and ordinary hourly base are available for full-time workers; other pay elements remain limited. A1, A3, A5, A6, A8 work 45 hours/week (Art. 49; hourly divisor 195 under Art. 117(2)); A2, A4, A7, A9 with accommodation work 48 hours/week (Art. 43; hourly divisor 208 under Art. 117(1)). The A-profile hourly coefficients are modelled per level. Free accommodation, electricity, water and heating under Art. 119 are not fully priced: Table A-bis prints only conventional TFR values (accommodation EUR 19.34, energy EUR 1.72, heating EUR 1.72), not a general monthly remuneration value; modelling these as an in-kind allowance would incorrectly include them in other bases. Substitute accommodation and heating depend on conditions not represented here. A-profile post-2004 seniority steps are EUR 10.00 per triennium (Art. 125); the pre-2004 frozen value and historical maturation rules require individual history. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate. C1 and C2 remain excluded (technical or administrative managers without a fixed hourly ceiling under Art. 62(2)).",
-      "calculation": "ccnl/portieri-fabbricati-confedilizia:coverage.notes",
-      "state": "absent",
-      "remediation": "A-profile hourly coefficients and ordinary hourly base are modelled; accommodation-dependent bases need TFR-only in-kind valuation. C1/C2 need separate schedule evidence.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "portieri-fabbricati-confedilizia/unpriced_accommodation_and_excluded_profiles"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

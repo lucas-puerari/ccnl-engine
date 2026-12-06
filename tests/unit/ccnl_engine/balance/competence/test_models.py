@@ -235,3 +235,73 @@ class TestSicknessEpisodes:
         assert rebased.sickness_known_from == date(2026, 1, 1)
         with pytest.raises(InvalidInputError, match="sickness_known_from"):
             EmploymentAccrualState(sickness_known_from="2026-01-01")  # type: ignore[arg-type]
+
+
+class TestEntryAbsenceDays:
+    """Days out of effective service recorded on an entry level."""
+
+    def test_after_replaces_or_keeps_the_days(self) -> None:
+        """``None`` keeps the recorded days, a tuple replaces them."""
+        run = PayrollRunId.parse("2026-01-regular")
+        days = (date(2026, 1, 5), date(2026, 1, 6))
+        hours = ((date(2026, 1, 7), Decimal(2)),)
+        state = EmploymentAccrualState().after(run, entry_absences=(days, hours))
+
+        assert (state.entry_absence_days, state.entry_absence_hours) == (days, hours)
+        later = state.after(PayrollRunId.parse("2026-02-regular"))
+        assert (later.entry_absence_days, later.entry_absence_hours) == (days, hours)
+
+    @pytest.mark.parametrize(
+        "days",
+        [
+            (date(2026, 1, 6), date(2026, 1, 5)),
+            (date(2026, 1, 5), date(2026, 1, 5)),
+        ],
+    )
+    def test_rejects_days_out_of_order_or_repeated(
+        self, days: tuple[date, ...]
+    ) -> None:
+        """The days are distinct, in day order."""
+        with pytest.raises(InvalidInputError, match="distinct days, in day order"):
+            EmploymentAccrualState(entry_absence_days=days)
+
+    def test_rejects_an_item_that_is_not_a_day(self) -> None:
+        """Each item is a date."""
+        with pytest.raises(InvalidInputError, match="entry_absence_days"):
+            EmploymentAccrualState(entry_absence_days=("2026-01-05",))  # type: ignore[arg-type]
+
+    @pytest.mark.parametrize(
+        "hours",
+        [
+            ((date(2026, 1, 6), Decimal(1)), (date(2026, 1, 5), Decimal(1))),
+            ((date(2026, 1, 5), Decimal(1)), (date(2026, 1, 5), Decimal(2))),
+        ],
+    )
+    def test_rejects_hours_out_of_order_or_repeated(
+        self, hours: tuple[tuple[date, Decimal], ...]
+    ) -> None:
+        """The days of the hours are distinct, in day order."""
+        with pytest.raises(InvalidInputError, match="distinct days, in day order"):
+            EmploymentAccrualState(entry_absence_hours=hours)
+
+    @pytest.mark.parametrize(
+        "pair",
+        [
+            (date(2026, 1, 5), Decimal(0)),
+            (date(2026, 1, 5), 2),
+            ("2026-01-05", Decimal(2)),
+            (date(2026, 1, 5),),
+            "x",
+        ],
+    )
+    def test_rejects_an_hours_item_that_is_not_a_pair(self, pair: object) -> None:
+        """Each item is a day with positive decimal hours."""
+        with pytest.raises(InvalidInputError, match="positive hours"):
+            EmploymentAccrualState(entry_absence_hours=(pair,))  # type: ignore[arg-type]
+
+    def test_accepts_a_list_pair(self) -> None:
+        """A pair given as a list is kept as a tuple."""
+        state = EmploymentAccrualState(
+            entry_absence_hours=([date(2026, 1, 5), Decimal(2)],)  # type: ignore[arg-type]
+        )
+        assert state.entry_absence_hours == ((date(2026, 1, 5), Decimal(2)),)

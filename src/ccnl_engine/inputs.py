@@ -50,6 +50,7 @@ from ccnl_engine.employment.fact.inputs import (
 )
 from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
 from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
+from ccnl_engine.employment.lodging.inputs import LodgingHeating, ServiceLodging
 from ccnl_engine.employment.period.inputs import (
     CollectiveDismissal,
     EmploymentPeriod,
@@ -139,6 +140,7 @@ __all__ = [
     "IndividualElement",
     "InpsBaseYtd",
     "LeaveBalance",
+    "LodgingHeating",
     "MothersExemption",
     "NaspiCase",
     "NaspiExclusion",
@@ -164,6 +166,7 @@ __all__ = [
     "SeniorityFact",
     "SeniorityPromotion",
     "SenioritySource",
+    "ServiceLodging",
     "ShortfallDeferralRequest",
     "SubstituteTaxRegime",
     "SurtaxComponent",

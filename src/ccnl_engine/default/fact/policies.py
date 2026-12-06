@@ -201,6 +201,13 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
     "OpeningBalances.payments": _IMPORTED_LIST,
     "OpeningBalances.competence_runs": _IMPORTED_LIST,
     "OpeningBalances.sickness_episodes": _IMPORTED_LIST,
+    "OpeningBalances.entry_absence_days": absence_is_fact(
+        "no day of the employment before the import was out of effective "
+        "service, besides the imported sickness episodes"
+    ),
+    "OpeningBalances.entry_absence_hours": absence_is_fact(
+        "no absence of hours before the import was out of effective service"
+    ),
     "OpeningBalances.sickness_known_from": requires_fact(
         "sickness",
         "opening_balances.sickness_known_from",

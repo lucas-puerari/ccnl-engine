@@ -238,6 +238,18 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    **dict.fromkeys(
+        (
+            "Employment.service_lodging",
+            "ServiceLodging.cadastral_income",
+            "ServiceLodging.employer_expenses",
+            "ServiceLodging.heating_months",
+            "ServiceLodging.autonomous_heating_refund",
+            "ServiceLodging.energy_substitute",
+        ),
+        "honoured by the non-blocking service_lodging notice, not a blocker; "
+        "test_lodging_rules shows the notice",
+    ),
     "InpsBaseYtd.other_employers_additional_ivs": (
         "read by the December run settling the additional 1% IVS with a base "
         "of other employers; test_opening_balances_import shows its blocker"
