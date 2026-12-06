@@ -1,0 +1,1616 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-CO"
+  ],
+  "description": "Cassa Edile di Mutualità ed Assistenza delle Province di Como e Lecco, tables of the province of Como (CCNL edilizia industria); Lecco has its own rates and no pay table was found, so it is not covered",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-como-paghe-industria-2025-02",
+      "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.02.2025",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10166",
+      "sha256": "8f8fb563cf2b2e554f970a9ce1dfb6f0f0749991dd09dc2f7ac78d20f620e351"
+    },
+    {
+      "document_id": "cassa-edile-como-paghe-industria-2026-03",
+      "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.03.2026",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10181",
+      "sha256": "aeb57b60cb9ca1f7ad5442ac23a727e44ac58fc1bbd4bfee98548c15639e8a5a"
+    },
+    {
+      "document_id": "cassa-edile-como-contributi-2025-10",
+      "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+      "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+    },
+    {
+      "document_id": "cassa-edile-como-contributi-2026-01",
+      "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+      "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+    },
+    {
+      "document_id": "cassa-edile-como-adempimenti-2025-10",
+      "title": "Cassa Edile delle Province di Como e Lecco: adempimenti contributivi e prestazioni, in vigore dal 01/10/2025",
+      "kind": "altro",
+      "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10171",
+      "sha256": "f8f8cc546894a1425dcf423206e0757afa9335e3a0199550bd8c11390c31928b"
+    },
+    {
+      "document_id": "cassa-edile-como-adempimenti-2026-01",
+      "title": "Cassa Edile delle Province di Como e Lecco: adempimenti contributivi e prestazioni, in vigore dal 01/01/2026",
+      "kind": "altro",
+      "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10179",
+      "sha256": "7a1b6f3a3eefb50124b56078e31be53276c0d28290bcc9b07d331235492c2baa"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore (column Ind. territ. of the Cassa tables of Como). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-como-paghe-industria-2025-02",
+                    "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10166",
+                    "sha256": "8f8fb563cf2b2e554f970a9ce1dfb6f0f0749991dd09dc2f7ac78d20f620e351"
+                  },
+                  "quote": "O1 €. 6,17 €. 1,16 €. 2,97",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-como-paghe-industria-2026-03",
+                    "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10181",
+                    "sha256": "aeb57b60cb9ca1f7ad5442ac23a727e44ac58fc1bbd4bfee98548c15639e8a5a"
+                  },
+                  "quote": "O1 €. 6,46 €. 1,16 €. 2,97",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.36",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-como-paghe-industria-2025-02",
+                    "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10166",
+                    "sha256": "8f8fb563cf2b2e554f970a9ce1dfb6f0f0749991dd09dc2f7ac78d20f620e351"
+                  },
+                  "quote": "O2 €. 7,22 €. 1,36 €. 2,99",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.36",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-como-paghe-industria-2026-03",
+                    "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10181",
+                    "sha256": "aeb57b60cb9ca1f7ad5442ac23a727e44ac58fc1bbd4bfee98548c15639e8a5a"
+                  },
+                  "quote": "O2 €. 7,56 €. 1,36 €. 2,99",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-como-paghe-industria-2025-02",
+                    "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10166",
+                    "sha256": "8f8fb563cf2b2e554f970a9ce1dfb6f0f0749991dd09dc2f7ac78d20f620e351"
+                  },
+                  "quote": "O3 €. 8,02 €. 1,52 €. 3,00",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-como-paghe-industria-2026-03",
+                    "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10181",
+                    "sha256": "aeb57b60cb9ca1f7ad5442ac23a727e44ac58fc1bbd4bfee98548c15639e8a5a"
+                  },
+                  "quote": "O3 €. 8,40 €. 1,52 €. 3,00",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-como-paghe-industria-2025-02",
+                    "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10166",
+                    "sha256": "8f8fb563cf2b2e554f970a9ce1dfb6f0f0749991dd09dc2f7ac78d20f620e351"
+                  },
+                  "quote": "O4 €. 8,64 €. 1,62 €. 3,01",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-como-paghe-industria-2026-03",
+                    "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10181",
+                    "sha256": "aeb57b60cb9ca1f7ad5442ac23a727e44ac58fc1bbd4bfee98548c15639e8a5a"
+                  },
+                  "quote": "O4 €. 9,04 €. 1,62 €. 3,01",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-paghe-industria-2025-02",
+            "title": "Cassa Edile delle Province di Como e Lecco: paghe di Como industria in vigore dal 01.02.2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10166",
+            "sha256": "8f8fb563cf2b2e554f970a9ce1dfb6f0f0749991dd09dc2f7ac78d20f620e351"
+          },
+          "quote": "O1 €. 6,17 €. 1,16 €. 2,97",
+          "page": "1",
+          "section": "Paghe orarie operai e discontinui, column Ind. territ."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amount not found (the Cassa publishes no table of the impiegati and no document found states the amount). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai: no territorial amount found (no document of the Cassa states it). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri: no territorial amount found (no document of the Cassa states it). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base; the employer share is the 2.25% less the 0.375% withheld (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contributo per le prestazioni integrative contrattuali * 2,2500% 0,375% e assistenze diverse della Cassa Edile",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contributo per le prestazioni integrative contrattuali * 2,2500% 0,375% e assistenze diverse della Cassa Edile",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contributo per le prestazioni integrative contrattuali * 2,2500% 0,375% e assistenze diverse della Cassa Edile",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contributo per le prestazioni integrative contrattuali * 2,2500% 0,375% e assistenze diverse della Cassa Edile",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Contributo per le prestazioni integrative contrattuali * 2,2500% 0,375% e assistenze diverse della Cassa Edile",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "Fondo per l’Anzianità Professionale Edile ordinaria (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0283",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Fondo per l’Anzianità Professionale Edile ordinaria * 2,8300%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0283",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Fondo per l’Anzianità Professionale Edile ordinaria * 2,8300%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Fondo per l’Anzianità Professionale Edile ordinaria * 2,8300%",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    },
+    {
+      "code": "istruzione_professionale",
+      "description": "Contributo per l’Addestramento Professionale (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0078",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contributo per l’Addestramento Professionale * 0,7800%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0078",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contributo per l’Addestramento Professionale * 0,7800%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Contributo per l’Addestramento Professionale * 0,7800%",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    },
+    {
+      "code": "cpt",
+      "description": "Contributo Comitato Paritetico Antinfortunistico (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0022",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contributo Comitato Paritetico Antinfortunistico * 0,2200%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0022",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contributo Comitato Paritetico Antinfortunistico * 0,2200%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Contributo Comitato Paritetico Antinfortunistico * 0,2200%",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    },
+    {
+      "code": "rlst",
+      "description": "Contributo versato in forma unificata: RLST 0.2040% and rimborso RLS e assistenza contrattuale FACL 0.0400% (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.00244",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contributo versato in forma unificata di cui: * 0,2440% - Contributo RLST 0,2040% - Contributo per rimborso RLS e di assistenza 0,0400% contrattuale FACL",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00244",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contributo versato in forma unificata di cui: * 0,2440% - Contributo RLST 0,2040% - Contributo per rimborso RLS e di assistenza 0,0400% contrattuale FACL",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Contributo versato in forma unificata di cui: * 0,2440% - Contributo RLST 0,2040% - Contributo per rimborso RLS e di assistenza 0,0400% contrattuale FACL",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    },
+    {
+      "code": "vestiario",
+      "description": "Contributo indumenti da lavoro (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0055",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contributo Indumenti da Lavoro 0,5500%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0055",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contributo Indumenti da Lavoro 0,5500%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Contributo Indumenti da Lavoro 0,5500%",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    },
+    {
+      "code": "fondo_prevedi",
+      "description": "Contribuzione Fondo Prevedi (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0012",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contribuzione Fondo Prevedi 0,1200%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0012",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contribuzione Fondo Prevedi 0,1200%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Contribuzione Fondo Prevedi 0,1200%",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Contribuzione Fondo Prepensionamento (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contribuzione Fondo Prepensionamento * 0,2000%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contribuzione Fondo Prepensionamento * 0,2000%",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Contribuzione Fondo Prepensionamento * 0,2000%",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Contribuzione Fondo territoriale qualificazione del settore (Cassa Edile di Como; no table found before October 2025)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2025-10",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+                  "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+                },
+                "quote": "Contribuzione Fondo territoriale qualificazione del settore - * 0,2000% formazione e incremento delle competenze professionali dei lavoratori",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-como-contributi-2026-01",
+                  "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+                  "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+                },
+                "quote": "Contribuzione Fondo territoriale qualificazione del settore - * 0,2000% formazione e incremento delle competenze professionali dei lavoratori",
+                "page": "1",
+                "section": "Tabella dei contributi valida dal 01/01/2026, Provincia di Como"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-como-contributi-2025-10",
+            "title": "Cassa Edile delle Province di Como e Lecco: tabella dei contributi valida dal 01/10/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          "quote": "Contribuzione Fondo territoriale qualificazione del settore - * 0,2000% formazione e incremento delle competenze professionali dei lavoratori",
+          "page": "1",
+          "section": "Tabella dei contributi valida dal 01/10/2025, Provincia di Como"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+      }
+    }
+  ]
+}

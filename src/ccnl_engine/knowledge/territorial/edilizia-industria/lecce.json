@@ -1,0 +1,2261 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-LE"
+  ],
+  "description": "Cassa Edile della Provincia di Lecce (CCNL edilizia industria); of the Cassa Edile funds those whose base the CIPL 6 dicembre 2024 states",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-lecce-industria-2025-02",
+      "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/02/2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_02_2025.pdf",
+      "sha256": "468f042ce2948f991819f3831647613a537a1bb6ce073f0d503e0c9e427aed24"
+    },
+    {
+      "document_id": "cassa-edile-lecce-industria-2026-03",
+      "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/03/2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_03_2026.pdf",
+      "sha256": "b9397d11efa2cfd78457e5e690a60e3d4e5b4e0cb4119f0186570464521b2d90"
+    },
+    {
+      "document_id": "confindustria-lecce-tabelle-2026-03",
+      "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+      "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+    },
+    {
+      "document_id": "confindustria-lecce-tabelle-2025-02",
+      "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+      "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+    },
+    {
+      "document_id": "cassa-edile-lecce-aliquote-2026-01",
+      "title": "Cassa Edile della Provincia di Lecce: tabella aliquote contributive, decorrenza 01 gennaio 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabella-aliquote-contributive-da-gennaio-2026.pdf",
+      "sha256": "5bff377363be94bd5332f813c2a2cbbb65efd00b216d0c812fae7b9036533142"
+    },
+    {
+      "document_id": "cipl-lecce-2024-12-06",
+      "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+      "kind": "associazione",
+      "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+      "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore, inclusive of the elemento economico territoriale since 1 January 2011 (CIPL art. 3). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.010",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-lecce-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_02_2025.pdf",
+                    "sha256": "468f042ce2948f991819f3831647613a537a1bb6ce073f0d503e0c9e427aed24"
+                  },
+                  "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+                  "page": "1",
+                  "section": "Operai, row Indennità territoriale di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.010",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-lecce-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_03_2026.pdf",
+                    "sha256": "b9397d11efa2cfd78457e5e690a60e3d4e5b4e0cb4119f0186570464521b2d90"
+                  },
+                  "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+                  "page": "1",
+                  "section": "Operai, row Indennità territoriale di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.150",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-lecce-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_02_2025.pdf",
+                    "sha256": "468f042ce2948f991819f3831647613a537a1bb6ce073f0d503e0c9e427aed24"
+                  },
+                  "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+                  "page": "1",
+                  "section": "Operai, row Indennità territoriale di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.150",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-lecce-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_03_2026.pdf",
+                    "sha256": "b9397d11efa2cfd78457e5e690a60e3d4e5b4e0cb4119f0186570464521b2d90"
+                  },
+                  "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+                  "page": "1",
+                  "section": "Operai, row Indennità territoriale di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.280",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-lecce-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_02_2025.pdf",
+                    "sha256": "468f042ce2948f991819f3831647613a537a1bb6ce073f0d503e0c9e427aed24"
+                  },
+                  "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+                  "page": "1",
+                  "section": "Operai, row Indennità territoriale di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.280",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-lecce-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_03_2026.pdf",
+                    "sha256": "b9397d11efa2cfd78457e5e690a60e3d4e5b4e0cb4119f0186570464521b2d90"
+                  },
+                  "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+                  "page": "1",
+                  "section": "Operai, row Indennità territoriale di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.390",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-lecce-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_02_2025.pdf",
+                    "sha256": "468f042ce2948f991819f3831647613a537a1bb6ce073f0d503e0c9e427aed24"
+                  },
+                  "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+                  "page": "1",
+                  "section": "Operai, row Indennità territoriale di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.390",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-lecce-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_03_2026.pdf",
+                    "sha256": "b9397d11efa2cfd78457e5e690a60e3d4e5b4e0cb4119f0186570464521b2d90"
+                  },
+                  "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+                  "page": "1",
+                  "section": "Operai, row Indennità territoriale di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-lecce-industria-2025-02",
+            "title": "Cassa Edile della Provincia di Lecce: retribuzione oraria e indennità contrattuali in vigore nella provincia di Lecce dal 01/02/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabelle-industria-01_02_2025.pdf",
+            "sha256": "468f042ce2948f991819f3831647613a537a1bb6ce073f0d503e0c9e427aed24"
+          },
+          "quote": "Indennità territoriale di settore € 1,390 € 1,280 € 1,150 € 1,010 € 0,909 € 0,808",
+          "page": "1",
+          "section": "Operai, row Indennità territoriale di settore"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri, inclusive of the elemento economico territoriale since 1 January 2011 (CIPL art. 3). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "174.06",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "1° LIVELLO Imp. 4^ Op. Com. 1°imp. 1.067,36 174,06 512,87 10,33 1.764,62 29,62 1.794,24",
+                  "page": "2",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. "
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "174.06",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 4^ Op. 1.117,36 174,06 512,87 10,33 1.814,62 29,62 1.844,24",
+                  "page": "1",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "201.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "2° LIVELLO Imp. 3^ Op. Qual. 1.248,81 201,29 516,43 10,33 1.976,86 34,66 2.011,52",
+                  "page": "2",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. "
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "201.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 3^ 1.307,31 201,29 516,43 10,33 2.035,36 34,66 2.070,02",
+                  "page": "1",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "223.02",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "3° LIVELLO Imp. 3^ Op. Spec. 1.387,56 223,02 519,16 10,33 2.140,07 38,51 2.178,58",
+                  "page": "2",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. "
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "223.02",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 3^ 1.452,56 223,02 519,16 10,33 2.205,07 38,51 2.243,58",
+                  "page": "1",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "242.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "4° LIVELLO Imp. Tecnici ex 3^ Cat. 1.494,31 242,12 521,25 10,33 2.268,01 41,47 2.309,48",
+                  "page": "2",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. "
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "242.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. Tecnici 1.564,31 242,12 521,25 10,33 2.338,01 41,47 2.379,48",
+                  "page": "1",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "266.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "5° LIVELLO Imp. 2^ Cat. 1.601,02 266,97 523,35 10,33 2.401,67 44,43 2.446,10",
+                  "page": "2",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. "
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "266.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 2^ Cat. 1.676,02 266,97 523,35 10,33 2.476,67 44,43 2.521,10",
+                  "page": "1",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "320.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "6° LIVELLO Imp. 1^ Cat. 1.921,23 320,92 529,63 10,33 2.782,11 53,32 2.835,43",
+                  "page": "2",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. "
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "320.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 1^ Cat. 2.011,23 320,92 529,63 10,33 2.872,11 53,32 2.925,43",
+                  "page": "1",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "350.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "7° LIVELLO Imp. 1^ Cat. Sup. 2.134,71 350,62 533,82 10,33 3.029,48 59,24 3.088,72",
+                  "page": "2",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. "
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "350.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 1^ Cat. 2.234,71 350,62 533,82 10,33 3.129,48 59,24 3.188,72",
+                  "page": "1",
+                  "section": "Impiegati, column Premio produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confindustria-lecce-tabelle-2025-02",
+            "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+            "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+          },
+          "quote": "1° LIVELLO Imp. 4^ Op. Com. 1°imp. 1.067,36 174,06 512,87 10,33 1.764,62 29,62 1.794,24",
+          "page": "2",
+          "section": "Impiegati, column Premio produzione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        },
+        "transformation": "Scanned page; the amount read on the page image. "
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4, and printed by the Confindustria tables of 2025 and 2026; paid per ordinary hour; no amount from 2027; a company that proves the conditions of art. 38 pays less after the procedure. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "0.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "OPEARIO COMUNE 6,17 1,01 2,96 0,06 10,20 1,89 0,50 12,59 0,17 12,76",
+                  "page": "1",
+                  "section": "Operai, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '1 987,36 29,62'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "OPEARIO COMUNE 6,46 1,01 2,96 0,06 10,49 1,94 0,52 12,95 0,17 13,12",
+                  "page": "2",
+                  "section": "Operai, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '1 987,36 29,62'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "0.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "OPERAIO QUALIF. 7,22 1,15 2,99 0,06 11,42 2,11 0,57 14,10 0,2 14,30",
+                  "page": "1",
+                  "section": "Operai, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '2 1.155,21 34,66'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "OPERAIO QUALIF. 7,56 1,15 2,99 0,06 11,76 2,18 0,58 14,52 0,2 14,72",
+                  "page": "2",
+                  "section": "Operai, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '2 1.155,21 34,66'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "0.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "OPERAIO SPEC. 8,02 1,28 3,00 0,06 12,36 2,29 0,61 15,26 0,22 15,48",
+                  "page": "1",
+                  "section": "Operai, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '3 1.283,56 38,51'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "OPERAIO SPEC. 8,4 1,28 3,00 0,06 12,74 2,36 0,63 15,73 0,22 15,95",
+                  "page": "2",
+                  "section": "Operai, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '3 1.283,56 38,51'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "0.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "OPERAIO IV LIVELLO 8,64 1,39 3,01 0,06 13,10 2,42 0,65 16,17 0,24 16,41",
+                  "page": "1",
+                  "section": "Operai, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '4 1.382,31 41,47'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "OPERAIO IV LIVELLO 9,04 1,39 3,01 0,06 13,50 2,50 0,67 16,67 0,24 16,91",
+                  "page": "2",
+                  "section": "Operai, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '4 1.382,31 41,47'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confindustria-lecce-tabelle-2025-02",
+            "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+            "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+          },
+          "quote": "OPEARIO COMUNE 6,17 1,01 2,96 0,06 10,20 1,89 0,50 12,59 0,17 12,76",
+          "page": "1",
+          "section": "Operai, column E.V.R."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        },
+        "transformation": "Scanned page; the amount read on the page image. The monthly EVR of the CIPL 6 dicembre 2024, art. 4 (p. 4: '1 987,36 29,62'), over 173 hours; the Confindustria tables print it in 2025 and 2026, so it is read as owed in both years. The Cassa table of 1 February 2025 prints other operai amounts (0,120 to 0,170) and is not followed: the signed CIPL and the Confindustria tables agree."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4, and printed by the Confindustria tables of 2025 and 2026; paid monthly; no amount from 2027; a company that proves the conditions of art. 38 pays less after the procedure. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "29.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "1° LIVELLO Imp. 4^ Op. Com. 1°imp. 1.067,36 174,06 512,87 10,33 1.764,62 29,62 1.794,24",
+                  "page": "2",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '1 987,36 29,62'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "29.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 4^ Op. 1.117,36 174,06 512,87 10,33 1.814,62 29,62 1.844,24",
+                  "page": "1",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '1 987,36 29,62'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "34.66",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "2° LIVELLO Imp. 3^ Op. Qual. 1.248,81 201,29 516,43 10,33 1.976,86 34,66 2.011,52",
+                  "page": "2",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '2 1.155,21 34,66'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "34.66",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 3^ 1.307,31 201,29 516,43 10,33 2.035,36 34,66 2.070,02",
+                  "page": "1",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '2 1.155,21 34,66'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "38.51",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "3° LIVELLO Imp. 3^ Op. Spec. 1.387,56 223,02 519,16 10,33 2.140,07 38,51 2.178,58",
+                  "page": "2",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '3 1.283,56 38,51'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "38.51",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 3^ 1.452,56 223,02 519,16 10,33 2.205,07 38,51 2.243,58",
+                  "page": "1",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '3 1.283,56 38,51'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "41.47",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "4° LIVELLO Imp. Tecnici ex 3^ Cat. 1.494,31 242,12 521,25 10,33 2.268,01 41,47 2.309,48",
+                  "page": "2",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '4 1.382,31 41,47'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "41.47",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. Tecnici 1.564,31 242,12 521,25 10,33 2.338,01 41,47 2.379,48",
+                  "page": "1",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '4 1.382,31 41,47'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "44.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "5° LIVELLO Imp. 2^ Cat. 1.601,02 266,97 523,35 10,33 2.401,67 44,43 2.446,10",
+                  "page": "2",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '5 1.481,02 44,43'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "44.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 2^ Cat. 1.676,02 266,97 523,35 10,33 2.476,67 44,43 2.521,10",
+                  "page": "1",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '5 1.481,02 44,43'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "53.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "6° LIVELLO Imp. 1^ Cat. 1.921,23 320,92 529,63 10,33 2.782,11 53,32 2.835,43",
+                  "page": "2",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '6 1.777,23 53,32'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "53.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 1^ Cat. 2.011,23 320,92 529,63 10,33 2.872,11 53,32 2.925,43",
+                  "page": "1",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '6 1.777,23 53,32'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "59.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2025-02",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+                    "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+                  },
+                  "quote": "7° LIVELLO Imp. 1^ Cat. Sup. 2.134,71 350,62 533,82 10,33 3.029,48 59,24 3.088,72",
+                  "page": "2",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '7 1.974,71 59,24'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "59.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-lecce-tabelle-2026-03",
+                    "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° marzo 2026 (published by the Cassa Edile)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-operai-e-impiegati---1-marzo-2026.pdf",
+                    "sha256": "cd1630239a9df214e272a64334b208956d0d9463da85d9a50fe65337f68b632e"
+                  },
+                  "quote": "Imp. 1^ Cat. 2.234,71 350,62 533,82 10,33 3.129,48 59,24 3.188,72",
+                  "page": "1",
+                  "section": "Impiegati, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                },
+                "transformation": "EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '7 1.974,71 59,24'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confindustria-lecce-tabelle-2025-02",
+            "title": "Confindustria Lecce: retribuzioni e indennità contrattuali di operai e impiegati edili della provincia di Lecce in vigore dal 1° febbraio 2025 (published by the Cassa Edile)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaediledilecce.it/images/Tabelle/tabelle-paga-1-02-2025-1.pdf",
+            "sha256": "9f656d73e53b5e273fb4c825fc0c3adbcd71c3cd64d6ae8469838d6e73e67104"
+          },
+          "quote": "1° LIVELLO Imp. 4^ Op. Com. 1°imp. 1.067,36 174,06 512,87 10,33 1.764,62 29,62 1.794,24",
+          "page": "2",
+          "section": "Impiegati, column E.V.R."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        },
+        "transformation": "Scanned page; the amount read on the page image. EVR of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4 (p. 4: '1 987,36 29,62'); the Confindustria tables published by the Cassa print it in 2025 and 2026, so it is read as owed in both years."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa, 4.00 EUR a day of actual presence from 1 December 2024 (CIPL 6 dicembre 2024, art. 6), divisible by the hour (not applied: the full day is paid); the exemption up to 5.29 EUR a day is not applied.",
+      "kind": "daily_allowance",
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "4.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cipl-lecce-2024-12-06",
+                  "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+                  "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+                },
+                "quote": "Le Parti convengono che a decorrere dal 01.12.2024, l'indennità sostitutiva di mensa è pari a 4,00 euro per ogni giornata di effettiva presenza, frazionabile ad ora.",
+                "page": "5",
+                "section": "Art. 6, indennità sostitutiva di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-12-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cipl-lecce-2024-12-06",
+            "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+            "kind": "associazione",
+            "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+            "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+          },
+          "quote": "Le Parti convengono che a decorrere dal 01.12.2024, l'indennità sostitutiva di mensa è pari a 4,00 euro per ogni giornata di effettiva presenza, frazionabile ad ora.",
+          "page": "5",
+          "section": "Art. 6, indennità sostitutiva di mensa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2024-12-01"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (Cassa Edile della Provincia di Lecce)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cipl-lecce-2024-12-06",
+                  "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+                  "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+                },
+                "quote": "il contributo dovuto alla Cassa Edile viene stabilito nella misura del 2,25%, ripartito per 5/6 (1,875%) a carico del datore di lavoro e per 1/6 (0,375%) a carico del lavoratore, da calcolarsi sugli elementi",
+                "page": "5",
+                "section": "Art. 9, Cassa Edile della provincia di Lecce"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-12-01"
+              },
+              "transformation": "The 'elementi della retribuzione del CCNL' read as the IMPONIBILE CONTRIBUTIVO of the Cassa tables (minimo, indennità territoriale di settore, contingenza, E.d.R.)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cipl-lecce-2024-12-06",
+                  "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+                  "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+                },
+                "quote": "il contributo dovuto alla Cassa Edile viene stabilito nella misura del 2,25%, ripartito per 5/6 (1,875%) a carico del datore di lavoro e per 1/6 (0,375%) a carico del lavoratore, da calcolarsi sugli elementi",
+                "page": "5",
+                "section": "Art. 9, Cassa Edile della provincia di Lecce"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-12-01"
+              },
+              "transformation": "The 'elementi della retribuzione del CCNL' read as the IMPONIBILE CONTRIBUTIVO of the Cassa tables (minimo, indennità territoriale di settore, contingenza, E.d.R.)."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cipl-lecce-2024-12-06",
+            "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+            "kind": "associazione",
+            "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+            "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+          },
+          "quote": "il contributo dovuto alla Cassa Edile viene stabilito nella misura del 2,25%, ripartito per 5/6 (1,875%) a carico del datore di lavoro e per 1/6 (0,375%) a carico del lavoratore, da calcolarsi sugli elementi",
+          "page": "5",
+          "section": "Art. 9, Cassa Edile della provincia di Lecce"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2024-12-01"
+        },
+        "transformation": "The 'elementi della retribuzione del CCNL' read as the IMPONIBILE CONTRIBUTIVO of the Cassa tables (minimo, indennità territoriale di settore, contingenza, E.d.R.)."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "FNAPE, anzianità professionale edile (Cassa Edile della Provincia di Lecce)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "value": "0.0263",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cipl-lecce-2024-12-06",
+                  "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+                  "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+                },
+                "quote": "l’APE (ora FNAPE) è aggiornata, per la provincia di Lecce, nella misura del 2,63%, da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL",
+                "page": "6",
+                "section": "Art. 10, anzianità professionale edile"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-12-01"
+              },
+              "transformation": "Rate to September 2025; October to December 2025 is a gap: the CIPL keeps the national redeterminations and no rate of the Cassa for that quarter was found."
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0224",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-lecce-aliquote-2026-01",
+                  "title": "Cassa Edile della Provincia di Lecce: tabella aliquote contributive, decorrenza 01 gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/paghe-e-tabelle/tabella-aliquote-contributive-da-gennaio-2026.pdf",
+                  "sha256": "5bff377363be94bd5332f813c2a2cbbb65efd00b216d0c812fae7b9036533142"
+                },
+                "quote": "F.N.A.P.E. 2,2400 2,2400",
+                "page": "1",
+                "section": "Tabella aliquote contributive decorrenza 01 gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the Cassa table on the base of the CIPL 6 dicembre 2024, art. 10 (p. 6: 'da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL'), which leaves the rate to the national parties."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cipl-lecce-2024-12-06",
+            "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+            "kind": "associazione",
+            "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+            "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+          },
+          "quote": "l’APE (ora FNAPE) è aggiornata, per la provincia di Lecce, nella misura del 2,63%, da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL",
+          "page": "6",
+          "section": "Art. 10, anzianità professionale edile"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2024-12-01"
+        },
+        "transformation": "Rate to September 2025; October to December 2025 is a gap: the CIPL keeps the national redeterminations and no rate of the Cassa for that quarter was found."
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "FSC, Formazione e Sicurezza nelle Costruzioni (Cassa Edile della Provincia di Lecce)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cipl-lecce-2024-12-06",
+                  "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+                  "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+                },
+                "quote": "Il contributo per il finanziamento di FSC è confermato nella misura dello 1,00%, da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL",
+                "page": "7",
+                "section": "Art. 13, FSC provincia di Lecce"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-12-01"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cipl-lecce-2024-12-06",
+            "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+            "kind": "associazione",
+            "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+            "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+          },
+          "quote": "Il contributo per il finanziamento di FSC è confermato nella misura dello 1,00%, da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL",
+          "page": "7",
+          "section": "Art. 13, FSC provincia di Lecce"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2024-12-01"
+        }
+      }
+    },
+    {
+      "code": "rlst",
+      "description": "Contributo RLST (Cassa Edile della Provincia di Lecce)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cipl-lecce-2024-12-06",
+                  "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+                  "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+                },
+                "quote": "Il contributo per finanziare l'attività degli RLST viene confermato nella misura dello 0,10%, interamente a carico dell'impresa, da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL",
+                "page": "7",
+                "section": "Art. 14, rappresentanti territoriali dei lavoratori per la sicurezza"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-12-01"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cipl-lecce-2024-12-06",
+            "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+            "kind": "associazione",
+            "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+            "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+          },
+          "quote": "Il contributo per finanziare l'attività degli RLST viene confermato nella misura dello 0,10%, interamente a carico dell'impresa, da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL",
+          "page": "7",
+          "section": "Art. 14, rappresentanti territoriali dei lavoratori per la sicurezza"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2024-12-01"
+        }
+      }
+    },
+    {
+      "code": "fondo_garanzia",
+      "description": "Fondo di garanzia (Cassa Edile della Provincia di Lecce)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.0005",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cipl-lecce-2024-12-06",
+                  "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+                  "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+                },
+                "quote": "viene stabilito nella misura dello 0,05%, da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL",
+                "page": "6",
+                "section": "Art. 12, fondo di garanzia"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-12-01"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cipl-lecce-2024-12-06",
+            "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+            "kind": "associazione",
+            "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+            "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+          },
+          "quote": "viene stabilito nella misura dello 0,05%, da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell'articolo 24 del CCNL",
+          "page": "6",
+          "section": "Art. 12, fondo di garanzia"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2024-12-01"
+        }
+      }
+    },
+    {
+      "code": "fondo_mutualizzazione_prevedi",
+      "description": "Fondo Prevedi (Cassa Edile della Provincia di Lecce)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.0005",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cipl-lecce-2024-12-06",
+                  "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+                  "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+                },
+                "quote": "finanziato dalle imprese nella misura dello 0,05%, da calcolarsi sugli elementi della retribuzione di cui al punto 3",
+                "page": "6",
+                "section": "Art. 12 bis, fondo Prevedi"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-12-01"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cipl-lecce-2024-12-06",
+            "title": "Contratto integrativo provinciale di lavoro per i dipendenti delle imprese industriali edili e affini della provincia di Lecce, 6 dicembre 2024 (from 1 December 2024, three years)",
+            "kind": "associazione",
+            "url": "https://www.cassaediledilecce.it/images/imprese/cipl/cipl-2024.pdf",
+            "sha256": "c24450db10a62d6c9ddcdb5762c6dfe029360c90913233bce4e16fca7db2fd00"
+          },
+          "quote": "finanziato dalle imprese nella misura dello 0,05%, da calcolarsi sugli elementi della retribuzione di cui al punto 3",
+          "page": "6",
+          "section": "Art. 12 bis, fondo Prevedi"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2024-12-01"
+        }
+      }
+    }
+  ]
+}
