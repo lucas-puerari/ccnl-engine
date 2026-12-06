@@ -201,7 +201,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/attivita-minerarie-assorisorse",
       "ruleset_version": "2026.1",
-      "source_hash": "3f42df622589c2edb374a79a783216b324787c6f24ef019892d9535b12962844",
+      "source_hash": "41bf843a2e2efe03663a7c88750138ea5e2aeb76abb08a5d540ec2fe5b1e5d4e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/attivita-minerarie-assorisorse.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "dc60af92b2fe2403221b0ff959c37fca45b8c6dc852c618557ec5edf66017844",
+      "source_hash": "65240c9d9c3a2a5881d8c1ac2fd3cc64c3efcab7234455b5cc9dc4142d59272b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"

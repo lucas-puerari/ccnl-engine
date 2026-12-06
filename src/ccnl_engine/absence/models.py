@@ -5,17 +5,16 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 
 class DailyDivisorMethod(StrEnum):
     """How the daily rate is derived for absence deductions.
 
-    * ``by_25``: ``gross_monthly / 25`` — the quota of a CCNL that states
-      25 days a month without saying which days of a month are payable:
-      an unpaid absence of stated working days is deducted at it, a partly
-      employed month and the sick days of a month are not computed under
-      it (fail closed).
+    * ``by_25``: ``gross_monthly / 25`` per Monday to Saturday (Attività
+      minerarie, Vetro lampade e display): the days of ``by_26`` at a
+      twenty-fifth, never more than one monthly pay.
     * ``by_22``: ``gross_monthly / 22`` — the quota of a CCNL with a
       five-day week (e.g. Logistica Art. 61 c. 3): one payable day is one
       Monday to Friday.
@@ -59,9 +58,7 @@ class AbsenceRules(BaseModel):
 
     ``daily_divisor_method`` controls how the daily rate is computed:
 
-    * ``by_25``: ``gross_monthly / 25`` per stated working day of an
-      absence; the payable days of a month are not defined, so partial
-      months and sick days fail closed.
+    * ``by_25``: ``gross_monthly / 25`` per Monday to Saturday.
     * ``by_22``: ``gross_monthly / 22`` per Monday to Friday.
     * ``by_26``: ``gross_monthly / 26`` (standard industria divisore).
     * ``by_30``: ``gross_monthly / 30`` (PA calendar-month convention).
@@ -71,7 +68,11 @@ class AbsenceRules(BaseModel):
       per Monday to Friday.
 
     ``provenance`` links this rule to its source CCNL article;
-    ``week_days_methods`` the methods of a stated full-time week.
+    ``week_days_methods`` the methods of a stated full-time week;
+    ``half_month_categories`` the worker categories whose partly employed
+    month of at least half its payable days is paid the monthly pay less
+    the quotas of the days not covered (Attività minerarie operai art. 9
+    c. 5), the others being paid the quotas of the days covered.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -80,3 +81,4 @@ class AbsenceRules(BaseModel):
     daily_hours: Decimal | None = None
     provenance: RuleProvenance | None = None
     week_days_methods: tuple[WeekDaysMethod, ...] = ()
+    half_month_categories: tuple[WorkerCategory, ...] = ()

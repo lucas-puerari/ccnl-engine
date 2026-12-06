@@ -16819,7 +16819,7 @@
     {
       "code": "LD_D",
       "order": 42,
-      "category": null,
+      "category": "impiegato",
       "description": "Tabella D (lampade e display), livello D",
       "provenance": {
         "status": "verified",
@@ -19494,7 +19494,7 @@
       {
         "kind": "source",
         "capability": "absence",
-        "text": "DAILY QUOTA OF AN ABSENCE AND NIGHT SHIFTS: the CCNL sets no daily quota of an absence for the general sectors (art. 28: hourly pay over 173; 1/25 in art. 23 and art. 40 for a day paid on top of the month): by maintainer decision of 2026-12-06, following the decisions for Legno-lapidei artigianato (2026-12-05) and Materiali da costruzione Confapi (2026-12-06): a day of absence is the monthly pay over 26. Art. 28 of the lampade e display prices a day of the stipendio of groups 1) and 2) (quadri, impiegati, qualifiche speciali declared impiegato) at 1/25, by maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply; under 1/25 a partial month and the sick days of these workers fail closed, as the engine does for every 25-day quota. Art. 20 pays a fixed amount for each night shift of at least 6 hours, on top of the percentage: 5,50 / 6,50 (1.9.2022) / 7,50 (1.1.2025) in the general sectors, 3,50 / 4,50 / 5,50 on the same dates in the lampade e display (CNEL 192160 pp. 88 and 189; renewal of 10 February 2023)."
+        "text": "DAILY QUOTA OF AN ABSENCE AND NIGHT SHIFTS: the CCNL sets no daily quota of an absence for the general sectors (art. 28: hourly pay over 173; 1/25 in art. 23 and art. 40 for a day paid on top of the month): by maintainer decision of 2026-12-06, following the decisions for Legno-lapidei artigianato (2026-12-05) and Materiali da costruzione Confapi (2026-12-06): a day of absence is the monthly pay over 26. Art. 28 of the lampade e display prices a day of the stipendio of groups 1) and 2) (quadri, impiegati, qualifiche speciali) at 1/25, by maintainer decision of 2026-12-06 (the text is explicit, so the worker-favourable criterion does not apply): a 25th per Monday to Saturday, capped at the monthly pay, for a partial month, a sick day and an unpaid absence. Level D (impiegati and qualifiche speciali only, art. 11 p. 161) is impiegato in the bundle; the qualifiche speciali follow the impiegati where their rules are silent (p. 162). Art. 20 pays a fixed amount for each night shift of at least 6 hours, on top of the percentage: 5,50 / 6,50 (1.9.2022) / 7,50 (1.1.2025) in the general sectors, 3,50 / 4,50 / 5,50 on the same dates in the lampade e display (CNEL 192160 pp. 88 and 189; renewal of 10 February 2023)."
       }
     ]
   },
@@ -19818,14 +19818,16 @@
         ],
         "findings": [
           "No absence rule: a daily quota of 1/26 by maintainer decision of 2026-12-06; the lampade e display quadri, impiegati and qualifiche speciali take the 1/25 of art. 28 (maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply), as absence_rules_by_category of the sub-sector.",
-          "The fixed amount per night shift of art. 20 was not modelled: added as a band on top of the night-shift percentage, 5,50 / 6,50 / 7,50 in the general sectors and 3,50 / 4,50 / 5,50 in the lampade e display."
+          "The fixed amount per night shift of art. 20 was not modelled: added as a band on top of the night-shift percentage, 5,50 / 6,50 / 7,50 in the general sectors and 3,50 / 4,50 / 5,50 in the lampade e display.",
+          "The 25-day quota is derived on the Mondays to Saturdays, capped at the monthly pay, for a partial month and the sick days too; level LD_D, whose workers are impiegati or qualifiche speciali (both 1/25, the qualifiche speciali following the impiegati, pp. 161-162), is impiegato in the bundle."
         ],
         "independence": "same_process",
         "checked": [
           "work_rules.absence_rules",
           "work_rules.time_supplements.supplement_bands",
           "work_rules.subsector_rules.lampade_display.time_supplements.supplement_bands",
-          "work_rules.subsector_rules.lampade_display.absence_rules_by_category"
+          "work_rules.subsector_rules.lampade_display.absence_rules_by_category",
+          "levels.LD_D.category"
         ]
       }
     ]
@@ -19839,7 +19841,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "dc60af92b2fe2403221b0ff959c37fca45b8c6dc852c618557ec5edf66017844"
+    "source_hash": "65240c9d9c3a2a5881d8c1ac2fd3cc64c3efcab7234455b5cc9dc4142d59272b"
   },
   "work_rules": {
     "parental_hourly": {
@@ -21150,7 +21152,7 @@
                 "section": "Art. 28, specificità settoriali lampade e display; cap. XVII art. 11, chiarimento a verbale and qualifiche speciali (scanned pages read on the image)",
                 "quote": "Specificità settoriali lampade e display: Per i lavoratori di cui al gruppo 1) e 2) per determinare la quota giornaliera dello stipendio mensile si divide lo stipendio stesso per 25 (venticinque). [...] ogniqualvolta si indicano i lavoratori di gruppo 1) si fà riferimento a quadri ed impiegati, gruppo 2) a qualifiche speciali, 3) a operai. [...] Per quanto non contemplato nella presente regolamentazione si rinvia alle disposizioni normative stabilite dal presente contratto per gli impiegati di pari livello"
               },
-              "transformation": "In the lampade e display the daily quota of the stipendio of groups 1) (quadri, impiegati) and 2) (qualifiche speciali) is the monthly pay over 25; the operai of group 3) keep the 1/26 of the CCNL. maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply. The engine has no category for the qualifiche speciali, who follow the impiegati where their rules are silent: the caller declares them impiegato. Under 1/25 an unpaid absence of stated working days is deducted at a 25th a day; the payable days of a partial month and the sick days of a month are not defined, so those runs fail closed (partial_month_rule_missing, insured_absence_without_daily_quota).",
+              "transformation": "In the lampade e display the daily quota of the stipendio of groups 1) (quadri, impiegati) and 2) (qualifiche speciali) is the monthly pay over 25; the operai of group 3) keep the 1/26 of the CCNL. maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply. The qualifiche speciali follow the impiegati where their rules are silent (p. 162) and art. 28 names both groups: they are impiegato for this rule; level D, whose workers are impiegati or qualifiche speciali only (p. 161: 'impiegati Liv. B-C-D-E-F-G-H-I', 'qualifiche speciali Liv. D-E-F'), is impiegato in the bundle, while levels E and F, shared with the operai, need the declared category (a qualifica speciale is declared impiegato). A day is a 25th per Monday to Saturday, never more than one monthly pay, for a partial month, a sick day and an unpaid absence alike.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -21180,7 +21182,7 @@
                 "section": "Art. 28, specificità settoriali lampade e display; cap. XVII art. 11, chiarimento a verbale and qualifiche speciali (scanned pages read on the image)",
                 "quote": "Specificità settoriali lampade e display: Per i lavoratori di cui al gruppo 1) e 2) per determinare la quota giornaliera dello stipendio mensile si divide lo stipendio stesso per 25 (venticinque). [...] ogniqualvolta si indicano i lavoratori di gruppo 1) si fà riferimento a quadri ed impiegati, gruppo 2) a qualifiche speciali, 3) a operai. [...] Per quanto non contemplato nella presente regolamentazione si rinvia alle disposizioni normative stabilite dal presente contratto per gli impiegati di pari livello"
               },
-              "transformation": "In the lampade e display the daily quota of the stipendio of groups 1) (quadri, impiegati) and 2) (qualifiche speciali) is the monthly pay over 25; the operai of group 3) keep the 1/26 of the CCNL. maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply. The engine has no category for the qualifiche speciali, who follow the impiegati where their rules are silent: the caller declares them impiegato. Under 1/25 an unpaid absence of stated working days is deducted at a 25th a day; the payable days of a partial month and the sick days of a month are not defined, so those runs fail closed (partial_month_rule_missing, insured_absence_without_daily_quota).",
+              "transformation": "In the lampade e display the daily quota of the stipendio of groups 1) (quadri, impiegati) and 2) (qualifiche speciali) is the monthly pay over 25; the operai of group 3) keep the 1/26 of the CCNL. maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply. The qualifiche speciali follow the impiegati where their rules are silent (p. 162) and art. 28 names both groups: they are impiegato for this rule; level D, whose workers are impiegati or qualifiche speciali only (p. 161: 'impiegati Liv. B-C-D-E-F-G-H-I', 'qualifiche speciali Liv. D-E-F'), is impiegato in the bundle, while levels E and F, shared with the operai, need the declared category (a qualifica speciale is declared impiegato). A day is a 25th per Monday to Saturday, never more than one monthly pay, for a partial month, a sick day and an unpaid absence alike.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",

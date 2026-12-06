@@ -99,6 +99,11 @@
         "kind": "info",
         "capability": "overtime",
         "text": "Underground daytime overtime is 30% (art. 24 c. 9 f), not modelled apart: the worker underground states the hours as overtime and the 3 points are paid outside. Rotating shifts on a 7 day cycle take the role turni_7_su_7 (Employment.roles)."
+      },
+      {
+        "kind": "source",
+        "capability": "absence",
+        "text": "DAILY QUOTA (CNEL 605, operai art. 9 c. 5 and art. 10 c. 2, impiegati art. 6 c. 2, intermedi art. 8): a day is the monthly pay over 25, counted on the Mondays to Saturdays as the twenty-sixth is, never more than one monthly pay. The engine used to refuse a partly employed month, the sick days and an unpaid absence under this quota; they are now derived from the text: a hire or termination mid-month is paid in daily quotas, the operai deducting the absent days once the days present reach half the month; an unpaid absence of whole days is deducted at a 25th a day ('detrazione ... delle quote giornaliere corrispondenti alle assenze'), a fix of the earlier refusal; the sick days take the same quota."
       }
     ]
   },
@@ -278,6 +283,29 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.accrual_fraction_silent"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-attivita-minerarie-assorisorse-daily-quota",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The daily quota of 1/25 and the partial month of the operai (art. 9 c. 3-5, art. 10), impiegati (art. 6) and intermedi (art. 8) on the CNEL 605 text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/605",
+            "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25"
+          }
+        ],
+        "findings": [
+          "The engine had no 25-day rule: a partly employed month, the sick days and an unpaid absence were refused. The text counts daily quotas of presences and absences (art. 9 c. 5) at a 25th (art. 10 c. 2, art. 6 c. 2): now derived on the Mondays to Saturdays, capped at the monthly pay.",
+          "Operai: past half the month the absent days are deducted (half_month_categories operaio); impiegati and intermedi (art. 8 refers to art. 6 of the impiegati) are paid the days present.",
+          "The unpaid-absence deduction at a 25th per stated day is supported by art. 9 c. 5 and art. 10 c. 2: a fix, not a side effect."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
         ]
       }
     ]
@@ -1889,7 +1917,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "3f42df622589c2edb374a79a783216b324787c6f24ef019892d9535b12962844",
+    "source_hash": "41bf843a2e2efe03663a7c88750138ea5e2aeb76abb08a5d540ec2fe5b1e5d4e",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2587,22 +2615,25 @@
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/605",
             "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25"
           },
-          "section": "Parte operai art. 10 c. 2; parte impiegati art. 6 c. 2",
-          "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25."
+          "section": "Parte operai art. 9 c. 3-5 and art. 10 c. 2; parte impiegati art. 6 c. 2; parte intermedi art. 8",
+          "quote": "Quando si debba determinare la retribuzione spettante per frazioni di mese (inizio o cessazione del lavoro nel corso del mese e assenze non retribuite), si procede alla corresponsione delle quote giornaliere corrispondenti alle presenze, quando queste non raggiungono metà mese. Si procede invece alla detrazione dal totale della retribuzione mensile delle quote giornaliere corrispondenti alle assenze in tutti gli altri casi. [...] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. [...] (impiegati) Per la determinazione della retribuzione giornaliera, si divide la retribuzione mensile fissa, costituita come sopra, per 25. [...] (intermedi) Per i seguenti istituti si intendono riportare le norme contenute nei rispettivi articoli della Parte impiegati: - retribuzione oraria e giornaliera art. 6 - pagamento della retribuzione art. 7"
         },
-        "transformation": "Daily pay: the monthly pay over 25.",
+        "transformation": "Daily pay: the monthly pay over 25, for operai, intermedi and impiegati. An unpaid absence of whole days and a partly employed month are paid in daily quotas (operai art. 9 c. 5), each Monday to Saturday a 25th, never more than one monthly pay; the sick days take the same quota. The operai deduct the absent days from the monthly pay once the days present reach half the month (half its Mondays to Saturdays), and are paid the days present below it (half_month_categories); the impiegati and intermedi have no such clause and are paid the days covered. Absent hours within a day are the hourly quota of art. 9 c. 3, stated by the caller.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "extraction_timestamp": "2026-12-06T14:02:20Z",
           "effective_from": "2004-07-06",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-29T00:00:00Z",
+          "verified_at": "2026-12-06T14:02:20Z",
           "verification_status": "verified",
-          "review_id": "2026-11-29-ai-attivita-minerarie-supplements"
+          "review_id": "2026-12-06-ai-attivita-minerarie-assorisorse-daily-quota"
         },
         "note": "A text file without pages; the renewals of 2008-2025 do not amend art. 24 nor the trasferta (the 2017 one checked page by page)."
-      }
+      },
+      "half_month_categories": [
+        "operaio"
+      ]
     }
   }
 }
