@@ -60,17 +60,9 @@
         "text": "HOURLY DIVISOR: 173 h/month (40 h/week x 52/12). Applicable to profiles B (B1-B5), C3, C4, D (D1-D4) per Art. 60 (B profiles), Art. 62 comma 1 (C3/C4), Art. 69 commi 1-2 (D profiles) — all 40 h/week standard schedule."
       },
       {
-        "kind": "simplification",
-        "text": "A1-A9: monthly conglobated salary and ordinary hourly base are modelled for full-time workers. Not modelled: the indennità supplementari of art. 115 (per 10 vani, lift, extra staircase, intercom switchboard, offices, stair and courtyard cleaning, boiler conduction, collection, registered mail and parcels, door opening and closing, standby, extra entrances, keys: Tables A to A-quater), which depend on building facts the inputs do not carry; the amounts of the heating indennità sostitutiva (EUR 33.96 a month for the local heating period, art. 119 c. 2), the analytic refund of an autonomous system (art. 119 c. 3, C.P.N. 1/2019) and the housing substitutes (substitute non-resident EUR 11.50 per room, probation EUR 123.31), which the engine does not pay and the TFR does not count. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate.",
+        "kind": "source",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "unpriced_accommodation_and_excluded_profiles",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Caller states the art. 115 indennità supplementari as individual elements; the seasonal heating substitute (art. 119 c. 2), the autonomous-heating refund and the housing substitutes have no input yet. The in-kind TFR values and the lodging fringe benefit are modelled."
-        }
+        "text": "SERVICE LODGING SUBSTITUTES (coordinator correction of 2026-12-06): Tables A to A-quater (PDF pp. 3, 5, 7, 9) print the substitutes: heating EUR 33.96 a month of the local heating period (art. 119 c. 2), housing EUR 123.31 before the lodging is taken (art. 33 c. 2), EUR 11.50 a room for a non-resident substitute (art. 27 c. 5) and the energy as 40 kWh at the supplier's first band, with no EUR amount. Employment.service_lodging states heating_months, lodging_from and non_resident_rooms, and the amounts the tables do not print: energy_substitute (in the TFR, an indemnity, art. 2120 c.c.) and autonomous_heating_refund (art. 119 c. 3, analytic under C.P.N. 1/2019: pay, out of the TFR as a refund of expenses and out of the extra months; art. 134 is silent on it). An unheated lodging without heating_months, an autonomous heating without its refund and a non-resident substitute without the energy value carry a non-blocking notice. The extra allowances of art. 115 (Tables A to A-quater: per 10 vani, lift, staircase, intercom, offices, stair and courtyard cleaning, gardens, collection, boilers, registered mail and parcels, lift intervention, door opening and closing, standby, entrances, keys) depend on the building and are stated as Employment.individual_elements. The pre-2004 frozen scatti of art. 125 c. 5 are SeniorityFact.earned. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate."
       },
       {
         "kind": "source",
@@ -1132,6 +1124,132 @@
               "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
             }
           }
+        },
+        {
+          "code": "RISCALDAMENTO_SOSTITUTIVA",
+          "description": "Indennità sostitutiva del riscaldamento, per i mesi del periodo di accensione (art. 119 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "33.96"
+              }
+            ]
+          },
+          "lodging": "heating_substitute",
+          "absence_relevant": false,
+          "part_time_proportionable": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "5",
+              "section": "Tabella A-bis (A1/A2/A5), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 33.96 a month of the heating period of the building's zone (Employment.service_lodging.heating_months, DPR 412/1993), paid to an unheated lodging of a building with a central system (art. 119 c. 2) and to a non-resident substitute (art. 27 c. 5). Cash pay; the TFR counts it in place of the conventional heating value (art. 134 c. 4). Not in the normale paga oraria (art. 117 c. 1 takes lett. a-d only) nor in the absence quota; a tredicesima of a December in the heating period includes it (art. 130: the retribuzione in denaro of the month).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ALLOGGIO_PROVA",
+          "description": "Indennità sostitutiva dell'alloggio prima di usufruirne (art. 33 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "123.31"
+              }
+            ]
+          },
+          "lodging": "probation_housing",
+          "absence_relevant": false,
+          "part_time_proportionable": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "5",
+              "section": "Tabella A-bis (A1/A2/A5), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 123.31 a month before the day the worker takes the lodging (Employment.service_lodging.lodging_from), when agreed under art. 33 c. 2; it replaces the values in kind. Cash pay and, as an indemnity, in the TFR (art. 2120 c.c.; art. 134 is silent). Not in the hourly base nor in the absence quota.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ALLOGGIO_SOSTITUTO_VANO",
+          "description": "Indennità sostitutiva dell'alloggio del sostituto non convivente, per vano (art. 27 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.50"
+              }
+            ]
+          },
+          "lodging": "room_substitute",
+          "absence_relevant": false,
+          "part_time_proportionable": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "5",
+              "section": "Tabella A-bis (A1/A2/A5), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 11.50 a room (Employment.service_lodging.non_resident_rooms) a month to a substitute who does not live with the porter (art. 27 c. 5), with the heating substitute and the stated value of 40 kWh, all proportioned to the hours worked. Cash pay and, as an indemnity, in the TFR (art. 2120 c.c.).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1582,6 +1700,132 @@
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "RISCALDAMENTO_SOSTITUTIVA",
+          "description": "Indennità sostitutiva del riscaldamento, per i mesi del periodo di accensione (art. 119 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "33.96"
+              }
+            ]
+          },
+          "lodging": "heating_substitute",
+          "absence_relevant": false,
+          "part_time_proportionable": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "3",
+              "section": "Tabella A (A3/A4), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 33.96 a month of the heating period of the building's zone (Employment.service_lodging.heating_months, DPR 412/1993), paid to an unheated lodging of a building with a central system (art. 119 c. 2) and to a non-resident substitute (art. 27 c. 5). Cash pay; the TFR counts it in place of the conventional heating value (art. 134 c. 4). Not in the normale paga oraria (art. 117 c. 1 takes lett. a-d only) nor in the absence quota; a tredicesima of a December in the heating period includes it (art. 130: the retribuzione in denaro of the month).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ALLOGGIO_PROVA",
+          "description": "Indennità sostitutiva dell'alloggio prima di usufruirne (art. 33 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "123.31"
+              }
+            ]
+          },
+          "lodging": "probation_housing",
+          "absence_relevant": false,
+          "part_time_proportionable": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "3",
+              "section": "Tabella A (A3/A4), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 123.31 a month before the day the worker takes the lodging (Employment.service_lodging.lodging_from), when agreed under art. 33 c. 2; it replaces the values in kind. Cash pay and, as an indemnity, in the TFR (art. 2120 c.c.; art. 134 is silent). Not in the hourly base nor in the absence quota.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ALLOGGIO_SOSTITUTO_VANO",
+          "description": "Indennità sostitutiva dell'alloggio del sostituto non convivente, per vano (art. 27 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.50"
+              }
+            ]
+          },
+          "lodging": "room_substitute",
+          "absence_relevant": false,
+          "part_time_proportionable": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "3",
+              "section": "Tabella A (A3/A4), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 11.50 a room (Employment.service_lodging.non_resident_rooms) a month to a substitute who does not live with the porter (art. 27 c. 5), with the heating substitute and the stated value of 40 kWh, all proportioned to the hours worked. Cash pay and, as an indemnity, in the TFR (art. 2120 c.c.).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
               "verification_status": "verified",
               "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
             }
@@ -2205,6 +2449,132 @@
               "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
             }
           }
+        },
+        {
+          "code": "RISCALDAMENTO_SOSTITUTIVA",
+          "description": "Indennità sostitutiva del riscaldamento, per i mesi del periodo di accensione (art. 119 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "33.96"
+              }
+            ]
+          },
+          "lodging": "heating_substitute",
+          "absence_relevant": false,
+          "part_time_proportionable": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "7",
+              "section": "Tabella A-ter (A6/A7), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 33.96 a month of the heating period of the building's zone (Employment.service_lodging.heating_months, DPR 412/1993), paid to an unheated lodging of a building with a central system (art. 119 c. 2) and to a non-resident substitute (art. 27 c. 5). Cash pay; the TFR counts it in place of the conventional heating value (art. 134 c. 4). Not in the normale paga oraria (art. 117 c. 1 takes lett. a-d only) nor in the absence quota; a tredicesima of a December in the heating period includes it (art. 130: the retribuzione in denaro of the month).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ALLOGGIO_PROVA",
+          "description": "Indennità sostitutiva dell'alloggio prima di usufruirne (art. 33 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "123.31"
+              }
+            ]
+          },
+          "lodging": "probation_housing",
+          "absence_relevant": false,
+          "part_time_proportionable": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "7",
+              "section": "Tabella A-ter (A6/A7), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 123.31 a month before the day the worker takes the lodging (Employment.service_lodging.lodging_from), when agreed under art. 33 c. 2; it replaces the values in kind. Cash pay and, as an indemnity, in the TFR (art. 2120 c.c.; art. 134 is silent). Not in the hourly base nor in the absence quota.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ALLOGGIO_SOSTITUTO_VANO",
+          "description": "Indennità sostitutiva dell'alloggio del sostituto non convivente, per vano (art. 27 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.50"
+              }
+            ]
+          },
+          "lodging": "room_substitute",
+          "absence_relevant": false,
+          "part_time_proportionable": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "7",
+              "section": "Tabella A-ter (A6/A7), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 11.50 a room (Employment.service_lodging.non_resident_rooms) a month to a substitute who does not live with the porter (art. 27 c. 5), with the heating substitute and the stated value of 40 kWh, all proportioned to the hours worked. Cash pay and, as an indemnity, in the TFR (art. 2120 c.c.).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2655,6 +3025,132 @@
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "RISCALDAMENTO_SOSTITUTIVA",
+          "description": "Indennità sostitutiva del riscaldamento, per i mesi del periodo di accensione (art. 119 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "33.96"
+              }
+            ]
+          },
+          "lodging": "heating_substitute",
+          "absence_relevant": false,
+          "part_time_proportionable": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "9",
+              "section": "Tabella A-quater (A8/A9), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 33.96 a month of the heating period of the building's zone (Employment.service_lodging.heating_months, DPR 412/1993), paid to an unheated lodging of a building with a central system (art. 119 c. 2) and to a non-resident substitute (art. 27 c. 5). Cash pay; the TFR counts it in place of the conventional heating value (art. 134 c. 4). Not in the normale paga oraria (art. 117 c. 1 takes lett. a-d only) nor in the absence quota; a tredicesima of a December in the heating period includes it (art. 130: the retribuzione in denaro of the month).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ALLOGGIO_PROVA",
+          "description": "Indennità sostitutiva dell'alloggio prima di usufruirne (art. 33 c. 2)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "123.31"
+              }
+            ]
+          },
+          "lodging": "probation_housing",
+          "absence_relevant": false,
+          "part_time_proportionable": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "9",
+              "section": "Tabella A-quater (A8/A9), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 123.31 a month before the day the worker takes the lodging (Employment.service_lodging.lodging_from), when agreed under art. 33 c. 2; it replaces the values in kind. Cash pay and, as an indemnity, in the TFR (art. 2120 c.c.; art. 134 is silent). Not in the hourly base nor in the absence quota.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ALLOGGIO_SOSTITUTO_VANO",
+          "description": "Indennità sostitutiva dell'alloggio del sostituto non convivente, per vano (art. 27 c. 5)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "11.50"
+              }
+            ]
+          },
+          "lodging": "room_substitute",
+          "absence_relevant": false,
+          "part_time_proportionable": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "9",
+              "section": "Tabella A-quater (A8/A9), note; Art. 119 c. 2, Art. 27 c. 5, Art. 33 c. 2",
+              "quote": "Indennità sostitutive o rimborsi (valori mensili in euro) da corrispondere in caso di mancato godimento degli elementi di cui alle lettere e), f), g) dell'art. 119: - alloggio (limitatamente ai sostituti non conviventi: art. 27, comma 1) per ogni vano 11,50 - alloggio (limitatamente al periodo di prova: art. 33, comma 2) 123,31 - energia elettrica (nei valori previsti dagli enti erogatori nella prima fascia) 40 kwh - riscaldamento (per il periodo di accensione previsto localmente dalla normativa nazionale) 33,96"
+            },
+            "transformation": "EUR 11.50 a room (Employment.service_lodging.non_resident_rooms) a month to a substitute who does not live with the porter (art. 27 c. 5), with the heating substitute and the stated value of 40 kWh, all proportioned to the hours worked. Cash pay and, as an indemnity, in the TFR (art. 2120 c.c.).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:27:33Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:27:33Z",
               "verification_status": "verified",
               "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
             }
@@ -4630,7 +5126,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "0d42dbed10bf93a605bf27b983ae9059fd91ba18aeb8a6c71d8ba7b6908ebe56",
+    "source_hash": "38f146fe3db8ba0af4dd64ad997ccc5be9281d2fba677ace1af10bc650b385ca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5004,7 +5500,14 @@
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-hourly-base"
         }
-      }
+      },
+      "hourly_base_excluded": [
+        "RISCALDAMENTO_SOSTITUTIVA",
+        "ALLOGGIO_PROVA",
+        "ALLOGGIO_SOSTITUTO_VANO",
+        "ENERGIA_SOSTITUTIVA",
+        "RIMBORSO_RISCALDAMENTO_AUTONOMO"
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -5478,7 +5981,8 @@
           "C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06).",
           "The pre-2004 frozen scatti of art. 125 c. 5 are the worker's EarnedIncrements (SeniorityFact.earned); the limitation no longer lists them.",
           "C4 1° impiego: maternity, paternity, parental leave and injury count as effective service by law and by art. 95 c. 2; absences of hours add up to days at the worker's daily hours (coordinator correction of 2026-12-06).",
-          "Art. 44 c. 9: the 27% rotating-shift premium of the porters with lodging modelled as day and night shift bands on the salario; the C1/C2 premiums of art. 63 recorded as the text's reading (coordinator correction of 2026-12-06)."
+          "Art. 44 c. 9: the 27% rotating-shift premium of the porters with lodging modelled as day and night shift bands on the salario; the C1/C2 premiums of art. 63 recorded as the text's reading (coordinator correction of 2026-12-06).",
+          "Service lodging substitutes modelled (heating 33.96 by heating months, probation housing 123.31, non-resident 11.50 a room, stated energy value and autonomous refund); art. 115 allowances are individual elements; the limitation unpriced_accommodation_and_excluded_profiles is closed (coordinator correction of 2026-12-06)."
         ],
         "independence": "same_process",
         "checked": [
@@ -5493,7 +5997,8 @@
           "coverage.notes",
           "levels.C4_PRIMO_IMPIEGO.transition_service_months",
           "work_rules.time_supplements.overtime_bands.levels",
-          "work_rules.time_supplements.supplement_bands"
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.hourly_base_excluded"
         ]
       }
     ]

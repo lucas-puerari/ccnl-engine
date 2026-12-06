@@ -34,7 +34,7 @@ from ccnl_engine.employment.fact.province import territorial_issue
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
 from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issue
 from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.employment.lodging.rules import lodging_issue
+from ccnl_engine.employment.lodging.rules import lodging_issues
 from ccnl_engine.event.facade import AbsenceEvent
 
 if TYPE_CHECKING:
@@ -290,5 +290,5 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         subsector_issue(ctx),
         territorial_issue(ctx),
         patron_option_issue(ctx),
-        lodging_issue(ctx),
+        *lodging_issues(ctx),
     )

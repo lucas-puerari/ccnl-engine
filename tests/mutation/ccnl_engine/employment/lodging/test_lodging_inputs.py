@@ -25,7 +25,7 @@ def test_unknown_heating_is_rejected() -> None:
 def test_negative_amounts_are_rejected(name: str) -> None:
     """Each amount is at least zero."""
     with pytest.raises(InvalidInputError, match=rf"ServiceLodging\.{name}"):
-        ServiceLodging(heating=LodgingHeating.CENTRAL, **{name: Decimal(-1)})
+        ServiceLodging(heating=LodgingHeating.CENTRAL, **{name: Decimal(-1)})  # type: ignore[arg-type]
 
 
 def test_rent_paid_is_required_to_be_a_decimal() -> None:
@@ -84,7 +84,7 @@ def test_fringe_is_unknown_without_rendita_or_expenses(
 
 def test_lodging_value_needs_in_kind() -> None:
     """A lodging value is a benefit in kind."""
-    with pytest.raises(ValueError, match="lodging needs in_kind"):
+    with pytest.raises(ValueError, match="in kind mismatch"):
         Allowance.model_validate({
             "code": "X",
             "description": "x",
@@ -94,4 +94,51 @@ def test_lodging_value_needs_in_kind() -> None:
                 ]
             },
             "lodging": "housing",
+        })
+
+
+@pytest.mark.parametrize("months", [frozenset({0}), frozenset({13}), {1}, [1]])
+def test_heating_months_are_a_frozenset_of_months(months: object) -> None:
+    """Months 1-12, as a frozenset."""
+    with pytest.raises(InvalidInputError, match=r"ServiceLodging\.heating_months"):
+        ServiceLodging(heating=LodgingHeating.SUBSTITUTE, heating_months=months)  # type: ignore[arg-type]
+
+
+def test_heating_months_are_kept() -> None:
+    """A valid set is kept."""
+    lodging = ServiceLodging(
+        heating=LodgingHeating.SUBSTITUTE, heating_months=frozenset({1, 12})
+    )
+    assert lodging.heating_months == frozenset({1, 12})
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("non_resident_rooms", 0),
+        ("non_resident_rooms", True),
+        ("lodging_from", "2026-01-01"),
+        ("autonomous_heating_refund", Decimal(-1)),
+        ("energy_substitute", Decimal(-1)),
+    ],
+)
+def test_invalid_lodging_facts_are_rejected(name: str, value: object) -> None:
+    """Rooms at least one, a date, amounts at least zero."""
+    with pytest.raises(InvalidInputError, match=rf"ServiceLodging\.{name}"):
+        ServiceLodging(heating=LodgingHeating.CENTRAL, **{name: value})  # type: ignore[arg-type]
+
+
+def test_lodging_cash_element_must_not_be_in_kind() -> None:
+    """A substitute is paid in cash."""
+    with pytest.raises(ValueError, match="in kind mismatch"):
+        Allowance.model_validate({
+            "code": "X",
+            "description": "x",
+            "monthly": {
+                "periods": [
+                    {"valid_from": "2026-01-01", "valid_until": None, "value": "1"}
+                ]
+            },
+            "lodging": "heating_substitute",
+            "in_kind": True,
         })

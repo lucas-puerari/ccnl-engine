@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "0d42dbed10bf93a605bf27b983ae9059fd91ba18aeb8a6c71d8ba7b6908ebe56",
+      "source_hash": "38f146fe3db8ba0af4dd64ad997ccc5be9281d2fba677ace1af10bc650b385ca",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -4421,7 +4421,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b6e331ea514e1de260b6ae5a1b813f7b54b4af3b81c17e34708968ac2ab61587",
+      "source_hash": "4d4ab4fc536bc8bb341d1f1488a703842f52c0075796af3a15cb23a891f23b48",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/portieri-fabbricati-confedilizia.json.gz",

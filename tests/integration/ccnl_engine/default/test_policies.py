@@ -243,6 +243,9 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
             "Employment.service_lodging",
             "ServiceLodging.cadastral_income",
             "ServiceLodging.employer_expenses",
+            "ServiceLodging.heating_months",
+            "ServiceLodging.autonomous_heating_refund",
+            "ServiceLodging.energy_substitute",
         ),
         "honoured by the non-blocking service_lodging notice, not a blocker; "
         "test_lodging_rules shows the notice",

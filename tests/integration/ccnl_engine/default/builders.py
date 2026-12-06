@@ -883,6 +883,38 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             _portieri(replace(_LODGING, employer_expenses=None)),
         ),
     ),
+    "ServiceLodging.heating_months": (
+        DefaultCase(
+            _portieri(
+                replace(
+                    _LODGING,
+                    heating="substitute",  # type: ignore[arg-type]
+                    heating_months=frozenset({1, 2}),
+                )
+            ),
+            _portieri(replace(_LODGING, heating="substitute")),  # type: ignore[arg-type]
+        ),
+    ),
+    "ServiceLodging.autonomous_heating_refund": (
+        DefaultCase(
+            _portieri(
+                replace(
+                    _LODGING,
+                    heating="autonomous",  # type: ignore[arg-type]
+                    autonomous_heating_refund=Decimal(40),
+                )
+            ),
+            _portieri(replace(_LODGING, heating="autonomous")),  # type: ignore[arg-type]
+        ),
+    ),
+    "ServiceLodging.energy_substitute": (
+        DefaultCase(
+            _portieri(
+                replace(_LODGING, non_resident_rooms=3, energy_substitute=Decimal(9))
+            ),
+            _portieri(replace(_LODGING, non_resident_rooms=3)),
+        ),
+    ),
     "PeriodFacts.work_province": (
         DefaultCase(
             _edilizia_operaio("IT-MI"), _edilizia_operaio(None), "work_province"

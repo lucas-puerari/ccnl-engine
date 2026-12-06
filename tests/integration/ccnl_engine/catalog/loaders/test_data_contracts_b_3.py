@@ -265,7 +265,14 @@ class TestLoadPortieriFabbricatiConfedilizia:
             "C1": ("QUADRO_FUNZIONE",),
             **dict.fromkeys(
                 ("A2", "A4", "A7", "A9"),
-                ("ALLOGGIO_TFR", "ENERGIA_TFR", "RISCALDAMENTO_TFR"),
+                (
+                    "ALLOGGIO_TFR",
+                    "ENERGIA_TFR",
+                    "RISCALDAMENTO_TFR",
+                    "RISCALDAMENTO_SOSTITUTIVA",
+                    "ALLOGGIO_PROVA",
+                    "ALLOGGIO_SOSTITUTO_VANO",
+                ),
             ),
         }
         (raise_,) = next(lv for lv in ccnl.levels if lv.code == "B5").fixed_allowances

@@ -9,15 +9,30 @@ granted with the duty of living in it, 30% of the rendita catastale plus
 every expense of the lodging the employer bears, utilities included, less
 what the worker pays for it ("ad esempio, quello concesso al portiere di uno
 stabile": Min. Finanze circ. 326/E of 23 December 1997, par. 2.3.2.3).
+
+The engine adds that fringe benefit itself: a caller who states the lodging
+here sends no :class:`~ccnl_engine.variable_pay.inputs.FringeEvent` for it,
+or the benefit is counted twice (a fringe event carries no marker of what it
+values).  The extra allowances of art. 115 (lifts, staircases, intercoms,
+cleaning, boilers, mail, door, standby, entrances, keys) depend on the
+building: state each as an ``Employment.individual_elements`` entry.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
+from typing import cast
 
-from ccnl_engine.validators import parse_enum, require_decimal
+from ccnl_engine.collection.validators import frozenset_of
+from ccnl_engine.validators import (
+    parse_enum,
+    require_date,
+    require_decimal,
+    require_int,
+)
 
 __all__ = ["LodgingHeating", "ServiceLodging"]
 
@@ -25,6 +40,16 @@ _FEATURE = "service_lodging"
 _SHARE = Decimal("0.30")
 _MONTHS = Decimal(12)
 _ZERO = Decimal(0)
+
+
+def _month(value: object, path: str) -> int:
+    """Return ``value`` as a month number.
+
+    Returns:
+        The month, from 1 to 12.
+    """
+    require_int(value, path, feature=_FEATURE, minimum=1, maximum=12)
+    return cast("int", value)
 
 
 class LodgingHeating(StrEnum):
@@ -60,6 +85,29 @@ class ServiceLodging:
             ``None`` means not known, as for ``cadastral_income``.
         rent_paid: Annual amount the worker pays for the lodging, paid or
             withheld; zero for the free lodging of art. 119 c. 1 lett. e.
+        heating_months: Months (1-12) of the heating period of the
+            building's climate zone (DPR 412/1993 art. 9), in which the
+            indennità sostitutiva of an unheated lodging is paid (art. 119
+            c. 2, EUR 33.96 a month).  ``None`` means not known: no
+            substitute is paid and the run carries a notice.
+        autonomous_heating_refund: Monthly refund of the heating of an
+            autonomous system (art. 119 c. 3), analytic by C.P.N. 1/2019, so
+            stated by the employer; ``None`` means not known (a notice).  It
+            is pay, out of the TFR (a refund of expenses, art. 2120 c.c.);
+            do not count it again in ``employer_expenses``.
+        lodging_from: First day the worker takes the lodging, when agreed
+            later than the hire (art. 33 c. 2: during the probation or until
+            the lodging is free); before it the indennità sostitutiva of EUR
+            123.31 a month is paid instead of the values in kind.  ``None``:
+            the lodging is taken from the hire.
+        non_resident_rooms: Rooms (vani) of the lodging of a substitute who
+            does not live with the porter (art. 27 c. 5): EUR 11.50 a room
+            a month, the heating substitute in ``heating_months`` and the
+            ``energy_substitute`` replace the values in kind.  ``None``: the
+            worker lives in the lodging.
+        energy_substitute: Monthly value of 40 kWh at the first band of the
+            supplier (art. 27 c. 5, Tables A to A-quater), for a non-resident
+            substitute; ``None`` means not known (a notice).
 
     Raises:
         InvalidInputError: When ``heating`` names no regime or an amount is
@@ -70,19 +118,51 @@ class ServiceLodging:
     cadastral_income: Decimal | None = None
     employer_expenses: Decimal | None = None
     rent_paid: Decimal = _ZERO
+    heating_months: frozenset[int] | None = None
+    autonomous_heating_refund: Decimal | None = None
+    lodging_from: date | None = None
+    non_resident_rooms: int | None = None
+    energy_substitute: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         heating = parse_enum(
             self.heating, LodgingHeating, "ServiceLodging.heating", feature=_FEATURE
         )
         object.__setattr__(self, "heating", heating)
-        for name in ("cadastral_income", "employer_expenses", "rent_paid"):
+        for name in (
+            "cadastral_income",
+            "employer_expenses",
+            "rent_paid",
+            "autonomous_heating_refund",
+            "energy_substitute",
+        ):
             require_decimal(
                 getattr(self, name),
                 f"ServiceLodging.{name}",
                 feature=_FEATURE,
                 minimum=_ZERO,
                 optional=name != "rent_paid",
+            )
+        if self.heating_months is not None:
+            months = frozenset_of(
+                self.heating_months,
+                "ServiceLodging.heating_months",
+                _month,
+                feature=_FEATURE,
+            )
+            object.__setattr__(self, "heating_months", months)
+        require_date(
+            self.lodging_from,
+            "ServiceLodging.lodging_from",
+            feature=_FEATURE,
+            optional=True,
+        )
+        if self.non_resident_rooms is not None:
+            require_int(
+                self.non_resident_rooms,
+                "ServiceLodging.non_resident_rooms",
+                feature=_FEATURE,
+                minimum=1,
             )
 
     @property

@@ -1,11 +1,8 @@
-"""The service lodging in a run: its heating value and its fringe benefit.
+"""The service lodging in a run: its fringe benefit and its notices.
 
-The level of a porter with a service lodging carries the conventional TFR
-values of the lodging (``Allowance.lodging``, Portieri art. 134 c. 3).  The
-heating value stays only while a central system heats the lodging: an
-unheated lodging is paid the indennità sostitutiva instead, which the TFR
-counts in its place (c. 4), and an autonomous system is refunded (art. 119
-c. 3).  A regular run adds the fringe benefit of the lodging
+The elements of the lodging the month keeps are chosen by
+:mod:`~ccnl_engine.employment.lodging.chain`.  A regular run adds the
+fringe benefit of the lodging
 (:attr:`~ccnl_engine.employment.lodging.inputs.ServiceLodging.monthly_fringe`)
 as a :class:`~ccnl_engine.variable_pay.inputs.FringeEvent`, so it goes
 through the threshold of art. 51 c. 3 TUIR into the tax and the INPS base;
@@ -21,6 +18,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.employment.lodging.chain import lodged_share
 from ccnl_engine.employment.lodging.inputs import LodgingHeating
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.variable_pay.inputs import FringeEvent
@@ -36,14 +34,19 @@ __all__ = [
     "LODGING_FACT",
     "LODGING_UNSTATED",
     "lodging_fringe",
-    "lodging_issue",
-    "with_heating",
+    "lodging_issues",
 ]
 
 #: Public fact that states the service lodging.
 LODGING_FACT = "service_lodging"
 #: Notice of a lodging whose fringe benefit is not computed.
 LODGING_UNSTATED = "service_lodging_fringe_unstated"
+#: Notice of an unheated lodging whose heating months are not stated.
+HEATING_MONTHS_UNSTATED = "service_lodging_heating_months_unstated"
+#: Notice of an autonomous heating whose refund is not stated.
+REFUND_UNSTATED = "service_lodging_heating_refund_unstated"
+#: Notice of a non-resident substitute whose energy value is not stated.
+ENERGY_UNSTATED = "service_lodging_energy_substitute_unstated"
 
 
 def _housed(chain: MonthlyPayChain) -> bool:
@@ -53,22 +56,6 @@ def _housed(chain: MonthlyPayChain) -> bool:
         ``True`` when a ``housing`` lodging value is in the chain.
     """
     return any(a.lodging == "housing" for a, _ in chain.allowances)
-
-
-def with_heating(
-    chain: MonthlyPayChain, lodging: ServiceLodging | None
-) -> MonthlyPayChain:
-    """Drop the conventional heating value of a lodging not centrally heated.
-
-    Returns:
-        ``chain`` without its ``heating`` lodging value when the stated
-        lodging is heated otherwise; unchanged when it is central or not
-        stated (the notice of :func:`lodging_issue` names the default).
-    """
-    if lodging is None or lodging.heating is LodgingHeating.CENTRAL:
-        return chain
-    kept = tuple((a, v) for a, v in chain.allowances if a.lodging != "heating")
-    return replace(chain, allowances=kept)
 
 
 def _month_share(period: EmploymentPeriod | None, year: int, month: int) -> Decimal:
@@ -92,7 +79,7 @@ def lodging_fringe(
 
     Returns:
         The request with a fringe event of the month's value, in proportion
-        to the days of the month employed; unchanged for another run, a
+        to the days of the month employed in the lodging; unchanged for another run, a
         level without a lodging or a lodging whose value is not known.
     """
     lodging = request.service_lodging
@@ -102,42 +89,103 @@ def lodging_fringe(
     if monthly is None:
         return request
     year, month = request.period_id.year, request.period_id.month
-    share = _month_share(request.employment_period, year, month)
+    share = _month_share(request.employment_period, year, month) * lodged_share(
+        lodging, date(year, month, 1)
+    )
     event = FringeEvent(event_date=date(year, month, 1), amount=money(monthly * share))
     return replace(request, events=(*request.events, event))
 
 
-def lodging_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Name the service lodging facts a regular run needs and lacks.
+def _fringe_issue(lodging: ServiceLodging | None) -> CalculationIssue | None:
+    """Return the notice of a lodging whose fringe benefit is not known.
 
     Returns:
-        A provisional notice that does not block the payment when the level
-        provides a lodging and the rendita or the expenses are not stated;
-        ``None`` otherwise.
+        The notice, ``None`` when the rendita and the expenses are stated.
     """
-    lodging = ctx.request.service_lodging
-    if (
-        ctx.payment.run_id.kind != "regular"
-        or not _housed(ctx.regular_chain)
-        or (lodging is not None and lodging.monthly_fringe is not None)
-    ):
+    if lodging is not None and lodging.monthly_fringe is not None:
         return None
     heating = (
         "the heating is taken as central (art. 119 c. 1 lett. g); "
         if lodging is None
         else ""
     )
-    return CalculationIssue(
-        code=LODGING_UNSTATED,
-        capability="fringe_benefit",
-        message=(
-            "the service lodging is a fringe benefit of art. 51 c. 4 lett. c "
-            "TUIR (30% of the rendita catastale plus the employer's expenses "
-            f"less the rent); {heating}its rendita or expenses are not stated, "
-            "so the tax and INPS bases leave it out: state "
-            "Employment.service_lodging"
+    return _notice(
+        LODGING_UNSTATED,
+        "the service lodging is a fringe benefit of art. 51 c. 4 lett. c TUIR "
+        "(30% of the rendita catastale plus the employer's expenses less the "
+        f"rent); {heating}its rendita or expenses are not stated, so the tax "
+        "and INPS bases leave it out",
+    )
+
+
+def _amount_issues(lodging: ServiceLodging) -> tuple[CalculationIssue, ...]:
+    """Return the notices of the amounts the stated lodging needs and lacks.
+
+    Returns:
+        A notice for the heating months of an unheated lodging or of a
+        non-resident substitute, the refund of an autonomous heating and
+        the value of 40 kWh of a non-resident substitute, when not stated.
+    """
+    resident = lodging.non_resident_rooms is None
+    missing = (
+        (
+            (lodging.heating is LodgingHeating.SUBSTITUTE or not resident)
+            and lodging.heating_months is None,
+            HEATING_MONTHS_UNSTATED,
+            (
+                "the heating substitute of EUR 33.96 (art. 119 c. 2) is paid in the "
+                "months of the heating period, which are not stated (heating_months)"
+            ),
         ),
+        (
+            lodging.heating is LodgingHeating.AUTONOMOUS
+            and lodging.autonomous_heating_refund is None,
+            REFUND_UNSTATED,
+            (
+                "the refund of the autonomous heating (art. 119 c. 3) is not stated "
+                "(autonomous_heating_refund)"
+            ),
+        ),
+        (
+            not resident and lodging.energy_substitute is None,
+            ENERGY_UNSTATED,
+            (
+                "the value of 40 kWh of a non-resident substitute (art. 27 c. 5) is "
+                "not stated (energy_substitute)"
+            ),
+        ),
+    )
+    return tuple(_notice(code, text) for unstated, code, text in missing if unstated)
+
+
+def _notice(code: str, text: str) -> CalculationIssue:
+    """Return a provisional notice naming the service lodging.
+
+    Returns:
+        The notice: the amounts shown leave the element out.
+    """
+    return CalculationIssue(
+        code=code,
+        capability="fringe_benefit" if code == LODGING_UNSTATED else "base_salary",
+        message=f"{text}: state Employment.service_lodging",
         status=CalculationStatus.PROVISIONAL,
         fact=LODGING_FACT,
         blocks=False,
     )
+
+
+def lodging_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
+    """Name the service lodging facts a regular run needs and lacks.
+
+    Returns:
+        Provisional notices that do not block the payment, for a regular run
+        of a level with a service lodging; none otherwise.
+    """
+    level = ctx.contract.level
+    lodged = any(a.lodging for a in level.fixed_allowances)
+    if ctx.payment.run_id.kind != "regular" or not lodged:
+        return ()
+    lodging = ctx.request.service_lodging
+    fringe = _fringe_issue(lodging) if _housed(ctx.regular_chain) else None
+    amounts = () if lodging is None else _amount_issues(lodging)
+    return (*((fringe,) if fringe else ()), *amounts)

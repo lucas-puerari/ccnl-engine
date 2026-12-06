@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "portieri-fabbricati-confedilizia",
-  "requirements": [
-    {
-      "id": "unpriced_accommodation_and_excluded_profiles",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "A1-A9: monthly conglobated salary and ordinary hourly base are modelled for full-time workers. Not modelled: the indennità supplementari of art. 115 (per 10 vani, lift, extra staircase, intercom switchboard, offices, stair and courtyard cleaning, boiler conduction, collection, registered mail and parcels, door opening and closing, standby, extra entrances, keys: Tables A to A-quater), which depend on building facts the inputs do not carry; the amounts of the heating indennità sostitutiva (EUR 33.96 a month for the local heating period, art. 119 c. 2), the analytic refund of an autonomous system (art. 119 c. 3, C.P.N. 1/2019) and the housing substitutes (substitute non-resident EUR 11.50 per room, probation EUR 123.31), which the engine does not pay and the TFR does not count. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate.",
-      "calculation": "ccnl/portieri-fabbricati-confedilizia:coverage.notes",
-      "state": "absent",
-      "remediation": "Caller states the art. 115 indennità supplementari as individual elements; the seasonal heating substitute (art. 119 c. 2), the autonomous-heating refund and the housing substitutes have no input yet. The in-kind TFR values and the lodging fringe benefit are modelled.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "portieri-fabbricati-confedilizia/unpriced_accommodation_and_excluded_profiles"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
