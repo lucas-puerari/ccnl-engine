@@ -102,40 +102,33 @@
         "monetary_impact": "no"
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: Work rules (overtime, leave, sickness) not modelled. Discipline lapidei spans multiple articles; scope deferred.",
+        "kind": "source",
         "capability": "overtime",
-        "monetary_impact": "no"
+        "text": "OVERTIME AND TRASFERTA (https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): art. 19 (PDF pp. 81-82) pays the lapidei 30% on the hours beyond 40 a week, 40% on the sixth day, 50% on a festivo (Sunday, compensatory rest day, holidays), 50% at night (22-6) and, the higher absorbing the lower, 50% at night on a festivo, on the hourly quota of art. 24 (174); art. 17 (p. 80) pays the hours of a flexible schedule beyond the normal week 10%, 15% from 1 July 2026. Art. 36 and its Disciplina Lapidei (pp. 116-117) pay a mission of more than 24 hours 20% of the daily pay a day, out of the pay to every effect; the daily pay is the monthly over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The daily quota of an absence is the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26)."
       },
       {
-        "kind": "simplification",
-        "text": "The Fondapi contractual contribution (5 EUR riparametrati a month) is owed on every run that pays the month, in full. The Scheda and the circolare operativa of Fondapi state no rule for a partly employed month, a part-time worker or the extra months: a partial month or part time pays the full amount, an extra-month run none.",
+        "kind": "source",
+        "capability": "sickness",
+        "text": "SICKNESS (art. 51, PDF pp. 145-147): modelled as sickness_rules, 100% of the net pay for 180 days and 50% for 180 more, within 180 + 180 days over 18 months for several illnesses, anew after 5 months of work; comporto 14 months over 30; serious illnesses +50% (comporto 639 days, full pay 270). The half-pay days a serious illness adds past the 360th day of the chain (the text raises the treatment periods by 50%: 270 at half pay) are a rare case the engine does not count: by the maintainer decision of 2026-12-06 (general criterion: rare cases stated by the caller), the caller states them as an individual element."
+      },
+      {
+        "kind": "source",
         "capability": "pension_fund_contribution",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "contractual_fund_partial",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source the rule of the accordo of 10 November 2020 for a partial month and part time and model it, then remove this note."
-        }
+        "text": "The Fondapi contractual contribution of art. 39 c. 1 (PDF p. 123: 'a carico del datore di lavoro un contributo mensile di euro 5 (riparametrati su base 100) da versare al Fondo Fondapi per ogni lavoratore in forza alla data dell'1.1.2022') is a monthly amount: it is owed for each month, not for each monthly payment, so an extra-month run pays none. Neither art. 39, nor the Fondapi circolare for the materiali da costruzione (31 January 2022, pp. 1-4), nor the circolare operativa 2026 (PDF p. 33) states a rule for a partly employed month or a part-time worker. By maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): a partly employed month and a part-time worker owe the full monthly amount of the level, the reading that does not cut the contractual adhesion of the worker; the engine pays it on every run that pays the month (at level 1, 10,50 a month against a share by days or hours). Art. 39 names the workers 'in forza alla data dell'1.1.2022': by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the engine pays the contribution for every worker, hired before or after that date, as the Fondapi circolari apply it."
       },
       {
         "kind": "info",
         "text": "Art. 32 of the cached materials-construction PDF (pp. 112–114) awards cemento workers a non-recurring seniority payment: operai one listed monthly pay at 15 years, intermedi five-sixths at 15 and 23 years, and clerical staff/managers one month at 15 and 23 years. This agreement file covers lapidei only; these cemento terms must not be applied to its levels."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 52 permits hourly parental leave but does not specify its hourly quota: the event uses the statutory half-day fallback. This agreement also lacks a modelled daily absence quota, so its leave handler posts no payment until that quota is sourced. 'Un periodo non superiore a tre mesi' is read as 90 equivalent days; employer absorption of company provisions is not modelled. The top-up uses the INPS daily base (art. 23 D.Lgs. 151/2001), not an independently established collective pay base. Earlier topped-up days are supplied by the caller, not carried automatically between events.",
+        "kind": "source",
+        "text": "PARENTAL TOP-UP, WHAT ART. 52 SETTLES (PDF pp. 150-151, https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): the 50% is of 'la retribuzione stessa', the retribuzione of the 30% indemnity, so the top-up is taken on the INPS daily base of art. 23 D.Lgs. 151/2001 that the 30% is paid on; only the leave of art. 32 c. 1 a) and b) at the 30% rate qualifies ('esclusi i periodi in cui è prevista dalla legge un'indennità superiore al 30%'), from 1 July 2025. The leave by the hour is regulated by the CCNL ('può essere frazionata anche in unità orarie'): a day of leave is the average daily hours, without the half-day criterion of art. 32 c. 1-ter, and the hours are priced at the hourly quota, the monthly elements over 174 (art. 24, p. 91). 'Le aziende non sono tenute al cumulo delle eventuali previdenze aziendali con quelle previste dal presente articolo e pertanto è in loro facoltà di assorbire fino a concorrenza il trattamento aziendale' (p. 150) lets the employer absorb its own treatment into the CCNL one, which the engine pays in full: a company treatment is not an input. The days topped up by earlier leave events are a caller fact (ParentalLeaveEvent.topped_up_days_before), like the INPS counters of the leave (ParentalLeaveEvent.taken). 'Per un periodo non superiore a tre mesi nell'arco del periodo di assenza' is read, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), as 90 days of leave, thirty a month as INPS counts the months of the parental leave: a leave taken in fractions keeps the whole cap, which three calendar months from the first topped-up day would cut.",
+        "capability": "parental_leave"
+      },
+      {
+        "kind": "source",
         "capability": "parental_leave",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "parental_top_up_scope",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Source a daily absence quota to activate the leave handler; verify the hourly quota and collective pay base, interpret the three-month cap, model company-provision absorption, and carry supplemented days per child across events."
-        }
+        "text": "PARENTAL TOP-UP, DAILY QUOTA: art. 52 (PDF p. 151) tops up the 30% indemnity to 50%; the days of the leave are deducted and paid with the daily quota of the absences, the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26)."
       }
     ]
   },
@@ -378,6 +371,71 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands.hours_paid_apart"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-fund-parental",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 39 (Fondapi contractual contribution) and art. 52 (parental top-up) of the testo definitivo of 9 September 2025, with art. 24 (hourly quota), the nota a verbale on the Sunday holidays and art. 51, and the Fondapi circolari of 31 January 2022 and 2026, for the limitations contractual_fund_partial and parental_top_up_scope.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          {
+            "url": "https://www.fondapi.it/wp-content/uploads/2024/09/31-01-2024-Circolare-Aziende-materiali-da-costruzione.pdf",
+            "sha256": "ac2edc6785ea1666af370263aff9499daf4bdeb8180d3196c97280dc4c4b8a88"
+          },
+          {
+            "url": "https://www.fondapi.it/wp-content/uploads/2026/03/Circolare-operativa_2026_DEF.pdf",
+            "sha256": "be1b00a81058b8fd8335c309a7b79a18d6dec37cd2ec551830f2c005d6842837"
+          }
+        ],
+        "findings": [
+          "Art. 39 sets a 'contributo mensile': no amount on the extra months, as modelled. No source rules a partial month or part time: closed by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the full monthly amount; limitation contractual_fund_partial removed.",
+          "Art. 52: the pay base ('retribuzione stessa', the INPS base of the 30%), the hourly leave (regulated, priced over 174), the absorption of company treatments and the caller's count of earlier topped-up days are settled by the text and recorded as a source note; the coverage note said the hourly leave took the half-day criterion, while parental_hourly.regulated already excludes it.",
+          "'Tre mesi' as 90 days of leave: kept, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+          "Open: no daily quota of an absence in the CCNL, so the handler posts nothing; parental_top_up_scope narrowed to it."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.contractual_fund_contribution",
+          "work_rules.insured_absence.parental",
+          "work_rules.parental_hourly",
+          "coverage.notes.contractual_fund_partial",
+          "coverage.notes.parental_top_up_scope"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 17 (flexibility), art. 19 (overtime, festivo and night, Lapidei table), art. 24 (hourly quota), art. 36 (trasferte, Disciplina Lapidei), art. 51 (sickness), art. 39 (Fondapi cohort) and art. 52 of the testo definitivo of 9 September 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          }
+        ],
+        "findings": [
+          "The file held no overtime band: added the art. 19 Lapidei rates (30%, 40% sixth day, 50% festivo, 50% night, 50% night festivo by absorption) and the art. 17 flexibility premium (10%, 15% from 1 July 2026).",
+          "No trasferta was modelled: added art. 36, 20% of the daily pay a day for a mission over 24 hours, out of the TFR; daily pay over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+          "No daily quota of an absence in the CCNL: monthly over 26 by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26); the parental leave handler now posts, limitation parental_top_up_scope removed.",
+          "Art. 39 cohort 'in forza alla data dell'1.1.2022': every worker paid, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+          "No sickness rule was modelled: added art. 51 (100% net for 180 days, 50% to the 360th, 180 + 180 over 18 months, restart after 5 months, comporto 426 days over 30 months, serious illnesses +50%); the further half-pay days of a serious illness past day 360 are stated by the caller (rare case)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.travel_allowance",
+          "coverage.notes",
+          "work_rules.sickness_rules"
         ]
       }
     ]
@@ -629,6 +687,8 @@
           ]
         }
       },
+      "part_time_proportional": false,
+      "whole_in_partial_month": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2744,7 +2804,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "6d75688edb80cbdfaa7ac702adc10e27a418cef24a0361b1c7698658489accb2"
+    "source_hash": "92be0336b48cb3985d79f59e9d29e3d937164956f4cea60b4340f570f5e17350"
   },
   "work_rules": {
     "insured_absence": {
@@ -3078,7 +3138,396 @@
             }
           }
         }
+      ],
+      "overtime_bands": [
+        {
+          "code": "OT_STRAORDINARIO",
+          "description": "Lavoro straordinario (oltre le 40 ore settimanali)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+                "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+              },
+              "page": "82",
+              "section": "Art. 19, tabella Lapidei (lavoro straordinario: oltre le 40 ore settimanali, PDF p. 81)",
+              "quote": "Le sottoindicate percentuali di maggiorazione saranno applicate sulla retribuzione oraria [...] Le percentuali di seguito riportate non sono cumulabili, intendendosi che la maggiore assorbe la minore. La retribuzione oraria si determina secondo il disposto dell'art.24. [...] Lapidei Lavoro straordinario 30% Lavoro straordinario effettuato nel 6° giorno 40% Lavoro festivo, lavoro straordinario festivo 50% [...] Lavoro straordinario notturno 50%"
+            },
+            "transformation": "30% on the hours beyond 40 a week (art. 19 c. 1), on the hourly quota of art. 24 (elements over 174).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T12:43:42Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T12:43:42Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_SESTO_GIORNO",
+          "description": "Lavoro straordinario effettuato nel 6° giorno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "saturday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+                "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+              },
+              "page": "82",
+              "section": "Art. 19, tabella Lapidei (lavoro straordinario: oltre le 40 ore settimanali, PDF p. 81)",
+              "quote": "Le sottoindicate percentuali di maggiorazione saranno applicate sulla retribuzione oraria [...] Le percentuali di seguito riportate non sono cumulabili, intendendosi che la maggiore assorbe la minore. La retribuzione oraria si determina secondo il disposto dell'art.24. [...] Lapidei Lavoro straordinario 30% Lavoro straordinario effettuato nel 6° giorno 40% Lavoro festivo, lavoro straordinario festivo 50% [...] Lavoro straordinario notturno 50%"
+            },
+            "transformation": "40% on the overtime of the sixth day of the week, Saturday in the five-day week of art. 17; the caller states another sixth day as saturday.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T12:43:42Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T12:43:42Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Lavoro straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday",
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+                "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+              },
+              "page": "82",
+              "section": "Art. 19, tabella Lapidei (lavoro straordinario: oltre le 40 ore settimanali, PDF p. 81)",
+              "quote": "Le sottoindicate percentuali di maggiorazione saranno applicate sulla retribuzione oraria [...] Le percentuali di seguito riportate non sono cumulabili, intendendosi che la maggiore assorbe la minore. La retribuzione oraria si determina secondo il disposto dell'art.24. [...] Lapidei Lavoro straordinario 30% Lavoro straordinario effettuato nel 6° giorno 40% Lavoro festivo, lavoro straordinario festivo 50% [...] Lavoro straordinario notturno 50%"
+            },
+            "transformation": "50% on overtime on a festivo; lavoro festivo is work on Sunday, on the compensatory rest day or on the holidays (art. 19, PDF p. 81: 'È considerato lavoro festivo quello compiuto nei giorni di domenica o nei giorni compensativi di riposo settimanale o nelle ricorrenze festive').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T12:43:42Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T12:43:42Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Lavoro straordinario notturno (22-6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+                "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+              },
+              "page": "82",
+              "section": "Art. 19, tabella Lapidei (lavoro straordinario: oltre le 40 ore settimanali, PDF p. 81)",
+              "quote": "Le sottoindicate percentuali di maggiorazione saranno applicate sulla retribuzione oraria [...] Le percentuali di seguito riportate non sono cumulabili, intendendosi che la maggiore assorbe la minore. La retribuzione oraria si determina secondo il disposto dell'art.24. [...] Lapidei Lavoro straordinario 30% Lavoro straordinario effettuato nel 6° giorno 40% Lavoro festivo, lavoro straordinario festivo 50% [...] Lavoro straordinario notturno 50%"
+            },
+            "transformation": "50% on night overtime, 22 to 6 (art. 19 c. 2).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T12:43:42Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T12:43:42Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Lavoro straordinario festivo notturno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+                "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+              },
+              "page": "82",
+              "section": "Art. 19, tabella Lapidei (lavoro straordinario: oltre le 40 ore settimanali, PDF p. 81)",
+              "quote": "Le sottoindicate percentuali di maggiorazione saranno applicate sulla retribuzione oraria [...] Le percentuali di seguito riportate non sono cumulabili, intendendosi che la maggiore assorbe la minore. La retribuzione oraria si determina secondo il disposto dell'art.24. [...] Lapidei Lavoro straordinario 30% Lavoro straordinario effettuato nel 6° giorno 40% Lavoro festivo, lavoro straordinario festivo 50% [...] Lavoro straordinario notturno 50%"
+            },
+            "transformation": "No rate of its own: the festivo and the night overtime rates are both 50% and 'la maggiore assorbe la minore', so 50%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T12:43:42Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T12:43:42Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore oltre l'orario normale in regime di flessibilità",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2000-01-01",
+                "valid_until": "2026-07-01",
+                "value": "0.10"
+              },
+              {
+                "valid_from": "2026-07-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+                "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+              },
+              "page": "80",
+              "section": "Art. 17, regime di flessibilità",
+              "quote": "Resta convenuto che le prestazioni attuate oltre l'orario normale settimanale, in regime di flessibilità, non costituiscono prestazioni straordinarie. Esse sono soddisfatte con compensazioni nell'ambito del programma di lavoro definito e con la corresponsione della maggiorazione del 10%. A far data dal 01/07/2026 la suddetta maggiorazione è elevata al 15%."
+            },
+            "transformation": "Hours beyond the normal week in a flexible schedule are not overtime: compensated within the programme and paid the 10% only, 15% from 1 July 2026 (art. 17, PDF p. 80: 'non costituiscono prestazioni straordinarie [...] corresponsione della maggiorazione del 10%. A far data dal 01/07/2026 la suddetta maggiorazione è elevata al 15%').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T12:43:42Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T12:43:42Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+            }
+          }
+        }
       ]
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_26",
+      "daily_hours": null,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+            "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "91",
+          "section": "Art. 24 Disciplina Lapidei (quote orarie); nota a verbale sulle festività coincidenti con la domenica (PDF p. 86); art. 51 (PDF pp. 145-149)",
+          "quote": "Le quote orarie degli elementi mensilizzati della retribuzione si ottengono dividendo gli elementi stessi per 174."
+        },
+        "transformation": "The CCNL sets no daily quota of an absence: art. 24 gives the hourly quota only, the 1/25 of the nota a verbale (p. 86) is the pay of a holiday on a Sunday, and art. 51 states the sickness pay as shares of the retribuzione. By maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26), a day of absence is the monthly pay over 26 working days.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:43:42Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:43:42Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+        }
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.20",
+        "base": "pay",
+        "divisor": "25",
+        "mission_from_hours": "24"
+      },
+      "travel_hours_share": "1",
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+            "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "116-117",
+          "section": "Art. 36 - Missioni temporanee e trasferte, and its Disciplina Lapidei",
+          "quote": "Il lavoratore può essere inviato in missione temporanea, per esigenza di servizio al di fuori della circoscrizione comunale, ovvero oltre 5 Km dalla sede [...] Le ore di effettivo viaggio saranno considerate alla stregua di ore di effettiva prestazione e saranno compensate come la normale retribuzione fino ad un massimo di 8 ore giornaliere [...] Disciplina Lapidei Al lavoratore in missione, qualora questa superi le 24 ore, deve essere corrisposta una indennità pari al 20% della retribuzione giornaliera per tutto il periodo della trasferta. Tale indennità, che non fa parte della retribuzione a nessun effetto del rapporto di lavoro [...]"
+        },
+        "transformation": "A mission of more than 24 hours pays 20% of the daily pay for every day of it, a shorter one none; out of the pay to every effect, so out of the TFR. The text names no divisor of the daily pay: by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), 25, the lapidei share of the monthly retribuzione globale for a day (nota a verbale, PDF p. 86), which pays more than 26. The trasferta is outside the comune or beyond 5 km (no comune-only restriction). Travel hours are paid as ordinary hours at 100%; the caller states at most 8 a day. Board, lodging and travel costs are refunds on receipts.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:43:42Z",
+          "effective_from": "2022-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:43:42Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+        }
+      }
+    },
+    "sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "after_probation": true,
+      "cumulation": {
+        "window_years": 3,
+        "reset_after_days": 152,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 426,
+            "serious_comporto_days": 639,
+            "serious_full_pay_days": 270,
+            "window_months": 30,
+            "pay_window_months": 18,
+            "steps": [
+              {
+                "day_from": 181,
+                "day_until": 361,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+            "title": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "145-147",
+          "section": "Art. 51 - Malattia e infortunio non sul lavoro, Parte Comune and Disciplina Lapidei",
+          "quote": "il lavoratore non in prova avrà diritto alla conservazione del posto per un periodo pari a 14 mesi. Il diritto alla conservazione del posto viene a cessare qualora il lavoratore, anche con più periodi di infermità, raggiunga in complesso 14 mesi di assenza nell'arco di 30 mesi consecutivi. [...] Disciplina Lapidei [...] a) Operai ed intermedi Al lavoratore, non in prova, assente per malattia o infortunio non sul lavoro, sarà corrisposta una indennità del 100% della retribuzione globale di fatto percepita per i primi tre giorni di assenza; dal 4° al 180° giorno il 100% della retribuzione di fatto percepita, comprendenti nella retribuzione anche la quota parte a carico dell'Istituto preposto; dal 181° giorno e fino al 365° di malattia, il trattamento economico di cui sopra sarà pari al 50% della retribuzione. b) Impiegati 100% della retribuzione per i primi 6 mesi di malattia; 50% della retribuzione per i successivi 6 mesi di malattia. Si precisa che per retribuzione si intende quella globale netta di fatto [...] non potrà, comunque, superare, in caso di più eventi morbosi 180 giorni di calendario con retribuzione globale e 180 giorni di calendario a metà retribuzione globale, in un arco di 18 mesi. Ai fini di cui sopra, la cumulabilità degli eventi morbosi è esclusa nel caso di malattia intervenuta dopo un periodo di 5 mesi di effettivo lavoro [...] A tutti i lavoratori in caso di malattie oncologiche, emodialisi, infarto con esiti in cardiopatia ischemica instabile e trapianto di organi, i periodi di cui al presente articolo sono aumentati del 50%. Nelle predette ipotesi è aumentata del 50% anche la durata dei periodi di trattamento economico."
+        },
+        "transformation": "Top-up of the INPS indemnity to 100% of the net pay ('globale netta di fatto', grossed up by the worker's INPS rate as decided on 2026-12-05) for the first 180 days, the first three included, and to 50% from the 181st to the 360th, within 180 + 180 days over 18 months for several illnesses; the count starts anew after 5 months of work (152 days). Impiegati: 6 + 6 months, the same chain. Comporto 14 months (426 days) over 30 months. Serious illnesses (oncological, haemodialysis, infarct, transplant; SicknessEvent.serious_illness): comporto and full-pay days up by 50% (639 and 270). The treatment starts after the probation.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:45:56Z",
+          "effective_from": "2022-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:45:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+        }
+      }
     }
   }
 }

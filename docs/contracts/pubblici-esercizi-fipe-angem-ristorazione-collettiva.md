@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 65 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 66 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏭 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel.<br>Left out: bands[0:night]: quote skipped; bands[1:holiday]: quote skipped; bands[2:sunday]: quote skipped; none.shift_work: skipped; none.rest_day: skipped. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: holiday_overtime_cumulation. | corrected | The overtime rate absorbs the holiday rate: holiday overtime is paid 30% by day and 60% by night without the 20% (maintainer decision of 2026-12-05). |
 | 2026-12-05 | claude-opus-5-5 (ai) | A reading the texts leave open, settled by the maintainer decision of 2026-12-05: guarantee_premium_2027. | corrected | The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05). |
+| 2026-12-06 | claude-opus-5-5 (ai) | Art. 114 cc. 4-6 (new-hire ramp, seasonal and peak contracts, sector seniority) read on the signed scan p. 94 by OCR. | corrected | The seasonal (art. 89) and peak (art. 90) fixed terms are spared the ramp; the ramp counts the recognised sector seniority of c. 6. |
 
 ## Salary table
 
@@ -331,6 +332,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     HOLIDAY OVERTIME: Art. 126 (PDF p. 99) gives 30% by day and 60% by night for every overtime hour; Art. 132 (p. 103) gives 20% for the hours worked on a festività. No clause links them: art. 126 c. 3 excludes cumulation only with ordinary night work, art. 130 c. 2 only Sunday work with the festività, and the special parts (arts. 246-247, 263-264) and the 2024 renewal repeat or leave them. The engine pays holiday overtime at 30%/60% without the 20%. The overtime rate absorbs the holiday rate: holiday overtime is paid 30% by day and 60% by night without the 20% (maintainer decision of 2026-12-05).
     
     Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the worker's choice to pay the amount to Fon.Te. (comma 12) and the crisis exemption of comma 13. Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05).
+    
+    LEAVE RAMP (Art. 114 cc. 4-6 of the text of 8 February 2018, signed scan p. 94, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf, sha256 32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85): a worker hired after 1 January 2018 has the 32 hours of ex festività for two years, 36 more after two years and the 104 hours after four. 'La norma di cui al comma precedente si applica anche ai contratti a tempo determinato ad esclusione dei contratti a tempo determinato in aziende di stagione di cui all'articolo 89 e dei contratti a tempo determinato di cui all'articolo 90': those contracts (FixedTerm.naspi_exclusion seasonal, FixedTerm.peak_period) accrue the whole reduction from the hire; a fixed term whose cause is not stated takes the ramp, the balance marked inexact. The months of the ramp are the recognised seniority (SeniorityFact) when longer than those since the hire: the sector seniority of a worker taken over in a cambio di gestione (c. 6) is stated as the recognised seniority.
     
 
 ## Raw data

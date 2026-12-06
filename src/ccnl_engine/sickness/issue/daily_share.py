@@ -1,10 +1,11 @@
-"""Missing facts for reference-date employer sickness supplements."""
+"""Missing facts of the employer sickness supplements INPS recognition conditions."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
@@ -55,3 +56,38 @@ def daily_share_issues(
             ),
         )
     return ()
+
+
+def share_recognition_issues(
+    episode: SicknessEpisode, pay: EpisodePay, terms: SicknessTerms
+) -> tuple[CalculationIssue, ...]:
+    """Flag an unknown recognition of an employer share that requires it.
+
+    Pubblici esercizi art. 250 c. 3: the 28% "non è dovuta se l'INPS non
+    riconosce per qualsiasi motivo l'indennità a suo carico".
+
+    Returns:
+        A provisional ``sickness_recognition_unknown`` issue when the rules
+        add an employer share to indemnified days and the recognition is not
+        stated, else an empty tuple.
+    """
+    rules = terms.rules
+    if (
+        rules is None
+        or rules.ccnl.employer_share is None
+        or episode.inps_recognized is not None
+        or all(s.kind is not SickDayKind.INDEMNIFIED for s in pay.segments)
+    ):
+        return ()
+    return (
+        CalculationIssue(
+            "sickness_recognition_unknown",
+            "The employer share is due only when INPS recognizes the "
+            "indemnity; no share is paid without this fact",
+            CalculationStatus.PROVISIONAL,
+            None,
+            "inps_recognized",
+            "sickness",
+            IssueCause.RULE,
+        ),
+    )
