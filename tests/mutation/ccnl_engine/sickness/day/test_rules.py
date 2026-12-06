@@ -7,6 +7,7 @@ expected segment is read off the calendar by hand.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -300,14 +301,16 @@ def test_an_employer_share_adds_to_the_inps_rate() -> None:
     """Pubblici esercizi art. 250: 28% over the INPS indemnity, none without it.
 
     From Monday 2 March: days 1-3 carenza at the full pay, days 4-20 INPS
-    50% + 28% = 78%, day 21 on 66.66% + 28% = 94.66%.
+    50% + 28% = 78%, day 21 on 66.66% + 28% = 94.66%, for an illness INPS
+    recognizes; without the recognition, the INPS rate alone.
     """
     share = SicknessRules(
         carenza_integration_rate=_ONE,
         full_pay_integration_rate=_ZERO,
         employer_share=Decimal("0.28"),
     )
-    episode = _episode("a", date(2026, 3, 2), date(2026, 3, 23))
+    unknown = _episode("a", date(2026, 3, 2), date(2026, 3, 23))
+    episode = replace(unknown, inps_recognized=True)
     span = (date(2026, 3, 2), date(2026, 3, 23))
     segments = classify_days(episode, span, SicknessHistory(), _rules(share))
     assert [(s.kind, s.worker_rate) for s in segments] == [
@@ -321,6 +324,12 @@ def test_an_employer_share_adds_to_the_inps_rate() -> None:
     assert {s.worker_rate for s in uncovered if s.kind is SickDayKind.INDEMNIFIED} == {
         _ZERO
     }
+    unrecognized = classify_days(unknown, span, SicknessHistory(), _rules(share))
+    assert [s.worker_rate for s in unrecognized] == [
+        _ONE,
+        Decimal("0.50"),
+        Decimal("0.6666"),
+    ]
 
 
 _APPRENTICE = SicknessRules(

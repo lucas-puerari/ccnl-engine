@@ -122,6 +122,10 @@
       {
         "kind": "info",
         "text": "TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement)."
+      },
+      {
+        "kind": "source",
+        "text": "LEAVE RAMP (Art. 114 cc. 4-6 of the text of 8 February 2018, signed scan p. 94, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf, sha256 32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85): a worker hired after 1 January 2018 has the 32 hours of ex festività for two years, 36 more after two years and the 104 hours after four. 'La norma di cui al comma precedente si applica anche ai contratti a tempo determinato ad esclusione dei contratti a tempo determinato in aziende di stagione di cui all'articolo 89 e dei contratti a tempo determinato di cui all'articolo 90': those contracts (FixedTerm.naspi_exclusion seasonal, FixedTerm.peak_period) accrue the whole reduction from the hire; a fixed term whose cause is not stated takes the ramp, the balance marked inexact. The months of the ramp are the recognised seniority (SeniorityFact) when longer than those since the hire: the sector seniority of a worker taken over in a cambio di gestione (c. 6) is stated as the recognised seniority."
       }
     ]
   },
@@ -2673,7 +2677,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "504b0ef690892d9dcd7ccd2f654e8b60590af50fd575ea7b7b945bbb7d423e04",
+    "source_hash": "60a2b32df2411c51476b371f168f02bb6f4b65e0ff04b8db74b8f3036efd5bf9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3176,7 +3180,7 @@
               }
             ],
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "fipe-ccnl-2018-02-08",
@@ -3187,18 +3191,23 @@
                   "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
                 },
                 "page": "94",
-                "section": "Art. 114 c.4",
-                "quote": "Per tutti i lavoratori delle aziende di cui al comma 1 e 2, assunti dopo il 1° gennaio 2018, verranno riconosciute per i primi due anni le 32 ore di permesso relative alle festività religiose abolite dalla legge n. 54 del 1977 di cui al terzo comma. Decorsi due anni dall'assunzione, ai dipendenti delle aziende di cui al comma 1 verranno riconosciute ulteriori 36 ore"
+                "section": "Art. 114 cc.4-6",
+                "quote": "Per tutti i lavoratori delle aziende di cui al comma 1 e 2, assunti dopo il 1° gennaio 2018, verranno riconosciute per i primi due anni le 32 ore di permesso relative alle festività religiose abolite dalla legge n. 54 del 1977 di cui al terzo comma. Decorsi due anni dall'assunzione, ai dipendenti delle aziende di cui al comma 1 verranno riconosciute ulteriori 36 ore e ai dipendenti delle aziende di cui al comma 2 verranno riconosciute ulteriori 38 ore. Decorsi quattro anni dall'assunzione ai dipendenti delle aziende di cui ai commi 1 e 2 verrà riconosciuta la riduzione di orario annuale prevista per la generalità dei dipendenti dei rispettivi comparti. (5) La norma di cui al comma precedente si applica anche ai contratti a tempo determinato ad esclusione dei contratti a tempo determinato in aziende di stagione di cui all'articolo 89 e dei contratti a tempo determinato di cui all'articolo 90. (6) Ai fini della maturazione del requisito di cui al comma 4 per i lavoratori coinvolti nei cambi di gestione verrà considerata l'anzianità di servizio acquisita nei settori del presente contratto."
               },
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-10-31T17:00:00Z",
-                "verification_status": "unverified",
-                "effective_from": "2018-02-08"
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-ramp"
               },
-              "transformation": "On the 72 hours beside the ex festività: share 0 for two years (only the 32 hours), 36/72 = 0.5 from two years, the whole reduction from four years. The exclusion of the seasonal contracts of Artt. 89 and 90 from the ramp is not modelled."
-            }
+              "transformation": "On the 72 ROL hours beside the ex festività: share 0 for two years, 0.5 from two years, the whole reduction from four years. The seasonal contracts of art. 89 (FixedTerm.naspi_exclusion seasonal) and the peak-period contracts of art. 90 (FixedTerm.peak_period) are spared the ramp (c. 5). The months of the ramp are the recognised seniority (SeniorityFact) when longer than those since the hire: the sector seniority of a worker taken over in a cambio di gestione (c. 6) is stated as the recognised seniority."
+            },
+            "seasonal_terms_excluded": true,
+            "sector_seniority": true
           },
           "provenance": {
             "status": "derived",
@@ -3955,6 +3964,27 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.guarantee_premium_2027"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-ramp",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 114 cc. 4-6 (new-hire ramp, seasonal and peak contracts, sector seniority) read on the signed scan p. 94 by OCR.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The seasonal (art. 89) and peak (art. 90) fixed terms are spared the ramp; the ramp counts the recognised sector seniority of c. 6."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
         ]
       }
     ],

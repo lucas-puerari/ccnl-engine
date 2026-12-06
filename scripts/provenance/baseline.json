@@ -485,10 +485,6 @@
       "poste-italiane-k700/fondo_quiescenza_poste_rates",
       "poste-italiane-k700/legacy_individual_seniority"
     ],
-    "agreement/pubblici-esercizi-fipe-angem.json": [
-      "pubblici-esercizi-fipe-angem/balneari_and_seasonal_hours",
-      "pubblici-esercizi-fipe-angem/balneari_diurni_rules"
-    ],
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
