@@ -133,17 +133,9 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "The Previambiente contractual contribution (5 EUR, 15 EUR for a worker not enrolled voluntarily) is owed in full on a partly employed month; the CCNL states no rule for it.",
-        "capability": "pension_fund_contribution",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "contractual_fund_partial",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source the rule of art. 65 for a partly employed month, model it, then remove this note."
-        }
+        "kind": "source",
+        "text": "The Previambiente contractual amounts of art. 65 (testo consolidato, PDF pp. 160-161, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 10 EUR of c. 11 for a worker on a permanent contract or an apprenticeship not enrolled voluntarily and the 5 EUR of c. 13 for every member ('per 12 mensilità'), not reproportioned to part time (Dichiarazione a verbale). C. 8 ('In caso di assenza non retribuita per il mese, non sussiste l'obbligo del versamento dei contributi di cui al comma 5') reaches the contributions of c. 5 only, not these amounts, and no clause states a rule for a partly employed month. By maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): a partly employed month owes the full monthly amount (whole_in_partial_month), the reading that does not cut the contractual adhesion of the worker.",
+        "capability": "pension_fund_contribution"
       },
       {
         "kind": "info",
@@ -1087,7 +1079,8 @@
         },
         "transformation": "The 5 EUR insurance of c. 13, owed for every member, voluntary or contractual; a worker not enrolled voluntarily adds the 10 EUR of c. 11 (not_enrolled_monthly) on a permanent contract or an apprenticeship (permanent_only). Not reproportioned for part time; on the 12 monthly payments.",
         "note": "Read from the PDF the url serves (sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756), text layer. No human review recorded."
-      }
+      },
+      "whole_in_partial_month": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -5268,7 +5261,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "3b8402bc63c00dd5b2ef070cd694b8c93597b309a612fdf2902fd5f6f04f386d",
+    "source_hash": "aa8399b1c6b4dd9c3f743aa6cd62073f4ea09c4fc7256980ddfc4b8703887656",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6243,6 +6236,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-contractual-fund-partial",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Previambiente contractual amounts of art. 65 cc. 11 and 13 on a partly employed month; closes contractual_fund_partial.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "Art. 65 c. 8 reaches the contributions of c. 5 only; no clause sets the amounts of cc. 11 and 13 for a partly employed month: the full amount, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.contractual_fund_contribution.whole_in_partial_month",
+          "coverage.notes.contractual_fund_partial"
         ]
       }
     ]

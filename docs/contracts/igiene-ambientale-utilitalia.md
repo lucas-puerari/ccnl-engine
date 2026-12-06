@@ -38,7 +38,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | inps_employer, pension_fund_contribution, sickness |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-09 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:night_holiday]: the bundle already has a night_holiday band; bands[3:sunday]: the bundle already has a sunday band; bands[4:rest_day]: the bundle already has a rest_day band; bands[5:day_shift]: more day_shift bands the engine cannot tell apart; bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:day_shift]: more day_shift bands the engine cannot tell apart; bands[8:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind share applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:night_holiday]: the bundle already has a night_holiday band; bands[3:sunday]: the bundle already has a sunday band; bands[4:rest_day]: the bundle already has a rest_day band; bands[5:day_shift]: more day_shift bands the engine cannot tell apart; bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:day_shift]: more day_shift bands the engine cannot tell apart; bands[8:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind share applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
+| 2026-12-06 | claude-opus-5-5 (ai) | The Previambiente contractual amounts of art. 65 cc. 11 and 13 on a partly employed month; closes contractual_fund_partial. | corrected | Art. 65 c. 8 reaches the contributions of c. 5 only; no clause sets the amounts of cc. 11 and 13 for a partly employed month: the full amount, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). |
 
 ## Salary table
 
@@ -155,13 +156,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Source how the contributions are proportioned to the pay of a month paid in part, model it, then remove this note.
-
-!!! warning "igiene-ambientale-utilitalia/contractual_fund_partial · pension_fund_contribution · impact unknown · open"
-    The Previambiente contractual contribution (5 EUR, 15 EUR for a worker not enrolled voluntarily) is owed in full on a partly employed month; the CCNL states no rule for it.
-
-    **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
-
-    **Remediation:** Source the rule of art. 65 for a partly employed month, model it, then remove this note.
 
 !!! warning "igiene-ambientale-utilitalia/comporto_exclusion_caps · sickness · impact yes · open"
     COMPORTO EXCLUSIONS (art. 43 B cc. 3-4, art. 14.14): hospital stays are left out up to 120 days in the window (300 for serious illnesses), and apprentices have 240 days with 80/200-day exclusions; the window counts every sick day for every worker.
@@ -347,6 +341,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (art. 14 cc. 1, 6 and art. 30 c. 1, CCNL 18 maggio 2022, PDF pp. 50-51, 97, https://www.fitcisl.org/wp-content/uploads/2022/05/2022.05.18_S.A._CCNL-SERVIZI-AMBIENTALI-2022_2024-1.pdf, sha256 f50a44aeda6969580ac4219f6f0325c56144655e6cf98475d5a529d3ac365e31): the apprenticeship is 'un contratto di lavoro a tempo indeterminato', the apprentice takes 'le norme del presente CCNL che disciplinano il rapporto di lavoro dei dipendenti con contratto a tempo indeterminato comparabili, intendendosi per tali quelli inquadrati nello stesso livello', and art. 30 gives 'Il lavoratore assunto a tempo indeterminato' an increment every three years by level: seniority_increments.apprentice_level_amount.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 43 B cc. 1-2, testo consolidato 24.07.2025, PDF p. 118, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'il lavoratore non in prova ha diritto alla conservazione del posto per un periodo complessivo di 365 giorni di calendario. [...] si intende riferito al cumulo delle assenze verificatesi durante l'arco temporale di 1.095 giorni precedenti ogni nuovo ultimo episodio morboso.' Modelled as sickness_rules.comporto_windows (365 days within the 1,095 days before the day).
+    
+    The Previambiente contractual amounts of art. 65 (testo consolidato, PDF pp. 160-161, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 10 EUR of c. 11 for a worker on a permanent contract or an apprenticeship not enrolled voluntarily and the 5 EUR of c. 13 for every member ('per 12 mensilità'), not reproportioned to part time (Dichiarazione a verbale). C. 8 ('In caso di assenza non retribuita per il mese, non sussiste l'obbligo del versamento dei contributi di cui al comma 5') reaches the contributions of c. 5 only, not these amounts, and no clause states a rule for a partly employed month. By maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): a partly employed month owes the full monthly amount (whole_in_partial_month), the reading that does not cut the contractual adhesion of the worker.
     
 
 ## Raw data

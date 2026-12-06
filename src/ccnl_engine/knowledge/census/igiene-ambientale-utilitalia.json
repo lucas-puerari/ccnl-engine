@@ -19,22 +19,6 @@
       }
     },
     {
-      "id": "contractual_fund_partial",
-      "institute": "pension_fund_contribution",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "The Previambiente contractual contribution (5 EUR, 15 EUR for a worker not enrolled voluntarily) is owed in full on a partly employed month; the CCNL states no rule for it.",
-      "calculation": "ccnl/igiene-ambientale-utilitalia:coverage.notes",
-      "state": "unverified",
-      "remediation": "Source the rule of art. 65 for a partly employed month, model it, then remove this note.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "igiene-ambientale-utilitalia/contractual_fund_partial"
-        ]
-      }
-    },
-    {
       "id": "industria_rates_proxy",
       "institute": "inps_employer",
       "variant": "all",
