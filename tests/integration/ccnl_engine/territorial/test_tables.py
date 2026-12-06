@@ -12,7 +12,13 @@ stipendi impiegati Treviso dal 1 marzo 2026 and circolare ANCE Rovigo
 Treviso 47/2026 p. 2; Salerno: tabella industria dal 01.03.2026 p. 1,
 verbale EVR 9 febbraio 2026 p. 3 and contributi da gennaio 2026; Perugia:
 tabella oraria industria dal 1 marzo 2026 pp. 1 and 3 and calcolo EVR
-2026), the national minimo and contingenza read from the run.
+2026; Lecce: tabella industria dal 01/03/2026 p. 1, Confindustria tabelle
+dal 1 marzo 2026 p. 2 and CIPL 6 dicembre 2024 pp. 4-7; Varese: paghe
+industria dal 01.03.2026 p. 1, verbale EVR 16 marzo 2026 p. 4 and contratto
+provinciale 13 luglio 2023 p. 6; Reggio Emilia: paghe industria dal
+01/03/2026 p. 1 and integrativo 19 giugno 2023 p. 1; Udine: retribuzioni
+industria dal 1 marzo 2026 p. 2), the national minimo and contingenza read
+from the run.
 """
 
 from __future__ import annotations
@@ -278,3 +284,63 @@ def test_perugia_pays_its_evr_and_hourly_mensa_and_no_cassa_fund() -> None:
     assert amounts["allowance_mensa"] == Decimal("0.70") * _HOURS == Decimal("117.60")
     assert "cassa_edile_contributi_er" not in _amounts_of_funds(result)
     assert _territorial_codes(result) == []
+
+
+def test_lecce_pays_the_cipl_evr_and_charges_the_cipl_funds() -> None:
+    """ITS 1.150 and EVR 0.20 an hour, mensa 4.00 x 21 = 84.00.
+
+    Funds of the CIPL on minimo, contingenza and ITS 193.20 (art. 24 point 3),
+    1964.23: APE 2.24% = 44.00, FSC 1% = 19.64, RLST 0.10% = 1.96, fondo di
+    garanzia 0.05% = 0.98; the Cassa Edile on the imponibile contributivo
+    with the EDR, 1974.26: 1.875% = 37.02 and 0.375% = 7.40.
+    """
+    result = _run("IT-LE")
+    amounts = _amounts(result)
+    assert (
+        amounts["allowance_its"]
+        == _cent(Decimal("1.150") * _HOURS)
+        == Decimal("193.20")
+    )
+    assert amounts["allowance_evr"] == Decimal("0.20") * _HOURS == Decimal("33.60")
+    assert amounts["allowance_mensa"] == Decimal("4.00") * _DAYS == Decimal("84.00")
+    funds = _amounts_of_funds(result)
+    assert funds["cassa_edile_contributi_er"] == Decimal("37.02")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.40")
+    assert funds["ape_er"] == Decimal("44.00")
+    assert funds["formazione_sicurezza_er"] == Decimal("19.64")
+    assert funds["rlst_er"] == Decimal("1.96")
+    assert funds["fondo_garanzia_er"] == Decimal("0.98")
+    assert _territorial_codes(result) == []
+
+
+def test_varese_pays_its_the_2026_evr_and_the_daily_mensa_and_no_cassa_fund() -> None:
+    """ITS 1.33 and EVR 0.23 an hour (verbale 2026), mensa 9.65 a day."""
+    result = _run("IT-VA")
+    amounts = _amounts(result)
+    assert amounts["allowance_its"] == Decimal("1.33") * _HOURS == Decimal("223.44")
+    assert amounts["allowance_evr"] == Decimal("0.23") * _HOURS == Decimal("38.64")
+    assert amounts["allowance_mensa"] == Decimal("9.65") * _DAYS == Decimal("202.65")
+    assert _amounts_of_funds(result) == {}
+    assert _territorial_codes(result) == []
+
+
+def test_reggio_emilia_impiegato_is_paid_premio_and_mensa_and_no_evr_in_march() -> None:
+    """Level 2: premio 237.43 and mensa 5.50 a day; the EVR runs April to December."""
+    result = _run("IT-RE", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+    amounts = _amounts(result)
+    assert amounts["allowance_premio_produzione"] == Decimal("237.43")
+    assert amounts["allowance_mensa"] == Decimal("5.50") * _DAYS == Decimal("115.50")
+    assert "allowance_evr" not in amounts
+    assert _territorial_codes(result) == []
+
+
+def test_udine_impiegato_is_paid_premio_and_names_the_expired_mensa() -> None:
+    """Level 2: premio 213.03, no EVR before June; the 2022 mensa is a gap."""
+    result = _run("IT-UD", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+    amounts = _amounts(result)
+    assert amounts["allowance_premio_produzione"] == Decimal("213.03")
+    assert "allowance_evr" not in amounts
+    assert "allowance_mensa" not in amounts
+    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    assert issue.code == "territorial_value_missing"
+    assert "mensa" in issue.message

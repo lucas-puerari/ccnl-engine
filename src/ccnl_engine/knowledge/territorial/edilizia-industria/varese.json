@@ -1,0 +1,1047 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-VA"
+  ],
+  "description": "Cassa Edile di Mutualità ed Assistenza della Provincia di Varese (CCNL edilizia industria); no Cassa Edile contribution: the contribution tables state the base only for the fondo sanitario",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-varese-paghe-industria-2025-02",
+      "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.02.2025",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10393",
+      "sha256": "4822dc2cac396832bdc985c962fe92fd8874a2af5f3101dc426150bf5122c26e"
+    },
+    {
+      "document_id": "cassa-edile-varese-paghe-industria-2026-03",
+      "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.03.2026",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10408",
+      "sha256": "9b5e7335425ab708391058335a95f559cbcc3465946886587b7eae8abb5f41fc"
+    },
+    {
+      "document_id": "ccpl-varese-2023-07-13",
+      "title": "Contratto provinciale di lavoro per i dipendenti da imprese edili ed affini della provincia di Varese, 13 luglio 2023 (aziende industriali; to 31 May 2024, in effect until renewed)",
+      "kind": "associazione",
+      "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10383",
+      "sha256": "7bc4e6f9857847eb3dbb35046df6cc8f4370add85aaca9002ad7d792eaeb929d"
+    },
+    {
+      "document_id": "varese-verbale-evr-2026-03-16",
+      "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+      "kind": "associazione",
+      "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+      "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore (column Ind. territ. of the Cassa tables). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.15",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-varese-paghe-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10393",
+                    "sha256": "4822dc2cac396832bdc985c962fe92fd8874a2af5f3101dc426150bf5122c26e"
+                  },
+                  "quote": "O1 €. 6,17 €. 1,15 €. 3,02",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.15",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-varese-paghe-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10408",
+                    "sha256": "9b5e7335425ab708391058335a95f559cbcc3465946886587b7eae8abb5f41fc"
+                  },
+                  "quote": "O1 €. 6,46 €. 1,15 €. 3,02",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.33",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-varese-paghe-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10393",
+                    "sha256": "4822dc2cac396832bdc985c962fe92fd8874a2af5f3101dc426150bf5122c26e"
+                  },
+                  "quote": "O2 €. 7,22 €. 1,33 €. 3,05",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.33",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-varese-paghe-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10408",
+                    "sha256": "9b5e7335425ab708391058335a95f559cbcc3465946886587b7eae8abb5f41fc"
+                  },
+                  "quote": "O2 €. 7,56 €. 1,33 €. 3,05",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-varese-paghe-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10393",
+                    "sha256": "4822dc2cac396832bdc985c962fe92fd8874a2af5f3101dc426150bf5122c26e"
+                  },
+                  "quote": "O3 €. 8,02 €. 1,48 €. 3,06",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-varese-paghe-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10408",
+                    "sha256": "9b5e7335425ab708391058335a95f559cbcc3465946886587b7eae8abb5f41fc"
+                  },
+                  "quote": "O3 €. 8,40 €. 1,48 €. 3,06",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.59",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-varese-paghe-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10393",
+                    "sha256": "4822dc2cac396832bdc985c962fe92fd8874a2af5f3101dc426150bf5122c26e"
+                  },
+                  "quote": "O4 €. 8,64 €. 1,59 €. 3,07",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.59",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-varese-paghe-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10408",
+                    "sha256": "9b5e7335425ab708391058335a95f559cbcc3465946886587b7eae8abb5f41fc"
+                  },
+                  "quote": "O4 €. 9,04 €. 1,59 €. 3,07",
+                  "page": "1",
+                  "section": "Paghe orarie operai e discontinui, column Ind. territ."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-varese-paghe-industria-2025-02",
+            "title": "Cassa Edile della Provincia di Varese: paghe di Varese industria in vigore dal 01.02.2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10393",
+            "sha256": "4822dc2cac396832bdc985c962fe92fd8874a2af5f3101dc426150bf5122c26e"
+          },
+          "quote": "O1 €. 6,17 €. 1,15 €. 3,02",
+          "page": "1",
+          "section": "Paghe orarie operai e discontinui, column Ind. territ."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amount not found (the Cassa publishes no table of the impiegati and no document found states the amount). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai of the full measure (4% of the minimi of 1 July 2018) the verbale di verifica of 16 March 2026 found owed for 2026 (contratto provinciale 13 luglio 2023, art. 10): paid per ordinary hour in monthly quotas from April 2026, the arrears from January by the August pay; no amount found for 2025 (no verbale di verifica 2025 found) and none from 2027; a company with one negative indicator pays 65%. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "Operaio comune - 1° livello 4,97 0,20",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "Operaio qualificato - 2° livello 5,82 0,23",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "Operaio specializzato - 3° livello 6,47 0,26",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "Operaio di 4° livello 6,96 0,28",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "varese-verbale-evr-2026-03-16",
+            "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+            "kind": "associazione",
+            "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+            "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+          },
+          "quote": "Operaio comune - 1° livello 4,97 0,20",
+          "page": "4",
+          "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore orario"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Scanned page; the amount read on the page image."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri of the full measure (4% of the minimi of 1 July 2018) the verbale di verifica of 16 March 2026 found owed for 2026 (contratto provinciale 13 luglio 2023, art. 10): paid for at most 12 months in monthly quotas from April 2026, the arrears from January by the August pay; no amount found for 2025 (no verbale di verifica 2025 found) and none from 2027; a company with one negative indicator pays 65%. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "34.41",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "1° livello - 4.a categoria primo impiego 860,36 34,41",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "40.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "2° livello - 4.a categoria 1.006,62 40,26",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "44.74",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "3° livello - 3.a categoria 1.118,46 44,74",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "48.18",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "4° livello - Impiegati di 4° livello 1.204,51 48,18",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "51.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "5° livello - 2.a categoria 1.290,52 51,62",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "61.95",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "6° livello - 1.a categoria 1.548,63 61,95",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "68.83",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "varese-verbale-evr-2026-03-16",
+                    "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+                    "kind": "associazione",
+                    "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+                    "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+                  },
+                  "quote": "7° livello - quadri e 1.a categoria super 1.720,71 68,83",
+                  "page": "4",
+                  "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "varese-verbale-evr-2026-03-16",
+            "title": "ANCE Varese, Feneal, Filca, Fillea: verbale di verifica erogazione EVR 2026 (16 marzo 2026)",
+            "kind": "associazione",
+            "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10384",
+            "sha256": "8ec5b6abf99111876f05c6f9cdd22c27dcc56f4a86debc9253a936967a0c166e"
+          },
+          "quote": "1° livello - 4.a categoria primo impiego 860,36 34,41",
+          "page": "4",
+          "section": "Allegato 2, importi E.V.R. 4% su minimi di luglio 2018, column valore mensile"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Scanned page; the amount read on the page image."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa, 9.65 EUR a day from 1 July 2023 (contratto provinciale 13 luglio 2023, art. 12 lettera d), owed to all workers when no hot meal, restaurant agreement or meal contribution is arranged; a restaurant ticket of the same value may replace it; not owed to staff working 4 hours a day or less off the site (not applied); the exemption up to 5.29 EUR a day is not applied.",
+      "kind": "daily_allowance",
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "9.65",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-varese-2023-07-13",
+                  "title": "Contratto provinciale di lavoro per i dipendenti da imprese edili ed affini della provincia di Varese, 13 luglio 2023 (aziende industriali; to 31 May 2024, in effect until renewed)",
+                  "kind": "associazione",
+                  "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10383",
+                  "sha256": "7bc4e6f9857847eb3dbb35046df6cc8f4370add85aaca9002ad7d792eaeb929d"
+                },
+                "quote": "d) Indennità sostituiva di mensa [...] un’indennità sostituiva mensa nella misura di seguito definita: - euro 9,65 al giorno con decorrenza 1° luglio 2023",
+                "page": "6",
+                "section": "Allegato 2, art. 12 Mensa, lettera d)"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2023-07-01"
+              },
+              "transformation": "The contratto provinciale 13 luglio 2023 runs to 31 May 2024 and 'dispiega i suoi effetti fino al suo rinnovo' (Allegato 6, p. 10: 'avrà validità fino al 31 maggio 2024 e dispiega i suoi effetti fino al suo rinnovo.'); the verbale EVR of 16 March 2026 applies its art. 10, so it is read as in force."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-varese-2023-07-13",
+            "title": "Contratto provinciale di lavoro per i dipendenti da imprese edili ed affini della provincia di Varese, 13 luglio 2023 (aziende industriali; to 31 May 2024, in effect until renewed)",
+            "kind": "associazione",
+            "url": "https://cassaediledivarese.azurewebsites.net/Home/Document/GetDocumentoId?p1=10383",
+            "sha256": "7bc4e6f9857847eb3dbb35046df6cc8f4370add85aaca9002ad7d792eaeb929d"
+          },
+          "quote": "d) Indennità sostituiva di mensa [...] un’indennità sostituiva mensa nella misura di seguito definita: - euro 9,65 al giorno con decorrenza 1° luglio 2023",
+          "page": "6",
+          "section": "Allegato 2, art. 12 Mensa, lettera d)"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2023-07-01"
+        },
+        "transformation": "The contratto provinciale 13 luglio 2023 runs to 31 May 2024 and 'dispiega i suoi effetti fino al suo rinnovo' (Allegato 6, p. 10: 'avrà validità fino al 31 maggio 2024 e dispiega i suoi effetti fino al suo rinnovo.'); the verbale EVR of 16 March 2026 applies its art. 10, so it is read as in force."
+      }
+    }
+  ]
+}

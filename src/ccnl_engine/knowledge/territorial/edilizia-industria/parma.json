@@ -1,0 +1,741 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-PR"
+  ],
+  "description": "Cassa Edile delle Maestranze Edili e Affini della Provincia di Parma (CCNL edilizia industria); no Cassa Edile contribution: the contribution table states the base only for the fondo sanitario",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-parma-industria-2025-02",
+      "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° febbraio 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.parmaedile.it/images/PDF/IND20250201.pdf",
+      "sha256": "da2b4da155b1521c35abbd9d4b24677dd6f41dff756aed4e666ec6b84af4a979"
+    },
+    {
+      "document_id": "cassa-edile-parma-industria-2026-03",
+      "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.parmaedile.it/images/PDF/TABELLARETRIBINDUSTRIA01032026.pdf",
+      "sha256": "1b2222bc62f58e2200b8911e09b3d8babe610a2db5ca93d28bba9b65a9bdf7c5"
+    },
+    {
+      "document_id": "cassa-edile-parma-circolare-evr-2026-1",
+      "title": "Cassa Edile della Provincia di Parma: circolare 1/2026 of 7 May 2026, EVR anno 2025 edilizia industria, with the verbale of 29 April 2026",
+      "kind": "altro",
+      "url": "https://www.parmaedile.it/images/PDF/CIRCOLAREN12026EVR07052026.pdf",
+      "sha256": "9c11e0f75a549eef5b399268a24e56e35a20b9f5ba9152bc701443cc458ebe9c"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore inclusive of the premio di produzione (column PP-ITS of the Cassa tables; the column EET prints 0,00). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-parma-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.parmaedile.it/images/PDF/IND20250201.pdf",
+                    "sha256": "da2b4da155b1521c35abbd9d4b24677dd6f41dff756aed4e666ec6b84af4a979"
+                  },
+                  "quote": "1 € 6,17 € 1,20 € 0,00 € 2,96 € 0,06",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-parma-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.parmaedile.it/images/PDF/TABELLARETRIBINDUSTRIA01032026.pdf",
+                    "sha256": "1b2222bc62f58e2200b8911e09b3d8babe610a2db5ca93d28bba9b65a9bdf7c5"
+                  },
+                  "quote": "1 € 6,46 € 1,20 € 0,00 € 2,96 € 0,06",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-parma-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.parmaedile.it/images/PDF/IND20250201.pdf",
+                    "sha256": "da2b4da155b1521c35abbd9d4b24677dd6f41dff756aed4e666ec6b84af4a979"
+                  },
+                  "quote": "2 € 7,22 € 1,38 € 0,00 € 2,99 € 0,06",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-parma-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.parmaedile.it/images/PDF/TABELLARETRIBINDUSTRIA01032026.pdf",
+                    "sha256": "1b2222bc62f58e2200b8911e09b3d8babe610a2db5ca93d28bba9b65a9bdf7c5"
+                  },
+                  "quote": "2 € 7,56 € 1,38 € 0,00 € 2,99 € 0,06",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-parma-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.parmaedile.it/images/PDF/IND20250201.pdf",
+                    "sha256": "da2b4da155b1521c35abbd9d4b24677dd6f41dff756aed4e666ec6b84af4a979"
+                  },
+                  "quote": "3 € 8,02 € 1,52 € 0,00 € 3,00 € 0,06",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-parma-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.parmaedile.it/images/PDF/TABELLARETRIBINDUSTRIA01032026.pdf",
+                    "sha256": "1b2222bc62f58e2200b8911e09b3d8babe610a2db5ca93d28bba9b65a9bdf7c5"
+                  },
+                  "quote": "3 € 8,40 € 1,52 € 0,00 € 3,00 € 0,06",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.66",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-parma-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.parmaedile.it/images/PDF/IND20250201.pdf",
+                    "sha256": "da2b4da155b1521c35abbd9d4b24677dd6f41dff756aed4e666ec6b84af4a979"
+                  },
+                  "quote": "4 € 8,64 € 1,66 € 0,00 € 3,01 € 0,06",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.66",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-parma-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.parmaedile.it/images/PDF/TABELLARETRIBINDUSTRIA01032026.pdf",
+                    "sha256": "1b2222bc62f58e2200b8911e09b3d8babe610a2db5ca93d28bba9b65a9bdf7c5"
+                  },
+                  "quote": "4 € 9,04 € 1,66 € 0,00 € 3,01 € 0,06",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-parma-industria-2025-02",
+            "title": "Cassa Edile della Provincia di Parma: tabelle edilizia industria in vigore dal 1° febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.parmaedile.it/images/PDF/IND20250201.pdf",
+            "sha256": "da2b4da155b1521c35abbd9d4b24677dd6f41dff756aed4e666ec6b84af4a979"
+          },
+          "quote": "1 € 6,17 € 1,20 € 0,00 € 2,96 € 0,06",
+          "page": "1",
+          "section": "Operai, column PP-ITS"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amount not found (the industria tables of the Cassa print no impiegati and no document found states the amount). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai: the EVR of the year 2025 (80% of the 4% of the minimi of 1 January 2018, three territorial indicators of four) is paid in four equal rate with the pay of June, July, August and September 2026 to the workers in force in June 2026, prorated for the hires of 2025 (verbale of 29 April 2026, circolare 1/2026 of the Cassa; from 80.67 EUR a rata at level 1 to 161.34 at level 7, one scale for operai and impiegati; a company with one negative indicator pays half); the payment months are gaps, January to May 2026 owe none; no amount found for 2025 and from October 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-parma-circolare-evr-2026-1",
+            "title": "Cassa Edile della Provincia di Parma: circolare 1/2026 of 7 May 2026, EVR anno 2025 edilizia industria, with the verbale of 29 April 2026",
+            "kind": "altro",
+            "url": "https://www.parmaedile.it/images/PDF/CIRCOLAREN12026EVR07052026.pdf",
+            "sha256": "9c11e0f75a549eef5b399268a24e56e35a20b9f5ba9152bc701443cc458ebe9c"
+          },
+          "quote": "da erogarsi alle scadenze di seguito indicate: la 1ª con la retribuzione di giugno 2026, la 2ª con la retribuzione di luglio 2026, la 3ª con la retribuzione di agosto 2026 e la 4ª con la retribuzione di settembre 2026. tabella a) [...] E.V.R - 2025 Giugno - Luglio Agosto - Settembre 2026 LIVELLO IMPORTI LORDI (pro rata) 7 161,34 6 145,22 5 121,00 4 112,94 3 104,93 2 94,39 1 80,67",
+          "page": "4",
+          "section": "Verbale 29 aprile 2026, tabella a), impresa con entrambi gli indicatori aziendali pari o positivi"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4"
+        },
+        "transformation": "Not owed from January to May 2026; the four rate of June to September 2026 are gaps (an EVR of the year before, paid once a year in instalments, prorated on the months of 2025 worked); no EVR found for 2025 (the payment of the EVR 2024 is not documented) and from October 2026. Scanned page; the amount read on the page image."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri: the EVR of the year 2025 (80% of the 4% of the minimi of 1 January 2018, three territorial indicators of four) is paid in four equal rate with the pay of June, July, August and September 2026 to the workers in force in June 2026, prorated for the hires of 2025 (verbale of 29 April 2026, circolare 1/2026 of the Cassa; from 80.67 EUR a rata at level 1 to 161.34 at level 7, one scale for operai and impiegati; a company with one negative indicator pays half); the payment months are gaps, January to May 2026 owe none; no amount found for 2025 and from October 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-parma-circolare-evr-2026-1",
+            "title": "Cassa Edile della Provincia di Parma: circolare 1/2026 of 7 May 2026, EVR anno 2025 edilizia industria, with the verbale of 29 April 2026",
+            "kind": "altro",
+            "url": "https://www.parmaedile.it/images/PDF/CIRCOLAREN12026EVR07052026.pdf",
+            "sha256": "9c11e0f75a549eef5b399268a24e56e35a20b9f5ba9152bc701443cc458ebe9c"
+          },
+          "quote": "da erogarsi alle scadenze di seguito indicate: la 1ª con la retribuzione di giugno 2026, la 2ª con la retribuzione di luglio 2026, la 3ª con la retribuzione di agosto 2026 e la 4ª con la retribuzione di settembre 2026. tabella a) [...] E.V.R - 2025 Giugno - Luglio Agosto - Settembre 2026 LIVELLO IMPORTI LORDI (pro rata) 7 161,34 6 145,22 5 121,00 4 112,94 3 104,93 2 94,39 1 80,67",
+          "page": "4",
+          "section": "Verbale 29 aprile 2026, tabella a), impresa con entrambi gli indicatori aziendali pari o positivi"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4"
+        },
+        "transformation": "Not owed from January to May 2026; the four rate of June to September 2026 are gaps (an EVR of the year before, paid once a year in instalments, prorated on the months of 2025 worked); no EVR found for 2025 (the payment of the EVR 2024 is not documented) and from October 2026. Scanned page; the amount read on the page image."
+      }
+    }
+  ]
+}
