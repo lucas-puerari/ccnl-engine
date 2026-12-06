@@ -108,25 +108,22 @@
         "monetary_impact": "no"
       },
       {
-        "kind": "simplification",
-        "text": "The Fondapi contractual contribution (5 EUR riparametrati a month) is owed on every run that pays the month, in full. The Scheda and the circolare operativa of Fondapi state no rule for a partly employed month, a part-time worker or the extra months: a partial month or part time pays the full amount, an extra-month run none.",
+        "kind": "source",
         "capability": "pension_fund_contribution",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "contractual_fund_partial",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source the rule of the accordo of 10 November 2020 for a partial month and part time and model it, then remove this note."
-        }
+        "text": "The Fondapi contractual contribution of art. 39 c. 1 (PDF p. 123: 'a carico del datore di lavoro un contributo mensile di euro 5 (riparametrati su base 100) da versare al Fondo Fondapi per ogni lavoratore in forza alla data dell'1.1.2022') is a monthly amount: it is owed for each month, not for each monthly payment, so an extra-month run pays none. Neither art. 39, nor the Fondapi circolare for the materiali da costruzione (31 January 2022, pp. 1-4), nor the circolare operativa 2026 (PDF p. 33) states a rule for a partly employed month or a part-time worker. By maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): a partly employed month and a part-time worker owe the full monthly amount of the level, the reading that does not cut the contractual adhesion of the worker; the engine pays it on every run that pays the month (at level 1, 10,50 a month against a share by days or hours)."
       },
       {
         "kind": "info",
         "text": "Art. 32 of the cached materials-construction PDF (pp. 112–114) awards cemento workers a non-recurring seniority payment: operai one listed monthly pay at 15 years, intermedi five-sixths at 15 and 23 years, and clerical staff/managers one month at 15 and 23 years. This agreement file covers lapidei only; these cemento terms must not be applied to its levels."
       },
       {
+        "kind": "source",
+        "text": "PARENTAL TOP-UP, WHAT ART. 52 SETTLES (PDF pp. 150-151, https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): the 50% is of 'la retribuzione stessa', the retribuzione of the 30% indemnity, so the top-up is taken on the INPS daily base of art. 23 D.Lgs. 151/2001 that the 30% is paid on; only the leave of art. 32 c. 1 a) and b) at the 30% rate qualifies ('esclusi i periodi in cui è prevista dalla legge un'indennità superiore al 30%'), from 1 July 2025. The leave by the hour is regulated by the CCNL ('può essere frazionata anche in unità orarie'): a day of leave is the average daily hours, without the half-day criterion of art. 32 c. 1-ter, and the hours are priced at the hourly quota, the monthly elements over 174 (art. 24, p. 91). 'Le aziende non sono tenute al cumulo delle eventuali previdenze aziendali con quelle previste dal presente articolo e pertanto è in loro facoltà di assorbire fino a concorrenza il trattamento aziendale' (p. 150) lets the employer absorb its own treatment into the CCNL one, which the engine pays in full: a company treatment is not an input. The days topped up by earlier leave events are a caller fact (ParentalLeaveEvent.topped_up_days_before), like the INPS counters of the leave (ParentalLeaveEvent.taken). 'Per un periodo non superiore a tre mesi nell'arco del periodo di assenza' is read, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), as 90 days of leave, thirty a month as INPS counts the months of the parental leave: a leave taken in fractions keeps the whole cap, which three calendar months from the first topped-up day would cut.",
+        "capability": "parental_leave"
+      },
+      {
         "kind": "simplification",
-        "text": "Art. 52 permits hourly parental leave but does not specify its hourly quota: the event uses the statutory half-day fallback. This agreement also lacks a modelled daily absence quota, so its leave handler posts no payment until that quota is sourced. 'Un periodo non superiore a tre mesi' is read as 90 equivalent days; employer absorption of company provisions is not modelled. The top-up uses the INPS daily base (art. 23 D.Lgs. 151/2001), not an independently established collective pay base. Earlier topped-up days are supplied by the caller, not carried automatically between events.",
+        "text": "Art. 52 (PDF p. 151) tops up the parental leave indemnity to 50%, but the CCNL sets no daily quota the days of an absence are deducted and paid with: art. 24 (p. 91) gives the hourly quota only ('dividendo gli elementi stessi per 174'), the 1/25 of the nota a verbale (p. 86) is the pay of a holiday on a Sunday, and art. 51 states the sickness treatment as shares of the retribuzione. Without it the leave handler posts nothing (insured_absence_without_daily_quota), for the leave by the day and by the hour. A daily quota (work_rules.absence_rules) would also drive the partial-month proration and the other absences of the CCNL, so it is left to the maintainer.",
         "capability": "parental_leave",
         "monetary_impact": "yes",
         "limitation": {
@@ -134,7 +131,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Source a daily absence quota to activate the leave handler; verify the hourly quota and collective pay base, interpret the three-month cap, model company-provision absorption, and carry supplemented days per child across events."
+          "remediation": "Maintainer decision: the daily quota of an absence (26 working days, 174 hours over 8 a day, or 30 calendar days)."
         }
       }
     ]
@@ -378,6 +375,42 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands.hours_paid_apart"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-fund-parental",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 39 (Fondapi contractual contribution) and art. 52 (parental top-up) of the testo definitivo of 9 September 2025, with art. 24 (hourly quota), the nota a verbale on the Sunday holidays and art. 51, and the Fondapi circolari of 31 January 2022 and 2026, for the limitations contractual_fund_partial and parental_top_up_scope.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          {
+            "url": "https://www.fondapi.it/wp-content/uploads/2024/09/31-01-2024-Circolare-Aziende-materiali-da-costruzione.pdf",
+            "sha256": "ac2edc6785ea1666af370263aff9499daf4bdeb8180d3196c97280dc4c4b8a88"
+          },
+          {
+            "url": "https://www.fondapi.it/wp-content/uploads/2026/03/Circolare-operativa_2026_DEF.pdf",
+            "sha256": "be1b00a81058b8fd8335c309a7b79a18d6dec37cd2ec551830f2c005d6842837"
+          }
+        ],
+        "findings": [
+          "Art. 39 sets a 'contributo mensile': no amount on the extra months, as modelled. No source rules a partial month or part time: closed by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the full monthly amount; limitation contractual_fund_partial removed.",
+          "Art. 52: the pay base ('retribuzione stessa', the INPS base of the 30%), the hourly leave (regulated, priced over 174), the absorption of company treatments and the caller's count of earlier topped-up days are settled by the text and recorded as a source note; the coverage note said the hourly leave took the half-day criterion, while parental_hourly.regulated already excludes it.",
+          "'Tre mesi' as 90 days of leave: kept, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+          "Open: no daily quota of an absence in the CCNL, so the handler posts nothing; parental_top_up_scope narrowed to it."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.contractual_fund_contribution",
+          "work_rules.insured_absence.parental",
+          "work_rules.parental_hourly",
+          "coverage.notes.contractual_fund_partial",
+          "coverage.notes.parental_top_up_scope"
         ]
       }
     ]
@@ -629,6 +662,8 @@
           ]
         }
       },
+      "part_time_proportional": false,
+      "whole_in_partial_month": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2744,7 +2779,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "6d75688edb80cbdfaa7ac702adc10e27a418cef24a0361b1c7698658489accb2"
+    "source_hash": "fd80384d3c0bad2e75f5f7ef2d332fcfeb1a49397bcda06f5d6c7829d2d035ab"
   },
   "work_rules": {
     "insured_absence": {

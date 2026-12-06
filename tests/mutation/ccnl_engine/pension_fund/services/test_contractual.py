@@ -9,6 +9,9 @@ parametro 136: 6.80 EUR a month.  The ordinary contributions of an enrolled
 worker are 2.40% employer and at least 1.40% employee of the pay the TFR is
 computed on.
 
+Art. 39 rules neither a partial month nor part time: by maintainer
+decision of 2026-12-06 (worker-favourable reading) both owe the full amount.
+
 Level 5 in January 2026: 2014.85 minimum + 10.33 EDR = 2025.18.  Not
 enrolled: 6.80 employer, solidarity 0.68.  Enrolled at 1.40%: employer
 2025.18 x 2.40% = 48.60432 -> 48.60, plus 6.80 = 55.40; employee 28.35252
@@ -107,16 +110,17 @@ def test_owed_while_the_enrolment_is_unknown() -> None:
     assert _decision_inputs(result)["reason"] == "required_fact_missing"
 
 
-def test_part_time_is_an_open_limitation() -> None:
-    """The source gives no rule for part time: full amount, not payable."""
+def test_part_time_owes_the_full_amount() -> None:
+    """Worker-favourable reading of art. 39: the full amount at half time."""
     result = _january(NoPensionFund(), WeeklyHours(Decimal(20)))
     assert _entry(result, "pension_fund_employer") == Decimal("6.80")
-    assert _PARTIAL in {limitation.id for limitation in result.assurance.limitations}
-    assert not result.is_payable
+    assert _PARTIAL not in {
+        limitation.id for limitation in result.assurance.limitations
+    }
 
 
-def test_partial_month_is_an_open_limitation() -> None:
-    """A hire on 15 January: no rule for a partial month, not payable."""
+def test_partial_month_owes_the_full_amount() -> None:
+    """A hire on 15 January: the full amount, no open limitation."""
     employment = Employment(
         ccnl_id=_LAPIDEI,
         level_code="5",
@@ -127,7 +131,9 @@ def test_partial_month_is_an_open_limitation() -> None:
     )
     result = regular_period(employment=employment, current_year=employment_only())
     assert _entry(result, "pension_fund_employer") == Decimal("6.80")
-    assert _PARTIAL in {limitation.id for limitation in result.assurance.limitations}
+    assert _PARTIAL not in {
+        limitation.id for limitation in result.assurance.limitations
+    }
 
 
 def test_extra_month_run_owes_none() -> None:
@@ -157,3 +163,21 @@ def test_extra_month_run_owes_none() -> None:
     ]
     assert _entry(thirteenth, "pension_fund_employer") == 0
     assert _entry(december, "pension_fund_employer") == Decimal("6.80")
+
+
+def test_a_partial_month_without_a_rule_stays_open() -> None:
+    """Previambiente rules no partial month: the limitation stays open."""
+    employment = Employment(
+        ccnl_id="igiene-ambientale-utilitalia",
+        level_code="D1",
+        employment_period=EmploymentPeriod(started_on=date(2026, 3, 15)),
+        seniority=new_hire(),
+        pension_fund=NoPensionFund(),
+        contract_type=Permanent(),
+    )
+    result = regular_period(
+        employment=employment, month=3, current_year=employment_only()
+    )
+    assert "igiene-ambientale-utilitalia/contractual_fund_partial" in {
+        limitation.id for limitation in result.assurance.limitations
+    }
