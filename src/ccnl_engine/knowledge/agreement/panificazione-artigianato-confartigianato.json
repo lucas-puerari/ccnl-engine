@@ -45,13 +45,15 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~90k"
+    "workers_estimate": "~90k",
+    "territorial_family": "panificazione-artigianato",
+    "territorial_coverage": "listed_provinces"
   },
   "coverage": {
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: base_salary = retribuzione tabellare of Art. 32 (paga base, ex contingenza and EDR conglobated) + Indennità speciale per panificazione of Art. 33, fixed per level: A1S=94.77, A1=88.06, A2=82.63, A3=75.92, A4=72.05, B1=92.19, B2=76.44, B3S=74.87, B3=72.56, B4=68.69. fixed_allowances=[] for all levels. No signed text establishes the 0.44 EUR 'ERR' some pay tables add, so it is not paid. Art. 31 confirms hourly divisor 173."
+        "text": "SALARY MODEL: base_salary = retribuzione tabellare of Art. 32 (paga base, ex contingenza and EDR conglobated) + Indennità speciale per panificazione of Art. 33, fixed per level: A1S=94.77, A1=88.06, A2=82.63, A3=75.92, A4=72.05, B1=92.19, B2=76.44, B3S=74.87, B3=72.56, B4=68.69. fixed_allowances=[] for all levels. The 0.44 EUR 'ERR' some pay tables add is the E.R.R. of the Veneto interconfederal agreement of 23/8/1989, paid in Veneto by the territorial table (see ERT (VENETO)), not a national element. Art. 31 confirms hourly divisor 173."
       },
       {
         "kind": "info",
@@ -86,7 +88,7 @@
       },
       {
         "kind": "source",
-        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the Veneto regional agreement for the artisan bakeries; no signed regional agreement was found to read its amounts, months, effects and validity, so it is not modelled. The ERT is an element of the Veneto territorial agreement: a fact of the employer the caller states as a second-level element (EmployerProfile.second_level_elements), as every territorial supplement (maintainer decision of 2026-12-05)."
+        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the CCRL Veneto panificazione and the E.R.R. of 0.44 a month are the bundled table territorial/panificazione-artigianato/veneto.json, paid to a worker whose PeriodFacts.work_province is a Veneto province (IT-BL, IT-PD, IT-RO, IT-TV, IT-VE, IT-VI, IT-VR); a province of another region owes neither and raises no issue, an unstated province leaves the run provisional with the non-blocking notice work_province_unknown, paid without them (meta.territorial_coverage listed_provinces). ERT: CCRL 25/7/2022 art. 29 p. 19 from 1/7/2022, extended to 31/12/2025 at the same amounts by the verbale of 17/12/2024 point 2 (p. 2), consolidated from January 2026 by the CCRL 26/1/2026 art. 32 A p. 22 with the same amounts and an open end (the CCRL keeps its effects until the renewal, art. 2); the level names of the CCRL tables are the level codes of this file. Omnicomprensivo: out of the TFR base and paid on no extra month (it includes the incidence on ferie and tredicesima). Professionalizzante apprentices get the ERT at their percentage in every period: the 2022 text excludes the apprentices in its first sentence and grants them the ERT at their percentage progression in the next; the specific grant prevails, as in the 2026 text (maintainer decision of 2026-12-06). E.R.R.: interconfederal agreement of 23/8/1989, CCRL 2022 art. 36 p. 22 from 1/1/2021 and CCRL 2026 art. 32 B p. 23; every employee, apprentices at a fixed 100%; out of the TFR base and on no extra month like the ERT (maintainer decision of 2026-12-06). This replaces the reading of 2026-12-05 that the ERT is a second-level element the caller states (maintainer decision of 2026-12-05: provincial and regional elements are modelled in the bundle). Paid 'per le ore effettivamente lavorate' (CCRL 2022 art. 29 p. 19, CCRL 2026 art. 32 A p. 22): by the maintainer decision of 2026-12-06 the monthly ERT loses 1/26 for each day (Monday to Saturday) of absence of the month the clause does not count as worked, floored at zero, before the part-time proration: ferie (the days of the event), sickness, an unpaid absence, a parental, paternity or extraordinary leave and any other absence; a permit in hours (ROL, ex festività, an unpaid absence of hours, hourly parental leave, nursing rest) counts its share of the worker's day, hours / (weekly hours / 6) with the stated part time or full time, else hours / (hourly divisor 173 / 26), at most one day per date. Each date counts once across all the events, and a permit on a date absent in full adds nothing (maintainer decision of 2026-12-06). Not deducted: an INAIL injury, the first 5 months of a maternity leave (from the start the event carries) and the L. 104/1992 permits; the assemblee, cariche sindacali and terapie salvavita have no input and are never deducted. The festività are not absences. The ERT is left out of the daily quota of an absence, which would deduct it again. The E.R.R. is paid flat: 'con le medesime modalità' of art. 32 B extends it to the dual apprentices."
       },
       {
         "kind": "info",
@@ -2141,7 +2143,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "114658265dff2e4df22ca175506b215f5f700d376b5d77c8a8fa7af59dee66b9",
+    "source_hash": "7dbdd6640cab2b8e505f15e58881b9714b45dcab4cc4d96a4de8aca09500f429",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2808,6 +2810,67 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.ert_veneto"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-panificazione-ert-veneto-table",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The ERT and E.R.R. of the CCRL Veneto panificazione as a bundled territorial table, by the maintainer decisions of 2026-12-05 (provincial and regional elements in the bundle) and 2026-12-06 (apprentices, E.R.R.).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+            "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+          },
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+            "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+          },
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+            "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+          }
+        ],
+        "findings": [
+          "The ERT amounts of the ten levels, read on the signed pages (CCRL 2022 p. 19, CCRL 2026 p. 22), are the same in 2022-2025 and from 2026; the verbale of 17/12/2024 (point 2, p. 2) extends the 2022 amounts to 31/12/2025.",
+          "The ERT is omnicomprensivo, out of the TFR base, paid per hour worked and to professionalizzante apprentices at their percentage; the E.R.R. of 0.44 a month (CCRL 2022 art. 36 p. 22, CCRL 2026 art. 32 B p. 23) is a separate element, apprentices at 100%.",
+          "The reading of 2026-12-05 (the ERT a second-level element the caller states) is replaced by the table territorial/panificazione-artigianato/veneto.json; the per-hour payment is the open limitation territorial_worked_hours."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.ert_veneto",
+          "coverage.notes.ert_worked_hours",
+          "meta.territorial_family",
+          "territorial/panificazione-artigianato/veneto.json"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-panificazione-ert-veneto-absence-days",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "A reading the texts leave open, settled by the maintainer decision of 2026-12-06: the ERT paid on the hours worked (territorial_worked_hours).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+            "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+          },
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+            "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+          }
+        ],
+        "findings": [
+          "The ERT 'per le ore effettivamente lavorate' is the monthly amount less 1/26 per day of absence not counted as worked, floored at zero, computed from the absence and leave events of the run (maintainer decision of 2026-12-06); the open limitation territorial_worked_hours is closed and removed."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.ert_veneto",
+          "coverage.notes.ert_worked_hours",
+          "territorial/panificazione-artigianato/veneto.json"
         ]
       }
     ],

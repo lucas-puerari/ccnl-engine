@@ -171,6 +171,25 @@ def _edilizia_operaio(province: str | None) -> PeriodInput:
     return replace(_january(employment), facts=facts)
 
 
+def _panificazione(province: str | None) -> PeriodInput:
+    """Build the January run of a panificazione operaio of level A2.
+
+    Milano is outside the Veneto table: no element, no issue; no province
+    adds the provisional notice ``work_province``, no blocker.
+
+    Returns:
+        The run with every other fact explicit.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="panificazione-artigianato-confartigianato",
+        level_code="A2",
+        category=WorkerCategory.OPERAIO,
+    )
+    run = _january(employment)
+    return replace(run, facts=replace(run.facts, work_province=province))
+
+
 def _par_expiry(elements: Decimal | None) -> PeriodInput:
     """Build a run with ten hours of PAR left at their expiry.
 
@@ -827,6 +846,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         DefaultCase(
             _edilizia_operaio("IT-MI"), _edilizia_operaio(None), "work_province"
         ),
+        DefaultCase(_panificazione("IT-MI"), _panificazione(None)),
     ),
     "PeriodFacts.regione": (
         DefaultCase(

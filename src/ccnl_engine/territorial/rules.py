@@ -8,6 +8,8 @@ of the level, a daily allowance a
 a fund rate a :class:`~ccnl_engine.fund.health.models.ContractualFund` the
 CCNL owes.  A CCNL with a family and no province, or a province no table
 covers, is priced without them and names the gap; never a guessed province.
+A family of ``listed_provinces`` (``CCNLMeta.territorial_coverage``) owes
+nothing in a province no table covers: no gap.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.errors import DataIntegrityError
 from ccnl_engine.fund.health.models import ContractualFund, FundAmount
+from ccnl_engine.territorial.absence import less_absences
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -102,8 +105,12 @@ def _series(element: TerritorialElement, level_code: str) -> TimeSeries | None:
 
 
 def _allowance(
-    element: TerritorialElement, series: TimeSeries, table: str
+    element: TerritorialElement,
+    series: TimeSeries,
+    table: str,
+    absent_days: Decimal,
 ) -> Allowance:
+    series = less_absences(element.absence_day_divisor, series, absent_days)
     hourly = element.kind == "hourly_allowance"
     zero = TimeSeries(
         periods=(
@@ -122,6 +129,9 @@ def _allowance(
         months_per_year=None if element.extra_months else _MONTHS,
         tfr_relevant=element.tfr_relevant,
         territorial=element.percentage_base,
+        # Its days of absence are taken off already: no daily quota of an
+        # absence deducts it again.
+        absence_relevant=element.absence_day_divisor is None,
         provenance=element.provenance,
     )
     declared = element.apprenticeship_pct_relevant
@@ -169,13 +179,19 @@ def with_territorial_elements(
     category: WorkerCategory | None,
     level_code: str,
     day: date,
+    absent_days: Decimal = Decimal(0),
 ) -> TerritorialOutcome:
     """Return ``ccnl`` with the elements of the table of ``province``.
 
+    ``absent_days`` are the days of absence of the month not counted as
+    worked (:func:`~ccnl_engine.territorial.absence.deducted_days`): an
+    element with an ``absence_day_divisor`` loses them.
+
     Returns:
         The outcome: ``ccnl`` unchanged and no gap when the CCNL has no
-        family; unchanged with the gap when the province is unknown or no
-        table covers it; else a copy paying the elements of the table that
+        family, or its family lists its provinces and none covers
+        ``province``; unchanged with the gap when the province is unknown
+        or no table covers it; else a copy paying the elements of the table that
         apply to the category and the level on ``day``.  An element that
         repeats the code of an allowance of the level, a fund or a daily
         allowance of the CCNL raises
@@ -187,7 +203,7 @@ def with_territorial_elements(
         return TerritorialOutcome(ccnl, gap="work_province_unknown")
     table = table_for(tables, province)
     if table is None:
-        return TerritorialOutcome(ccnl, gap="territorial_table_missing")
+        return _without_table(ccnl)
     allowances: list[Allowance] = []
     daily: list[DailyPresenceAllowance] = []
     funds: list[ContractualFund] = []
@@ -207,12 +223,26 @@ def with_territorial_elements(
         elif element.kind == "daily_allowance":
             daily.append(_daily(element, series))
         else:
-            allowances.append(_allowance(element, series, table.description))
+            allowances.append(
+                _allowance(element, series, table.description, absent_days)
+            )
     return TerritorialOutcome(
         _with(ccnl, level_code, allowances, daily, funds),
         table=table.description,
         unpriced=tuple(unpriced),
     )
+
+
+def _without_table(ccnl: CCNL) -> TerritorialOutcome:
+    """Return the outcome of a province no table of the family covers.
+
+    Returns:
+        No gap for a family of ``listed_provinces``, which owes nothing
+        there; ``territorial_table_missing`` for one of ``every_province``.
+    """
+    if ccnl.meta.territorial_coverage == "listed_provinces":
+        return TerritorialOutcome(ccnl)
+    return TerritorialOutcome(ccnl, gap="territorial_table_missing")
 
 
 def _with(

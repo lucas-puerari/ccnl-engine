@@ -11,8 +11,8 @@ class name.
 
 Next to the fields, ``derived`` holds what the result computes from them
 and a reader outside Python could not: payability, the blockers and the
-totals, and for a period the payslip lines, the progressivi and the
-remittance lines by codice tributo.
+totals, and for a period the notices (the issues that do not block), the
+payslip lines, the progressivi and the remittance lines by codice tributo.
 """
 
 from __future__ import annotations
@@ -48,6 +48,7 @@ _DERIVED: Mapping[type, tuple[str, ...]] = MappingProxyType({
     PeriodResult: (
         "paid_gross",
         *_ASSESSMENT,
+        "notices",
         "payslip_lines",
         "progressives",
         "remittance_summary",
@@ -75,8 +76,9 @@ def result_to_json(
     Decimals are written as strings and dates in ISO 8601.  The JSON holds
     every field of the result under ``result`` and, under ``derived``,
     ``is_payable``, ``is_net_pay_payable``, ``is_employer_cost_complete``,
-    ``blockers`` and the totals: ``paid_gross``, ``payslip_lines``,
-    ``progressives`` and ``remittance_summary`` for a period,
+    ``blockers`` and the totals: ``paid_gross``, ``notices`` (the issues
+    that do not block), ``payslip_lines``, ``progressives`` and
+    ``remittance_summary`` for a period,
     ``annual_gross``, ``annual_net`` and ``annual_employer_cost`` for a
     year.  It is output only: a stored result is read as JSON, and the
     engine recomputes a result from its stored request.

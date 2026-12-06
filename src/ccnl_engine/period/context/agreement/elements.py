@@ -17,11 +17,13 @@ from ccnl_engine.compensation.provincial_element.services import (
 )
 from ccnl_engine.compensation.second_level.rules import with_second_level_elements
 from ccnl_engine.period.context.agreement.commission import with_commission_pay
+from ccnl_engine.territorial.absence import daily_hours, deducted_days
 from ccnl_engine.territorial.rules import with_territorial_elements
 from ccnl_engine.working_time.supplement.employer.rules import with_second_level_rates
 
 if TYPE_CHECKING:
     from datetime import date
+    from decimal import Decimal
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
@@ -82,7 +84,15 @@ def with_pay_elements(
         competence,
     )
     territorial = with_territorial_elements(
-        ccnl, tables, request.work_province, category, level_code, competence
+        ccnl,
+        tables,
+        request.work_province,
+        category,
+        level_code,
+        competence,
+        deducted_days(
+            request.events, competence, _daily_hours(ccnl, request, competence)
+        ),
     )
     ccnl = with_individual_elements(
         territorial.ccnl,
@@ -103,4 +113,21 @@ def with_pay_elements(
         premium_unknown,
         territorial.gap,
         territorial.unpriced,
+    )
+
+
+def _daily_hours(
+    ccnl: CCNL, request: PeriodCalculationRequest, day: date
+) -> Decimal | None:
+    """Return the hours of the worker's day the hours of a permit are read in.
+
+    Returns:
+        The stated weekly hours (part time, else full time) over six, else
+        the CCNL hourly divisor over 26.
+    """
+    weekly = request.weekly_hours or request.full_time_weekly_hours
+    period = ccnl.parameters.hourly_divisor.period_at(day)
+    return daily_hours(
+        None if weekly is None else weekly.value,
+        None if period is None else period.value,
     )

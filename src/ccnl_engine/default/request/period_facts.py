@@ -114,9 +114,11 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "facts.work_province",
         _PERIOD_REPORTED,
         "unknown province of work: a CCNL that declares a territorial family "
-        "pays no element of its provincial tables and reports a missing_fact "
-        "work_province blocker; the province is never guessed. Other CCNLs "
-        "do not read it",
+        "pays no element of its provincial tables; a family with a table in "
+        "every province (edilizia) reports a missing_fact work_province "
+        "blocker, one with tables in some provinces only (the Veneto ERT of "
+        "panificazione) a provisional work_province notice that does not "
+        "block; the province is never guessed. Other CCNLs do not read it",
     ),
     "PeriodFacts.family_composition": requires_fact(
         "family_deductions",

@@ -98,6 +98,8 @@ class DecisionOrigin(StrEnum):
 _SEVERITY: dict[CalculationStatus, int] = {
     status: rank for rank, status in enumerate(CalculationStatus)
 }
+#: Highest severity of a notice, an issue that does not block.
+_NOTICE_SEVERITY = _SEVERITY[CalculationStatus.PROVISIONAL]
 
 
 class IssueCause(StrEnum):
@@ -153,11 +155,18 @@ class CalculationIssue:
             ``fact`` is set (a cause given with it stands for the case
             without a fact, and is replaced); without ``fact`` required and
             one of :attr:`IssueCause.RULE` and :attr:`IssueCause.CONDITION`.
+        blocks: Whether the issue is a blocker of the result.  ``False``
+            makes it a notice: the result records it and its status, and
+            stays payable on its account (an unstated work province of a
+            CCNL whose territorial tables cover some provinces only: an
+            omission the caller can see, not one that stops the payroll).
+            A notice is at most provisional.
 
     Raises:
         ValueError: When ``code`` is not lower snake case, ``fact`` is not
-            one of :data:`PUBLIC_FACTS`, ``message`` is empty, or an issue
-            without ``fact`` has no ``cause`` or the cause ``fact``.
+            one of :data:`PUBLIC_FACTS`, ``message`` is empty, an issue
+            without ``fact`` has no ``cause`` or the cause ``fact``, or a
+            notice is incomplete or rejected.
     """
 
     code: str
@@ -167,10 +176,14 @@ class CalculationIssue:
     fact: str | None = None
     capability: str | None = None
     cause: IssueCause | None = None
+    blocks: bool = True
 
     def __post_init__(self) -> None:  # noqa: D105
         _require_code(self.code, "code")
         _require_text(self.message, "message")
+        if not self.blocks and self.status.severity > _NOTICE_SEVERITY:
+            msg = f"notice {self.code!r} must be final or provisional"
+            raise ValueError(msg)
         if self.fact is not None:
             if self.fact not in PUBLIC_FACTS:
                 msg = f"fact must be one of {sorted(PUBLIC_FACTS)}; got {self.fact!r}"
