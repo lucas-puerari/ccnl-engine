@@ -1,0 +1,94 @@
+"""The options a CCNL declares: choices, default and the engine's known codes."""
+
+from __future__ import annotations
+
+import pytest
+from pydantic import ValidationError
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employer.option.models import (
+    KNOWN_OPTIONS,
+    PATRON_HOLIDAY,
+    PATRON_PERMITS,
+    PATRON_REPLACED,
+    EmployerOption,
+    check_declared,
+)
+
+_PROVENANCE = (
+    load_ccnl("logistica-trasporto-confetra-viaggiante")
+    .parameters.employer_options[PATRON_PERMITS]
+    .provenance
+)
+
+
+def _option(*choices: str, default: str | None = None) -> EmployerOption:
+    return EmployerOption(choices=choices, default=default, provenance=_PROVENANCE)
+
+
+def test_the_engine_knows_the_patron_permits_option() -> None:
+    """Art. 60 c. 7: the holiday, or permits in its place."""
+    assert dict(KNOWN_OPTIONS) == {PATRON_PERMITS: frozenset({"holiday", "permits"})}
+    assert (PATRON_PERMITS, PATRON_HOLIDAY, PATRON_REPLACED) == (
+        "patron_permits",
+        "holiday",
+        "permits",
+    )
+
+
+def test_an_option_without_a_default_is_valid() -> None:
+    """No default: the run names the missing choice."""
+    option = _option("holiday", "permits")
+    assert option.choices == ("holiday", "permits")
+    assert option.default is None
+
+
+def test_the_default_is_one_of_the_choices() -> None:
+    """A default outside the choices is rejected."""
+    assert _option("holiday", "permits", default="permits").default == "permits"
+    with pytest.raises(ValidationError, match=r"default 'x' is not one of"):
+        _option("holiday", "permits", default="x")
+
+
+def test_the_choices_are_distinct_and_at_least_two() -> None:
+    """A repeated choice, or a single one, is no alternative."""
+    with pytest.raises(ValidationError, match=r"choices must be distinct; got"):
+        _option("holiday", "holiday")
+    with pytest.raises(ValidationError, match="at least 2"):
+        _option("holiday")
+
+
+def test_a_declared_option_must_be_one_the_engine_applies() -> None:
+    """An unknown code, or a choice the engine ignores, is rejected."""
+    check_declared({PATRON_PERMITS: _option("holiday", "permits")})
+    check_declared({})
+    with pytest.raises(
+        ValueError, match=r"^employer option 'other' is not one the engine applies$"
+    ):
+        check_declared({"other": _option("holiday", "permits")})
+    with pytest.raises(
+        ValueError,
+        match=(
+            r"^employer option 'patron_permits' has choices the engine ignores: "
+            r"\['a', 'b'\]$"
+        ),
+    ):
+        check_declared({PATRON_PERMITS: _option("holiday", "b", "a")})
+
+
+def test_the_parameters_reject_an_unknown_option() -> None:
+    """The check runs when a CCNL file is read."""
+    params = load_ccnl("logistica-trasporto-confetra-viaggiante").parameters
+    data = params.model_dump()
+    data["employer_options"] = {"other": data["employer_options"][PATRON_PERMITS]}
+    with pytest.raises(ValidationError, match="is not one the engine applies"):
+        type(params).model_validate(data)
+
+
+def test_logistica_viaggiante_declares_the_holiday_as_default() -> None:
+    """The holiday is the base case of art. 60 c. 1 b) 12)."""
+    ccnl = load_ccnl("logistica-trasporto-confetra-viaggiante")
+    option = ccnl.parameters.employer_options[PATRON_PERMITS]
+    assert option.choices == ("holiday", "permits")
+    assert option.default == "holiday"
+    assert load_ccnl("logistica-trasporto-confetra").parameters.employer_options == {}

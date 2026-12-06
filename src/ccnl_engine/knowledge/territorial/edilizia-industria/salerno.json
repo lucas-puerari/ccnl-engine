@@ -1,0 +1,2327 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-SA"
+  ],
+  "description": "Cassa Edile Salernitana (CCNL edilizia industria); of the Cassa Edile funds only the Gestione contribution, the one whose base the contratto integrativo states",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-salernitana-industria-2026-03",
+      "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+      "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+    },
+    {
+      "document_id": "cassa-edile-salernitana-industria-2025-02",
+      "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+      "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+    },
+    {
+      "document_id": "salerno-verbale-evr-2025-02-12",
+      "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+      "kind": "associazione",
+      "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+      "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+    },
+    {
+      "document_id": "salerno-verbale-evr-2026-02-09",
+      "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+      "kind": "associazione",
+      "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+      "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+    },
+    {
+      "document_id": "cip-salerno-2024-06-03",
+      "title": "Contratto integrativo provinciale edilizia industria di Salerno, 3 giugno 2024 (to 31 December 2025)",
+      "kind": "associazione",
+      "url": "https://www.cassaedilesalernitana.it/attachments/article/91/Contratto%20Integrativo%20Provinciale%20_03giugno2024.pdf",
+      "sha256": "7454cad7b5ebe9632c780148ccf13e3d20a8d8450abd82f2835dfb932877a558"
+    },
+    {
+      "document_id": "cassa-edile-salernitana-contributi-2024-06",
+      "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da giugno 2024",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2006.2024.pdf",
+      "sha256": "018f70fe0c9b9ffd7ce975739d5e5524624b971cfe9007d4cf219d4a39edb253"
+    },
+    {
+      "document_id": "cassa-edile-salernitana-contributi-2025-10",
+      "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da ottobre 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2010.2025.pdf",
+      "sha256": "e9acf93be816c9fb26679f17bcdae2c1f5d5598af181fa049f7779d00599c258"
+    },
+    {
+      "document_id": "cassa-edile-salernitana-contributi-2026-01",
+      "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da gennaio 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2001.2026.pdf",
+      "sha256": "3754b16e98dd188a9d287a3b5ce701d3b8e7116fd40928a2fbcc24e8ec6bc2ec"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore conglobata (column Ind.Ter.Set. of the Cassa tables). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.111",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "1° LIV. Operaio 6,172 1,111 2,965 0,060",
+                  "page": "1",
+                  "section": "Operai, column Ind.Ter.Set. conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.111",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "1° LIV. Operaio 6,461 1,111 2,965 0,060",
+                  "page": "1",
+                  "section": "Operai, column Ind.Ter.Set. conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.290",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "2° LIV. Qual. 7,221 1,290 2,985 0,060",
+                  "page": "1",
+                  "section": "Operai, column Ind.Ter.Set. conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.290",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "2° LIV. Qual. 7,559 1,290 2,985 0,060",
+                  "page": "1",
+                  "section": "Operai, column Ind.Ter.Set. conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.439",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "3° LIV. Spec. 8,021 1,439 3,001 0,060",
+                  "page": "1",
+                  "section": "Operai, column Ind.Ter.Set. conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.439",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "3° LIV. Spec. 8,396 1,439 3,001 0,060",
+                  "page": "1",
+                  "section": "Operai, column Ind.Ter.Set. conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.545",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "4° LIV. S. Spec. 8,640 1,545 3,013 0,060",
+                  "page": "1",
+                  "section": "Operai, column Ind.Ter.Set. conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.545",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "4° LIV. S. Spec. 9,044 1,545 3,013 0,060",
+                  "page": "1",
+                  "section": "Operai, column Ind.Ter.Set. conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-salernitana-industria-2025-02",
+            "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+            "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+          },
+          "quote": "1° LIV. Operaio 6,172 1,111 2,965 0,060",
+          "page": "1",
+          "section": "Operai, column Ind.Ter.Set. conglobato"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri (column Premio di Produzione of the Cassa tables). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "185.41",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "1° LIV. Qu.ta 1° imp. 1.067,36 185,410 512,869 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "185.41",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "1° LIV. Qu.ta 1° imp. 1.117,36 185,410 512,869 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "215.66",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "2° LIV. Quarta 1.248,81 215,660 516,431 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "215.66",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "2° LIV. Quarta 1.307,31 215,660 516,431 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "238.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "3° LIV. Terza 1.387,56 238,970 519,156 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "238.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "3° LIV. Terza 1.452,56 238,970 519,156 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "259.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "4° LIV. Terza Ass.T. 1.494,31 259,300 521,252 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "259.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "4° LIV. Terza Ass.T. 1.564,31 259,300 521,252 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "285.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "5° LIV. Seconda 1.601,02 285,460 523,346 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "285.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "5° LIV. Seconda 1.676,02 285,460 523,346 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "343.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "6° LIV. Prima 1.921,23 343,210 529,633 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "343.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "6° LIV. Prima 2.011,23 343,210 529,633 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "375.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2025-02",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                    "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                  },
+                  "quote": "7° LIV. Quadri 1°S. 2.134,71 375,280 533,824 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "375.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-salernitana-industria-2026-03",
+                    "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                    "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                  },
+                  "quote": "7° LIV. Quadri 1°S. 2.234,71 375,280 533,824 10,329 130,000 86,500",
+                  "page": "1",
+                  "section": "Impiegati, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-salernitana-industria-2025-02",
+            "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+            "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+          },
+          "quote": "1° LIV. Qu.ta 1° imp. 1.067,36 185,410 512,869 10,329 130,000 86,500",
+          "page": "1",
+          "section": "Impiegati, column Premio di Produzione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai of the full measure (4% of the minimi of 1 January of the year of payment) the verbali of 12 February 2025 and 9 February 2026 set for 2025 and 2026, paid in monthly quotas on the ordinary hours actually worked, at most 173 a month (contratto integrativo 3 giugno 2024, art. 3); no amount from 2027; a company with one negative indicator pays 30% plus 65% of the excess. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 0,23 € 0,27 € 0,30 € 0,32",
+                  "page": "3",
+                  "section": "Tabella Operai"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €0,25 €0,28 €0,32 €0,34",
+                  "page": "3",
+                  "section": "Tabella Operai"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "0.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 0,23 € 0,27 € 0,30 € 0,32",
+                  "page": "3",
+                  "section": "Tabella Operai"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €0,25 €0,28 €0,32 €0,34",
+                  "page": "3",
+                  "section": "Tabella Operai"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "0.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 0,23 € 0,27 € 0,30 € 0,32",
+                  "page": "3",
+                  "section": "Tabella Operai"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €0,25 €0,28 €0,32 €0,34",
+                  "page": "3",
+                  "section": "Tabella Operai"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 0,23 € 0,27 € 0,30 € 0,32",
+                  "page": "3",
+                  "section": "Tabella Operai"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €0,25 €0,28 €0,32 €0,34",
+                  "page": "3",
+                  "section": "Tabella Operai"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "salerno-verbale-evr-2025-02-12",
+            "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+            "kind": "associazione",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+            "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+          },
+          "quote": "EVR € 0,23 € 0,27 € 0,30 € 0,32",
+          "page": "3",
+          "section": "Tabella Operai"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-01-01"
+        },
+        "transformation": "Scanned verbale; the amount read on the page image."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri of the full measure (4% of the minimi of 1 January of the year of payment) the verbali of 12 February 2025 and 9 February 2026 set for 2025 and 2026, paid monthly for the months of ordinary work (contratto integrativo 3 giugno 2024, art. 3); no amount from 2027; a company with one negative indicator pays 30% plus 65% of the excess. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "39.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 39,49 € 46,21 € 51,34 € 55,29 € 59,24 € 71,09 € 78,99 € 78,99",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "42.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €42,69 €49,95 € 55,50 €59,77 €64,04 €76,84 € 85,38 € 85,38",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "46.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 39,49 € 46,21 € 51,34 € 55,29 € 59,24 € 71,09 € 78,99 € 78,99",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "49.95",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €42,69 €49,95 € 55,50 €59,77 €64,04 €76,84 € 85,38 € 85,38",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "51.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 39,49 € 46,21 € 51,34 € 55,29 € 59,24 € 71,09 € 78,99 € 78,99",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "55.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €42,69 €49,95 € 55,50 €59,77 €64,04 €76,84 € 85,38 € 85,38",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "55.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 39,49 € 46,21 € 51,34 € 55,29 € 59,24 € 71,09 € 78,99 € 78,99",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale, the amount read on the page image; the Cassa table of 1 February 2025 prints 55.240 for level 4, the signed verbale (4% of the minimo of 1 January 2025) is followed."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "59.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €42,69 €49,95 € 55,50 €59,77 €64,04 €76,84 € 85,38 € 85,38",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "59.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 39,49 € 46,21 € 51,34 € 55,29 € 59,24 € 71,09 € 78,99 € 78,99",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "64.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €42,69 €49,95 € 55,50 €59,77 €64,04 €76,84 € 85,38 € 85,38",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "71.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 39,49 € 46,21 € 51,34 € 55,29 € 59,24 € 71,09 € 78,99 € 78,99",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "76.84",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €42,69 €49,95 € 55,50 €59,77 €64,04 €76,84 € 85,38 € 85,38",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "value": "78.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2025-02-12",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+                    "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+                  },
+                  "quote": "EVR € 39,49 € 46,21 € 51,34 € 55,29 € 59,24 € 71,09 € 78,99 € 78,99",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-01-01"
+                },
+                "transformation": "Scanned verbale; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "85.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "salerno-verbale-evr-2026-02-09",
+                    "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2026 (9 febbraio 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+                    "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+                  },
+                  "quote": "EVR €42,69 €49,95 € 55,50 €59,77 €64,04 €76,84 € 85,38 € 85,38",
+                  "page": "3",
+                  "section": "Tabella Impiegati"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned verbale, the amount read on the page image; the Cassa table of 1 March 2026 prints 85.350 for level 7, the signed verbale is followed."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "salerno-verbale-evr-2025-02-12",
+            "title": "ANCE AIES Salerno, Feneal, Filca, Fillea: verbale di accordo EVR 2025 (12 febbraio 2025)",
+            "kind": "associazione",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%202025.pdf",
+            "sha256": "6d848812f94d8dde21b2112f10db38e05ee7e8187f3e545c8749356c65c55b01"
+          },
+          "quote": "EVR € 39,49 € 46,21 € 51,34 € 55,29 € 59,24 € 71,09 € 78,99 € 78,99",
+          "page": "3",
+          "section": "Tabella Impiegati"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-01-01"
+        },
+        "transformation": "Scanned verbale; the amount read on the page image."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai, 0.75 EUR per ordinary hour actually worked (6.00 EUR a day; contratto integrativo 3 giugno 2024, art. 11), owed when no canteen service is set up; outside the percentages; the electronic ticket of 7.00 EUR a day is not applied.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "0.75",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-industria-2025-02",
+                  "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                  "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                },
+                "quote": "INDENNITA SOSTITUTIVA DI MENSA = € 0,75",
+                "page": "1",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "0.75",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-industria-2026-03",
+                  "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                  "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                },
+                "quote": "INDENNITA SOSTITUTIVA DI MENSA = € 0,75",
+                "page": "1",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-03-01"
+              },
+              "transformation": "The contratto integrativo provinciale 3 giugno 2024 runs to 31 December 2025; the Cassa table of 1 March 2026 prints the amount and the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-salernitana-industria-2025-02",
+            "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+            "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+          },
+          "quote": "INDENNITA SOSTITUTIVA DI MENSA = € 0,75",
+          "page": "1",
+          "section": "Operai, note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto operai, 0.50 EUR per hour actually worked (4.00 EUR a day; contratto integrativo 3 giugno 2024, art. 12), not owed when the employer carries the operai.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "0.50",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-industria-2025-02",
+                  "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                  "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                },
+                "quote": "INDENNITA' DI TRASPORTO = € 0,50",
+                "page": "1",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "0.50",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-industria-2026-03",
+                  "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                  "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                },
+                "quote": "INDENNITA' DI TRASPORTO = € 0,50",
+                "page": "1",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-03-01"
+              },
+              "transformation": "The contratto integrativo provinciale 3 giugno 2024 runs to 31 December 2025; the Cassa table of 1 March 2026 prints the amount and the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-salernitana-industria-2025-02",
+            "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+            "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+          },
+          "quote": "INDENNITA' DI TRASPORTO = € 0,50",
+          "page": "1",
+          "section": "Operai, note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa impiegati, 130.00 EUR a month (contratto integrativo 3 giugno 2024, art. 11), owed when no canteen service is set up; the proration on the days actually worked is not applied; not paid on the extra months.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "130.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-industria-2025-02",
+                  "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                  "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                },
+                "quote": "7° LIV. Quadri 1°S. 2.134,71 375,280 533,824 10,329 130,000 86,500",
+                "page": "1",
+                "section": "Impiegati, column Idenn.Sost. Mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "130.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-industria-2026-03",
+                  "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                  "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                },
+                "quote": "7° LIV. Quadri 1°S. 2.234,71 375,280 533,824 10,329 130,000 86,500",
+                "page": "1",
+                "section": "Impiegati, column Idenn.Sost. Mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-03-01"
+              },
+              "transformation": "The contratto integrativo provinciale 3 giugno 2024 runs to 31 December 2025; the Cassa table of 1 March 2026 prints the amount and the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-salernitana-industria-2025-02",
+            "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+            "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+          },
+          "quote": "7° LIV. Quadri 1°S. 2.134,71 375,280 533,824 10,329 130,000 86,500",
+          "page": "1",
+          "section": "Impiegati, column Idenn.Sost. Mensa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto impiegati, 86.50 EUR a month (contratto integrativo 3 giugno 2024, art. 12), not owed when the employer provides the transport; the proration on the days actually worked is not applied; not paid on the extra months.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "86.50",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-industria-2025-02",
+                  "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+                  "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+                },
+                "quote": "7° LIV. Quadri 1°S. 2.134,71 375,280 533,824 10,329 130,000 86,500",
+                "page": "1",
+                "section": "Impiegati, column Idenn.Sost. Trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "86.50",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-industria-2026-03",
+                  "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.03.2026 per la provincia di Salerno",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+                  "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+                },
+                "quote": "7° LIV. Quadri 1°S. 2.234,71 375,280 533,824 10,329 130,000 86,500",
+                "page": "1",
+                "section": "Impiegati, column Idenn.Sost. Trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-03-01"
+              },
+              "transformation": "The contratto integrativo provinciale 3 giugno 2024 runs to 31 December 2025; the Cassa table of 1 March 2026 prints the amount and the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-salernitana-industria-2025-02",
+            "title": "Cassa Edile Salernitana: tabella paga dei lavoratori edili ANCE industria in vigore dal 01.02.2025 per la provincia di Salerno",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2002.2025.pdf",
+            "sha256": "845be673698492138680fd2fa32a20da4f3bb26852734180e2fec299ed374eec"
+          },
+          "quote": "7° LIV. Quadri 1°S. 2.134,71 375,280 533,824 10,329 130,000 86,500",
+          "page": "1",
+          "section": "Impiegati, column Idenn.Sost. Trasporto"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (Gestione, Cassa Edile Salernitana)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-contributi-2024-06",
+                  "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da giugno 2024",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2006.2024.pdf",
+                  "sha256": "018f70fe0c9b9ffd7ce975739d5e5524624b971cfe9007d4cf219d4a39edb253"
+                },
+                "quote": "Gestione 1,875 0,375",
+                "page": "1",
+                "section": "Tabella unica contributi in vigore da 2024-06-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2024-06-01"
+              },
+              "transformation": "Rate of the line Gestione on the base of the contratto integrativo 3 giugno 2024, art. 16 (p. 18): 'Il predetto contributo deve essere calcolato su paga base, indennità di contingenza e indennità territoriale di settore.'; the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-contributi-2025-10",
+                  "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2010.2025.pdf",
+                  "sha256": "e9acf93be816c9fb26679f17bcdae2c1f5d5598af181fa049f7779d00599c258"
+                },
+                "quote": "Gestione 1,875 0,375",
+                "page": "1",
+                "section": "Tabella unica contributi in vigore da 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line Gestione on the base of the contratto integrativo 3 giugno 2024, art. 16 (p. 18): 'Il predetto contributo deve essere calcolato su paga base, indennità di contingenza e indennità territoriale di settore.'; the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-contributi-2026-01",
+                  "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2001.2026.pdf",
+                  "sha256": "3754b16e98dd188a9d287a3b5ce701d3b8e7116fd40928a2fbcc24e8ec6bc2ec"
+                },
+                "quote": "Gestione 1,875 0,375",
+                "page": "1",
+                "section": "Tabella unica contributi in vigore da 2026-01-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line Gestione on the base of the contratto integrativo 3 giugno 2024, art. 16 (p. 18): 'Il predetto contributo deve essere calcolato su paga base, indennità di contingenza e indennità territoriale di settore.'; the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2025-10-01",
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-contributi-2024-06",
+                  "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da giugno 2024",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2006.2024.pdf",
+                  "sha256": "018f70fe0c9b9ffd7ce975739d5e5524624b971cfe9007d4cf219d4a39edb253"
+                },
+                "quote": "Gestione 1,875 0,375",
+                "page": "1",
+                "section": "Tabella unica contributi in vigore da 2024-06-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2024-06-01"
+              },
+              "transformation": "Rate of the line Gestione on the base of the contratto integrativo 3 giugno 2024, art. 16 (p. 18): 'Il predetto contributo deve essere calcolato su paga base, indennità di contingenza e indennità territoriale di settore.'; the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-contributi-2025-10",
+                  "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2010.2025.pdf",
+                  "sha256": "e9acf93be816c9fb26679f17bcdae2c1f5d5598af181fa049f7779d00599c258"
+                },
+                "quote": "Gestione 1,875 0,375",
+                "page": "1",
+                "section": "Tabella unica contributi in vigore da 2025-10-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line Gestione on the base of the contratto integrativo 3 giugno 2024, art. 16 (p. 18): 'Il predetto contributo deve essere calcolato su paga base, indennità di contingenza e indennità territoriale di settore.'; the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-salernitana-contributi-2026-01",
+                  "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2001.2026.pdf",
+                  "sha256": "3754b16e98dd188a9d287a3b5ce701d3b8e7116fd40928a2fbcc24e8ec6bc2ec"
+                },
+                "quote": "Gestione 1,875 0,375",
+                "page": "1",
+                "section": "Tabella unica contributi in vigore da 2026-01-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line Gestione on the base of the contratto integrativo 3 giugno 2024, art. 16 (p. 18): 'Il predetto contributo deve essere calcolato su paga base, indennità di contingenza e indennità territoriale di settore.'; the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-salernitana-contributi-2024-06",
+            "title": "Cassa Edile Salernitana: tabella unica contributi in vigore da giugno 2024",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/184/contributi%2006.2024.pdf",
+            "sha256": "018f70fe0c9b9ffd7ce975739d5e5524624b971cfe9007d4cf219d4a39edb253"
+          },
+          "quote": "Gestione 1,875 0,375",
+          "page": "1",
+          "section": "Tabella unica contributi in vigore da 2024-06-01"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2024-06-01"
+        },
+        "transformation": "Rate of the line Gestione on the base of the contratto integrativo 3 giugno 2024, art. 16 (p. 18): 'Il predetto contributo deve essere calcolato su paga base, indennità di contingenza e indennità territoriale di settore.'; the verbale EVR of 9 February 2026 calls the contratto integrativo in force."
+      }
+    }
+  ]
+}

@@ -18,6 +18,7 @@ from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.cigs.models import with_cigs_indotto
 from ccnl_engine.contribution.fis.models import with_fis_reduction
 from ccnl_engine.contribution.zone.models import with_zone_reduction
+from ccnl_engine.employer.option.rules import check_options
 from ccnl_engine.employment.context.models import EffectiveDateContext, TemporalContext
 from ccnl_engine.errors import InvalidInputError, UnknownLevelError
 from ccnl_engine.fund.solidarity.coverage import fund_covers
@@ -115,7 +116,8 @@ def load_contract(
 
     Raises:
         UnknownLevelError: When the CCNL has no level ``request.level_code``.
-        InvalidInputError: When the requested level has expired at competence.
+        InvalidInputError: When the requested level has expired at competence,
+            or the employer states an option the CCNL does not offer.
     """
     period_id = request.period_id
     ccnl = with_rota(
@@ -129,6 +131,9 @@ def load_contract(
             request.full_time_week_days,
         ),
         request.rota,
+    )
+    check_options(
+        ccnl.meta.ccnl_id, ccnl.parameters.employer_options, request.employer.options
     )
     ccnl, sector_unknown = with_employer_sector(ccnl, request.employer.inps_sector)
     ccnl = with_window_counting(ccnl, request.employer.sickness_window_counting)

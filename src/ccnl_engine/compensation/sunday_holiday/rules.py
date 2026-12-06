@@ -27,6 +27,7 @@ from ccnl_engine.compensation.sunday_holiday.coincidence import (
     PATRON,
     extra_day,
     patron_day,
+    patron_holiday,
 )
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -124,8 +125,8 @@ def _patron(
         within the employment; else nothing.
     """
     year, month = ctx.request.period_id.year, ctx.request.period_id.month
-    employer = ctx.request.employer
-    stated = None if employer is None else employer.patron_saint_day
+    declared = ctx.contract.ccnl.parameters.employer_options
+    stated = patron_holiday(declared, ctx.request.employer)
     day = patron_day(clause, stated, year, dated, rest)
     if day is None or day.month != month or not employed(ctx, day):
         return []

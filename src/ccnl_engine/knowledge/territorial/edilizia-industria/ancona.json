@@ -1,0 +1,1155 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-AN"
+  ],
+  "description": "Assistedil Cassa Edile della Provincia di Ancona (CCNL edilizia industria); no Cassa Edile contribution: the documents state the rates on a 'massa salariale' they do not define",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "ancona-verbale-2026-01-26",
+      "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+      "kind": "associazione",
+      "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+      "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+    },
+    {
+      "document_id": "ccpl-ancona-2026-06-17",
+      "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+      "kind": "associazione",
+      "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+      "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+    },
+    {
+      "document_id": "ccpl-ancona-2021-06-17",
+      "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2021",
+      "kind": "associazione",
+      "url": "https://www.cassaedile.ancona.it/allegati/ccpl%20edilizia%2017%20giugno%202021%20firmato.pdf",
+      "sha256": "958d18a4239217f97474da1eee36c72373526d24e90d708ba082277294ef8cce"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore: amounts not found in the provincial documents of the Cassa. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "percentage_base": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amounts not found in the provincial documents of the Cassa. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai of the provincial agreements, 4% of the minimi: of 2018 from January to June 2026 (verbale 26 gennaio 2026), of 21 February 2025 from July to December 2026 (CCPL 17 giugno 2026), paid per ordinary hour actually worked, at most 173 a month; no amount found from 2027 (the parties set it each March); a company with one negative indicator pays 30% plus half the excess (art. 7). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "0.1988",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "Operaio comune 0,1988",
+                  "page": "1",
+                  "section": "Operai, minimi paga base orari/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "0.2468",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "Operaio comune 6,17 0,2468",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, operai, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "0.2328",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "Operaio qualificato 0,2328",
+                  "page": "1",
+                  "section": "Operai, minimi paga base orari/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "0.2888",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "Operaio qualificato 7,22 0,2888",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, operai, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "0.2588",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "Operaio specializzato 0,2588",
+                  "page": "1",
+                  "section": "Operai, minimi paga base orari/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "0.3208",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "Operaio specializzato 8,02 0,3208",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, operai, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "0.2784",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "Operaio di quarto livello 0,2784",
+                  "page": "1",
+                  "section": "Operai, minimi paga base orari/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "0.3456",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "Operaio di quarto livello 8,64 0,3456",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, operai, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ancona-verbale-2026-01-26",
+            "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+            "kind": "associazione",
+            "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+            "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+          },
+          "quote": "Operaio comune 0,1988",
+          "page": "1",
+          "section": "Operai, minimi paga base orari/EVR, decorrenza 01/01/2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Scanned document; the amount read on the page image."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri of the provincial agreements, 4% of the minimi: of 2018 from January to June 2026 (verbale 26 gennaio 2026), of 21 February 2025 from July to December 2026 (CCPL 17 giugno 2026), paid monthly for the months of ordinary work; no amount found from 2027 (the parties set it each March); a company with one negative indicator pays 30% plus half the excess (art. 7). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "34.41",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "1 34,41",
+                  "page": "2",
+                  "section": "Impiegati, stipendi minimi mensili/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "42.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "1 1.067,36 42,69",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, impiegati, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "40.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "2 40,26",
+                  "page": "2",
+                  "section": "Impiegati, stipendi minimi mensili/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "49.95",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "2 1.248,81 49,95",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, impiegati, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "44.74",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "3 44,74",
+                  "page": "2",
+                  "section": "Impiegati, stipendi minimi mensili/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "55.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "3 1.387,56 55,50",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, impiegati, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "48.18",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "4 48,18",
+                  "page": "2",
+                  "section": "Impiegati, stipendi minimi mensili/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "59.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "4 1.494,31 59,77",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, impiegati, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "51.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "5 51,62",
+                  "page": "2",
+                  "section": "Impiegati, stipendi minimi mensili/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "64.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "5 1.601,02 64,04",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, impiegati, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "61.94",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "6 61,94",
+                  "page": "2",
+                  "section": "Impiegati, stipendi minimi mensili/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "76.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "6 1.921,23 76,85",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, impiegati, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "value": "68.83",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ancona-verbale-2026-01-26",
+                    "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+                    "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+                  },
+                  "quote": "7 68,83",
+                  "page": "2",
+                  "section": "Impiegati, stipendi minimi mensili/EVR, decorrenza 01/01/2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-01-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-01-01",
+              "value": "85.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-ancona-2026-06-17",
+                    "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                    "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                  },
+                  "quote": "7 e Q 2.134,71 85,39",
+                  "page": "4",
+                  "section": "Disciplina dell'EVR per l'anno 2026, impiegati, column EVR"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-07-01"
+                },
+                "transformation": "Scanned document; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ancona-verbale-2026-01-26",
+            "title": "Ancona, verbale di accordo sindacale 26 gennaio 2026: proroga del CCPL 17 giugno 2021 fino al 30 giugno 2026, EVR da gennaio a giugno 2026",
+            "kind": "associazione",
+            "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+            "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+          },
+          "quote": "1 34,41",
+          "page": "2",
+          "section": "Impiegati, stipendi minimi mensili/EVR, decorrenza 01/01/2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Scanned document; the amount read on the page image."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai per day of actual work of at least 4 hours, when no hot meal is provided: 7.00 EUR (CCPL 17 giugno 2021, prorogued to 30 June 2026), 8.00 from 1 July 2026 and 9.00 from 1 January 2027 (CCPL 17 giugno 2026, to 31 December 2028); in the TFR base only. Indennità sostitutiva di mensa per day of presence, owed only when the employer runs no canteen or equivalent service; the exemption up to 5.29 EUR a day (TUIR art. 51 c. 2 lett. c) is not applied.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-07-01",
+            "value": "7.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-ancona-2021-06-17",
+                  "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2021",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedile.ancona.it/allegati/ccpl%20edilizia%2017%20giugno%202021%20firmato.pdf",
+                  "sha256": "958d18a4239217f97474da1eee36c72373526d24e90d708ba082277294ef8cce"
+                },
+                "quote": "Ove non si renda possibile l'attuazione di quanto sopra previsto, sarà corrisposta agli operai, a decorrere dal 1° giugno 2021, un'indennità sostitutiva lorda di euro 7,00 per ciascuna giornata di effettivo lavoro, con un minimo di 4 ore lavorate.",
+                "page": "4",
+                "section": "Mensa e indennità sostitutiva (art. 9)"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Il CCPL sottoscritto il 17/06/2021 si intende prorogato dal 01/01/2026 fino al 30/06/2026 in tutte le sue clausole (verbale 26 gennaio 2026, point 1, p. 1); scanned document, the amount read on the page image."
+            }
+          },
+          {
+            "valid_from": "2026-07-01",
+            "valid_until": "2027-01-01",
+            "value": "8.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-ancona-2026-06-17",
+                  "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                  "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                },
+                "quote": "Ove non si renda possibile l'attuazione di quanto sopra previsto, sarà corrisposta agli operai, a decorrere dal 1° luglio 2026, un'indennità sostitutiva lorda di euro 8,00 per ciascuna giornata di effettivo lavoro, con un minimo di 4 ore lavorate.",
+                "page": "4",
+                "section": "Mensa e indennità sostitutiva (art. 9)"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-07-01"
+              },
+              "transformation": "Scanned document; the amount read on the page image."
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2029-01-01",
+            "value": "9.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-ancona-2026-06-17",
+                  "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2026 (in force 1 July 2026 to 31 December 2028)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+                  "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+                },
+                "quote": "L'indennità sostitutiva di mensa si intende innalzata fino all'importo lordo giornaliero di euro 9,00, a decorrere dal 1° gennaio 2027.",
+                "page": "5",
+                "section": "Mensa e indennità sostitutiva (art. 9)"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2027-01-01"
+              },
+              "transformation": "Scanned document; the amount read on the page image."
+            }
+          },
+          {
+            "valid_from": "2029-01-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-ancona-2021-06-17",
+            "title": "Contratto collettivo provinciale di lavoro edilizia industria della provincia di Ancona, 17 giugno 2021",
+            "kind": "associazione",
+            "url": "https://www.cassaedile.ancona.it/allegati/ccpl%20edilizia%2017%20giugno%202021%20firmato.pdf",
+            "sha256": "958d18a4239217f97474da1eee36c72373526d24e90d708ba082277294ef8cce"
+          },
+          "quote": "Ove non si renda possibile l'attuazione di quanto sopra previsto, sarà corrisposta agli operai, a decorrere dal 1° giugno 2021, un'indennità sostitutiva lorda di euro 7,00 per ciascuna giornata di effettivo lavoro, con un minimo di 4 ore lavorate.",
+          "page": "4",
+          "section": "Mensa e indennità sostitutiva (art. 9)"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Il CCPL sottoscritto il 17/06/2021 si intende prorogato dal 01/01/2026 fino al 30/06/2026 in tutte le sue clausole (verbale 26 gennaio 2026, point 1, p. 1); scanned document, the amount read on the page image."
+      }
+    }
+  ]
+}

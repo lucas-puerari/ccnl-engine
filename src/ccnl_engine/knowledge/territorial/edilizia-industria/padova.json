@@ -3,7 +3,7 @@
   "provinces": [
     "IT-PD"
   ],
-  "description": "C.E.I.V. Cassa Edile di mutualità e assistenza Interprovinciale del Veneto, province of Padova (CCNL edilizia industria); the Cassa also covers Treviso and Rovigo, whose impiegati tables and Rovigo rates are not loaded",
+  "description": "C.E.I.V. Cassa Edile di mutualità e assistenza Interprovinciale del Veneto, province of Padova (CCNL edilizia industria); the Cassa also covers Treviso and Rovigo, which have their own tables (treviso.json, rovigo.json)",
   "checked_on": "2026-12-06",
   "sources": [
     {

@@ -124,6 +124,15 @@ class FrozenDict[K, V](dict[K, V]):  # noqa: FURB189
         msg = f"'{type(self).__name__}' object does not support |="
         raise TypeError(msg)
 
+    def __hash__(self) -> int:  # type: ignore[override]
+        """Return the hash of the items, so a frozen dataclass holding it hashes.
+
+        Returns:
+            The hash of the frozenset of the items; raises ``TypeError`` when
+            a value is not hashable.
+        """
+        return hash(frozenset(self.items()))
+
     def __deepcopy__(self, memo: dict[int, Any]) -> FrozenDict[K, V]:
         """Return a deepcopy by copying the underlying dict data.
 
