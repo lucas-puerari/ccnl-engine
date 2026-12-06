@@ -3,8 +3,9 @@
 At most 8 scatti (7 for the 3rd and 4th level of the quadri), but 12 (9)
 for the staff in service on 31 December 1997.  With 372 months of service
 on 1 January 2026, the 4-year first scatto and then one every 36 months
-give 10: 41.55 x 10 = 415.50 for the cohort, 41.55 x 8 = 332.40 after it;
-a QD4 of the cohort stops at 9: 95.31 x 9 = 857.79.
+give 10, each 41.55 plus the importo ex ristrutturazione of 7.99
+(artt. 100 and 112): 49.54 x 10 = 495.40 for the cohort, 49.54 x 8 = 396.32 after it;
+a QD4 of the cohort stops at 9: 109.61 x 9 = 986.49.
 """
 
 from __future__ import annotations
@@ -46,10 +47,10 @@ def _scatti(level: str, hired: date, ended: date | None = None) -> Decimal:
 @pytest.mark.parametrize(
     ("level", "hired", "amount"),
     [
-        ("3AP4", date(1995, 1, 1), "415.50"),
-        ("3AP4", date(1997, 12, 31), "415.50"),
-        ("3AP4", date(1998, 1, 1), "332.40"),
-        ("QD4", date(1995, 1, 1), "857.79"),
+        ("3AP4", date(1995, 1, 1), "495.40"),
+        ("3AP4", date(1997, 12, 31), "495.40"),
+        ("3AP4", date(1998, 1, 1), "396.32"),
+        ("QD4", date(1995, 1, 1), "986.49"),
     ],
     ids=["cohort", "hired-on-the-day", "after-the-day", "qd4-nine"],
 )

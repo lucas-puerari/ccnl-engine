@@ -142,6 +142,31 @@ class TestCareerMonths:
         """Without the career the gate falls back to the service months."""
         fact = SeniorityFact.since(date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS)
         assert fact.career_months_in_month(2026, 6) is None
+        assert fact.career_months_at(date(2026, 6, 30)) is None
+
+    def test_ages_the_career_to_a_day(self) -> None:
+        """100 career months on 15 March 2026: 102 on 15 May, 101 on 14 May.
+
+        Before the stated day the career shrinks the same way, never below
+        zero: 3 career months on 15 March count 0 on 14 December 2025.
+        """
+        fact = SeniorityFact(
+            months=40,
+            as_of=date(2026, 3, 15),
+            source=SenioritySource.EMPLOYER_RECORDS,
+            career_months=100,
+        )
+        assert fact.career_months_at(date(2026, 5, 15)) == 102
+        assert fact.career_months_at(date(2026, 5, 14)) == 101
+        short = SeniorityFact(
+            months=40,
+            as_of=date(2026, 3, 15),
+            source=SenioritySource.EMPLOYER_RECORDS,
+            career_months=3,
+        )
+        assert short.career_months_at(date(2025, 12, 14)) == 0
+        assert short.career_months_at(date(2025, 12, 15)) == 0
+        assert short.career_months_at(date(2026, 1, 15)) == 1
 
     def test_rejects_a_negative_career(self) -> None:
         """The career months are a non-negative count."""
