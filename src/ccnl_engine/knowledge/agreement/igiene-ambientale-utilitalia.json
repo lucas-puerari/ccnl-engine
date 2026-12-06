@@ -109,17 +109,9 @@
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 43 B cc. 1-2, testo consolidato 24.07.2025, PDF p. 118, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'il lavoratore non in prova ha diritto alla conservazione del posto per un periodo complessivo di 365 giorni di calendario. [...] si intende riferito al cumulo delle assenze verificatesi durante l'arco temporale di 1.095 giorni precedenti ogni nuovo ultimo episodio morboso.' Modelled as sickness_rules.comporto_windows (365 days within the 1,095 days before the day)."
       },
       {
-        "kind": "simplification",
-        "text": "COMPORTO EXCLUSIONS (art. 43 B cc. 3-4, art. 14.14): hospital stays are left out up to 120 days in the window (300 for serious illnesses), and apprentices have 240 days with 80/200-day exclusions; the window counts every sick day for every worker.",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "comporto_exclusion_caps",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Leave hospital stays out of the window up to 120 days (300 for serious illnesses) and give apprentices 240 days with 80/200-day exclusions."
-        }
+        "kind": "source",
+        "text": "COMPORTO EXCLUSIONS (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): art. 43 B c. 3 (PDF p. 118) leaves the hospital stays, day hospital and home hospitalisation included, out of the 365 days 'fino ad un massimo complessivo di 120 giorni di calendario nel medesimo arco temporale' of 1,095 days; c. 4 (pp. 118-119) leaves out, for the serious illnesses that need life-saving or invasive and prolonged therapies, the stays 'ed i giorni di assenza direttamente correlati alle citate terapie' up to 300; art. 14 c. 14 (p. 42) gives the apprentice 240 days with exclusions 'pari rispettivamente a 80 e 200 giorni nelle fattispecie di cui all'art. 43, lett B), commi 3 e 4'. Modelled as comporto_windows exclusions (the stays of SicknessEpisode.hospital_stays, the therapy days of excluded_comporto_days on a serious_illness episode) and the apprentice window (contract_type apprentice). The window stays of 1,095 calendar days: the days are left out of the count, not of the window. Each day counts once; the days of a serious illness count against the 300 only, so 120 and 300 are not summed for the same illness, while separate illnesses each use their own maximum, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The apprentice clause names 'ricovero ospedaliero e/o day hospital' but refers to the cases of cc. 3 and 4: home hospitalisation and therapy days count for the apprentice too, by the same decision. Not modelled: the short-sickness deductions of art. 43 G (35 and 45 EUR an event and double counting from the 12th event when the yearly absence rate of the company reaches 4.7%), facts of the company.",
+        "capability": "sickness"
       },
       {
         "kind": "source",
@@ -5774,7 +5766,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "bc7c2bb7dd3880602559caf94695675e2b50027e2650e268179d0da0517465df",
+    "source_hash": "10b378b7f5d90ad55ba64e16fbd1d2df4bead05ed9e5265b4780840a8143096e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6690,25 +6682,34 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0.6",
-      "full_pay_integration_rate": "0.7",
-      "max_duration_days": 180,
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "max_duration_days": 1095,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-igiene-ambientale-2023",
-            "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
           },
-          "section": "Art. malattia — 60% gg1-3, 65% gg4-20, 70% oltre"
+          "page": "119",
+          "section": "Art. 43 C c. 1 - Trattamento economico",
+          "quote": "1. Durante il periodo di comporto di cui alla lettera B e ricorrendo le condizioni previste dal presente articolo, l'azienda corrisponde al lavoratore assente per infermità dovuta a malattia o infortunio non sul lavoro, debitamente certificata l'intera retribuzione globale mensile netta mediante integrazione delle indennità a carico degli istituti assicuratori"
         },
+        "transformation": "The whole net monthly pay for every sick day within the comporto, the waiting days included: 100% of the net pay (net_basis). The comporto is the cumulated one of art. 43 B (comporto_windows); one illness has no limit of its own, so the per-episode limit is the window of 1,095 days, which no illness reaches before the cumulated count. A worker in probation is paid the same: the treatment runs 'durante il periodo di comporto' and B c. 7 only suspends the probation, read by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) as paying the probation days too. The hospital days of C c. 2 (120 and 300) are paid in full within the comporto already.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-03-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-sickness"
         }
       },
       "comporto_windows": [
@@ -6716,7 +6717,18 @@
           "seniority_months_from": 0,
           "window_months": 36,
           "window_days": 1095,
-          "comporto_days": 365
+          "comporto_days": 365,
+          "exclusions": {
+            "hospital_max_days": 120,
+            "serious_max_days": 300
+          },
+          "apprentice": {
+            "comporto_days": 240,
+            "exclusions": {
+              "hospital_max_days": 80,
+              "serious_max_days": 200
+            }
+          }
         }
       ]
     },
@@ -7312,6 +7324,29 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-sickness",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness treatment and comporto of art. 43 and art. 14 c. 14; closes comporto_exclusion_caps.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The file paid 60% of the gross on the waiting days and 70% after, up to 180 days, from a secondary source; art. 43 C c. 1 pays the whole net monthly pay for the whole comporto of 365 days.",
+          "The window counted every sick day: the hospital stays (120), the stays and therapies of a serious illness (300) and the apprentice comporto (240, 80 and 200) are now left out or applied."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "coverage.notes.comporto_exclusion_caps"
         ]
       }
     ]

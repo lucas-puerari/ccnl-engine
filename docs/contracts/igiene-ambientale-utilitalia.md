@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | sickness |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 101 verified / 77 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 102 verified / 76 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -81,6 +81,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | The INPS sector of the employers and the Fondo di solidarietà dei servizi ambientali; closes industria_rates_proxy. | corrected | The file read the industria rates with CIGO and CIGS for every employer. The collection is industria (c.s.c. 1.16.01), the treatment and disposal terziario (c.s.c. 7.07.08): both sectors are listed and the employer states its own.<br>The employers are in the Fondo dei servizi ambientali, outside CIGO, CIGS and FIS: 0.45% up to 15 employees, 0.65% above, two thirds employer, plus 10 EUR a month for each permanent worker out of the probation. |
 | 2026-12-06 | claude-opus-5-5 (ai) | January 2026, before the new classification: the 01-07-2025 base parametrale of the old levels under the new codes. | corrected | The tables started on 1 February 2026, leaving January 2026 without pay; the signed 01-07-2025 column of p. 96 and the confluence table cover it. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The shift allowance of art. 32 lett. g and of Appendix B. | corrected | The file had no shift band: the caller stated every amount. The four regimes of art. 32 lett. g and the Assoambiente one of Appendix B are now bands paid per turn on the monthly base salary. |
+| 2026-12-06 | claude-opus-5-5 (ai) | The sickness treatment and comporto of art. 43 and art. 14 c. 14; closes comporto_exclusion_caps. | corrected | The file paid 60% of the gross on the waiting days and 70% after, up to 180 days, from a secondary source; art. 43 C c. 1 pays the whole net monthly pay for the whole comporto of 365 days.<br>The window counted every sick day: the hospital stays (120), the stays and therapies of a serious illness (300) and the apprentice comporto (240, 80 and 200) are now left out or applied. |
 
 ## Salary table
 
@@ -146,13 +147,6 @@ percentage: 0.95
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "igiene-ambientale-utilitalia/comporto_exclusion_caps · sickness · impact yes · open"
-    COMPORTO EXCLUSIONS (art. 43 B cc. 3-4, art. 14.14): hospital stays are left out up to 120 days in the window (300 for serious illnesses), and apprentices have 240 days with 80/200-day exclusions; the window counts every sick day for every worker.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Leave hospital stays out of the window up to 120 days (300 for serious illnesses) and give apprentices 240 days with 80/200-day exclusions.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -334,6 +328,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Previambiente is due on the pay of the month (art. 65 c. 8, testo consolidato, PDF p. 160, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'In caso di assenza non retribuita per il mese, non sussiste l'obbligo del versamento dei contributi di cui al comma 5; mentre, in caso di assenza retribuita, il contributo di cui al comma 5 è commisurato alla retribuzione corrisposta'. The text is explicit (maintainer decision of 2026-12-06): a month without pay owes none of the contributions of c. 5, and a month paid in part (an unpaid absence, sickness, a partial month) owes them in the share of the pay the month pays, the INPS base of the run over the gross of a fully employed regular month (paid_month_only): the 2.033% and the 1.30% on the conventional base of c. 6 and the 22 EUR (30.50 from 2027) of c. 5 lett. e. An INPS indemnity is not retribuzione, so the sick days it pays lower the share. The converted seniority of lett. A bis, the 10 EUR of c. 11 and the 5 EUR of c. 13 are not contributions of c. 5 and stay whole; a higher voluntary employee rate (c. 9) is on the TFR base of the month.
     
     The Previambiente contractual amounts of art. 65 (testo consolidato, PDF pp. 160-161, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 10 EUR of c. 11 for a worker on a permanent contract or an apprenticeship not enrolled voluntarily and the 5 EUR of c. 13 for every member ('per 12 mensilità'), not reproportioned to part time (Dichiarazione a verbale). C. 8 ('In caso di assenza non retribuita per il mese, non sussiste l'obbligo del versamento dei contributi di cui al comma 5') reaches the contributions of c. 5 only, not these amounts, and no clause states a rule for a partly employed month. By maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): a partly employed month owes the full monthly amount (whole_in_partial_month), the reading that does not cut the contractual adhesion of the worker.
+    
+    COMPORTO EXCLUSIONS (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): art. 43 B c. 3 (PDF p. 118) leaves the hospital stays, day hospital and home hospitalisation included, out of the 365 days 'fino ad un massimo complessivo di 120 giorni di calendario nel medesimo arco temporale' of 1,095 days; c. 4 (pp. 118-119) leaves out, for the serious illnesses that need life-saving or invasive and prolonged therapies, the stays 'ed i giorni di assenza direttamente correlati alle citate terapie' up to 300; art. 14 c. 14 (p. 42) gives the apprentice 240 days with exclusions 'pari rispettivamente a 80 e 200 giorni nelle fattispecie di cui all'art. 43, lett B), commi 3 e 4'. Modelled as comporto_windows exclusions (the stays of SicknessEpisode.hospital_stays, the therapy days of excluded_comporto_days on a serious_illness episode) and the apprentice window (contract_type apprentice). The window stays of 1,095 calendar days: the days are left out of the count, not of the window. Each day counts once; the days of a serious illness count against the 300 only, so 120 and 300 are not summed for the same illness, while separate illnesses each use their own maximum, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The apprentice clause names 'ricovero ospedaliero e/o day hospital' but refers to the cases of cc. 3 and 4: home hospitalisation and therapy days count for the apprentice too, by the same decision. Not modelled: the short-sickness deductions of art. 43 G (35 and 45 EUR an event and double counting from the 12th event when the yearly absence rate of the company reaches 4.7%), facts of the company.
     
     SHIFT ALLOWANCE (art. 32 lett. g, testo consolidato, PDF pp. 103-104, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): rotating continuous shifts on 24 hours, 3.65% of the monthly base parametrale with the Sunday rest moved, 2.45% with the Sunday rest, paid 1/22 a day on three shifts and 1/26 on four; the companies that apply the CCNL as the renewal of the Assoambiente CCNL of 6 December 2016 keep art. 33 lett. a of that CCNL (Appendix B, p. 195): 3.65% of the daily base parametrale, the monthly over 26 (art. 28 c. 2), for each day of a continuous cycle on three shifts over seven days. Modelled as supplement_bands of day_shift and night_shift paid per turn, each regime a service (ShiftWorkEvent.service) the employer states. Onnicomprensive: no hours paid apart; the Sundays worked take the 7 EUR of lett. c instead.
     
