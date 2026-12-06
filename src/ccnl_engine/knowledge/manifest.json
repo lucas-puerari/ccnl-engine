@@ -592,7 +592,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-consorzi-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "9d305ab5eefc13f29a1b3110fa1a984c242bcff0c74fd1f932bcd1cdae9acd8d",
+      "source_hash": "d73c2144eb2aa9c61ee886d373f1e038e62b25ae4424bbeff1a7b020129265bd",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-consorzi-agricoli.json.gz"
@@ -3101,7 +3101,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f4fdbf9ba03874cc690914dd4eeddec7d5902fd51e12872704f17edc583ba82e",
+      "source_hash": "471e9cba2a895eb5f2802c108d2d5877c925853ba3357bc1c6921b86d1f62043",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/cooperative-consorzi-agricoli.json.gz",

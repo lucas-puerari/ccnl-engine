@@ -99,7 +99,7 @@ def _underclass_track_chain(
     """Build the pay chain for an under-classification apprenticeship track.
 
     The level is counted on the ladder of the worker's category
-    (:func:`pay_level`); a track that names a limitation records its path.
+    (:func:`pay_level`).
 
     Returns:
         A tuple of (chain, None, pay_level_code).
@@ -118,9 +118,6 @@ def _underclass_track_chain(
     )
     if period.midpoint_to_destination:
         chain = _midpoint_chain(chain, ccnl, level, roles, as_of, seniority_months)
-    if track.limitation is not None:
-        path = f"{ccnl.meta.ccnl_id}/{track.limitation}"
-        chain = replace(chain, limitations=(*chain.limitations, path))
     return chain, None, paid.code
 
 

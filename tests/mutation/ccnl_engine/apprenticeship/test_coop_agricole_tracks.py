@@ -11,13 +11,11 @@ arrivo".  Ladder np-7-6-5-4-3-2-1.
 
 from __future__ import annotations
 
-from datetime import date
-
 import pytest
 
 from ccnl_engine.apprenticeship.ladder import category_ladders, pay_level
 from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
-from ccnl_engine.apprenticeship.rules import _apprentice_chain, apprentice_pay_level
+from ccnl_engine.apprenticeship.rules import apprentice_pay_level
 from ccnl_engine.apprenticeship.selection import of_contract
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -36,7 +34,6 @@ def _track(name: str) -> ApprenticeshipUnderClassification:
 
 
 _PROFESSIONAL = _track("professionalizzante (livelli 1-5)")
-_SEASONAL_OPERAI = _track("cicli stagionali operai (livelli 3-5)")
 
 
 def _permanent(months: int) -> Apprentice:
@@ -55,7 +52,8 @@ def _seasonal(months: int) -> Apprentice:
         ("2", _IMPIEGATO, ("4", "3", "2")),
         ("4", _OPERAIO, ("6", "5", "4")),
         ("3", _OPERAIO, ("5", "4", "3")),
-        ("6", _IMPIEGATO, ("np", "6", "6")),
+        ("6", _OPERAIO, ("np", "6", "6")),
+        ("6", _IMPIEGATO, ("7", "6", "6")),
     ],
 )
 def test_the_professional_progression_by_category(
@@ -108,12 +106,14 @@ def test_an_impiegato_has_no_fifth_level_destination() -> None:
         apprentice_pay_level(_CCNL, "5", _permanent(0), _IMPIEGATO)
 
 
-@pytest.mark.parametrize(("destination", "months"), [("4", 0), ("4", 12), ("3", 0)])
+@pytest.mark.parametrize(
+    ("destination", "months"), [("4", 0), ("4", 12), ("3", 0), ("6", 0)]
+)
 def test_the_category_is_needed_where_it_changes_the_level(
     destination: str, months: int
 ) -> None:
     """Without the category the skip of the 5th is unknown."""
-    with pytest.raises(MissingRequiredFactError, match="depends on the worker"):
+    with pytest.raises(MissingRequiredFactError, match="worker category"):
         apprentice_pay_level(_CCNL, destination, _permanent(months), None)
 
 
@@ -177,32 +177,3 @@ def test_the_ladders_of_each_category() -> None:
     ]
     five = _CCNL.level_by_code("5")
     assert len(list(category_ladders(_PROFESSIONAL, _CCNL.levels, five))) == 1
-
-
-def test_the_seasonal_operai_track_records_its_limitation() -> None:
-    """The pay mode of the seasonal operai is open: the run carries it."""
-    level = _CCNL.level_by_code("4")
-    chain, pct, code = _apprentice_chain(
-        _CCNL,
-        level,
-        _seasonal(0),
-        0,
-        frozenset(),
-        date(2026, 1, 1),
-        worker_category=_OPERAIO,
-    )
-    assert (pct, code) == (None, "5")
-    assert chain.limitations == (
-        "cooperative-consorzi-agricoli/seasonal_apprentice_pay_mode",
-    )
-    permanent, _, _ = _apprentice_chain(
-        _CCNL,
-        level,
-        _permanent(0),
-        0,
-        frozenset(),
-        date(2026, 1, 1),
-        worker_category=_OPERAIO,
-    )
-    assert permanent.limitations == ()
-    assert _SEASONAL_OPERAI.limitation == "seasonal_apprentice_pay_mode"

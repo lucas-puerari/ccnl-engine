@@ -31,6 +31,7 @@ from ccnl_engine.inputs import (
     ContributableHours,
     FixedTerm,
     NoPensionFund,
+    Permanent,
     SecondLevelAgreement,
     SecondLevelElement,
     WorkerCategory,
@@ -123,3 +124,54 @@ def test_the_operai_agricoli_overtime_tfr_keeps_the_minimo() -> None:
     with_element = with_second_level_elements(ccnl, "Area2", (element,), _DAY)
     level = with_element.level_by_code("Area2")
     assert overtime_tfr(with_element, level, events, _DAY) == bare
+
+
+@pytest.mark.parametrize(
+    ("agreement", "territorial", "company"),
+    [
+        (SecondLevelAgreement.TERRITORIAL, True, False),
+        (SecondLevelAgreement.COMPANY, False, True),
+    ],
+)
+def test_the_element_is_marked_by_its_agreement(
+    agreement: SecondLevelAgreement, territorial: bool, company: bool
+) -> None:
+    """Territorial and company elements carry the flag of their kind."""
+    ccnl = with_second_level_elements(
+        load_ccnl(_CCNL_ID), "5", (_element(agreement),), _DAY
+    )
+    (allowance,) = [
+        a
+        for a in ccnl.level_by_code("5").fixed_allowances
+        if a.code == "salario_integrativo"
+    ]
+    assert (allowance.territorial, allowance.company) == (territorial, company)
+
+
+def _overtime(elements: tuple[SecondLevelElement, ...]) -> Decimal:
+    result = regular_period(
+        employment=Employment(
+            ccnl_id=_CCNL_ID,
+            level_code="5",
+            category=WorkerCategory.OPERAIO,
+            seniority=new_hire(),
+            pension_fund=NoPensionFund(),
+            contract_type=Permanent(),
+        ),
+        employer=EmployerProfile(
+            headcount=Headcount(10), second_level_elements=elements
+        ),
+        current_year=employment_only(),
+        events=(OvertimeEvent(_DAY, Decimal(10)),),
+    )
+    return next(i.amount for i in result.pay_items if i.item_id.endswith("_evt0"))
+
+
+def test_the_overtime_hour_takes_the_integrativo_not_its_maggiorazione() -> None:
+    """Art. 60 for the hour, art. 58 for the 20% (worker-favourable reading).
+
+    10 hours of 1,635.38 / 169 x 1.20 = 116.12; the integrativo adds 1.00 an
+    hour on the hour alone: 126.12.
+    """
+    assert _overtime(()) == Decimal("116.12")
+    assert _overtime((_element(SecondLevelAgreement.COMPANY),)) == Decimal("126.12")

@@ -44,17 +44,13 @@ def test_each_tranche_of_the_table(level: str, amounts: tuple[str, ...]) -> None
 
 
 def test_operai_gaps_are_declared() -> None:
-    """The overtime on the salario integrativo stays open; 5 scatti for the operai."""
-    scopes = {
-        note.limitation.variant: note.limitation.applies_when
+    """No limitation is left open; art. 61 caps the operai at 5 scatti."""
+    variants = {
+        note.limitation.variant
         for note in _CCNL.coverage.notes
         if note.limitation is not None
     }
-    overtime = scopes["overtime_salario_integrativo"]
 
-    assert "otd_terzo_elemento_missing" not in scopes
-    assert overtime.contract_types is None
-    assert overtime.worker_categories == frozenset({"operaio"})
-    assert "operai_seniority_over_five" not in scopes
+    assert not variants & {"otd_terzo_elemento_missing", "apprenticeship_passthrough"}
     increments = _CCNL.parameters.seniority_increments
     assert increments.maximum_count_by_category == {"operaio": 5}

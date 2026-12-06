@@ -147,8 +147,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     apprentices hired for seasonal cycles through fixed-term contracts
     (D.Lgs. 81/2015 art. 44 c. 5): a CCNL with such a track pays it to a
     fixed-term apprentice (``Apprentice.fixed_term``) and its other tracks
-    to the permanent ones.  ``limitation`` names the variant of a CCNL
-    limitation of ``path`` trigger every run the track pays concerns.
+    to the permanent ones.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -162,7 +161,6 @@ class ApprenticeshipUnderClassification(BaseModel):
     skipped_levels: dict[WorkerCategory, tuple[str, ...]] = Field(default_factory=dict)
     categories: tuple[WorkerCategory, ...] = ()
     seasonal: bool = False
-    limitation: str | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
