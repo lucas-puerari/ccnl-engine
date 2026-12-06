@@ -36,7 +36,7 @@ architecture:
 	uv run python scripts/quality/test_tree/check.py
 
 test:
-	uv run pytest -n $(PYTEST_WORKERS)
+	COVERAGE_CORE=sysmon uv run pytest -n $(PYTEST_WORKERS) --dist worksteal
 
 # Mutation testing: mutmut runs tests/mutation against [tool.mutmut]
 # source_paths. MODULE narrows the run to a mutant name glob

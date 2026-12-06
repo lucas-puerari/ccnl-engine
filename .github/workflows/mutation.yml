@@ -46,7 +46,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
-          python-version-file: .python-version
+          python-version: "3.12"  # the recorded mutation scores were measured on 3.12
 
       - name: Install dependencies
         run: uv sync --locked --group dev
@@ -91,7 +91,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
-          python-version-file: .python-version
+          python-version: "3.12"  # the recorded mutation scores were measured on 3.12
 
       - name: Install dependencies
         run: uv sync --locked --group dev
