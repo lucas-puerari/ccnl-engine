@@ -7,8 +7,12 @@ contributi dal 1 gennaio 2026; Alessandria: tabelle operai and contributi
 dal 1 marzo 2026; Bari: paghe orarie industria dal 1 marzo 2026, verbale
 EVR 12 febbraio 2026 p. 2 and contribuzione dalla denuncia di febbraio
 2026; Vicenza: retribuzioni orarie operai dal 1 marzo 2026 and circolare
-01/2026; Verona: tabelle dal 1 marzo 2026 pp. 4-5), the national minimo
-and contingenza read from the run.
+01/2026; Verona: tabelle dal 1 marzo 2026 pp. 4-5; Treviso: C.E.I.V.
+stipendi impiegati Treviso dal 1 marzo 2026 and circolare ANCE Rovigo
+Treviso 47/2026 p. 2; Salerno: tabella industria dal 01.03.2026 p. 1,
+verbale EVR 9 febbraio 2026 p. 3 and contributi da gennaio 2026; Perugia:
+tabella oraria industria dal 1 marzo 2026 pp. 1 and 3 and calcolo EVR
+2026), the national minimo and contingenza read from the run.
 """
 
 from __future__ import annotations
@@ -225,5 +229,52 @@ def test_verona_impiegato_is_paid_premio_and_mensa_and_no_cassa_fund() -> None:
     assert amounts["allowance_premio_produzione"] == Decimal("247.60")
     assert amounts["allowance_mensa"] == Decimal("111.09")
     assert "allowance_evr" not in amounts
+    assert "cassa_edile_contributi_er" not in _amounts_of_funds(result)
+    assert _territorial_codes(result) == []
+
+
+def test_treviso_impiegato_is_paid_the_treviso_premio_not_the_padova_one() -> None:
+    """Level 2: premio 209.80 (Padova 217.92) and mensa 5.29 a day; no EVR in March."""
+    result = _run("IT-TV", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+    amounts = _amounts(result)
+    assert amounts["allowance_premio_produzione"] == Decimal("209.80")
+    assert amounts["allowance_mensa"] == Decimal("5.29") * _DAYS == Decimal("111.09")
+    assert "allowance_evr" not in amounts
+    assert _territorial_codes(result) == []
+
+
+def test_salerno_pays_hourly_allowances_and_a_gestione_without_edr() -> None:
+    """ITS 1.290, EVR 0.28 (verbale 2026), mensa 0.75 and trasporto 0.50 an hour.
+
+    Gestione on minimo 1269.53, contingenza 501.50 and ITS 216.72 (art. 16 of
+    the contratto integrativo: no EDR), 1987.75: 1.875% = 37.27 and
+    0.375% = 7.45; the other funds state no base.
+    """
+    result = _run("IT-SA")
+    amounts = _amounts(result)
+    assert (
+        amounts["allowance_its"]
+        == _cent(Decimal("1.290") * _HOURS)
+        == Decimal("216.72")
+    )
+    assert amounts["allowance_evr"] == Decimal("0.28") * _HOURS == Decimal("47.04")
+    assert amounts["allowance_mensa"] == Decimal("0.75") * _HOURS == Decimal("126.00")
+    assert (
+        amounts["allowance_trasporto"] == Decimal("0.50") * _HOURS == Decimal("84.00")
+    )
+    funds = _amounts_of_funds(result)
+    assert funds["cassa_edile_contributi_er"] == Decimal("37.27")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.45")
+    assert "ape_er" not in funds
+    assert _territorial_codes(result) == []
+
+
+def test_perugia_pays_its_evr_and_hourly_mensa_and_no_cassa_fund() -> None:
+    """ITS 1.22, EVR 0.26 and mensa 0.70 an hour; the Cassa states no base."""
+    result = _run("IT-PG")
+    amounts = _amounts(result)
+    assert amounts["allowance_its"] == Decimal("1.22") * _HOURS == Decimal("204.96")
+    assert amounts["allowance_evr"] == Decimal("0.26") * _HOURS == Decimal("43.68")
+    assert amounts["allowance_mensa"] == Decimal("0.70") * _HOURS == Decimal("117.60")
     assert "cassa_edile_contributi_er" not in _amounts_of_funds(result)
     assert _territorial_codes(result) == []

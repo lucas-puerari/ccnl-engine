@@ -13,16 +13,21 @@ from ccnl_engine.territorial.loaders import load_territorial_tables, parse_table
 from tests.mutation.ccnl_engine.territorial.builders import FAMILY, document
 
 
-def test_the_bundle_holds_the_tables_of_seventeen_casse_edili() -> None:
-    """Edilizia industria: one table a Cassa; Milano and Bari cover more provinces."""
+def test_the_bundle_holds_the_tables_of_twenty_three_provincial_groups() -> None:
+    """Edilizia industria: one table a Cassa (C.E.I.V. one a province).
+
+    Milano, Bari and Cagliari cover more provinces.
+    """
     load_territorial_tables.cache_clear()
     provinces = [sorted(t.provinces) for t in load_territorial_tables(FAMILY)]
     assert provinces == [
         ["IT-AL"],
+        ["IT-AN"],
         ["IT-BA", "IT-BT"],
         ["IT-BG"],
         ["IT-BO"],
         ["IT-BS"],
+        ["IT-CA", "IT-SU"],
         ["IT-CT"],
         ["IT-GE"],
         ["IT-LO", "IT-MB", "IT-MI"],
@@ -30,8 +35,12 @@ def test_the_bundle_holds_the_tables_of_seventeen_casse_edili() -> None:
         ["IT-NA"],
         ["IT-PD"],
         ["IT-PA"],
+        ["IT-PG"],
         ["IT-RM"],
+        ["IT-RO"],
+        ["IT-SA"],
         ["IT-TO"],
+        ["IT-TV"],
         ["IT-VE"],
         ["IT-VR"],
         ["IT-VI"],

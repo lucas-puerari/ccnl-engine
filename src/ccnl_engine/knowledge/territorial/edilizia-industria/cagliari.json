@@ -1,0 +1,892 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-CA",
+    "IT-SU"
+  ],
+  "description": "Cassa Edile di Cagliari, tables of Confindustria Sardegna Meridionale ANCE for Cagliari, Carbonia-Iglesias and Medio Campidano (CCNL edilizia industria); no Cassa Edile contribution: the Cassa states no base",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "sbc-cagliari-operai-2026-03",
+      "title": "Confindustria Sardegna Meridionale, ANCE: tabella retribuzioni operai edili 1 marzo 2026, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.sbccagliari.it/wp-content/uploads/2026/04/Retribuzion-Edili-Impiegati-Operai-01-03-2026.pdf",
+      "sha256": "43645051691dc7379f20d87460b827e008c30c57f124b37f97cfc6b8277c0306"
+    },
+    {
+      "document_id": "sbc-cagliari-retribuzioni-2025-02",
+      "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+      "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore of the accordo provinciale 29 luglio 2019, inclusive of the elemento economico territoriale since 1 June 2007. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+                  "page": "1",
+                  "section": "Tabella retribuzioni operai edili 1° febbraio 2025, row 4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-operai-2026-03",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabella retribuzioni operai edili 1 marzo 2026, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2026/04/Retribuzion-Edili-Impiegati-Operai-01-03-2026.pdf",
+                    "sha256": "43645051691dc7379f20d87460b827e008c30c57f124b37f97cfc6b8277c0306"
+                  },
+                  "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+                  "page": "1",
+                  "section": "Tabella retribuzioni operai edili 1º marzo 2026, row 4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+                  "page": "1",
+                  "section": "Tabella retribuzioni operai edili 1° febbraio 2025, row 4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-operai-2026-03",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabella retribuzioni operai edili 1 marzo 2026, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2026/04/Retribuzion-Edili-Impiegati-Operai-01-03-2026.pdf",
+                    "sha256": "43645051691dc7379f20d87460b827e008c30c57f124b37f97cfc6b8277c0306"
+                  },
+                  "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+                  "page": "1",
+                  "section": "Tabella retribuzioni operai edili 1º marzo 2026, row 4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.37",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+                  "page": "1",
+                  "section": "Tabella retribuzioni operai edili 1° febbraio 2025, row 4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.37",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-operai-2026-03",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabella retribuzioni operai edili 1 marzo 2026, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2026/04/Retribuzion-Edili-Impiegati-Operai-01-03-2026.pdf",
+                    "sha256": "43645051691dc7379f20d87460b827e008c30c57f124b37f97cfc6b8277c0306"
+                  },
+                  "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+                  "page": "1",
+                  "section": "Tabella retribuzioni operai edili 1º marzo 2026, row 4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+                  "page": "1",
+                  "section": "Tabella retribuzioni operai edili 1° febbraio 2025, row 4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-operai-2026-03",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabella retribuzioni operai edili 1 marzo 2026, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2026/04/Retribuzion-Edili-Impiegati-Operai-01-03-2026.pdf",
+                    "sha256": "43645051691dc7379f20d87460b827e008c30c57f124b37f97cfc6b8277c0306"
+                  },
+                  "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+                  "page": "1",
+                  "section": "Tabella retribuzioni operai edili 1º marzo 2026, row 4"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "sbc-cagliari-retribuzioni-2025-02",
+            "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+            "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+          },
+          "quote": "4) ITS ACCORDO PROVINCIALE 29-07-2019 € 1,46 € 1,37 € 1,22 € 1,05 € 0,94 € 0,83",
+          "page": "1",
+          "section": "Tabella retribuzioni operai edili 1° febbraio 2025, row 4"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        },
+        "transformation": "Scanned table; the amount read on the page image."
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri, inclusive of the ex EET (accordo provinciale 29 luglio 2019); the table of 1 March 2026 prints only the operai, so no amount from March 2026. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "180.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "4^ categ. 1° impiegato (1^ livello) € 1.067,36 € 512,87 € 180,09 € 10,33 € 1.770,65",
+                  "page": "1",
+                  "section": "Tabella retribuzioni impiegati edili 1° febbraio 2025, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "209.72",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "4^ categ. (2^ livello) € 1.248,81 € 516,43 € 209,72 € 10,33 € 1.985,29",
+                  "page": "1",
+                  "section": "Tabella retribuzioni impiegati edili 1° febbraio 2025, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "232.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "3^ categ. (3^ livello) € 1.387,56 € 519,16 € 232,17 € 10,33 € 2.149,22",
+                  "page": "1",
+                  "section": "Tabella retribuzioni impiegati edili 1° febbraio 2025, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "252.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "2^ B categ. (4^ livello) € 1.494,31 € 521,25 € 252,03 € 10,33 € 2.277,92",
+                  "page": "1",
+                  "section": "Tabella retribuzioni impiegati edili 1° febbraio 2025, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "275.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "2^A Categ. (5 livello) € 1.601,02 € 523,35 € 275,60 € 10,33 € 2.410,30",
+                  "page": "1",
+                  "section": "Tabella retribuzioni impiegati edili 1° febbraio 2025, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "329.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "1^ Categ. (6 livello) € 1.921,23 € 529,63 € 329,23 € 10,33 € 2.790,42",
+                  "page": "1",
+                  "section": "Tabella retribuzioni impiegati edili 1° febbraio 2025, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "361.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                    "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                    "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                  },
+                  "quote": "1^ S Categ. (7 livello) € 2.134,71 € 533,82 € 361,29 € 10,33 € 3.040,15",
+                  "page": "1",
+                  "section": "Tabella retribuzioni impiegati edili 1° febbraio 2025, column Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                },
+                "transformation": "Scanned table; the amount read on the page image."
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "sbc-cagliari-retribuzioni-2025-02",
+            "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+            "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+          },
+          "quote": "4^ categ. 1° impiegato (1^ livello) € 1.067,36 € 512,87 € 180,09 € 10,33 € 1.770,65",
+          "page": "1",
+          "section": "Tabella retribuzioni impiegati edili 1° febbraio 2025, column Premio di Produzione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        },
+        "transformation": "Scanned table; the amount read on the page image."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai: no territorial amount found in the documents of the Cassa. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri: no territorial amount found in the documents of the Cassa. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai, 3.03 EUR a day (note of the operai tables). Indennità sostitutiva di mensa per day of presence, owed only when the employer runs no canteen or equivalent service; the exemption up to 5.29 EUR a day (TUIR art. 51 c. 2 lett. c) is not applied.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "3.03",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "sbc-cagliari-retribuzioni-2025-02",
+                  "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+                  "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+                },
+                "quote": "€ 3,03 giornaliere per indennità sostitutiva mensa;",
+                "page": "1",
+                "section": "Operai, Oltre"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-02-01"
+              },
+              "transformation": "Scanned table; the amount read on the page image."
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "3.03",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "sbc-cagliari-operai-2026-03",
+                  "title": "Confindustria Sardegna Meridionale, ANCE: tabella retribuzioni operai edili 1 marzo 2026, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.sbccagliari.it/wp-content/uploads/2026/04/Retribuzion-Edili-Impiegati-Operai-01-03-2026.pdf",
+                  "sha256": "43645051691dc7379f20d87460b827e008c30c57f124b37f97cfc6b8277c0306"
+                },
+                "quote": "€ 3,03 giornaliere per indennità sostitutiva mensa;",
+                "page": "1",
+                "section": "Operai, Oltre"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "sbc-cagliari-retribuzioni-2025-02",
+            "title": "Confindustria Sardegna Meridionale, ANCE: tabelle retribuzioni impiegati e operai edili 1 febbraio 2025, Cagliari - Carbonia Iglesias - Medio Campidano (Cassa Edile di Cagliari)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+            "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+          },
+          "quote": "€ 3,03 giornaliere per indennità sostitutiva mensa;",
+          "page": "1",
+          "section": "Operai, Oltre"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        },
+        "transformation": "Scanned table; the amount read on the page image."
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità trasporto operai, 0.70 EUR a day up to 20 km plus 0.04 EUR a km beyond ('€ 0,70 giornaliere per indennità trasporto per distanze fino a 20 Km - per distanze oltre 20 Km: aumento di € 0,04 a Km'): by distance, a fact the engine does not read.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    }
+  ]
+}
