@@ -368,7 +368,8 @@
     ],
     "agreement/cooperative-consorzi-agricoli.json": [
       "cooperative-consorzi-agricoli/apprenticeship_passthrough",
-      "cooperative-consorzi-agricoli/otd_terzo_elemento_missing"
+      "cooperative-consorzi-agricoli/overtime_salario_integrativo",
+      "cooperative-consorzi-agricoli/seasonal_apprentice_pay_mode"
     ],
     "agreement/cooperative-sociali.json": [
       "cooperative-sociali/coop_sociali_unmodelled_elements",

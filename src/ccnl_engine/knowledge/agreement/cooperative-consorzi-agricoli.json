@@ -50,19 +50,44 @@
         "text": "Quadri: i livelli 1Q e 2Q del precedente impianto corrispondono a livello 1° e 2° con aggiunta dell'indennità di funzione quadri (Art. 45): 1Q +EUR 180→230/mese, 2Q +EUR 125→160/mese dal 01/08/2024. Modellata come fixed_allowance a 14 mensilità su ciascun livello."
       },
       {
+        "kind": "source",
+        "text": "APPRENTICESHIP (art. 24, CCNL of 19 July 2024, PDF pp. 61-62 and 64-65, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e; the same text in the stesura of 3 August 2022, pp. 40 and 42): professionalising destinations 1st-6th by under-classification (two levels below for 12 months, one below for 12, then the destination; the 6th after the first 12 months). The impiegati do not count the 5th level, 'riferito soltanto a qualifiche operaie' ('7°-6°-4°, 6°-4°-3°'; skipped_levels): the category is the stated worker category, a missing fact only for the destinations where it changes the level. Seasonal cycles ('più rapporti a tempo determinato', the fixed-term apprenticeship of D.Lgs. 81/2015 art. 44 c. 5): a fixed-term apprentice (Apprentice.fixed_term) is paid by the seasonal tracks, operai to the 3rd-5th and impiegati to the 1st-4th, 'a un livello inferiore a quello di arrivo per metà del periodo di apprendistato, successivamente [...] al livello di arrivo'. The half is read on Apprentice.programme_months and the months of apprenticeship service: the 'limite massimo di durata' of the apprenticeship runs on the service, the 48 months on the calendar 'dalla data di prima assunzione'. An impiegato to the 4th starts at the 6th, the 5th having only operai profiles (art. 19, PDF p. 54)."
+      },
+      {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (art. 24, text signed 3 August 2022 p. 40, unchanged by the renewal of 19 July 2024): destinations 1st-6th by under-classification (two levels below, one below, destination; the 6th after the first 12 months). Not modelled: the impiegati skip the 5th level, reserved to operai ('la progressione dei livelli sarà ad esempio la seguente: 7°-6°-4°, 6°-4°-3°'), so an impiegato apprentice destined to the 4th or 3rd is paid one level too high in the first or second period; and the apprentices of seasonal cycles, one level below for half the period and then the destination.",
+        "text": "IMPIEGATO APPRENTICE TO THE 6TH (art. 24, PDF p. 61): the first 12 months are paid 'due livelli sotto quello di destinazione finale'. Two levels below the 6th is the area of the non professionalizzati, defined for 'gli operai agricoli' only (art. 19, PDF p. 54), while the 7th is the lowest level with impiegati profiles. The file pays the np minimum, as for an operaio; whether an impiegato apprentice to the 6th starts at the np area or at the 7th is a reading the text leaves open.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "apprenticeship_passthrough",
           "applies_when": {
-            "trigger": "outside_input",
+            "contract_types": [
+              "apprentice"
+            ],
+            "worker_categories": [
+              "impiegato"
+            ],
+            "levels": [
+              "6"
+            ]
+          },
+          "remediation": "Decide whether the impiegato apprentice to the 6th starts at the np area or at the 7th level."
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "SEASONAL OPERAI APPRENTICES (art. 24, PDF p. 65): 'Agli operai apprendisti a tempo determinato non si applica l'art. 56 comma 3 del presente CCNL. Gli operai apprendisti a tempo determinato possono essere retribuiti con le stesse modalità previste per gli operai a tempo indeterminato.' The file pays them as the permanent operai (monthly pay, extra months, leave, TFR over 13.5), the treatment art. 24 gives every apprentice operaio 'in quanto lavoratori a tempo indeterminato'; whether the OTD treatment (hours worked, terzo elemento 30.44%, TFR 8.63%) is the default that 'possono' departs from, and who chooses, is a reading the text leaves open.",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "seasonal_apprentice_pay_mode",
+          "applies_when": {
+            "trigger": "path",
             "contract_types": [
               "apprentice"
             ]
           },
-          "remediation": "Skip the 5th level for impiegati apprentices and model the seasonal-cycle track of art. 24."
+          "remediation": "Decide whether a fixed-term operaio apprentice is paid as an OTD by default, and who chooses the permanent treatment."
         }
       },
       {
@@ -71,21 +96,22 @@
         "text": "APPRENTICE SENIORITY (Art. 24 - Apprendistato, p. 40 of https://www.uila.eu/web/wp-content/uploads/2022/04/03_08_2022-STESURA-CCNL-COOPERATIVE-AGRICOLE-2019-2023.pdf, sha256 586ec86c279b9cf2484217d15e0e663985d32c3ed31a4e649e1574a1f594004b): 'A tutti gli apprendisti operai, in quanto lavoratori a tempo indeterminato si applicano le norme del CCNL relative a tale categoria pertanto agli stessi gli istituti contrattuali saranno corrisposti alle normali scadenze e non attraverso il terzo elemento. Analogamente agli apprendisti impiegati sarà garantito lo stesso trattamento previsto per gli altri impiegati a tempo indeterminato.' Reading: the apprentice matures the increments of the level, at its amounts (seniority_increments.apprentice_level_amount). The renewal of 19 July 2024 does not amend art. 24."
       },
       {
+        "kind": "source",
+        "text": "OTD (art. 60, PDF pp. 110-111, and art. 66 with its dichiarazioni a verbale, PDF pp. 119-120, of the CCNL of 19 July 2024, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e; verbale of 19 July 2024, pp. 14-15): a fixed-term operaio is paid the hours worked (PeriodFacts.ordinary_hours_worked, minimo over 169) with the terzo elemento of 30.44% on them and on the overtime hours, outside the TFR base; TFR 8.63% 'sull'insieme del minimo contrattuale nazionale conglobato e del salario integrativo', also on the salario of the overtime hours worked with 'costanza e continuità' (OvertimeEvent.non_occasional); no extra month and no leave pay accrue (parameters.fixed_term_pay). The salario integrativo is 'fissato in sede di contratto di II livello' (territoriale, di settore merceologico, aziendale o consortile, art. 3, PDF p. 14), which the bundle does not hold: the employer states it as EmployerProfile.second_level_elements (territorial or company, TFR-relevant), paid by the hour with the minimo; 'Sul salario integrativo si applica il terzo elemento' (TERZO_ELEMENTO include_territorial and include_company), and it joins the salario of the overtime TFR (fixed_term_pay.overtime_tfr_second_level). The ferie the OTD takes are hours not worked, unpaid: the terzo elemento is their 'mera anticipazione economica'."
+      },
+      {
         "kind": "simplification",
-        "text": "OTD (Art. 60, verbale 19 July 2024, pp. 14-15; Art. 66 of the stesura 2019-2023, p. 85): a fixed-term operaio is paid the hours worked (PeriodFacts.ordinary_hours_worked, minimo over 169) with the terzo elemento of 30.44% on them and on the overtime hours, outside the TFR base; TFR 8.63% of the minimo, and of the minimo of the overtime hours worked with 'costanza e continuità' (OvertimeEvent.non_occasional; p. 86); no extra month and no leave pay accrue (parameters.fixed_term_pay). Not modelled: the terzo elemento and the TFR on the salario integrativo of the second level, which the bundle does not hold; the balance of the ferie the OTD still takes, unpaid ('mera anticipazione economica').",
-        "capability": "base_salary",
+        "text": "OVERTIME ON THE SALARIO INTEGRATIVO (art. 58, PDF p. 108; art. 60, Struttura salariale, PDF p. 111): 'Le maggiorazioni di cui sopra opereranno sulla retribuzione (minimo contrattuale nazionale conglobato)', while 'il calcolo degli istituti economici contrattuali, quali ad esempio 13ma e 14ma mensilità, 3° elemento, lavoro straordinario, ecc., dovrà essere effettuato su entrambe le voci salariali'. The file pays the overtime hour and its maggiorazione on the minimo (hourly_base_method minimo_tabellare), so a salario integrativo stated as a second-level element is not paid on the overtime hours of an operaio; whether the hour, or the hour and its maggiorazione, are paid on both voci is a reading the texts leave open.",
+        "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "otd_terzo_elemento_missing",
+          "variant": "overtime_salario_integrativo",
           "applies_when": {
-            "contract_types": [
-              "fixed_term"
-            ],
             "worker_categories": [
               "operaio"
             ]
           },
-          "remediation": "Model the salario integrativo and the TFR of the non-occasional overtime hours."
+          "remediation": "Decide whether the salario integrativo enters the overtime hour, and its maggiorazione, of the operai."
         }
       },
       {
@@ -1672,18 +1698,20 @@
                 "section": "Art. 60 Retribuzione, operai a tempo determinato",
                 "quote": "Per gli operai agricoli e florovivaisti con rapporto di lavoro a tempo determinato, gli elementi che costituiscono la retribuzione sono: a) Salario nazionale costituito da: minimo contrattuale conglobato giornaliero o orario (vedi tabella). All'operaio a tempo determinato compete inoltre una indennità (terzo elemento) pari al corrispettivo in percentuale dei seguenti istituti riconosciuti agli operai a tempo indeterminato e calcolata su 312 giorni lavorativi: Festività 5,45%; Ferie 8,33%; 13ma mensilità 8,33%; 14ma mensilità 8,33%; Totale 30,44%. Tale misura del 3° elemento, espressa in percentuale, ed in vigore dal 1.5.1991, è calcolata sul minimo contrattuale nazionale e sul salario integrativo."
               },
-              "transformation": "30.44% of the minimo contrattuale conglobato of the hours worked and of the overtime hours ('nella misura in atto per le ore ordinarie', art. 58, verbale p. 12), paid with the pay of the period, outside the TFR base (art. 66, dichiarazione a verbale: 'non incidenza [...] (3° elemento)').",
+              "transformation": "30.44% of the minimo contrattuale conglobato and of the salario integrativo of the second level ('Sul salario integrativo si applica il terzo elemento', art. 60 B, PDF p. 111; the elements of a territorial or company agreement the employer states) on the hours worked and on the overtime hours ('nella misura in atto per le ore ordinarie', art. 58, verbale p. 12), paid with the pay of the period, outside the TFR base (art. 66, dichiarazione a verbale: 'non incidenza [...] (3° elemento)').",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T03:30:00Z",
+                "extraction_timestamp": "2026-12-06T10:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T03:30:00Z",
+                "verified_at": "2026-12-06T10:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-cooperative-consorzi-agricoli-otd"
+                "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
               }
             },
-            "tfr_relevant": false
+            "tfr_relevant": false,
+            "include_territorial": true,
+            "include_company": true
           }
         ],
         "provenance": {
@@ -1737,15 +1765,15 @@
           "section": "Art. 60 Retribuzione",
           "quote": "Per gli operai agricoli e florovivaisti con rapporto di lavoro a tempo determinato, gli elementi che costituiscono la retribuzione sono: a) Salario nazionale costituito da: minimo contrattuale conglobato giornaliero o orario (vedi tabella). All'operaio a tempo determinato compete inoltre una indennità (terzo elemento) pari al corrispettivo in percentuale dei seguenti istituti riconosciuti agli operai a tempo indeterminato e calcolata su 312 giorni lavorativi: Festività 5,45%; Ferie 8,33%; 13ma mensilità 8,33%; 14ma mensilità 8,33%; Totale 30,44%. Tale misura del 3° elemento, espressa in percentuale, ed in vigore dal 1.5.1991, è calcolata sul minimo contrattuale nazionale e sul salario integrativo. [p. 15] Tale riconoscimento economico deve intendersi quale mera anticipazione economica di quanto dovuto al lavoratore in caso dell'effettivo godimento o della eventuale mancata fruizione."
         },
-        "transformation": "A fixed-term operaio (OTD) is paid by the hour with the terzo elemento: twelve monthly payments and no leave pay accrued; the ferie stay a right the worker takes unpaid (p. 15), whose balance the engine does not track.",
+        "transformation": "A fixed-term operaio (OTD) is paid by the hour with the terzo elemento: twelve monthly payments and no leave pay accrued; the ferie stay a right the worker takes unpaid (p. 15), the terzo elemento being their 'mera anticipazione economica'. TFR 8.63% 'sull'insieme del minimo contrattuale nazionale conglobato e del salario integrativo', also on the overtime hours of 'costanza e continuità' (art. 66 and dichiarazione a verbale, PDF pp. 119-120 of the CCNL of 19 July 2024).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T03:30:00Z",
+          "extraction_timestamp": "2026-12-06T10:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T03:30:00Z",
+          "verified_at": "2026-12-06T10:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-ai-cooperative-consorzi-agricoli-otd"
+          "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
         }
       },
       "tfr_rate": {
@@ -1817,7 +1845,8 @@
             }
           }
         ]
-      }
+      },
+      "overtime_tfr_second_level": true
     }
   },
   "apprenticeship": [
@@ -1860,18 +1889,23 @@
           },
           "page": "40",
           "section": "Art. 24 - Apprendistato professionalizzante",
-          "quote": "L'inquadramento e il relativo trattamento economico è così determinato: • nel primo periodo di apprendistato professionalizzante (pari a 12 mesi): due livelli sotto quello di destinazione finale; • nel secondo periodo (pari a 12 mesi): un livello sotto quello di destinazione finale; • nel terzo ed ultimo periodo (pari a 12 mesi): inquadramento al livello di destinazione finale. Gli apprendisti con destinazione finale al 6° livello saranno inquadrati al livello di destinazione finale con decorrenza dalla fine del primo periodo di apprendistato."
+          "quote": "L'inquadramento e il relativo trattamento economico è così determinato: • nel primo periodo di apprendistato professionalizzante (pari a 12 mesi): due livelli sotto quello di destinazione finale; • nel secondo periodo (pari a 12 mesi): un livello sotto quello di destinazione finale; • nel terzo ed ultimo periodo (pari a 12 mesi): inquadramento al livello di destinazione finale. Gli apprendisti con destinazione finale al 6° livello saranno inquadrati al livello di destinazione finale con decorrenza dalla fine del primo periodo di apprendistato. Per gli apprendisti con qualifica di impiegato non si terrà conto del 5° livello riferito soltanto a qualifiche operaie. Pertanto, la progressione dei livelli sarà ad esempio la seguente: 7°-6°-4°, 6°-4°-3°."
         },
-        "transformation": "36 months: two levels below the destination for 12 months, one below for 12, then the destination; the renewal of 19 July 2024 leaves art. 24 unchanged.",
+        "transformation": "36 months: two levels below the destination for 12 months, one below for 12, then the destination; an impiegato does not count the 5th (7th-6th-4th, 6th-4th-3rd). The renewal of 19 July 2024 leaves art. 24 unchanged (PDF pp. 61-62).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T20:00:00Z",
+          "extraction_timestamp": "2026-12-06T10:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T20:00:00Z",
+          "verified_at": "2026-12-06T10:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-14-ai-cooperative-consorzi-agricoli-apprenticeship"
+          "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
         }
+      },
+      "skipped_levels": {
+        "impiegato": [
+          "5"
+        ]
       }
     },
     {
@@ -1917,6 +1951,117 @@
           "review_id": "2026-11-14-ai-cooperative-consorzi-agricoli-apprenticeship"
         }
       }
+    },
+    {
+      "type": "under_classification",
+      "name": "cicli stagionali operai (livelli 3-5)",
+      "destination_levels": [
+        "3",
+        "4",
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1,
+          "half": 1
+        },
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0,
+          "half": 2
+        }
+      ],
+      "categories": [
+        "operaio"
+      ],
+      "seasonal": true,
+      "limitation": "seasonal_apprentice_pay_mode",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+            "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          },
+          "page": "64",
+          "section": "Art. 24 - Apprendistato in cicli stagionali",
+          "quote": "Fermo restando il limite massimo di durata previsto dal presente articolo è consentito articolare lo svolgimento dell'apprendistato in più stagioni attraverso più rapporti a tempo determinato, l'ultimo dei quali dovrà comunque avere inizio entro 48 mesi dalla data di prima assunzione. L'apprendistato per cicli stagionali può essere svolto nei confronti degli operai limitatamente per il raggiungimento delle qualifiche previste nei livelli dal 3° al 5° e per gli impiegati per i livelli dal 1° al 4°. [...] Gli apprendisti assunti per cicli stagionali saranno inquadrati a un livello inferiore a quello di arrivo per metà del periodo di apprendistato, successivamente saranno inquadrati al livello di arrivo."
+        },
+        "transformation": "Fixed-term operai apprentices of the seasonal cycles to the 3rd-5th: one level below the destination for the first half of Apprentice.programme_months, counted in months of apprenticeship service, then the destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "cicli stagionali impiegati (livelli 1-4)",
+      "destination_levels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1,
+          "half": 1
+        },
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0,
+          "half": 2
+        }
+      ],
+      "categories": [
+        "impiegato"
+      ],
+      "seasonal": true,
+      "skipped_levels": {
+        "impiegato": [
+          "5"
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnl-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027-pdf",
+            "title": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          },
+          "page": "64",
+          "section": "Art. 24 - Apprendistato in cicli stagionali",
+          "quote": "Fermo restando il limite massimo di durata previsto dal presente articolo è consentito articolare lo svolgimento dell'apprendistato in più stagioni attraverso più rapporti a tempo determinato, l'ultimo dei quali dovrà comunque avere inizio entro 48 mesi dalla data di prima assunzione. L'apprendistato per cicli stagionali può essere svolto nei confronti degli operai limitatamente per il raggiungimento delle qualifiche previste nei livelli dal 3° al 5° e per gli impiegati per i livelli dal 1° al 4°. [...] Gli apprendisti assunti per cicli stagionali saranno inquadrati a un livello inferiore a quello di arrivo per metà del periodo di apprendistato, successivamente saranno inquadrati al livello di arrivo."
+        },
+        "transformation": "Fixed-term impiegati apprentices of the seasonal cycles to the 1st-4th: one level below the destination for the first half of Apprentice.programme_months, counted in months of apprenticeship service, then the destination; the 5th, of operai profiles only (art. 19, PDF p. 54), is not counted, so the 4th starts at the 6th.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -1926,7 +2071,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "88157935d3fe51ff9f73286ec2cd42f14f0eff14e4179cafe8744de191a7295a",
+    "source_hash": "9d305ab5eefc13f29a1b3110fa1a984c242bcff0c74fd1f932bcd1cdae9acd8d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2859,6 +3004,36 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-cooperative-consorzi-agricoli-apprenticeship-otd",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 24 apprenticeship (impiegati progression, seasonal cycles) and the OTD salario integrativo and overtime TFR of artt. 58, 60 and 66, read on the signed texts of 3 August 2022 and 19 July 2024 by sha256 and physical page.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/03_08_2022-STESURA-CCNL-COOPERATIVE-AGRICOLE-2019-2023.pdf",
+            "sha256": "586ec86c279b9cf2484217d15e0e663985d32c3ed31a4e649e1574a1f594004b"
+          }
+        ],
+        "findings": [
+          "The impiegati apprentices skip the 5th level (skipped_levels); the seasonal-cycle tracks of operai (3rd-5th) and impiegati (1st-4th) pay one level below for the first half, then the destination.",
+          "The terzo elemento and the overtime TFR of an OTD include the salario integrativo the employer states as a second-level element.",
+          "Open: the impiegato apprentice to the 6th (np area or 7th), the default treatment of the seasonal operai apprentices, the salario integrativo in the overtime of the operai."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "parameters.fixed_term_pay",
+          "coverage.notes.apprenticeship_passthrough",
+          "coverage.notes.otd_terzo_elemento_missing"
         ]
       }
     ],

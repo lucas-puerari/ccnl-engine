@@ -6,11 +6,11 @@
       "id": "apprenticeship_passthrough",
       "institute": "base_salary",
       "variant": "apprentice",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "APPRENTICESHIP (art. 24, text signed 3 August 2022 p. 40, unchanged by the renewal of 19 July 2024): destinations 1st-6th by under-classification (two levels below, one below, destination; the 6th after the first 12 months). Not modelled: the impiegati skip the 5th level, reserved to operai ('la progressione dei livelli sarà ad esempio la seguente: 7°-6°-4°, 6°-4°-3°'), so an impiegato apprentice destined to the 4th or 3rd is paid one level too high in the first or second period; and the apprentices of seasonal cycles, one level below for half the period and then the destination.",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "IMPIEGATO APPRENTICE TO THE 6TH (art. 24, PDF p. 61): the first 12 months are paid 'due livelli sotto quello di destinazione finale'. Two levels below the 6th is the area of the non professionalizzati, defined for 'gli operai agricoli' only (art. 19, PDF p. 54), while the 7th is the lowest level with impiegati profiles. The file pays the np minimum, as for an operaio; whether an impiegato apprentice to the 6th starts at the np area or at the 7th is a reading the text leaves open.",
       "calculation": "ccnl/cooperative-consorzi-agricoli:coverage.notes",
       "state": "absent",
-      "remediation": "Skip the 5th level for impiegati apprentices and model the seasonal-cycle track of art. 24.",
+      "remediation": "Decide whether the impiegato apprentice to the 6th starts at the np area or at the 7th level.",
       "origin": "seeded",
       "links": {
         "limitations": [
@@ -19,18 +19,34 @@
       }
     },
     {
-      "id": "otd_terzo_elemento_missing",
-      "institute": "base_salary",
+      "id": "overtime_salario_integrativo",
+      "institute": "overtime",
       "variant": "operaio",
       "discriminant": "applies_when.trigger = run",
-      "rule": "OTD (Art. 60, verbale 19 July 2024, pp. 14-15; Art. 66 of the stesura 2019-2023, p. 85): a fixed-term operaio is paid the hours worked (PeriodFacts.ordinary_hours_worked, minimo over 169) with the terzo elemento of 30.44% on them and on the overtime hours, outside the TFR base; TFR 8.63% of the minimo, and of the minimo of the overtime hours worked with 'costanza e continuità' (OvertimeEvent.non_occasional; p. 86); no extra month and no leave pay accrue (parameters.fixed_term_pay). Not modelled: the terzo elemento and the TFR on the salario integrativo of the second level, which the bundle does not hold; the balance of the ferie the OTD still takes, unpaid ('mera anticipazione economica').",
+      "rule": "OVERTIME ON THE SALARIO INTEGRATIVO (art. 58, PDF p. 108; art. 60, Struttura salariale, PDF p. 111): 'Le maggiorazioni di cui sopra opereranno sulla retribuzione (minimo contrattuale nazionale conglobato)', while 'il calcolo degli istituti economici contrattuali, quali ad esempio 13ma e 14ma mensilità, 3° elemento, lavoro straordinario, ecc., dovrà essere effettuato su entrambe le voci salariali'. The file pays the overtime hour and its maggiorazione on the minimo (hourly_base_method minimo_tabellare), so a salario integrativo stated as a second-level element is not paid on the overtime hours of an operaio; whether the hour, or the hour and its maggiorazione, are paid on both voci is a reading the texts leave open.",
       "calculation": "ccnl/cooperative-consorzi-agricoli:coverage.notes",
       "state": "absent",
-      "remediation": "Model the salario integrativo and the TFR of the non-occasional overtime hours.",
+      "remediation": "Decide whether the salario integrativo enters the overtime hour, and its maggiorazione, of the operai.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "cooperative-consorzi-agricoli/otd_terzo_elemento_missing"
+          "cooperative-consorzi-agricoli/overtime_salario_integrativo"
+        ]
+      }
+    },
+    {
+      "id": "seasonal_apprentice_pay_mode",
+      "institute": "base_salary",
+      "variant": "apprentice",
+      "discriminant": "applies_when.trigger = path",
+      "rule": "SEASONAL OPERAI APPRENTICES (art. 24, PDF p. 65): 'Agli operai apprendisti a tempo determinato non si applica l'art. 56 comma 3 del presente CCNL. Gli operai apprendisti a tempo determinato possono essere retribuiti con le stesse modalità previste per gli operai a tempo indeterminato.' The file pays them as the permanent operai (monthly pay, extra months, leave, TFR over 13.5), the treatment art. 24 gives every apprentice operaio 'in quanto lavoratori a tempo indeterminato'; whether the OTD treatment (hours worked, terzo elemento 30.44%, TFR 8.63%) is the default that 'possono' departs from, and who chooses, is a reading the text leaves open.",
+      "calculation": "ccnl/cooperative-consorzi-agricoli:coverage.notes",
+      "state": "absent",
+      "remediation": "Decide whether a fixed-term operaio apprentice is paid as an OTD by default, and who chooses the permanent treatment.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "cooperative-consorzi-agricoli/seasonal_apprentice_pay_mode"
         ]
       }
     }

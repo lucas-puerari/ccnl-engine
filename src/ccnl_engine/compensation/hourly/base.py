@@ -19,7 +19,7 @@ def percentage_base(chain: MonthlyPayChain, percentage: HourlyPercentage) -> Dec
     """Return contractual base salary and the eligible paid elements.
 
     The named contractual allowances and, when the clause requests them,
-    individual and territorial elements enter the percentage base.  An
+    individual, territorial and company elements enter the percentage base.  An
     ordinary-remuneration floor integration is not automatically a named
     contractual allowance.
 
@@ -34,6 +34,7 @@ def percentage_base(chain: MonthlyPayChain, percentage: HourlyPercentage) -> Dec
             if allowance.code in named
             or (percentage.include_individual and allowance.individual)
             or (percentage.include_territorial and allowance.territorial)
+            or (percentage.include_company and allowance.company)
         ),
         Decimal(0),
     )
