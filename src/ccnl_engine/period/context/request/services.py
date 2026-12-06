@@ -24,6 +24,7 @@ from ccnl_engine.compensation.una_tantum.rules import (
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.category.rules import resolve_worker_category
 from ccnl_engine.employment.contract.types import Permanent
+from ccnl_engine.employment.lodging.rules import lodging_fringe
 from ccnl_engine.extra_month.liquidation.services import run_settlements
 from ccnl_engine.extra_month.offset.services import offset_fourteenth
 from ccnl_engine.extra_month.qualification.services import month_accrual_rule
@@ -124,6 +125,7 @@ def build_context(
     if una_tantum:
         request = replace(request, events=(*request.events, *una_tantum))
     request, contract = _with_equalisation(request, contract, payment.run_id.kind)
+    request = lodging_fringe(request, chain, payment.run_id.kind)
     schedule = resolve_withholding_schedule(request, payment, contract.ccnl, competence)
     opening = request.opening_state
     withholding = schedule.position(payment, opening.cash.paid_runs)

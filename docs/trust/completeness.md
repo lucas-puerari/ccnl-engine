@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 96/136 CCNLs**; complete except declared residuals: 0. Bundle: 79 weak rules, 160 open limitations (160 with a monetary impact), 11 declared residuals.
+**Complete: 97/136 CCNLs**; complete except declared residuals: 0. Bundle: 79 weak rules, 158 open limitations (158 with a monetary impact), 11 declared residuals.
 
 ## Declared window
 
@@ -174,7 +174,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [panificazione-artigianato-confartigianato](../contracts/panificazione-artigianato-confartigianato.md) | `alimentare` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [panificazione-assipan](../contracts/panificazione-assipan.md) | `alimentare` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [pelli-cuoio-industria-assopellettieri](../contracts/pelli-cuoio-industria-assopellettieri.md) | `pelli-calzature` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [portieri-fabbricati-confedilizia](../contracts/portieri-fabbricati-confedilizia.md) | `servizi-immobiliari` | exploratory | — | 2 rows | 2 open requirements; 2 outside_input limitations; 3 non-native capabilities |
+| [portieri-fabbricati-confedilizia](../contracts/portieri-fabbricati-confedilizia.md) | `servizi-immobiliari` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [poste-italiane-k700](../contracts/poste-italiane-k700.md) | `servizi-postali` | exploratory | — | 3 rows | 3 open requirements; 1 monetary limitation; 2 outside_input limitations; 3 non-native capabilities |
 | [pubblici-esercizi-fipe-angem](../contracts/pubblici-esercizi-fipe-angem.md) | `turismo` | production | — | 2 rows | 2 open requirements; 2 outside_input limitations; 2 non-native capabilities; 1 declared residual |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | `turismo` | production | — | 0 rows | complete; 3 limitations awaiting publication |

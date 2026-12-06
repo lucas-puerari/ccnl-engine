@@ -2,7 +2,8 @@
 
 For a full-time March 2026 month with no increments: first employment
 EUR 1,290.52 versus ordinary C4 EUR 1,512.61, a EUR 222.09 difference.
-The caller must check effective service and select ordinary C4 afterward.
+The engine pays C4 after 12 months of effective service
+(``test_effective_service``).
 """
 
 from datetime import date

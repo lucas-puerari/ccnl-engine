@@ -171,14 +171,10 @@ class TestLoadPortieriFabbricatiConfedilizia:
         assert ccnl.meta.ccnl_id == "portieri-fabbricati-confedilizia"
         assert ccnl.meta.cnel_code == "H401"
 
-    def test_portieri_fabbricati_confedilizia_has_21_levels(self) -> None:
-        """21 levels: A1-A9, B1-B5, C3, C4 and its first-employment entry rate.
-
-        D1-D4 are included; A profiles have monthly bases but not their
-        per-level hourly divisors or in-kind accommodation. C1/C2 remain excluded.
-        """
+    def test_portieri_fabbricati_confedilizia_has_23_levels(self) -> None:
+        """23 levels: A1-A9, B1-B5, C1-C4, the C4 first-employment rate, D1-D4."""
         ccnl = load_ccnl("portieri-fabbricati-confedilizia")
-        assert len(ccnl.levels) == 21
+        assert len(ccnl.levels) == 23
         codes = {lv.code for lv in ccnl.levels}
         assert codes == {
             "A1",
@@ -195,6 +191,8 @@ class TestLoadPortieriFabbricatiConfedilizia:
             "B3",
             "B4",
             "B5",
+            "C1",
+            "C2",
             "C3",
             "C4",
             "C4_PRIMO_IMPIEGO",
@@ -221,14 +219,14 @@ class TestLoadPortieriFabbricatiConfedilizia:
         assert lv.base_salary.value_at(date(2028, 1, 1)) == Decimal("1868.50")
 
     def test_portieri_fabbricati_confedilizia_level_ordering(self) -> None:
-        """C3 is highest (order=21); A1 is lowest; entry C4 follows B5.
+        """C1 is highest (order=23); A1 is lowest; entry C4 follows B5.
 
         Every level's 2026 minimum follows nondecreasing salary order, including
         the newly added A profiles with identical amounts within each table row.
         """
         ccnl = load_ccnl("portieri-fabbricati-confedilizia")
         ordered = sorted(ccnl.levels, key=lambda lv: lv.order)
-        assert [lv.order for lv in ordered] == list(range(1, 22))
+        assert [lv.order for lv in ordered] == list(range(1, 24))
         assert [lv.code for lv in ordered[:5]] == [
             "A1",
             "A2",
@@ -236,7 +234,7 @@ class TestLoadPortieriFabbricatiConfedilizia:
             "B5",
             "C4_PRIMO_IMPIEGO",
         ]
-        assert ordered[-1].code == "C3"
+        assert [lv.code for lv in ordered[-3:]] == ["C3", "C2", "C1"]
         assert [lv.base_salary.value_at(date(2026, 1, 1)) for lv in ordered] == sorted(
             lv.base_salary.value_at(date(2026, 1, 1)) for lv in ordered
         )
@@ -255,14 +253,28 @@ class TestLoadPortieriFabbricatiConfedilizia:
     def test_portieri_fabbricati_confedilizia_only_b5_short_schedule(
         self,
     ) -> None:
-        """Conglobated pay: only B5 has an allowance, the art. 122 c. 2 raise."""
+        """B5 art. 122 c. 2 raise, C1 art. 30 allowance, lodging TFR values."""
         ccnl = load_ccnl("portieri-fabbricati-confedilizia")
         allowances = {
             lv.code: tuple(a.code for a in lv.fixed_allowances)
             for lv in ccnl.levels
             if lv.fixed_allowances
         }
-        assert allowances == {"B5": ("B5_ORARIO_RIDOTTO",)}
+        assert allowances == {
+            "B5": ("B5_ORARIO_RIDOTTO",),
+            "C1": ("QUADRO_FUNZIONE",),
+            **dict.fromkeys(
+                ("A2", "A4", "A7", "A9"),
+                (
+                    "ALLOGGIO_TFR",
+                    "ENERGIA_TFR",
+                    "RISCALDAMENTO_TFR",
+                    "RISCALDAMENTO_SOSTITUTIVA",
+                    "ALLOGGIO_PROVA",
+                    "ALLOGGIO_SOSTITUTO_VANO",
+                ),
+            ),
+        }
         (raise_,) = next(lv for lv in ccnl.levels if lv.code == "B5").fixed_allowances
         assert raise_.percentage_rate == Decimal("0.15")
         assert raise_.below_weekly_hours == Decimal(8)

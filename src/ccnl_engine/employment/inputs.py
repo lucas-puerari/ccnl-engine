@@ -34,6 +34,7 @@ from ccnl_engine.employment.fact.inputs import (
 from ccnl_engine.employment.field_specs import employment_fields
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.level_start import check_level_start
+from ccnl_engine.employment.lodging.inputs import ServiceLodging
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.employment.rest_day.inputs import Weekday, check_rest_day
 from ccnl_engine.employment.rota.inputs import Rota, check_rota
@@ -92,9 +93,8 @@ class Employment:
         qualifying_shifts: Whether the worker is in a rotation of 15 or more
             weekly shifts with nights (a day worker: ``False``); ``weekly_shifts``
             how many, for PAR hours from 18 or 21 (Federmeccanica art. 5).
-        rota: Rota of a security guard (``5+1``, ``6+1+1``, ``5+2``); a CCNL
-            that sets the ferie by rota (FEDERDAT art. 89: 25, 23 or 22 days)
-            uses it.  ``None`` keeps the CCNL default days.
+        rota: Rota of a security guard (``5+1``, ``6+1+1``, ``5+2``), for a CCNL that
+            sets the ferie by rota (FEDERDAT art. 89); ``None`` the default days.
         work_pattern: Vertical or mixed part time: the hours of each day of the week,
             summing to ``weekly_hours``, and the months of the year the worker works.
             A month not worked pays no monthly pay and accrues no extra-month rateo.
@@ -136,11 +136,9 @@ class Employment:
             ``missing_fact`` blocker.  Domestic work and the public administrations are
             outside the Fondo: ``True`` there raises ``InvalidInputError``, ``None`` and
             ``False`` keep the TFR in the company.
-        holiday_company_offset: Company holiday compensation already paid for the
-            former-worker holidays of the month; zero for none, ``None`` unknown.
-        una_tantum_reduced_months: Full-time months of the period of an una tantum
-            lost to unpaid absences, part time and agreed reductions of hours; zero
-            states none, ``None`` unknown (``UnaTantum.period_reductions``).
+        holiday_company_offset: Former-worker holiday pay already paid; zero none.
+        una_tantum_reduced_months: Full-time months of an una tantum period lost to
+            absences, part time and reduced hours; zero none, ``None`` unknown.
         prior_extra_month_amount: Annual extra remuneration month(s) already received
             beyond the thirteenth at the contract's entry, excluding merit bonuses,
             as a full monthly amount before accrual proration; zero for none,
@@ -155,15 +153,16 @@ class Employment:
             INPS or TFR at the employer), which sets the contributions to INPS Gestione
             Dipendenti Pubblici and whether the run accrues the TFR.  ``None`` (unknown)
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
-        individual_elements: Pay elements agreed with the worker above the CCNL minimum
-            (superminimo, assegno ad personam), each with its own code, as a tuple.
+        individual_elements: Pay agreed above the CCNL minimum (superminimo, assegno
+            ad personam), each with its own code.
         personal_withholdings: Garnishments and salary assignments notified to the
             employer, each a :class:`~ccnl_engine.personal_withholding.inputs.
             PersonalWithholding` with its own id; a list is stored as a tuple.
-        fund_opt_ins: Codes of the contractual funds whose optional worker share
-            the worker pays (Alimentari FASA from 2029; FIA unless waived in
-            writing); an empty set for none.  ``None`` means not known.
+        fund_opt_ins: Funds whose optional worker share the worker pays (FASA,
+            FIA unless waived in writing); empty for none, ``None`` unknown.
         tax_returns: The 730-4 statements the payslips settle.
+        service_lodging: The lodging the worker is bound to live in, for its
+            TFR and fringe values (Portieri art. 119); ``None`` not stated.
         contribution_exemption: The exemption of the employer contributions
             (:mod:`~ccnl_engine.contribution.exemption.inputs`);
             ``mothers_exemption`` that of the worker's own IVS share;
@@ -212,6 +211,7 @@ class Employment:
     mothers_exemption: MothersExemption | None = None
     type_b_disadvantaged: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
+    service_lodging: ServiceLodging | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         if not isinstance(self.ccnl_id, str) or not _CCNL_ID.fullmatch(self.ccnl_id):
