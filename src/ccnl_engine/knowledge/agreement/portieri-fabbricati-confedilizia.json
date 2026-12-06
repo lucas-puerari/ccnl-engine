@@ -61,7 +61,7 @@
       },
       {
         "kind": "simplification",
-        "text": "A1-A9: monthly conglobated salary and ordinary hourly base are modelled for full-time workers. Not modelled: the indennità supplementari of art. 115 (per 10 vani, lift, extra staircase, intercom switchboard, offices, stair and courtyard cleaning, boiler conduction, collection, registered mail and parcels, door opening and closing, standby, extra entrances, keys: Tables A to A-quater), which depend on building facts the inputs do not carry; the amounts of the heating indennità sostitutiva (EUR 33.96 a month for the local heating period, art. 119 c. 2), the analytic refund of an autonomous system (art. 119 c. 3, C.P.N. 1/2019) and the housing substitutes (substitute non-resident EUR 11.50 per room, probation EUR 123.31), which the engine does not pay and the TFR does not count; the pre-2004 frozen seniority value (art. 125), which is the worker's individual history (SeniorityFact.earned). The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate.",
+        "text": "A1-A9: monthly conglobated salary and ordinary hourly base are modelled for full-time workers. Not modelled: the indennità supplementari of art. 115 (per 10 vani, lift, extra staircase, intercom switchboard, offices, stair and courtyard cleaning, boiler conduction, collection, registered mail and parcels, door opening and closing, standby, extra entrances, keys: Tables A to A-quater), which depend on building facts the inputs do not carry; the amounts of the heating indennità sostitutiva (EUR 33.96 a month for the local heating period, art. 119 c. 2), the analytic refund of an autonomous system (art. 119 c. 3, C.P.N. 1/2019) and the housing substitutes (substitute non-resident EUR 11.50 per room, probation EUR 123.31), which the engine does not pay and the TFR does not count. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -69,7 +69,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Caller states the art. 115 indennità supplementari and the heating or housing substitutes as individual elements or events; the in-kind TFR values and the lodging fringe benefit are modelled."
+          "remediation": "Caller states the art. 115 indennità supplementari as individual elements; the seasonal heating substitute (art. 119 c. 2), the autonomous-heating refund and the housing substitutes have no input yet. The in-kind TFR values and the lodging fringe benefit are modelled."
         }
       },
       {
@@ -122,7 +122,7 @@
       {
         "kind": "source",
         "capability": "base_salary",
-        "text": "C1 AND C2 (maintainer decision of 2026-12-06): monthly stipendio of Tabella C (PDF p. 11) 2236.10/2280.82/2326.44 (C1) and 2050.57/2091.58/2133.41 (C2) for 2026/2027/2028; art. 62 c. 2 (PDF p. 48) lifts the hours limits for them, so the overtime bands leave them out and an overtime event on C1 or C2 prices nothing. The night, Sunday and holiday premiums of art. 63 c. 2-3 and the coefficient 173 of art. 117 c. 3 name every profile C, so they stay. C1 is the Quadri profile (art. 18) and takes the art. 30 indennità di funzione of EUR 155.00 for 13 months, absorbable; post-2004 scatti EUR 23.33 (C1) and 20.00 (C2) under art. 127 c. 4 (PDF p. 77)."
+        "text": "C1 AND C2 (maintainer decision of 2026-12-06): monthly stipendio of Tabella C (PDF p. 11) 2236.10/2280.82/2326.44 (C1) and 2050.57/2091.58/2133.41 (C2) for 2026/2027/2028; overtime is not due (art. 62 c. 2, PDF p. 48, lifts the hours limits for them), so the overtime bands leave them out and an overtime event on C1 or C2 without a stated multiplier is rejected. C1 is the Quadri profile (art. 18) and takes the art. 30 indennità di funzione of EUR 155.00 for 13 months, absorbable; post-2004 scatti EUR 23.33 (C1) and 20.00 (C2) under art. 127 c. 4 (PDF p. 77). Open reading, not part of the decision: the night, Sunday and holiday premiums of art. 63 c. 2-3 and the coefficient 173 of art. 117 c. 3 name every profile C, so the supplement bands and the hourly divisor stay for C1 and C2 pending the maintainer's confirmation."
       },
       {
         "kind": "source",
@@ -4630,7 +4630,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "554f233992ca31ff5b9356e4c2c98970d4e4bffe854e7362832fac50e94ef14a",
+    "source_hash": "3a5aeb7dec9fed6a7a77f71f6196af6804707b209f634ca417ee1afa8bb7d883",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5379,21 +5379,22 @@
           "Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06).",
           "C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06).",
           "A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority.",
-          "C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06)."
+          "C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06).",
+          "The pre-2004 frozen scatti of art. 125 c. 5 are the worker's EarnedIncrements (SeniorityFact.earned); the limitation no longer lists them."
         ],
-        "independence": "separate_model",
+        "independence": "same_process",
         "checked": [
           "work_rules.capability_basis.travel_allowance",
           "levels.C1",
           "levels.C2",
           "parameters.seniority_increments.amount_by_level",
-          "work_rules.time_supplements.overtime_bands",
           "levels.A2.fixed_allowances",
           "levels.A4.fixed_allowances",
           "levels.A7.fixed_allowances",
           "levels.A9.fixed_allowances",
           "coverage.notes",
-          "levels.C4_PRIMO_IMPIEGO.transition_service_months"
+          "levels.C4_PRIMO_IMPIEGO.transition_service_months",
+          "work_rules.time_supplements.overtime_bands.levels"
         ]
       }
     ]
