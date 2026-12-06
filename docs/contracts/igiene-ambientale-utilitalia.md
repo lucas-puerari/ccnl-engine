@@ -38,7 +38,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ✅ |
 | **Limits of this contract** | sickness |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 75 verified / 77 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 91 verified / 77 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -79,6 +79,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | The Previambiente contractual amounts of art. 65 cc. 11 and 13 on a partly employed month; closes contractual_fund_partial. | corrected | Art. 65 c. 8 reaches the contributions of c. 5 only; no clause sets the amounts of cc. 11 and 13 for a partly employed month: the full amount, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). |
 | 2026-12-06 | claude-opus-5-5 (ai) | Previambiente on a month paid in part, art. 65 c. 8; closes fund_paid_month. | corrected | The contributions of c. 5 were owed in full on a month paid in part, an open limitation; c. 8 proportions them to the pay the month pays, now computed on the conventional base and the fixed 22 EUR (maintainer decision of 2026-12-06: the text is explicit). |
 | 2026-12-06 | claude-opus-5-5 (ai) | The INPS sector of the employers and the Fondo di solidarietà dei servizi ambientali; closes industria_rates_proxy. | corrected | The file read the industria rates with CIGO and CIGS for every employer. The collection is industria (c.s.c. 1.16.01), the treatment and disposal terziario (c.s.c. 7.07.08): both sectors are listed and the employer states its own.<br>The employers are in the Fondo dei servizi ambientali, outside CIGO, CIGS and FIS: 0.45% up to 15 employees, 0.65% above, two thirds employer, plus 10 EUR a month for each permanent worker out of the probation. |
+| 2026-12-06 | claude-opus-5-5 (ai) | January 2026, before the new classification: the 01-07-2025 base parametrale of the old levels under the new codes. | corrected | The tables started on 1 February 2026, leaving January 2026 without pay; the signed 01-07-2025 column of p. 96 and the confluence table cover it. |
 
 ## Salary table
 
@@ -306,11 +307,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
-### Without monetary impact
-
-!!! note ""
-    FIRST SALARY PERIOD. The 16-level classification (Q, A1, A2s, A2, B1s, B1, B2s, B2, C1s, C1, C2s, C2, D1s, D1, D2s, D2) took effect on 01/02/2026. The preceding period (01/01/2025-31/01/2026) used a different level structure. Only the post-reclassification system is modelled; queries for as_of dates before 2026-02-01 will return an out-of-range error.
-
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -329,6 +325,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (art. 14 cc. 1, 6 and art. 30 c. 1, CCNL 18 maggio 2022, PDF pp. 50-51, 97, https://www.fitcisl.org/wp-content/uploads/2022/05/2022.05.18_S.A._CCNL-SERVIZI-AMBIENTALI-2022_2024-1.pdf, sha256 f50a44aeda6969580ac4219f6f0325c56144655e6cf98475d5a529d3ac365e31): the apprenticeship is 'un contratto di lavoro a tempo indeterminato', the apprentice takes 'le norme del presente CCNL che disciplinano il rapporto di lavoro dei dipendenti con contratto a tempo indeterminato comparabili, intendendosi per tali quelli inquadrati nello stesso livello', and art. 30 gives 'Il lavoratore assunto a tempo indeterminato' an increment every three years by level: seniority_increments.apprentice_level_amount.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 43 B cc. 1-2, testo consolidato 24.07.2025, PDF p. 118, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'il lavoratore non in prova ha diritto alla conservazione del posto per un periodo complessivo di 365 giorni di calendario. [...] si intende riferito al cumulo delle assenze verificatesi durante l'arco temporale di 1.095 giorni precedenti ogni nuovo ultimo episodio morboso.' Modelled as sickness_rules.comporto_windows (365 days within the 1,095 days before the day).
+    
+    JANUARY 2026 (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 16-level classification (Q, A1, A2s, A2, B1s, B1, B2s, B2, C1s, C1, C2s, C2, D1s, D1, D2s, D2) takes effect on 1 February 2026; until then the old levels (Q, 8, 7A, 7B ... 1A, 1B, J) are paid the base parametrale 'nei valori vigenti al 1º luglio 2025' (p. 94). The TABELLA NUOVI PARAMETRI E CONFLUENZE (pp. 70-71, 96) maps each old level onto one new level, so January 2026 is modelled under the new codes with the 01-07-2025 value of the old level each one comes from; the seniority increments of art. 30, the conversion amounts of art. 65 lett. A bis, the EDR, the indennità integrativa, the divisor 169 (art. 28) and the fourteenth month (art. 31) are those of the old levels in January too. Both 1B and J flow into D2: D2 takes the 1B value (1.355,01), by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); a level-J worker of January 2026 (1.226,54) states the difference as an individual element.
     
     INPS: the employers of the CCNL are in the Fondo di solidarietà bilaterale del settore dei servizi ambientali (D.I. 103594/2019; INPS circ. 85/2024, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/07/Circolare_14643/Allegati/15267_Circolare-numero-85-del-26-07-2024.pdf, sha256 7ba80c4b79a5bf2f6b580e04582b09692037e06cd8cbe50728a0eb0ce449f514, p. 3: 'i datori di lavoro del settore dei servizi ambientali individuati in base alle caratteristiche riportate nella tabella di cui all’Allegato n. 2 della citata circolare n. 86/2021', c.a. 1Z). The table of that annex (circ. 86/2021 allegato 2, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11767/Allegati/11045_Circolare-numero-86-del-17-06-2021_Allegato-n-2.pdf, sha256 e8792e471bd41cda9cb94a3017e95a26c1f0a0994db9f381be37cc757a88b118, p. 1) classifies the collection of waste (ATECO 38.11.00, 38.12.00) and composting and recovery (38.21.01, 38.32.30) in c.s.c. 1.16.01, industria, and the treatment and disposal of waste (38.21.09, 38.22.00) in c.s.c. 7.07.08, terziario: meta.inps_sectors lists both, EmployerProfile.inps_sector chooses (the file reads the industria and an unstated sector has a missing_fact inps_sector blocker). The run reads the 2026 and 2027 rates of the sector with the fund in place of their wage-integration shares (CIGO, CIGS, FIS): 0.45% up to 15 employees and 0.65% above, two thirds employer and one third worker, on every employee but the dirigenti (circ. 85/2024 p. 7; circ. 86/2021 pp. 12-13), and 10 EUR a month for each permanent worker or apprentice out of the probation (D.I. 103594/2019 art. 9 c. 4; parameters.solidarity_fund). The CA conditions of the 2021 annex ('3X solo tra +5 e ≤15', '5J e 5K solo se +5 e ≤15') sorted the employers between the fund and the FIS while those up to 5 employees stayed in the FIS: since 11 November 2023 every employer with at least one employee is in the fund (circ. 85/2024 p. 3), so they no longer change the rates. The CIGO addizionale and the additional 1.50% of the fund are due only on a benefit paid, not on the pay.
     
