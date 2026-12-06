@@ -79,6 +79,7 @@ def test_lampade_take_the_ordinary_hour_premiums() -> None:
         "U_NIGHT_SHIFT": Decimal("0.415"),
         "U_DAY_SHIFT": Decimal("0.05"),
         "U_NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST": Decimal("0.45"),
+        "U_NIGHT_SHIFT_FIXED": Decimal("5.50"),
     }
     paid = {b.code: b.hours_paid_apart for b in own.supplement_bands}
     assert (paid["U_HOLIDAY"], paid["U_REST_DAY"], paid["U_SUNDAY"]) == (

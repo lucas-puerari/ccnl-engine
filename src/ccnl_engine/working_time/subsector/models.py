@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -45,6 +46,9 @@ class SubsectorRules(BaseModel):
         time_supplements: The overtime and supplement bands and the hourly
             base of the sub-sector, in place of the CCNL's (Vetro chapter
             XVII: art. 19 of the lampade e display replaces the general one).
+        absence_rules_by_category: The daily quota of an absence of the
+            workers of a category, in place of the CCNL's (Vetro art. 28:
+            the lampade e display quadri and impiegati divide by 25).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -61,3 +65,6 @@ class SubsectorRules(BaseModel):
     sunday_holidays: SundayHolidayPay | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     time_supplements: TimeSupplements | None = None
+    absence_rules_by_category: dict[WorkerCategory, AbsenceRules] = Field(
+        default_factory=dict
+    )
