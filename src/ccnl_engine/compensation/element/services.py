@@ -13,6 +13,7 @@ from ccnl_engine.compensation.element.rules import _level_chain
 from ccnl_engine.compensation.element.seniority_helpers import (
     _cohort_rules,
     _reprices_at_next,
+    _seniority_count,
 )
 from ccnl_engine.compensation.element.types import ApprenticeshipScaling
 from ccnl_engine.compensation.entry.rules import entry_level
@@ -23,11 +24,12 @@ from ccnl_engine.compensation.entry.transition import (
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.seniority.cadence.rules import months_before_change
 from ccnl_engine.seniority.repricing.rules import (
     earned_seniority,
     promoted_seniority,
 )
-from ccnl_engine.seniority.rules import _resolve_seniority_count, term_excluded
+from ccnl_engine.seniority.rules import term_excluded
 
 if TYPE_CHECKING:
     from datetime import date
@@ -42,31 +44,6 @@ _DUAL = frozenset({
     ApprenticeshipProgramme.FIRST_LEVEL,
     ApprenticeshipProgramme.THIRD_LEVEL,
 })
-
-
-def _seniority_count(
-    ccnl: CCNL,
-    level: Level,
-    seniority_months: int | None,
-    worker_category: WorkerCategory | None,
-    contract_type: Permanent | FixedTerm | Apprentice,
-) -> int:
-    """Return the seniority increments matured by the worker.
-
-    Returns:
-        Zero when the seniority is not declared.
-    """
-    if seniority_months is None or term_excluded(
-        ccnl.parameters.seniority_increments, contract_type
-    ):
-        return 0
-    return _resolve_seniority_count(
-        ccnl.parameters.seniority_increments,
-        level.code,
-        None,
-        seniority_months,
-        worker_category=worker_category,
-    )
 
 
 #: Variant of the CCNL limitation a part-time scaling of the pay traverses.
@@ -147,6 +124,9 @@ def _resolve_chain(
         :class:`~ccnl_engine.compensation.element.types.MonthlyPayChain` with each
         component rounded, and optional apprenticeship scaling.
     """
+    at_change = months_before_change(
+        ccnl.parameters.seniority_increments.cadence_change, seniority
+    )
     with rule_scope(ruleset=ccnl.meta.ccnl_id):
         require_preserved_seniority(
             ccnl,
@@ -172,6 +152,7 @@ def _resolve_chain(
             hired_on=hired_on,
             level_started_on=level_started_on,
             career_months=career_months,
+            months_at_change=at_change,
         )
         level = transitioned_level(
             ccnl, level, contract_type, as_of, level_started_on, hired_on=hired_on
@@ -195,6 +176,7 @@ def _resolve_chain(
                     as_of,
                     worker_category=worker_category,
                     roles=roles,
+                    months_at_change=at_change,
                 )
             chain = replace(chain, seniority=stated)
         elif (
@@ -215,6 +197,7 @@ def _resolve_chain(
                     as_of,
                     worker_category=worker_category,
                     roles=roles,
+                    months_at_change=at_change,
                 )
             chain = replace(chain, seniority=stated)
     chain = chain.for_hire_date(hired_on).for_weekly_hours(weekly_hours)
@@ -235,6 +218,7 @@ def _contract_chain(
     hired_on: date | None,
     level_started_on: date | None = None,
     career_months: int | None = None,
+    months_at_change: int | None = None,
 ) -> tuple[MonthlyPayChain, ApprenticeshipScaling | None]:
     """Return the level or apprentice chain of the contract, full time.
 
@@ -248,7 +232,7 @@ def _contract_chain(
         ccnl, level, contract_type, as_of, level_started_on, hired_on=hired_on
     )
     count = _seniority_count(
-        ccnl, level, increment_months, worker_category, contract_type
+        ccnl, level, increment_months, worker_category, contract_type, months_at_change
     )
     scaling: ApprenticeshipScaling | None = None
     if isinstance(contract_type, Apprentice) and contract_type.programme in _DUAL:
