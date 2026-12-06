@@ -22,8 +22,8 @@ def territorial_issue(ctx: RunContext) -> CalculationIssue | None:
     Returns:
         An incomplete issue naming ``work_province`` when the CCNL declares
         a territorial family of ``every_province`` and the province is
-        unknown, a provisional one for a family of ``listed_provinces``; an incomplete
-        rule issue when no table of the family covers the province, or the
+        unknown, a provisional notice for one of ``listed_provinces``; an
+        incomplete rule issue when no table of the family covers the province, or the
         table leaves elements of the worker unpriced; else ``None``.
     """
     contract = ctx.contract
@@ -74,8 +74,9 @@ def _listed_province_issue(ctx: RunContext, family: str) -> CalculationIssue:
     """Return the provisional issue of a family with tables in some provinces.
 
     Returns:
-        A provisional issue naming ``work_province`` and the provinces of
-        the tables: a place of work in one of them adds their elements.
+        A provisional notice naming ``work_province`` and the provinces of
+        the tables: a place of work in one of them adds their elements;
+        it does not block the payment.
     """
     tables = ctx.repo.load_territorial_tables(family)
     provinces = sorted({p for table in tables for p in table.provinces})
@@ -90,4 +91,5 @@ def _listed_province_issue(ctx: RunContext, family: str) -> CalculationIssue:
         ),
         status=CalculationStatus.PROVISIONAL,
         fact=WORK_PROVINCE_FACT,
+        blocks=False,
     )

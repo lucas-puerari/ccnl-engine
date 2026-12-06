@@ -175,7 +175,7 @@ def _panificazione(province: str | None) -> PeriodInput:
     """Build the January run of a panificazione operaio of level A2.
 
     Milano is outside the Veneto table: no element, no issue; no province
-    leaves the run provisional on ``work_province``.
+    adds the provisional notice ``work_province``, no blocker.
 
     Returns:
         The run with every other fact explicit.
@@ -846,7 +846,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         DefaultCase(
             _edilizia_operaio("IT-MI"), _edilizia_operaio(None), "work_province"
         ),
-        DefaultCase(_panificazione("IT-MI"), _panificazione(None), "work_province"),
+        DefaultCase(_panificazione("IT-MI"), _panificazione(None)),
     ),
     "PeriodFacts.regione": (
         DefaultCase(

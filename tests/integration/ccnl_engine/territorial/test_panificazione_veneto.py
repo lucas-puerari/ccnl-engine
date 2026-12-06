@@ -4,11 +4,12 @@ Operaio of a Veneto bakery: the ERT of CCRL Veneto 26/1/2026 art. 32 A
 (p. 22) by level and the E.R.R. of 0.44 a month (art. 32 B, p. 23); in
 2025 the amounts of CCRL 25/7/2022 art. 29 (p. 19) extended by the verbale
 of 17/12/2024.  A province outside Veneto owes neither and raises no issue;
-no province leaves the run provisional.
+no province leaves the run provisional with a notice, never a blocker.
 """
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from decimal import Decimal
 
@@ -26,6 +27,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.inputs import NoPensionFund, PeriodState, Permanent, WorkerCategory
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.results import result_to_json
 from ccnl_engine.territorial.loaders import load_territorial_tables
 from ccnl_engine.territorial.rules import with_territorial_elements
 from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
@@ -158,7 +160,7 @@ def test_a_milano_worker_owes_no_veneto_element_and_no_issue() -> None:
 
 
 def test_no_province_leaves_the_run_provisional() -> None:
-    """No province: the Veneto elements left out, a provisional missing fact."""
+    """No province: the Veneto elements left out, a notice that does not block."""
     result = _run(None)
     assert _territorial(result) == {}
     (issue,) = [i for i in result.issues if i.capability == "territorial_supplement"]
@@ -173,7 +175,15 @@ def test_no_province_leaves_the_run_provisional() -> None:
         "amounts shown leave them out and hold elsewhere: state "
         "PeriodFacts.work_province"
     )
-    assert _territorial_blockers(result) == {("missing_fact", "work_province")}
+    assert issue.blocks is False
+    assert result.notices == (issue,)
+    assert _territorial_blockers(result) == set()
+    milano = _run("IT-MI")
+    assert set(result.blockers) == set(milano.blockers)
+    assert result.is_payable is milano.is_payable
+    (notice,) = json.loads(result_to_json(result))["derived"]["notices"]["$tuple"]
+    assert '"work_province_unknown"' in json.dumps(notice)
+    assert '"blocks": false' in json.dumps(notice)
 
 
 def test_a_month_with_ferie_records_the_worked_hours_limitation() -> None:

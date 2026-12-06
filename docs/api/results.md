@@ -33,13 +33,22 @@ The assurance axes:
 | `payability` | `Payability` | `payable` exactly when there is no blocker |
 | `limitations` | `ModelLimitation` tuple | The known model simplifications that apply to the run; an open one with monetary impact `yes` or `unknown` is also an `open_limitation` blocker |
 
-A result is payable only when it raised no issue, every decision is final,
+A result is payable only when it raised no blocking issue, every decision is final,
 the capability report has no gap and no unresolved requirement, no executed
 rule is `assumed` or `missing`
 no rule was supplied by the caller and no open model limitation with a
 monetary impact applies; in `operational` mode, also only
 when the CCNL ruleset is `production`. A `derived` rule lowers `evidence`
 but does not block. See [Assurance](../trust/confidence.md) for the rules.
+
+An issue with `blocks` false is a notice: it sets the calculation status
+(at most `provisional`) and is listed in `issues` and, on a period result,
+in `notices`, but adds no blocker. A CCNL whose territorial tables cover some provinces only
+(`territorial_coverage` `listed_provinces`, the Veneto ERT of panificazione)
+raises the notice `work_province_unknown` when `PeriodFacts.work_province` is
+not stated: the run is paid without the territorial elements, and the
+omission stays visible. A family with a table in every province (edilizia)
+raises the same code as a blocking incomplete issue.
 
 The year result combines the assurance of its runs (each axis the worst,
 rulesets, blockers and limitations each once; payable only when every run is) and lists
@@ -162,8 +171,8 @@ unresolved requirement, otherwise `partial` when every gap is partial and
 `result_to_json` writes a `PeriodResult`, a `CompetenceYearResult` or a
 `TaxYearResult` as JSON, with the same tagged values as a request: every
 field under `result` and, under `derived`, `is_payable`,
-`is_net_pay_payable`, `is_employer_cost_complete`, `blockers` and the
-totals, which a reader outside Python could not compute. The JSON is output
+`is_net_pay_payable`, `is_employer_cost_complete`, `blockers`, `notices`
+and the totals, which a reader outside Python could not compute. The JSON is output
 only: a result is recomputed from its request, not read back.
 
 ::: ccnl_engine.results.result_to_json

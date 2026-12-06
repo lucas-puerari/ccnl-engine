@@ -85,7 +85,8 @@ def assess(
     """Derive the assurance of one run from what the run recorded.
 
     Args:
-        issues: Issues of the run.
+        issues: Issues of the run; a notice (``blocks`` false) sets the
+            calculation status and adds no blocker.
         decisions: Decisions of the run.
         report: Capability report of the run.
         rulesets: Rulesets the payable rules of the run came from.
@@ -98,7 +99,7 @@ def assess(
         The assurance of the run.
     """
     blockers = _one_per_cause((
-        *(_issue_blocker(issue) for issue in issues),
+        *(_issue_blocker(issue) for issue in issues if issue.blocks),
         *(
             blocker(BlockerCode.CALCULATION_ISSUE, d.capability, d.reason_code)
             for d in decisions

@@ -210,14 +210,14 @@ def with_open_facts(
 ) -> tuple[CalculationDecision, ...]:
     """Return ``decisions`` with those a missing fact leaves open provisional.
 
-    A ``final`` decision of a capability an issue names a missing fact of
-    rests on the default of that fact: it is ``provisional``, its reason
+    A ``final`` decision of a capability a blocking issue names a missing
+    fact of rests on the default of that fact: it is ``provisional``, its reason
     kept, until the caller supplies the fact.
 
     Returns:
         The decisions, in order.
     """
-    open_facts = {i.capability for i in issues if i.fact is not None}
+    open_facts = {i.capability for i in issues if i.fact is not None and i.blocks}
     return tuple(
         replace(d, status=CalculationStatus.PROVISIONAL)
         if d.status is CalculationStatus.FINAL and d.capability in open_facts
