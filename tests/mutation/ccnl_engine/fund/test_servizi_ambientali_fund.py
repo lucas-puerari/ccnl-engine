@@ -47,7 +47,7 @@ _FIXED = "solidarity_fund_fixed"
 
 def _run(
     headcount: int = 10,
-    sector: TaxSector = TaxSector.INDUSTRIA,
+    sector: TaxSector | None = TaxSector.INDUSTRIA,
     category: WorkerCategory = WorkerCategory.OPERAIO,
     contract: Permanent | FixedTerm | None = None,
     probation_until: date | None = None,
@@ -161,3 +161,12 @@ def test_twelve_payments_not_the_extra_months() -> None:
     """The fourteenth pays no fixed amount."""
     run = PayrollRun.fourteenth(2026, 6)
     assert _fixed(_run(run=run)) == 0
+
+
+def test_an_unstated_sector_reads_the_industria_with_a_notice() -> None:
+    """The collection of waste is the core activity: no blocker."""
+    result = _run(sector=None)
+    (notice,) = [i for i in result.notices if i.code == "inps_sector_unknown"]
+    assert "industria" in notice.message
+    assert not any("inps_sector" in b.detail for b in result.blockers)
+    assert _rates(result) == _rates(_run())
