@@ -6354,7 +6354,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b8c2a291af93ab670389edf83683fc7f0532d662f176e1d9c9ace35a30a12bc5",
+      "source_hash": "b0c21f4aed80e98d67914c3caf2583a3ed93939ada6d7c5fe0723f54ae6e07ad",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "territorial/edilizia-industria/padova.json.gz",
