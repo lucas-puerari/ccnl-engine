@@ -22,6 +22,7 @@ from ccnl_engine.contribution.additional_ivs.rules import (
     AdditionalIvsPosition,
     additional_ivs,
 )
+from ccnl_engine.contribution.fpls.rules import fpls_ivs_base, solidarity
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.contribution.results import (
     ContributionBreakdown,
@@ -46,6 +47,7 @@ _DENUNCIA_INDIVIDUALE = frozenset({
     TaxSector.EDILIZIA,
     TaxSector.CREDITO,
     TaxSector.ARTIGIANATO,
+    TaxSector.SPETTACOLO,
 })
 _NO_POSITION = AdditionalIvsPosition()
 
@@ -253,6 +255,11 @@ def resolve_contributions(
         ivs_base = max(_ZERO, min(period_inps_base, ceiling - ytd_inps_base))
     else:
         ivs_base = period_inps_base
+    fpls = None if rules.inps is None else rules.inps.fpls
+    if fpls is not None:
+        ivs_base = fpls_ivs_base(
+            period_inps_base, ivs_base, ceiling_applies=ivs_ceiling_applies, rules=fpls
+        )
 
     employee_total, employee_items = _side(
         "employee",
@@ -276,7 +283,10 @@ def resolve_contributions(
         employer_total, employer_items = _employer_share(
             employee_total, employer_items, rates, ivs_base, period_inps_base
         )
-    components = [*employee_items, *employer_items]
+    extra = () if fpls is None else solidarity(period_inps_base, ivs_base, fpls)
+    employee_total += sum((c.amount for c in extra[:1]), _ZERO)
+    employer_total += sum((c.amount for c in extra[1:]), _ZERO)
+    components = [*employee_items, *employer_items, *extra]
 
     add_comp = _additional(rules, period_inps_base, ytd_inps_base, ceiling, additional)
     if add_comp is not None:

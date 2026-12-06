@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, overtime, seniority, sickness, territorial_supplement |
+| **Limits of this contract** | base_salary, overtime, sickness, territorial_supplement |
 
-10 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+8 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -76,6 +76,10 @@ Derived from the capability registry. The scenario features and the ones outside
 fessionalizzante è quello di un livello inferiore a quello della categoria per la quale
 è finalizzato il relativo contratto. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether apprentices accrue seniority increments. | confirmed | The signed texts read are silent on the seniority of apprentices and the law sets no amount: apprentice_seniority declared an unsourced residual (SILENT criterion). |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-05 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of six Casse Edili (Milano, Roma, Torino, Napoli, Modena, Alessandria), each value checked on the cited page of the downloaded document, and the percentage base of Art. 24 in the CCNL of 19 April 2010. | corrected | The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.<br>The premio di produzione is paid on the extra months (Art. 63-64 compute them on elements 1-15 of Art. 44); the EVR is not (Art. 46). |
+| 2026-12-06 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of twelve more Casse Edili (Bologna, Bari with BAT, Palermo, Genova, Verona, Vicenza, Padova, Venezia, Brescia, Bergamo, Catania; Firenze not added), each value checked on the cited page of the downloaded document (sha256 checked). | corrected | The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.<br>Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero.<br>The yearly EVR paid on the hours or months of the year before (Verona, Vicenza and Padova in August, Venezia in April, Brescia in April and September) is not owed in the other months and a missing gap in the payment month. |
+| 2026-12-06 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of five more Casse Edili (Ancona, Cagliari with Sud Sardegna, Perugia, Salerno, and the C.E.I.V. for Treviso and Rovigo beside Padova), each value checked on the cited page of the downloaded document (sha256 checked; scanned pages read on the image). | corrected | The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.<br>Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero; an amount a later Cassa table still prints as in force is paid (Perugia, Salerno).<br>Salerno EVR from the signed verbali of 12 February 2025 and 9 February 2026, not from the Cassa tables, which print 55.240 for impiegati level 4 in 2025 and 85.350 for level 7 in 2026.<br>The C.E.I.V. impiegati tables of Treviso differ from those of Padova, so Treviso and Rovigo have their own tables; Rovigo has no impiegati table and no mensa (premio and mensa missing gaps), and its own rate column. |
 
 ## Salary table
 
@@ -116,13 +120,6 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "edilizia-ance-impiegati/apprentice_seniority · seniority · impact unknown · unsourced"
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
-
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.
-
 !!! warning "edilizia-ance-impiegati/edilizia_impiegati_sickness · sickness · impact yes · open"
     SICKNESS (Art. 66, PDF p. 78): the employer pays the elements 1-10 of Art. 44 (INPS pays no indemnity to the impiegati of industry). Modelled per illness: up to two years of seniority six months in full; from two to six years nine months, the last three at 50%; over six years twelve months, three at 75% and three at 50%; several illnesses or relapses keep the job 9, 12 or 15 months in 30. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): the text does not say whether they follow the aggregate of the illnesses or each illness's own period, so each illness takes its own schedule.
 
@@ -130,12 +127,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Settle how the three extra months of art. 66 are counted across illnesses, then pay them.
 
-!!! warning "edilizia-ance-impiegati/provincial_evr · territorial_supplement · impact yes · open"
-    Art. 46: the EVR set by the provincial agreements.
+!!! warning "edilizia-ance-impiegati/provincial_evr_company_verification · territorial_supplement · impact yes · open"
+    EVR company verification (Art. 38): a company whose indicators are negative pays a reduced EVR (e.g. 65% in Roma and Bari, 2.34% instead of 3.6% in Torino, 50% in Bologna and Venezia, 30% plus half the excess in Ancona, 30% plus 65% of the excess in Salerno) or none after the procedure of art. 38; the engine pays the territorial amount of the table (Brescia: 75% of the 4% for 2025 and 2026). The yearly EVR paid on the hours or months of the year before (Veneto, Venezia, Brescia) is a missing gap in its payment month. The substitute tax on productivity premiums (L. 208/2015 art. 1 c. 182) is not applied to it.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the provincial EVR as an input.
+    **Remediation:** Add the outcome of the company verification of art. 38 as an input and the substitute tax of the EVR.
 
 !!! warning "edilizia-ance-impiegati/loyalty_premium · base_salary · impact yes · open"
     Art. 65: the annual loyalty award is paid on the hire-anniversary month after 20 years of uninterrupted actual service, using the run-chain monthly pay as an approximation of Art. 44 items 1-15. Not modelled: the whole-month twelfths due after a non-disciplinary dismissal, conventional seniority and interruptions or group-company service not represented by the hire date, and the exact Art. 44 elements (including territorial and individual components) actually summed in the award.
@@ -145,18 +142,18 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Represent qualifying actual service and the Art. 44 items 1-15 individually, and pay whole-month twelfths on eligible non-disciplinary dismissal.
 
 !!! warning "edilizia-ance-impiegati/special_allowances · base_salary · impact yes · open"
-    Artt. 47 and 52: the 25% special allowance for directors with responsibility for a company or department also depends on the unmodelled provincial production premium (and the option to deduct it from a superminimo set for those duties); the mountain and compressed-air caisson treatment depends on the operai's territorial rates; the EUR 25.82 monthly tunnel allowance is absorbed by same-purpose payments and by existing superminimi not granted for merit or another specific reason. Art. 50 cash handling with liability for errors is paid at 8% of minimum plus ex-contingenza when the role is attested.
+    Artt. 47 and 52: the 25% special allowance for directors with responsibility for a company or department also depends on the provincial production premium (paid from the edilizia-industria table where bundled, not read by this allowance) (and the option to deduct it from a superminimo set for those duties); the mountain and compressed-air caisson treatment depends on the operai's territorial rates; the EUR 25.82 monthly tunnel allowance is absorbed by same-purpose payments and by existing superminimi not granted for merit or another specific reason. Art. 50 cash handling with liability for errors is paid at 8% of minimum plus ex-contingenza when the role is attested.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Source the provincial production premium and the operai's rates, and represent the specified superminimo absorption before paying the remaining allowances of Artt. 47 and 52.
 
-!!! warning "edilizia-ance-impiegati/provincial_meals_transport_travel · territorial_supplement · impact yes · open"
-    Mensa, trasporto and trasferta, set by the provincial agreements (verbale 2025).
+!!! warning "edilizia-ance-impiegati/provincial_travel_and_meal_conditions · territorial_supplement · impact yes · open"
+    Provincial trasferta (kilometric diaria and car allowances, e.g. Alessandria accordo 2026 p. 16) is not modelled. The provincial mensa is paid whenever the table states it: the condition that the employer runs no canteen or equivalent service, the ticket the employer may give instead, and the exemption of the indennità sostitutiva di mensa up to 5.29 EUR a day for site workers (TUIR art. 51 c. 2 lett. c) are not applied; the trasporto is paid also to a worker using free company transport. The part-time rules of the monthly amounts (Napoli 2026: proration on 21.625 days for vertical part time) are not applied, nor the reductions for absences (Bologna presence premium 1/26 a day; the Salerno mensa and trasporto prorated on the days worked), the fraction below 4 hours worked (Bologna, Brescia, Ancona), the buono pasto of Bologna (the 5.50 EUR indennità sostitutiva is paid) and the limit of the Veneto mensa to the impiegati working at the sites. A mensa of an expired provincial agreement with no later amount (Torino from 2026, Venezia, Catania) is a missing gap; a mensa or trasporto of an expired provincial agreement that a later Cassa table still prints as in force (Perugia, Salerno from 2026) is paid at that amount.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the provincial mensa, trasporto and trasferta as inputs.
+    **Remediation:** Add the provincial trasferta, the canteen and transport facts and the mensa exemption.
 
 !!! warning "edilizia-ance-impiegati/november_4_holiday · base_salary · impact yes · open"
     Art. 43: the 1/25 for the festività of 4 November is paid with every November pay, as the quota of '11-04' on the first Sunday of November (work_rules.sunday_holidays, divisor 25), in addition to a holiday of art. 61 on the same Sunday. Approximated: the text owes it 'per il mese di novembre'; the engine pays it to a worker employed on the first Sunday of November, not to one hired after it or leaving before it.
@@ -171,13 +168,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Model the absorption of Art. 76.
-
-!!! warning "edilizia-ance-impiegati/provincial_production_premium · territorial_supplement · impact yes · open"
-    PREMIO DI PRODUZIONE: the premio di produzione set by the provincial agreements (Art. 44 n. 5) is owed to every impiegato; the engine reads no provincial agreement. Not modelled: the net pay and the employer cost are short of it.
-
-    **Applies when:** `territorial_supplement` applies.
-
-    **Remediation:** Model the provincial premio di produzione with a fact naming the province, then remove this note.
 
 !!! warning "edilizia-ance-impiegati/ordinary_hours_premiums · overtime · impact yes · open"
     Art. 54 excludes turnisti from the 50% night-holiday band; this exclusion is enforced. The same page states a 10% premium for night work in periodic shifts, covered by the existing ANCE_IMP_TURNO_NOTTURNO night_shift band (requested separately). No distinct combined night-holiday periodic-shift rate or stacking rule is stated: zero under the excluded 50% band is provisional, not total remuneration.
@@ -374,9 +364,17 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     IMPIEGATI E QUADRI: fourteen monthly payments, the tredicesima (Art. 63, by 20 December) and the premio annuo of one month (Art. 64, paid on 30 June for the service from 1 July to 30 June, stored as 28 June). Five biennial scatti (Art. 49). Quadri: indennità di funzione of EUR 140 a month (Art. 76), by Employment.roles 'quadro'. Prevedi: a monthly contractual contribution by level, also on the extra months.
     
-    FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). Not modelled: the provincial elements of the base (indennità territoriale, premio di produzione, elemento variabile). The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions.
+    FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions.
     
     FIRST-LEVEL FAILED-TITLE EXTENSION (Art. 92, p. 6): for up to one year after failing the qualification, use the previous year's apprenticeship pay phase. Set Apprentice.failed_title_extension_start_month to the first month of the extension; leave it unset for ordinary or competence-consolidation pay.
+    
+    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+    
+    EVR (Art. 46 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, monthly, not on the extra months, outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). The table amount is the territorial one, owed in full when both company indicators are equal or positive. Where the agreement pays the EVR once a year on the hours or months of the year before (Verona, Vicenza, Padova, Treviso, Rovigo: with the August pay; Venezia: April, March in 2025; Brescia: April and September), the table carries it as not owed (not_applicable) in the other months and as a missing gap in the payment month, so only that month is named unpriced. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Perugia; Roma; Rovigo; Salerno; Torino; Treviso; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown.
+    
+    Mensa and trasporto of the impiegati: paid from the edilizia-industria provincial table as the agreement states them, monthly (Milano, Napoli, Alessandria, Bologna trasporto, Bergamo, Salerno; not on the extra months) or per day of presence (Roma, Torino 2025, Bologna mensa, Palermo, Verona, Vicenza, Padova, Treviso, Brescia, Perugia: state PeriodFacts.presence_days); in the TFR base (Art. 72). Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Perugia; Roma; Rovigo; Salerno; Torino; Treviso; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown.
+    
+    PREMIO DI PRODUZIONE (Art. 44 n. 5, Art. 46 nota verbale): paid monthly from the edilizia-industria provincial table of PeriodFacts.work_province, also on the tredicesima and the premio annuo (Art. 63-64: elements 1-15 of Art. 44) and in the TFR base (Art. 72), to impiegati and quadri. Amounts bundled for Milano, Napoli, Alessandria, Bologna, Palermo (from April 2026), Verona, Vicenza, Padova, Treviso, Brescia, Catania, Perugia, Salerno and Cagliari (to February 2026); the tables of Roma, Torino, Modena, Genova, Bari, Venezia, Bergamo, Ancona, Rovigo and Cagliari (from March 2026) carry it as a missing gap, so their runs name it unpriced. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Perugia; Roma; Rovigo; Salerno; Torino; Treviso; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown.
     
 
 ## Raw data

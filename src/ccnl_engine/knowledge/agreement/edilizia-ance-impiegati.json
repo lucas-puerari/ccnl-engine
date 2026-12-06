@@ -60,7 +60,8 @@
       "extraction_timestamp": "2026-10-13T07:47:58Z",
       "verification_status": "unverified",
       "effective_from": null
-    }
+    },
+    "territorial_family": "edilizia-industria"
   },
   "coverage": {
     "notes": [
@@ -86,56 +87,11 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). Not modelled: the provincial elements of the base (indennità territoriale, premio di produzione, elemento variabile). The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions."
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
-              "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
-              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
-              "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://ance.it/wp-content/uploads/allegati/tabelle_retributive_apprendistato__IMPIEGATI.pdf",
-              "sha256": "1f1509086f8f43ded6b9e26052f44a16ce3b897621bcfc57efc938ffbc4be8c8",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
-              "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db",
-              "title": "PDF p. 28 (stampata p. 24), d.lgs. 81/2015, art. 42, comma 5 e lett. b. Nessun importo di scatto è previsto in questa disposizione."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "simplification",
@@ -151,16 +107,20 @@
         }
       },
       {
+        "kind": "source",
+        "text": "EVR (Art. 46 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, monthly, not on the extra months, outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). The table amount is the territorial one, owed in full when both company indicators are equal or positive. Where the agreement pays the EVR once a year on the hours or months of the year before (Verona, Vicenza, Padova, Treviso, Rovigo: with the August pay; Venezia: April, March in 2025; Brescia: April and September), the table carries it as not owed (not_applicable) in the other months and as a missing gap in the payment month, so only that month is named unpriced. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Perugia; Roma; Rovigo; Salerno; Torino; Treviso; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
+      },
+      {
         "kind": "simplification",
-        "text": "Art. 46: the EVR set by the provincial agreements.",
+        "text": "EVR company verification (Art. 38): a company whose indicators are negative pays a reduced EVR (e.g. 65% in Roma and Bari, 2.34% instead of 3.6% in Torino, 50% in Bologna and Venezia, 30% plus half the excess in Ancona, 30% plus 65% of the excess in Salerno) or none after the procedure of art. 38; the engine pays the territorial amount of the table (Brescia: 75% of the 4% for 2025 and 2026). The yearly EVR paid on the hours or months of the year before (Veneto, Venezia, Brescia) is a missing gap in its payment month. The substitute tax on productivity premiums (L. 208/2015 art. 1 c. 182) is not applied to it.",
         "capability": "territorial_supplement",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "provincial_evr",
+          "variant": "provincial_evr_company_verification",
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add the provincial EVR as an input."
+          "remediation": "Add the outcome of the company verification of art. 38 as an input and the substitute tax of the EVR."
         }
       },
       {
@@ -183,7 +143,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Artt. 47 and 52: the 25% special allowance for directors with responsibility for a company or department also depends on the unmodelled provincial production premium (and the option to deduct it from a superminimo set for those duties); the mountain and compressed-air caisson treatment depends on the operai's territorial rates; the EUR 25.82 monthly tunnel allowance is absorbed by same-purpose payments and by existing superminimi not granted for merit or another specific reason. Art. 50 cash handling with liability for errors is paid at 8% of minimum plus ex-contingenza when the role is attested.",
+        "text": "Artt. 47 and 52: the 25% special allowance for directors with responsibility for a company or department also depends on the provincial production premium (paid from the edilizia-industria table where bundled, not read by this allowance) (and the option to deduct it from a superminimo set for those duties); the mountain and compressed-air caisson treatment depends on the operai's territorial rates; the EUR 25.82 monthly tunnel allowance is absorbed by same-purpose payments and by existing superminimi not granted for merit or another specific reason. Art. 50 cash handling with liability for errors is paid at 8% of minimum plus ex-contingenza when the role is attested.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -195,16 +155,20 @@
         }
       },
       {
+        "kind": "source",
+        "text": "Mensa and trasporto of the impiegati: paid from the edilizia-industria provincial table as the agreement states them, monthly (Milano, Napoli, Alessandria, Bologna trasporto, Bergamo, Salerno; not on the extra months) or per day of presence (Roma, Torino 2025, Bologna mensa, Palermo, Verona, Vicenza, Padova, Treviso, Brescia, Perugia: state PeriodFacts.presence_days); in the TFR base (Art. 72). Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Perugia; Roma; Rovigo; Salerno; Torino; Treviso; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
+      },
+      {
         "kind": "simplification",
-        "text": "Mensa, trasporto and trasferta, set by the provincial agreements (verbale 2025).",
+        "text": "Provincial trasferta (kilometric diaria and car allowances, e.g. Alessandria accordo 2026 p. 16) is not modelled. The provincial mensa is paid whenever the table states it: the condition that the employer runs no canteen or equivalent service, the ticket the employer may give instead, and the exemption of the indennità sostitutiva di mensa up to 5.29 EUR a day for site workers (TUIR art. 51 c. 2 lett. c) are not applied; the trasporto is paid also to a worker using free company transport. The part-time rules of the monthly amounts (Napoli 2026: proration on 21.625 days for vertical part time) are not applied, nor the reductions for absences (Bologna presence premium 1/26 a day; the Salerno mensa and trasporto prorated on the days worked), the fraction below 4 hours worked (Bologna, Brescia, Ancona), the buono pasto of Bologna (the 5.50 EUR indennità sostitutiva is paid) and the limit of the Veneto mensa to the impiegati working at the sites. A mensa of an expired provincial agreement with no later amount (Torino from 2026, Venezia, Catania) is a missing gap; a mensa or trasporto of an expired provincial agreement that a later Cassa table still prints as in force (Perugia, Salerno from 2026) is paid at that amount.",
         "capability": "territorial_supplement",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "provincial_meals_transport_travel",
+          "variant": "provincial_travel_and_meal_conditions",
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add the provincial mensa, trasporto and trasferta as inputs."
+          "remediation": "Add the provincial trasferta, the canteen and transport facts and the mensa exemption."
         }
       },
       {
@@ -234,17 +198,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "PREMIO DI PRODUZIONE: the premio di produzione set by the provincial agreements (Art. 44 n. 5) is owed to every impiegato; the engine reads no provincial agreement. Not modelled: the net pay and the employer cost are short of it.",
-        "capability": "territorial_supplement",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "provincial_production_premium",
-          "applies_when": {
-            "trigger": "owed"
-          },
-          "remediation": "Model the provincial premio di produzione with a fact naming the province, then remove this note."
-        }
+        "kind": "source",
+        "text": "PREMIO DI PRODUZIONE (Art. 44 n. 5, Art. 46 nota verbale): paid monthly from the edilizia-industria provincial table of PeriodFacts.work_province, also on the tredicesima and the premio annuo (Art. 63-64: elements 1-15 of Art. 44) and in the TFR base (Art. 72), to impiegati and quadri. Amounts bundled for Milano, Napoli, Alessandria, Bologna, Palermo (from April 2026), Verona, Vicenza, Padova, Treviso, Brescia, Catania, Perugia, Salerno and Cagliari (to February 2026); the tables of Roma, Torino, Modena, Genova, Bari, Venezia, Bergamo, Ancona, Rovigo and Cagliari (from March 2026) carry it as a missing gap, so their runs name it unpriced. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Perugia; Roma; Rovigo; Salerno; Torino; Treviso; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
       {
         "kind": "info",
@@ -640,7 +595,8 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -2810,7 +2766,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "c41843af4b5b537d94f2045db05f8a77993e41ed2ab20621c82798acbde82e1d",
+    "source_hash": "8c621082b5bc8c750c83fdc12ebab54ad504e0be2466b23e8e0c056739eae2d7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3787,6 +3743,225 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-edilizia-ance-impiegati-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
+            "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          }
+        ],
+        "findings": [
+          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.apprentice_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-provincial-tables",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The provincial elements of the CCNL read from the edilizia-industria tables of six Casse Edili (Milano, Roma, Torino, Napoli, Modena, Alessandria), each value checked on the cited page of the downloaded document, and the percentage base of Art. 24 in the CCNL of 19 April 2010.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+            "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+          },
+          {
+            "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+            "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+          },
+          {
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+            "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+          },
+          {
+            "url": "https://cassaedilenapoli.it/wp-content/uploads/2024/11/Contratto_Integrativo_2022-1.pdf",
+            "sha256": "c3af5682403659fa8514a8cf3ee9c478eb2be825c833d71af2e291f959261d31"
+          },
+          {
+            "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+            "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+          },
+          {
+            "url": "https://www.sistemaedileal.it/wp-content/uploads/2019/07/tabella_contributi_cassa_edile_1_marzo_2026.pdf",
+            "sha256": "b934461cd9d1f819bfedb6557f5ca2e987d6c2bd1d4953c09cbd51b490298dd9"
+          }
+        ],
+        "findings": [
+          "The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.",
+          "The premio di produzione is paid on the extra months (Art. 63-64 compute them on elements 1-15 of Art. 44); the EVR is not (Art. 46)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.territorial_family",
+          "coverage.notes.provincial_evr",
+          "coverage.notes.provincial_meals_transport_travel",
+          "coverage.notes.provincial_production_premium"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-edilizia-provincial-tables-2",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The provincial elements of the CCNL read from the edilizia-industria tables of twelve more Casse Edili (Bologna, Bari with BAT, Palermo, Genova, Verona, Vicenza, Padova, Venezia, Brescia, Bergamo, Catania; Firenze not added), each value checked on the cited page of the downloaded document (sha256 checked).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_03_2026-Pag-1_2.pdf",
+            "sha256": "c765bdf29a8b28c539a98ee53a3b99f5105c1308a938935445f2a1356664bace"
+          },
+          {
+            "url": "https://www.cedabologna.it/dl.php?id=1084",
+            "sha256": "b501c062a6dd284f11fdcda2c8b75991cf6dde398d4707a48b0a1394ee37de51"
+          },
+          {
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+            "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+          },
+          {
+            "url": "https://www.cassaedilegenovese.it/wp-content/uploads/2026/01/Contributi_Gennaio_2026.pdf",
+            "sha256": "7263a6e407bade1f1d0100c66cfc5e2cc2a48f19ee1d3c929a04e338f6581fbb"
+          },
+          {
+            "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+            "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+          },
+          {
+            "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
+            "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+          },
+          {
+            "url": "https://cevi.it/wp-content/uploads/2026/01/Disposizioni-Gennaio-2026.pdf",
+            "sha256": "9e29904b6fd31af87fc8a43e35e07fa9350a55a5a6914565894dcbc6ac2113cc"
+          },
+          {
+            "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+            "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+          },
+          {
+            "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20260301.pdf",
+            "sha256": "a5a8c8524408c212939bc94458250a51ca8b71ef4d784537d703efc804466c33"
+          },
+          {
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+            "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+          },
+          {
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+            "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+          },
+          {
+            "url": "https://www.cassaedilecatania.it/public/Imprese/Paghe%20Orarie/18/2026.03%20Tab.%20retribuzioni%20industria.pdf",
+            "sha256": "04e9d6905b1b5ad17b4db6697391a26409375ef40240c0e42e57f1167dda180a"
+          }
+        ],
+        "findings": [
+          "The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.",
+          "Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero.",
+          "The yearly EVR paid on the hours or months of the year before (Verona, Vicenza and Padova in August, Venezia in April, Brescia in April and September) is not owed in the other months and a missing gap in the payment month."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.provincial_evr_company_verification",
+          "coverage.notes.provincial_travel_and_meal_conditions"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-edilizia-provincial-tables-3",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The provincial elements of the CCNL read from the edilizia-industria tables of five more Casse Edili (Ancona, Cagliari with Sud Sardegna, Perugia, Salerno, and the C.E.I.V. for Treviso and Rovigo beside Padova), each value checked on the cited page of the downloaded document (sha256 checked; scanned pages read on the image).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ceiv.eu/wp-content/uploads/2026/03/TABELLE-PAGA-IMPIEGATI-TREVISO-da-1-marzo-2026.pdf",
+            "sha256": "efca319be26689d203955c4d12593b913e833e39e226101162c836588a9c2761"
+          },
+          {
+            "url": "https://www.ceiv.eu/wp-content/uploads/2026/03/CIRC_n47-2026-Ance-Treviso-Rovigo-del-13032026.pdf",
+            "sha256": "fd191dd76fcfff1b8b004461e96410ca93e1db886aa2c6bf4cb45bca8d72906e"
+          },
+          {
+            "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+            "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+          },
+          {
+            "url": "https://www.cassaedile.ancona.it/allegati/ccpl%2017%20giugno%202026.pdf",
+            "sha256": "c347452f8a0d7a863831fe67da1612733b61d853a3fa7cc0de7a63d4a16c82d7"
+          },
+          {
+            "url": "https://www.cassaedile.ancona.it/allegati/2026%20Rinnovo%20CCPL.pdf",
+            "sha256": "f29532e3e3dc7df6c05326fc3b8018e4d23bc551fe6e7fbdcd9dacc41c5cf948"
+          },
+          {
+            "url": "https://www.sbccagliari.it/wp-content/uploads/2026/04/Retribuzion-Edili-Impiegati-Operai-01-03-2026.pdf",
+            "sha256": "43645051691dc7379f20d87460b827e008c30c57f124b37f97cfc6b8277c0306"
+          },
+          {
+            "url": "https://www.sbccagliari.it/wp-content/uploads/2025/02/CCNL-21-02-2025-Retribuzioni-Impiegati-ed-Operai-Edili-01-febbraio-2025.pdf",
+            "sha256": "9a3786b37e40905dbb1dbe1c97781a7777ce24f2b131979905ac16293236e530"
+          },
+          {
+            "url": "https://www.cassaedilepg.it/document/open?id=4333",
+            "sha256": "fe8db97bb0862cc3c74f01246d250885344d9eee4eefacc021cfb0487ddb7000"
+          },
+          {
+            "url": "https://www.cassaedilepg.it/document/open?id=4334",
+            "sha256": "6905f6deeee7b43abdf23b544b7b717dc3f3376e5e468d824ba958043a7edc5f"
+          },
+          {
+            "url": "https://www.cassaedilepg.it/document/open?id=4322",
+            "sha256": "93767045fff66f0516c8fdcc4e223d7753116aa18ed0c7ecd7f0b207ff48fc32"
+          },
+          {
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/176/Industria%20%2003.2026.pdf",
+            "sha256": "786c3f80c98d4933c18a8b9c20267bc816652b47f0caf66c8bde03ec160fc1c0"
+          },
+          {
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/91/EVR%20-%20Verbale%20Firmato-1.pdf",
+            "sha256": "6ea53c672b77af1ce4111d7b1584e6a3a54750773a33ba66cf16da3ddb0983db"
+          },
+          {
+            "url": "https://www.cassaedilesalernitana.it/attachments/article/91/Contratto%20Integrativo%20Provinciale%20_03giugno2024.pdf",
+            "sha256": "7454cad7b5ebe9632c780148ccf13e3d20a8d8450abd82f2835dfb932877a558"
+          }
+        ],
+        "findings": [
+          "The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.",
+          "Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero; an amount a later Cassa table still prints as in force is paid (Perugia, Salerno).",
+          "Salerno EVR from the signed verbali of 12 February 2025 and 9 February 2026, not from the Cassa tables, which print 55.240 for impiegati level 4 in 2025 and 85.350 for level 7 in 2026.",
+          "The C.E.I.V. impiegati tables of Treviso differ from those of Padova, so Treviso and Rovigo have their own tables; Rovigo has no impiegati table and no mensa (premio and mensa missing gaps), and its own rate column."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.provincial_evr_company_verification",
+          "coverage.notes.provincial_travel_and_meal_conditions"
         ]
       }
     ],

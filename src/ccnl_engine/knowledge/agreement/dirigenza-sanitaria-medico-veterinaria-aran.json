@@ -1838,6 +1838,387 @@
             },
             "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
           }
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_15_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale, consulenza, studio, ricerca, anzianità da dirigente 15 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "71.92"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "61.70"
+              }
+            ]
+          },
+          "role": "incarico_professionale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 180,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17 cc. 1, 2, 4, 5 CCNL 27.2.2026",
+              "quote": "Ai dirigenti con rapporto esclusivo e con valutazione positiva, in relazione all’incarico conferito, è garantito un valore minimo di retribuzione di posizione complessiva sulla base della effettiva anzianità di servizio maturata in qualità di dirigente [...] - anzianità uguale o superiore a 5 anni e inferiore a 15 anni € 6.798,00; - anzianità uguale o superiore a 15 anni e inferiore a 20 anni € 7.600,00; - anzianità uguale o superiore a 20 anni € 9.100,00. [...] Qualora la retribuzione di posizione complessiva dell’incarico conferito, dovesse risultare inferiore rispetto ai valori di cui al comma 2, la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2. Tale maggiorazione è da intendersi come parte variabile della retribuzione di posizione [...] A decorrere dall’1.1.2024 il presente articolo disapplica e sostituisce l'articolo 71 (Clausola di garanzia) del CCNL del 23.1.2024. [CCNL 23.1.2024 art. 71 c. 2, p. 107: € 5.665,00; € 6.600,00; € 7.900,00]"
+            },
+            "transformation": "The guaranteed minimum of the posizione complessiva by years of service as dirigente (SeniorityFact.career_months, bands 5-15, 15-20 and over 20 years), monthly over 13, less the parte fissa of the incarico: the top-up the parte variabile then absorbs (the caller states it as IndividualElement code posizione_variabile). Values of art. 71 CCNL 23.1.2024 from 1.1.2022 (the decorrenza of its art. 69 c. 3 that comma 5 refers to) and of art. 17 CCNL 27.2.2026 from 1.1.2024; the incarichi whose parte fissa reaches the minimum have no top-up. Not paid with the rapporto non esclusivo or a non-positive evaluation (role valutazione_non_positiva). Art. 92 CCNL 19.12.2019 (from 2020) is not modelled because the parte fissa before 2022 is a missing gap.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
+            }
+          },
+          "service_months_until": 240
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_OLTRE_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale, consulenza, studio, ricerca, anzianità da dirigente oltre 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "171.92"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "177.08"
+              }
+            ]
+          },
+          "role": "incarico_professionale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 240,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17 cc. 1, 2, 4, 5 CCNL 27.2.2026",
+              "quote": "Ai dirigenti con rapporto esclusivo e con valutazione positiva, in relazione all’incarico conferito, è garantito un valore minimo di retribuzione di posizione complessiva sulla base della effettiva anzianità di servizio maturata in qualità di dirigente [...] - anzianità uguale o superiore a 5 anni e inferiore a 15 anni € 6.798,00; - anzianità uguale o superiore a 15 anni e inferiore a 20 anni € 7.600,00; - anzianità uguale o superiore a 20 anni € 9.100,00. [...] Qualora la retribuzione di posizione complessiva dell’incarico conferito, dovesse risultare inferiore rispetto ai valori di cui al comma 2, la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2. Tale maggiorazione è da intendersi come parte variabile della retribuzione di posizione [...] A decorrere dall’1.1.2024 il presente articolo disapplica e sostituisce l'articolo 71 (Clausola di garanzia) del CCNL del 23.1.2024. [CCNL 23.1.2024 art. 71 c. 2, p. 107: € 5.665,00; € 6.600,00; € 7.900,00]"
+            },
+            "transformation": "The guaranteed minimum of the posizione complessiva by years of service as dirigente (SeniorityFact.career_months, bands 5-15, 15-20 and over 20 years), monthly over 13, less the parte fissa of the incarico: the top-up the parte variabile then absorbs (the caller states it as IndividualElement code posizione_variabile). Values of art. 71 CCNL 23.1.2024 from 1.1.2022 (the decorrenza of its art. 69 c. 3 that comma 5 refers to) and of art. 17 CCNL 27.2.2026 from 1.1.2024; the incarichi whose parte fissa reaches the minimum have no top-up. Not paid with the rapporto non esclusivo or a non-positive evaluation (role valutazione_non_positiva). Art. 92 CCNL 19.12.2019 (from 2020) is not modelled because the parte fissa before 2022 is a missing gap.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
+            }
+          }
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_ALTA_SPECIALIZZAZIONE_OLTRE_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico alta specializzazione, anzianità da dirigente oltre 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "92.69"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "82.00"
+              }
+            ]
+          },
+          "role": "incarico_alta_specializzazione",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 240,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17 cc. 1, 2, 4, 5 CCNL 27.2.2026",
+              "quote": "Ai dirigenti con rapporto esclusivo e con valutazione positiva, in relazione all’incarico conferito, è garantito un valore minimo di retribuzione di posizione complessiva sulla base della effettiva anzianità di servizio maturata in qualità di dirigente [...] - anzianità uguale o superiore a 5 anni e inferiore a 15 anni € 6.798,00; - anzianità uguale o superiore a 15 anni e inferiore a 20 anni € 7.600,00; - anzianità uguale o superiore a 20 anni € 9.100,00. [...] Qualora la retribuzione di posizione complessiva dell’incarico conferito, dovesse risultare inferiore rispetto ai valori di cui al comma 2, la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2. Tale maggiorazione è da intendersi come parte variabile della retribuzione di posizione [...] A decorrere dall’1.1.2024 il presente articolo disapplica e sostituisce l'articolo 71 (Clausola di garanzia) del CCNL del 23.1.2024. [CCNL 23.1.2024 art. 71 c. 2, p. 107: € 5.665,00; € 6.600,00; € 7.900,00]"
+            },
+            "transformation": "The guaranteed minimum of the posizione complessiva by years of service as dirigente (SeniorityFact.career_months, bands 5-15, 15-20 and over 20 years), monthly over 13, less the parte fissa of the incarico: the top-up the parte variabile then absorbs (the caller states it as IndividualElement code posizione_variabile). Values of art. 71 CCNL 23.1.2024 from 1.1.2022 (the decorrenza of its art. 69 c. 3 that comma 5 refers to) and of art. 17 CCNL 27.2.2026 from 1.1.2024; the incarichi whose parte fissa reaches the minimum have no top-up. Not paid with the rapporto non esclusivo or a non-positive evaluation (role valutazione_non_positiva). Art. 92 CCNL 19.12.2019 (from 2020) is not modelled because the parte fissa before 2022 is a missing gap.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
+            }
+          }
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_5_15_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale iniziale, anzianità da dirigente 5 15 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "311.15"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "329.77"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 60,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17 cc. 1, 2, 4, 5 CCNL 27.2.2026",
+              "quote": "Ai dirigenti con rapporto esclusivo e con valutazione positiva, in relazione all’incarico conferito, è garantito un valore minimo di retribuzione di posizione complessiva sulla base della effettiva anzianità di servizio maturata in qualità di dirigente [...] - anzianità uguale o superiore a 5 anni e inferiore a 15 anni € 6.798,00; - anzianità uguale o superiore a 15 anni e inferiore a 20 anni € 7.600,00; - anzianità uguale o superiore a 20 anni € 9.100,00. [...] Qualora la retribuzione di posizione complessiva dell’incarico conferito, dovesse risultare inferiore rispetto ai valori di cui al comma 2, la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2. Tale maggiorazione è da intendersi come parte variabile della retribuzione di posizione [...] A decorrere dall’1.1.2024 il presente articolo disapplica e sostituisce l'articolo 71 (Clausola di garanzia) del CCNL del 23.1.2024. [CCNL 23.1.2024 art. 71 c. 2, p. 107: € 5.665,00; € 6.600,00; € 7.900,00]"
+            },
+            "transformation": "The guaranteed minimum of the posizione complessiva by years of service as dirigente (SeniorityFact.career_months, bands 5-15, 15-20 and over 20 years), monthly over 13, less the parte fissa of the incarico: the top-up the parte variabile then absorbs (the caller states it as IndividualElement code posizione_variabile). Values of art. 71 CCNL 23.1.2024 from 1.1.2022 (the decorrenza of its art. 69 c. 3 that comma 5 refers to) and of art. 17 CCNL 27.2.2026 from 1.1.2024; the incarichi whose parte fissa reaches the minimum have no top-up. Not paid with the rapporto non esclusivo or a non-positive evaluation (role valutazione_non_positiva). Art. 92 CCNL 19.12.2019 (from 2020) is not modelled because the parte fissa before 2022 is a missing gap.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
+            }
+          },
+          "service_months_until": 180
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_15_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale iniziale, anzianità da dirigente 15 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "383.07"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "391.47"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 180,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17 cc. 1, 2, 4, 5 CCNL 27.2.2026",
+              "quote": "Ai dirigenti con rapporto esclusivo e con valutazione positiva, in relazione all’incarico conferito, è garantito un valore minimo di retribuzione di posizione complessiva sulla base della effettiva anzianità di servizio maturata in qualità di dirigente [...] - anzianità uguale o superiore a 5 anni e inferiore a 15 anni € 6.798,00; - anzianità uguale o superiore a 15 anni e inferiore a 20 anni € 7.600,00; - anzianità uguale o superiore a 20 anni € 9.100,00. [...] Qualora la retribuzione di posizione complessiva dell’incarico conferito, dovesse risultare inferiore rispetto ai valori di cui al comma 2, la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2. Tale maggiorazione è da intendersi come parte variabile della retribuzione di posizione [...] A decorrere dall’1.1.2024 il presente articolo disapplica e sostituisce l'articolo 71 (Clausola di garanzia) del CCNL del 23.1.2024. [CCNL 23.1.2024 art. 71 c. 2, p. 107: € 5.665,00; € 6.600,00; € 7.900,00]"
+            },
+            "transformation": "The guaranteed minimum of the posizione complessiva by years of service as dirigente (SeniorityFact.career_months, bands 5-15, 15-20 and over 20 years), monthly over 13, less the parte fissa of the incarico: the top-up the parte variabile then absorbs (the caller states it as IndividualElement code posizione_variabile). Values of art. 71 CCNL 23.1.2024 from 1.1.2022 (the decorrenza of its art. 69 c. 3 that comma 5 refers to) and of art. 17 CCNL 27.2.2026 from 1.1.2024; the incarichi whose parte fissa reaches the minimum have no top-up. Not paid with the rapporto non esclusivo or a non-positive evaluation (role valutazione_non_positiva). Art. 92 CCNL 19.12.2019 (from 2020) is not modelled because the parte fissa before 2022 is a missing gap.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
+            }
+          },
+          "service_months_until": 240
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_OLTRE_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale iniziale, anzianità da dirigente oltre 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "483.07"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "506.85"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 240,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, firmato 27 febbraio 2026 (ARAN)",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17 cc. 1, 2, 4, 5 CCNL 27.2.2026",
+              "quote": "Ai dirigenti con rapporto esclusivo e con valutazione positiva, in relazione all’incarico conferito, è garantito un valore minimo di retribuzione di posizione complessiva sulla base della effettiva anzianità di servizio maturata in qualità di dirigente [...] - anzianità uguale o superiore a 5 anni e inferiore a 15 anni € 6.798,00; - anzianità uguale o superiore a 15 anni e inferiore a 20 anni € 7.600,00; - anzianità uguale o superiore a 20 anni € 9.100,00. [...] Qualora la retribuzione di posizione complessiva dell’incarico conferito, dovesse risultare inferiore rispetto ai valori di cui al comma 2, la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2. Tale maggiorazione è da intendersi come parte variabile della retribuzione di posizione [...] A decorrere dall’1.1.2024 il presente articolo disapplica e sostituisce l'articolo 71 (Clausola di garanzia) del CCNL del 23.1.2024. [CCNL 23.1.2024 art. 71 c. 2, p. 107: € 5.665,00; € 6.600,00; € 7.900,00]"
+            },
+            "transformation": "The guaranteed minimum of the posizione complessiva by years of service as dirigente (SeniorityFact.career_months, bands 5-15, 15-20 and over 20 years), monthly over 13, less the parte fissa of the incarico: the top-up the parte variabile then absorbs (the caller states it as IndividualElement code posizione_variabile). Values of art. 71 CCNL 23.1.2024 from 1.1.2022 (the decorrenza of its art. 69 c. 3 that comma 5 refers to) and of art. 17 CCNL 27.2.2026 from 1.1.2024; the incarichi whose parte fissa reaches the minimum have no top-up. Not paid with the rapporto non esclusivo or a non-positive evaluation (role valutazione_non_positiva). Art. 92 CCNL 19.12.2019 (from 2020) is not modelled because the parte fissa before 2022 is a missing gap.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1884,17 +2265,8 @@
         "text": "Signatari: frontespizio CCNL 27.02.2026. CGIL FP non ha firmato."
       },
       {
-        "kind": "simplification",
-        "text": "RETRIBUZIONE DI POSIZIONE (art. 14 CCNL 27.2.2026): the parte fissa of each incarico is modelled by role; the parte variabile is graded by the azienda (c. 6) and the guaranteed minimum of art. 17 (6.798, 7.600, 9.100 by years, exclusive rapporto and positive evaluation) depends on it: the caller states the variable part as an individual element.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "position_pay_missing",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Take the parte variabile as a worker fact and pay the art. 17 minimum of the posizione complessiva on it."
-        }
+        "kind": "source",
+        "text": "RETRIBUZIONE DI POSIZIONE (art. 14 CCNL 27.2.2026): the parte fissa of each incarico is modelled by role; the parte variabile is graded by the azienda (c. 6) and the caller states it as IndividualElement code posizione_variabile (not as any other code, or the guarantee would not see it). The guaranteed minimum of art. 17 (6.798, 7.600, 9.100 from 2024; art. 71 CCNL 23.1.2024 5.665, 6.600, 7.900 from 2022) is the GARANZIA_POSIZIONE_* allowances: the minimum less the parte fissa, by years of service as dirigente (SeniorityFact.career_months), absorbed by the parte variabile, not paid with the rapporto non esclusivo or when the caller states the role valutazione_non_positiva."
       },
       {
         "kind": "info",
@@ -1981,7 +2353,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "20725dcbd1c9521d837775f6de009cfad30a42001f63fa12107e66ac92ce1d81",
+    "source_hash": "2345d89e4f51ad04b1607c44f530b1b826ccc3d885ac665baf4ddcfafe85fef8",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1996,10 +2368,99 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "27.65",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "definitivo-ccnl-area-sanita-firmato-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30, comma 3, CCNL 19.12.2019",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2020-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "28.72",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2024-01-23-area-sanita-2019-2021-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31, comma 3, CCNL 23.1.2024",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
                 "valid_from": "2026-03-01",
+                "valid_until": null,
                 "value": "30.72",
-                "provenance": null,
-                "valid_until": null
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8, comma 3, CCNL 27.2.2026",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
               }
             ]
           },
@@ -2007,35 +2468,266 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-area-sanita-2022-2024",
-                "title": "CCNL Area Sanità 2022-2024",
+                "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
                 "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf"
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
               },
-              "section": "Art. 8 CCNL 27.02.2026 — Lavoro straordinario"
+              "page": "13",
+              "section": "Art. 8, comma 3, CCNL 27.2.2026",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2026-03-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+            },
+            "transformation": "An hour of overtime is paid the tariffa oraria of its kind, rideterminata from the month after the signing of each CCNL: 1.1.2020, 1.2.2024, 1.3.2026. The CCNL 2002-2005 rates before 1.1.2020 are not sourced."
           }
         },
         {
-          "code": "OT_NOTTURNO_FESTIVO",
+          "code": "OT_NOTTURNO_O_FESTIVO",
           "description": "Straordinario notturno o festivo",
           "kind": "indennita_per_hour",
           "rate": {
             "periods": [
               {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "31.12",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "definitivo-ccnl-area-sanita-firmato-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30, comma 3, CCNL 19.12.2019",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2020-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "32.33",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2024-01-23-area-sanita-2019-2021-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31, comma 3, CCNL 23.1.2024",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
                 "valid_from": "2026-03-01",
+                "valid_until": null,
                 "value": "34.73",
-                "provenance": null,
-                "valid_until": null
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8, comma 3, CCNL 27.2.2026",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night",
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "13",
+              "section": "Art. 8, comma 3, CCNL 27.2.2026",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+            },
+            "transformation": "An hour of overtime is paid the tariffa oraria of its kind, rideterminata from the month after the signing of each CCNL: 1.1.2020, 1.2.2024, 1.3.2026. The CCNL 2002-2005 rates before 1.1.2020 are not sourced."
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno-festivo",
+          "kind": "indennita_per_hour",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "35.75",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "definitivo-ccnl-area-sanita-firmato-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30, comma 3, CCNL 19.12.2019",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2020-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": "2026-03-01",
+                "value": "37.14",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2024-01-23-area-sanita-2019-2021-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "55",
+                    "section": "Art. 31, comma 3, CCNL 23.1.2024",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 28,72 per lo straordinario diurno; - € 32,33 per lo straordinario notturno o festivo; - € 37,14 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-03-01",
+                "valid_until": null,
+                "value": "40.07",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                      "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "13",
+                    "section": "Art. 8, comma 3, CCNL 27.2.2026",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-05T00:00:00Z",
+                    "effective_from": "2026-03-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-05T00:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+                  }
+                }
               }
             ]
           },
@@ -2043,22 +2735,30 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-area-sanita-2022-2024",
-                "title": "CCNL Area Sanità 2022-2024",
+                "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                "title": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
                 "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf"
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
               },
-              "section": "Art. 8 CCNL 27.02.2026 — Lavoro straordinario"
+              "page": "13",
+              "section": "Art. 8, comma 3, CCNL 27.2.2026",
+              "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2026-03-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2026-03-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-dirigenza-sanitaria-overtime"
+            },
+            "transformation": "An hour of overtime is paid the tariffa oraria of its kind, rideterminata from the month after the signing of each CCNL: 1.1.2020, 1.2.2024, 1.3.2026. The CCNL 2002-2005 rates before 1.1.2020 are not sourced."
           }
         }
       ],
@@ -2753,6 +3453,62 @@
         "independence": "separate_model",
         "checked": [
           "levels.fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-dirigenza-sanitaria-overtime",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The tariffa oraria of overtime of the dirigenza (art. 30 CCNL 19.12.2019, art. 31 CCNL 23.1.2024, art. 8 CCNL 27.2.2026) against the signed texts.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+            "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+            "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+          }
+        ],
+        "findings": [
+          "The rate of 34,73 for 'straordinario notturno o festivo' was applied to night holiday overtime only; it now prices night or holiday overtime.",
+          "The rate of 40,07 for 'straordinario notturno-festivo' was missing.",
+          "The rates started on 1.3.2026: the rates of 1.1.2020 and 1.2.2024 are added, and the days before 1.1.2020 are a declared gap."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-dirigenza-sanitaria-position-guarantee",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The clausola di garanzia of the retribuzione di posizione (art. 92 CCNL 19.12.2019, art. 71 CCNL 23.1.2024, art. 17 CCNL 27.2.2026) against the signed texts.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+            "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+          }
+        ],
+        "findings": [
+          "The guaranteed minimum was an outside-input limitation: it is now a top-up by incarico and years of service as dirigente, absorbed by the stated parte variabile."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.DIRIGENTE.fixed_allowances.GARANZIA_POSIZIONE_*"
         ]
       }
     ]

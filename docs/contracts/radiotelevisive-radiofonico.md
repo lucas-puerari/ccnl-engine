@@ -5,7 +5,7 @@
 | **CNEL code** | `G091` |
 | **Sector** | radiotelevisione — settore radiofonico |
 | **Family** | `spettacolo-media` |
-| **Tax sector** | `industria` |
+| **Tax sector** | `spettacolo` |
 | **Last renewal** | 2026-01-08 |
 | **Workers (est.)** |  |
 | **Ruleset version** | `2026.2` |
@@ -31,10 +31,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | inps_employer, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 21 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 34 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-01-08 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -65,6 +65,10 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel.<br>Left out: bands[0:night]: quote skipped; bands[1:holiday]: quote skipped; bands[2:sunday]: quote skipped; bands[3:night_holiday]: quote skipped; bands[4:day_shift]: quote skipped; bands[5:night_shift]: quote skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether apprentices accrue seniority increments. | confirmed | The signed texts read are silent on the seniority of apprentices and the law sets no amount: apprentice_seniority declared an unsourced residual (SILENT criterion). |
 | 2026-12-04 | claude-opus-5-5 (ai) | Values without a verified source, read against the signed texts by a pi job; quotes located by sha256 and page. | confirmed | 8 values equal to the signed texts: additional_months[2026-01-01], levels[1].fixed_allowances[CONTINGENZA], levels[2].fixed_allowances[CONTINGENZA], levels[3].fixed_allowances[CONTINGENZA], levels[4].fixed_allowances[CONTINGENZA], levels[5].fixed_allowances[CONTINGENZA], levels[6].fixed_allowances[CONTINGENZA], seniority_increments |
+| 2026-12-05 | claude-opus-5-5 (ai) | The quote of pay per day and per hour (art. 45 of the CCNL 2023, art. 43 of the text of 8 January 2026) and, for the radiofonico sector, the supplements of arts. 41-44. | corrected | The file had no overtime band, no night, holiday or shift supplement and no rule for holidays on Sunday.<br>Arts. 41-45 of the CCNL 2023 (arts. 41-43 of the text of 8 January 2026) are common to the televisivo and radiofonico sectors: the bands are those of the televisivo file.<br>The file had no absence rule and the hourly divisor 173 was assumed. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-05 | claude-opus-5-5 (ai) | The INPS position of the broadcasters' employees: FPLS enrolment, CIGO or FIS, minor rates. | corrected | The file used the industria rates, with CIGO and no malattia for impiegati; the broadcasters pay FIS and CIGS and every FPLS worker pays malattia: the terziario totals match. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The FPLS solidarity and daily bands against INPS circ. 6/2026 par. 10. | corrected | The FPLS rules above the massimali were a limitation: the spettacolo sector models them. |
 
 ## Salary table
 
@@ -106,20 +110,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "radiotelevisive-radiofonico/inps_rates_reused_unverified · inps_employer · impact unknown · open"
-    INPS rates reuse existing 2026-industria.json (tax_sector=industria). No bilateral fund substitution for broadcasting sector identified; standard Confindustria INPS rates apply.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Confirm the 2026 INPS rates of the broadcasters (industria, CIGO vs FIS by size) against the INPS circular, and route the roles insured in the ex-ENPALS FPLS to that regime.
-
-!!! warning "radiotelevisive-radiofonico/apprentice_seniority · seniority · impact unknown · unsourced"
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
-
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -261,13 +251,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
 
-!!! warning "sunday_holiday_ccnl_clause · sunday_holiday · impact yes · open"
-    L. 260/1949 art. 5 pays the workers with a fixed salary a further daily quota only for the civil holidays (25 April, 1 May, 2 June) falling on a Sunday; the other holidays of art. 2 (1 January, 6 January, Easter Monday, 15 August, 4 October, 1 November, 8 December, 25 and 26 December) give it only by CCNL clause, and the payment of 4 November is a CCNL institute. A run of a month with such a holiday on a Sunday, in a CCNL whose clause is not sourced (work_rules.sunday_holidays), pays the statutory holidays only; a public employment is paid as a private one (art. 5 names the "Stato, enti pubblici e datori privati").
-
-    **Applies when:** `sunday_holiday` applies; the run takes the engine code path.
-
-    **Remediation:** Source the CCNL clause on the holidays falling on a Sunday and record it as work_rules.sunday_holidays.
-
 !!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
     A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
 
@@ -297,6 +280,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     Radio L4 scatto (16.01) verified directly from Art. 46 page 75 of CCNL PDF. Does not follow pattern Radio L3=TV L3=15.49, Radio L5=TV L4=18.08; 16.01 is explicitly listed in the Radio sector table as '4° ivello' (PDF typo).
     
     Apprenticeship open tail: the final period of each track has months_until=null as required by the engine schema (validate_open_sequence enforces open-ended last period). Radio breve track (L2, max 24 months) ends {18, null, 0.90}; esteso track (L3-L6, max 60 months) ends {36, null, 1.00}.
+    
+    INPS: the employees of radio and television companies, administrative and technical staff included, are insured with the FPLS (D.M. 15 March 2005, G.U. 80/2005, voce 17: 'impiegati amministrativi e tecnici dipendenti [...] dalle imprese radiofoniche, televisive o di audiovisivi'). The broadcasters have CSC 1.18.08 (ATECO 60.10/60.20, INPS circ. 80/2014 all. 1, p. 201) but are outside the CIGO of art. 10 D.Lgs. 148/2015, so they pay the FIS and, over 15 employees, the CIGS. The FPLS minor rates of a permanent worker (malattia 2.22 for every category, maternità 0.46, CUAF 0.68, NASpI 1.61, Fondo garanzia 0.20; INPS circ. 124/2017 and 56/2024) with FIS and CIGS give the same totals as the terziario totals (malattia 2.44 + maternità 0.24): the spettacolo sector holds them with the FPLS solidarity above the massimali and the daily bands of the workers enrolled by 1995 (contribution/2026/spettacolo.json).
+    
+    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
 
 ## Raw data

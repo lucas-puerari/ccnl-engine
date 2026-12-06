@@ -1,0 +1,280 @@
+"""The bundled edilizia-industria tables, priced by hand from their sources.
+
+Operaio of level 2 working 168 ordinary hours and 21 days in March 2026:
+the elements of the table of the work province against the amounts the
+Cassa Edile documents print (Milano: paghe dal 1 marzo 2026 p. 1 and
+contributi dal 1 gennaio 2026; Alessandria: tabelle operai and contributi
+dal 1 marzo 2026; Bari: paghe orarie industria dal 1 marzo 2026, verbale
+EVR 12 febbraio 2026 p. 2 and contribuzione dalla denuncia di febbraio
+2026; Vicenza: retribuzioni orarie operai dal 1 marzo 2026 and circolare
+01/2026; Verona: tabelle dal 1 marzo 2026 pp. 4-5; Treviso: C.E.I.V.
+stipendi impiegati Treviso dal 1 marzo 2026 and circolare ANCE Rovigo
+Treviso 47/2026 p. 2; Salerno: tabella industria dal 01.03.2026 p. 1,
+verbale EVR 9 febbraio 2026 p. 3 and contributi da gennaio 2026; Perugia:
+tabella oraria industria dal 1 marzo 2026 pp. 1 and 3 and calcolo EVR
+2026), the national minimo and contingenza read from the run.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
+
+from ccnl_engine import (
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+    PeriodResult,
+)
+from ccnl_engine.inputs import (
+    ContributableHours,
+    NoPensionFund,
+    PeriodState,
+    Permanent,
+    WorkerCategory,
+)
+from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.ccnl_engine.support import EMPLOYER
+
+_ENGINE = PayrollEngine.bundled()
+_HOURS = Decimal(168)
+_DAYS = 21
+_RUN = "2026-03-regular"
+
+
+def _cent(amount: Decimal) -> Decimal:
+    return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def _run(
+    province: str,
+    ccnl_id: str = "edilizia-ance",
+    category: WorkerCategory = WorkerCategory.OPERAIO,
+) -> PeriodResult:
+    hours = ContributableHours(_HOURS) if category is WorkerCategory.OPERAIO else None
+    return _ENGINE.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id=ccnl_id,
+                level_code="2",
+                category=category,
+                seniority=new_hire(2026),
+                roles=frozenset(),
+                tfr_fund=no_tfr_fund(2026),
+                tfr_treasury_fund=False,
+                contract_type=Permanent(),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EMPLOYER,
+            facts=PeriodFacts(
+                ordinary_hours_worked=hours,
+                presence_days=_DAYS,
+                work_province=province,
+            ),
+            prior_year=RENEWAL_WAIVED,
+            opening_state=PeriodState.zero(),
+        )
+    )
+
+
+def _amounts(result: PeriodResult) -> dict[str, Decimal]:
+    return {
+        item.item_id.removesuffix(f"_{_RUN}"): item.amount for item in result.pay_items
+    }
+
+
+def _amounts_of_funds(result: PeriodResult) -> dict[str, Decimal]:
+    return {
+        item.item_id.replace(f"_{_RUN}", ""): item.amount
+        for item in result.pay_items
+        if item.item_id.endswith(("_er", "_emp"))
+    }
+
+
+def _territorial_codes(result: PeriodResult) -> list[str]:
+    return [i.code for i in result.issues if i.capability == "territorial_supplement"]
+
+
+def test_milano_operaio_is_paid_the_table_of_march_2026() -> None:
+    """ITS 1.35 and EVR 0.29 an hour, mensa 10.00 and trasporto 4.82 a day."""
+    result = _run("IT-MI")
+    amounts = _amounts(result)
+    assert (
+        amounts["allowance_its"] == _cent(Decimal("1.35") * _HOURS) == Decimal("226.80")
+    )
+    assert amounts["allowance_evr"] == Decimal("48.72")
+    assert amounts["allowance_mensa"] == Decimal("10.00") * _DAYS
+    assert amounts["allowance_trasporto"] == Decimal("101.22")
+    assert _territorial_codes(result) == []
+
+
+def test_milano_its_is_in_the_percentages_and_the_cassa_base_the_evr_is_not() -> None:
+    """Base 1997.83: minimo 1307.31 x 168 / 173, contingenza 501.50, ITS 226.80.
+
+    4.95% = 98.89, 18.5% = 369.60, Cassa 1.875% = 37.46 and 0.375% = 7.49,
+    istruzione professionale 1% = 19.98, prepensionamenti 0.2% = 4.00; the
+    EVR of 48.72 and the EDR of 10.03 are in none of them.
+    """
+    result = _run("IT-MI")
+    amounts = _amounts(result)
+    assert amounts["base_salary"] == Decimal("1269.53")
+    assert amounts["allowance_CONTINGENZA"] == Decimal("501.50")
+    assert amounts["riposi_annui"] == Decimal("98.89")
+    assert amounts["cassa_edile"] == Decimal("369.60")
+    funds = _amounts_of_funds(result)
+    assert funds["cassa_edile_contributi_er"] == Decimal("37.46")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.49")
+    assert funds["istruzione_professionale_er"] == Decimal("19.98")
+    assert funds["fondo_prepensionamenti_er"] == Decimal("4.00")
+
+
+def test_alessandria_puts_the_mensa_and_the_edr_in_the_totale_1() -> None:
+    """Mensa 0.45 x 168 = 75.60 joins minimo, contingenza and ITS: 2073.43.
+
+    4.95% = 102.63; the Totale 1 adds the EDR of 10.03: 2083.46, Cassa
+    1.87% = 38.96 and 0.38% = 7.92, APE 2.80% = 58.34.
+    """
+    result = _run("IT-AL")
+    amounts = _amounts(result)
+    assert amounts["allowance_mensa"] == Decimal("75.60")
+    assert amounts["allowance_EDR"] == Decimal("10.03")
+    assert amounts["riposi_annui"] == Decimal("102.63")
+    funds = _amounts_of_funds(result)
+    assert funds["cassa_edile_contributi_er"] == Decimal("38.96")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.92")
+    assert funds["ape_er"] == Decimal("58.34")
+    assert _territorial_codes(result) == ["territorial_value_missing"]
+
+
+def test_milano_impiegato_is_paid_premio_evr_and_monthly_allowances() -> None:
+    """Level 2: premio 215.94, EVR 49.95, mensa 160.78, trasporto 90.56."""
+    result = _run("IT-MI", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+    amounts = _amounts(result)
+    assert amounts["allowance_premio_produzione"] == Decimal("215.94")
+    assert amounts["allowance_evr"] == Decimal("49.95")
+    assert amounts["allowance_mensa"] == Decimal("160.78")
+    assert amounts["allowance_trasporto"] == Decimal("90.56")
+    assert "cassa_edile_contributi_er" not in _amounts_of_funds(result)
+    assert _territorial_codes(result) == []
+
+
+def test_roma_names_the_its_it_has_no_amount_for() -> None:
+    """The ITS of Roma is a missing gap: unpriced and named, never a zero."""
+    result = _run("IT-RM")
+    assert "allowance_its" not in _amounts(result)
+    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    assert issue.code == "territorial_value_missing"
+    assert "its" in issue.message
+    assert not result.is_payable
+
+
+def test_bari_pays_its_and_evr_and_charges_the_funds_on_a_base_with_the_edr() -> None:
+    """ITS 1.25 and EVR 0.27 an hour; funds on minimo, contingenza, ITS and EDR.
+
+    Base 1991.06: minimo 1269.53, contingenza 501.50, ITS 210.00, EDR 10.03;
+    Cassa 1.875% = 37.33 and 0.375% = 7.47, APE 2.24% = 44.60, diritto allo
+    studio 0.05% = 1.00.  The mensa and trasporto of the contratto
+    integrativo ended on 31 December 2025: named unpriced, never zero.
+    """
+    result = _run("IT-BA")
+    amounts = _amounts(result)
+    assert (
+        amounts["allowance_its"] == _cent(Decimal("1.25") * _HOURS) == Decimal("210.00")
+    )
+    assert (
+        amounts["allowance_evr"] == _cent(Decimal("0.27") * _HOURS) == Decimal("45.36")
+    )
+    assert amounts["allowance_EDR"] == Decimal("10.03")
+    assert "allowance_mensa" not in amounts
+    funds = _amounts_of_funds(result)
+    assert funds["cassa_edile_contributi_er"] == Decimal("37.33")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.47")
+    assert funds["ape_er"] == Decimal("44.60")
+    assert funds["diritto_studio_er"] == Decimal("1.00")
+    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    assert issue.code == "territorial_value_missing"
+    assert "mensa, trasporto" in issue.message
+
+
+def test_vicenza_pays_its_and_mensa_and_no_evr_outside_august() -> None:
+    """ITS 1.35 an hour, mensa 5.29 x 21 = 111.09; the EVR is not owed in March.
+
+    The Veneto EVR is paid once with the August pay, so March owes none and
+    names nothing.  Funds on 2007.86 (minimo, contingenza, ITS 226.80, EDR):
+    Cassa 1.875% = 37.65 and 0.375% = 7.53, APE 3.04% = 61.04, CPT 0.5% = 10.04.
+    """
+    result = _run("IT-VI")
+    amounts = _amounts(result)
+    assert amounts["allowance_its"] == Decimal("226.80")
+    assert amounts["allowance_mensa"] == Decimal("5.29") * _DAYS == Decimal("111.09")
+    assert "allowance_evr" not in amounts
+    funds = _amounts_of_funds(result)
+    assert funds["cassa_edile_contributi_er"] == Decimal("37.65")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.53")
+    assert funds["ape_er"] == Decimal("61.04")
+    assert funds["cpt_er"] == Decimal("10.04")
+    assert _territorial_codes(result) == []
+
+
+def test_verona_impiegato_is_paid_premio_and_mensa_and_no_cassa_fund() -> None:
+    """Level 2: premio 247.60 and mensa 5.29 a day; the table states no fund."""
+    result = _run("IT-VR", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+    amounts = _amounts(result)
+    assert amounts["allowance_premio_produzione"] == Decimal("247.60")
+    assert amounts["allowance_mensa"] == Decimal("111.09")
+    assert "allowance_evr" not in amounts
+    assert "cassa_edile_contributi_er" not in _amounts_of_funds(result)
+    assert _territorial_codes(result) == []
+
+
+def test_treviso_impiegato_is_paid_the_treviso_premio_not_the_padova_one() -> None:
+    """Level 2: premio 209.80 (Padova 217.92) and mensa 5.29 a day; no EVR in March."""
+    result = _run("IT-TV", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+    amounts = _amounts(result)
+    assert amounts["allowance_premio_produzione"] == Decimal("209.80")
+    assert amounts["allowance_mensa"] == Decimal("5.29") * _DAYS == Decimal("111.09")
+    assert "allowance_evr" not in amounts
+    assert _territorial_codes(result) == []
+
+
+def test_salerno_pays_hourly_allowances_and_a_gestione_without_edr() -> None:
+    """ITS 1.290, EVR 0.28 (verbale 2026), mensa 0.75 and trasporto 0.50 an hour.
+
+    Gestione on minimo 1269.53, contingenza 501.50 and ITS 216.72 (art. 16 of
+    the contratto integrativo: no EDR), 1987.75: 1.875% = 37.27 and
+    0.375% = 7.45; the other funds state no base.
+    """
+    result = _run("IT-SA")
+    amounts = _amounts(result)
+    assert (
+        amounts["allowance_its"]
+        == _cent(Decimal("1.290") * _HOURS)
+        == Decimal("216.72")
+    )
+    assert amounts["allowance_evr"] == Decimal("0.28") * _HOURS == Decimal("47.04")
+    assert amounts["allowance_mensa"] == Decimal("0.75") * _HOURS == Decimal("126.00")
+    assert (
+        amounts["allowance_trasporto"] == Decimal("0.50") * _HOURS == Decimal("84.00")
+    )
+    funds = _amounts_of_funds(result)
+    assert funds["cassa_edile_contributi_er"] == Decimal("37.27")
+    assert funds["cassa_edile_contributi_emp"] == Decimal("7.45")
+    assert "ape_er" not in funds
+    assert _territorial_codes(result) == []
+
+
+def test_perugia_pays_its_evr_and_hourly_mensa_and_no_cassa_fund() -> None:
+    """ITS 1.22, EVR 0.26 and mensa 0.70 an hour; the Cassa states no base."""
+    result = _run("IT-PG")
+    amounts = _amounts(result)
+    assert amounts["allowance_its"] == Decimal("1.22") * _HOURS == Decimal("204.96")
+    assert amounts["allowance_evr"] == Decimal("0.26") * _HOURS == Decimal("43.68")
+    assert amounts["allowance_mensa"] == Decimal("0.70") * _HOURS == Decimal("117.60")
+    assert "cassa_edile_contributi_er" not in _amounts_of_funds(result)
+    assert _territorial_codes(result) == []

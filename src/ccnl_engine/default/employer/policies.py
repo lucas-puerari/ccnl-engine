@@ -127,6 +127,16 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown INAIL rate of the position: no premium is accrued and the "
         "employer cost leaves it out, without a blocker",
     ),
+    "EmployerProfile.options": requires_fact(
+        "sunday_holiday",
+        "employer.options",
+        _REPORTED,
+        "an option not named takes the default of the CCNL, which is then the "
+        "fact; an option without a default is a missing_fact options blocker "
+        "on the runs that read it (a patron saint holiday whose coincidence "
+        "the clause would pay is left out); a CCNL reads only the options it "
+        "declares",
+    ),
     "EmployerProfile.second_level_elements": absence_is_fact("none agreed"),
     "EmployerProfile.second_level_rates": absence_is_fact(
         "none agreed: the CCNL bands price the work, or the event states it"

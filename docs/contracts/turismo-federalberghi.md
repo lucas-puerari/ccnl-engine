@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Limits of this contract** | base_salary |
 
-8 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+7 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-05 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-10 | gpt-6-sol (ai) | Art. 155 c. 3 p. 44: all-inclusive hourly table of the extra workers by level and validity, selected by the stated role. | corrected | CONFIRMED: every hourly amount, level and validity date agrees with the scanned table on p. 44, and the role selection and the test arithmetic are right.<br>The row quotes joined the column header and the row; corrected to the printed row, the header now in the transformation.<br>Holiday and leave settlement of extra workers stays out of scope, with the four-hour minimum and territorial rates, as the limitation says. |
 | 2026-11-13 | gpt-6-sol (ai) | Art. 145 of the CCNL Turismo 2010 (PDF p. 133, scanned) and the renewals of 2014 and 5 July 2024, against the absorption of the Quadri allowance, by a separate model session. | flagged | Confirmed: the allowance (A 75, B 70 from January 2009) is absorbable up to its whole amount by company-recognized individual treatments; neither renewal changes art. 145; it applies to the quadri of the alberghi minori too.<br>Flagged and kept as limitation quadri_absorption_extra_months: an individual element paid on 12 months still offsets the allowance in the 13th and 14th; the clause does not settle it. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel, none.shift_work. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -117,13 +118,6 @@ percentage: 0.95
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "turismo-federalberghi/sickness_net_basis · sickness · impact yes · open"
-    SICKNESS (art. 228, 2010 text p. 184): the CCNL integrates up to a share of the net daily pay without saying how the net pay is computed; the engine grosses up the INPS indemnity by the worker's INPS rate, as for the Commercio file. For fixed-term and seasonal workers no integration is due past the end of the contract (c.2).
-
-    **Applies when:** `sickness` applies.
-
-    **Remediation:** Model the net daily pay of art. 228 and the end of a fixed-term contract.
 
 !!! warning "turismo-federalberghi/guarantee_element_2027 · base_salary · impact yes · open"
     Art. 13 c. 10 (ipotesi 5 July 2024, pp. 11-12, read on the page images): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6s-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an integrative agreement was defined by 31 October 2026 after a platform was presented; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 July 2024, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the crisis exemption of comma 13 and the territorial agreements of comma 14.
@@ -362,6 +356,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     MONTHLY PAYMENTS: 14, art. 160 (tredicesima) and art. 161 (quattordicesima, paid with the July pay) as replaced by the renewal of 5 July 2024 (pp. 45-46).
     
     SENIORITY: six scatti triennali (art. 158, 2010 text pp. 140-141), fixed amounts per level from 1 May 1990.
+    
+    SICKNESS (art. 228, 2010 text p. 184): the CCNL integrates up to a share of the net daily pay without saying how the net pay is computed; the engine grosses up the INPS indemnity by the worker's INPS rate, as for the Commercio file. For fixed-term and seasonal workers no integration is due past the end of the contract (c.2). The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
     
 
 ## Raw data

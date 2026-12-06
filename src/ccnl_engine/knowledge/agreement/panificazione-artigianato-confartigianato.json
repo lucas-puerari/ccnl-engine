@@ -45,13 +45,15 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~90k"
+    "workers_estimate": "~90k",
+    "territorial_family": "panificazione-artigianato",
+    "territorial_coverage": "listed_provinces"
   },
   "coverage": {
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: base_salary = retribuzione tabellare of Art. 32 (paga base, ex contingenza and EDR conglobated) + Indennità speciale per panificazione of Art. 33, fixed per level: A1S=94.77, A1=88.06, A2=82.63, A3=75.92, A4=72.05, B1=92.19, B2=76.44, B3S=74.87, B3=72.56, B4=68.69. fixed_allowances=[] for all levels. No signed text establishes the 0.44 EUR 'ERR' some pay tables add, so it is not paid. Art. 31 confirms hourly divisor 173."
+        "text": "SALARY MODEL: base_salary = retribuzione tabellare of Art. 32 (paga base, ex contingenza and EDR conglobated) + Indennità speciale per panificazione of Art. 33, fixed per level: A1S=94.77, A1=88.06, A2=82.63, A3=75.92, A4=72.05, B1=92.19, B2=76.44, B3S=74.87, B3=72.56, B4=68.69. fixed_allowances=[] for all levels. The 0.44 EUR 'ERR' some pay tables add is the E.R.R. of the Veneto interconfederal agreement of 23/8/1989, paid in Veneto by the territorial table (see ERT (VENETO)), not a national element. Art. 31 confirms hourly divisor 173."
       },
       {
         "kind": "info",
@@ -85,31 +87,8 @@
         "monetary_impact": "no"
       },
       {
-        "kind": "simplification",
-        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the Veneto regional agreement for the artisan bakeries; no signed regional agreement was found to read its amounts, months, effects and validity, so it is not modelled.",
-        "capability": "territorial_supplement",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "ert_veneto",
-          "applies_when": {
-            "trigger": "outside_input",
-            "effective_until": "2026-01-01"
-          },
-          "remediation": "Source the signed Veneto regional agreement of the ERT and add it as a territorial element, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Alimentazione-Panificazione.pdf",
-              "sha256": "2ab763f9e92d2d073e953d39dbdf07deed118041b23094861394b148d2508966",
-              "title": "CNA, CCNL area alimentazione-panificazione 2010-2012: the regional level of bargaining (p. 34), no Veneto ERT"
-            },
-            {
-              "url": "https://www.cna.it/wp-content/uploads/2024/06/Accordo-di-rinnovo-CCNL-Area-Alimentazione-Panificazione-6-giugno-2024.pdf",
-              "sha256": "7956010f0f2b28a072c68bf7fb7cfd2c957aff893ecedfa916eb619a540afaae",
-              "title": "CNA, accordo di rinnovo 6 giugno 2024 (file unreadable); also read: the CNA index of the CCNLs and the EBAV documentation page, which hold no Veneto ERT agreement (search of 2026-12-02)"
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "ERT (VENETO): the Elemento Retributivo Territoriale of the CCRL Veneto panificazione and the E.R.R. of 0.44 a month are the bundled table territorial/panificazione-artigianato/veneto.json, paid to a worker whose PeriodFacts.work_province is a Veneto province (IT-BL, IT-PD, IT-RO, IT-TV, IT-VE, IT-VI, IT-VR); a province of another region owes neither and raises no issue, an unstated province leaves the run provisional with the non-blocking notice work_province_unknown, paid without them (meta.territorial_coverage listed_provinces). ERT: CCRL 25/7/2022 art. 29 p. 19 from 1/7/2022, extended to 31/12/2025 at the same amounts by the verbale of 17/12/2024 point 2 (p. 2), consolidated from January 2026 by the CCRL 26/1/2026 art. 32 A p. 22 with the same amounts and an open end (the CCRL keeps its effects until the renewal, art. 2); the level names of the CCRL tables are the level codes of this file. Omnicomprensivo: out of the TFR base and paid on no extra month (it includes the incidence on ferie and tredicesima). Professionalizzante apprentices get the ERT at their percentage in every period: the 2022 text excludes the apprentices in its first sentence and grants them the ERT at their percentage progression in the next; the specific grant prevails, as in the 2026 text (maintainer decision of 2026-12-06). E.R.R.: interconfederal agreement of 23/8/1989, CCRL 2022 art. 36 p. 22 from 1/1/2021 and CCRL 2026 art. 32 B p. 23; every employee, apprentices at a fixed 100%; out of the TFR base and on no extra month like the ERT (maintainer decision of 2026-12-06). This replaces the reading of 2026-12-05 that the ERT is a second-level element the caller states (maintainer decision of 2026-12-05: provincial and regional elements are modelled in the bundle). Paid 'per le ore effettivamente lavorate' (CCRL 2022 art. 29 p. 19, CCRL 2026 art. 32 A p. 22): by the maintainer decision of 2026-12-06 the monthly ERT loses 1/26 for each day (Monday to Saturday) of absence of the month the clause does not count as worked, floored at zero, before the part-time proration: ferie (the days of the event), sickness, an unpaid absence, a parental, paternity or extraordinary leave and any other absence; a permit in hours (ROL, ex festività, an unpaid absence of hours, hourly parental leave, nursing rest) counts its share of the worker's day, hours / (weekly hours / 6) with the stated part time or full time, else hours / (hourly divisor 173 / 26), at most one day per date. Each date counts once across all the events, and a permit on a date absent in full adds nothing (maintainer decision of 2026-12-06). Not deducted: an INAIL injury, the first 5 months of a maternity leave (from the start the event carries) and the L. 104/1992 permits; the assemblee, cariche sindacali and terapie salvavita have no input and are never deducted. The festività are not absences. The ERT is left out of the daily quota of an absence, which would deduct it again. The E.R.R. is paid flat: 'con le medesime modalità' of art. 32 B extends it to the dual apprentices."
       },
       {
         "kind": "info",
@@ -124,67 +103,16 @@
         "text": "APPRENTICESHIP gruppi A2, A3, B1, B2, B3S, B4 added from formazione-apprendistato.com panificazione table (medium-high confidence: secondary aggregator + IPSOA 2024 news confirm 2024 rinnovo structure). Semiannual progressions as per Art. 58 + Allegato apprendistato. Gruppo 1° (dest=A1, primary source UILA PDF) unchanged."
       },
       {
-        "kind": "simplification",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "inps_sector_rates_unsourced",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf",
-              "sha256": "83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f",
-              "title": "Assimpredil ANCE, aliquote INPS 2026: imprese edili industriali, no row for the artigianato outside construction"
-            },
-            {
-              "url": "https://confartigianatotreviso.it/uploads/file_circolare%20fiscale/Marzo2026/3.%20ALIQUOTE%20CONTRIBUTIVE%20INPS%202026%20PER%20ARTIGIANI%20E.pdf",
-              "sha256": "7958b64324de59503838df493fe64c489622dd877810f4fb77898fda2d296186",
-              "title": "Confartigianato Treviso, aliquote INPS 2026: the Gestione artigiani of the owners, not the employees"
-            },
-            {
-              "url": "https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/per-le-imprese/aliquote-contributive.html",
-              "sha256": "f09becf6924a1b3e01388bdff172cefcfd1735bc129b1baf38f941243fef091b",
-              "title": "INPS, aliquote contributive (2024): IVS 33% only, no artigianato split. Also read: INPS circ. 43/2026 and 70/2026 annexes (agriculture), circ. 90/2025 and 3/2006, the CCNL texts and tables of the artigianato CCNLs; five searches from 2026-11-01 to 2026-11-29 found no INPS or association table of the 2026 employee rates of the artigianato."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
       },
       {
         "kind": "info",
         "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate."
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (Art. 46): the CCNL integrates up to 100% of the normal pay net of the worker's deductions without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled.",
-        "capability": "sickness",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "sickness_net_basis",
-          "remediation": "Find a source (an interpretation of the parties, an INPS or Ministry text) that defines the net daily pay of Art. 46, align the computation, then resolve this limitation.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
-              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2",
-              "title": "PDF p. 99 (stampata p. 100), art. 46."
-            },
-            {
-              "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-              "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e",
-              "title": "PDF p. 59, art. 46 (scansione, OCR verificato sul corrispondente testo leggibile FLAI; a capo ricomposti)."
-            },
-            {
-              "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
-              "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db",
-              "title": "disciplina assegni di integrazione salariale FSBA, non il netto dell’integrazione per malattia dell’art. 46."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "SICKNESS (Art. 46): the CCNL integrates up to 100% of the normal pay net of the worker's deductions without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -2215,7 +2143,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "f03a62f8e57d307695800e6129256cecf01418c5acf13393cadb49537f983a9a",
+    "source_hash": "7dbdd6640cab2b8e505f15e58881b9714b45dcab4cc4d96a4de8aca09500f429",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2803,6 +2731,146 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes[special_allowance_in_base]"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-panificazione-artigianato-confartigianato-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+            "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.sickness_net_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-panificazione-artigianato-confartigianato-inps-artigianato",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf",
+            "sha256": "3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/07/Circolare_14230/Allegati/14318_Circolare-numero-70-del-26-07-2023.pdf",
+            "sha256": "e464509f94b52b0a74e5cecddbb9f809f82a5fff2a0cfe7990f13fc666fe1431"
+          }
+        ],
+        "findings": [
+          "The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.inps_sector_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-panificazione-artigianato-confartigianato-decision-b",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "A reading the texts leave open, settled by the maintainer decision of 2026-12-05: ert_veneto.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf",
+            "sha256": "3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/07/Circolare_14230/Allegati/14318_Circolare-numero-70-del-26-07-2023.pdf",
+            "sha256": "e464509f94b52b0a74e5cecddbb9f809f82a5fff2a0cfe7990f13fc666fe1431"
+          }
+        ],
+        "findings": [
+          "The ERT is an element of the Veneto territorial agreement: a fact of the employer the caller states as a second-level element (EmployerProfile.second_level_elements), as every territorial supplement (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.ert_veneto"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-panificazione-ert-veneto-table",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The ERT and E.R.R. of the CCRL Veneto panificazione as a bundled territorial table, by the maintainer decisions of 2026-12-05 (provincial and regional elements in the bundle) and 2026-12-06 (apprentices, E.R.R.).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+            "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+          },
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/proroga-CCRL-Alimentaristi-17-12-24.pdf",
+            "sha256": "5677afdb9ea96a2c010dec909f09ecd15c64feade2b6915b7a02158908909710"
+          },
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+            "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+          }
+        ],
+        "findings": [
+          "The ERT amounts of the ten levels, read on the signed pages (CCRL 2022 p. 19, CCRL 2026 p. 22), are the same in 2022-2025 and from 2026; the verbale of 17/12/2024 (point 2, p. 2) extends the 2022 amounts to 31/12/2025.",
+          "The ERT is omnicomprensivo, out of the TFR base, paid per hour worked and to professionalizzante apprentices at their percentage; the E.R.R. of 0.44 a month (CCRL 2022 art. 36 p. 22, CCRL 2026 art. 32 B p. 23) is a separate element, apprentices at 100%.",
+          "The reading of 2026-12-05 (the ERT a second-level element the caller states) is replaced by the table territorial/panificazione-artigianato/veneto.json; the per-hour payment is the open limitation territorial_worked_hours."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.ert_veneto",
+          "coverage.notes.ert_worked_hours",
+          "meta.territorial_family",
+          "territorial/panificazione-artigianato/veneto.json"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-panificazione-ert-veneto-absence-days",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "A reading the texts leave open, settled by the maintainer decision of 2026-12-06: the ERT paid on the hours worked (territorial_worked_hours).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-Alimentaristi-PMI-Panificatori-25-07-2022.pdf",
+            "sha256": "896ff1f58c08f0a654581af7f72cc523e45f5f2e7ee5be653028bfa3505968ed"
+          },
+          {
+            "url": "https://www.ebav.it/wp-content/uploads/2019/03/CCRL-Alimentaristi-firmato-26-01-26.pdf",
+            "sha256": "858fc327bab6982f0b31f7c55e55b365796dee4c4089ef7f3dfc43912b141b0f"
+          }
+        ],
+        "findings": [
+          "The ERT 'per le ore effettivamente lavorate' is the monthly amount less 1/26 per day of absence not counted as worked, floored at zero, computed from the absence and leave events of the run (maintainer decision of 2026-12-06); the open limitation territorial_worked_hours is closed and removed."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.ert_veneto",
+          "coverage.notes.ert_worked_hours",
+          "territorial/panificazione-artigianato/veneto.json"
         ]
       }
     ],

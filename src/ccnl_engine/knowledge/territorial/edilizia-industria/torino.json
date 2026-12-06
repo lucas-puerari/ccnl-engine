@@ -1,0 +1,1212 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-TO"
+  ],
+  "description": "Cassa Edile di Torino (CCNL edilizia industria)",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "document_id": "cassa-edile-torino-contributi-2026",
+      "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+      "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+    },
+    {
+      "document_id": "ance-torino-accordo-evr-2025",
+      "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+      "kind": "associazione",
+      "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+      "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+    },
+    {
+      "document_id": "ance-torino-acpl-2023-05-31",
+      "title": "Accordo collettivo provinciale ANCE Torino 31 maggio 2023 (in force 1 June 2023 to 31 December 2025)",
+      "kind": "associazione",
+      "url": "https://www.cassaedile.torino.it/media/cabinet/2024/06/docs/ANCE_ACPL_31maggio2023.pdf",
+      "sha256": "a43744e357f7c12a65aeeb9135897c37549d38b3b4dedaed035396fd9234ea63"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore: amounts not found in the documents of the Cassa. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "percentage_base": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amounts not found in the documents of the Cassa. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai 2025 per ordinary hour actually worked in 2025, at most 173 a month (accordo 8 luglio 2025, workers in force on that day); no 2026 amount found. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "Operaio comune - 1° livello 0,22 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "Operaio qualificato – 2° livello 0,26 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "Operaio specializzato – 3° livello 0,29 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "Operaio 4° livello 0,31 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-torino-accordo-evr-2025",
+            "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+            "kind": "associazione",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+            "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+          },
+          "quote": "Operaio comune - 1° livello 0,22 euro",
+          "page": "5",
+          "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati 2025, monthly for the days of ordinary work in 2025 (accordo 8 luglio 2025); no 2026 amount found. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "38.42",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "1°livello 38,42 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "44.96",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "2°livello 44,96 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "49.95",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "3°livello 49,95 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "53.80",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "4°livello 53,80 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "57.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "5°livello 57,64 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "69.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "6°livello 69,16 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "76.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-torino-accordo-evr-2025",
+                    "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+                    "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+                  },
+                  "quote": "7°livello 76,85 euro",
+                  "page": "5",
+                  "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-torino-accordo-evr-2025",
+            "title": "ANCE Torino, verbale di accordo provinciale 8 luglio 2025, EVR anno 2025",
+            "kind": "associazione",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2025/07/ANCE_ACCORDO_EVR_2025.pdf",
+            "sha256": "66dfb50869b8b45a58dc322a8c6d6fd9a44a4f99e9b989d9936e9f6c76fc436c"
+          },
+          "quote": "1°livello 38,42 euro",
+          "page": "5",
+          "section": "Allegato n. 2, Tabella 1, EVR importi anno 2025, misura del 3,6%"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva del servizio di mensa operai, 0.65 EUR per hour (ACPL 31 maggio 2023, Allegato VII, valid to 31 December 2025); no amount found from 2026. Not owed where the employer runs the canteen.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-01-01",
+            "value": "0.65",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-torino-acpl-2023-05-31",
+                  "title": "Accordo collettivo provinciale ANCE Torino 31 maggio 2023 (in force 1 June 2023 to 31 December 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedile.torino.it/media/cabinet/2024/06/docs/ANCE_ACPL_31maggio2023.pdf",
+                  "sha256": "a43744e357f7c12a65aeeb9135897c37549d38b3b4dedaed035396fd9234ea63"
+                },
+                "quote": "L'indennità sostitutiva del servizio di mensa per gli Operai è incrementata ad € 0,65 orari a decorrere dal 1° giugno 2023.",
+                "page": "12",
+                "section": "Allegato VII, Indennità di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-torino-acpl-2023-05-31",
+            "title": "Accordo collettivo provinciale ANCE Torino 31 maggio 2023 (in force 1 June 2023 to 31 December 2025)",
+            "kind": "associazione",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2024/06/docs/ANCE_ACPL_31maggio2023.pdf",
+            "sha256": "a43744e357f7c12a65aeeb9135897c37549d38b3b4dedaed035396fd9234ea63"
+          },
+          "quote": "L'indennità sostitutiva del servizio di mensa per gli Operai è incrementata ad € 0,65 orari a decorrere dal 1° giugno 2023.",
+          "page": "12",
+          "section": "Allegato VII, Indennità di mensa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva del servizio di mensa impiegati, 5.20 EUR a day, or a ticket of that value (ACPL 31 maggio 2023, Allegato VII, valid to 31 December 2025); no amount found from 2026. Indennità sostitutiva di mensa per day of presence, owed only when the employer runs no canteen or equivalent service; the exemption up to 5.29 EUR a day (TUIR art. 51 c. 2 lett. c) is not applied.",
+      "kind": "daily_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-01-01",
+            "value": "5.20",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-torino-acpl-2023-05-31",
+                  "title": "Accordo collettivo provinciale ANCE Torino 31 maggio 2023 (in force 1 June 2023 to 31 December 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedile.torino.it/media/cabinet/2024/06/docs/ANCE_ACPL_31maggio2023.pdf",
+                  "sha256": "a43744e357f7c12a65aeeb9135897c37549d38b3b4dedaed035396fd9234ea63"
+                },
+                "quote": "Con pari decorrenza l'indennità sostitutiva del servizio di mensa per gli impiegati è incrementata ad € 5,20 giornalieri",
+                "page": "12",
+                "section": "Allegato VII, Indennità di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-torino-acpl-2023-05-31",
+            "title": "Accordo collettivo provinciale ANCE Torino 31 maggio 2023 (in force 1 June 2023 to 31 December 2025)",
+            "kind": "associazione",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2024/06/docs/ANCE_ACPL_31maggio2023.pdf",
+            "sha256": "a43744e357f7c12a65aeeb9135897c37549d38b3b4dedaed035396fd9234ea63"
+          },
+          "quote": "Con pari decorrenza l'indennità sostitutiva del servizio di mensa per gli impiegati è incrementata ad € 5,20 giornalieri",
+          "page": "12",
+          "section": "Allegato VII, Indennità di mensa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (Cassa Edile di Torino, base with the mensa)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0187",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-torino-contributi-2026",
+                  "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+                  "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+                },
+                "quote": "Contributo CASSA EDILE 0,38% 1,87% 2,25% Imp. Contributivo 1",
+                "page": "1",
+                "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base of its note: '1) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind. e art. 25 CCNL Artigiane, più la mensa ACPL art. 3' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its",
+        "mensa"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0038",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-torino-contributi-2026",
+                  "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+                  "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+                },
+                "quote": "Contributo CASSA EDILE 0,38% 1,87% 2,25% Imp. Contributivo 1",
+                "page": "1",
+                "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base of its note: '1) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind. e art. 25 CCNL Artigiane, più la mensa ACPL art. 3' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-torino-contributi-2026",
+            "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+            "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+          },
+          "quote": "Contributo CASSA EDILE 0,38% 1,87% 2,25% Imp. Contributivo 1",
+          "page": "1",
+          "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line on the base of its note: '1) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind. e art. 25 CCNL Artigiane, più la mensa ACPL art. 3' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "Contributo F.S.C. Formazione Sicurezza Costruzioni (Cassa Edile di Torino, base with the mensa)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-torino-contributi-2026",
+                  "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+                  "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+                },
+                "quote": "Contributo F.S.C. Formazione Sicurezza Costruzioni -- 1,00% 1,00% Imp. Contributivo 1",
+                "page": "1",
+                "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base of its note: '1) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind. e art. 25 CCNL Artigiane, più la mensa ACPL art. 3' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its",
+        "mensa"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-torino-contributi-2026",
+            "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+            "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+          },
+          "quote": "Contributo F.S.C. Formazione Sicurezza Costruzioni -- 1,00% 1,00% Imp. Contributivo 1",
+          "page": "1",
+          "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line on the base of its note: '1) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind. e art. 25 CCNL Artigiane, più la mensa ACPL art. 3' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Contributo Fondo prepensionamento (Cassa Edile di Torino, base without the mensa)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-torino-contributi-2026",
+                  "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+                  "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+                },
+                "quote": "Contributo Fondo prepensionamento -- 0,20% 0,20% Imp. Contributivo senza mensa 3",
+                "page": "1",
+                "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-torino-contributi-2026",
+            "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+            "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+          },
+          "quote": "Contributo Fondo prepensionamento -- 0,20% 0,20% Imp. Contributivo senza mensa 3",
+          "page": "1",
+          "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Contributo Fondo territoriale per la qualificazione del settore (Cassa Edile di Torino, base without the mensa)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-torino-contributi-2026",
+                  "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+                  "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+                },
+                "quote": "Contributo Fondo territoriale per la qualif.one del settore -- 0,20% 0,20% Imp. Contributivo senza mensa 3-8",
+                "page": "1",
+                "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-torino-contributi-2026",
+            "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+            "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+          },
+          "quote": "Contributo Fondo territoriale per la qualif.one del settore -- 0,20% 0,20% Imp. Contributivo senza mensa 3-8",
+          "page": "1",
+          "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "Contributo F.N.A.P.E. anzianità professionale edile (Cassa Edile di Torino, base without the mensa; the minimum of 160 hours and 45 EUR a month is not applied)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.028",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-torino-contributi-2026",
+                  "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+                  "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+                },
+                "quote": "Contributo F.N.A.P.E. Anzianità Professionale Edile -- 2,80% 2,80% Imp. Contributivo senza mensa 3-5",
+                "page": "1",
+                "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-torino-contributi-2026",
+            "title": "Cassa Edile di Torino: contributi e accantonamenti dal 1/01/2026 (imprese non interinali)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+            "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+          },
+          "quote": "Contributo F.N.A.P.E. Anzianità Professionale Edile -- 2,80% 2,80% Imp. Contributivo senza mensa 3-5",
+          "page": "1",
+          "section": "Contributi e accantonamenti decorrenza dal 1/01/2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+      }
+    }
+  ]
+}

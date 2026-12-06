@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -124,6 +124,15 @@ class CCNLMeta(BaseModel):
             88/1989), when more than one; ``tax_sector`` is among them and
             ``EmployerProfile.inps_sector`` chooses.  ``None``: every
             employer is in ``tax_sector``.
+        territorial_family: Family of the provincial tables of the CCNL
+            (``knowledge/territorial/<family>/``), selected by
+            ``PeriodFacts.work_province``; ``None`` when the CCNL has none.
+        territorial_coverage: Where the family has tables:
+            ``every_province`` (a Cassa Edile in each province: a province
+            without a table is a gap of the bundle) or ``listed_provinces``
+            (a regional agreement of some regions only: a province no table
+            covers owes no element, and an unstated province leaves the run
+            provisional).
         cigo_activities: Activities covered by the ordinary wage integration
             contribution in addition to, or instead of, the generic sector
             rate. An empty set leaves the sector rates unchanged.
@@ -149,6 +158,10 @@ class CCNLMeta(BaseModel):
     public_pension_fund: PublicPensionFund | None = None
     public_life_insurance: bool | None = None
     inps_sectors: frozenset[TaxSector] | None = Field(None, min_length=2)
+    territorial_family: str | None = Field(None, pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
+    territorial_coverage: Literal["every_province", "listed_provinces"] = (
+        "every_province"
+    )
     cigo_activities: frozenset[EmployerActivity] = frozenset()
     cigo_provenance: RuleProvenance | None = None
 
@@ -186,6 +199,14 @@ class CCNLMeta(BaseModel):
         stated = (self.public_pension_fund, self.public_life_insurance)
         if any(value is not None for value in stated) and not public:
             msg = "public funds are for the public administrations only"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_territorial_coverage(self) -> CCNLMeta:
+        listed = self.territorial_coverage == "listed_provinces"
+        if listed and self.territorial_family is None:
+            msg = "territorial_coverage listed_provinces needs a territorial_family"
             raise ValueError(msg)
         return self
 

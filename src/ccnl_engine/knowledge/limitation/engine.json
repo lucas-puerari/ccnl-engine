@@ -300,7 +300,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "anas",
         "bancari-abi",
         "chimica-affini-pmi-unionchimica",
         "edilizia-artigianato-cna",
@@ -317,9 +316,9 @@
       "id": "sickness_cumulation_equity",
       "capability": "sickness",
       "variant": "comporto_cumulation_by_equity",
-      "summary": "The CCNL sets the comporto (180 days, arts. 61-62 of the operai agricoli e florovivaisti) without saying whether separate episodes are summed or over which window, and the law gives no default: art. 2110 c. 2 c.c. leaves the period to the law, the usages or equity, and Cass. 23596/2018 has the judge set both limits of the comporto per sommatoria by equity. The engine counts the comporto over one episode and its relapses; a judge may sum separate episodes. The run is affected when an earlier episode outside the relapse chain is recorded.",
+      "summary": "The CCNL sets the comporto (180 days, arts. 61-62 of the operai agricoli e florovivaisti) without saying whether separate episodes are summed or over which window, and the law gives no default: art. 2110 c. 2 c.c. leaves the period to the law, the usages or equity, and Cass. 23596/2018 has the judge set both limits of the comporto per sommatoria by equity. The engine counts the comporto over one episode and its relapses; a judge may sum separate episodes. The run is affected when an earlier episode outside the relapse chain is recorded. The comporto counted over one episode and its relapses is the rule where the CCNL does not sum separate episodes (maintainer decision of 2026-12-05).",
       "monetary_impact": "unknown",
-      "status": "unsourced",
+      "status": "resolved",
       "rulesets": [
         "operai-agricoli-florovivaisti",
         "tabacco-apti"
@@ -328,34 +327,7 @@
         "trigger": "path"
       },
       "source": "ccnl_engine.sickness.issue.handlers (episode limitations)",
-      "remediation": "None from the sources: the window is set by a judge case by case; a provincial contract or usage that sets it can be added as the sickness rule of the CCNL.",
-      "searched": [
-        {
-          "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
-          "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c",
-          "title": "CCNL operai agricoli e florovivaisti 2022-2025, arts. 61-63 (PDF pp. 60-62): 180 days of conservazione del posto, no window."
-        },
-        {
-          "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
-          "sha256": "8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3",
-          "title": "Tabacco sciolto, renewal of 02/07/2025, art. 34 (PDF pp. 8-9), and CCNL 2017-2020 art. 34: the operai keep the job 180 days and are paid to the 180th day of the illness, no window over separate episodes (the impiegati sum their interruptions unless one year apart, modelled)."
-        },
-        {
-          "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
-          "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa",
-          "title": "Verbale di rinnovo 28 maggio 2026, arts. 61-62 (PDF pp. 37-38): the 180 days unchanged, no window."
-        },
-        {
-          "url": "https://www.brocardi.it/codice-civile/libro-quinto/titolo-ii/capo-i/sezione-iii/art2110.html",
-          "sha256": "b20326bf71555194c341887ac7cc83768d6ce81246169c38714e266c2b42b480",
-          "title": "Art. 2110 c. 2 c.c.: 'decorso il periodo stabilito dalla legge [...], dagli usi o secondo equità'."
-        },
-        {
-          "url": "https://www.brocardi.it/massimario/49070.html",
-          "sha256": "3ec18a972b28910e23c567c8429065a31b950911e037a4d08fd25fefb0e878e8",
-          "title": "Cass. civ. sez. lav. 23596/2018, massima: 'il comporto per sommatoria, ove la contrattazione non lo preveda e non vi siano usi utilmente richiamabili, va determinato dal giudice con impiego della cd. equità integrativa'."
-        }
-      ]
+      "remediation": "None from the sources: the window is set by a judge case by case; a provincial contract or usage that sets it can be added as the sickness rule of the CCNL."
     },
     {
       "id": "provisional_ruleset",
@@ -3305,18 +3277,11 @@
       "monetary_impact": "yes",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
         "edilizia-ance",
         "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",
-        "esercizi-cinematografici-anec",
         "legno-arredamento-federlegno",
-        "noleggio-autobus-conducente-anav",
-        "pelli-cuoio-industria-assopellettieri",
-        "portieri-fabbricati-confedilizia",
-        "radiotelevisive-radiofonico",
-        "tessile-moda-artigianato-confartigianato",
-        "vigilanza-privata-federdat-sf"
+        "tessile-moda-artigianato-confartigianato"
       ],
       "applies_when": {
         "trigger": "path"

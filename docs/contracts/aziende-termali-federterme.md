@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | bilateral_funds, inps_employer, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-10-08 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -69,6 +69,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether apprentices accrue seniority increments. | confirmed | Arts. 13 and 36 do not settle whether apprentices accrue the increments (a conditional reference only): apprentice_seniority declared an unsourced residual. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:night]: the bundle already has a night band; bands[2:rest_day]: the bundle already has a rest_day band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; bands[5:night_shift]: the bundle already has a night_shift band; bands[6:day_shift]: the bundle already has a day_shift band; travel: kind expenses_only applied by hand. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime (art. 24) and the deduction of hours not worked (art. 35) of the CCNL 2024-2027, signed text read on the page images. | corrected | The file had no overtime band and no absence rule. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-05 | claude-opus-5-5 (ai) | Readings the signed text leaves open, settled by the maintainer decisions of 2026-12-05: ebiterme_fontur_funds. | corrected | No EBITERME contribution beyond the 0.20% Osservatorio levy: the signed text fixes no separate amount; the 15 euro first-enrolment fee is an enrolment event outside the ordinary payslip (maintainer decision of 2026-12-05). |
+| 2026-12-05 | claude-opus-5-5 (ai) | INPS sector of the employers of the CCNL against the INPS classification manual. | corrected | The stabilimenti termali (96.04.20) have CSC 11807 (industria) and 70708 (terziario) in the INPS manual (p. 283): the employer states its sector; terziario stays the default with a missing_fact blocker. |
 
 ## Salary table
 
@@ -120,27 +123,6 @@ under-level: `1`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "aziende-termali-federterme/terziario_inps_rates_unverified · inps_employer · impact unknown · open"
-    SIMPLIFICATION: tax_sector='terziario'. Following H05B (Federturismo Confindustria) precedent. Federterme is Confindustria-affiliated; sector uses terziario INPS rates. Not verified against INPS circular. Impact on employer_cost_annual.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Verify the terziario INPS rates for Federterme employers against the INPS circular.
-
-!!! warning "aziende-termali-federterme/ebiterme_fontur_funds · bilateral_funds · impact yes · open"
-    SIMPLIFICATION: The Observatorio monthly levy and the annual FONTUR health contribution are accrued, but the EUR 15 one-time first-enrolment employer fee, annual upfront remittance and first-year proration are not automatically posted. Fixed-term written opt-in and non-worked-month recovery are not represented; no separate EBITERME payment amount is established by the cited clauses. Employer cost can be understated at first enrolment.
-
-    **Applies when:** `bilateral_funds` applies.
-
-    **Remediation:** Supply the known first-enrolment fee as a bilateral fund event; establish any separate EBITERME contribution from an official source and model enrolment timing and fixed-term opt-in before removing this limitation.
-
-!!! warning "aziende-termali-federterme/apprentice_seniority · seniority · impact unknown · unsourced"
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
-
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.
 
 !!! note "apprenticeship_midpoint_allowances · base_salary · impact yes · resolved"
     A midpoint_to_destination period pays the mean of the whole monthly pay of the pay level and the destination level: base salary and every active fixed allowance (an allowance of one level counts as zero on the other); the base takes the rest of the rounded mean of the totals. A CCNL whose text leaves the averaged components open carries its own limitation <ccnl_id>/apprenticeship_midpoint_components, recorded on the midpoint path.
@@ -328,6 +310,12 @@ Each simplification below is a model limitation of the registry. An open limitat
     Apprenticeship: apprendistato professionalizzante (Art. 13), under-classification model. Three tracks: L5 (18 months, first half at L6, second half at midpoint L6-L5); L4+L4S (24 months, first half 2 below, second half 1 below); L3 (36 months, first half 2 below, second half 1 below). Higher levels (1SA, 1SB, 1, 2) have no duration specified in Art. 13 and are not modelled. Art. 13 lett. g (CCNL 2024-2027 PDF, p. 22): for the second half the pay of level 6 is 'maggiorato di un importo pari al 50% del differenziale previsto tra il 5° e il 6° livello': the engine pays the mean of the whole monthly pay (minimo, contingenza, EDR) of the two levels.
     
     TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement).
+    
+    INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of 2021 (annex 1 to INPS message 2185/2021, PDF p. 283) gives the stabilimenti termali (ATECO 2007 96.04.20) both CSC 11807 (industria, 'Societa' sportive, idrotermali', p. 36) and CSC 70708 (terziario); INPS circ. 67/2022 annex 1 (p. 3) lists the same two codes, and an albergo termale whose main activity is lodging is 55.10.00, CSC 70501 (terziario, p. 207). meta.inps_sectors lists terziario and industria and EmployerProfile.inps_sector chooses; without it the run reads the terziario and has a missing_fact inps_sector blocker.
+    
+    BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount; the 15 euro first-enrolment fee of art. 77 III is an enrolment event outside the ordinary payslip (maintainer decision of 2026-12-05).
+    
+    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
 
 ## Raw data

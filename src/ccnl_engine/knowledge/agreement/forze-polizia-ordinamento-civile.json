@@ -3989,7 +3989,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "9debd4d82319de92c10005027dc2b40293f6eddd10891316eacd9333cbd10b4f",
+    "source_hash": "8ba27925d53cacd50b3919788602b4e914fe15f055ba3d6acdfaa7bf02d2229e",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4156,7 +4156,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4171,7 +4171,7 @@
               "section": "Art. 14 c. 1 lett. a",
               "quote": "4,30 per ciascuna ora;"
             },
-            "transformation": "Presenza notturna in turni di servizio tra le ore 22 e le ore 6; Polizia di Stato e Polizia penitenziaria.",
+            "transformation": "Presenza notturna in turni di servizio tra le ore 22 e le ore 6; Polizia di Stato e Polizia penitenziaria. Hours paid apart: false (p. 41: \"impiegato in turni di servizio, effettuati tra le\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -4240,7 +4240,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4255,7 +4255,7 @@
               "section": "Art. 10 c. 1",
               "quote": "di lavoro giornaliero, è rideterminata in euro 12,00."
             },
-            "transformation": "Servizio ordinario nel riposo settimanale o nel festivo infrasettimanale per inderogabili esigenze; resta il diritto al recupero.",
+            "transformation": "Servizio ordinario nel riposo settimanale o nel festivo infrasettimanale per inderogabili esigenze; resta il diritto al recupero. Hours paid apart: false (p. 39: \"Fermo restando il diritto al recupero, al personale che per sopravvenute inderogabili esigenze di servizio sia\nchiamato dall’Amministrazione a prestare servizio nel giorno destinato al riposo settimanale o nel festivo infrasetti-\nmanale, a decorrere dal 31 dicembre 2021 e a valere dal 2022, l’indenn\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -4383,6 +4383,52 @@
         },
         "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only; art. 5 names the 'Stato, enti pubblici e datori privati', and the maintainer decided on 2026-11-15 that it applies to public employment (documents read: https://www.gazzettaufficiale.it/eli/gu/2025/04/18/91/so/12/sg/pdf, sha256 7178cab9d4e678ca1e4f80c9bc99379147e126e763809f53aa3730fdf68f19e1; https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf, sha256 fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03; https://www.gazzettaufficiale.it/do/atto/serie_generale/caricaPdf?cdimg=009G006100000080110001&dgu=2009-05-25&art.dataPubblicazioneGazzetta=2009-05-25&art.codiceRedazionale=009G0061&art.num=8&art.tiposerie=SG, sha256 f4381f3159827b5938036bd536f7ebe3a8806528eb5a9900e19861b30d00b606; https://www.gazzettaufficiale.it/do/atto/serie_generale/caricaPdf?cdimg=009G006100000080110002&dgu=2009-05-25&art.dataPubblicazioneGazzetta=2009-05-25&art.codiceRedazionale=009G0061&art.num=8&art.tiposerie=SG, sha256 ccd1b5f35e50accc4a6d49f48aeb5a772ac8b9fa0206d441e66f0d7b386abf0f)"
       }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "24",
+          "hours_until": null,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "24.00"
+              }
+            ]
+          }
+        }
+      ],
+      "mission_duration": true,
+      "tfr_base": "none",
+      "outside_municipality_only": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "dpr-57-2022-gu",
+            "title": "DPR 20 aprile 2022, n. 57 (GU S.O. 21 del 31/05/2022)",
+            "kind": "legge",
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+          },
+          "page": "38",
+          "section": "Art. 9, comma 1, lett. a",
+          "quote": "l’indennità di missione prevista dall’articolo 1, primo comma, della legge 18 dicembre 1973, n. 836, per il personale di cui all’articolo 1 del presente decreto è rideterminata in euro 24,00;"
+        },
+        "transformation": "24,00 euro for every 24 hours of the mission (L. 836/1973 art. 1: 'per ogni 24 ore'), from 2022; earlier amounts are a declared missing gap.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-forze-polizia-ordinamento-civile-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -4461,6 +4507,48 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-forze-polizia-ordinamento-civile-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The indennità di missione against DPR 57/2022 art. 9.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-forze-polizia-ordinamento-civile-paid-apart",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+          }
+        ],
+        "findings": [
+          "2 bands had no hours_paid_apart."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands.hours_paid_apart"
         ]
       }
     ]

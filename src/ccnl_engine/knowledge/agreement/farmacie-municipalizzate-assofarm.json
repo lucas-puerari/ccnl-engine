@@ -85,27 +85,8 @@
         "text": "Headcount: 6,389 workers, 335 employers (ASSOFARM primary source)."
       },
       {
-        "kind": "simplification",
-        "text": "INPS RATES. Terziario proxy used. ASSOFARM entities operate as aziende speciali or società di gestione farmacia (private-law entities under municipal control); the contract is registered CNEL H124 and negotiated by UGL Terziario — standard private-sector INPS regime (terziario) is the expected classification. Note: CCNL text references \"INPS Gestione ex INPDAP\" in benefit provisions, suggesting legacy workers transferred from public-sector management may retain the ex-INPDAP pension regime — contribution rates for those workers differ. No sector-specific INPS circular identified; kitech.it does not list a dedicated contribution table for farmacie municipalizzate. Simplification retained.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "terziario_rates_proxy",
-          "remediation": "Verify the INPS classification against a sector circular, including ex-INPDAP legacy workers.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
-              "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365",
-              "title": "CCNL 2022-2024 (scan, OCR): the only mention of the gestione ex INPDAP is a dismissal cause (art. 42 c. 1 e, p. 31); no INPS classification of the employers, no rule on which workers stay in the ex INPDAP regime."
-            },
-            {
-              "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
-              "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87",
-              "title": "Accordo definitivo 22/10/2026: no INPS classification. Searched on 2026-12-02."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "INPS RATES. Terziario proxy used. ASSOFARM entities operate as aziende speciali or società di gestione farmacia (private-law entities under municipal control); the contract is registered CNEL H124 and negotiated by UGL Terziario — standard private-sector INPS regime (terziario) is the expected classification. Note: CCNL text references \"INPS Gestione ex INPDAP\" in benefit provisions, suggesting legacy workers transferred from public-sector management may retain the ex-INPDAP pension regime — contribution rates for those workers differ. No sector-specific INPS circular identified; kitech.it does not list a dedicated contribution table for farmacie municipalizzate. Simplification retained. The terziario rates are the default: a società partecipata is classified by its activity (retail pharmacy), and for an azienda speciale (CSC 2.02.02, INPS circ. 53/2024) the INPS gives the terziario minor rates (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -357,6 +338,27 @@
           "parameters.una_tantum[UT_2027].period_reductions",
           "coverage.notes[una_tantum_aspettativa]",
           "coverage.notes[former_level_6_seniority]"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-farmacie-municipalizzate-assofarm-decision",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "A reading the signed texts leave open, settled by the maintainer decision of 2026-12-05: terziario_rates_proxy.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2026/10/03299_54dfff78-a8e5-49c5-9e3d-880f4e4c5a1b-1.pdf",
+            "sha256": "f2d483ad43109956a4cc7e51bda2dfe5883da8e4cf43222464fb433e3f200c87"
+          }
+        ],
+        "findings": [
+          "The terziario rates are the default: a società partecipata is classified by its activity (retail pharmacy), and for an azienda speciale (CSC 2.02.02, INPS circ. 53/2024) the INPS gives the terziario minor rates (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.terziario_rates_proxy"
         ]
       }
     ]
@@ -3678,7 +3680,7 @@
     "effective_until": null,
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "5cd536eb9abc60203544bd7ea0a74d4132cbe8cdcffe57a7000aec8b83768240",
+    "source_hash": "1a1d3d3b0c7ba9082502d98e0aa2913ffe895bed14d7a3557a57dfec0446e04a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

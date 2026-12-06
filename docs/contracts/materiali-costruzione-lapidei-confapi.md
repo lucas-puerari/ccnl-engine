@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-09-09 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2025-01-01 |
 
 ## Review history
@@ -66,6 +66,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:holiday_compensatory_rest], bands[3:night_shift], bands[4:day_shift].<br>Left out: travel: kind share applied by hand. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Fondapi contractual contribution, Fondapi rates, EDR and collective superminimo by level, seniority increments: quotes located in the cited file by sha256 and page, values read against the quotes. | confirmed | 39 values checked against the CCNL text of 9 September 2025: all equal to the bundle.<br>The contractual Fondapi contribution runs from 1 January 2022 (art. 39 c. 1); the bundle periods start in 2026, inside the window. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; bands[3:night_shift]: the bundle already has a night_shift band; bands[4:day_shift]: the bundle already has a day_shift band; travel: kind share applied by hand. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 4 bands had no hours_paid_apart. |
 
 ## Salary table
 

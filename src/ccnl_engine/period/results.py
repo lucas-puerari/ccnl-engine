@@ -195,6 +195,11 @@ class PeriodResult:
         return self.assurance.is_employer_cost_complete
 
     @property
+    def notices(self) -> tuple[CalculationIssue, ...]:
+        """Issues that do not block the payment (``blocks`` false)."""
+        return tuple(issue for issue in self.issues if not issue.blocks)
+
+    @property
     def blockers(self) -> tuple[ResultBlocker, ...]:
         """Every reason the amounts of this result cannot be paid."""
         return self.assurance.blockers

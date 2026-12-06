@@ -10,7 +10,7 @@
       "reason": "Private radio and television broadcasters, television and multimedia section.",
       "related": []
     },
-    "tax_sector": "industria",
+    "tax_sector": "spettacolo",
     "signatories": [
       "Confindustria Radio Televisioni",
       "ANICA",
@@ -69,60 +69,16 @@
         "text": "Apprenticeship (Art. 27): professionalizzante, percentage type. TV L3 max 24 months; TV L4-L6 max 48-60 months (same % schedule). Levels L7-L9 not accessible via apprenticeship per Art. 27."
       },
       {
-        "kind": "simplification",
-        "text": "INPS rates reuse existing 2026-industria.json (tax_sector=industria). No bilateral fund substitution for broadcasting sector identified; standard Confindustria INPS rates apply.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "inps_rates_reused_unverified",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Confirm the 2026 INPS rates of the broadcasters (industria, CIGO vs FIS by size) against the INPS circular, and route the roles insured in the ex-ENPALS FPLS to that regime."
-        }
+        "kind": "source",
+        "text": "INPS: the employees of radio and television companies, administrative and technical staff included, are insured with the FPLS (D.M. 15 March 2005, G.U. 80/2005, voce 17: 'impiegati amministrativi e tecnici dipendenti [...] dalle imprese radiofoniche, televisive o di audiovisivi'). The broadcasters have CSC 1.18.08 (ATECO 60.10/60.20, INPS circ. 80/2014 all. 1, p. 201) but are outside the CIGO of art. 10 D.Lgs. 148/2015, so they pay the FIS and, over 15 employees, the CIGS. The FPLS minor rates of a permanent worker (malattia 2.22 for every category, maternità 0.46, CUAF 0.68, NASpI 1.61, Fondo garanzia 0.20; INPS circ. 124/2017 and 56/2024) with FIS and CIGS give the same totals as the terziario totals (malattia 2.44 + maternità 0.24): the spettacolo sector holds them with the FPLS solidarity above the massimali and the daily bands of the workers enrolled by 1995 (contribution/2026/spettacolo.json)."
       },
       {
         "kind": "info",
         "text": "Apprenticeship open tail: Art. 27 sets 24-month max for L3 (breve track). The final period {18, null, 0.90} cannot be closed to {18, 24, 0.90} because the engine schema requires the last apprenticeship period to be open-ended (validate_open_sequence). A query past month 24 is outside the contract duration and should not arise in normal use."
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
-              "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
-              "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
-              "sha256": "ccc821ea357f2a323ad6a0f8583ec1b8efa4730d6586d3d83644336341cb7334",
-              "title": "Read for the apprentice seniority (research of 13-14 November 2026): no clause on whether apprentices accrue the level increments or an amount of their own."
-            },
-            {
-              "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
-              "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db",
-              "title": "PDF p. 28 (stampata p. 24), d.lgs. 81/2015, art. 42, comma 5 e lett. b. Nessun importo di scatto è previsto in questa disposizione."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       }
     ]
   },
@@ -367,6 +323,109 @@
         "checked": [
           "work_rules.time_supplements"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-radiotelevisive-televisivo-absence",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The quote of pay per day and per hour (art. 45 of the CCNL 2023, art. 43 of the text of 8 January 2026) and, for the radiofonico sector, the supplements of arts. 41-44.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          }
+        ],
+        "findings": [
+          "The file had no absence rule and the hourly divisor 173 was assumed."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules",
+          "parameters.hourly_divisor"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-radiotelevisive-televisivo-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+            "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
+          },
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          },
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
+            "sha256": "ccc821ea357f2a323ad6a0f8583ec1b8efa4730d6586d3d83644336341cb7334"
+          }
+        ],
+        "findings": [
+          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.apprentice_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-radiotelevisive-televisivo-fpls",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS position of the broadcasters' employees: FPLS enrolment, CIGO or FIS, minor rates.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.dataPubblicazioneGazzetta=2005-04-07&atto.codiceRedazionale=05A03172&tipoSerie=serie_generale&tipoVigenza=originario",
+            "sha256": "9015356c162b126fc12d96141eb7ae84d95cc108de7268f077bd963f8d59a36b"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2015/09/23/221/so/53/sg/pdf",
+            "sha256": "91bc55c2a8e75e4b04579d9347b9e7282cf6577768dfa77c85dc46d0a31abd52"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2080%20del%2025-06-2014_Allegato%20n%201.pdf",
+            "sha256": "27f5b6930027bd91009249b2ffbeb6e347bdb98f74207c70c0256b1aaf23251d"
+          }
+        ],
+        "findings": [
+          "The file used the industria rates, with CIGO and no malattia for impiegati; the broadcasters pay FIS and CIGS and every FPLS worker pays malattia: the terziario totals match."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.tax_sector",
+          "coverage.notes.inps_rates_reused_unverified"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-radiotelevisive-televisivo-fpls-sector",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The FPLS solidarity and daily bands against INPS circ. 6/2026 par. 10.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf",
+            "sha256": "8aa128760d2c08d5d2276936e9681310c7c63d71222f37b7e095145c5f8df763"
+          }
+        ],
+        "findings": [
+          "The FPLS rules above the massimali were a limitation: the spettacolo sector models them."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.tax_sector",
+          "coverage.notes.fpls_high_pay_contributions"
+        ]
       }
     ]
   },
@@ -378,23 +437,30 @@
           "valid_until": null,
           "value": "173",
           "provenance": {
-            "status": "assumed",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-radiotelevisivo-2026-pdf",
-                "title": "CCNL Radiotelevisivo 2026 (Confindustria Radio TV, siglato 08/01/2026)",
+                "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+                "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
                 "kind": "associazione",
-                "url": "https://www.confindustriaradiotv.it/"
+                "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+                "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
               },
-              "section": "Cap. IX, Art. 43"
+              "page": "32",
+              "section": "Art. 45 (art. 43 nel testo 8.1.2026, PDF p. 73)",
+              "quote": "La quota oraria della retribuzione mensilità di fatto è pari al 1/173 e quella giornaliera pari a 1/26 della retribuzione mensile."
             },
+            "transformation": "The quota oraria of art. 45 is 1/173 of the monthly pay.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-12T00:00:00",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2022-05-26",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2026-01-01"
-            },
-            "note": "Assumed, not derived: its ruleset declares source_type 'estimated'."
+              "review_id": "2026-12-05-ai-radiotelevisive-televisivo-absence"
+            }
           }
         }
       ]
@@ -707,7 +773,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-radiotelevisive-televisivo-weak-rules"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -2450,7 +2517,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "11714a62dca932fe0ce7a92851e1d2b11cd650c5b710b55fdb4513765f463e84"
+    "source_hash": "ccb3b90835d7d8446181db35090cdcf438a333f9fac526b73ee5e0b23458a5f8"
   },
   "work_rules": {
     "notice": {
@@ -3491,6 +3558,35 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2026-01-08",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_26",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-confindustriaradiotv-it-wp-content-uploads-2023-06-ccnl-2023-pdf",
+            "title": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "kind": "associazione",
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          },
+          "page": "32",
+          "section": "Art. 45 (art. 43 nel testo 8.1.2026, PDF p. 73)",
+          "quote": "La quota oraria della retribuzione mensilità di fatto è pari al 1/173 e quella giornaliera pari a 1/26 della retribuzione mensile."
+        },
+        "transformation": "A day not paid is the monthly pay over 26 (quota giornaliera of art. 45); an hour the pay over 173.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2022-05-26",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-radiotelevisive-televisivo-absence"
         }
       }
     }

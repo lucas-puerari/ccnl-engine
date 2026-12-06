@@ -335,6 +335,49 @@
         "checked": [
           "parameters.accrual_rule"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime, night, holiday, Sunday, rest-day and shift supplements against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          }
+        ],
+        "findings": [
+          "The file had no supplement or overtime band."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-tessile-pmi-uniontessile-hourly-base",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The hourly base of the supplements against arts. 40, 43 and 48 of the signed text (CNEL 101877).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          }
+        ],
+        "findings": [
+          "The file had no hourly base method: the supplements are on the retribuzione di fatto over 173."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.hourly_base_provenance"
+        ]
       }
     ]
   },
@@ -6218,7 +6261,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "97f6453b1a96348e9fc47cb00571e354e51695f19388313ad804551974ae04f5"
+    "source_hash": "777658ae67cd73aa0258eba3a5ada234b75da62db378f42caf159d77aeb5f980"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -6241,6 +6284,543 @@
           "section": "L. 260/1949, art. 5"
         },
         "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only (documents read: https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf, sha256 da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e; https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/118136, sha256 dd8f5900d5743b286874940766cb524303e63f80477c766b555600ea4b22681d; https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf, sha256 101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c; https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/131007_UNIONTESSILE%20RINNOVO%20CCNL%202013-2016.pdf, sha256 d0bf149d45c538fe25033e26a166d4a01ca2da92f957b5afdfa8cc13cd4320ba)"
+      }
+    },
+    "time_supplements": {
+      "supplement_bands": [
+        {
+          "code": "TEX_NIGHT",
+          "description": "Notturno ordinario 22:00–06:00, escluso turno 6x6 a rotazione.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.44"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "53",
+              "section": "Art. 43 - Lavoro notturno",
+              "quote": "— lavoro notturno in genere 44%"
+            },
+            "transformation": "Notturno ordinario 22:00–06:00, escluso turno 6x6 a rotazione.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TEX_NIGHT_6X6",
+          "description": "Notturno ordinario in turno 6x6 a rotazione.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "53",
+              "section": "Art. 43 - Lavoro notturno",
+              "quote": "— lavoro notturno per turni 6x6 a rotazione 38%"
+            },
+            "transformation": "Notturno ordinario in turno 6x6 a rotazione.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          },
+          "service": "turno_6x6"
+        },
+        {
+          "code": "TEX_HOLIDAY",
+          "description": "Lavoro ordinario diurno in festività; il trattamento delle ore è separato dalla maggiorazione.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "53",
+              "section": "Art. 43 - Lavoro notturno",
+              "quote": "— lavoro domenicale e festivo diurno 38%"
+            },
+            "transformation": "Lavoro ordinario diurno in festività; il trattamento delle ore è separato dalla maggiorazione.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TEX_SUNDAY",
+          "description": "Lavoro ordinario diurno domenicale con riposo settimanale in altro giorno.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "53",
+              "section": "Art. 43 - Lavoro notturno",
+              "quote": "— lavoro domenicale e festivo diurno 38%"
+            },
+            "transformation": "Lavoro ordinario diurno domenicale con riposo settimanale in altro giorno.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TEX_NIGHT_HOLIDAY",
+          "description": "Lavoro ordinario notturno festivo.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.54"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "53",
+              "section": "Art. 43 - Lavoro notturno",
+              "quote": "— lavoro domenicale e festivo notturno 54%"
+            },
+            "transformation": "Lavoro ordinario notturno festivo.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TEX_NIGHT_SUNDAY",
+          "description": "Lavoro ordinario notturno domenicale con riposo in altro giorno.",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.54"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "53",
+              "section": "Art. 43 - Lavoro notturno",
+              "quote": "— lavoro domenicale e festivo notturno 54%"
+            },
+            "transformation": "Lavoro ordinario notturno domenicale con riposo in altro giorno.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TEX_DAY_SHIFT",
+          "description": "Lavoro a squadre, inclusa mezz’ora di riposo; esclusi casi di riduzione di orario descritti all’art. 42.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.0138"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "52",
+              "section": "Art. 42 - Lavoro a squadre/ Lavoro a turni",
+              "quote": "Per le ore di lavoro a squadre, ivi compresa la mezz'ora di riposo, verrà\ncorrisposta una maggiorazione pari all’1,38% della retribuzione di fatto."
+            },
+            "transformation": "Lavoro a squadre, inclusa mezz’ora di riposo; esclusi casi di riduzione di orario descritti all’art. 42.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        }
+      ],
+      "overtime_bands": [
+        {
+          "code": "TEX_OT_DAY_FIRST_FIVE",
+          "description": "Straordinario diurno, prime cinque ore settimanali: 35%.",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "48",
+              "section": "Art. 40 - Lavoro straordinario, Settore tessile abbigliamento-moda",
+              "quote": "prime 5 ore settimanali 35%"
+            },
+            "transformation": "Straordinario diurno, prime cinque ore settimanali: 35%.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TEX_OT_DAY_AFTER_FIVE_DELTA",
+          "description": "Ulteriore 10 punti percentuali dopo cinque ore settimanali (35% + 10% = 45%).",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "48",
+              "section": "Art. 40 - Lavoro straordinario, Settore tessile abbigliamento-moda",
+              "quote": "ore successive 45%"
+            },
+            "transformation": "Ulteriore 10 punti percentuali dopo cinque ore settimanali (35% + 10% = 45%).",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          },
+          "hour_threshold_per_week": "5"
+        },
+        {
+          "code": "TEX_OT_NIGHT",
+          "description": "Straordinario notturno: 56%.",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.56"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "48",
+              "section": "Art. 40 - Lavoro straordinario, Settore tessile abbigliamento-moda",
+              "quote": "lavoro straordinario notturno 56%"
+            },
+            "transformation": "Straordinario notturno: 56%.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TEX_OT_HOLIDAY",
+          "description": "Straordinario festivo diurno: 61%.",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.61"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "48",
+              "section": "Art. 40 - Lavoro straordinario, Settore tessile abbigliamento-moda",
+              "quote": "lavoro straordinario festivo diurno 61%"
+            },
+            "transformation": "Straordinario festivo diurno: 61%.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TEX_OT_NIGHT_HOLIDAY",
+          "description": "Straordinario festivo notturno: 66%.",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.66"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-d018-18777-2013",
+                "title": "CNEL D018, testo definitivo 2013 (18777.pdf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "48",
+              "section": "Art. 40 - Lavoro straordinario, Settore tessile abbigliamento-moda",
+              "quote": "lavoro straordinario festivo notturno 66%"
+            },
+            "transformation": "Straordinario festivo notturno: 66%.",
+            "extraction": {
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-supplements-sb",
+              "verification_status": "verified",
+              "method": "ai",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "model": "gpt-6-sol",
+              "effective_from": "2020-01-01"
+            }
+          }
+        }
+      ],
+      "hourly_base_method": "gross_incl_allowances",
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-101877-tessile-pmi",
+            "title": "CCNL Tessile-abbigliamento-moda PMI, testo definitivo 7 ottobre 2013 (CNEL 101877)",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          },
+          "page": "62",
+          "section": "Art. 48 - Determinazione della retribuzione oraria; art. 40 (p. 48)",
+          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.\n\nNei sistemi di orario basati su turni di 6 ore (6x6) la retribuzione oraria per le ore fino alla 40.a settimanale si ottiene dividendo la retribuzione mensile per 156."
+        },
+        "transformation": "The supplements are a share of the hourly retribuzione di fatto (art. 40: 'quota oraria della retribuzione di fatto'; art. 43) over 173; the 156 of 6x6 shifts, the cottimo earnings and the 1,38% of squad work are not modelled.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2013-10-07",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-tessile-pmi-uniontessile-hourly-base"
+        }
       }
     }
   }

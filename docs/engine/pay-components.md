@@ -488,6 +488,26 @@ over the hourly divisor. The monthly pay is the CCNL pay chain of the level;
 an individual superminimo is not an input. Only the CCNLs whose basis is
 sourced pay it; see [Work rules](work-rules.md#paid-leave-ferie-rol-and-ex-festivita).
 
+## Employer options
+
+A CCNL may leave the employer a choice between two treatments of the same
+institute. The CCNL declares each option in `parameters.employer_options`,
+with its choices and, when the text or a maintainer decision fixes one, its
+default; the employer states its choice in `EmployerProfile.options`, by
+option code. The engine reads an option only on the CCNL that declares it,
+so the caller states only the options of its own CCNL, and only to depart
+from the default.
+
+| Employer fact | Effect on the run |
+|---|---|
+| the option is not named, the CCNL fixes a default | the default applies: it is the fact, no blocker |
+| the option is not named, no default | `missing_fact options` blocker on the runs that read it |
+| a code the CCNL does not declare, or a choice it does not offer | `InvalidInputError` on `EmployerProfile.options` |
+
+| Option | CCNL | Choices | Effect |
+|---|---|---|---|
+| `patron_permits` | Logistica Confetra, personale viaggiante (art. 60 c. 7) | `holiday` (default), `permits` | `permits`: the patron saint day is a working day, with no coincidence quota of art. 60 c. 2. The 10 hours of permits that replace it are not accrued yet: the run of the month of the patron day reports the open limitation `patron_permit_accrual` and is not payable |
+
 ## Bilateral funds (*fondi bilaterali*)
 
 Many CCNLs require contributions to sector bilateral bodies (health funds,

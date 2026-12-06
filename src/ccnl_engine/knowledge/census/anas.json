@@ -1,38 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "anas",
-  "requirements": [
-    {
-      "id": "sickness_cumulation_window",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.",
-      "calculation": "ccnl_engine.sickness.day.rules (CCNL tier of a sick day)",
-      "state": "unverified",
-      "remediation": "Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sickness_cumulation_window"
-        ]
-      }
-    },
-    {
-      "id": "una_tantum_2025",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "UNA TANTUM 2025 (renewal art. 4 A b, PDF p. 144-145): 500 a head for 2025, 250 as welfare and 250 riparametrati by level (A 387.10, A1 322.58, B 274.19, B1 250.00, B2 225.81, C 185.48, C1 161.29) paid with the March 2026 pay to the 'personale in servizio'; the text sets no proration for part-time or service in 2025. Not modelled.",
-      "calculation": "ccnl/anas:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the una tantum of March 2026 once the proration of part-time and of a partial 2025 is sourced (a company circular), or decide it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "anas/una_tantum_2025"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

@@ -35,10 +35,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-05-30 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -69,6 +69,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel.<br>Left out: bands[0:sunday]: quote skipped; bands[1:night_holiday]: quote skipped; bands[2:night_holiday]: quote skipped; bands[3:holiday]: quote skipped; bands[4:rest_day]: quote skipped; none.shift_work: skipped; none.night: skipped. |
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Sezione Servizi Fiduciari of the CCNL 2013-2015 (ANIVP copy, PDF pp. 106-114, OCR at 300 dpi checked on the page images) and the agreement of 16 February 2024 (PDF pp. 2-3); the shared texts of 30 May 2023 (40 pages, OCR) change no clause read here. | corrected | Overtime re-sourced from art. 11: weekday 25% up to the 48th weekly hour and 30% after, night 35%, Sunday and holiday 50%, at night 60%; the old bands (30/35/40) cited a table PDF of no such clause.<br>Sunday work by day and at night with the full timeline of the agreement of 16 February 2024 (40/50% until 2023, then 25/30, 20/25, 15/20); the Sunday night rate needs the new work night_sunday.<br>Holiday work 40% by day and 50% at night, hours paid apart by L. 260/1949 to which art. 17 refers.<br>Night and shift work: no premium for ordinary weekday night or shift hours (artt. 10, 11, 15, 33).<br>Holidays on the weekly rest day: art. 18, the eleven holidays of art. 17, daily quota over 22 or 26 (art. 10).<br>Monthly payments: 13 (art. 26) and 14 from 1 January 2024 (new art. 26). |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-05 | claude-opus-5-5 (ai) | A reading the signed texts leave open, settled by the maintainer decision of 2026-12-05: apprenticeship_rule_unsourced. | corrected | Art. 33 of the servizi fiduciari section applies the general part of the CCNL to this staff; the apprenticeship of the general part pays 100% of the destination level, as for the vigilanza (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -104,20 +106,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "vigilanza-privata-assiv-sf/apprenticeship_rule_unsourced · base_salary · impact unknown · unsourced"
-    APPRENTICESHIP: modelled as 100% of the destination level. The art. 86 quoted before is of the FEDERDAT CCNL (CNEL HV51), not of this one; the apprenticeship clause of HV17 was not read.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice.
-
-    **Remediation:** Find the annex 'Riordino della disciplina del rapporto di apprendistato' the HV17 text refers to, model its track, then resolve this limitation.
-
-!!! warning "vigilanza-privata-assiv-sf/apprentice_seniority · seniority · impact unknown · unsourced"
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.
-
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -292,6 +280,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     ADDITIONAL MONTHS: 13 for Jun 2023-Dec 2023 (pre-quattordicesima); 14 from 01/01/2024 onward (quattordicesima introduced by rinnovo July 2023 renewal, per fiscoetasse.com). Level E: entry-level for first 9 months of tenure per contract text — correct by design.
     
     COMPORTO AND PAID DAYS (Artt. 124-125, CCNL 2013 (unchanged by the renewal of 30 May 2023), PDF p. 83-84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 'ha diritto alla normale retribuzione netta mensile [...] per un periodo massimo di 180 giorni'; 'ha diritto alla conservazione del posto di lavoro per i seguenti periodi: - fino a 240 (duecentoquaranta) giorni di malattia riferibile a più episodi morbosi, nell'arco di un anno solare'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 240; a tier at 0 from the seventh month of 30 days ends the pay on day 180 of the relapse chain.
+    
+    APPRENTICESHIP: modelled as 100% of the destination level. The art. 86 quoted before is of the FEDERDAT CCNL (CNEL HV51), not of this one; the apprenticeship clause of HV17 was not read. Art. 33 of the servizi fiduciari section applies the general part of the CCNL to this staff; the apprenticeship of the general part pays 100% of the destination level, as for the vigilanza (maintainer decision of 2026-12-05).
+    
+    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
 
 ## Raw data

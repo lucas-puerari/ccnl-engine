@@ -3319,7 +3319,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "a09c5c1a301c5839ab966821f0352d716edb59abb87299959f711d1ca0b4d97e",
+    "source_hash": "6cdd199eac6491e4f29779748c368ff4d86506c16150802a4588958f79a09a8e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4806,6 +4806,94 @@
         },
         "transformation": "Il verbale definisce i criteri di equiparazione del monte ore alla singola giornata lavorativa e indica espressamente la giornata piena di 8 ore: per il tempo pieno day_hours = 8. Il minimo di due ore per frazione è riproporzionato per il part-time; non è la misura di una giornata."
       }
+    },
+    "travel_allowance": {
+      "quotas": {
+        "whole": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "49.68"
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "50.32"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "51.28"
+            }
+          ]
+        },
+        "meal": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "12.90"
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "13.00"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "13.14"
+            }
+          ]
+        },
+        "overnight": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2025-06-01",
+              "value": "24.83"
+            },
+            {
+              "valid_from": "2025-06-01",
+              "valid_until": "2026-06-01",
+              "value": "25.28"
+            },
+            {
+              "valid_from": "2026-06-01",
+              "valid_until": null,
+              "value": "25.95"
+            }
+          ]
+        }
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "metalmeccanico-confapi-travel-source",
+            "title": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+            "kind": "associazione",
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+            "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+          },
+          "page": "2",
+          "section": "Verbale 17 giugno 2026, Trasferte e Reperibilità, tabella Indennità di trasferta",
+          "quote": "Pertanto, a far data dal 1° giugno 2026 le suddette indennità risultano le seguenti: Indennità di trasferta decorrenza 1° giugno 2026 Trasferta intera € 51,28 Quota pasto meridiano o serale € 13,14 Quota pernottamento € 25,95"
+        },
+        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2024-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-metalmeccanico-confapi-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -5442,6 +5530,27 @@
         "independence": "separate_model",
         "checked": [
           "levels.base_salary"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-metalmeccanico-confapi-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta allowance against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+            "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ],

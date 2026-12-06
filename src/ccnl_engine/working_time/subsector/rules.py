@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.ladder.rules import levels_for
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.working_time.overlap import rules as overlap
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
@@ -144,15 +145,17 @@ def with_subsector(
             "hourly_minimum_by_level": sector_rule.hourly_minimum_by_level,
             "hourly_base_provenance": sector_rule.hourly_minimum_provenance,
         }
+    overtime = tuple(
+        b for b in supplements.overtime_bands if _applies(b, stated, category)
+    )
+    ordinary = tuple(
+        b for b in supplements.supplement_bands if _applies(b, stated, category)
+    )
     supplements = supplements.model_copy(
         update={
             **hourly_update,
-            "overtime_bands": tuple(
-                b for b in supplements.overtime_bands if _applies(b, stated, category)
-            ),
-            "supplement_bands": tuple(
-                b for b in supplements.supplement_bands if _applies(b, stated, category)
-            ),
+            "overtime_bands": overlap.remaining(overtime, overlap.overtime_terms),
+            "supplement_bands": overlap.remaining(ordinary, overlap.supplement_terms),
         }
     )
     work = rules.model_copy(update={"time_supplements": supplements})

@@ -321,6 +321,7 @@ def _employer() -> EmployerProfile:
         activity=next(iter(EmployerActivity)),
         agricultural_zone=next(iter(AgriculturalZone)),
         inps_sector=next(iter(TaxSector)),
+        options={"patron_permits": "permits"},
         second_level_elements=(
             SecondLevelElement(
                 "premio_presenza",

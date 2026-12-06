@@ -96,6 +96,7 @@ def test_the_shape_of_a_period_result_is_pinned() -> None:
         "is_employer_cost_complete",
         "is_net_pay_payable",
         "is_payable",
+        "notices",
         "paid_gross",
         "payslip_lines",
         "progressives",

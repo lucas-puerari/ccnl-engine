@@ -34,7 +34,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | absence, base_salary |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 57 verified / 29 derived / 1 assumed / 1 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 58 verified / 30 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-11-24 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -68,6 +68,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 77, 88 and 94 of the testo completo of 17 May 2008; renewals 2022 and 2025-2028 and the accordo interconfederale of 27 October 1946 checked. | corrected | Art. 94: impiegati, a fraction over 15 days counts whole; recorded as accrual_rule_by_category[impiegato].<br>Art. 77: operai, no fraction rule; declared residual accrual_fraction_silent. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:holiday], bands[4:rest_day], bands[5:holiday_compensatory_rest].<br>Left out: travel: kind share applied by hand.<br>Sunday band left out: art. 17 counts as festivo the Sunday or the compensatory rest day, and pays the festivo with compensatory rest at 12%; a Sunday worked by a worker whose rest falls on another day is not priced at 50% without a reading of the parties.<br>hours_paid_apart set from art. 17 ('retribuzione oraria di fatto maggiorata'): night, night shift and festivo with compensatory rest only the maggiorazione; festività and rest day paid apart. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Sickness pay across episodes (artt. 72, 84, 95): quotes located in the 2008 full text by sha256 and page. | corrected | The file paid 100% for 180 days of each episode and the comporto alone; arts. 72, 84 and 95 cap the pay at 180 + 180 days over 18 months with a 5-month restart.<br>Comporto kept: [{'seniority_months_from': 0, 'window_months': 30, 'comporto_days': 426}]. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
+| 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[3:sunday].<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:night_shift]: the bundle already has a night_shift band; bands[2:holiday]: the bundle already has a holiday band; bands[4:rest_day]: the bundle already has a rest_day band; bands[5:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The trasferta diaria against the signed text. | corrected | The file had no travel allowance. |
 
 ## Salary table
 
@@ -130,13 +133,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved: SicknessCumulation with an 18-month pay window and a 152-day restart (review of 2026-12-04).
-
-!!! warning "lapidei-industria/accrual_fraction_silent · base_salary · impact yes · unsourced"
-    Fraction of a month of the extra-month ratei: art. 77 (PDF p. 50) of the operai gives 'tanti dodicesimi [...] per quanti sono i mesi di servizio prestati' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 it descends from (art. 17) is silent too; the intermedi have a clause (art. 88, more than 15 days) but the engine has no intermedio category. For the operai, the intermedi and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Find a signed text that states when a fraction of a month counts for the ratei of these workers, record it, then remove this note.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -329,6 +325,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Apprendistato professionalizzante (accordo 15 marzo 2006), inquadramento e retribuzione, p. 61): no increment during the apprenticeship: 'La retribuzione sarà corrispondente a quella prevista dal vigente c.c.n.l., esclusi gli scatti di anzianità, per il livello iniziale di inquadramento per metà del periodo di apprendistato.' seniority_increments.apprentice_amount 0. The 2025 renewal (OCR) does not mention apprenticeship or increments; the 2022 renewal was not read in full.
     
     COMPORTO OF SEVERAL ILLNESSES (Artt. 72, 84, 95 - Malattia, PDF p. 10-12, https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf, sha256 424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f): 'In caso di più eventi morbosi, il periodo massimo di conservazione del posto viene fissato in complessivi 14 mesi e si intende riferito a un arco temporale pari a 30 mesi immediatamente precedenti l'evento.' Modelled as sickness_rules.comporto_windows: 426 days within 30 months before the day. The pay bands count by episode within a cap across episodes (180 + 180 days in 18 months, reset after five months of work), not modelled: limitation sickness_pay_cap_across_episodes.
+    
+    Fraction of a month of the extra-month ratei: art. 77 (PDF p. 50) of the operai gives 'tanti dodicesimi [...] per quanti sono i mesi di servizio prestati' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 it descends from (art. 17) is silent too; the intermedi have a clause (art. 88, more than 15 days) but the engine has no intermedio category. For the operai, the intermedi and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
     
 
 ## Raw data

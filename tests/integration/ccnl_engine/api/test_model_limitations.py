@@ -91,11 +91,13 @@ def test_midpoint_limitation_needs_the_midpoint_period(
     assert all(b.detail != _MIDPOINT for b in result.blockers)
 
 
-@pytest.mark.parametrize(("seniority", "recorded"), [(120, True), (0, False)])
-def test_apprentice_seniority_needs_matured_increments(
-    seniority: int, recorded: bool
-) -> None:
-    """The unsourced apprentice seniority matters once increments mature."""
+@pytest.mark.parametrize("seniority", [120, 0])
+def test_apprentice_takes_the_level_increments_by_decision(seniority: int) -> None:
+    """Where the text is silent the apprentice accrues the level increments.
+
+    Maintainer decision of 2026-12-05: Ceramica apprentices are paid the
+    increments of their level, so no apprentice seniority limitation is kept.
+    """
     result = _run(
         "ceramica-industria-confindustria",
         "B2",
@@ -103,10 +105,8 @@ def test_apprentice_seniority_needs_matured_increments(
         seniority=seniority,
     )
     limitation_id = f"ceramica-industria-confindustria/{_APPRENTICE_SENIORITY}"
-    assert (limitation_id in _ids(result)) is recorded
-    blockers = {(b.code, b.feature, b.detail) for b in result.blockers}
-    blocker = (BlockerCode.OPEN_LIMITATION, "seniority", limitation_id)
-    assert (blocker in blockers) is recorded
+    assert limitation_id not in _ids(result)
+    assert all(b.detail != limitation_id for b in result.blockers)
 
 
 def test_sourced_apprentice_amount_records_no_limitation() -> None:

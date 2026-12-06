@@ -62,6 +62,19 @@ def test_weak_rules_are_split_by_the_ccnls_that_read_them() -> None:
     assert "agreement/anas.json#levels[1]" not in weak.ids
 
 
+def test_the_weak_rules_of_a_provincial_table_belong_to_its_family() -> None:
+    """A missing element of a table is no weak rule of every CCNL."""
+    weak = report.weakness([
+        _rule("territorial/edilizia-industria/roma.json", "elements[0:its]", "missing"),
+        _rule(
+            "territorial/edilizia-industria/milano.json", "elements[0:its]", "verified"
+        ),
+    ])
+
+    assert weak.by_family == {"edilizia-industria": 1}
+    assert weak.common == 0
+
+
 def test_a_ccnl_with_nothing_open_is_complete() -> None:
     """A census and no open item: complete."""
     assert _COMPLETE.complete
@@ -212,62 +225,100 @@ def test_the_bundle_totals_match_the_evidence_snapshot() -> None:
 
 _TODAY = date(2026, 11, 16)
 _COMPLETE_CCNLS = [
+    "acconciatura-estetica-confartigianato",
     "afam-aran",
     "agenti-immobiliari-fiaip",
+    "agenzie-marittime-i481",
     "agenzie-viaggio-fiavet",
     "alimentari-federalimentare",
     "alimentari-pmi-unionalimentari",
     "alimentaristi-cooperative-e016",
+    "anas",
+    "attivita-minerarie-assorisorse",
     "autorimesse-ic35",
     "autoscuole-unasca",
     "autostrade-trafori",
+    "aziende-termali-federterme",
     "calzaturiero-assocalzaturifici",
     "carta-cartone-assocarta",
     "cemento-calce-gesso-industria",
+    "ceramica-industria-confindustria",
     "ceramica-sanitaria-stoviglieria-confindustria",
+    "commercio-confcommercio",
     "concia-unic",
+    "consorzi-agrari-assocap",
+    "consorzi-di-bonifica-snebi",
     "contoterzismo-caiagromec",
     "dirigenza-funzioni-centrali-aran",
     "dirigenza-funzioni-locali-aran",
+    "dirigenza-istruzione-ricerca-aran",
     "dirigenza-sanitaria-area-sanita-aran",
+    "dirigenza-sanitaria-medico-veterinaria-aran",
+    "distribuzione-cooperativa-ancc",
+    "dmo-federdistribuzione",
     "elettrico-elettricita-futura",
     "energia-petrolio-confindustria",
     "enti-ricerca-aran",
+    "farmacie-municipalizzate-assofarm",
     "farmacie-private-h121",
+    "farmacie-rurali-sussidiate-h121",
+    "federcasa",
+    "fiori-recisi-ancef",
+    "formazione-professionale",
     "funivie-anef",
     "funzioni-centrali-aran",
     "funzioni-locali-aran",
     "gas-acqua-utilitalia",
     "gomma-plastica-federazione-gomma-plastica",
     "grafica-editoria-aieg",
+    "impianti-sportivi-sport",
+    "impiegati-tecnici-agricoli",
     "industria-turistica-federturismo",
     "informatica-pmi-unimatica",
     "istituzioni-servizi-socio-assistenziali-anaste",
     "istruzione-ricerca-aran",
     "laterizi-industria-f021",
     "lavanderie-industriali-assosistema",
+    "lavoro-domestico-convivente",
+    "lavoro-domestico-convivente-orario-ridotto",
     "lavoro-domestico-non-convivente",
+    "legno-lapidei-artigianato-confartigianato",
     "logistica-trasporto-confetra",
     "marittimi-industria-armatoriale",
     "metalmeccanica-cooperative",
+    "metalmeccanico-artigianato",
     "metalmeccanico-confimi-pmi",
     "metalmeccanico-federmeccanica",
     "occhiali-occhialeria-industria",
     "ooss-unsic-confsal",
     "orafi-argentieri-industria-federorafi",
+    "organizzazioni-allevatori-aia",
     "ortofrutticoli-agrumari",
+    "panificazione-artigianato-confartigianato",
     "panificazione-assipan",
+    "pelli-cuoio-industria-assopellettieri",
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+    "radiotelevisive-radiofonico",
+    "radiotelevisive-televisivo",
     "recapito-corrispondenza-fise",
+    "rsa-aiop",
     "sanita-aran",
+    "scuole-materne-fism",
     "scuole-private-agidae",
+    "scuole-private-laiche-aninsei",
     "servizi-postali-appalto-fise",
+    "sistemazioni-idraulico-forestali-impiegati",
     "studi-professionali-confprofessioni",
+    "tabacco-apti",
     "telecomunicazioni-asstel",
+    "terziario-confesercenti",
     "tessile-smi",
     "trasporto-ferroviario-agens",
     "uneba-uneba",
     "universita-aran",
     "universita-tecnologi-aran",
+    "vigilanza-privata-assiv",
+    "vigilanza-privata-assiv-sf",
     "vigilanza-privata-federdat-gpg",
 ]
 
@@ -289,8 +340,8 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 57/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 29." in page
+    assert f"**Complete: 95/{len(built.rows)} CCNLs**" in page
+    assert "complete except declared residuals: 0." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
@@ -307,7 +358,7 @@ def test_check_and_strict_modes(
     assert page.is_file()
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
-    assert "Complete: 57/136 CCNLs." in capsys.readouterr().out
+    assert "Complete: 95/136 CCNLs." in capsys.readouterr().out
 
 
 def test_a_census_error_fails_every_mode(

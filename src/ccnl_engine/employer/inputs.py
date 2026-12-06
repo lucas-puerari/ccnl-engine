@@ -2,31 +2,21 @@
 
 from __future__ import annotations
 
-import re
-from dataclasses import dataclass
-from datetime import date
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from decimal import Decimal
 
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.compensation.second_level.inputs import (
     SecondLevelElement,
-    check_second_level_elements,
 )
 from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
-from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.employer.validation import normalised_fields
 from ccnl_engine.regime.models import EmployerActivity
-from ccnl_engine.validators import (
-    parse_enum,
-    require_bool,
-    require_decimal,
-    require_instance,
-    require_int,
-    require_str,
-)
+from ccnl_engine.types import FrozenDict
 from ccnl_engine.working_time.supplement.employer.inputs import (
     SecondLevelRate,
-    check_second_level_rates,
 )
 
 __all__ = [
@@ -38,27 +28,6 @@ __all__ = [
 ]
 
 _FEATURE = "employer"
-
-
-def _validate_patron_day(day: str | None) -> None:
-    """Reject non-calendar dates and non-zero-padded local holiday codes.
-
-    Raises:
-        InvalidInputError: When the code is not a valid MM-DD date.
-    """
-    if day is None:
-        return
-    field = "EmployerProfile.patron_saint_day"
-    require_str(day, field, feature=_FEATURE)
-    valid = re.fullmatch(r"[0-9]{2}-[0-9]{2}", day) is not None
-    if valid:
-        try:
-            date(2024, int(day[:2]), int(day[3:]))
-        except ValueError:
-            valid = False
-    if not valid:
-        msg = f"{field} must be a valid MM-DD; got {day!r}"
-        raise InvalidInputError(msg, field=field, feature=_FEATURE)
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,6 +141,12 @@ class EmployerProfile:
             base.  ``None`` means not stated: no premium is computed.
         second_level_rates: The supplements of the employer's agreement
             (:class:`SecondLevelRate`), in place of the CCNL bands of a work.
+        options: The employer's choice of each option its CCNL offers
+            (``parameters.employer_options``), by option code (Logistica
+            art. 60 c. 7: ``{"patron_permits": "permits"}``).  An option
+            not named takes the default of the CCNL; one without a default
+            gives a ``missing_fact`` blocker on the runs that read it.  A
+            code or choice the CCNL does not offer raises.
 
     Raises:
         InvalidInputError: When ``headcount`` is not a :class:`Headcount`,
@@ -183,8 +158,8 @@ class EmployerProfile:
             ``permit_carryover``, ``legacy_section_applicable``,
             ``solidarity_fund_covered`` or
             ``sickness_window_counting`` is not a bool, ``subsector`` is
-            not a non-blank string, or ``inail_rate`` is not a non-negative
-            ``Decimal``.
+            not a non-blank string, ``inail_rate`` is not a non-negative
+            ``Decimal``, or ``options`` is not a mapping of strings.
     """
 
     headcount: Headcount
@@ -207,93 +182,8 @@ class EmployerProfile:
     second_level_elements: tuple[SecondLevelElement, ...] = ()
     inail_rate: Decimal | None = None
     second_level_rates: tuple[SecondLevelRate, ...] = ()
+    options: Mapping[str, str] = field(default_factory=FrozenDict[str, str])
 
     def __post_init__(self) -> None:  # noqa: D105
-        require_instance(
-            self.headcount, Headcount, "EmployerProfile.headcount", feature=_FEATURE
-        )
-        if self.activity is not None:
-            activity = parse_enum(
-                self.activity,
-                EmployerActivity,
-                "EmployerProfile.activity",
-                feature=_FEATURE,
-            )
-            object.__setattr__(self, "activity", activity)
-        if self.agricultural_zone is not None:
-            zone = parse_enum(
-                self.agricultural_zone,
-                AgriculturalZone,
-                "EmployerProfile.agricultural_zone",
-                feature=_FEATURE,
-            )
-            object.__setattr__(self, "agricultural_zone", zone)
-        if self.inps_sector is not None:
-            sector = parse_enum(
-                self.inps_sector,
-                TaxSector,
-                "EmployerProfile.inps_sector",
-                feature=_FEATURE,
-            )
-            object.__setattr__(self, "inps_sector", sector)
-        if self.public_life_insurance is not None:
-            require_bool(
-                self.public_life_insurance,
-                "EmployerProfile.public_life_insurance",
-                feature=_FEATURE,
-            )
-        if self.contractual_funds is not None:
-            funds = self.contractual_funds
-            if not isinstance(funds, (set, frozenset)) or not all(
-                isinstance(code, str) for code in funds
-            ):
-                msg = (
-                    "EmployerProfile.contractual_funds must be a set of fund codes"
-                    f" (an empty set for none); got {funds!r}"
-                )
-                raise InvalidInputError(
-                    msg, field="EmployerProfile.contractual_funds", feature=_FEATURE
-                )
-            object.__setattr__(self, "contractual_funds", frozenset(funds))
-        for name, check in (
-            ("second_level_elements", check_second_level_elements),
-            ("second_level_rates", check_second_level_rates),
-        ):
-            value = check(getattr(self, name), f"EmployerProfile.{name}")
+        for name, value in normalised_fields(self).items():
             object.__setattr__(self, name, value)
-        _validate_patron_day(self.patron_saint_day)
-        require_decimal(
-            self.inail_rate,
-            "EmployerProfile.inail_rate",
-            feature=_FEATURE,
-            minimum=Decimal(0),
-            optional=True,
-        )
-        require_int(
-            self.flexibility_programme_month,
-            "EmployerProfile.flexibility_programme_month",
-            feature=_FEATURE,
-            minimum=1,
-            maximum=12,
-            optional=True,
-        )
-        require_str(
-            self.subsector,
-            "EmployerProfile.subsector",
-            feature=_FEATURE,
-            non_blank=True,
-            optional=True,
-        )
-        for name in (
-            "fis_reduction",
-            "provincial_pay_element",
-            "second_level_premium",
-            "cigs_indotto",
-            "sickness_window_counting",
-            "permit_carryover",
-            "legacy_section_applicable",
-            "solidarity_fund_covered",
-        ):
-            value = getattr(self, name)
-            if value is not None:
-                require_bool(value, f"EmployerProfile.{name}", feature=_FEATURE)

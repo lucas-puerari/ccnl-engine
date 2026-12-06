@@ -131,35 +131,8 @@
         "text": "LEVEL 2 SCATTO: 26.85 EUR, read on the signed table of art. 39 (CCNL 18 settembre 2014, FILCAMS copy, PDF p. 22, scanned: '2° 26,85 EURO', https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf, sha256 38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691); the 26.86 of a payroll site is wrong."
       },
       {
-        "kind": "simplification",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "inps_sector_rates_unsourced",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf",
-              "sha256": "83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f",
-              "title": "Assimpredil ANCE, aliquote INPS 2026: imprese edili industriali, no row for the artigianato outside construction"
-            },
-            {
-              "url": "https://confartigianatotreviso.it/uploads/file_circolare%20fiscale/Marzo2026/3.%20ALIQUOTE%20CONTRIBUTIVE%20INPS%202026%20PER%20ARTIGIANI%20E.pdf",
-              "sha256": "7958b64324de59503838df493fe64c489622dd877810f4fb77898fda2d296186",
-              "title": "Confartigianato Treviso, aliquote INPS 2026: the Gestione artigiani of the owners, not the employees"
-            },
-            {
-              "url": "https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/per-le-imprese/aliquote-contributive.html",
-              "sha256": "f09becf6924a1b3e01388bdff172cefcfd1735bc129b1baf38f941243fef091b",
-              "title": "INPS, aliquote contributive (2024): IVS 33% only, no artigianato split. Also read: INPS circ. 43/2026 and 70/2026 annexes (agriculture), circ. 90/2025 and 3/2006, the CCNL texts and tables of the artigianato CCNLs; five searches from 2026-11-01 to 2026-11-29 found no INPS or association table of the 2026 employee rates of the artigianato."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
       },
       {
         "kind": "info",
@@ -517,6 +490,75 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-pulizia-artigianato-confartigianato-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: travel: kind none applied by hand; none.shift_work: skipped."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night, holiday, Sunday, rest-day and shift supplements against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/435",
+            "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+          }
+        ],
+        "findings": [
+          "The file had no supplement band."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-pulizia-artigianato-confartigianato-inps-artigianato",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf",
+            "sha256": "3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/07/Circolare_14230/Allegati/14318_Circolare-numero-70-del-26-07-2023.pdf",
+            "sha256": "e464509f94b52b0a74e5cecddbb9f809f82a5fff2a0cfe7990f13fc666fe1431"
+          }
+        ],
+        "findings": [
+          "The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.inps_sector_rates_unsourced"
         ]
       }
     ]
@@ -4576,7 +4618,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "9dc8e7e7b24e4898dcb7e103c36eb667ba1f320c6ad4a3f5a8ffc777fa1fae99",
+    "source_hash": "ab8dfbbee52b5de139ea64533d35691f8382c76d00480d7e969db928b1d6ff61",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -4768,7 +4810,213 @@
           }
         }
       ],
-      "supplement_bands": [],
+      "supplement_bands": [
+        {
+          "code": "FESTIVO",
+          "description": "Lavoro ordinario nei giorni considerati festivi; premio 50%.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k521-accordo-2014-15739",
+                "title": "CNEL K521, CCNL pulizia artigianato, accordo 18 settembre 2014",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/435",
+                "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+              },
+              "page": "12",
+              "section": "Art. 22",
+              "quote": "5) lavoro compiuto nei giorni considerati festivi: 50%; i"
+            },
+            "transformation": "Lavoro ordinario nei giorni considerati festivi; premio 50%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:45:50Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "RIPOSO",
+          "description": "Lavoro ordinario nel giorno di riposo settimanale considerato festivo; premio 50%.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k521-accordo-2014-15739",
+                "title": "CNEL K521, CCNL pulizia artigianato, accordo 18 settembre 2014",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/435",
+                "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+              },
+              "page": "13",
+              "section": "Art. 20",
+              "quote": "a) tutte le domeniche, oppure i giorni di riposo compensativo di cui all'articolo 30 (riposo settimanale); nel caso di\nsettimana corta è considerato festivo il secondo giorno di riposo;"
+            },
+            "transformation": "Lavoro ordinario nel giorno di riposo settimanale considerato festivo; premio 50%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:45:50Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO_TURNI",
+          "description": "Lavoro notturno ordinario (22:00–06:00) in turni avvicendati; premio 20%.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k521-accordo-2014-15739",
+                "title": "CNEL K521, CCNL pulizia artigianato, accordo 18 settembre 2014",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/435",
+                "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+              },
+              "page": "12",
+              "section": "Art. 22",
+              "quote": "6) lavoro notturno, compreso in turni avvicendati: 20%; °"
+            },
+            "transformation": "Lavoro notturno ordinario (22:00–06:00) in turni avvicendati; premio 20%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:45:50Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "NOTTURNO_NON_TURNI",
+          "description": "Lavoro notturno ordinario (22:00–06:00) non compreso in turni avvicendati; premio 30%.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k521-accordo-2014-15739",
+                "title": "CNEL K521, CCNL pulizia artigianato, accordo 18 settembre 2014",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/435",
+                "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+              },
+              "page": "12",
+              "section": "Art. 22",
+              "quote": "7) lavoro notturno, non compreso in turni avvicendati: 30%."
+            },
+            "transformation": "Lavoro notturno ordinario (22:00–06:00) non compreso in turni avvicendati; premio 30%.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:45:50Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "SESTO_GIORNO",
+          "description": "Prestazione nel sesto giorno lavorativo; ore pagate separatamente e premio 20% sulla tabellare.",
+          "work": "saturday_sixth_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-09-18",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k521-accordo-2014-15739",
+                "title": "CNEL K521, CCNL pulizia artigianato, accordo 18 settembre 2014",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/435",
+                "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+              },
+              "page": "11",
+              "section": "Art. 20",
+              "quote": "Nel caso di prestazione nel 6° giorno sarà corrisposta la retribuzione globale oraria per le ore lavorate, con la\nmaggiorazione del 20 per cento, calcolata sulla retribuzione tabellare."
+            },
+            "transformation": "Prestazione nel sesto giorno lavorativo; ore pagate separatamente e premio 20% sulla tabellare.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:45:50Z",
+              "effective_from": "2014-09-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-supplements-sb"
+            }
+          }
+        }
+      ],
       "hourly_base_provenance": {
         "status": "verified",
         "location": {
@@ -4787,12 +5035,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-pulizia-artigianato-confartigianato-time-supplements"
+          "review_id": "2026-12-05-ai-pulizia-artigianato-confartigianato-time-supplements"
         }
       }
     },

@@ -20,7 +20,6 @@ from ccnl_engine import (
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import OvertimeEvent, OvertimeKind
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -87,8 +86,8 @@ def test_a1_includes_printed_seniority_in_hourly_base() -> None:
     assert base.rate == Decimal("1250.42") / Decimal(195)
 
 
-def test_b_profile_keeps_contract_divisor_and_unsourced_base() -> None:
-    """B1's monthly EUR 1,519.10 still uses 173; its base needs a source."""
+def test_b_profile_keeps_contract_divisor_with_its_sourced_base() -> None:
+    """B1's monthly EUR 1,519.10 uses 173 on the art. 117 base."""
     ccnl = load_ccnl(_AGREEMENT)
     level = ccnl.level_by_code("B1")
     assert level.hourly_divisor is None
@@ -100,8 +99,8 @@ def test_b_profile_keeps_contract_divisor_and_unsourced_base() -> None:
             base=Decimal("1519.10"), seniority=Decimal(0), allowances=()
         ),
     )
-    with pytest.raises(MissingRuleError, match="no verified hourly base"):
-        terms.base(_DAY, "OvertimeEvent.hourly_rate", "overtime")
+    base = terms.base(_DAY, "OvertimeEvent.hourly_rate", "overtime")
+    assert base.rate == Decimal("1519.10") / Decimal(173)
 
 
 def test_b_profile_uses_contract_divisor_when_base_is_sourced() -> None:

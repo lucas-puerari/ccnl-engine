@@ -107,38 +107,8 @@
         "text": "APPRENTICE SENIORITY (art. 7, PDF p. 33): the apprentice operai follow the rules of the operai, and the CCNL pays seniority increments to the impiegati only (art. 41); the operai OTI are paid the minimo conglobato and the regional salario integrativo (art. 52 c. 5, renewal of 4 December 2025): no increment (apprentice_amount 0)."
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE INPS RATES: the apprentice rates of the sector (agricoltura) apply the 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI, but no source found settles the disoccupazione and CISOA contributions of agricultural apprentices (INPS circ. 43/2026 gives no apprentice rates). The contributions of an apprentice may differ.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_inps_rates_unsourced",
-          "applies_when": {
-            "trigger": "run",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the apprentice rates of agricoltura (an INPS circular or an association table of 2026), mark the apprentice block of contribution/2026/agricoltura.json derived, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/04/Circolare_15228/Allegati/16698_Circolare-numero-43-del-07-04-2026_Allegato-n-1.pdf",
-              "sha256": "39a526358cec2ec2bd75e468c07a5cd72dc2bade525aeb80ee4e605ba4f16194",
-              "title": "INPS circ. 43/2026, annex: agricultural rates of 2026 for the OTI (disoccupazione agricola 2.75%), none for apprentices"
-            },
-            {
-              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2018/11/Circolare_397/Allegati/5081_Circolare-numero-108-del-14-11-2018.pdf",
-              "sha256": "67b393337ceae0a16ffef8047de183a28eb9fc379c8aa33e9d4f3270d188a35e",
-              "title": "INPS circ. 108/2018 pp. 10-11: the general apprentice regime (10%, NASpI 1.31% + 0.30%), not the agricultural employers"
-            },
-            {
-              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/01/Circolare_14038/Allegati/14955_Circolare-numero-1-del-04-01-2023.pdf",
-              "sha256": "722fdf7ee788960fcd542555958f1ce347e3e06b202f36260af8b89f46d54201",
-              "title": "INPS circ. 1/2023 p. 5: CISOA 1.50% for permanent agricultural apprentices from 2023. Also read: INPS circ. 116/2013 and annex, 128/2012, 26/2024, 46/2025 and annex; no source says whether the apprentices of ordinary agricultural employers pay the disoccupazione agricola or the NASpI (searches of 2026-11-15 and 2026-11-29)."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "APPRENTICE INPS RATES: the apprentice rates of the sector (agricoltura) apply the 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI, but no source found settles the disoccupazione and CISOA contributions of agricultural apprentices (INPS circ. 43/2026 gives no apprentice rates). The contributions of an apprentice may differ. The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL."
       },
       {
         "kind": "info",
@@ -326,6 +296,56 @@
         "checked": [
           "parameters.seniority_increments",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-apprentice-inps",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS rates of the agricultural apprentices against the INPS circulars 140/2012, 116/2013, 108/2018, 1/2023 and 43/2026.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20140%20del%2014-12-2012.pdf",
+            "sha256": "180abca51ece055417944b22e482fbe49ce57d9f2a02ec3b5c947e3fa96edfe7"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2013/08/Circolare_739/Allegati/7629_Circolare-numero-116-del-01-08-2013.pdf",
+            "sha256": "e617886c2ee8b0666fb54d8d39270e0a4c970d2f8373ac1b74ad956b41ff81f7"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2018/11/Circolare_397/Allegati/5081_Circolare-numero-108-del-14-11-2018.pdf",
+            "sha256": "67b393337ceae0a16ffef8047de183a28eb9fc379c8aa33e9d4f3270d188a35e"
+          }
+        ],
+        "findings": [
+          "The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.apprentice_inps_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-supplements-sb",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night, holiday, Sunday, rest-day and shift supplements against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+            "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+          }
+        ],
+        "findings": [
+          "The file had no supplement band."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ]
@@ -1169,7 +1189,7 @@
     "source": "https://redigo.info/",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "d27b62cdc9c99e4238c4e72f79e77324fd75d78484f6e6cf9c48f343debe148c",
+    "source_hash": "9b6028e02ec05447b1a751dd27ea779e0e2fa342a3d80658eb48d7c6443c2d9e",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1285,7 +1305,296 @@
           }
         }
       ],
-      "supplement_bands": []
+      "supplement_bands": [
+        {
+          "code": "F_NIGHT",
+          "description": "Notturno ordinario 22:00-06:00, esclusi turni periodici.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.27"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1724",
+                "title": "CCNL addetti lavori sistemazione idraulico-forestale e idraulico-agraria, testo sottoscritto 7 dicembre 2010",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+                "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+              },
+              "page": "41",
+              "section": "Art. 50",
+              "quote": "4) lavoro notturno ordinario non compreso in turni periodici 27%"
+            },
+            "transformation": "Notturno ordinario 22:00-06:00, esclusi turni periodici.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-supplements-sb"
+            }
+          },
+          "excludes_periodic_shift": true
+        },
+        {
+          "code": "F_NIGHT_SHIFT",
+          "description": "Notturno ordinario in turni periodici 22:00-06:00.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.08"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1724",
+                "title": "CCNL addetti lavori sistemazione idraulico-forestale e idraulico-agraria, testo sottoscritto 7 dicembre 2010",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+                "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+              },
+              "page": "41",
+              "section": "Art. 50",
+              "quote": "5) lavoro notturno ordinario compreso in turni periodici 8%"
+            },
+            "transformation": "Notturno ordinario in turni periodici 22:00-06:00.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "F_HOLIDAY",
+          "description": "Lavoro diurno in festività nazionale o infrasettimanale.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.39"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1724",
+                "title": "CCNL addetti lavori sistemazione idraulico-forestale e idraulico-agraria, testo sottoscritto 7 dicembre 2010",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+                "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+              },
+              "page": "41",
+              "section": "Art. 50",
+              "quote": "2) lavoro festivo diurno 39%"
+            },
+            "transformation": "Lavoro diurno in festività nazionale o infrasettimanale.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "F_SUNDAY",
+          "description": "Lavoro diurno domenicale, domenica considerata festiva dall’art. 11; riposo compensativo in altro giorno.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.39"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1724",
+                "title": "CCNL addetti lavori sistemazione idraulico-forestale e idraulico-agraria, testo sottoscritto 7 dicembre 2010",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+                "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+              },
+              "page": "41",
+              "section": "Art. 50",
+              "quote": "2) lavoro festivo diurno 39%"
+            },
+            "transformation": "Lavoro diurno domenicale, domenica considerata festiva dall’art. 11; riposo compensativo in altro giorno.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "F_NIGHT_HOLIDAY",
+          "description": "Lavoro notturno festivo non in turni periodici.",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.46"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1724",
+                "title": "CCNL addetti lavori sistemazione idraulico-forestale e idraulico-agraria, testo sottoscritto 7 dicembre 2010",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+                "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+              },
+              "page": "41",
+              "section": "Art. 50",
+              "quote": "7) lavoro festivo notturno escluso quello compreso in turni periodici 46%"
+            },
+            "transformation": "Lavoro notturno festivo non in turni periodici.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "F_NIGHT_SUNDAY",
+          "description": "Lavoro notturno domenicale non in turni periodici, domenica festiva.",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.46"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1724",
+                "title": "CCNL addetti lavori sistemazione idraulico-forestale e idraulico-agraria, testo sottoscritto 7 dicembre 2010",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+                "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+              },
+              "page": "41",
+              "section": "Art. 50",
+              "quote": "7) lavoro festivo notturno escluso quello compreso in turni periodici 46%"
+            },
+            "transformation": "Lavoro notturno domenicale non in turni periodici, domenica festiva.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "F_NIGHT_HOLIDAY_SHIFT",
+          "description": "Lavoro notturno festivo in turni periodici.",
+          "work": "night_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1724",
+                "title": "CCNL addetti lavori sistemazione idraulico-forestale e idraulico-agraria, testo sottoscritto 7 dicembre 2010",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1724",
+                "sha256": "a1a96985a8efd71775de8776581b4ae26ac477b6f77f6ad6639aadebbd23a402"
+              },
+              "page": "41",
+              "section": "Art. 50",
+              "quote": "8) lavoro festivo notturno compreso in tumi periodici 15%"
+            },
+            "transformation": "Lavoro notturno festivo in turni periodici.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-sistemazioni-idraulico-forestali-operai-supplements-sb"
+            }
+          }
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

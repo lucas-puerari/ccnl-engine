@@ -161,38 +161,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Fraction of a month of the extra-month ratei: art. 77 (PDF p. 50) of the operai gives 'tanti dodicesimi [...] per quanti sono i mesi di servizio prestati' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 it descends from (art. 17) is silent too; the intermedi have a clause (art. 88, more than 15 days) but the engine has no intermedio category. For the operai, the intermedi and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "accrual_fraction_silent",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "status": "unsourced",
-          "remediation": "Find a signed text that states when a fraction of a month counts for the ratei of these workers, record it, then remove this note.",
-          "searched": [
-            {
-              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
-              "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67",
-              "title": "CCNL lapidei industria testo completo 2008 (FILLEA), arts. 76-77 (PDF p. 50), 88 (p. 54), 94 (p. 57)."
-            },
-            {
-              "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf",
-              "sha256": "424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f",
-              "title": "Renewal of 24 November 2022 (scan, OCR): no change to the tredicesima."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/69562",
-              "sha256": "1c774d9a5d02d9ecbe098ce5c42a2a9442cd721973c65371f00884976dbafa90",
-              "title": "Accordo interconfederale 27 October 1946 (CNEL 69562), art. 17: twelfths by months of service, no fraction rule."
-            }
-          ],
-          "covers": [
-            "accrual_rule"
-          ]
-        }
+        "kind": "source",
+        "text": "Fraction of a month of the extra-month ratei: art. 77 (PDF p. 50) of the operai gives 'tanti dodicesimi [...] per quanti sono i mesi di servizio prestati' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 it descends from (art. 17) is silent too; the intermedi have a clause (art. 88, more than 15 days) but the engine has no intermedio category. For the operai, the intermedi and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
       }
     ]
   },
@@ -383,6 +353,31 @@
             "review_id": "2026-11-29-ai-lapidei-ratei"
           },
           "note": "The renewals of 24 November 2022 and 2025-2028 (scans, OCR) do not amend the article."
+        }
+      }
+    },
+    "accrual_rule": {
+      "min_days": 15,
+      "comparison": "more_than",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "lapidei-industria-maintainer-decision-2026-12-05",
+            "title": "Maintainer decision of 2026-12-05 on the fraction of a month of the ratei",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          },
+          "section": "extra-month clause, silent on a fraction of a month"
+        },
+        "transformation": "A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "1900-01-01",
+          "verification_status": "unverified"
         }
       }
     }
@@ -3194,7 +3189,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "5b844113b24e97aeb13f758a9fc72903697901ba3c80c191180b0bc263595d8e",
+    "source_hash": "dc0e7f976a12d9261da871d1e58f567ca59554ae9a60086b354bdacb1d302762",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3365,12 +3360,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
+          "review_id": "2026-12-05-ai-lapidei-industria-time-supplements"
         }
       },
       "supplement_bands": [
@@ -3578,6 +3573,47 @@
               "review_id": "2026-12-04-ai-lapidei-industria-time-supplements"
             }
           }
+        },
+        {
+          "code": "U_SUNDAY_3",
+          "description": "Domenica festiva senza riposo compensativo.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2008-04-17",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "zione-contratti-e-tabelle-lapidei-ccnl-lapidei-industria-2008-testo-completo-pdf",
+                "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+                "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+              },
+              "page": "26",
+              "section": "Art. 17, comma 8, n. 3; definizione: comma 5, pag. 25",
+              "quote": "3) Lavoro festivo, lavoro straordinario festivi: 50%"
+            },
+            "transformation": "Domenica festiva senza riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2008-04-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-lapidei-industria-time-supplements"
+            }
+          }
         }
       ]
     },
@@ -3745,6 +3781,40 @@
         },
         "transformation": "La clausola autorizza il frazionamento orario, ma non equipara esplicitamente un numero di ore a una giornata: day_hours = null. Non prevede un riproporzionamento per il part-time né indica una decorrenza specifica per questa clausola.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.20",
+        "base": "pay",
+        "mission_from_hours": "24"
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "lapidei-industria-travel-source",
+            "title": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          },
+          "page": "38",
+          "section": "Art. 39, commi 5–6",
+          "quote": "Al lavoratore in missione, qualora questa superi le 24 ore, deve essere corrisposta una indennità pari al 20% della retribuzione giornaliera per tutto il periodo di durata della trasferta. Tale indennità, che non fa parte della retribuzione a nessun effetto del rapporto di lavoro, serve a compensare il maggior disagio e gli eventuali prolungamenti o anticipazioni di orario."
+        },
+        "transformation": "The diaria of the trasferta as a share of the daily pay (pi proposal with quote checked on the signed text; conditions in work_rules.travel_allowance).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2020-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-lapidei-industria-travel"
+        }
       }
     }
   },
@@ -3982,6 +4052,79 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-lapidei-industria-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf",
+            "sha256": "424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/69562",
+            "sha256": "1c774d9a5d02d9ecbe098ce5c42a2a9442cd721973c65371f00884976dbafa90"
+          }
+        ],
+        "findings": [
+          "A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.accrual_fraction_silent"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-lapidei-industria-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[3:sunday].",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:night_shift]: the bundle already has a night_shift band; bands[2:holiday]: the bundle already has a holiday band; bands[4:rest_day]: the bundle already has a rest_day band; bands[5:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-lapidei-industria-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta diaria against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+            "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]

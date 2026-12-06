@@ -6139,7 +6139,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "dcbfea125b4f46c979987425fd6f3c228e615536fcb6f59823a8fd70e488c3c2",
+    "source_hash": "0754933a4c70328e38b6c60d3c1f24e3648ec9815409fa165ad6dd39166c2ec3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6346,12 +6346,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-cooperative-sociali-time-supplements"
+          "review_id": "2026-12-05-ai-cooperative-sociali-time-supplements"
         }
       },
       "supplement_bands": [
@@ -6907,7 +6907,7 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ociali-it-wp-content-uploads-low-legacoop-contratto-collettivo-2025-completo-pdf",
+              "document_id": "cooperative-sociali-travel-source",
               "title": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
               "kind": "associazione",
               "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
@@ -6917,16 +6917,16 @@
             "section": "Art. 82 c. 1",
             "quote": "limiti della normalità, a piè di lista, le spese sostenute per trasporto, vitto e alloggio. In sede d’impresa cooperativa saranno fissati i criteri per i rimborsi delle spese chilometriche e per le eventuali coperture assicurative."
           },
-          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost",
+          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost (a piè di lista, art. 82 c. 1).",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-16T00:00:00Z",
-            "effective_from": "2026-01-01",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2020-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-16T00:00:00Z",
+            "verified_at": "2026-12-05T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-16-ai-cooperative-sociali-time-supplements"
+            "review_id": "2026-12-05-ai-cooperative-sociali-travel-basis"
           }
         }
       }
@@ -7280,6 +7280,50 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-cooperative-sociali-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[2:night]: work/role/rate not applicable (addette e addetti ai servizi di sorveglianza e custodia non soggetti a turni, attività esclusivamente notturna); bands[3:holiday]: the bundle already has a holiday band; bands[4:sunday]: the bundle already has a sunday band; bands[5:day_shift]: the bundle already has a day_shift band; bands[6:night_shift]: the bundle already has a night_shift band; travel: kind expenses_only applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-cooperative-sociali-travel-basis",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta basis from a pi proposal with its quote checked on the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance and no basis for its absence."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.capability_basis.travel_allowance"
         ]
       }
     ],

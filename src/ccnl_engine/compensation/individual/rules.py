@@ -121,13 +121,36 @@ def _with(level: Level, elements: tuple[IndividualElement, ...], day: date) -> L
     )
     allowances = tuple(
         _offset_allowance(
-            a, absorbable if a.absorbed_by_absorbable_only else excess, day
+            a, _absorbing(a, elements, level, day, excess, absorbable), day
         )
         if a.absorbed_by_individual_excess
         else a
         for a in level.fixed_allowances
     )
     return level.model_copy(update={"fixed_allowances": (*allowances, *added)})
+
+
+def _absorbing(
+    allowance: Allowance,
+    elements: tuple[IndividualElement, ...],
+    level: Level,
+    day: date,
+    excess: Decimal,
+    absorbable: Decimal,
+) -> Decimal:
+    """Return the individual pay that absorbs ``allowance``.
+
+    Returns:
+        The elements of ``absorbing_codes`` when the allowance names them,
+        the absorbable elements when it takes only those, every element
+        otherwise.
+    """
+    if allowance.absorbing_codes:
+        codes = allowance.absorbing_codes
+        return sum(
+            (monthly_on(e, level, day) for e in elements if e.code in codes), _ZERO
+        )
+    return absorbable if allowance.absorbed_by_absorbable_only else excess
 
 
 def _offset_allowance(allowance: Allowance, excess: Decimal, day: date) -> Allowance:

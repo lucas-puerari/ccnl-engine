@@ -1,16 +1,7 @@
 {
   "weak_rules": {
-    "agreement/assicurazioni-ania.json": {
-      "accrual_rule": "missing"
-    },
-    "agreement/attivita-minerarie-assorisorse.json": {
-      "accrual_rule": "missing"
-    },
     "agreement/chimica-affini-pmi-unionchimica.json": {
       "additional_months[2026-01-01]": "assumed"
-    },
-    "agreement/consorzi-di-bonifica-snebi.json": {
-      "accrual_rule": "missing"
     },
     "agreement/edilizia-artigianato-cna.json": {
       "additional_months[2025-05-01]": "assumed"
@@ -21,17 +12,10 @@
     "agreement/edilizia-pmi-confapi-aniem.json": {
       "additional_months[2025-04-01]": "assumed"
     },
-    "agreement/formazione-professionale.json": {
-      "accrual_rule": "missing"
-    },
     "agreement/forze-polizia-ordinamento-civile.json": {
       "additional_months[2022-04-01]": "assumed"
     },
-    "agreement/impiegati-tecnici-agricoli.json": {
-      "accrual_rule": "missing"
-    },
     "agreement/lapidei-industria.json": {
-      "accrual_rule": "missing",
       "additional_months[2022-12-31]": "assumed"
     },
     "agreement/legno-arredamento-federlegno.json": {
@@ -74,17 +58,6 @@
     "agreement/sistemazioni-idraulico-forestali-operai.json": {
       "additional_months[2026-01-01]": "assumed",
       "seniority_increments": "assumed"
-    },
-    "agreement/tabacco-apti.json": {
-      "levels[1S].fixed_allowances[EDR]": "assumed",
-      "levels[1].fixed_allowances[EDR]": "assumed",
-      "levels[2].fixed_allowances[EDR]": "assumed",
-      "levels[3A].fixed_allowances[EDR]": "assumed",
-      "levels[3B].fixed_allowances[EDR]": "assumed",
-      "levels[4A].fixed_allowances[EDR]": "assumed",
-      "levels[4B].fixed_allowances[EDR]": "assumed",
-      "levels[5].fixed_allowances[EDR]": "assumed",
-      "levels[6].fixed_allowances[EDR]": "assumed"
     },
     "agreement/tessile-pmi-uniontessile.json": {
       "additional_months[2024-04-01]": "assumed",
@@ -145,6 +118,14 @@
       "inps.public_funds.cpug": "assumed",
       "inps.public_funds.cpug.end_of_service": "assumed",
       "inps.public_life_insurance": "assumed"
+    },
+    "contribution/2027/spettacolo.json": {
+      "apprentice": "assumed",
+      "inps": "assumed",
+      "inps.employee_additional": "assumed",
+      "inps.fis_reduction": "assumed",
+      "inps.fpls": "assumed",
+      "inps.minimum_base": "assumed"
     },
     "contribution/2027/terziario.json": {
       "apprentice": "assumed",
@@ -228,6 +209,16 @@
       "trattamento_integrativo": "assumed",
       "ulteriore_detrazione": "assumed"
     },
+    "sector/2027/spettacolo.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
     "sector/2027/terziario.json": {
       "complementary_pension": "assumed",
       "fixed_term_additional_rate": "assumed",
@@ -247,6 +238,63 @@
     "tax_credit/somma_esente/2027.json": {
       "somma_esente": "assumed"
     },
+    "territorial/edilizia-industria/alessandria.json": {
+      "elements[2:evr]": "missing",
+      "elements[3:evr]": "missing"
+    },
+    "territorial/edilizia-industria/ancona.json": {
+      "elements[0:its]": "missing",
+      "elements[1:premio_produzione]": "missing"
+    },
+    "territorial/edilizia-industria/bari.json": {
+      "elements[1:premio_produzione]": "missing"
+    },
+    "territorial/edilizia-industria/bergamo.json": {
+      "elements[1:premio_produzione]": "missing"
+    },
+    "territorial/edilizia-industria/brescia.json": {
+      "elements[7:trasporto]": "missing"
+    },
+    "territorial/edilizia-industria/cagliari.json": {
+      "elements[2:evr]": "missing",
+      "elements[3:evr]": "missing",
+      "elements[5:trasporto]": "missing"
+    },
+    "territorial/edilizia-industria/catania.json": {
+      "elements[2:evr]": "missing",
+      "elements[3:evr]": "missing",
+      "elements[4:mensa]": "missing",
+      "elements[5:trasporto]": "missing"
+    },
+    "territorial/edilizia-industria/genova.json": {
+      "elements[0:its]": "missing",
+      "elements[1:premio_produzione]": "missing",
+      "elements[2:evr]": "missing",
+      "elements[3:evr]": "missing"
+    },
+    "territorial/edilizia-industria/modena.json": {
+      "elements[0:its]": "missing",
+      "elements[1:premio_produzione]": "missing"
+    },
+    "territorial/edilizia-industria/palermo.json": {
+      "elements[6:trasporto]": "missing"
+    },
+    "territorial/edilizia-industria/roma.json": {
+      "elements[0:its]": "missing",
+      "elements[1:premio_produzione]": "missing"
+    },
+    "territorial/edilizia-industria/rovigo.json": {
+      "elements[1:premio_produzione]": "missing",
+      "elements[4:mensa]": "missing"
+    },
+    "territorial/edilizia-industria/torino.json": {
+      "elements[0:its]": "missing",
+      "elements[1:premio_produzione]": "missing"
+    },
+    "territorial/edilizia-industria/venezia.json": {
+      "elements[1:premio_produzione]": "missing",
+      "elements[4:mensa]": "missing"
+    },
     "variable_pay/2027.json": {
       "fringe_benefit": "assumed",
       "notte_festivi_turni": "assumed",
@@ -255,20 +303,12 @@
     }
   },
   "open_limitations": {
-    "agreement/anas.json": [
-      "anas/una_tantum_2025"
-    ],
     "agreement/assicurazioni-ania.json": [
-      "assicurazioni-ania/funzionari_economic_allowance",
       "assicurazioni-ania/inps_sector_rates_unsourced",
       "assicurazioni-ania/sickness_serious_extensions"
     ],
     "agreement/autoferrotranvieri-internavigatori.json": [
       "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
-    ],
-    "agreement/aziende-termali-federterme.json": [
-      "aziende-termali-federterme/ebiterme_fontur_funds",
-      "aziende-termali-federterme/terziario_inps_rates_unverified"
     ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
@@ -305,7 +345,7 @@
       "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
     ],
     "agreement/cinema-audiovisivi-industria.json": [
-      "cinema-audiovisivi-industria/fpls_rates_approximated"
+      "cinema-audiovisivi-industria/fpls_fixed_term_rates"
     ],
     "agreement/comunicazione-artigianato-confartigianato.json": [
       "comunicazione-artigianato-confartigianato/function_allowance_half_absorption",
@@ -323,33 +363,29 @@
       "cooperative-sociali/role_conditions_caller_stated",
       "cooperative-sociali/type_b_disadvantaged_exemption"
     ],
-    "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json": [
-      "dirigenza-sanitaria-medico-veterinaria-aran/position_pay_missing"
-    ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",
       "edilizia-ance-impiegati/loyalty_premium",
       "edilizia-ance-impiegati/november_4_holiday",
       "edilizia-ance-impiegati/ordinary_hours_premiums",
-      "edilizia-ance-impiegati/provincial_evr",
-      "edilizia-ance-impiegati/provincial_meals_transport_travel",
-      "edilizia-ance-impiegati/provincial_production_premium",
+      "edilizia-ance-impiegati/provincial_evr_company_verification",
+      "edilizia-ance-impiegati/provincial_travel_and_meal_conditions",
       "edilizia-ance-impiegati/quadri_absorption",
       "edilizia-ance-impiegati/special_allowances"
     ],
     "agreement/edilizia-ance.json": [
       "edilizia-ance/ape_cassa_edile",
       "edilizia-ance/capisquadra_supplement",
-      "edilizia-ance/cassa_edile_contribution",
+      "edilizia-ance/cassa_edile_contribution_partial",
       "edilizia-ance/contribution_reduction",
       "edilizia-ance/edilizia_operai_sickness",
       "edilizia-ance/entry_premium_2022",
       "edilizia-ance/hardship_allowances",
       "edilizia-ance/holiday_hours",
+      "edilizia-ance/modena_accrual_split",
       "edilizia-ance/part_time_supplementary_rate",
-      "edilizia-ance/provincial_evr",
-      "edilizia-ance/provincial_meals_transport_travel",
-      "edilizia-ance/territorial_sector_allowance"
+      "edilizia-ance/provincial_evr_company_verification",
+      "edilizia-ance/provincial_travel_and_meal_conditions"
     ],
     "agreement/edilizia-artigianato-cna.json": [
       "edilizia-artigianato-cna/cassa_edile_accruals_missing",
@@ -375,8 +411,7 @@
       "esercizi-cinematografici-anec/fpls_rates_approximated",
       "esercizi-cinematografici-anec/ordinary_hours_over_eight",
       "esercizi-cinematografici-anec/other_holiday_during_absence",
-      "esercizi-cinematografici-anec/sickness_hospital_exclusions",
-      "esercizi-cinematografici-anec/sickness_net_basis"
+      "esercizi-cinematografici-anec/sickness_hospital_exclusions"
     ],
     "agreement/forze-polizia-ordinamento-civile.json": [
       "forze-polizia-ordinamento-civile/assegno_funzionale_conditions_and_special_ranks",
@@ -395,7 +430,7 @@
       "legno-arredamento-federlegno/renewal_2026_ipotesi"
     ],
     "agreement/logistica-trasporto-confetra-viaggiante.json": [
-      "logistica-trasporto-confetra-viaggiante/patron_permit_option",
+      "logistica-trasporto-confetra-viaggiante/patron_permit_accrual",
       "logistica-trasporto-confetra-viaggiante/travelling_allowances"
     ],
     "agreement/marittimi-industria-armatoriale.json": [
@@ -404,9 +439,6 @@
     "agreement/materiali-costruzione-lapidei-confapi.json": [
       "materiali-costruzione-lapidei-confapi/contractual_fund_partial",
       "materiali-costruzione-lapidei-confapi/parental_top_up_scope"
-    ],
-    "agreement/metalmeccanico-artigianato.json": [
-      "metalmeccanico-artigianato/dual_apprenticeship_prorogation"
     ],
     "agreement/metalmeccanico-confapi.json": [
       "metalmeccanico-confapi/child_sickness_and_oncological_permits",
@@ -442,10 +474,6 @@
       "operai-agricoli-florovivaisti/provincial_profile_scatti",
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
     ],
-    "agreement/pelli-cuoio-industria-assopellettieri.json": [
-      "pelli-cuoio-industria-assopellettieri/leave_fifth_week_impiegati_only",
-      "pelli-cuoio-industria-assopellettieri/level_1_apprentice_reference"
-    ],
     "agreement/portieri-fabbricati-confedilizia.json": [
       "portieri-fabbricati-confedilizia/c4_first_employment_eligibility",
       "portieri-fabbricati-confedilizia/unpriced_accommodation_and_excluded_profiles"
@@ -455,26 +483,13 @@
       "poste-italiane-k700/fondo_quiescenza_poste_rates",
       "poste-italiane-k700/legacy_individual_seniority"
     ],
-    "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json": [
-      "pubblici-esercizi-fipe-angem-ristorazione-collettiva/guarantee_premium_2027"
-    ],
     "agreement/pubblici-esercizi-fipe-angem.json": [
       "pubblici-esercizi-fipe-angem/balneari_and_seasonal_hours",
-      "pubblici-esercizi-fipe-angem/balneari_diurni_rules",
-      "pubblici-esercizi-fipe-angem/guarantee_premium_2027"
+      "pubblici-esercizi-fipe-angem/balneari_diurni_rules"
     ],
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
-    ],
-    "agreement/radiotelevisive-radiofonico.json": [
-      "radiotelevisive-radiofonico/inps_rates_reused_unverified"
-    ],
-    "agreement/radiotelevisive-televisivo.json": [
-      "radiotelevisive-televisivo/inps_rates_reused_unverified"
-    ],
-    "agreement/rsa-aiop.json": [
-      "rsa-aiop/seniority_premium_2023"
     ],
     "agreement/sanita-privata-aiop-aris.json": [
       "sanita-privata-aiop-aris/daily_rotating_shift_allowances",
@@ -511,18 +526,17 @@
       "turismo-federalberghi-alberghi-minori/extras_hourly_table",
       "turismo-federalberghi-alberghi-minori/guarantee_element_2027",
       "turismo-federalberghi-alberghi-minori/hires_2016_ramp",
-      "turismo-federalberghi-alberghi-minori/quadri_absorption_extra_months",
-      "turismo-federalberghi-alberghi-minori/sickness_net_basis"
+      "turismo-federalberghi-alberghi-minori/quadri_absorption_extra_months"
     ],
     "agreement/turismo-federalberghi.json": [
       "turismo-federalberghi/extra_months_during_leave",
       "turismo-federalberghi/extras_hourly_table",
       "turismo-federalberghi/guarantee_element_2027",
-      "turismo-federalberghi/quadri_absorption_extra_months",
-      "turismo-federalberghi/sickness_net_basis"
+      "turismo-federalberghi/quadri_absorption_extra_months"
     ],
     "agreement/vetro-meccanizzato-assovetro.json": [
-      "vetro-meccanizzato-assovetro/other_subsectors_tables"
+      "vetro-meccanizzato-assovetro/lampade_display_overtime",
+      "vetro-meccanizzato-assovetro/subsector_a_levels_seniority"
     ],
     "agreement/vigilanza-privata-federdat-sf.json": [
       "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",

@@ -6,7 +6,7 @@ from datetime import date, timedelta
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.sickness.window.rules import window_start
+from ccnl_engine.sickness.window.rules import months_after, window_start
 
 __all__ = [
     "ComportoBand",
@@ -162,20 +162,38 @@ class ComportoWindow(ComportoBand):
             when the CCNL counts it over its own (Legno-lapidei artigianato
             art. 49, renewal 2022: "12 mesi in un periodo di 24 mesi
             consecutivi" against 18); ``None`` uses ``window_months``.
+        anchored: Whether the window opens on the first day of the first
+            episode and the next one on the first episode after it ends (ANAS
+            art. 48 c. 2: "entro l'arco massimo di 48 mesi consecutivi. I
+            termini si computano dal primo giorno del primo periodo di
+            assenza"), instead of ending on the day.
     """
 
     window_months: int = Field(ge=1)
     hospital_excluded: bool = False
     window_days: int | None = Field(default=None, ge=1)
     serious_window_months: int | None = Field(default=None, ge=1)
+    anchored: bool = False
 
-    def first_day(self, day: date) -> date:
-        """Return the first day of the window that ends on ``day``.
+    def first_day(self, day: date, starts: Sequence[date] = ()) -> date:
+        """Return the first day of the window that holds ``day``.
+
+        Args:
+            day: The sick day.
+            starts: First days of the episodes, for an anchored window.
 
         Returns:
-            ``window_days - 1`` days before ``day`` when the window counts
-            days, else the start of the ``window_months`` ending on it.
+            For an anchored window with ``starts``, the first episode start
+            of the arc that holds ``day``; else ``window_days - 1`` days
+            before ``day`` when the window counts days, else the start of
+            the ``window_months`` ending on it.
         """
+        known = sorted(s for s in starts if s <= day)
+        if self.anchored and known:
+            first = known[0]
+            while day >= (end := months_after(first, self.window_months)):
+                first = next(s for s in known if s >= end)
+            return first
         if self.window_days is not None:
             return day - timedelta(days=self.window_days - 1)
         return window_start(day, 0, self.window_months)

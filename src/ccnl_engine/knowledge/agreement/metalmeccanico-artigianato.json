@@ -115,35 +115,8 @@
         "text": "APPRENTICE SENIORITY: apprentices accrue no scatti before 1 January 2025; from that date they accrue scatti of 10 euro each, not scaled by the apprentice percentage, on the cadence of the other workers, and those in service on that date accrue from it ('la maturazione dell'anzianità di servizio ai fini del riconoscimento degli scatti decorre da pari data', Art. 27 as renewed on 19 November 2024, signed scan p. 6). At the end of the apprenticeship the matured scatti are revalued to the amount of the final level."
       },
       {
-        "kind": "simplification",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "inps_sector_rates_unsourced",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Source the artigianato rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/artigianato.json derived, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf",
-              "sha256": "83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f",
-              "title": "Assimpredil ANCE, aliquote INPS 2026: imprese edili industriali, no row for the artigianato outside construction"
-            },
-            {
-              "url": "https://confartigianatotreviso.it/uploads/file_circolare%20fiscale/Marzo2026/3.%20ALIQUOTE%20CONTRIBUTIVE%20INPS%202026%20PER%20ARTIGIANI%20E.pdf",
-              "sha256": "7958b64324de59503838df493fe64c489622dd877810f4fb77898fda2d296186",
-              "title": "Confartigianato Treviso, aliquote INPS 2026: the Gestione artigiani of the owners, not the employees"
-            },
-            {
-              "url": "https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/per-le-imprese/aliquote-contributive.html",
-              "sha256": "f09becf6924a1b3e01388bdff172cefcfd1735bc129b1baf38f941243fef091b",
-              "title": "INPS, aliquote contributive (2024): IVS 33% only, no artigianato split. Also read: INPS circ. 43/2026 and 70/2026 annexes (agriculture), circ. 90/2025 and 3/2006, the CCNL texts and tables of the artigianato CCNLs; five searches from 2026-11-01 to 2026-11-29 found no INPS or association table of the 2026 employee rates of the artigianato."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
       },
       {
         "kind": "info",
@@ -162,20 +135,8 @@
         "text": "SICKNESS OF THE IMPIEGATI (Art. 73, PDF p. 147): the whole gross pay for 2 months and half for the next 4 up to 5 years of seniority, the whole for 3 months and half for the next 5 above, per illness; job kept 6 or 8 months for one illness and 10 months in the 24 before (work_rules.sickness_rules_by_category). The operai keep the rule of Art. 61."
       },
       {
-        "kind": "simplification",
-        "text": "SCHOOL OBJECTIVES NOT MET (accordo interconfederale 1 febbraio 2018, point 9, PDF p. 95): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive'. The engine pays the year of Apprentice.months_elapsed.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "dual_apprenticeship_prorogation",
-          "applies_when": {
-            "trigger": "outside_input",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Let the caller state the objectives not met, and keep the previous year's percentage."
-        }
+        "kind": "source",
+        "text": "SCHOOL OBJECTIVES NOT MET (accordo interconfederale 1 febbraio 2018, point 9, PDF p. 95): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente'. The caller states Apprentice.advancement_held and the engine pays the year at the rate of the year before (dual_apprenticeship.primo_livello.school_objectives_hold)."
       }
     ]
   },
@@ -3010,7 +2971,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "59467bd5b76c38b1e05ffd62d5d679c05dcf066998d69ac955c2e9c6a043ebd3",
+    "source_hash": "5fa9a431bc70203914bbdeb4130cfce7221e69d69986b718d110dc0f81b47466",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4401,6 +4362,52 @@
           "work_rules.travel_allowance",
           "work_rules.time_supplements"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-metalmeccanico-artigianato-dual-hold",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Point 9 of the accordo interconfederale 1 febbraio 2018 on first-level apprentices who miss the school objectives, against the signed EBNA text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+          }
+        ],
+        "findings": [
+          "The rule was an outside-input limitation: the caller now states the objectives not met and the track keeps the previous year's rate."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "dual_apprenticeship.primo_livello.school_objectives_hold"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-metalmeccanico-artigianato-inps-artigianato",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf",
+            "sha256": "3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/07/Circolare_14230/Allegati/14318_Circolare-numero-70-del-26-07-2023.pdf",
+            "sha256": "e464509f94b52b0a74e5cecddbb9f809f82a5fff2a0cfe7990f13fc666fe1431"
+          }
+        ],
+        "findings": [
+          "The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.inps_sector_rates_unsourced"
+        ]
       }
     ],
     "owner": "maintainer",
@@ -4466,6 +4473,32 @@
           "verified_at": "2026-11-08T00:10:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-gpt-metalmeccanico-artigianato-dual-apprenticeship"
+        }
+      },
+      "school_objectives_hold": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-meccanica-artigianato-ebna",
+            "title": "CCNL Area Meccanica artigianato, testo EBNA del CCNL 17 dicembre 2021 (EBAT Trentino)",
+            "kind": "associazione",
+            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+            "published_on": "2024-02-01",
+            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+          },
+          "page": "95",
+          "section": "Art. 26, accordo interconfederale 1 febbraio 2018, punto 9",
+          "quote": "nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente;"
+        },
+        "transformation": "Apprentice.advancement_held pays the year at the rate of the year before.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-metalmeccanico-artigianato-dual-hold"
         }
       }
     },

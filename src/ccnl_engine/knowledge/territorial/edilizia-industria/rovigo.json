@@ -1,0 +1,2136 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-RO"
+  ],
+  "description": "C.E.I.V. Cassa Edile di mutualità e assistenza Interprovinciale del Veneto, province of Rovigo (CCNL edilizia industria); no impiegati table of Rovigo found",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "ceiv-operai-2025-02",
+      "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 febbraio 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.ceiv.eu/wp-content/uploads/2025/02/TABELLE-PAGA-OPERAI-da-1-febbraio-2025.pdf",
+      "sha256": "1e3e9b6379865b63c76b189d8b82370a3737358543b102d3ad560c01d7289dd1"
+    },
+    {
+      "document_id": "ceiv-operai-2026-03",
+      "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.ceiv.eu/wp-content/uploads/2026/03/TABELLE-PAGA-OPERAI-da-1-marzo-2026.pdf",
+      "sha256": "1a203f1cad484f96c94e558db69c9a14d750d11d10d32767c09ac4f50527f83b"
+    },
+    {
+      "document_id": "ceiv-contributi-2025-10",
+      "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+      "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+    },
+    {
+      "document_id": "ceiv-contributi-2026-01",
+      "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+      "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+    },
+    {
+      "document_id": "veneto-accordo-evr-2025-06-30",
+      "title": "Accordo collettivo territoriale 30 giugno 2025 sull'EVR di competenza 2024-2027, province di Padova, Rovigo, Treviso, Verona e Vicenza (ANCE and Feneal, Filca, Fillea)",
+      "kind": "associazione",
+      "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
+      "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore (column 3 of the C.E.I.V. operai table of the provinces of Padova, Treviso and Rovigo). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ceiv-operai-2025-02",
+                    "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ceiv.eu/wp-content/uploads/2025/02/TABELLE-PAGA-OPERAI-da-1-febbraio-2025.pdf",
+                    "sha256": "1e3e9b6379865b63c76b189d8b82370a3737358543b102d3ad560c01d7289dd1"
+                  },
+                  "quote": "Operaio 1º livello comune 6,17 0,06 1,17 2,96",
+                  "page": "1",
+                  "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ceiv-operai-2026-03",
+                    "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ceiv.eu/wp-content/uploads/2026/03/TABELLE-PAGA-OPERAI-da-1-marzo-2026.pdf",
+                    "sha256": "1a203f1cad484f96c94e558db69c9a14d750d11d10d32767c09ac4f50527f83b"
+                  },
+                  "quote": "Operaio 1º livello comune 6,46 0,06 1,17 2,96",
+                  "page": "1",
+                  "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ceiv-operai-2025-02",
+                    "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ceiv.eu/wp-content/uploads/2025/02/TABELLE-PAGA-OPERAI-da-1-febbraio-2025.pdf",
+                    "sha256": "1e3e9b6379865b63c76b189d8b82370a3737358543b102d3ad560c01d7289dd1"
+                  },
+                  "quote": "Operaio 2º livello qualificato 7,22 0,06 1,35 2,99",
+                  "page": "1",
+                  "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ceiv-operai-2026-03",
+                    "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ceiv.eu/wp-content/uploads/2026/03/TABELLE-PAGA-OPERAI-da-1-marzo-2026.pdf",
+                    "sha256": "1a203f1cad484f96c94e558db69c9a14d750d11d10d32767c09ac4f50527f83b"
+                  },
+                  "quote": "Operaio 2º livello qualificato 7,56 0,06 1,35 2,99",
+                  "page": "1",
+                  "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ceiv-operai-2025-02",
+                    "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ceiv.eu/wp-content/uploads/2025/02/TABELLE-PAGA-OPERAI-da-1-febbraio-2025.pdf",
+                    "sha256": "1e3e9b6379865b63c76b189d8b82370a3737358543b102d3ad560c01d7289dd1"
+                  },
+                  "quote": "Operaio 3º livello specializzato 8,02 0,06 1,49 3,00",
+                  "page": "1",
+                  "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ceiv-operai-2026-03",
+                    "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ceiv.eu/wp-content/uploads/2026/03/TABELLE-PAGA-OPERAI-da-1-marzo-2026.pdf",
+                    "sha256": "1a203f1cad484f96c94e558db69c9a14d750d11d10d32767c09ac4f50527f83b"
+                  },
+                  "quote": "Operaio 3º livello specializzato 8,40 0,06 1,49 3,00",
+                  "page": "1",
+                  "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ceiv-operai-2025-02",
+                    "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ceiv.eu/wp-content/uploads/2025/02/TABELLE-PAGA-OPERAI-da-1-febbraio-2025.pdf",
+                    "sha256": "1e3e9b6379865b63c76b189d8b82370a3737358543b102d3ad560c01d7289dd1"
+                  },
+                  "quote": "Operaio 4° livello 8,64 0,06 1,60 3,01",
+                  "page": "1",
+                  "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ceiv-operai-2026-03",
+                    "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ceiv.eu/wp-content/uploads/2026/03/TABELLE-PAGA-OPERAI-da-1-marzo-2026.pdf",
+                    "sha256": "1a203f1cad484f96c94e558db69c9a14d750d11d10d32767c09ac4f50527f83b"
+                  },
+                  "quote": "Operaio 4° livello 9,04 0,06 1,60 3,01",
+                  "page": "1",
+                  "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T18:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-operai-2025-02",
+            "title": "C.E.I.V. Cassa Edile Interprovinciale del Veneto: retribuzioni minime orarie operai della provincia di Padova, Treviso e Rovigo in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/02/TABELLE-PAGA-OPERAI-da-1-febbraio-2025.pdf",
+            "sha256": "1e3e9b6379865b63c76b189d8b82370a3737358543b102d3ad560c01d7289dd1"
+          },
+          "quote": "Operaio 1º livello comune 6,17 0,06 1,17 2,96",
+          "page": "1",
+          "section": "Operai di produzione, column 3 Ind. terr.le di settore"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: no C.E.I.V. table of the impiegati of the province of Rovigo found (the Cassa publishes those of Padova and Treviso, with different amounts). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai of the accordo territoriale 30 giugno 2025 (Padova, Rovigo, Treviso, Verona, Vicenza; competence years 2024-2027): paid a consuntivo, once with the August pay (or the pay of a termination from April to July), on every ordinary hour worked in the year before up to 173 a month, so outside a monthly amount; the August EVR is a gap, the other months owe none. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "veneto-accordo-evr-2025-06-30",
+            "title": "Accordo collettivo territoriale 30 giugno 2025 sull'EVR di competenza 2024-2027, province di Padova, Rovigo, Treviso, Verona e Vicenza (ANCE and Feneal, Filca, Fillea)",
+            "kind": "associazione",
+            "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
+            "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+          },
+          "quote": "Gli importi dell'E.V.R. verificati come effettivamente erogabili in quota oraria a livello aziendale per l'anno di competenza saranno corrisposti a consuntivo, per tutte le ore ordinarie effettivamente lavorate ed equiparate nell'anno di competenza fino ad un massimo di 173 ore mensili per singolo mese, in unica soluzione con la retribuzione del mese di competenza di agosto",
+          "section": "Art. 4, modalità di erogazione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3"
+        },
+        "transformation": "Not owed outside the payment months (2025-08, 2026-08, 2027-08, 2028-08); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri of the accordo territoriale 30 giugno 2025 (Padova, Rovigo, Treviso, Verona, Vicenza; competence years 2024-2027): paid a consuntivo, once with the August pay (or the pay of a termination from April to July), on every ordinary hour worked in the year before up to 173 a month, so outside a monthly amount; the August EVR is a gap, the other months owe none. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "veneto-accordo-evr-2025-06-30",
+            "title": "Accordo collettivo territoriale 30 giugno 2025 sull'EVR di competenza 2024-2027, province di Padova, Rovigo, Treviso, Verona e Vicenza (ANCE and Feneal, Filca, Fillea)",
+            "kind": "associazione",
+            "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
+            "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+          },
+          "quote": "Gli importi dell'E.V.R. verificati come effettivamente erogabili in quota oraria a livello aziendale per l'anno di competenza saranno corrisposti a consuntivo, per tutte le ore ordinarie effettivamente lavorate ed equiparate nell'anno di competenza fino ad un massimo di 173 ore mensili per singolo mese, in unica soluzione con la retribuzione del mese di competenza di agosto",
+          "section": "Art. 4, modalità di erogazione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3"
+        },
+        "transformation": "Not owed outside the payment months (2025-08, 2026-08, 2027-08, 2028-08); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa: no amount found for Rovigo (the accordo territoriale 4 marzo 2026 sets 5.29 EUR for Padova, Treviso and Vicenza only; the circolare ANCE Rovigo Treviso n. 47 says Rovigo keeps its own rules).",
+      "kind": "daily_allowance",
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "FONDO ASSISTENZA/CASSA EDILE 1,875% 1,875% 0,375% 2,250% 2,250%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "FONDO ASSISTENZA/CASSA EDILE 1,875% 1,875% 0,375% 2,250% 2,250%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "FONDO ASSISTENZA/CASSA EDILE 1,875% 1,875% 0,375% 2,250% 2,250%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "FONDO ASSISTENZA/CASSA EDILE 1,875% 1,875% 0,375% 2,250% 2,250%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "FONDO ASSISTENZA/CASSA EDILE 1,875% 1,875% 0,375% 2,250% 2,250%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "Fondo nazionale A.P.E. (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0304",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "FONDO NAZIONALE A.P.E. 3,040% 3,040% 0,000% 3,040% 3,040%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0304",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "FONDO NAZIONALE A.P.E. 3,040% 3,040% 0,000% 3,040% 3,040%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "FONDO NAZIONALE A.P.E. 3,040% 3,040% 0,000% 3,040% 3,040%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "funzionamento_asc",
+      "description": "Funzionamento A.S.C. (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.00055",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "FUNZIONAMENTO A.S.C. 0,055% 0,055% 0,000% 0,055% 0,055%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00055",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "FUNZIONAMENTO A.S.C. 0,055% 0,055% 0,000% 0,055% 0,055%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "FUNZIONAMENTO A.S.C. 0,055% 0,055% 0,000% 0,055% 0,055%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Fondo prepensionamenti (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "FONDO PREPENSIONAMENTI 0,200% 0,200% 0,000% 0,200% 0,200%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "FONDO PREPENSIONAMENTI 0,200% 0,200% 0,000% 0,200% 0,200%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "FONDO PREPENSIONAMENTI 0,200% 0,200% 0,000% 0,200% 0,200%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "Scuola - CPT - Formazione (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "SCUOLA - CPT- FORMAZIONE 1,000% 1,000% 0,000% 1,000% 1,000%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "SCUOLA - CPT- FORMAZIONE 1,000% 1,000% 0,000% 1,000% 1,000%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "SCUOLA - CPT- FORMAZIONE 1,000% 1,000% 0,000% 1,000% 1,000%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Fondo territoriale qualificazione settore (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "FONDO TERRITORIALE QUALIFICAZIONE SETTORE 0,200% 0,200% 0,000% 0,200% 0,200%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "FONDO TERRITORIALE QUALIFICAZIONE SETTORE 0,200% 0,200% 0,000% 0,200% 0,200%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "FONDO TERRITORIALE QUALIFICAZIONE SETTORE 0,200% 0,200% 0,000% 0,200% 0,200%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "rlst",
+      "description": "Assistedil RLS territoriale (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.00045",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "ASSISTEDIL RLS TERRITORIALE 0,000% 0,045% 0,000% 0,000% 0,045%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00045",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "ASSISTEDIL RLS TERRITORIALE 0,000% 0,045% 0,000% 0,000% 0,045%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "ASSISTEDIL RLS TERRITORIALE 0,000% 0,045% 0,000% 0,000% 0,045%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "servizi_lavoro",
+      "description": "Assistedil servizi al lavoro (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0025",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "ASSISTEDIL SERVIZI AL LAVORO 0,000% 0,250% 0,000% 0,000% 0,250%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0025",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "ASSISTEDIL SERVIZI AL LAVORO 0,000% 0,250% 0,000% 0,000% 0,250%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "ASSISTEDIL SERVIZI AL LAVORO 0,000% 0,250% 0,000% 0,000% 0,250%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "premialita_settore",
+      "description": "Assistedil premialità settore (C.E.I.V., Rovigo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0025",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "ASSISTEDIL PREMIALITA' SETTORE 0,000% 0,250% 0,000% 0,000% 0,250%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0025",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2026-01",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 gennaio 2026 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+                  "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+                },
+                "quote": "ASSISTEDIL PREMIALITA' SETTORE 0,000% 0,250% 0,000% 0,000% 0,250%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2026-01-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "ASSISTEDIL PREMIALITA' SETTORE 0,000% 0,250% 0,000% 0,000% 0,250%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    },
+    {
+      "code": "fondo_incentivo_occupazione",
+      "description": "Fondo incentivo occupazione (C.E.I.V., Rovigo), not in the rates from 1 January 2026",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ceiv-contributi-2025-10",
+                  "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+                  "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+                },
+                "quote": "FONDO INCENTIVO OCCUPAZIONE 0,100% 0,100% 0,000% 0,100% 0,100%",
+                "page": "1",
+                "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T18:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "gap_kind": "not_applicable"
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ceiv-contributi-2025-10",
+            "title": "C.E.I.V.: contribuzioni da versare alla CEIV in vigore dal 1 ottobre 2025 (Padova-Treviso, Rovigo)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ceiv.eu/wp-content/uploads/2025/10/Contribuzione-CEIV-da-1o-ottobre-2025-PD-TV-RO.pdf",
+            "sha256": "31c67c19d9c45d161479577e7e005f2eb15ab2847cc9a9e6da291e0cc1c8737c"
+          },
+          "quote": "FONDO INCENTIVO OCCUPAZIONE 0,100% 0,100% 0,000% 0,100% 0,100%",
+          "page": "1",
+          "section": "Contribuzioni da versare alla CEIV in vigore dal 2025-10-01, column Provincia ROVIGO"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T18:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
+      }
+    }
+  ]
+}

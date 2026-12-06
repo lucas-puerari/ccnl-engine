@@ -5268,7 +5268,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "bd7820599a431f6ce24bd98c2b6fe7c8d191c3998bcb2ce664a28b363bdc2d05",
+    "source_hash": "3b8402bc63c00dd5b2ef070cd694b8c93597b309a612fdf2902fd5f6f04f386d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5477,12 +5477,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-igiene-ambientale-utilitalia-time-supplements"
+          "review_id": "2026-12-05-ai-igiene-ambientale-utilitalia-time-supplements"
         }
       },
       "supplement_bands": [
@@ -5900,6 +5900,43 @@
           "verification_status": "unverified"
         }
       }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.50",
+        "base": "pay",
+        "divisor": "26",
+        "partial_from_hours": "12",
+        "partial_rate": "0.50"
+      },
+      "outside_municipality_only": true,
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "igiene-ambientale-utilitalia-travel-source",
+            "title": "https://www.fpcgil.it/wp-content/uploads/2018/06/Collazione-CCNL-dei-Servizi-Ambientali-10.07.2016-18-giugno-2018_.pdf",
+            "kind": "associazione",
+            "url": "https://www.fpcgil.it/wp-content/uploads/2018/06/Collazione-CCNL-dei-Servizi-Ambientali-10.07.2016-18-giugno-2018_.pdf",
+            "sha256": "48540f87ea427da477cdde39e0df86f074d30339378c9a79b3ee1d5c6372dcad"
+          },
+          "page": "88",
+          "section": "Art. 32, lett. C), comma 4 lett. b)",
+          "quote": "in aggiunta a quanto previsto dal precedente comma 3, spetta al dipendente, oltre al rimborso delle spese effettivamente sostenute per il vitto e l’alloggio, nei limiti della normalità, un’indennità giornaliera pari al 50% della retribuzione individuale."
+        },
+        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2026-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-igiene-ambientale-utilitalia-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -6162,6 +6199,50 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-igiene-ambientale-utilitalia-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fpcgil.it/wp-content/uploads/2018/06/Collazione-CCNL-dei-Servizi-Ambientali-10.07.2016-18-giugno-2018_.pdf",
+            "sha256": "48540f87ea427da477cdde39e0df86f074d30339378c9a79b3ee1d5c6372dcad"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:night_holiday]: the bundle already has a night_holiday band; bands[3:sunday]: the bundle already has a sunday band; bands[4:rest_day]: the bundle already has a rest_day band; bands[5:day_shift]: more day_shift bands the engine cannot tell apart; bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:day_shift]: more day_shift bands the engine cannot tell apart; bands[8:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind share applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-igiene-ambientale-utilitalia-travel",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta allowance against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fpcgil.it/wp-content/uploads/2018/06/Collazione-CCNL-dei-Servizi-Ambientali-10.07.2016-18-giugno-2018_.pdf",
+            "sha256": "48540f87ea427da477cdde39e0df86f074d30339378c9a79b3ee1d5c6372dcad"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]

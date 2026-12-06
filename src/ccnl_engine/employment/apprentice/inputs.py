@@ -111,6 +111,12 @@ class Apprentice:
             contract start) of an extension following failure to obtain the
             qualification. ``None`` when no such extension applies. Only
             tracks with a rule for this outcome can pay the extension.
+        advancement_held: Whether the school objectives of the previous
+            year were not met, for a dual track that then pays the year at
+            the previous year's rate (accordo interconfederale artigianato
+            1 febbraio 2018, point 9: "riceverà anche per il successivo anno
+            di apprendistato la percentuale retributiva percepita durante
+            l'anno precedente").
         fixed_term: Whether the apprenticeship has a term, as a seasonal
             one may (D.Lgs. 81/2015 art. 44 c. 5); an apprenticeship is
             otherwise permanent (art. 41 c. 1).  A CCNL that keeps the
@@ -142,6 +148,7 @@ class Apprentice:
     hours: DualHours | None = None
     ratei_hours: DualHours | None = None
     failed_title_extension_start_month: int | None = None
+    advancement_held: bool = False
     fixed_term: bool = False
     objective_one_area: bool | None = None
     prior_rate: Decimal | None = None
@@ -202,9 +209,10 @@ class Apprentice:
                 feature=_CONTRACT_FEATURE,
                 optional=True,
             )
-        require_bool(
-            self.fixed_term, "Apprentice.fixed_term", feature=_CONTRACT_FEATURE
-        )
+        for name in ("fixed_term", "advancement_held"):
+            require_bool(
+                getattr(self, name), f"Apprentice.{name}", feature=_CONTRACT_FEATURE
+            )
         require_decimal(
             self.prior_rate,
             "Apprentice.prior_rate",

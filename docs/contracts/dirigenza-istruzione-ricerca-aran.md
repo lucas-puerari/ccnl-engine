@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | workplace_injury |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-08-06 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -61,6 +61,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|---|---|
 | 2026-11-15 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause proposed by a separate model from the targeted research, its quote checked on the downloaded text. The CCNL text read is silent: the law applies. | confirmed | work_rules.sunday_holidays: 04-25, 05-01, 06-02 |
 | 2026-11-16 | claude-opus-5-5 (ai) | Injury pay (art. 23 CCNL Area IR 8/7/2019) and the hourly divisor, read in the cited files by sha256. | corrected | Applied: the whole pay during the injury.<br>The divisor 165 is not in the Area IR texts nor in those of the former areas V and VII: declared unsourced. |
+| 2026-12-05 | claude-opus-5-5 (ai) | A reading the texts leave open, settled by the maintainer decision of 2026-12-05: approximate_hourly_divisor. | corrected | The divisor 165 is the rule: it only splits the injury pay, paid in full, between the INAIL indemnity and the employer's integration (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -79,13 +80,6 @@ Latest effective values per level (monthly gross, EUR).
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "dirigenza-istruzione-ricerca-aran/approximate_hourly_divisor · workplace_injury · impact unknown · unsourced"
-    Hourly divisor 165 = 38 hours a week x 52 / 12, not set by the Area IR texts. Since the injury is paid in full (art. 23 CCNL 8/7/2019), it only splits the total between the INAIL indemnity and the employer's integration.
-
-    **Applies when:** `workplace_injury` applies.
-
-    **Remediation:** Source the divisor of the Area IR, or of the former areas V, VII and ASI its art. 1 c. 13 keeps in force, and replace 165.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -265,6 +259,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Signatari (6/8/2026): ANP, FLC CGIL, CISL FSUR, Dirigenti Scuola, UIL Scuola RUA. ANCODIS non ha firmato (flcgil.it).
     
     Platea: ~7.550 dirigenti scolastici + ~360 direttori università/ricerca = ~7.910 totale (quifinanza.it).
+    
+    Hourly divisor 165 = 38 hours a week x 52 / 12, not set by the Area IR texts. Since the injury is paid in full (art. 23 CCNL 8/7/2019), it only splits the total between the INAIL indemnity and the employer's integration. The divisor 165 is the rule: it only splits the injury pay, paid in full, between the INAIL indemnity and the employer's integration (maintainer decision of 2026-12-05).
     
 
 ## Raw data

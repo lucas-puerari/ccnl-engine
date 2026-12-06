@@ -97,53 +97,12 @@
         "text": "Headcount: not verified. No CNEL/ADAPT figure located for T611 Federcasa."
       },
       {
-        "kind": "simplification",
-        "text": "tax_sector=terziario: Federcasa entities (ex-IACP/ATER/ATC) left the public-sector comparto (Art. 1.2 CCNL Federcasa). Actual INPS classification not publicly documented; terziario is the best available proxy (commercial/housing entities without industria-style CIG). Same approach as other para-public entities in the engine.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "terziario_rates_proxy",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Find the INPS classification (CSC, CA codes) of the Federcasa entities and its rates, then resolve this limitation.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
-              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c",
-              "title": "CCNL 2022-2024 (scanned): art. 1 cc. 1-2 (scope, ex IACP), the pension articles name INPS or INPS ex-INPDAP as alternatives and leave the rates to law; no INPS classification. Also read: the CNEL T611 archive and the FP CGIL pages on the 2025-2027 renewal (13 November 2026)."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "tax_sector=terziario: Federcasa entities (ex-IACP/ATER/ATC) left the public-sector comparto (Art. 1.2 CCNL Federcasa). Actual INPS classification not publicly documented; terziario is the best available proxy (commercial/housing entities without industria-style CIG). Same approach as other para-public entities in the engine. The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05)."
       },
       {
-        "kind": "simplification",
-        "text": "IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "ivc_renewal_gap",
-          "applies_when": {
-            "trigger": "owed",
-            "effective_from": "2025-04-01",
-            "effective_until": "2025-07-01"
-          },
-          "remediation": "Find the date the 2025-2027 platform was presented to Federcasa, or a company circular, and model the 30% IVC of art. 4 B c. 6 before July 2025 if it was owed.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
-              "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c",
-              "title": "CCNL 2022-2024 art. 4 B cc. 5-8 (p. 10): the 30% starts three months after the expiry or after the platform if later; no date."
-            },
-            {
-              "url": "https://www.uilfp.it/wp-content/uploads/2025/07/542federcasa.pdf",
-              "sha256": "81393e66dee716cf26662bb58174ccd9af28a7fa7382b63ed6c1a71430e1bc64",
-              "title": "UIL FPL circular 542/25 of 10/07/2025: the IVC 'verrà corrisposta dalle Aziende ... a partire dal corrente mese di luglio' (art. 4 cc. 6 e 7); no amounts, no platform date. Also read: the CNEL T611 archive, FP CGIL pages of 03/02/2025 and 25/09/2025 (platform shared with workers on 30/01/2025, shown to Federcasa on 24/09/2025) on 2026-11-29."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled. The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05)."
       }
     ]
   },
@@ -276,6 +235,29 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-federcasa-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: terziario_rates_proxy, ivc_renewal_gap.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+          }
+        ],
+        "findings": [
+          "The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05).",
+          "The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.terziario_rates_proxy",
+          "coverage.notes.ivc_renewal_gap"
         ]
       }
     ]
@@ -2383,7 +2365,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f2ed84c7acd9c831a58beeb20c84bae4f377aeadc31bda0c983a325942efe938",
+    "source_hash": "8a01e03bf79f0f837f43746f3308c13e98768d8371797b787f8709b4188a64a8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

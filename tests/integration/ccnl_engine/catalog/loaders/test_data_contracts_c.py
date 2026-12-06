@@ -70,9 +70,9 @@ class TestLoadRadiotelevisiveTelevisivoG091:
         assert fa.monthly.value_at(date(2026, 1, 1)) == Decimal("525.80")
 
     def test_radiotelevisive_televisivo_tax_sector(self) -> None:
-        """Tax sector is industria (Confindustria Radio TV signatory)."""
+        """FPLS staff of a broadcaster outside the CIGO: the spettacolo sector."""
         ccnl = load_ccnl("radiotelevisive-televisivo")
-        assert ccnl.meta.tax_sector == TaxSector.INDUSTRIA
+        assert ccnl.meta.tax_sector == TaxSector.SPETTACOLO
 
     def test_radiotelevisive_televisivo_seniority_cadence(self) -> None:
         """Seniority: biennial cadence (24 months), 5 increments (Art. 46)."""
@@ -139,9 +139,9 @@ class TestLoadRadiotelevisiveRadiofonicoG091:
         assert fa.monthly.value_at(date(2026, 1, 1)) == Decimal("513.11")
 
     def test_radiotelevisive_radiofonico_tax_sector(self) -> None:
-        """Tax sector is industria (Confindustria Radio TV signatory)."""
+        """FPLS staff of a broadcaster outside the CIGO: the spettacolo sector."""
         ccnl = load_ccnl("radiotelevisive-radiofonico")
-        assert ccnl.meta.tax_sector == TaxSector.INDUSTRIA
+        assert ccnl.meta.tax_sector == TaxSector.SPETTACOLO
 
     def test_radiotelevisive_radiofonico_seniority_cadence(self) -> None:
         """Seniority: biennial cadence (24 months), 5 increments (Art. 46)."""
@@ -163,7 +163,7 @@ class TestLoadVetroMeccanizzatoAssovetro:
     def test_vetro_meccanizzato_assovetro_has_6_levels(self) -> None:
         """Six categories and their organisational positions (Tabella 'A')."""
         ccnl = load_ccnl("vetro-meccanizzato-assovetro")
-        assert {lv.code for lv in ccnl.levels} == {
+        assert {lv.code for lv in ccnl.levels if not lv.subsectors} == {
             "A",
             "A2",
             "B",
@@ -201,9 +201,10 @@ class TestLoadVetroMeccanizzatoAssovetro:
         assert amounts["D"].value_at(day) == Decimal("12.91")
 
     def test_vetro_meccanizzato_assovetro_level_ordering(self) -> None:
-        """Level F is lowest, position 2 of category A is highest."""
+        """On Tabella 'A', level F is lowest, position 2 of category A highest."""
         ccnl = load_ccnl("vetro-meccanizzato-assovetro")
-        by_order = sorted(ccnl.levels, key=lambda lv: lv.order)
+        main = [lv for lv in ccnl.levels if not lv.subsectors]
+        by_order = sorted(main, key=lambda lv: lv.order)
         assert by_order[0].code == "F"
         assert by_order[-1].code == "A2"
 
@@ -220,12 +221,15 @@ class TestLoadVetroMeccanizzatoAssovetro:
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1)) == Decimal(173)
 
     def test_vetro_meccanizzato_assovetro_ter_allowance(self) -> None:
-        """Every level has a single TER allowance of 10.33 EUR (EDR frozen)."""
+        """Every level but Tabella D's has a TER allowance of 10.33 EUR (EDR)."""
         ccnl = load_ccnl("vetro-meccanizzato-assovetro")
         for lv in ccnl.levels:
-            assert len(lv.fixed_allowances) == 1
+            codes = [fa.code for fa in lv.fixed_allowances]
+            if "lampade_display" in lv.subsectors:
+                assert codes == []
+                continue
+            assert codes[0] == "TER"
             fa = lv.fixed_allowances[0]
-            assert fa.code == "TER"
             assert fa.monthly.value_at(date(2026, 1, 1)) == Decimal("10.33")
 
     def test_vetro_meccanizzato_assovetro_tax_sector(self) -> None:

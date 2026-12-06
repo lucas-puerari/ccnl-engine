@@ -117,10 +117,10 @@ class YearTreatment:
             The days from the start of the window, less the days of the
             hospital stays when the window leaves them out.
         """
-        first = window.first_day(day)
+        episodes = (*self.earlier, self.episode)
+        first = window.first_day(day, [e.started_on for e in episodes])
         days = self.days_from(first, day)
         if window.hospital_excluded:
-            episodes = (*self.earlier, self.episode)
             days -= sum(_hospital(e, first, day) for e in episodes)
         return days
 

@@ -44,23 +44,8 @@
         "text": "SALARY MODEL: conglobato (table pay inclusive of base pay, former contingenza, E.d.r.). Art. 32 CCNL (CNEL PDF): 'Sono conglobati in un unica voce denominata Retribuzione tabellare i seguenti istituti: paga base, ex indennita di contingenza, E.d.r.' PELLETTERIA table with 7 levels and 4 tranches (Apr 2023, Dec 2023, Dec 2024, Dec 2025) from primary source CNEL PDF Art. 32."
       },
       {
-        "kind": "simplification",
-        "text": "LEVEL 1 (testo definitivo 22/12/2023, CNEL 20201, https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954): level 1 is no longer a classification level for permanent workers (art. 102), but art. 72 (PDF p. 106) keeps 'due livelli sotto quello di destinazione finale' in the first period, so an apprentice destined to the 3rd starts at level 1; apprentices destined to the 2nd 'dal 01 gennaio 2024 saranno inquadrati al livello di destinazione finale sin dal primo periodo' (modelled). The pelletteria table (art. 101, PDF p. 137) gives level 1 only up to 1,311.66 from 1/12/2023 and leaves the columns from 1/12/2024 and 1/12/2025 blank: the 1,345.76 and 1,379.86 of the file for those periods are not in the text, and pay the first period of an apprentice destined to the 3rd.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "level_1_apprentice_reference",
-          "applies_when": {
-            "contract_types": [
-              "apprentice"
-            ],
-            "levels": [
-              "3"
-            ],
-            "effective_from": "2024-12-01"
-          },
-          "remediation": "Source the level 1 minimo from 1 December 2024 for the first period of the apprentices destined to the 3rd level."
-        }
+        "kind": "source",
+        "text": "LEVEL 1 (testo definitivo 22/12/2023, CNEL 20201, https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954): level 1 is no longer a classification level for permanent workers (art. 102), but art. 72 (PDF p. 106) keeps 'due livelli sotto quello di destinazione finale' in the first period, so an apprentice destined to the 3rd starts at level 1; apprentices destined to the 2nd 'dal 01 gennaio 2024 saranno inquadrati al livello di destinazione finale sin dal primo periodo' (modelled). The pelletteria table (art. 101, PDF p. 137) gives level 1 only up to 1,311.66 from 1/12/2023 and leaves the columns from 1/12/2024 and 1/12/2025 blank: the 1,345.76 and 1,379.86 of the file for those periods are not in the text, and pay the first period of an apprentice destined to the 3rd. The level 1 follows the increases of the other levels (+34.10 a tranche): 1,345.76 from 1/12/2024 and 1,379.86 from 1/12/2025 (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -91,21 +76,8 @@
         "text": "APPRENTICE SENIORITY (Art. 72 E, PDF p. 106, CNEL archive https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf, sha256 f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954, scanned page): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità aziendale, anche ai fini degli aumenti periodici di anzianità: tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': seniority_increments.apprentice_level_amount."
       },
       {
-        "kind": "simplification",
-        "text": "LEAVE BY CATEGORY (Art. 78 c. 1, PDF p. 120; Art. 94 c. 1, PDF p. 130): the operai have four weeks a year; the impiegati and quadri four weeks up to eight years of service and five weeks beyond. The engine gives the fifth week to every worker after 96 months.",
-        "capability": "leave",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "leave_fifth_week_impiegati_only",
-          "applies_when": {
-            "trigger": "run",
-            "worker_categories": [
-              "operaio"
-            ],
-            "seniority_months_from": 96
-          },
-          "remediation": "Give the fifth week to impiegati and quadri only (entitlement tiers by category)."
-        }
+        "kind": "source",
+        "text": "LEAVE BY CATEGORY (Art. 78 c. 1, PDF p. 120; Art. 94 c. 1, PDF p. 130): the operai have four weeks a year; the impiegati and quadri four weeks up to eight years of service and five weeks beyond. Modelled: the operai keep 20 days (leave_rules), the impiegati and quadri take 25 after 96 months (leave_rules_by_category)."
       },
       {
         "kind": "simplification",
@@ -2243,7 +2215,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "c61b2c5b82c201a05212ad0b36055430af1773a2591662a962944e62100e8572",
+    "source_hash": "fc041254a9924e7bac5286540970ade50558f928d9fb83069c87f511580126c0",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2432,26 +2404,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-d111-20201",
-            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
-            "kind": "cnel",
-            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
-            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+            "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
+            "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+            "kind": "associazione",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+            "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
           },
-          "page": "71",
-          "section": "Art. 38, Maggiorazioni",
-          "quote": "Le percentuali di maggiorazione per il lavoro straordinario, notturno, festivo, sono le seguenti: lavoro diurno eccedente l'orario contrattuale e legale 27% lavoro notturno 30% lavoro straordinario notturno 40% lavoro festivo 45% lavoro straordinario festivo 50% lavoro festivo notturno 55% lavoro straordinario festivo notturno 70% Dette percentuali non sono cumulabili intendendosi che la maggiore assorbe la minore. Per ogni ora straordinaria sarà corrisposta al lavoratore una quota oraria della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l'aggiunta della relativa percentuale."
+          "page": "33",
+          "section": "Articolo 42, Maggiorazioni",
+          "quote": "Per ogni ora straordinaria sarà corrisposta al lavoratore una quota orario della retribuzione di fatto (per i cottimisti maggiorata con la percentuale di cottimo), da calcolare dividendo la retribuzione normale di fatto mensile per il coefficiente 173, con l’aggiunta della relativa percentuale."
         },
-        "transformation": "The overtime hour is the retribuzione normale di fatto over 173 (art. 38; art. 46), not the minimo alone.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
-          "effective_from": "2023-04-01",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+          "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
         }
       },
       "supplement_bands": [
@@ -2577,6 +2549,129 @@
               "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
             }
           }
+        },
+        {
+          "code": "U_SUNDAY_2",
+          "description": "Domenica lavorata con riposo in altro giorno della settimana.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
+                "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+                "kind": "associazione",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+                "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+              },
+              "page": "28",
+              "section": "Articolo 36, comma sul riposo settimanale; maggiorazione 45% in Articolo 42, Maggiorazioni, p. 33",
+              "quote": "Il riposo settimanale cade normalmente di domenica, come stabilito dalla legge. Ogni eventuale deroga a questo principio, purché sia consentita dalla legge stessa, comporta l’obbligo per il datore di lavoro di corrispondere per il lavoro prestato nella domenica, oltre alla paga normale, la maggiorazione prevista per il lavoro festivo e di concedere al lavoratore un’altra giornata di riposo nel corso della settimana."
+            },
+            "transformation": "Domenica lavorata con riposo in altro giorno della settimana.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2023-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_3",
+          "description": "Lavoro nel giorno di riposo compensativo.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
+                "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+                "kind": "associazione",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+                "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+              },
+              "page": "33",
+              "section": "Articolo 42, Lavoro festivo; maggiorazione 45% nello stesso articolo, Maggiorazioni",
+              "quote": "È considerato lavoro festivo quello prestato nelle giornate di domenica o di riposo compensativo e nelle giornate festive previste elencate nel presente articolo."
+            },
+            "transformation": "Lavoro nel giorno di riposo compensativo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2023-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_COMPENSATORY_REST_5",
+          "description": "Lavoro notturno nel giorno di riposo compensativo, trattato come festivo.",
+          "work": "night_holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-09-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
+                "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+                "kind": "associazione",
+                "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+                "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+              },
+              "page": "33",
+              "section": "Articolo 42, Lavoro festivo; maggiorazione lavoro festivo notturno 55% nello stesso articolo, Maggiorazioni",
+              "quote": "È considerato lavoro festivo quello prestato nelle giornate di domenica o di riposo compensativo e nelle giornate festive previste elencate nel presente articolo."
+            },
+            "transformation": "Lavoro notturno nel giorno di riposo compensativo, trattato come festivo.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2023-09-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+            }
+          }
         }
       ]
     },
@@ -2616,25 +2711,21 @@
         {
           "service_months_min": 0,
           "annual_days": "20"
-        },
-        {
-          "service_months_min": 96,
-          "annual_days": "25"
         }
       ],
       "provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-d111-20201",
-            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
-            "kind": "cnel",
+            "document_id": "cnel-20201-pelli",
+            "title": "CCNL Pelli e cuoio, testo definitivo 22/12/2023 (CNEL 20201)",
+            "kind": "associazione",
             "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
             "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "page": "120,130",
-          "section": "Art. 78 — Ferie operai, commi 1 e 7; Art. 94 — Ferie impiegati e quadri, comma 1",
-          "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.\nIn caso di godimento frazionato ogni periodo settimanale equivarrà a 5 giorni lavorativi, ciascuno dei quali compensato in misura pari ad 8 ore giornaliere.\nNel corso di ogni anno feriale l’impiegato ha diritto ad un periodo di riposo, con decorrenza della retribuzione di fatto, pari a:\n— 4 settimane per gli aventi anzianità fino a 8 anni;\n— 5 settimane per gli aventi anzianità oltre 8 anni."
+          "page": "120",
+          "section": "Art. 78 c. 1 (operai)",
+          "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane."
         },
         "extraction": {
           "method": "ai",
@@ -2646,7 +2737,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
         },
-        "transformation": "Read from the signed text."
+        "transformation": "The operai have four weeks (20 working days) whatever their seniority; the fifth week of art. 94 is of the impiegati and quadri (work_rules.leave_rules_by_category)."
       }
     },
     "sickness_rules": {
@@ -2711,6 +2802,189 @@
           "quote": "t. 32, comma 1-ter, del D.lgs n.151/2001, l’utilizzo su base giornaliera e oraria dei periodi di congedo parentale è disciplinato come segue: - i permessi sono frazionabili per gruppi di 4 ore giornaliere (riproporzionabili per i contratti a tempo parziale), per un periodo complessivo non inferiore ad una giornata lavorativa nel mese di utilizzo. - Per l’equiparazione dei periodi di congedo utilizzati in modo continuativo con quelli su base giornaliera o oraria, si fa riferimento al divisore fisso contrattuale, pari a 173 ore/mese. Pertanto, la suddetta equiparazione avviene secondo i seguenti parametri: 6 mesi = 1038 ore; 7 mesi = 1.211 ore; 10 mesi = 1730 ore. (…omissis…) 16"
         },
         "transformation": "I gruppi di 4 ore sono frazioni di fruizione, non l'equivalenza di una giornata. Il divisore 173 ore/mese equipara periodi mensili, non la singola giornata: day_hours = null. Il riproporzionamento per il tempo parziale è espresso. L'art. 6 fissa la decorrenza degli istituti modificati al 1° marzo 2021, salvo diversa previsione, qui assente."
+      }
+    },
+    "capability_basis": {
+      "shift_work": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-cdcpcnelblg01sa-blob-core-windows-net-archivio-2023-20098-pdf",
+              "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+              "kind": "associazione",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+              "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+            },
+            "page": "28",
+            "section": "Articolo 36, comma sulla turnazione",
+            "quote": "È possibile, inoltre, adottare differenti schemi di turnazione definiti in maniera congiunta dalle Parti sempre mediante accordi di secondo livello, qualora ciò sia giustificato da esigenze aziendali relative ai livelli di utilizzo delle capacità produttive ed in relazione alla riduzione dei costi di unità di prodotto."
+          },
+          "transformation": "shift_work: delegated to second level.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements"
+          }
+        }
+      },
+      "travel_allowance": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "pelli-cuoio-industria-assopellettieri-travel-source",
+              "title": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+              "kind": "associazione",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+              "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+            },
+            "page": "62",
+            "section": "Articolo 72, comma 1",
+            "quote": "Al lavoratore in trasferta, oltre al rimborso dell'importo del viaggio e di altre eventuali spese incontrate per conto della ditta, dovrà essere corrisposta una diaria giornaliera da determinarsi direttamente con l’azienda."
+          },
+          "transformation": "travel_allowance: the daily allowance of the trasferta is set directly between the parties at the company, on top of the refund of the costs (art. 72 c. 1).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2020-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-travel-basis"
+          }
+        }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": "26",
+      "on_rest_day": true,
+      "on_saturday": true,
+      "on_coincident_holiday": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-D111-20201-2023",
+            "title": "CCNL per gli addetti alle industrie manifatturiere delle pelli e succedanei e ombrelli e ombrelloni, testo definitivo firmato il 22 dicembre 2023 (CNEL D111, accordo 20201)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179204",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          },
+          "page": "PDF 76–77 (art. 44, lett. A–B); 78 (lett. E)",
+          "section": "Art. 44, lett. A, B (n. 3–4), E",
+          "quote": "Sono giorni festivi i seguenti:\n\n1) Capodanno - 1° gennaio\n2) Epifania - 6 gennaio \\\n3). Giorno dell’Angelo - Lunedì successivo allalasdua\n\n4) Anniversario della Liberazione - 25 ap\n5) Festa del lavoro - 1° maggio\n\n\f\n===== PAGINA PDF 77 =====\n6) Festa della Repubblica - 2° giugno\n\n7) Assunzione Maria Vergine - 15 agosto\n\n8) Ognissanti - 1° novembre\n\n9) Immacolata Concezione - $ dicembre\n\n10) Santo Natale - 25 dicembre\n\n11) Santo Stefano - 26 dicembre\n\n12) Santo Patrono della località ove ha sede lo stabilimento, nel giorna di\ncalendario,\n\ncorrenza in\n\nB) Trattamento economico\nPer i giorni festivi anzidetti verrà applicato il seguente trattamento economica\n1- quando non vi sia prestazione lavorativa il trattamento è compreso nella retribu- zione\ndi fatto mensile:\n2 - in caso di prestazione di lavoro saranno corrisposte oltre la retribuzione mensile tante\nquote orarìe di retribuzione di fatto quante sono îe ore prestate, con la mag- giorazione\nprevista dallAct. 38 - Parte generale;\n3- in caso di festività coincidente con la domenica o con il riposo settimanale com-\npensativo 0 con il sebato 0 con il periodo feriale, verrà corrisposto un trattamento\neconomico corrispondente ad 1/26 della retribuzione di fatto mensile;\nA - la festività coincidente con altra festività sarà retribuita in aggiunta alla retribu- zione\nmensile sulla base di 1/26. Qualora due festività oltre che tra loro coincidano anche con il\nsabato 0 con la domenica 0 con il riposo settimanale compensativo, verranno aggiunti alla\nretribuzione mensile 2/26"
+        },
+        "transformation": "Art. 44 A–B: le festività elencate, comprese 25 aprile, 1° maggio e 2 giugno, se coincidono con domenica, sabato o riposo settimanale compensativo danno diritto a 1/26 della retribuzione di fatto mensile; 1/26 per coincidenza con altra festività (2/26 se coincide anche con sabato/domenica/riposo). Art. 44 E: il compenso del 4 novembre spostato alla domenica dal 2001 non è più corrisposto nel periodo di paga di novembre ma trasformato in 8 ore di riduzione oraria retribuite al godimento; non è quindi incluso come quota domenicale 11-04.",
+        "extraction": {
+          "method": "ai",
+          "effective_from": "2023-04-01",
+          "verification_status": "verified",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z"
+        }
+      }
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 96,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-d111-20201",
+              "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+            },
+            "page": "120,130",
+            "section": "Art. 78 — Ferie operai, commi 1 e 7; Art. 94 — Ferie impiegati e quadri, comma 1",
+            "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.\nIn caso di godimento frazionato ogni periodo settimanale equivarrà a 5 giorni lavorativi, ciascuno dei quali compensato in misura pari ad 8 ore giornaliere.\nNel corso di ogni anno feriale l’impiegato ha diritto ad un periodo di riposo, con decorrenza della retribuzione di fatto, pari a:\n— 4 settimane per gli aventi anzianità fino a 8 anni;\n— 5 settimane per gli aventi anzianità oltre 8 anni."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2023-04-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+          },
+          "transformation": "Read from the signed text."
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 96,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-d111-20201",
+              "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+            },
+            "page": "120,130",
+            "section": "Art. 78 — Ferie operai, commi 1 e 7; Art. 94 — Ferie impiegati e quadri, comma 1",
+            "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di riposo di quattro settimane.\nIn caso di godimento frazionato ogni periodo settimanale equivarrà a 5 giorni lavorativi, ciascuno dei quali compensato in misura pari ad 8 ore giornaliere.\nNel corso di ogni anno feriale l’impiegato ha diritto ad un periodo di riposo, con decorrenza della retribuzione di fatto, pari a:\n— 4 settimane per gli aventi anzianità fino a 8 anni;\n— 5 settimane per gli aventi anzianità oltre 8 anni."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-04T00:00:00Z",
+            "effective_from": "2023-04-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-04T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-04-ai-pelli-cuoio-industria-assopellettieri-rebase"
+          },
+          "transformation": "Read from the signed text."
+        }
       }
     }
   },
@@ -2833,6 +3107,114 @@
           "apprenticeship",
           "meta.sources",
           "levels.base_salary_by_subsector"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-time-supplements",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+            "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+          }
+        ],
+        "findings": [
+          "Applied: hourly_base, bands[2:sunday], bands[3:rest_day], bands[5:night_holiday_compensatory_rest], none.shift_work.",
+          "Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[4:night_holiday]: the bundle already has a night_holiday band; travel: kind delegated applied by hand."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-pelli-cuoio-industria-assopellettieri-travel-basis",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta basis from a pi proposal with its quote checked on the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20098.pdf",
+            "sha256": "4e303eba48192399bcecd05e5e0cdc675b61c3daff40ef71b0c1e377f98203f8"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance and no basis for its absence."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.capability_basis.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-sunday-holidays",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179204",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-pelli-leave-by-category",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The leave of the operai (art. 78) and of the impiegati and quadri (art. 94) against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "Every worker took the fifth week after 96 months; only the impiegati and quadri do."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-pelli-level-1-decision",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The level 1 minimo the signed table leaves blank from 1/12/2024, settled by the maintainer decision of 2026-12-05.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "The level 1 takes the increases of the other levels."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.level_1_apprentice_reference"
         ]
       }
     ]

@@ -56,6 +56,17 @@ def test_some_ccnl_carries_the_clause() -> None:
     assert _WITH_RULE
 
 
+def _by_decision(name: str) -> bool:
+    """Return whether the rule of ``name`` is a maintainer decision.
+
+    Returns:
+        ``True`` for a rule decided where the text is silent, with no quote.
+    """
+    rule = load_ccnl(name).parameters.accrual_rule
+    assert rule is not None
+    return "maintainer decision of" in (rule.provenance.transformation or "")
+
+
 def _quote_errors(name: str) -> list[str]:
     """Return how the quote of the accrual rule of ``name`` fails its rule.
 
@@ -86,5 +97,6 @@ def _quote_errors(name: str) -> list[str]:
 
 def test_quote_states_threshold_and_comparison() -> None:
     """The quote names the days and the comparison of the stored rule."""
-    wrong = {name: errors for name in _WITH_RULE if (errors := _quote_errors(name))}
+    quoted = [name for name in _WITH_RULE if not _by_decision(name)]
+    wrong = {name: errors for name in quoted if (errors := _quote_errors(name))}
     assert wrong == {}

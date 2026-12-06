@@ -807,33 +807,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "195",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(2)",
-                "quote": "Per il portiere con profili professionali A1), A3), A5), A6), A8), dell’art. 18, ai fini della determinazione della normale paga oraria si prendono in considerazione tutti gli elementi di cui all’art. 120 con il coefficiente 195."
-              },
-              "transformation": "A1: printed coefficient 195 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "195"
           }
         ]
       },
@@ -998,33 +972,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "208",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(1)",
-                "quote": "Per i portieri con profili professionali A2), A4), A7) ed A9), dell’art.18 e relativo sostituto, ai fini della determinazione della normale paga oraria, si prendono in considerazione soltanto gli elementi di cui alle lettere a), b), c), d) dell’art. 119, con il coefficiente 208."
-              },
-              "transformation": "A2: printed coefficient 208 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "208"
           }
         ]
       },
@@ -1189,33 +1137,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "195",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(2)",
-                "quote": "Per il portiere con profili professionali A1), A3), A5), A6), A8), dell’art. 18, ai fini della determinazione della normale paga oraria si prendono in considerazione tutti gli elementi di cui all’art. 120 con il coefficiente 195."
-              },
-              "transformation": "A3: printed coefficient 195 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "195"
           }
         ]
       },
@@ -1380,33 +1302,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "208",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(1)",
-                "quote": "Per i portieri con profili professionali A2), A4), A7) ed A9), dell’art.18 e relativo sostituto, ai fini della determinazione della normale paga oraria, si prendono in considerazione soltanto gli elementi di cui alle lettere a), b), c), d) dell’art. 119, con il coefficiente 208."
-              },
-              "transformation": "A4: printed coefficient 208 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "208"
           }
         ]
       },
@@ -1571,33 +1467,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "195",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(2)",
-                "quote": "Per il portiere con profili professionali A1), A3), A5), A6), A8), dell’art. 18, ai fini della determinazione della normale paga oraria si prendono in considerazione tutti gli elementi di cui all’art. 120 con il coefficiente 195."
-              },
-              "transformation": "A5: printed coefficient 195 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "195"
           }
         ]
       },
@@ -1762,33 +1632,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "195",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(2)",
-                "quote": "Per il portiere con profili professionali A1), A3), A5), A6), A8), dell’art. 18, ai fini della determinazione della normale paga oraria si prendono in considerazione tutti gli elementi di cui all’art. 120 con il coefficiente 195."
-              },
-              "transformation": "A6: printed coefficient 195 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "195"
           }
         ]
       },
@@ -1953,33 +1797,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "208",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(1)",
-                "quote": "Per i portieri con profili professionali A2), A4), A7) ed A9), dell’art.18 e relativo sostituto, ai fini della determinazione della normale paga oraria, si prendono in considerazione soltanto gli elementi di cui alle lettere a), b), c), d) dell’art. 119, con il coefficiente 208."
-              },
-              "transformation": "A7: printed coefficient 208 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "208"
           }
         ]
       },
@@ -2144,33 +1962,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "195",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(2)",
-                "quote": "Per il portiere con profili professionali A1), A3), A5), A6), A8), dell’art. 18, ai fini della determinazione della normale paga oraria si prendono in considerazione tutti gli elementi di cui all’art. 120 con il coefficiente 195."
-              },
-              "transformation": "A8: printed coefficient 195 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "195"
           }
         ]
       },
@@ -2335,33 +2127,7 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": null,
-            "value": "208",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
-                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
-                  "kind": "associazione",
-                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
-                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
-                },
-                "page": "72",
-                "section": "Art. 117(1)",
-                "quote": "Per i portieri con profili professionali A2), A4), A7) ed A9), dell’art.18 e relativo sostituto, ai fini della determinazione della normale paga oraria, si prendono in considerazione soltanto gli elementi di cui alle lettere a), b), c), d) dell’art. 119, con il coefficiente 208."
-              },
-              "transformation": "A9: printed coefficient 208 for the ordinary hourly wage; use as level-specific divisor from the first modelled salary period.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T02:33:46Z",
-                "effective_from": "2026-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T02:33:46Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-a-profile-hourly-divisor"
-              }
-            }
+            "value": "208"
           }
         ]
       },
@@ -3998,13 +3764,13 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "0da15d5812ad755d1edbfaa208c9e7ec08d6ade7634c91698c35f033583370e4",
+    "source_hash": "417c0755186f920acda3020a37bfb8d9b61dc58785299a316a0d690b0fe53de8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -4079,7 +3845,158 @@
           },
           "hour_threshold_per_week": 5
         }
-      ]
+      ],
+      "supplement_bands": [
+        {
+          "code": "P_NIGHT",
+          "description": "Notturno ordinario 22:00–06:00, profili A/B/C/D; art. 48 e artt. 53/61/63/72.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ce-mu-it-ccnldipproprietarifabbricati-ipotesirinnovo-301025-pdf",
+                "title": "Ipotesi di accordo del 30.10.2025 - CCNL dipendenti da proprietari di fabbricati",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "43",
+              "section": "Art. 48 c. 2",
+              "quote": "2. Il lavoro notturno, intendendosi per tale quello effettuato fra le ore 22 e le ore 6, è retribuito\ncon la normale paga oraria maggiorata del 30%."
+            },
+            "transformation": "Percentuale della normale paga oraria; ambito e limiti descritti nella banda.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:50:18Z",
+              "effective_from": "2025-11-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "P_SUNDAY",
+          "description": "Domenica ordinaria con riposo settimanale in altro giorno; artt. 48/53/61/63/72.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ce-mu-it-ccnldipproprietarifabbricati-ipotesirinnovo-301025-pdf",
+                "title": "Ipotesi di accordo del 30.10.2025 - CCNL dipendenti da proprietari di fabbricati",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "43",
+              "section": "Art. 48 c. 1",
+              "quote": "1. Il lavoro domenicale o festivo è retribuito con la normale paga oraria maggiorata del 40%."
+            },
+            "transformation": "Percentuale della normale paga oraria; ambito e limiti descritti nella banda.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:50:18Z",
+              "effective_from": "2025-11-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "P_HOLIDAY",
+          "description": "Prestazione ordinaria in festività art. 79, senza riposo sostitutivo; artt. 48/53/61/63/72 e 80.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ce-mu-it-ccnldipproprietarifabbricati-ipotesirinnovo-301025-pdf",
+                "title": "Ipotesi di accordo del 30.10.2025 - CCNL dipendenti da proprietari di fabbricati",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "44",
+              "section": "Art. 53 c. 3",
+              "quote": "3. Il lavoro domenicale o festivo è retribuito con la normale paga oraria maggiorata del 40%."
+            },
+            "transformation": "Percentuale della normale paga oraria; ambito e limiti descritti nella banda.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-05T12:50:18Z",
+              "effective_from": "2025-11-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb"
+            }
+          }
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "portieri-rinnovo-2025",
+            "title": "CCNL dipendenti da proprietari di fabbricati, ipotesi di rinnovo 30.10.2025 (Filcams CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "72",
+          "section": "Art. 117, commi 1–3, Determinazione della normale paga oraria e giornaliera; rinvio agli artt. 119, 120, 122, 123 e 124",
+          "quote": "1. Per i portieri con profili professionali A2), A4), A7) ed A9), dell’art.18 e relativo sostituto, ai\nfini della determinazione della normale paga oraria, si prendono in considerazione soltanto gli\nelementi di cui alle lettere a), b), c), d) dell'art. 119, con il coefficiente 208.\n\n2. Per il portiere con profili professionali A1), A3), A5), A6), A8), dell'art. 18, ai fini della\ndeterminazione della normale paga oraria si prendono in considerazione tutti gli elementi di\ncui all'art. 120 con il coefficiente 195.\n\n3. Per i lavoratori con profili professionali B), C) e D), dell'art. 18, ai fini della determinazione\ndella normale paga oraria si prendono in considerazione tutti gli elementi di cui,\nrispettivamente, agli artt. 122, 123 e 124, con il coefficiente 173."
+        },
+        "transformation": "The normale paga oraria takes the elements of art. 119 (minimo, contingenza, scatti, continuative allowances) over 208 for profiles A2, A4, A7, A9, over 195 for A1, A3, A5, A6, A8 (level hourly_divisor), over 173 for B, C and D (the CCNL divisor).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-hourly-base"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -4171,6 +4088,48 @@
         },
         "transformation": "L'art. 100 limita la prestazione lavorativa residua ad almeno metà dell'orario giornaliero individuale, ma non stabilisce quante ore di congedo equivalgano a una giornata a tempo pieno: day_hours = null. Non prevede un riproporzionamento delle ore di equiparazione per il part-time: part_time_scaled = false. Non indica una decorrenza propria: effective_from = null.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "10-04",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": 26,
+      "on_rest_day": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "accordo-2025",
+            "title": "CCNL dipendenti da proprietari di fabbricati 2025–2028",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "PDF p. 56 (stampata p. 43)",
+          "section": "art. 79, commi 1–4",
+          "quote": "a) festività nazionali:\n\n— Anniversario della liberazione (25 aprile);\n\n- Festa del lavoro (1° maggio);\n\n- Proclamazione della Repubblica (2 giugno);\n\n- S. Francesco d'Assisi (4 ottobre);\n\nb) festività infrasettimanali:\n\n- Capodanno (1° gennaio);\n\n- Epifania (6 gennaio);\n\n- Lunedì di Pasqua (mobile);\n\n— Assunzione della Beata Vergine (15 agosto);\n\n— Ognissanti (1° novembre);\n\n- Immacolata Concezione (8 dicembre);\n\n- S. Natale (25 dicembre);\n\n— S. Stefano (26 dicembre);\n\nc) Patrono della città. Ò\n\n2. In caso di coincidenza della ricorrenza del Santo Patrono con una delle festività elencate\nsub a) o b) la stessa verrà spostata ad altro giorno.\n\n3. Il trattamento economico spettante, per la mancata prestazione conseguente alla fruizione\ndel riposo festivo, è il seguente:\n\na) per i lavoratori retribuiti in misura fissa mensile (profili professionali A), C) e D) dell'art. 18,\nla normale retribuzione mensile non subirà alcuna decurtazione;\n\nb) per i lavoratori retribuiti in misura oraria (profili professionali B), D2) e DA), dell'art. 18,\nverrà corrisposto un compenso pari ad 1/6 della normale retribuzione settimanale, rapportata\nall’orario medio effettuato.\n\n4. A tutti i lavoratori, assenti per riposo settimanale, sia esso cadente di domenica o in altro\ngiorno della settimana, e quando tale giorno coincida con una delle festività elencate al\ncomma 1 del presente articolo, dovrà essere corrisposta, in aggiunta alla normale\nretribuzione mensile, una giornata di retribuzione contrattuale (1/26 della retribuzione mensile\novvero 1/6 di quella settimanale), senza alcuna maggiorazione. La: stessa. giornata di\nretribuzione contrattuale, al netto di quanto corrisposto per tale giornata dagli istituti\nassicuratori nei casi di infortunio o maternità, dovrà essere corrisposta ai lavoratori assenti\nper malattia, infortunio, gravidanza e puerperio nelle stesse giornate di festività."
+        },
+        "transformation": "Il comma 4 paga una giornata aggiuntiva per il riposo settimanale, domenicale o in altro giorno, coincidente con le festività elencate al comma 1: 1/26 della retribuzione mensile oppure 1/6 di quella settimanale. L’elenco del comma 1 (PDF p. 56) comprende 25 aprile, 1° maggio, 2 giugno, 4 ottobre, 1 e 6 gennaio, lunedì di Pasqua, 15 agosto, 1 novembre, 8, 25 e 26 dicembre e il patrono. Il 4 novembre non è elencato: la nota a verbale (PDF p. 56) ne prevede la compensazione mediante permessi e orari, non una quota festiva. Citazione trascritta letteralmente dall’OCR italiano della pagina 56, compresi gli errori OCR.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
+          "effective_from": "2025-11-01",
+          "verification_status": "unverified"
+        }
       }
     }
   },
@@ -4392,6 +4351,71 @@
         "independence": "separate_model",
         "checked": [
           "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-sunday-holidays",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "Applied: work_rules.sunday_holidays."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night, holiday, Sunday, rest-day and shift supplements against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "The file had no supplement band."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-portieri-fabbricati-confedilizia-hourly-base",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The normale paga oraria of art. 117 against the signed renewal of 30.10.2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "The file divided every profile by 173 on the minimo only; art. 117 divides the profiles A by 208 or 195 and takes the elements of art. 119."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.hourly_divisor",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.hourly_base_provenance"
         ]
       }
     ]

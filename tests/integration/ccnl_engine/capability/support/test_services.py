@@ -73,7 +73,7 @@ def test_bundled_missing_notes_and_limitations() -> None:
         )
     }
     assert limited == {
-        "assicurazioni-ania": ["base_salary", "inps_employer", "sickness"],
+        "assicurazioni-ania": ["inps_employer", "sickness"],
         "ced-assoced": [
             "base_salary",
             "inps_employer",
@@ -84,7 +84,6 @@ def test_bundled_missing_notes_and_limitations() -> None:
         "pulizia-artigianato-confartigianato": [
             "base_salary",
             "holiday_work",
-            "inps_employer",
             "night_work",
             "overtime",
         ],
@@ -94,7 +93,7 @@ def test_bundled_missing_notes_and_limitations() -> None:
 @pytest.mark.parametrize(
     ("ccnl_id", "features"),
     [
-        ("impianti-sportivi-sport", ("sickness",)),
+        ("trasporto-aereo-assaeroporti", ("sickness",)),
         ("chimica-farmaceutica-federchimica", ("overtime",)),
         (
             "pulizia-artigianato-confartigianato",

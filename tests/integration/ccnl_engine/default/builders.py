@@ -40,6 +40,7 @@ from ccnl_engine.events import (
 )
 from ccnl_engine.inputs import (
     Apprentice,
+    ContributableHours,
     CurrentYearTaxFacts,
     Dependent,
     DependentRelationship,
@@ -65,6 +66,7 @@ from ccnl_engine.inputs import (
 )
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from tests.integration.ccnl_engine.default.event.builders import (
     absence_cases,
@@ -142,6 +144,50 @@ def _january(
         events=events,
         opening_state=PeriodState.zero(),
     )
+
+
+def _edilizia_operaio(province: str | None) -> PeriodInput:
+    """Build the January run of an ANCE operaio of level 2 in a province.
+
+    Milano prices every element of its table in January 2026 (21 days for
+    the daily mensa and trasporto); no province leaves them out.
+
+    Returns:
+        The run with 168 ordinary hours and no eligible holiday.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="edilizia-ance",
+        level_code="2",
+        category=WorkerCategory.OPERAIO,
+    )
+    facts = replace(
+        FACTS,
+        ordinary_hours_worked=ContributableHours(Decimal(168)),
+        paid_holiday_days=PaidHolidayDays(0),
+        presence_days=21,
+        work_province=province,
+    )
+    return replace(_january(employment), facts=facts)
+
+
+def _panificazione(province: str | None) -> PeriodInput:
+    """Build the January run of a panificazione operaio of level A2.
+
+    Milano is outside the Veneto table: no element, no issue; no province
+    adds the provisional notice ``work_province``, no blocker.
+
+    Returns:
+        The run with every other fact explicit.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="panificazione-artigianato-confartigianato",
+        level_code="A2",
+        category=WorkerCategory.OPERAIO,
+    )
+    run = _january(employment)
+    return replace(run, facts=replace(run.facts, work_province=province))
 
 
 def _par_expiry(elements: Decimal | None) -> PeriodInput:
@@ -795,6 +841,12 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             ),
             "meal_benefit_days",
         ),
+    ),
+    "PeriodFacts.work_province": (
+        DefaultCase(
+            _edilizia_operaio("IT-MI"), _edilizia_operaio(None), "work_province"
+        ),
+        DefaultCase(_panificazione("IT-MI"), _panificazione(None)),
     ),
     "PeriodFacts.regione": (
         DefaultCase(

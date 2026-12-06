@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-09-13 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[1:night_shift], bands[3:sunday], bands[4:night_holiday_compensatory_rest], bands[5:holiday].<br>Left out: bands[0:night]: work/role/rate not applicable (guardiano); bands[2:night]: more night bands the engine cannot tell apart; travel: kind bands applied by hand; none.day_shift: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The trasferta clause of the research proposal, its quote found in the cited file by sha256. | corrected | Applied the trasferta rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Ordinary night work and the function allowance on the quattordicesima. | corrected | Art. 18 (PDF p. 23): night work 22-6 not on shifts 25%, by the guardiano 15%, within the normal schedule: night bands with hours not paid apart.<br>Arts. 5, 20, 25: the text does not settle whether the function allowance is in the quattordicesima; two readings of 13 November 2026 disagreed. Declared an unsourced residual. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The residual function_allowance_on_fourteenth, settled by the maintainer decision of 2026-12-05. | corrected | The indennità di funzione enters the quattordicesima as one of the 'eventuali altri aumenti comunque denominati' of the retribuzione globale of art. 20 (maintainer decision of 2026-12-05). |
 
 ## Salary table
 
@@ -120,13 +121,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `seniority` applies; level in 1.
 
     **Remediation:** Resolved: level 1 is an entry level left within 12 months (art. 4), short of the biennio of art. 23; read on 2026-11-06.
-
-!!! warning "agenzie-marittime-i481/function_allowance_on_fourteenth · base_salary · impact unknown · unsourced"
-    FUNCTION ALLOWANCE ON THE QUATTORDICESIMA: art. 5 (PDF p. 12) pays the quadri an indennità di funzione of 51,65 a month and names no number of payments; art. 25 pays the quattordicesima on the retribuzione globale of art. 20, whose list (paga conglobata, scatti, 'eventuali altri aumenti comunque denominati', mensa, integrative allowances) neither names nor excludes it. Modelled as a fixed allowance paid in the quattordicesima too; if it is out, the year is overstated by 51,65.
-
-    **Applies when:** `base_salary` applies; level in 7; run kind in fourteenth.
-
-    **Remediation:** Find an interpretation of the parties or a later text that says whether the indennità di funzione of art. 5 is in the retribuzione globale of art. 20, then resolve this limitation.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -314,6 +308,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Indennita' per i Quadri amount 51.65 EUR confirmed from Art. 5, 2021 CCNL primary text. Amount unchanged since 01/01/1992 per contract text.
     
     SICKNESS (Art. 32 A), CCNL 2021-2023, PDF p. 32, https://www.fitcisl.org/wp-content/uploads/2023/07/2021_2023_CCNL-Agenzie-marittime.pdf, sha256 19003c8b34277a77700ae77879ef4a3a4540021d78fec6aba568243d722ac32d): 'conservazione del posto di lavoro per mesi nove e corresponsione dell'intera retribuzione globale mensile per quattro mesi e della metà di essa per altri cinque mesi' (twelve, four and eight above seven years); 'L'arco temporale da assumere per il calcolo coincide con i 18 mesi consecutivi immediatamente precedenti qualsiasi momento considerato'. Modelled as sickness_rules.cumulation with an 18-month window; the illnesses the article leaves out of the count (Tbc, tumori, sclerosi multipla, Parkinson, Alzheimer) are counted.
+    
+    FUNCTION ALLOWANCE ON THE QUATTORDICESIMA: art. 5 (PDF p. 12) pays the quadri an indennità di funzione of 51,65 a month and names no number of payments; art. 25 pays the quattordicesima on the retribuzione globale of art. 20, whose list (paga conglobata, scatti, 'eventuali altri aumenti comunque denominati', mensa, integrative allowances) neither names nor excludes it. Modelled as a fixed allowance paid in the quattordicesima too; if it is out, the year is overstated by 51,65. The indennità di funzione enters the quattordicesima as one of the 'eventuali altri aumenti comunque denominati' of the retribuzione globale of art. 20 (maintainer decision of 2026-12-05).
     
 
 ## Raw data

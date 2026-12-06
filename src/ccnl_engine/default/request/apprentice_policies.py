@@ -73,4 +73,9 @@ APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
         "extension; a failed-title extension is a fact the caller states, "
         "and only a sourced first-level track can pay its previous-year phase"
     ),
+    "Apprentice.advancement_held": absence_is_fact(
+        "the school objectives were met and the rate advances; objectives not "
+        "met are a fact the caller states, and only a sourced dual track "
+        "keeps the previous year's rate"
+    ),
 }

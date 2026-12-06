@@ -121,43 +121,8 @@
         "monetary_impact": "no"
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays.",
-        "capability": "seniority",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_seniority",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Source the CCNL clause on apprentice seniority and model it as seniority_increments.apprentice_amount (zero when apprentices accrue none), then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
-              "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db",
-              "title": "PDF p. 28 (stampata p. 24), D.Lgs. 81/2015, art. 42, comma 5."
-            },
-            {
-              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
-              "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a",
-              "title": "PDF p. 40, art. 30 (testo storico, non prova della disciplina attuale)."
-            },
-            {
-              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf",
-              "sha256": "f8c32f93abfee56487fc0a7836227c511ff00cd72a5a2ea7f2edc18fa013aa9f",
-              "title": "accordo 21/02/2025; nessuna clausola sugli scatti degli apprendisti nel testo estraibile."
-            },
-            {
-              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/VERBALE-DI-ACCORDO-CCNL-COOPERATIVE.pdf",
-              "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748",
-              "title": "verbale/tabelle; nessuna clausola pertinente nel testo estraibile."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "simplification",
@@ -399,6 +364,77 @@
           "levels[8]",
           "levels[9]"
         ]
+      },
+      {
+        "id": "2026-12-05-ai-edilizia-cooperative-ancpl-residual-decisions",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
+            "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf",
+            "sha256": "f8c32f93abfee56487fc0a7836227c511ff00cd72a5a2ea7f2edc18fa013aa9f"
+          }
+        ],
+        "findings": [
+          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.apprentice_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-edilizia-cooperative-ancpl-travel-basis",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta basis from a pi proposal with its quote checked on the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/sites/default/files/verbale-di-accordo-ccnl-cooperative_0.pdf",
+            "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance and no basis for its absence."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.capability_basis.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-edilizia-cooperative-ancpl-paid-apart",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/sites/default/files/verbale-di-accordo-ccnl-cooperative_0.pdf",
+            "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+          }
+        ],
+        "findings": [
+          "5 bands had no hours_paid_apart."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands.hours_paid_apart"
+        ]
       }
     ]
   },
@@ -541,7 +577,8 @@
             }
           ]
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -2810,7 +2847,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "90f652d0984c6508456971f1dd6251649c7a39b3aaa95c54627c3891f97a5cf8",
+    "source_hash": "ec9118f2de18015e8a74c0882b5ecb7cdc01c44458ced97efd2369d9099cb3c3",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2977,7 +3014,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2992,7 +3029,7 @@
               "section": "Allegato 9, Art. 59, operai, voce 5",
               "quote": "5 ) avorodiurnocomoreso in tumi resolariavvicendati: 9%"
             },
-            "transformation": "Operai: lavoro diurno in turni regolari avvicendati. The rates are those of the operai (levels 1 to 4).",
+            "transformation": "Operai: lavoro diurno in turni regolari avvicendati. The rates are those of the operai (levels 1 to 4). Hours paid apart: false (p. 15; 13: \"5) lavoro diurno compreso in turni regolari avvicendati: 9% […] le maggiorazioni sulla retribuzione per lavoro normale o notturno;\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3024,7 +3061,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3039,7 +3076,7 @@
               "section": "Allegato 9, Art. 59, operai, voce 6",
               "quote": "avoronotturnocolÌpresoin turni regolariawicendati: t2%"
             },
-            "transformation": "Operai: lavoro notturno in turni regolari avvicendati; OCR del PDF legge 't2%' per 12%. The rates are those of the operai (levels 1 to 4).",
+            "transformation": "Operai: lavoro notturno in turni regolari avvicendati; OCR del PDF legge 't2%' per 12%. The rates are those of the operai (levels 1 to 4). Hours paid apart: false (p. 15; 13: \"6) lavoro notturno compreso in turni regolari avvicendati: 12% […] le maggiorazioni sulla retribuzione per lavoro normale o notturno;\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3071,7 +3108,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3086,7 +3123,7 @@
               "section": "Allegato 9, Art. 59, operai, voce 2",
               "quote": "2) lavorofcstivo: 45%"
             },
-            "transformation": "Operai: lavoro festivo ordinario. The rates are those of the operai (levels 1 to 4).",
+            "transformation": "Operai: lavoro festivo ordinario. The rates are those of the operai (levels 1 to 4). Hours paid apart: true (p. 13: \"la retribuzione e la maggiorazione per lavoro normale festivo;\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3118,7 +3155,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3133,7 +3170,7 @@
               "section": "Allegato 9, Art. 59, operai, voce 10",
               "quote": "l0) lavorofèstvo notturno: 50%"
             },
-            "transformation": "Operai: lavoro festivo notturno ordinario. The rates are those of the operai (levels 1 to 4).",
+            "transformation": "Operai: lavoro festivo notturno ordinario. The rates are those of the operai (levels 1 to 4). Hours paid apart: true (p. 15; 13: \"10) lavoro festivo notturno: 50% […] la retribuzione e la maggiorazione per lavoro normale festivo;\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3165,7 +3202,7 @@
               }
             ]
           },
-          "hours_paid_apart": null,
+          "hours_paid_apart": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3180,7 +3217,7 @@
               "section": "Allegato 9, Art. 59, operai, voce 12",
               "quote": "l2) larorodorncnicalc csclucii lumi\\li: cL'nrino\\ocompcn5drivo, 8%"
             },
-            "transformation": "Operai: domenica con riposo compensativo, esclusi i turnisti. The rates are those of the operai (levels 1 to 4).",
+            "transformation": "Operai: domenica con riposo compensativo, esclusi i turnisti. The rates are those of the operai (levels 1 to 4). Hours paid apart: false (p. 15: \"Per lavoro festivo si intende quello prestato nei giorni festivi di cui all'art. 57, escluso il lavoro domenicale con riposo compensativo. […] 12) lavoro domenicale con riposo compensativo, esclusi i turnisti: 8%\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3263,6 +3300,37 @@
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": null,
           "verification_status": "unverified"
+        }
+      }
+    },
+    "capability_basis": {
+      "travel_allowance": {
+        "kind": "delegated_to_second_level",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-cooperative-ancpl-travel-source",
+              "title": "https://www.fenealuil.it/sites/default/files/verbale-di-accordo-ccnl-cooperative_0.pdf",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/sites/default/files/verbale-di-accordo-ccnl-cooperative_0.pdf",
+              "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+            },
+            "page": "5",
+            "section": "Allegato 3, Art. 6, lett. A, f",
+            "quote": "f) aspetti applicativi della disciplina della trasferta, nell'ambito della regolamentazione di cui agli artt. 61 e 91 del c.c.n.l.;"
+          },
+          "transformation": "travel_allowance: the applicative aspects of the trasferta are left to the second-level bargaining (Allegato 3, art. 6 lett. A f).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2020-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-05-ai-edilizia-cooperative-ancpl-travel-basis"
+          }
         }
       }
     }

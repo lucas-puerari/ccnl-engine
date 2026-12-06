@@ -1,0 +1,706 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-MO"
+  ],
+  "description": "Casse Edili della Provincia di Modena (CCNL edilizia industria)",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "document_id": "casse-edili-modena-circolare-76-2026",
+      "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+      "kind": "altro",
+      "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+      "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore: amounts not found in the documents of the Casse Edili. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "percentage_base": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amounts not found in the documents of the Casse Edili. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai for every ordinary hour worked from July 2026 to June 2027, at most 173 a month; excluded from percentages, the Cassa Edile accrual and the TFR (circolare 76/2026); no amount found for January-June 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "0.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "1 26,86 0,16",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, operai, valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "0.18",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "2 31,43 0,18",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, operai, valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "0.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "3 34,92 0,20",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, operai, valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "0.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "4 37,61 0,22",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, operai, valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "casse-edili-modena-circolare-76-2026",
+            "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+            "kind": "altro",
+            "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+            "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+          },
+          "quote": "1 26,86 0,16",
+          "page": "1",
+          "section": "TAB. 1) E.V.R. 2026/2027, operai, valori orari"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly from July 2026 to June 2027 (circolare 76/2026); no amount found for January-June 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "26.86",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "1 26,86 0,16",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, impiegati, valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "31.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "2 31,43 0,18",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, impiegati, valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "34.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "3 34,92 0,20",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, impiegati, valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "37.61",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "4 37,61 0,22",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, impiegati, valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "40.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "5 40,29 0,23",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, impiegati, valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "48.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "6 48,35 -",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, impiegati, valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-07-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "53.72",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "casse-edili-modena-circolare-76-2026",
+                    "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+                    "kind": "altro",
+                    "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+                    "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+                  },
+                  "quote": "7 53,72 -",
+                  "page": "1",
+                  "section": "TAB. 1) E.V.R. 2026/2027, impiegati, valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-07-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "casse-edili-modena-circolare-76-2026",
+            "title": "Casse Edili della Provincia di Modena, circolare 76/2026: EVR 2026/2027 (luglio 2026 - giugno 2027)",
+            "kind": "altro",
+            "url": "https://www.cassedilimodena.it/attachments/article/8/Circolare%2076_2026-EVR.pdf",
+            "sha256": "d3b345204f092512ddbe9ac3d7e837e589dc48583c9d41538f20037d2c82f8ec"
+          },
+          "quote": "1 26,86 0,16",
+          "page": "1",
+          "section": "TAB. 1) E.V.R. 2026/2027, impiegati, valori mensili"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-07-01"
+        }
+      }
+    }
+  ]
+}

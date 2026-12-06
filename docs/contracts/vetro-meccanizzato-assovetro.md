@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Limits of this contract** | overtime, seniority |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 102 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 392 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-04-09 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-05 |
 | **Latest salary tranche** | 2028-07-01 |
 
 ## Review history
@@ -63,6 +63,11 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-13 | claude-opus-5-5 (ai) | Tabella 'A' of the signed tables of 9 April 2026 (FILCTEM, p. 3) and art. 35 of the coordinated text (CNEL 135749, PDF p. 109), scanned pages read on the images. | corrected | Added the levels of positions 2 and 3 (Min. + Ipo); sourced the seniority increments from art. 35, which the renewals do not amend; limitations organizational_positions and seniority_assumed_constant removed. |
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi of Tabella A (settori meccanizzati), Fonchim rates and the tredicesima: quotes located in the signed texts (CNEL 135749, 192160; rinnovo 9 April 2026; Fonchim scheda 25/03/2026) by sha256 and page. | confirmed | 28 values equal to the signed texts; the 2023-2025 Tabella A read on the page image of the CCNL 21 May 2024 (CNEL 192160, p. 197).<br>Fonchim 1.75% from 2023: 1.50% plus the 0.25% insurance contribution of January 2022 (pp. 20-21). |
+| 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[2:holiday], bands[3:rest_day], bands[7:night_holiday_shift_compensatory_rest].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:sunday]: more sunday bands the engine cannot tell apart; bands[6:sunday]: more sunday bands the engine cannot tell apart; bands[8:day_shift]: more day_shift bands the engine cannot tell apart; bands[9:day_shift]: more day_shift bands the engine cannot tell apart; bands[10:night_shift]: more night_shift bands the engine cannot tell apart; bands[11:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind share applied by hand. |
+| 2026-12-05 | claude-opus-5-5 (ai) | The trasferta diaria against the signed text. | corrected | The file had no travel allowance. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Night and night-shift supplements of arts. 19-20 against the signed text. | corrected | The file had no night or shift band. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Overtime of art. 19 against the page image of the signed text (CNEL 135749, p. 91). | corrected | The file had no overtime band. |
+| 2026-12-05 | claude-opus-5-5 (ai) | Tabelle B, B-bis, C and D as sub-sector levels (maintainer decision of 2026-12-05): minimums of every level and tranche against the signed tables 2023-2025 (text layer, pp. 5-6) and 2026-2028 (page images, pp. 3-4), EDR and superminimo footnotes, increments of art. 35 (CNEL 135749 pp. 110-111, page images) and the categories of the declaratorie (pp. 63-80, 161). | corrected | The file modelled Tabella A only; the tables B, C and D are added as levels of the sub-sectors trasformazione, trasformazione_vetro_piano, soffio and lampade_display, with Tabella A the main table of a run that states none.<br>Tabella B-bis has the amounts of Tabella B with the tranches of 1 April 2024 and 1 July 2025; the 2026 tables print one Tabella B, so the two sub-sectors share the amounts from 1 January 2026.<br>The tranches of 1 January 2027, 1 June 2027 and 1 July 2028 are read on the page images of the 2026 tables; each step is the level 1 step times the parameter of the level.<br>Art. 35 prints no increment for the levels 5A, 6A, 8A of Tabella B and 8A, 9A of Tabella C: recorded as the limitation subsector_a_levels_seniority.<br>Chapter XVII gives the lampade e display sector its own overtime percentages, not modelled: recorded as the limitation lampade_display_overtime. |
 
 ## Salary table
 
@@ -70,6 +75,38 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
+| `LD_A` | Tabella D (lampade e display), livello A | € 2,613.65 | 2028-07-01 |
+| `LD_B` | Tabella D (lampade e display), livello B | € 2,347.03 | 2028-07-01 |
+| `LD_C` | Tabella D (lampade e display), livello C | € 2,120.01 | 2028-07-01 |
+| `LD_D` | Tabella D (lampade e display), livello D | € 1,899.12 | 2028-07-01 |
+| `LD_E` | Tabella D (lampade e display), livello E | € 1,828.98 | 2028-07-01 |
+| `LD_F` | Tabella D (lampade e display), livello F | € 1,697.52 | 2028-07-01 |
+| `LD_G` | Tabella D (lampade e display), livello G | € 1,543.99 | 2028-07-01 |
+| `LD_H` | Tabella D (lampade e display), livello H | € 1,452.32 | 2028-07-01 |
+| `LD_I` | Tabella D (lampade e display), livello I | € 1,410.14 | 2028-07-01 |
+| `LD_L` | Tabella D (lampade e display), livello L | € 1,230.28 | 2028-07-01 |
+| `SO_9A` | Tabella C (soffio, mano e semiautomatiche), livello 9A | € 2,636.40 | 2028-07-01 |
+| `SO_9` | Tabella C (soffio, mano e semiautomatiche), livello 9 | € 2,560.08 | 2028-07-01 |
+| `SO_8A` | Tabella C (soffio, mano e semiautomatiche), livello 8A | € 2,306.05 | 2028-07-01 |
+| `SO_8` | Tabella C (soffio, mano e semiautomatiche), livello 8 | € 2,282.43 | 2028-07-01 |
+| `SO_7` | Tabella C (soffio, mano e semiautomatiche), livello 7 | € 2,001.65 | 2028-07-01 |
+| `SO_6` | Tabella C (soffio, mano e semiautomatiche), livello 6 | € 1,886.99 | 2028-07-01 |
+| `SO_5` | Tabella C (soffio, mano e semiautomatiche), livello 5 | € 1,720.39 | 2028-07-01 |
+| `SO_4` | Tabella C (soffio, mano e semiautomatiche), livello 4 | € 1,582.26 | 2028-07-01 |
+| `SO_3` | Tabella C (soffio, mano e semiautomatiche), livello 3 | € 1,477.63 | 2028-07-01 |
+| `SO_2` | Tabella C (soffio, mano e semiautomatiche), livello 2 | € 1,376.34 | 2028-07-01 |
+| `SO_1` | Tabella C (soffio, mano e semiautomatiche), livello 1 | € 1,274.31 | 2028-07-01 |
+| `TR_8A` | Tabella B (trasformazione), livello 8A | € 2,636.40 | 2028-07-01 |
+| `TR_8` | Tabella B (trasformazione), livello 8 | € 2,560.08 | 2028-07-01 |
+| `TR_7` | Tabella B (trasformazione), livello 7 | € 2,282.43 | 2028-07-01 |
+| `TR_6A` | Tabella B (trasformazione), livello 6A | € 2,051.41 | 2028-07-01 |
+| `TR_6` | Tabella B (trasformazione), livello 6 | € 2,001.65 | 2028-07-01 |
+| `TR_5A` | Tabella B (trasformazione), livello 5A | € 1,937.01 | 2028-07-01 |
+| `TR_5` | Tabella B (trasformazione), livello 5 | € 1,872.45 | 2028-07-01 |
+| `TR_4` | Tabella B (trasformazione), livello 4 | € 1,707.06 | 2028-07-01 |
+| `TR_3` | Tabella B (trasformazione), livello 3 | € 1,592.70 | 2028-07-01 |
+| `TR_2` | Tabella B (trasformazione), livello 2 | € 1,428.38 | 2028-07-01 |
+| `TR_1` | Tabella B (trasformazione), livello 1 | € 1,274.31 | 2028-07-01 |
 | `A2` | Livello A, posizione organizzativa 2 | € 3,168.65 | 2028-07-01 |
 | `A` | Livello A — base | € 3,092.19 | 2028-07-01 |
 | `B2` | Livello B, posizione organizzativa 2 | € 2,882.39 | 2028-07-01 |
@@ -104,17 +141,51 @@ Latest effective values per level (monthly gross, EUR).
 | `C2` | € 14.98 |
 | `B2` | € 16.53 |
 | `A2` | € 17.56 |
+| `TR_1` | € 8.26 |
+| `TR_2` | € 10.33 |
+| `TR_3` | € 12.39 |
+| `TR_4` | € 12.91 |
+| `TR_5` | € 13.94 |
+| `TR_6` | € 14.98 |
+| `TR_7` | € 16.53 |
+| `TR_8` | € 17.56 |
+| `SO_1` | € 8.26 |
+| `SO_2` | € 9.30 |
+| `SO_3` | € 10.33 |
+| `SO_4` | € 12.39 |
+| `SO_5` | € 12.65 |
+| `SO_6` | € 13.94 |
+| `SO_7` | € 14.72 |
+| `SO_8` | € 16.53 |
+| `SO_9` | € 17.56 |
+| `LD_A` | € 17.56 |
+| `LD_B` | € 17.56 |
+| `LD_C` | € 16.53 |
+| `LD_D` | € 14.46 |
+| `LD_E` | € 13.94 |
+| `LD_F` | € 12.39 |
+| `LD_G` | € 12.39 |
+| `LD_H` | € 10.85 |
+| `LD_I` | € 10.33 |
+| `LD_L` | € 8.26 |
 
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "vetro-meccanizzato-assovetro/other_subsectors_tables · base_salary · impact yes · open"
-    SCOPE: Settori meccanizzati (prime lavorazioni) only — 6 base sub-levels (A, B, C, D, E, F). Other sub-sectors (trasformazione, soffio, lampade e display) and sub-levels (A2, B2, C2, D2, D3, E2, E3) not modelled.
+!!! warning "vetro-meccanizzato-assovetro/subsector_a_levels_seniority · seniority · impact yes · open"
+    SUB-SECTOR A LEVELS, INCREMENTS: art. 35 (CNEL 135749, p. 110, printed 106) prints the biennial increment of the levels 1 to 8 of the trasformazione and 1 to 9 of the soffio sectors only; the levels 5A, 6A and 8A of Tabella B and 8A and 9A of Tabella C have no row. The engine pays them no increment: a worker of these levels with two years of service is short of the increment the contract may owe.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Applies when:** `seniority` applies; level in SO_8A, SO_9A, TR_5A, TR_6A, TR_8A; seniority of at least 24 months.
 
-    **Remediation:** Model the trasformazione, soffio and lampade e display tables with a sub-sector input, or record the limitation.
+    **Remediation:** Find the signed amount of the increment of the levels 5A, 6A, 8A (Tabella B) and 8A, 9A (Tabella C), or a clause that gives them the amount of another level.
+
+!!! warning "vetro-meccanizzato-assovetro/lampade_display_overtime · overtime · impact yes · open"
+    LAMPADE E DISPLAY, OWN RULES: chapter XVII of the CCNL (CNEL 135749, p. 159) replaces art. 19 for the lampade and display sector: overtime 20% from the 41st to the 48th weekly hour, 26% beyond, 50% night, 65% night holiday, 60% holiday work, on the hourly quota of points 1 and 2 of art. 25 (pp. 189-190). The bands of this file are those of the general art. 19 (18%, 22%, 30%, 50%, 65%) and apply to the LD levels too.
+
+    **Applies when:** `overtime` applies; level in LD_A, LD_B, LD_C, LD_D, LD_E, LD_F, LD_G, LD_H, LD_I, LD_L.
+
+    **Remediation:** Model the overtime and holiday bands of chapter XVII as bands of the sub-sector lampade_display, with the general bands restricted to the other sectors.
 
 !!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
     The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
@@ -271,6 +342,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 | Accordo di rinnovo CCNL Vetro Industrie 2026-2028 — Assovetro | altro | — | [↗](https://confindustriatoscanacentroecosta.it/ccnl-vetro-industria-ipotesi-di-accordo-e-nuovi-minimi-tabellari/) |
 | CCNL vetro e lampade, rinnovo 9 aprile 2026 (Assovetro, Filctem, Femca, Uiltec), tabelle retributive firmate | associazione | 2026-04-09 | [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) |
 | CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749) | cnel | — | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) |
+| CCNL vetro e lampade, rinnovo 10 febbraio 2023 (Assovetro, Filctem, Femca, Uiltec), tabelle retributive 2023-2025 firmate | associazione | — | [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/230224_VETRO_RINNOVO%20ACCORDO%20CCNL%20tabelle%20retributive%202023-2025.pdf) |
 
 ??? note "Coverage notes"
     SALARY MODEL: split — base_salary = minimo tabellare (paga base); fixed_allowance TER = Terzo Elemento della Retribuzione (EDR, 10.33 EUR, frozen). Sources: esterinocafasso.it for 2023-03-01 / 2024-01-01 / 2025-04-01 periods; kitech.it + ilccnl.it for 2026-01-01.
@@ -280,6 +352,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     FONCHIM: employer contribution 1.5%, raised by 0.5% to 2.0% from 1 January 2027 by the renewal of 9 April 2026 (source: Confindustria Toscana Centro e Costa summary of the ipotesi di accordo). No employee minimum is bundled.
     
     POSITIONS (Tabella 'A', signed tables of 9 April 2026, p. 3): levels E2, E3, D2, D3, C2, B2 and A2 are the organisational positions above the first, paid the Min. of the category plus the Ipo of the position, from January 2026; their increments follow art. 35 (D2-D3 13,94, E2-E3 12,39). A change of position keeps the increments accrued (art. 35 c. 4-5): not modelled, state the seniority amounts as individual elements.
+    
+    SUB-SECTORS (maintainer decision of 2026-12-05): Tabella 'A' (settori meccanizzati, levels F to A and the positions E2, E3, D2, D3, C2, B2, A2) is the main table and names no sub-sector: a run without EmployerProfile.subsector is priced on it. Tabelle 'B', 'C' and 'D' are levels of their sub-sector, selected by EmployerProfile.subsector: 'trasformazione' (Tabella B, seconde lavorazioni del vetro, levels TR_1 to TR_8A), 'trasformazione_vetro_piano' (Tabella B-bis of 2023-2025, the same levels and amounts with the tranches of 1 April 2024 and 1 July 2025; the 2026 tables print one Tabella B for every seconda lavorazione, so the two sub-sectors share the amounts from 1 January 2026), 'soffio' (Tabella C, settori a soffio, a mano e con macchine semi-automatiche, levels SO_1 to SO_9A) and 'lampade_display' (Tabella D, levels LD_L to LD_A). Sources: signed tables 2023-2025 pp. 5-6 and 2026-2028 pp. 3-4 (FILCTEM), art. 35 of the CNEL text 135749 pp. 110-111 for the increments. Tabelle B and C carry the EDR of 10,33 (TER) on every level and a superminimo on the level 1 minimum (5,16; Tabella C 5,28 from 1 January 2026); Tabella D has neither note. A level whose declaratoria admits more than one group has no category: the caller declares Employment.category.
     
 
 ## Raw data

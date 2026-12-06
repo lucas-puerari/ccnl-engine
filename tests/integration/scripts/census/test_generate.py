@@ -30,14 +30,14 @@ _TEXT = {"id": "b", "origin": "text", "state": "implemented"}
 
 def test_a_limitation_row_links_its_limitation() -> None:
     """The row of a CCNL limitation takes its variant as id and links it."""
-    ccnl = load_ccnl("commercio-confcommercio")
+    ccnl = load_ccnl("cinema-audiovisivi-industria")
     limitation = next(
-        lim for lim in ccnl.limitations if lim.variant == "sickness_net_basis"
+        lim for lim in ccnl.limitations if lim.variant == "fpls_fixed_term_rates"
     )
 
     row = generate.limitation_row(limitation)
 
-    assert row["id"] == "sickness_net_basis"
+    assert row["id"] == "fpls_fixed_term_rates"
     assert row["remediation"] == limitation.remediation
     assert row["links"] == {"limitations": [limitation.id]}
     assert row["origin"] == "seeded"
@@ -189,8 +189,34 @@ def test_a_rule_a_residual_covers_seeds_no_row() -> None:
             "covers": ("agreement/x.json#accrual_rule",),
         }
     )
-    ccnl = SimpleNamespace(meta=SimpleNamespace(ccnl_id="x"), limitations=(residual,))
+    ccnl = SimpleNamespace(
+        meta=SimpleNamespace(ccnl_id="x", territorial_family=None),
+        limitations=(residual,),
+    )
 
     assert generate.seeded_rows(ccnl, (), (rule,)) == []  # type: ignore[arg-type]
-    bare = SimpleNamespace(meta=SimpleNamespace(ccnl_id="x"), limitations=())
+    bare = SimpleNamespace(
+        meta=SimpleNamespace(ccnl_id="x", territorial_family=None), limitations=()
+    )
     assert len(generate.seeded_rows(bare, (), (rule,))) == 1  # type: ignore[arg-type]
+
+
+def test_the_weak_rules_of_a_family_table_go_to_its_ccnls() -> None:
+    """A missing element of a provincial table seeds the CCNLs of its family."""
+    rule = PayableRule(
+        "territorial/edilizia-industria/roma.json",
+        "elements[0:its]",
+        ("territorial_supplement",),
+        "missing",
+    )
+    reader = SimpleNamespace(
+        meta=SimpleNamespace(ccnl_id="x", territorial_family="edilizia-industria"),
+        limitations=(),
+    )
+    other = SimpleNamespace(
+        meta=SimpleNamespace(ccnl_id="y", territorial_family=None), limitations=()
+    )
+
+    (row,) = generate.seeded_rows(reader, (), (rule,))  # type: ignore[arg-type]
+    assert row["links"] == {"rules": [report.rule_id(rule)]}
+    assert generate.seeded_rows(other, (), (rule,)) == []  # type: ignore[arg-type]

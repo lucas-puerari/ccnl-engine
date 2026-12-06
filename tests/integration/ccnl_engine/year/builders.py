@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from ccnl_engine.sector.models import YearRules
     from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
     from ccnl_engine.surtax.models import SurtaxRules
+    from ccnl_engine.territorial.models import TerritorialTable
     from ccnl_engine.variable_pay.models import VariablePayRules
 
 SOURCE_YEAR = 2026
@@ -144,3 +145,11 @@ class NextYearRepository:
             The engine limitations of the bundle.
         """
         return self._bundled.load_engine_limitations()
+
+    def load_territorial_tables(self, family: str) -> tuple[TerritorialTable, ...]:
+        """Return the bundled provincial tables of ``family``.
+
+        Returns:
+            The tables of the bundle, not tied to a year.
+        """
+        return self._bundled.load_territorial_tables(family)
