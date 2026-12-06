@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine import (
+    CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
@@ -316,3 +317,60 @@ def test_hire_date_is_required() -> None:
     """Without the employment period the months cannot be counted."""
     with pytest.raises(InvalidInputError, match="months of effective service"):
         _run(7, hired=None)
+
+
+def test_a_2026_hire_moves_to_c4_in_2027_across_the_tax_year() -> None:
+    """Hired 1 March 2026, sick 20 days in May: C4 from March 2027.
+
+    The competence year chains the absences of May into December; the
+    closing of the tax year keeps them for January 2027, still entry.
+    """
+    hired = date(2026, 3, 1)
+    year = _ENGINE.calculate_competence_year(
+        CompetenceYearPlan(
+            year=2026,
+            employment=Employment(
+                ccnl_id="portieri-fabbricati-confedilizia",
+                level_code="C4_PRIMO_IMPIEGO",
+                seniority=SeniorityFact(0, hired, SenioritySource.PAYSLIP),
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired),
+            ),
+            employer=EmployerProfile(headcount=Headcount(1)),
+            periods={
+                5: PeriodFacts(
+                    events=(
+                        SicknessEpisode("may", date(2026, 5, 4), date(2026, 5, 23)),
+                    )
+                )
+            },
+            payment_day=27,
+        )
+    )
+    closing = year.period_results[-1].closing_state
+    assert closing.accrual.entry_absence_days == _days(date(2026, 5, 4), 20)
+    opening = _ENGINE.close_tax_year(closing)
+    assert opening.accrual.entry_absence_days == _days(date(2026, 5, 4), 20)
+    assert service_end(hired, 12, opening.accrual.entry_absence_days) == date(
+        2027, 3, 21
+    )
+    assert (
+        past_service(hired, 12, opening.accrual.entry_absence_days, date(2027, 2, 1))
+        is False
+    )
+    january = _ENGINE.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2027, 1),
+            payment_date=date(2027, 1, 27),
+            employment=Employment(
+                ccnl_id="portieri-fabbricati-confedilizia",
+                level_code="C4_PRIMO_IMPIEGO",
+                seniority=SeniorityFact(0, hired, SenioritySource.PAYSLIP),
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired),
+            ),
+            employer=EmployerProfile(headcount=Headcount(1)),
+            opening_state=opening,
+        )
+    )
+    assert _base(january) == Decimal("1316.33")
