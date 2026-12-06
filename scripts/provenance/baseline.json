@@ -55,10 +55,6 @@
       "seniority_increments": "assumed",
       "work_rules.absence_rules": "assumed"
     },
-    "agreement/sistemazioni-idraulico-forestali-operai.json": {
-      "additional_months[2026-01-01]": "assumed",
-      "seniority_increments": "assumed"
-    },
     "agreement/tessile-pmi-uniontessile.json": {
       "additional_months[2024-04-01]": "assumed",
       "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
@@ -488,9 +484,6 @@
       "sanita-privata-aiop-aris/frozen_individual_seniority",
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
-    ],
-    "agreement/sistemazioni-idraulico-forestali-operai.json": [
-      "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping"
     ],
     "agreement/tessile-moda-artigianato-confartigianato.json": [
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",
