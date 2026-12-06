@@ -28,6 +28,7 @@ from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from ccnl_engine.leave.accrual.patron import PatronDay
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.permit.models import PermitRules, RampStep
@@ -37,6 +38,7 @@ __all__ = ["AccrualFacts", "MonthService", "accrue_month", "month_service"]
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
+_TWELVE = Decimal(12)
 
 
 @dataclass(frozen=True)
@@ -87,6 +89,8 @@ class AccrualFacts:
         entry_pay: Whether the worker was hired on the entry pay of the CCNL
             (``Permanent.entry_pay``; Studi art. 56, the contratto di
             reimpiego).
+        patron: The patron day of an employer that replaced that holiday
+            with permits, ``None`` when it keeps the holiday.
     """
 
     year: int
@@ -102,6 +106,7 @@ class AccrualFacts:
     weekly_shifts: int | None = None
     roles: frozenset[str] | None = None
     entry_pay: bool = False
+    patron: PatronDay | None = None
 
     @property
     def last_day(self) -> date:
@@ -191,8 +196,12 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
 
     Returns:
         The yearly hours of the employer size, times the share of a new
-        hire and the part-time ratio, when the month is credited.
+        hire and the part-time ratio of a bucket counted in hours, when the
+        month is credited; the hours of a year at once on the patron day of
+        a bucket accrued then.
     """
+    if permit.patron_day:
+        return _patron(permit, facts)
     credited, exact = _credit(permit.month_credit, facts.service)
     hours = permit.hours_for(
         facts.headcount,
@@ -228,9 +237,26 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
             exact = False
         else:
             hours *= ramp.share(facts.hired_on, months)
-    if facts.part_time_ratio is not None:
+    if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
         hours *= facts.part_time_ratio
     return (hours if credited else _ZERO), exact
+
+
+def _patron(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
+    """Return the twelfths the patron day accrues, and whether exact.
+
+    Returns:
+        Twelve twelfths of the yearly hours, times the part-time ratio, in
+        the month of the patron day; nothing in another month, inexactly
+        when the patron day is not stated.
+    """
+    patron = facts.patron
+    if patron is None or patron.day is None:
+        return _ZERO, patron is None or patron.stated
+    hours = permit.hours_for(facts.headcount, day=facts.last_day) * _TWELVE
+    if facts.part_time_ratio is not None:
+        hours *= facts.part_time_ratio
+    return hours, True
 
 
 def _step_share(steps: tuple[RampStep, ...], months: int | None) -> Decimal:
@@ -251,13 +277,18 @@ def accrue_month(
 
     Returns:
         The account with every bucket of ``rules`` credited for the month,
-        a bucket left at zero when the month does not accrue.
+        a bucket left at zero when the month does not accrue; the bucket
+        accrued on the patron day only for an employer that replaced it.
     """
     credited: list[tuple[LeaveBucket, tuple[Decimal, bool]]] = []
     ferie = _ferie(rules, facts)
     if ferie is not None:
         credited.append((LeaveBucket.FERIE, ferie))
-    credited.extend((p.bucket, _permit(p, facts)) for p in rules.permits)
+    credited.extend(
+        (p.bucket, _permit(p, facts))
+        for p in rules.permits
+        if not p.patron_day or facts.patron is not None
+    )
     for bucket, (twelfths, exact) in credited:
         account = account.credited(bucket, facts.year, twelfths, exact=exact)
     return account

@@ -1,38 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "logistica-trasporto-confetra-viaggiante",
-  "requirements": [
-    {
-      "id": "patron_permit_accrual",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. The run of the month of the patron day (EmployerProfile.patron_saint_day), within the employment, of an employer that chose the permits reports this limitation. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.",
-      "calculation": "ccnl/logistica-trasporto-confetra-viaggiante:coverage.notes",
-      "state": "absent",
-      "remediation": "Accrue the 10 hours of art. 60 c. 7 on the patron day in a permit bucket of the travelling staff, consume them with the permits taken and pay those left under art. 9 c. 14.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "logistica-trasporto-confetra-viaggiante/patron_permit_accrual"
-        ]
-      }
-    },
-    {
-      "id": "travelling_allowances",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "NOT MODELLED: the 4.5 days of paid leave of art. 11 c. 11 of the travelling staff. The trasferta of art. 62 and the night allowance of art. 16 (from 18 hours, or on an absence overlapping the night hours) are paid by TravelAllowanceEvent; the 50% on Sunday and holiday work of art. 12 c. 4 by the supplement bands VIAG_DOMENICA and VIAG_FESTIVO.",
-      "calculation": "ccnl/logistica-trasporto-confetra-viaggiante:coverage.notes",
-      "state": "absent",
-      "remediation": "Grant the 4.5 days of paid leave a year of art. 11 c. 11 as a permit bucket of the travelling staff.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "logistica-trasporto-confetra-viaggiante/travelling_allowances"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

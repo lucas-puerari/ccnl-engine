@@ -30,6 +30,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.leave.accrual.patron import patron_permit_day
 from ccnl_engine.leave.accrual.rules import AccrualFacts, accrue_month, month_service
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.flexibility.services import (
@@ -45,6 +46,7 @@ from ccnl_engine.leave.settlement.models import (
     LeaveSettlement,
     SettlementTerms,
 )
+from ccnl_engine.leave.settlement.rounding import rounded_ferie
 from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.seniority.services import seniority_months_at
@@ -96,7 +98,8 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
 
     Returns:
         The days served, the employer size, the hire date, the seniority,
-        the part-time ratio and the full-time week of the run.
+        the part-time ratio, the full-time week and the patron day of the
+        run.
     """
     request = ctx.request
     absences = [e for e in request.events if isinstance(e, AbsenceEvent)]
@@ -135,6 +138,13 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         roles=request.roles,
         entry_pay=isinstance(request.contract_type, Permanent)
         and request.contract_type.entry_pay,
+        patron=patron_permit_day(
+            ctx.contract.ccnl.parameters.employer_options,
+            request.employer,
+            ctx.contract.tctx.competence,
+            period,
+            suspended,
+        ),
     )
 
 
@@ -184,6 +194,7 @@ def run_leave(ctx: RunContext) -> RunLeave:
         if deadline is None:
             return RunLeave(account, None, flex)
         return RunLeave(deadline.account, deadline, flex)
+    account = rounded_ferie(account, rules)
     settlement = settle_leave(account, _settlement_terms(ctx, terms))
     return RunLeave(settlement.account, settlement)
 
