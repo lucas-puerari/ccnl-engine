@@ -186,6 +186,31 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.type_b_disadvantaged": absence_is_fact(
         "not a disadvantaged worker of a type-B social cooperative"
     ),
+    "Employment.service_lodging": requires_fact(
+        "fringe_benefit",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown service lodging of a porter who has one (Portieri A2, A4, A7, "
+        "A9): the TFR counts the central heating value and the run has a "
+        "non-blocking service_lodging notice, without the fringe benefit",
+    ),
+    "ServiceLodging.cadastral_income": requires_fact(
+        "fringe_benefit",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown rendita catastale: no fringe benefit of the lodging, with a "
+        "non-blocking service_lodging notice",
+    ),
+    "ServiceLodging.employer_expenses": requires_fact(
+        "fringe_benefit",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown expenses of the lodging the employer bears: no fringe "
+        "benefit of the lodging, with a non-blocking service_lodging notice",
+    ),
+    "ServiceLodging.rent_paid": absence_is_fact(
+        "the worker pays nothing: the lodging is free (Portieri art. 119 c. 1 lett. e)"
+    ),
     "ContributionExemption.made_permanent": absence_is_fact(
         "a hire, not a fixed term made permanent"
     ),

@@ -61,7 +61,7 @@
       },
       {
         "kind": "simplification",
-        "text": "A1-A9: monthly conglobated salary and ordinary hourly base are available for full-time workers; other pay elements remain limited. A1, A3, A5, A6, A8 work 45 hours/week (Art. 49; hourly divisor 195 under Art. 117(2)); A2, A4, A7, A9 with accommodation work 48 hours/week (Art. 43; hourly divisor 208 under Art. 117(1)). The A-profile hourly coefficients are modelled per level. Free accommodation, electricity, water and heating under Art. 119 are not fully priced: Table A-bis prints only conventional TFR values (accommodation EUR 19.34, energy EUR 1.72, heating EUR 1.72), not a general monthly remuneration value; modelling these as an in-kind allowance would incorrectly include them in other bases. Substitute accommodation and heating depend on conditions not represented here. A-profile post-2004 seniority steps are EUR 10.00 per triennium (Art. 125); the pre-2004 frozen value and historical maturation rules require individual history. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate.",
+        "text": "A1-A9: monthly conglobated salary and ordinary hourly base are modelled for full-time workers. Not modelled: the indennità supplementari of art. 115 (per 10 vani, lift, extra staircase, intercom switchboard, offices, stair and courtyard cleaning, boiler conduction, collection, registered mail and parcels, door opening and closing, standby, extra entrances, keys: Tables A to A-quater), which depend on building facts the inputs do not carry; the amounts of the heating indennità sostitutiva (EUR 33.96 a month for the local heating period, art. 119 c. 2), the analytic refund of an autonomous system (art. 119 c. 3, C.P.N. 1/2019) and the housing substitutes (substitute non-resident EUR 11.50 per room, probation EUR 123.31), which the engine does not pay and the TFR does not count; the pre-2004 frozen seniority value (art. 125), which is the worker's individual history (SeniorityFact.earned). The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -69,7 +69,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "A-profile hourly coefficients and ordinary hourly base are modelled; accommodation-dependent bases need TFR-only in-kind valuation."
+          "remediation": "Caller states the art. 115 indennità supplementari and the heating or housing substitutes as individual elements or events; the in-kind TFR values and the lodging fringe benefit are modelled."
         }
       },
       {
@@ -134,6 +134,11 @@
         "kind": "source",
         "capability": "base_salary",
         "text": "C1 AND C2 (maintainer decision of 2026-12-06): monthly stipendio of Tabella C (PDF p. 11) 2236.10/2280.82/2326.44 (C1) and 2050.57/2091.58/2133.41 (C2) for 2026/2027/2028; art. 62 c. 2 (PDF p. 48) lifts the hours limits for them, so the overtime bands leave them out and an overtime event on C1 or C2 prices nothing. The night, Sunday and holiday premiums of art. 63 c. 2-3 and the coefficient 173 of art. 117 c. 3 name every profile C, so they stay. C1 is the Quadri profile (art. 18) and takes the art. 30 indennità di funzione of EUR 155.00 for 13 months, absorbable; post-2004 scatti EUR 23.33 (C1) and 20.00 (C2) under art. 127 c. 4 (PDF p. 77)."
+      },
+      {
+        "kind": "source",
+        "capability": "base_salary",
+        "text": "SERVICE LODGING (maintainer decision of 2026-12-06): A2, A4, A7 and A9 carry the conventional TFR values of Tables A to A-quater (alloggio 19.34, energia 1.72, riscaldamento 1.72 a month; PDF pp. 3, 5, 7, 9) as in-kind allowances with Allowance.lodging: in the TFR base only (art. 134 c. 3, PDF p. 80), never in pay, INPS or tax, and dropped from the tredicesima, so the TFR counts them twelve times a year. Employment.service_lodging states the heating: central keeps the heating value; substitute (art. 119 c. 2) and autonomous (c. 3) drop it, the substitute being counted by the TFR in its place (art. 134 c. 4) when the caller pays it. The tax and INPS value is the fringe benefit of art. 51 c. 4 lett. c TUIR: 30% of the annual rendita catastale plus the employer's expenses and utilities less the rent paid, over 12 (Min. Finanze circ. 326/E/1997 par. 2.3.2.3 names the porter), added on each regular run as a FringeEvent in proportion to the days employed, so it goes through the threshold of art. 51 c. 3 into the tax and the harmonised INPS base (art. 6 D.Lgs. 314/1997). Without the rendita or the expenses the run carries the non-blocking notice service_lodging_fringe_unstated and nothing blocks."
       }
     ]
   },
@@ -1015,7 +1020,131 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ALLOGGIO_TFR",
+          "description": "Valore convenzionale mensile dell'alloggio in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "19.34"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "housing",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "5",
+              "section": "Tabella A-bis (A1/A2/A5), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A2 (alloggio): EUR 19.34 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ENERGIA_TFR",
+          "description": "Valore convenzionale mensile di energia in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.72"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "energy",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "5",
+              "section": "Tabella A-bis (A1/A2/A5), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A2 (energia): EUR 1.72 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "RISCALDAMENTO_TFR",
+          "description": "Valore convenzionale mensile di riscaldamento in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.72"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "heating",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "5",
+              "section": "Tabella A-bis (A1/A2/A5), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A2 (riscaldamento): EUR 1.72 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9. Kept only while the central system of the building heats the lodging (art. 119 c. 1 lett. g); with the indennità sostitutiva of art. 119 c. 2 the TFR counts that allowance instead (art. 134 c. 4), and an autonomous system (art. 119 c. 3) provides no heating in kind.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1345,7 +1474,131 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ALLOGGIO_TFR",
+          "description": "Valore convenzionale mensile dell'alloggio in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "19.34"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "housing",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "3",
+              "section": "Tabella A (A3/A4), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 121, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A4 (alloggio): EUR 19.34 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ENERGIA_TFR",
+          "description": "Valore convenzionale mensile di energia in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.72"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "energy",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "3",
+              "section": "Tabella A (A3/A4), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 121, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A4 (energia): EUR 1.72 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "RISCALDAMENTO_TFR",
+          "description": "Valore convenzionale mensile di riscaldamento in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.72"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "heating",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "3",
+              "section": "Tabella A (A3/A4), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 121, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A4 (riscaldamento): EUR 1.72 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9. Kept only while the central system of the building heats the lodging (art. 119 c. 1 lett. g); with the indennità sostitutiva of art. 119 c. 2 the TFR counts that allowance instead (art. 134 c. 4), and an autonomous system (art. 119 c. 3) provides no heating in kind.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1840,7 +2093,131 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ALLOGGIO_TFR",
+          "description": "Valore convenzionale mensile dell'alloggio in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "19.34"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "housing",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "7",
+              "section": "Tabella A-ter (A6/A7), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A7 (alloggio): EUR 19.34 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ENERGIA_TFR",
+          "description": "Valore convenzionale mensile di energia in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.72"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "energy",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "7",
+              "section": "Tabella A-ter (A6/A7), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A7 (energia): EUR 1.72 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "RISCALDAMENTO_TFR",
+          "description": "Valore convenzionale mensile di riscaldamento in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.72"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "heating",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "7",
+              "section": "Tabella A-ter (A6/A7), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A7 (riscaldamento): EUR 1.72 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9. Kept only while the central system of the building heats the lodging (art. 119 c. 1 lett. g); with the indennità sostitutiva of art. 119 c. 2 the TFR counts that allowance instead (art. 134 c. 4), and an autonomous system (art. 119 c. 3) provides no heating in kind.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2170,7 +2547,131 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ALLOGGIO_TFR",
+          "description": "Valore convenzionale mensile dell'alloggio in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "19.34"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "housing",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "9",
+              "section": "Tabella A-quater (A8/A9), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A9 (alloggio): EUR 19.34 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "ENERGIA_TFR",
+          "description": "Valore convenzionale mensile di energia in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.72"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "energy",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "9",
+              "section": "Tabella A-quater (A8/A9), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A9 (energia): EUR 1.72 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "RISCALDAMENTO_TFR",
+          "description": "Valore convenzionale mensile di riscaldamento in natura per il T.F.R. (art. 134 c. 3)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.72"
+              }
+            ]
+          },
+          "in_kind": true,
+          "lodging": "heating",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "9",
+              "section": "Tabella A-quater (A8/A9), note; Art. 134 c. 3-4 (PDF p. 80)",
+              "quote": "Valori convenzionali mensili in euro per la determinazione del T.F.R. (art. 134, comma 3) - alloggio 19,34 - energia 1,72 - riscaldamento 1,72"
+            },
+            "transformation": "A9 (riscaldamento): EUR 1.72 a month in the TFR base only, never in pay, INPS or tax and never paid in an extra month (maintainer decision of 2026-12-06); art. 134 c. 3 adds the conventional value of the elements in kind of art. 119 lett. e-g to the TFR of the profiles A2, A4, A7 and A9. Kept only while the central system of the building heats the lodging (art. 119 c. 1 lett. g); with the indennità sostitutiva of art. 119 c. 2 the TFR counts that allowance instead (art. 134 c. 4), and an autonomous system (art. 119 c. 3) provides no heating in kind.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:29:25Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:29:25Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -4139,7 +4640,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "c0bbea75c6f9a52f82c270a6c73e48cd8bbff3414578b2562497cba676d68187",
+    "source_hash": "a1260ed86ab2be31e7e7102217c6b0f89b8a5587a6e96dffe553ab6bb208fbab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4886,7 +5387,8 @@
         ],
         "findings": [
           "Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06).",
-          "C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06)."
+          "C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06).",
+          "A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority."
         ],
         "independence": "separate_model",
         "checked": [
@@ -4894,7 +5396,12 @@
           "levels.C1",
           "levels.C2",
           "parameters.seniority_increments.amount_by_level",
-          "work_rules.time_supplements.overtime_bands"
+          "work_rules.time_supplements.overtime_bands",
+          "levels.A2.fixed_allowances",
+          "levels.A4.fixed_allowances",
+          "levels.A7.fixed_allowances",
+          "levels.A9.fixed_allowances",
+          "coverage.notes"
         ]
       }
     ]

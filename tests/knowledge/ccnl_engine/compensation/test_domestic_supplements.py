@@ -105,7 +105,7 @@ def test_in_global_pay_is_for_a_benefit_in_kind() -> None:
     series = {
         "periods": [{"valid_from": "2026-01-01", "valid_until": None, "value": "10"}]
     }
-    with pytest.raises(ValidationError, match="benefit in kind"):
+    with pytest.raises(ValidationError, match="in_global_pay or lodging needs in_kind"):
         Allowance.model_validate({
             "code": "X",
             "description": "x",

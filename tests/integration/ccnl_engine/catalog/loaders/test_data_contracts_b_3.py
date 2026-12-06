@@ -253,7 +253,7 @@ class TestLoadPortieriFabbricatiConfedilizia:
     def test_portieri_fabbricati_confedilizia_only_b5_short_schedule(
         self,
     ) -> None:
-        """B5 has the art. 122 c. 2 raise, C1 the art. 30 function allowance."""
+        """B5 art. 122 c. 2 raise, C1 art. 30 allowance, lodging TFR values."""
         ccnl = load_ccnl("portieri-fabbricati-confedilizia")
         allowances = {
             lv.code: tuple(a.code for a in lv.fixed_allowances)
@@ -263,6 +263,10 @@ class TestLoadPortieriFabbricatiConfedilizia:
         assert allowances == {
             "B5": ("B5_ORARIO_RIDOTTO",),
             "C1": ("QUADRO_FUNZIONE",),
+            **dict.fromkeys(
+                ("A2", "A4", "A7", "A9"),
+                ("ALLOGGIO_TFR", "ENERGIA_TFR", "RISCALDAMENTO_TFR"),
+            ),
         }
         (raise_,) = next(lv for lv in ccnl.levels if lv.code == "B5").fixed_allowances
         assert raise_.percentage_rate == Decimal("0.15")

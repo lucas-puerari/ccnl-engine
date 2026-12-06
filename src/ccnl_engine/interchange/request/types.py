@@ -35,6 +35,7 @@ from ccnl_engine.employment.fact.inputs import (
 )
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
 from ccnl_engine.employment.inputs import Apprentice, Employment, Permanent
+from ccnl_engine.employment.lodging.inputs import LodgingHeating, ServiceLodging
 from ccnl_engine.employment.period.inputs import (
     CollectiveDismissal,
     EmploymentPeriod,
@@ -192,6 +193,8 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             WeeklyHours,
             Weekday,
             Rota,
+            ServiceLodging,
+            LodgingHeating,
             WorkCalendar,
             WorkerCategory,
             WorkPattern,

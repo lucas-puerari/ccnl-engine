@@ -57,6 +57,7 @@ from ccnl_engine.inputs import (
     PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
+    ServiceLodging,
     TerminationCause,
     TfrFundBalance,
     TfrQuotaYtd,
@@ -188,6 +189,33 @@ def _panificazione(province: str | None) -> PeriodInput:
     )
     run = _january(employment)
     return replace(run, facts=replace(run.facts, work_province=province))
+
+
+def _portieri(lodging: ServiceLodging | None) -> PeriodInput:
+    """Build the January run of a Portieri A2 with a service lodging.
+
+    The lodging stated in full adds its fringe benefit; one left out, or
+    without its rendita or expenses, adds the non-blocking notice
+    ``service_lodging``, no blocker.
+
+    Returns:
+        The run with every other fact explicit.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="portieri-fabbricati-confedilizia",
+        level_code="A2",
+        category=None,
+        service_lodging=lodging,
+    )
+    return _january(employment)
+
+
+_LODGING = ServiceLodging(
+    heating="central",  # type: ignore[arg-type]
+    cadastral_income=Decimal(600),
+    employer_expenses=Decimal(1200),
+)
 
 
 def _par_expiry(elements: Decimal | None) -> PeriodInput:
@@ -840,6 +868,19 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                 )
             ),
             "meal_benefit_days",
+        ),
+    ),
+    "Employment.service_lodging": (DefaultCase(_portieri(_LODGING), _portieri(None)),),
+    "ServiceLodging.cadastral_income": (
+        DefaultCase(
+            _portieri(_LODGING),
+            _portieri(replace(_LODGING, cadastral_income=None)),
+        ),
+    ),
+    "ServiceLodging.employer_expenses": (
+        DefaultCase(
+            _portieri(_LODGING),
+            _portieri(replace(_LODGING, employer_expenses=None)),
         ),
     ),
     "PeriodFacts.work_province": (

@@ -58,6 +58,7 @@ from ccnl_engine.employment.fact.inputs import (
 )
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm, NaspiExclusion
 from ccnl_engine.employment.inputs import Apprentice, Contract, Employment, Permanent
+from ccnl_engine.employment.lodging.inputs import LodgingHeating, ServiceLodging
 from ccnl_engine.employment.period.inputs import (
     CollectiveDismissal,
     EmploymentPeriod,
@@ -477,6 +478,9 @@ def _public_employee() -> PeriodInput:
         pension_fund=NoPensionFund(),
         public_end_of_service=next(iter(PublicEndOfService)),
         tfr_treasury_fund=None,
+        service_lodging=ServiceLodging(
+            heating=LodgingHeating.SUBSTITUTE, cadastral_income=Decimal(1)
+        ),
     )
     return dataclasses.replace(request, employment=employment)
 

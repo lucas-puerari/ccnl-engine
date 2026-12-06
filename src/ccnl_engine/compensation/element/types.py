@@ -141,7 +141,7 @@ class MonthlyPayChain:
         month is in ``seniority_excluded_from``.  An allowance
         provided in kind is paid in cash in the extra month (CCNL lavoro
         domestico art. 39 c. 1: the tredicesima includes the indennità
-        sostitutiva of board and lodging).
+        sostitutiva of board and lodging); a ``lodging`` value is dropped.
 
         Args:
             months_threshold: Minimum ``months_per_year`` for inclusion.
@@ -154,7 +154,8 @@ class MonthlyPayChain:
         eligible = tuple(
             (a.model_copy(update={"in_kind": False}) if a.in_kind else a, v)
             for a, v in self.allowances
-            if a.months_per_year is None or a.months_per_year >= months_threshold
+            if (a.months_per_year is None or a.months_per_year >= months_threshold)
+            and a.lodging is None
         )
         excluded = months_threshold in self.seniority_excluded_from
         return MonthlyPayChain(
