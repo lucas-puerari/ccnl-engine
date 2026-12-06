@@ -17,22 +17,6 @@
           "igiene-ambientale-utilitalia/comporto_exclusion_caps"
         ]
       }
-    },
-    {
-      "id": "industria_rates_proxy",
-      "institute": "inps_employer",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "INPS RATES. INDUSTRIA rates from 2026-industria.json used as proxy (3 size tiers: ≤15, ≤50, >50 employees — selected via Employer.num_employees). For K540 (igiene ambientale), the applicable CIGO regime is standard industria (CIGO ordinaria) under D.Lgs. 148/2015; no sector-specific INPS circular found. The CIGO addizionale (0.60% ≤50 employees, 0.90% >50) is event-driven: charged only when hours are actually in CIG integrazione — correctly excluded from the standing monthly rate. Simplification: industria proxy, not a sector-specific file.",
-      "calculation": "ccnl/igiene-ambientale-utilitalia:coverage.notes",
-      "state": "unverified",
-      "remediation": "Verify the INPS rates of igiene ambientale against a sector-specific circular.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "igiene-ambientale-utilitalia/industria_rates_proxy"
-        ]
-      }
     }
   ]
 }

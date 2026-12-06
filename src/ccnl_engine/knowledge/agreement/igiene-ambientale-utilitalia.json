@@ -11,6 +11,10 @@
       "related": []
     },
     "tax_sector": "industria",
+    "inps_sectors": [
+      "industria",
+      "terziario"
+    ],
     "agreement_date": "2025-12-09",
     "validity": {
       "valid_from": "2025-01-01",
@@ -75,14 +79,9 @@
         "text": "CONGLOBATED SALARY. Salary amounts are modelled as a single conglobated figure (paga base parametrale inclusive of contingenza). No official hourly-rate column is published for K540 by the available sources; lavoro-economia.it returns a single Minimo column (not split Base/Contingenza as it does for contracts with split components). The conglobated model is consistent with the source format."
       },
       {
-        "kind": "simplification",
-        "text": "INPS RATES. INDUSTRIA rates from 2026-industria.json used as proxy (3 size tiers: ≤15, ≤50, >50 employees — selected via Employer.num_employees). For K540 (igiene ambientale), the applicable CIGO regime is standard industria (CIGO ordinaria) under D.Lgs. 148/2015; no sector-specific INPS circular found. The CIGO addizionale (0.60% ≤50 employees, 0.90% >50) is event-driven: charged only when hours are actually in CIG integrazione — correctly excluded from the standing monthly rate. Simplification: industria proxy, not a sector-specific file.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "industria_rates_proxy",
-          "remediation": "Verify the INPS rates of igiene ambientale against a sector-specific circular."
-        }
+        "kind": "source",
+        "text": "INPS: the employers of the CCNL are in the Fondo di solidarietà bilaterale del settore dei servizi ambientali (D.I. 103594/2019; INPS circ. 85/2024, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/07/Circolare_14643/Allegati/15267_Circolare-numero-85-del-26-07-2024.pdf, sha256 7ba80c4b79a5bf2f6b580e04582b09692037e06cd8cbe50728a0eb0ce449f514, p. 3: 'i datori di lavoro del settore dei servizi ambientali individuati in base alle caratteristiche riportate nella tabella di cui all’Allegato n. 2 della citata circolare n. 86/2021', c.a. 1Z). The table of that annex (circ. 86/2021 allegato 2, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11767/Allegati/11045_Circolare-numero-86-del-17-06-2021_Allegato-n-2.pdf, sha256 e8792e471bd41cda9cb94a3017e95a26c1f0a0994db9f381be37cc757a88b118, p. 1) classifies the collection of waste (ATECO 38.11.00, 38.12.00) and composting and recovery (38.21.01, 38.32.30) in c.s.c. 1.16.01, industria, and the treatment and disposal of waste (38.21.09, 38.22.00) in c.s.c. 7.07.08, terziario: meta.inps_sectors lists both, EmployerProfile.inps_sector chooses (the file reads the industria and an unstated sector has a missing_fact inps_sector blocker). The run reads the 2026 and 2027 rates of the sector with the fund in place of their wage-integration shares (CIGO, CIGS, FIS): 0.45% up to 15 employees and 0.65% above, two thirds employer and one third worker, on every employee but the dirigenti (circ. 85/2024 p. 7; circ. 86/2021 pp. 12-13), and 10 EUR a month for each permanent worker or apprentice out of the probation (D.I. 103594/2019 art. 9 c. 4; parameters.solidarity_fund). The CA conditions of the 2021 annex ('3X solo tra +5 e ≤15', '5J e 5K solo se +5 e ≤15') sorted the employers between the fund and the FIS while those up to 5 employees stayed in the FIS: since 11 November 2023 every employer with at least one employee is in the fund (circ. 85/2024 p. 3), so they no longer change the rates. The CIGO addizionale and the additional 1.50% of the fund are due only on a benefit paid, not on the pay.",
+        "capability": "inps_employer"
       },
       {
         "kind": "info",
@@ -1136,7 +1135,51 @@
         "minimum_weekly_hours": "19",
         "excludes_probation": true
       }
-    ]
+    ],
+    "solidarity_fund": {
+      "code": "FONDO_SOLIDARIETA_SERVIZI_AMBIENTALI",
+      "wage_integration_tiers": [
+        {
+          "max_employees": 15,
+          "employer_rate": "0.0030",
+          "employee_rate": "0.0015"
+        },
+        {
+          "max_employees": null,
+          "employer_rate": "0.0043333",
+          "employee_rate": "0.0021667"
+        }
+      ],
+      "covers_executives": false,
+      "permanent_monthly": "10.00",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-85-2024",
+            "title": "INPS Circolare n. 85 del 26 luglio 2024, Fondo di solidarietà bilaterale per il sostegno del reddito del personale del settore dei servizi ambientali",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/07/Circolare_14643/Allegati/15267_Circolare-numero-85-del-26-07-2024.pdf",
+            "published_on": "2024-07-26",
+            "sha256": "7ba80c4b79a5bf2f6b580e04582b09692037e06cd8cbe50728a0eb0ce449f514"
+          },
+          "page": "7",
+          "section": "Par. 6, Finanziamento del Fondo",
+          "quote": "L’aliquota contributiva ordinaria di finanziamento al Fondo è pari allo 0,45% per i datori di lavoro che, nel semestre di riferimento, occupano almeno un dipendente e sino a 15 dipendenti, ed è pari allo 0,65% per i datori di lavoro che, nel semestre di riferimento, occupano mediamente più di 15 dipendenti. Detta contribuzione è calcolata sulla retribuzione imponibile ai fini previdenziali di tutti i lavoratori dipendenti, compresi gli apprendisti assunti con qualsiasi tipo di contratto di apprendistato e i lavoratori a domicilio, a esclusione dei dirigenti [...] “un ulteriore contributo in cifra fissa di euro 10 mensili per dodici mensilità per ciascun dipendente a tempo indeterminato non in prova”"
+        },
+        "transformation": "Two thirds employer and one third worker (INPS circ. 86/2021 p. 12 for the 0.65%, p. 13 for the 0.45%: 'di cui due terzi a carico del datore di lavoro e un terzo a carico dei lavoratori', and 'Eventuali incrementi o diminuzioni [...] ripartiti [...] nella medesima ragione'): 0.30 and 0.15 up to 15 employees, 0.43333 and 0.21667 above, on the average headcount of the semester (EmployerProfile.headcount). In place of the wage-integration shares (CIGO, CIGS, FIS) of the sector rates: the fund is 'riservato ai datori di lavoro, esercenti servizi ambientali, che non rientrano nell'ambito di applicazione della normativa in materia di integrazione salariale ordinaria e/o straordinaria' (circ. 86/2021 p. 13), and since 11 November 2023 it also holds the employers up to 5 employees, who left the FIS (circ. 85/2024 p. 3); its assegno covers the ordinary and the extraordinary causes (circ. 85/2024 p. 5). Every employee but the dirigenti, apprentices of any kind included (circ. 85/2024 p. 7 extends the 2021 restriction to the professionalizzante, circ. 86/2021 p. 13). The 10 EUR a month (D.I. 103594/2019 art. 9 c. 4) is an employer amount for each permanent worker or apprentice out of the probation, on the twelve monthly runs (permanent_monthly).",
+        "note": "Only the ordinary contribution and the fixed amount: the additional 1.50% on a benefit paid (circ. 85/2024 p. 5) and the 3% on a NASpI top-up (p. 7) are not rates of the pay. The 50% of the short-sickness deductions was due only until 31 December 2022 (p. 7). The funding contributions follow the compulsory contributions, 'a eccezione di quelle relative agli sgravi contributivi' (p. 7): no relief reduces them.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-inps-fund"
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -5230,7 +5273,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "dfbf1b3df008d55060f5d62dbc2ab3ea403e4ef3906ad546e3e7e13f1a6704b9",
+    "source_hash": "4f809cbbc448b3f73e73383c1d0c126b650ebc9a1db042ef73f6a884e0a83390",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6249,6 +6292,38 @@
         "checked": [
           "parameters.employer_funds.PREVIAMBIENTE.paid_month_only",
           "coverage.notes.fund_paid_month"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-inps-fund",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of the employers and the Fondo di solidarietà dei servizi ambientali; closes industria_rates_proxy.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/07/Circolare_14643/Allegati/15267_Circolare-numero-85-del-26-07-2024.pdf",
+            "sha256": "7ba80c4b79a5bf2f6b580e04582b09692037e06cd8cbe50728a0eb0ce449f514"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11767/Allegati/11043_Circolare-numero-86-del-17-06-2021.pdf",
+            "sha256": "6194bcf6332e738ec6430f732cbfa6aacabf31a04134d9792dab5caecf312d16"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11767/Allegati/11045_Circolare-numero-86-del-17-06-2021_Allegato-n-2.pdf",
+            "sha256": "e8792e471bd41cda9cb94a3017e95a26c1f0a0994db9f381be37cc757a88b118"
+          }
+        ],
+        "findings": [
+          "The file read the industria rates with CIGO and CIGS for every employer. The collection is industria (c.s.c. 1.16.01), the treatment and disposal terziario (c.s.c. 7.07.08): both sectors are listed and the employer states its own.",
+          "The employers are in the Fondo dei servizi ambientali, outside CIGO, CIGS and FIS: 0.45% up to 15 employees, 0.65% above, two thirds employer, plus 10 EUR a month for each permanent worker out of the probation."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.inps_sectors",
+          "parameters.solidarity_fund",
+          "coverage.notes.industria_rates_proxy"
         ]
       }
     ]

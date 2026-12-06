@@ -35,10 +35,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | inps_employer, sickness |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | sickness |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 74 verified / 77 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 75 verified / 77 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The Previambiente contractual amounts of art. 65 cc. 11 and 13 on a partly employed month; closes contractual_fund_partial. | corrected | Art. 65 c. 8 reaches the contributions of c. 5 only; no clause sets the amounts of cc. 11 and 13 for a partly employed month: the full amount, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). |
 | 2026-12-06 | claude-opus-5-5 (ai) | Previambiente on a month paid in part, art. 65 c. 8; closes fund_paid_month. | corrected | The contributions of c. 5 were owed in full on a month paid in part, an open limitation; c. 8 proportions them to the pay the month pays, now computed on the conventional base and the fixed 22 EUR (maintainer decision of 2026-12-06: the text is explicit). |
+| 2026-12-06 | claude-opus-5-5 (ai) | The INPS sector of the employers and the Fondo di solidarietà dei servizi ambientali; closes industria_rates_proxy. | corrected | The file read the industria rates with CIGO and CIGS for every employer. The collection is industria (c.s.c. 1.16.01), the treatment and disposal terziario (c.s.c. 7.07.08): both sectors are listed and the employer states its own.<br>The employers are in the Fondo dei servizi ambientali, outside CIGO, CIGS and FIS: 0.45% up to 15 employees, 0.65% above, two thirds employer, plus 10 EUR a month for each permanent worker out of the probation. |
 
 ## Salary table
 
@@ -143,13 +144,6 @@ percentage: 0.95
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "igiene-ambientale-utilitalia/industria_rates_proxy · inps_employer · impact unknown · open"
-    INPS RATES. INDUSTRIA rates from 2026-industria.json used as proxy (3 size tiers: ≤15, ≤50, >50 employees — selected via Employer.num_employees). For K540 (igiene ambientale), the applicable CIGO regime is standard industria (CIGO ordinaria) under D.Lgs. 148/2015; no sector-specific INPS circular found. The CIGO addizionale (0.60% ≤50 employees, 0.90% >50) is event-driven: charged only when hours are actually in CIG integrazione — correctly excluded from the standing monthly rate. Simplification: industria proxy, not a sector-specific file.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Verify the INPS rates of igiene ambientale against a sector-specific circular.
 
 !!! warning "igiene-ambientale-utilitalia/comporto_exclusion_caps · sickness · impact yes · open"
     COMPORTO EXCLUSIONS (art. 43 B cc. 3-4, art. 14.14): hospital stays are left out up to 120 days in the window (300 for serious illnesses), and apprentices have 240 days with 80/200-day exclusions; the window counts every sick day for every worker.
@@ -335,6 +329,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (art. 14 cc. 1, 6 and art. 30 c. 1, CCNL 18 maggio 2022, PDF pp. 50-51, 97, https://www.fitcisl.org/wp-content/uploads/2022/05/2022.05.18_S.A._CCNL-SERVIZI-AMBIENTALI-2022_2024-1.pdf, sha256 f50a44aeda6969580ac4219f6f0325c56144655e6cf98475d5a529d3ac365e31): the apprenticeship is 'un contratto di lavoro a tempo indeterminato', the apprentice takes 'le norme del presente CCNL che disciplinano il rapporto di lavoro dei dipendenti con contratto a tempo indeterminato comparabili, intendendosi per tali quelli inquadrati nello stesso livello', and art. 30 gives 'Il lavoratore assunto a tempo indeterminato' an increment every three years by level: seniority_increments.apprentice_level_amount.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 43 B cc. 1-2, testo consolidato 24.07.2025, PDF p. 118, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'il lavoratore non in prova ha diritto alla conservazione del posto per un periodo complessivo di 365 giorni di calendario. [...] si intende riferito al cumulo delle assenze verificatesi durante l'arco temporale di 1.095 giorni precedenti ogni nuovo ultimo episodio morboso.' Modelled as sickness_rules.comporto_windows (365 days within the 1,095 days before the day).
+    
+    INPS: the employers of the CCNL are in the Fondo di solidarietà bilaterale del settore dei servizi ambientali (D.I. 103594/2019; INPS circ. 85/2024, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/07/Circolare_14643/Allegati/15267_Circolare-numero-85-del-26-07-2024.pdf, sha256 7ba80c4b79a5bf2f6b580e04582b09692037e06cd8cbe50728a0eb0ce449f514, p. 3: 'i datori di lavoro del settore dei servizi ambientali individuati in base alle caratteristiche riportate nella tabella di cui all’Allegato n. 2 della citata circolare n. 86/2021', c.a. 1Z). The table of that annex (circ. 86/2021 allegato 2, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11767/Allegati/11045_Circolare-numero-86-del-17-06-2021_Allegato-n-2.pdf, sha256 e8792e471bd41cda9cb94a3017e95a26c1f0a0994db9f381be37cc757a88b118, p. 1) classifies the collection of waste (ATECO 38.11.00, 38.12.00) and composting and recovery (38.21.01, 38.32.30) in c.s.c. 1.16.01, industria, and the treatment and disposal of waste (38.21.09, 38.22.00) in c.s.c. 7.07.08, terziario: meta.inps_sectors lists both, EmployerProfile.inps_sector chooses (the file reads the industria and an unstated sector has a missing_fact inps_sector blocker). The run reads the 2026 and 2027 rates of the sector with the fund in place of their wage-integration shares (CIGO, CIGS, FIS): 0.45% up to 15 employees and 0.65% above, two thirds employer and one third worker, on every employee but the dirigenti (circ. 85/2024 p. 7; circ. 86/2021 pp. 12-13), and 10 EUR a month for each permanent worker or apprentice out of the probation (D.I. 103594/2019 art. 9 c. 4; parameters.solidarity_fund). The CA conditions of the 2021 annex ('3X solo tra +5 e ≤15', '5J e 5K solo se +5 e ≤15') sorted the employers between the fund and the FIS while those up to 5 employees stayed in the FIS: since 11 November 2023 every employer with at least one employee is in the fund (circ. 85/2024 p. 3), so they no longer change the rates. The CIGO addizionale and the additional 1.50% of the fund are due only on a benefit paid, not on the pay.
     
     Previambiente is due on the pay of the month (art. 65 c. 8, testo consolidato, PDF p. 160, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'In caso di assenza non retribuita per il mese, non sussiste l'obbligo del versamento dei contributi di cui al comma 5; mentre, in caso di assenza retribuita, il contributo di cui al comma 5 è commisurato alla retribuzione corrisposta'. The text is explicit (maintainer decision of 2026-12-06): a month without pay owes none of the contributions of c. 5, and a month paid in part (an unpaid absence, sickness, a partial month) owes them in the share of the pay the month pays, the INPS base of the run over the gross of a fully employed regular month (paid_month_only): the 2.033% and the 1.30% on the conventional base of c. 6 and the 22 EUR (30.50 from 2027) of c. 5 lett. e. An INPS indemnity is not retribuzione, so the sick days it pays lower the share. The converted seniority of lett. A bis, the 10 EUR of c. 11 and the 5 EUR of c. 13 are not contributions of c. 5 and stay whole; a higher voluntary employee rate (c. 9) is on the TFR base of the month.
     

@@ -25,6 +25,7 @@ from ccnl_engine.fund.solidarity.models import SolidarityFund, SolidarityTier
 from ccnl_engine.fund.solidarity.services import (
     EMPLOYEE_COMPONENT,
     EMPLOYER_COMPONENT,
+    FIXED_COMPONENT,
     with_solidarity_fund,
 )
 from ccnl_engine.provenance.source.models import (
@@ -56,10 +57,15 @@ _BASE = Decimal(3200)
 
 
 def _input(
-    contract: Permanent | Apprentice | FixedTerm, fund: SolidarityFund | None = _FUND
+    contract: Permanent | Apprentice | FixedTerm,
+    fund: SolidarityFund | None = _FUND,
+    fixed: Decimal = Decimal(0),
 ) -> _AmountsInput:
     return cast(
-        "_AmountsInput", SimpleNamespace(solidarity_fund=fund, contract_type=contract)
+        "_AmountsInput",
+        SimpleNamespace(
+            solidarity_fund=fund, contract_type=contract, solidarity_fixed=fixed
+        ),
     )
 
 
@@ -97,6 +103,7 @@ def test_rail_fund_includes_apprentices_but_not_executives() -> None:
             solidarity_fund=fund,
             contract_type=Permanent(),
             category=WorkerCategory.DIRIGENTE,
+            solidarity_fixed=Decimal(0),
         ),
     )
     breakdown = _breakdown()
@@ -142,5 +149,23 @@ def test_a_fund_in_place_of_the_fis_adds_no_component() -> None:
     breakdown = _breakdown()
     assert with_solidarity_fund(_input(Permanent(), tiered), breakdown) == (
         breakdown,
+        Decimal(0),
+    )
+
+
+def test_the_fixed_amount_is_added_to_the_employer() -> None:
+    """Servizi ambientali: 10 EUR on top of a fund in place of the FIS."""
+    result, rate = with_solidarity_fund(
+        _input(Permanent(), None, Decimal("10.00")), _breakdown()
+    )
+    (fixed,) = [c for c in result.components if c.name == FIXED_COMPONENT]
+    assert (fixed.base, fixed.rate, fixed.amount) == (
+        Decimal("10.00"),
+        Decimal(1),
+        Decimal("10.00"),
+    )
+    assert (result.employer, result.employee, rate) == (
+        Decimal("866.00"),
+        Decimal(294),
         Decimal(0),
     )
