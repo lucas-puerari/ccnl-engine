@@ -242,6 +242,10 @@
       "elements[2:evr]": "missing",
       "elements[3:evr]": "missing"
     },
+    "territorial/edilizia-industria/ancona.json": {
+      "elements[0:its]": "missing",
+      "elements[1:premio_produzione]": "missing"
+    },
     "territorial/edilizia-industria/bari.json": {
       "elements[1:premio_produzione]": "missing"
     },
@@ -250,6 +254,11 @@
     },
     "territorial/edilizia-industria/brescia.json": {
       "elements[7:trasporto]": "missing"
+    },
+    "territorial/edilizia-industria/cagliari.json": {
+      "elements[2:evr]": "missing",
+      "elements[3:evr]": "missing",
+      "elements[5:trasporto]": "missing"
     },
     "territorial/edilizia-industria/catania.json": {
       "elements[2:evr]": "missing",
@@ -273,6 +282,10 @@
     "territorial/edilizia-industria/roma.json": {
       "elements[0:its]": "missing",
       "elements[1:premio_produzione]": "missing"
+    },
+    "territorial/edilizia-industria/rovigo.json": {
+      "elements[1:premio_produzione]": "missing",
+      "elements[4:mensa]": "missing"
     },
     "territorial/edilizia-industria/torino.json": {
       "elements[0:its]": "missing",
