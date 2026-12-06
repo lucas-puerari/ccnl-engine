@@ -322,9 +322,6 @@
     "agreement/assicurazioni-ania.json": [
       "assicurazioni-ania/sickness_serious_extensions"
     ],
-    "agreement/autoferrotranvieri-internavigatori.json": [
-      "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
-    ],
     "agreement/bcc-credito-cooperativo.json": [
       "bcc-credito-cooperativo/movement_loyalty_award",
       "bcc-credito-cooperativo/pre_1998_cohort_scatti"
