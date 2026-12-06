@@ -20,6 +20,7 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.period.services import (
     bundled_policies,
     bundled_repository,
@@ -109,16 +110,18 @@ def test_bundled_bcc_qd3_movement_award() -> None:
     assert run("QD3", date(2002, 4, 15)) == []
 
 
-def _bundled_award(
-    seniority: SeniorityFact, elements: tuple[IndividualElement, ...] = ()
-) -> list[Decimal]:
-    result = calculate_period(
+def _bundled_run(
+    seniority: SeniorityFact,
+    elements: tuple[IndividualElement, ...] = (),
+    level: str = "QD3",
+) -> PeriodResult:
+    return calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
             period_id=PeriodId(2026, 4),
             payment_date=date(2026, 4, 27),
             ccnl_id="bcc-credito-cooperativo",
-            level_code="QD3",
+            level_code=level,
             opening_state=PeriodState.zero(),
             roles=frozenset(),
             events=(),
@@ -129,7 +132,29 @@ def _bundled_award(
         repo=bundled_repository(),
         resolver=bundled_policies(),
     )
+
+
+def _bundled_award(
+    seniority: SeniorityFact, elements: tuple[IndividualElement, ...] = ()
+) -> list[Decimal]:
+    result = _bundled_run(seniority, elements)
     return [item.amount for item in result.pay_items if item.kind == "bonus_earning"]
+
+
+def _notices(seniority: SeniorityFact, level: str = "QD3") -> list[bool]:
+    result = _bundled_run(seniority, level=level)
+    return [i.blocks for i in result.issues if i.code == "loyalty_career_unknown"]
+
+
+def test_an_unstated_career_is_a_notice_where_the_award_can_be_owed() -> None:
+    """A QD3 without career months gets one non-blocking notice.
+
+    Stated career months, or a level the award never reaches, give none.
+    """
+    service = SeniorityFact.since(date(2020, 7, 1), SenioritySource.PAYSLIP)
+    assert _notices(service) == [False]
+    assert _notices(replace(service, career_months=0)) == []
+    assert _notices(service, level="3AP3") == []
 
 
 def test_bundled_bcc_award_takes_only_the_enumerated_elements() -> None:
