@@ -77,20 +77,12 @@
         "text": "INPS: the employees of film and audiovisual production are insured with the Fondo pensioni lavoratori dello spettacolo (FPLS): IVS 33% (23.81 employer, 9.19 worker; INPS circ. 154/2014 pp. 3-4) up to the annual massimale, and for the workers enrolled before 1996 the daily massimale of 892 euro in 2026 with the 5% solidarity above it (circ. 6/2026 p. 10); sickness 2.22% (circ. 124/2017 p. 6). Film production is not in the CIGO of art. 10 D.Lgs. 148/2015, whose letter e) names only the 'noleggio e distribuzione dei film e di sviluppo e stampa di pellicola cinematografica': a producer with at least one employee is in the FIS (art. 29 c. 2-bis), which INPS lists for the FPLS workers (circ. 56/2024 p. 6: 0.50% up to five employees, 0.80% above). The spettacolo sector holds these rates (contribution/<year>/spettacolo.json)."
       },
       {
-        "kind": "simplification",
-        "text": "FPLS FIXED TERM (INPS circ. 56/2024 pp. 3, 6-7): a fixed-term worker of group A, or of the qualifications of group B the circular admits, owes the IDIS discontinuity contribution of 1% (employer) and an additional NASpI of 1.10% in place of 1.40%; the run charges the fixed term the rates of a permanent worker plus the ordinary additional NASpI, because the request does not state the FPLS group of the worker.",
-        "capability": "inps_employer",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "fpls_fixed_term_rates",
-          "applies_when": {
-            "trigger": "owed",
-            "contract_types": [
-              "fixed_term"
-            ]
-          },
-          "remediation": "Add the FPLS group of the worker and charge the IDIS 1% and the 1.10% additional NASpI of the admitted fixed terms."
-        }
+        "kind": "source",
+        "text": "FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): from 1 January 2024 the employer of a fixed-term FPLS worker owes the discontinuity contribution IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (0.5 points more at each renewal, the c. 29 exclusions unchanged), both on the whole INPS base without the massimale. Circ. 56/2024 p. 8 excludes only the qualification codes of racecourses, gaming, betting and sport; the FPLS qualifications of the film production, distribution, dubbing, development and sound-stage employees (group A 011-142, 155-158, 201, 203-205, 231, 232, INPS circ. 83/2016 all. 1) are none of them. By maintainer decision of 2026-12-06 every fixed term of this CCNL owes the regime, the generic operai of code 205 included, which the D.M. 25 July 2023 list does not name (parameters.fpls_discontinuity). Permanent workers keep their rates (circ. 56/2024 p. 7)."
+      },
+      {
+        "kind": "source",
+        "text": "FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). By maintainer decision of 2026-12-06 the run charges the net: the two contributions on min(INPS base of the run, 120 x FPLS days), the days being 26 times the share of the calendar days of the month the employment covers, an extra month paid apart taking its month of payment (spettacolo inps.fpls.fixed_term_minor_ceiling)."
       },
       {
         "kind": "info",
@@ -288,6 +280,42 @@
         "checked": [
           "meta.tax_sector",
           "coverage.notes.fpls_rates_approximated"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-cinema-audiovisivi-industria-fpls-fixed-term",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "FPLS fixed terms: IDIS 1%, 1.10% additional NASpI, the workers admitted, and the sickness and maternity ceiling of 120 euro a day.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/04/Circolare_14543/Allegati/14889_Circolare-numero-56-del-08-04-2024.pdf",
+            "sha256": "05736c2520ed94195c8b3b9061112e0ffa7a8e1f1c43db2d58939a9e13622f2d"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2023/10/06/234/sg/pdf",
+            "sha256": "f672e2c8ad34613db53921ac061735847b351a7c5a7a5e4fe376519ceee31dfe"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2083%20del%2020-05-2016_Allegato%20n%201.pdf",
+            "sha256": "00027cbd1aeead783c5b81bfbdec4e7ca9da4552d9dc46f9a9684f897769cfcf"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf",
+            "sha256": "8aa128760d2c08d5d2276936e9681310c7c63d71222f37b7e095145c5f8df763"
+          }
+        ],
+        "findings": [
+          "Every fixed term owes the IDIS 1% and the 1.10% additional NASpI by maintainer decision of 2026-12-06 (circ. 56/2024 p. 8 code list): modelled, limitation fpls_fixed_term_rates closed.",
+          "The 120 euro daily ceiling of the fixed-term sickness and maternity contributions (circ. 6/2026 p. 11) is modelled as the net of the R808/R809 recovery by maintainer decision of 2026-12-06."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fpls_discontinuity",
+          "coverage.notes.fpls_fixed_term_rates",
+          "coverage.notes"
         ]
       }
     ]
@@ -572,7 +600,38 @@
           }
         }
       }
-    ]
+    ],
+    "fpls_discontinuity": {
+      "all_fixed_terms": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-56-2024",
+            "title": "INPS Circolare n. 56 dell'8 aprile 2024",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/04/Circolare_14543/Allegati/14889_Circolare-numero-56-del-08-04-2024.pdf",
+            "published_on": "2024-04-08",
+            "sha256": "05736c2520ed94195c8b3b9061112e0ffa7a8e1f1c43db2d58939a9e13622f2d"
+          },
+          "page": "8",
+          "section": "par. 3, Istruzioni operative, lett. A",
+          "quote": "lavoratori con contratto di lavoro subordinato a tempo determinato ad eccezione dei casi in cui vengono valorizzati i seguenti codici qualifica: “154”, “211”, “212”, “215”, “216”, “217”, “218”, “219”, “235”, “236”, “237”, “238”, “791”, “772”, “773”, “774”, “795”, “762”, “797”"
+        },
+        "transformation": "Maintainer decision of 2026-12-06 (reading of the circular's code list): every fixed term of the film production, distribution, dubbing, development and sound-stage employees owes the IDIS 1% and the 1.10% additional NASpI. The excluded codes are those of racecourses, gaming and betting halls, sport facilities and clubs and the sportsmen (INPS circ. 83/2016 all. 1, pp. 5-6); the FPLS qualifications of these employees (group A 011-142, 155-158, 201, 203-205, 231, 232) are none of them.",
+        "note": "Codes from INPS circ. 83/2016 all. 1 (https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2083%20del%2020-05-2016_Allegato%20n%201.pdf, sha256 00027cbd1aeead783c5b81bfbdec4e7ca9da4552d9dc46f9a9684f897769cfcf, pp. 3-6). The D.M. 25 July 2023 (GU 234/2023, PDF p. 20) does not name the generic operai of code 205; the maintainer follows the circular's operational list, which does not exclude them.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-cinema-audiovisivi-industria-fpls-fixed-term"
+        }
+      }
+    }
   },
   "apprenticeship": [],
   "levels": [
@@ -2542,7 +2601,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "79303b7deb8f5ad970808fc4a0809f216bb060ddfe380744d2263d7bc51a58cd",
+    "source_hash": "4cd7b458040cafd611a4beb23702409cb4c1a0086fd9d853808df4c06f669b5c",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },

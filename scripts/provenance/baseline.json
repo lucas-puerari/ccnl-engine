@@ -125,6 +125,8 @@
       "inps.employee_additional": "assumed",
       "inps.fis_reduction": "assumed",
       "inps.fpls": "assumed",
+      "inps.fpls.discontinuity": "assumed",
+      "inps.fpls.fixed_term_minor_ceiling": "assumed",
       "inps.minimum_base": "assumed"
     },
     "contribution/2027/terziario.json": {
@@ -266,6 +268,11 @@
       "elements[4:mensa]": "missing",
       "elements[5:trasporto]": "missing"
     },
+    "territorial/edilizia-industria/como.json": {
+      "elements[1:premio_produzione]": "missing",
+      "elements[2:evr]": "missing",
+      "elements[3:evr]": "missing"
+    },
     "territorial/edilizia-industria/genova.json": {
       "elements[0:its]": "missing",
       "elements[1:premio_produzione]": "missing",
@@ -279,6 +286,9 @@
     "territorial/edilizia-industria/palermo.json": {
       "elements[6:trasporto]": "missing"
     },
+    "territorial/edilizia-industria/parma.json": {
+      "elements[1:premio_produzione]": "missing"
+    },
     "territorial/edilizia-industria/roma.json": {
       "elements[0:its]": "missing",
       "elements[1:premio_produzione]": "missing"
@@ -289,6 +299,12 @@
     },
     "territorial/edilizia-industria/torino.json": {
       "elements[0:its]": "missing",
+      "elements[1:premio_produzione]": "missing"
+    },
+    "territorial/edilizia-industria/udine.json": {
+      "elements[4:mensa]": "missing"
+    },
+    "territorial/edilizia-industria/varese.json": {
       "elements[1:premio_produzione]": "missing"
     },
     "territorial/edilizia-industria/venezia.json": {
@@ -343,9 +359,6 @@
       "chimica-farmaceutica-federchimica/rol_shift_workers",
       "chimica-farmaceutica-federchimica/sickness_scales_and_comporto",
       "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
-    ],
-    "agreement/cinema-audiovisivi-industria.json": [
-      "cinema-audiovisivi-industria/fpls_fixed_term_rates"
     ],
     "agreement/comunicazione-artigianato-confartigianato.json": [
       "comunicazione-artigianato-confartigianato/function_allowance_half_absorption",

@@ -76,12 +76,12 @@
       },
       {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: tax_sector=TERZIARIO. Cinema exhibition employees (esercizio cinematografico) were historically under ENPALS (now FPLS — Fondo Pensione Lavoratori dello Spettacolo dell'INPS, Art. 12 comma 6 of this CCNL). The FPLS contribution regime differs from ordinary terziario. terziario rates are used as an approximation pending a dedicated cinema-FPLS tax file. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions.",
+        "text": "SIMPLIFICATION: tax_sector=TERZIARIO. Cinema exhibition employees (esercizio cinematografico) were historically under ENPALS (now FPLS — Fondo Pensione Lavoratori dello Spettacolo dell'INPS, Art. 12 comma 6 of this CCNL). The FPLS contribution regime differs from ordinary terziario. terziario rates are used as an approximation pending a dedicated cinema-FPLS tax file. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions. Also approximated for the fixed terms: the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8: every FPLS qualification of cinema exhibition staff, codes 155, 157, 202 and 205, owes it by maintainer decision of 2026-12-06), and the 120 euro daily ceiling of their sickness and maternity contributions (INPS circ. 6/2026 p. 11); the run charges a fixed term the terziario rates plus the ordinary 1.40%.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "fpls_rates_approximated",
-          "remediation": "Add a dedicated FPLS contribution ruleset for cinema exhibition employees."
+          "remediation": "Move the CCNL to the spettacolo sector, with parameters.fpls_discontinuity admitting all fixed terms."
         }
       },
       {
@@ -420,6 +420,39 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-esercizi-cinematografici-anec-fpls-fixed-term",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "FPLS fixed terms of cinema exhibition: IDIS, additional NASpI and the sickness and maternity ceiling.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/04/Circolare_14543/Allegati/14889_Circolare-numero-56-del-08-04-2024.pdf",
+            "sha256": "05736c2520ed94195c8b3b9061112e0ffa7a8e1f1c43db2d58939a9e13622f2d"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2023/10/06/234/sg/pdf",
+            "sha256": "f672e2c8ad34613db53921ac061735847b351a7c5a7a5e4fe376519ceee31dfe"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2083%20del%2020-05-2016_Allegato%20n%201.pdf",
+            "sha256": "00027cbd1aeead783c5b81bfbdec4e7ca9da4552d9dc46f9a9684f897769cfcf"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf",
+            "sha256": "8aa128760d2c08d5d2276936e9681310c7c63d71222f37b7e095145c5f8df763"
+          }
+        ],
+        "findings": [
+          "The CCNL stays on the terziario approximation: the fixed-term IDIS 1%, the 1.10% additional NASpI and the 120 euro daily ceiling are named in the open limitation fpls_rates_approximated."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.fpls_rates_approximated"
         ]
       }
     ]
@@ -3017,7 +3050,7 @@
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "6fad05f52c26a6987e7cd09893710ff3d9da1e2df2752e8559951b17aad1edc1",
+    "source_hash": "dfc76b4acfd2d2419a205ac66e4055f3c9c3814a5aefe803a1fcee6c79fa83ec",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
