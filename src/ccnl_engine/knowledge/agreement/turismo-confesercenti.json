@@ -66,7 +66,7 @@
       },
       {
         "kind": "info",
-        "text": "SUB-SECTORS: the file's own table is that of the alberghi and campeggi; the pubblici esercizi, stabilimenti balneari and alberghi diurni (EmployerProfile.subsector pubblici_esercizi), their aziende minori (aziende_minori, arts. 291 and 345) and the ristorazione collettiva (ristorazione_collettiva, pp. 42-45: the same amounts as the pubblici esercizi, with the 2025 and 2026 tranches in September) are paid the tables of the ipotesi of 22 July 2024."
+        "text": "SUB-SECTORS: the file's own table is that of the alberghi and campeggi; the pubblici esercizi, stabilimenti balneari and alberghi diurni (EmployerProfile.subsector pubblici_esercizi), their aziende minori (aziende_minori, arts. 291 and 345) and the ristorazione collettiva (ristorazione_collettiva, pp. 42-45: the same amounts as the pubblici esercizi, with the 2025 and 2026 tranches in September) are paid the tables of the ipotesi of 22 July 2024. The agenzie di viaggio (agenzie_viaggio) have their own seniority, overtime and festivo rules and are paid the file's own table."
       },
       {
         "kind": "info",
@@ -87,7 +87,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SENIORITY BY COMPARTO (Art. 164, PDF p. 120; arts. 320, 364, 385): the pubblici esercizi and the aziende minori pay quadriennial increments from 2018, modelled as the sub-sectors pubblici_esercizi and aziende_minori. Not modelled: the stabilimenti balneari (art. 364) and the alberghi diurni (art. 385), also quadriennial, which are not sub-sectors of this file; the ristorazione collettiva (title X); the triennial increments matured before 2018; the agenzie di viaggio overtime (art. 394: night 50%, festivo 40%).",
+        "text": "SENIORITY BY COMPARTO (CNEL 246905: art. 164, PDF p. 120; arts. 320, 364, 385, 407, 408): six increments at the same amounts by level in every comparto. The alberghi and campeggi (the file's own rule) every 36 months; the pubblici esercizi and their aziende minori (art. 320, p. 213), the stabilimenti balneari (art. 364, p. 237) and the alberghi diurni (art. 385, pp. 248-249), all of the sub-sector pubblici_esercizi or aziende_minori, and the ristorazione collettiva (ristorazione_collettiva, art. 320) every 48 months from 1 January 2018; the agenzie di viaggio (agenzie_viaggio, art. 407, p. 263) every 36 months, eight for the staff in service on 30 April 1990 (art. 408, in_service_cohort, read from the stated employment period). The special rule of the ristorazione collettiva is that of the cambi di gestione (art. 339 c. 2, p. 222): the incoming contractor counts 'l'intero periodo di servizio prestato senza interruzione presso la gestione uscente', which the caller states as the start of the recognised seniority (SeniorityFact.since). The agenzie overtime (art. 394, pp. 257-258: 30% daytime, 40% festivo, 50% night from 22 to 6, 'non sono cumulabili fra loro') and ordinary festivo (art. 395, p. 258: 40%) replace the bands of the other comparti; the 22-6 window and the exclusion of regular night shifts are the caller's classification of the hours. Not modelled: the increment in progress on 31 December 2017 in the comparti that turned quadriennial, which still matures after three years (arts. 320, 364, 385 c. 2: 'resta valida la disciplina di cui all'articolo 158 del CCNL Turismo 4 marzo 2010'; renewal of 18 July 2018, CNEL 90033, PDF p. 64): the engine counts the whole service every 48 months, so a worker of those comparti in service before 2018 can be paid an increment in a different month; and the agenzie increments of the staff in service on 30 April 1990 matured before 1 July 1993, re-proportioned by art. 317 of the CCNL of 22 July 2003 (art. 408 c. 2, p. 264), which are priced at the amounts of art. 407.",
         "capability": "seniority",
         "monetary_impact": "yes",
         "limitation": {
@@ -95,7 +95,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add the balneari and alberghi diurni sub-sectors with 48-month increments, the ristorazione collettiva rule of title X and the agenzie overtime."
+          "remediation": "Count the increment in progress on 31 December 2017 at 36 months and the later ones at 48, and re-proportion the agenzie increments matured before 1 July 1993 by art. 317 of the CCNL of 2003."
         }
       }
     ]
@@ -411,7 +411,7 @@
             "section": "Art. 320 cc. 1-3 (pubblici esercizi)",
             "quote": "Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese immediatamente successivo a quello in cui si compie il quadriennio di anzianità. [...] Gli importi degli scatti sono determinati in cifra fissa per ciascun livello di inquadramento, nelle seguenti misure:"
           },
-          "transformation": "Pubblici esercizi and aziende minori: six increments every four years from 2018, at the same amounts by level as the alberghi (art. 164).",
+          "transformation": "Pubblici esercizi and aziende minori (art. 320), stabilimenti balneari (art. 364 cc. 1-3, p. 237) and alberghi diurni (art. 385 cc. 1-3, pp. 248-249), all paid the table of the sezione pubblici esercizi: six increments every four years from 2018, at the same amounts by level as the alberghi (art. 164).",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -535,7 +535,7 @@
             "section": "Art. 320 cc. 1-3 (pubblici esercizi)",
             "quote": "Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese immediatamente successivo a quello in cui si compie il quadriennio di anzianità. [...] Gli importi degli scatti sono determinati in cifra fissa per ciascun livello di inquadramento, nelle seguenti misure:"
           },
-          "transformation": "Pubblici esercizi and aziende minori: six increments every four years from 2018, at the same amounts by level as the alberghi (art. 164).",
+          "transformation": "Pubblici esercizi and aziende minori (art. 320), stabilimenti balneari (art. 364 cc. 1-3, p. 237) and alberghi diurni (art. 385 cc. 1-3, pp. 248-249), all paid the table of the sezione pubblici esercizi: six increments every four years from 2018, at the same amounts by level as the alberghi (art. 164).",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -549,6 +549,258 @@
         },
         "apprentice_level_amount": true,
         "apprentice_pct_scaled": true
+      },
+      "ristorazione_collettiva": {
+        "cadence_months": 48,
+        "maximum_count": 6,
+        "amount_by_level": {
+          "7": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "30.47"
+              }
+            ]
+          },
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "30.99"
+              }
+            ]
+          },
+          "6S": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "31.25"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "32.54"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "33.05"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "34.86"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "37.70"
+              }
+            ]
+          },
+          "QB": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "39.25"
+              }
+            ]
+          },
+          "QA": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "40.80"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-246905",
+              "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+              "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+            },
+            "page": "213",
+            "section": "Art. 320 cc. 1-3 (pubblici esercizi, ristorazione collettiva); art. 339 c. 2, p. 222",
+            "quote": "1. A tutto il personale verranno riconosciuti sei scatti per l'anzianità di servizio prestata senza interruzione di rapporto di lavoro presso la stessa azienda o gruppo aziendale (intendendosi per tale il complesso di aziende facente capo alla stessa società), salvo quanto diversamente stabilito per il settore della ristorazione collettiva dal titolo X. 2. Dal 1° gennaio 2018, gli scatti quadriennali decorreranno dal primo giorno del mese immediatamente successivo a quello in cui si compie il quadriennio di anzianità."
+          },
+          "transformation": "Ristorazione collettiva: the increments of the pubblici esercizi (art. 320; the renewal of 18 July 2018, CNEL 90033 PDF p. 64, sets the quadriennial cadence 'per tutti i lavoratori dei pubblici esercizi ristorazione collettiva'): six every four years from 2018. Its own rule (art. 339 c. 2: 'ai soli fini del computo di cui all'art. 320 [...] l'intero periodo di servizio prestato senza interruzione presso la gestione uscente') moves the start of the recognised seniority, a fact of the caller.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "2018-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-05-ai-turismo-confesercenti-comparti"
+          }
+        },
+        "apprentice_level_amount": true,
+        "apprentice_pct_scaled": true
+      },
+      "agenzie_viaggio": {
+        "cadence_months": 36,
+        "maximum_count": 6,
+        "amount_by_level": {
+          "7": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "30.47"
+              }
+            ]
+          },
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "30.99"
+              }
+            ]
+          },
+          "6S": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "31.25"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "32.54"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "33.05"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "34.86"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "36.15"
+              }
+            ]
+          },
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "37.70"
+              }
+            ]
+          },
+          "QB": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "39.25"
+              }
+            ]
+          },
+          "QA": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "40.80"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-246905",
+              "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+              "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+            },
+            "page": "263",
+            "section": "Art. 407 c. 1 (agenzie di viaggio); art. 408 c. 1",
+            "quote": "1. A partire dal 1° maggio 1990, alle/ai dipendenti delle agenzie di viaggio e turismo, verranno riconosciuti sei scatti triennali secondo le seguenti misure in cifra fissa per ciascun livello di inquadramento: [...] Art. 408 (Norma transitoria) 1. Alle/ai dipendenti delle agenzie di viaggio in servizio alla data del 30 aprile 1990, continuerà ad essere assicurata la maturazione della serie di otto scatti di anzianità"
+          },
+          "transformation": "Agenzie di viaggio: six increments every three years at the amounts of art. 164 (A 40.80 to 7 30.47, the same table); eight for the staff in service on 30 April 1990 (in_service_cohort), whose increments after 1 July 1993 take the amounts of art. 164 (art. 408 c. 2, p. 264).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-05T00:00:00Z",
+            "effective_from": "1990-05-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-05T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-05-ai-turismo-confesercenti-comparti"
+          }
+        },
+        "apprentice_level_amount": true,
+        "apprentice_pct_scaled": true,
+        "in_service_cohort": {
+          "in_service_on": "1990-04-30",
+          "maximum_count": 8
+        }
       }
     }
   },
@@ -7017,7 +7269,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "f32cd029a9488b56e8bbdfddd2b5f306cf25c9612378688ba326d7c12245c955",
+    "source_hash": "6feb5e3a4eab7ed1ab8c5d479149bcdf9f0532a92bf1da09dc073c19e18d3757",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7151,6 +7403,98 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-turismo-confesercenti-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_AGENZIE",
+          "description": "Agenzie di viaggio: straordinario festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "subsectors": [
+            "agenzie_viaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "257-258",
+              "section": "Art. 394 cc. 1-3, 5 (agenzie di viaggio)",
+              "quote": "1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. 3. Le ore straordinarie di lavoro prestate la notte - intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] 5. Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Agenzie di viaggio: festivo overtime 40% (art. 394 c. 2) in place of the daytime 30% of the other comparti; the daytime 30% of c. 1 is the general band.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-turismo-confesercenti-comparti"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_AGENZIE",
+          "description": "Agenzie di viaggio: straordinario notturno (22-6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "agenzie_viaggio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "257-258",
+              "section": "Art. 394 cc. 1-3, 5 (agenzie di viaggio)",
+              "quote": "1. Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento. 2. Salvo quanto disposto dal successivo articolo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento. 3. Le ore straordinarie di lavoro prestate la notte - intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento. [...] 5. Le varie maggiorazioni previste dal presente articolo non sono cumulabili fra loro."
+            },
+            "transformation": "Agenzie di viaggio: night overtime 50% (art. 394 c. 3) in place of the 60% of the other comparti; the hours from 22 to 6 outside regular night shifts are the caller's night overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-turismo-confesercenti-comparti"
             }
           }
         }
@@ -7305,6 +7649,50 @@
               "review_id": "2026-11-29-ai-turismo-confesercenti-time-supplements"
             }
           }
+        },
+        {
+          "code": "U_HOLIDAY_AGENZIE",
+          "description": "Agenzie di viaggio: festività dell'art. 134; le ore lavorate sono pagate oltre alla normale retribuzione.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-246905",
+                "title": "CCNL Turismo (Confesercenti), testo firmato, CNEL accordo 246905, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+                "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+              },
+              "page": "258",
+              "section": "Art. 395 c. 1 (agenzie di viaggio)",
+              "quote": "1. Al personale che presta la propria opera nelle festività di cui all'art. 134 è dovuta oltre alla normale retribuzione anche quella per le ore di servizio effettivamente prestate, con la maggiorazione del quaranta per cento per lavoro festivo."
+            },
+            "transformation": "Agenzie di viaggio: ordinary festivo 40% in place of the 20% of the alberghi (art. 227).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-05T00:00:00Z",
+              "effective_from": "2024-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-05T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-05-ai-turismo-confesercenti-comparti"
+            }
+          },
+          "subsectors": [
+            "agenzie_viaggio"
+          ]
         },
         {
           "code": "U_SUNDAY_3",
@@ -7867,6 +8255,36 @@
         "independence": "separate_model",
         "checked": [
           "parameters.seniority_increments_by_subsector"
+        ]
+      },
+      {
+        "id": "2026-12-05-ai-turismo-confesercenti-comparti",
+        "date": "2026-12-05",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Seniority by comparto and agenzie overtime, read on the page images of CNEL 246905 (arts. 164, 320, 339, 364, 385, 394, 395, 407, 408, Allegato G) and of the renewal of 18 July 2018, CNEL 90033 (PDF p. 64).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90033",
+            "sha256": "58c26b5cf30bd09349b5b53e10e7fe8eeffea2310f52ed782aa1632d5f5c5f3c"
+          }
+        ],
+        "findings": [
+          "Ristorazione collettiva: 48-month increments from 2018 (were the 36 of the alberghi); its own rule is the service at the outgoing contractor (art. 339 c. 2), a seniority start the caller states.",
+          "Stabilimenti balneari and alberghi diurni: the increments of arts. 364 and 385 match those of the sub-sector pubblici_esercizi they are paid with.",
+          "Agenzie di viaggio: sub-sector agenzie_viaggio with 36-month increments (eight for the staff in service on 30 April 1990), festivo overtime 40%, night overtime 50% and ordinary festivo 40% (were 30%, 60% and 20%).",
+          "Still open: the increment in progress on 31 December 2017 at 36 months, and the agenzie increments matured before 1 July 1993."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.seniority_increments_by_subsector",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ]
