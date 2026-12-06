@@ -3764,7 +3764,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "417c0755186f920acda3020a37bfb8d9b61dc58785299a316a0d690b0fe53de8",
+    "source_hash": "b1559f8d11a42a916217337be01f900b047c00228feb1d222d4bd614ea5e4e38",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4131,6 +4131,38 @@
           "verification_status": "unverified"
         }
       }
+    },
+    "capability_basis": {
+      "travel_allowance": {
+        "kind": "none_in_ccnl",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+              "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "73",
+            "section": "Art. 119 c. 1 - Retribuzione lavoratori con profili professionali A), che usufruiscono dell'alloggio di servizio",
+            "quote": "La retribuzione dovuta ai portieri con profili professionali A2), A4), A7) e A9), dell'art. 18, comprende: a) il salario mensile di cui all'art. 114; b) l'eventuale terzo elemento di cui all'art. 116; c) eventuali indennità a carattere continuativo; d) gli scatti di anzianità di cui all'art. 125;"
+          },
+          "transformation": "The CCNL sets no travel allowance: an OCR search of all 87 pages of the signed text for trasfert, diaria, missione, viaggio and fuori sede finds no diaria and no clause on travel expenses; the only rimborso (art. 119 c. 3) refunds the heating of the lodging. Silent CCNL on trasferta: none_in_ccnl by the decision of 2026-11-16, recorded again as maintainer decision of 2026-12-06.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T09:12:28Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T09:12:28Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+          },
+          "note": "Scanned PDF: the quote is read from the OCR of the page."
+        }
+      }
     }
   },
   "verification": {
@@ -4416,6 +4448,27 @@
           "levels.hourly_divisor",
           "work_rules.time_supplements.hourly_base_method",
           "work_rules.time_supplements.hourly_base_provenance"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Closure of the open items by maintainer decision of 2026-12-06 against the signed renewal of 30.10.2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.capability_basis.travel_allowance"
         ]
       }
     ]
