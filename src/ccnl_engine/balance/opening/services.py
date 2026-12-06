@@ -107,6 +107,7 @@ def _accrual(balances: OpeningBalances) -> EmploymentAccrualState:
         inps_bases=balances.inps_bases,
         sickness_episodes=balances.sickness_episodes,
         entry_absence_days=tuple(sorted(set(balances.entry_absence_days))),
+        entry_absence_hours=balances.entry_absence_hours,
         tfr_quotas=balances.tfr_quotas or (),
         tfr_quotas_known_from=(
             balances.tax_year + 1 if balances.tfr_quotas is None else None

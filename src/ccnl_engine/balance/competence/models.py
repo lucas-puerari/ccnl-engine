@@ -27,6 +27,7 @@ from datetime import date
 from decimal import Decimal
 from typing import final
 
+from ccnl_engine.balance.competence.hours import checked_hours
 from ccnl_engine.balance.competence.order import check_next
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.contribution.base.models import InpsBaseYtd
@@ -90,7 +91,9 @@ class EmploymentAccrualState:
         entry_absence_days: Days that were not effective service, recorded
             while the worker was paid an entry level counted in months of
             effective service (Portieri C4 1° impiego), in day order; the
-            sick days are read from :attr:`sickness_episodes` too.
+            sick days are read from :attr:`sickness_episodes` too;
+            ``entry_absence_hours`` the hours of the absences of hours, as
+            ``(day, hours)`` pairs in day order.
 
     Raises:
         InvalidInputError: When a run id is not a
@@ -108,6 +111,7 @@ class EmploymentAccrualState:
     tfr_quotas_known_from: int | None = None
     leave: LeaveAccount = field(default_factory=LeaveAccount)
     entry_absence_days: tuple[date, ...] = ()
+    entry_absence_hours: tuple[tuple[date, Decimal], ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         runs = _items(self.competence_runs, _FIELD, PayrollRunId)
@@ -137,6 +141,8 @@ class EmploymentAccrualState:
                 msg, field=f"{_STATE}.entry_absence_days", feature=_FEATURE
             )
         object.__setattr__(self, "entry_absence_days", days)
+        hours = checked_hours(self.entry_absence_hours, f"{_STATE}.entry_absence_hours")
+        object.__setattr__(self, "entry_absence_hours", hours)
 
     def check_next_run(self, run_id: PayrollRunId) -> None:
         """Check that ``run_id`` can close next.
@@ -155,7 +161,8 @@ class EmploymentAccrualState:
         additional_ivs: Decimal = _ZERO,
         tfr_quota: Decimal = _ZERO,
         leave: LeaveAccount | None = None,
-        entry_absence_days: tuple[date, ...] | None = None,
+        entry_absences: tuple[tuple[date, ...], tuple[tuple[date, Decimal], ...]]
+        | None = None,
     ) -> EmploymentAccrualState:
         """Return the state with ``run_id`` closed and its INPS base added.
 
@@ -170,12 +177,17 @@ class EmploymentAccrualState:
             tfr_quota: TFR the run accrued with the employer, added to its
                 competence year.
             leave: Leave account after the run, ``None`` to keep the state's.
-            entry_absence_days: Entry absence days after the run, ``None``
-                to keep the state's.
+            entry_absences: Entry absence days and hours after the run,
+                ``None`` to keep the state's.
 
         Returns:
             A new state with ``run_id`` appended; it is validated again.
         """
+        days, hours = (
+            (self.entry_absence_days, self.entry_absence_hours)
+            if entry_absences is None
+            else entry_absences
+        )
         return replace(
             self,
             competence_runs=(*self.competence_runs, run_id),
@@ -191,11 +203,8 @@ class EmploymentAccrualState:
             ),
             tfr_quotas=tfr.quotas_with(self.tfr_quotas, run_id.year, tfr_quota),
             leave=self.leave if leave is None else leave,
-            entry_absence_days=(
-                self.entry_absence_days
-                if entry_absence_days is None
-                else entry_absence_days
-            ),
+            entry_absence_days=days,
+            entry_absence_hours=hours,
         )
 
     def tfr_quota(self, year: int) -> tfr.TfrQuotaYtd | None:

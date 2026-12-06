@@ -75,7 +75,7 @@
       {
         "kind": "source",
         "capability": "base_salary",
-        "text": "FIRST-EMPLOYMENT C4 (maintainer decision of 2026-12-06): Tabella C note (PDF p. 11): 'Le retribuzioni indicate alla colonna C4) - 1° impiego, sono dovute all'impiegato d'ordine di 1° impiego, per un periodo massimo di 12 mesi di effettivo servizio.' Selecting C4_PRIMO_IMPIEGO states the first job. Level.transition_service_months 12: the months run from Employment.employment_period start, pushed one day later per calendar day not of effective service (sickness episodes, maternity, parental, paternity and extraordinary leave, work injury, unpaid absences of whole days), those inside the extension too; the run of the month holding the end pays C4 for the whole month, so the entry rate never exceeds 12 months. The days come from the run's events, the sickness episodes of the opening state and the absences recorded by earlier runs on the entry level (EmploymentAccrualState.entry_absence_days); an employment imported mid-way states its earlier non-sickness absences in OpeningBalances.entry_absence_days. A missing hire date rejects the run. The published entry-rate table ends on 31 December 2028 and no 2029 entry rate is printed, so transition_by redirects to regular C4 on 1 January 2029."
+        "text": "FIRST-EMPLOYMENT C4 (maintainer decision of 2026-12-06): Tabella C note (PDF p. 11): 'Le retribuzioni indicate alla colonna C4) - 1° impiego, sono dovute all'impiegato d'ordine di 1° impiego, per un periodo massimo di 12 mesi di effettivo servizio.' Selecting C4_PRIMO_IMPIEGO states the first job. Level.transition_service_months 12: the months run from Employment.employment_period start, pushed one day later per day not of effective service, those inside the extension too; the run of the month holding the end pays C4 for the whole month, so the entry rate never exceeds 12 months. Not effective service: sickness episodes, the extraordinary leave of art. 42 c. 5 D.Lgs. 151/2001 (c. 5-quinquies refers to art. 4 c. 2 L. 53/2000: 'Il congedo non è computato nell'anzianità di servizio'), unpaid absences of whole days, and the hours of unpaid absences of hours, added up to days at the worker's daily hours (stated weekly hours, else 40 from the 173 divisor, over the stated week days, else 5 under art. 62 c. 1). Effective service, so they do not push the end: maternity (art. 22 c. 3 D.Lgs. 151/2001, 'computati nell'anzianità di servizio a tutti gli effetti'; Portieri art. 95 c. 2, PDF p. 63), paternity (art. 29 c. 1, which applies art. 22), parental leave (art. 34 c. 5) and work injury (art. 2110 c. 3 c.c.). The time comes from the run's events, the sickness episodes of the opening state and the absences recorded by earlier runs on the entry level (EmploymentAccrualState.entry_absence_days and entry_absence_hours); an employment imported mid-way states its earlier absences in OpeningBalances.entry_absence_days and entry_absence_hours. A missing hire date rejects the run. The published entry-rate table ends on 31 December 2028 and no 2029 entry rate is printed, so transition_by redirects to regular C4 on 1 January 2029."
       },
       {
         "kind": "info",
@@ -4630,7 +4630,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "3a5aeb7dec9fed6a7a77f71f6196af6804707b209f634ca417ee1afa8bb7d883",
+    "source_hash": "819e7b7704b046bc739d52f9b05711e244be40b884db4289d52328071d7e0bca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5380,7 +5380,8 @@
           "C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06).",
           "A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority.",
           "C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06).",
-          "The pre-2004 frozen scatti of art. 125 c. 5 are the worker's EarnedIncrements (SeniorityFact.earned); the limitation no longer lists them."
+          "The pre-2004 frozen scatti of art. 125 c. 5 are the worker's EarnedIncrements (SeniorityFact.earned); the limitation no longer lists them.",
+          "C4 1° impiego: maternity, paternity, parental leave and injury count as effective service by law and by art. 95 c. 2; absences of hours add up to days at the worker's daily hours (coordinator correction of 2026-12-06)."
         ],
         "independence": "same_process",
         "checked": [

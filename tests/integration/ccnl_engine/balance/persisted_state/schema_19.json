@@ -89,6 +89,9 @@
           "tfr_quotas_known_from": 2027,
           "entry_absence_days": {
             "$tuple": []
+          },
+          "entry_absence_hours": {
+            "$tuple": []
           }
         }
       },

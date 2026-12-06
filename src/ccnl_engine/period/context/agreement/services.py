@@ -194,7 +194,7 @@ def load_contract(
             request.employment_period.started_on if request.employment_period else None
         ),
         seniority=request.seniority,
-        absent=known_absences(request, level),
+        absent=known_absences(request, ccnl, level),
     )
     date_ctx = EffectiveDateContext.from_period(
         period_id.year, period_id.month, tctx.payment

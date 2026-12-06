@@ -26,8 +26,9 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.entry.absences import run_absences
+from ccnl_engine.compensation.entry.absences import daily_hours, run_absences
 from ccnl_engine.compensation.entry.service import (
+    Absences,
     months_later,
     past_service,
     service_end,
@@ -51,6 +52,7 @@ from ccnl_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
 )
 from tests.integration.ccnl_engine.withholding.builders import paid_before
 
@@ -126,31 +128,38 @@ def test_months_later_keeps_the_day_or_the_month_end(
 
 def test_service_end_without_absence_is_the_calendar_end() -> None:
     """No absent day: twelve calendar months."""
-    assert service_end(date(2025, 8, 1), 12, ()) == date(2026, 8, 1)
+    assert service_end(date(2025, 8, 1), 12, Absences()) == date(2026, 8, 1)
 
 
 def test_absent_days_push_the_end() -> None:
     """Ten absent days, repeated or not, move the end ten days."""
     days = _days(date(2026, 2, 2), 10)
-    assert service_end(date(2025, 8, 1), 12, (*days, *days)) == date(2026, 8, 11)
+    absent = Absences(frozenset(days))
+    assert service_end(date(2025, 8, 1), 12, absent) == date(2026, 8, 11)
 
 
 def test_days_inside_the_extension_push_it_further() -> None:
     """Absent 1-5 August: the extension of 2 days reaches them (fixed point)."""
     days = (date(2026, 7, 30), date(2026, 7, 31), *_days(date(2026, 8, 1), 5))
-    assert service_end(date(2025, 8, 1), 12, days) == date(2026, 8, 8)
+    assert service_end(date(2025, 8, 1), 12, Absences(frozenset(days))) == date(
+        2026, 8, 8
+    )
 
 
 def test_days_after_the_end_and_before_the_hire_do_not_count() -> None:
     """A day before the hire or after the end moves nothing."""
     days = (date(2025, 7, 31), date(2026, 8, 2))
-    assert service_end(date(2025, 8, 1), 12, days) == date(2026, 8, 1)
+    assert service_end(date(2025, 8, 1), 12, Absences(frozenset(days))) == date(
+        2026, 8, 1
+    )
 
 
 def test_day_on_the_end_counts_once_reached() -> None:
     """An absence on the calendar end day is reached by one earlier day."""
     days = (date(2026, 7, 31), date(2026, 8, 1))
-    assert service_end(date(2025, 8, 1), 12, days) == date(2026, 8, 3)
+    assert service_end(date(2025, 8, 1), 12, Absences(frozenset(days))) == date(
+        2026, 8, 3
+    )
 
 
 @pytest.mark.parametrize(
@@ -165,16 +174,20 @@ def test_the_month_holding_the_end_is_past_service(
     competence: date, past: bool
 ) -> None:
     """End 1 August: July is still entry, August is not."""
-    assert past_service(date(2025, 8, 1), 12, (), competence) is past
+    assert past_service(date(2025, 8, 1), 12, Absences(), competence) is past
 
 
 def test_end_on_the_last_day_makes_the_month_past_service() -> None:
     """End 31 July: July holds it and pays the target level."""
-    assert past_service(date(2025, 7, 31), 12, (), date(2026, 7, 1))
+    assert past_service(date(2025, 7, 31), 12, Absences(), date(2026, 7, 1))
 
 
 def test_run_absences_count_the_days_not_of_effective_service() -> None:
-    """Sickness, leaves, injury and whole-day absences; not hours or ferie."""
+    """Sickness, extraordinary leave and whole-day absences only.
+
+    Maternity, paternity, parental leave and injury are service (art. 22
+    c. 3 and art. 29 c. 1 D.Lgs. 151/2001, art. 2110 c. 3 c.c.).
+    """
     events = (
         SicknessEpisode("s", date(2026, 3, 2), date(2026, 3, 3)),
         MaternityLeaveEvent(date(2026, 4, 1), date(2026, 4, 2)),
@@ -195,11 +208,7 @@ def test_run_absences_count_the_days_not_of_effective_service() -> None:
     assert run_absences(events) == {
         date(2026, 3, 2),
         date(2026, 3, 3),
-        date(2026, 4, 1),
-        date(2026, 4, 2),
         date(2026, 4, 10),
-        date(2026, 5, 4),
-        date(2026, 6, 1),
         date(2026, 6, 8),
         date(2026, 6, 9),
         date(2026, 6, 15),
@@ -230,7 +239,7 @@ def test_transition_without_the_days_keeps_the_level() -> None:
             date(2026, 9, 1),
             None,
             hired_on=date(2025, 8, 1),
-            absent=frozenset(),
+            absent=Absences(),
         ).code
         == "C4"
     )
@@ -250,13 +259,16 @@ def test_absence_of_the_run_moves_the_end_past_the_month() -> None:
 
 
 def test_a_run_on_the_entry_level_records_its_absences() -> None:
-    """The February absence goes into the closing state; hours do not."""
+    """The February days and hours go into the closing state."""
     hours = AbsenceEvent(
         event_date=date(2026, 2, 20), hours=Decimal(2), hourly_rate=Decimal(8)
     )
     result = _run(2, events=(_absence(date(2026, 2, 2), date(2026, 2, 13), 10), hours))
     assert result.closing_state.accrual.entry_absence_days == _days(
         date(2026, 2, 2), 12
+    )
+    assert result.closing_state.accrual.entry_absence_hours == (
+        (date(2026, 2, 20), Decimal(2)),
     )
 
 
@@ -351,11 +363,16 @@ def test_a_2026_hire_moves_to_c4_in_2027_across_the_tax_year() -> None:
     assert closing.accrual.entry_absence_days == _days(date(2026, 5, 4), 20)
     opening = _ENGINE.close_tax_year(closing)
     assert opening.accrual.entry_absence_days == _days(date(2026, 5, 4), 20)
-    assert service_end(hired, 12, opening.accrual.entry_absence_days) == date(
-        2027, 3, 21
-    )
+    assert service_end(
+        hired, 12, Absences(frozenset(opening.accrual.entry_absence_days))
+    ) == date(2027, 3, 21)
     assert (
-        past_service(hired, 12, opening.accrual.entry_absence_days, date(2027, 2, 1))
+        past_service(
+            hired,
+            12,
+            Absences(frozenset(opening.accrual.entry_absence_days)),
+            date(2027, 2, 1),
+        )
         is False
     )
     january = _ENGINE.calculate_period(
@@ -374,3 +391,69 @@ def test_a_2026_hire_moves_to_c4_in_2027_across_the_tax_year() -> None:
         )
     )
     assert _base(january) == Decimal("1316.33")
+
+
+def test_hours_add_up_to_days_at_the_daily_hours() -> None:
+    """20 hours at 8 a day: two days, the remaining 4 hours none."""
+    absent = Absences(
+        hours=((date(2026, 2, 2), Decimal(12)), (date(2026, 2, 3), Decimal(8)))
+    )
+    assert absent.before(date(2025, 8, 1), date(2026, 8, 1)) == 2
+    assert service_end(date(2025, 8, 1), 12, absent) == date(2026, 8, 3)
+
+
+def test_hours_on_an_absent_day_are_not_counted_twice() -> None:
+    """A day absent in full counts once, its hours are ignored."""
+    day = date(2026, 2, 2)
+    absent = Absences(days=frozenset({day}), hours=((day, Decimal(8)),))
+    assert absent.before(date(2025, 8, 1), date(2026, 8, 1)) == 1
+
+
+def test_hours_outside_the_range_do_not_count() -> None:
+    """Hours before the hire or from the end on move nothing."""
+    absent = Absences(
+        hours=((date(2025, 7, 31), Decimal(8)), (date(2026, 8, 1), Decimal(8)))
+    )
+    assert absent.before(date(2025, 8, 1), date(2026, 8, 1)) == 0
+
+
+@pytest.mark.parametrize(
+    ("weekly", "days", "expected"),
+    [
+        (None, None, Decimal(8)),
+        (Decimal(30), None, Decimal(6)),
+        (None, 6, Decimal(40) / Decimal(6)),
+    ],
+)
+def test_daily_hours_of_the_worker(
+    weekly: Decimal | None, days: int | None, expected: Decimal
+) -> None:
+    """The stated week, else the 173-hour divisor (40 a week), over 5 or 6 days."""
+    agreement = load_ccnl("portieri-fabbricati-confedilizia")
+    level = agreement.level_by_code("C4_PRIMO_IMPIEGO")
+    employment = Employment(
+        ccnl_id="portieri-fabbricati-confedilizia",
+        level_code="C4_PRIMO_IMPIEGO",
+        contract_type=Permanent(),
+        weekly_hours=None if weekly is None else WeeklyHours(weekly),
+        full_time_weekly_hours=None if weekly is None else WeeklyHours(Decimal(40)),
+        full_time_week_days=days,
+    )
+    request = PeriodInput(
+        run=PayrollRun.regular(2026, 3),
+        payment_date=date(2026, 3, 27),
+        employment=employment,
+        employer=EmployerProfile(headcount=Headcount(1)),
+    ).calculation_request()
+    assert daily_hours(request, agreement, level) == expected
+
+
+def test_hours_of_the_run_move_the_end() -> None:
+    """Hired 25 August 2025, 80 hours absent in August 2026: end 4 September."""
+    hours = tuple(
+        AbsenceEvent(
+            event_date=date(2026, 8, day), hours=Decimal(8), hourly_rate=Decimal(8)
+        )
+        for day in range(3, 13)
+    )
+    assert _base(_run(8, date(2025, 8, 25), hours)) == _ENTRY

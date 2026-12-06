@@ -90,8 +90,8 @@ class RunOutcome:
             residence; every run that descends from it then blocks.
         employment_spells: Employment spells of the tax year after the
             run, the run's included.
-        entry_absence_days: Entry absence days after the run, ``None`` to
-            keep the state's.
+        entry_absences: Entry absence days and hours after the run, ``None``
+            to keep the state's.
     """
 
     tax_year: int
@@ -111,7 +111,9 @@ class RunOutcome:
     additional_ivs: Decimal = _ZERO
     history_known: bool = True
     employment_spells: tuple[EmploymentSpell, ...] = ()
-    entry_absence_days: tuple[date, ...] | None = None
+    entry_absences: tuple[tuple[date, ...], tuple[tuple[date, Decimal], ...]] | None = (
+        None
+    )
 
 
 def closing_state(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
@@ -178,7 +180,7 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
             outcome.additional_ivs,
             tfr_quota=_held_tfr(outcome.entries),
             leave=outcome.events.leave,
-            entry_absence_days=outcome.entry_absence_days,
+            entry_absences=outcome.entry_absences,
         ),
         cash=_closing_cash(opening.cash, outcome, obligations),
         history_known=outcome.history_known,

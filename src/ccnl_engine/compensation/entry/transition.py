@@ -4,7 +4,7 @@ from datetime import date
 
 from ccnl_engine.agreement.facade import CCNL
 from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.compensation.entry.service import past_service
+from ccnl_engine.compensation.entry.service import Absences, past_service
 from ccnl_engine.compensation.models import Level
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
@@ -13,6 +13,9 @@ from ccnl_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+
+#: No time out of effective service.
+_NO_ABSENCE = Absences()
 
 
 def require_effective_salary(
@@ -23,11 +26,11 @@ def require_effective_salary(
     started_on: date | None,
     hired_on: date | None = None,
     seniority: SeniorityFact | None = None,
-    absent: frozenset[date] = frozenset(),
+    absent: Absences = _NO_ABSENCE,
 ) -> Level:
     """Preflight the mandatory transition and return the level actually paid.
 
-    ``absent`` are the days not of effective service the run knows, for a
+    ``absent`` is the time not of effective service the run knows, for a
     level counted in months of effective service.
 
     Returns:
@@ -62,7 +65,7 @@ def require_preserved_seniority(
     months: int | None,
     *,
     earned: EarnedIncrements | None = None,
-    absent: frozenset[date] | None = None,
+    absent: Absences | None = None,
 ) -> None:
     """Refuse promotions that would reprice previously matured junior steps.
 
@@ -100,7 +103,7 @@ def transitioned_level(
     started_on: date | None,
     *,
     hired_on: date | None = None,
-    absent: frozenset[date] | None = None,
+    absent: Absences | None = None,
 ) -> Level:
     """Return the target level when tenure or a mandatory cutoff has passed.
 
@@ -156,7 +159,7 @@ def _service_level(
     entry: tuple[Level, str, int],
     as_of: date,
     hired_on: date | None,
-    absent: frozenset[date] | None,
+    absent: Absences | None,
 ) -> Level:
     """Return the target level once the months of effective service are past.
 
@@ -165,7 +168,7 @@ def _service_level(
         entry: The entry level, its target and its months of service.
         as_of: First day of the competence month.
         hired_on: First day of the employment.
-        absent: Days not of effective service, ``None`` when not given.
+        absent: Time not of effective service, ``None`` when not given.
 
     Returns:
         The effective level for this month's pay; the entry level when the

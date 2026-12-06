@@ -15,6 +15,7 @@ from decimal import Decimal
 from typing import final
 
 from ccnl_engine.balance.cash.models import TaxCashState
+from ccnl_engine.balance.competence.hours import checked_hours
 from ccnl_engine.balance.obligation.models import (
     RecoveryObligation,
 )
@@ -95,7 +96,9 @@ class OpeningBalances:
         entry_absence_days: Days of the employment before the import that
             were not effective service and not sick days (maternity,
             parental leave, injury, unpaid absence), for an entry level
-            counted in months of effective service (Portieri C4 1° impiego).
+            counted in months of effective service (Portieri C4 1° impiego);
+            ``entry_absence_hours`` the hours of the absences of hours, as
+            ``(day, hours)`` pairs in day order.
         gross: Contractual gross earnings paid.
         taxable: IRPEF taxable income.
         inps_employee: Employee INPS contributions withheld.
@@ -176,6 +179,7 @@ class OpeningBalances:
     sickness_episodes: tuple[SicknessEpisode, ...] = ()
     sickness_known_from: date | None = None
     entry_absence_days: tuple[date, ...] = ()
+    entry_absence_hours: tuple[tuple[date, Decimal], ...] = ()
     gross: Decimal = _ZERO
     taxable: Decimal = _ZERO
     inps_employee: Decimal = _ZERO
@@ -234,6 +238,10 @@ class OpeningBalances:
             ("employment_spells", EmploymentSpell),
         ):
             object.__setattr__(self, name, items(getattr(self, name), name, item))
+        hours = checked_hours(
+            self.entry_absence_hours, "OpeningBalances.entry_absence_hours"
+        )
+        object.__setattr__(self, "entry_absence_hours", hours)
         if self.tfr_quotas is not None:
             object.__setattr__(
                 self, "tfr_quotas", items(self.tfr_quotas, "tfr_quotas", TfrQuotaYtd)

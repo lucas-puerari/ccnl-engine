@@ -112,7 +112,9 @@ def _no_entry_absences(tree: object) -> object:
         A copy of ``tree`` whose accrual state records no entry absence.
     """
     migrated: Any = copy.deepcopy(tree)
-    migrated["fields"]["accrual"]["fields"]["entry_absence_days"] = {"$tuple": []}
+    accrual = migrated["fields"]["accrual"]["fields"]
+    accrual["entry_absence_days"] = {"$tuple": []}
+    accrual["entry_absence_hours"] = {"$tuple": []}
     return migrated
 
 
