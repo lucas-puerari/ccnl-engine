@@ -167,6 +167,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "read by the agricoltura rates only, and the cases run the Concia D2 "
         "of industria; test_services_contract_agricultural_zone shows its blocker"
     ),
+    "FixedTerm.peak_period": (
+        "an unknown cause takes the new-hire ramp and marks the leave balance "
+        "inexact, without an issue to compare; "
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it"
+    ),
     "FixedTerm.qualifying_years": (
         "an OTD run from 2027 raises MissingRequiredFactError without it: no "
         "result to compare; "
@@ -238,6 +243,18 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    **dict.fromkeys(
+        (
+            "Employment.service_lodging",
+            "ServiceLodging.cadastral_income",
+            "ServiceLodging.employer_expenses",
+            "ServiceLodging.heating_months",
+            "ServiceLodging.autonomous_heating_refund",
+            "ServiceLodging.energy_substitute",
+        ),
+        "honoured by the non-blocking service_lodging notice, not a blocker; "
+        "test_lodging_rules shows the notice",
+    ),
     "InpsBaseYtd.other_employers_additional_ivs": (
         "read by the December run settling the additional 1% IVS with a base "
         "of other employers; test_opening_balances_import shows its blocker"

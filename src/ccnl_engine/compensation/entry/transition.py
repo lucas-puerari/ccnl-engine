@@ -4,6 +4,7 @@ from datetime import date
 
 from ccnl_engine.agreement.facade import CCNL
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.compensation.entry.service import Absences, past_service
 from ccnl_engine.compensation.models import Level
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
@@ -12,6 +13,9 @@ from ccnl_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+
+#: No time out of effective service.
+_NO_ABSENCE = Absences()
 
 
 def require_effective_salary(
@@ -22,8 +26,12 @@ def require_effective_salary(
     started_on: date | None,
     hired_on: date | None = None,
     seniority: SeniorityFact | None = None,
+    absent: Absences = _NO_ABSENCE,
 ) -> Level:
     """Preflight the mandatory transition and return the level actually paid.
+
+    ``absent`` is the time not of effective service the run knows, for a
+    level counted in months of effective service.
 
     Returns:
         Effective level with a salary on ``as_of``.
@@ -37,9 +45,10 @@ def require_effective_salary(
         hired_on,
         seniority.months_in_month(as_of.year, as_of.month) if seniority else None,
         earned=seniority.earned if seniority else None,
+        absent=absent,
     )
     effective = transitioned_level(
-        ccnl, level, contract_type, as_of, started_on, hired_on=hired_on
+        ccnl, level, contract_type, as_of, started_on, hired_on=hired_on, absent=absent
     )
     with rule_scope(ruleset=ccnl.meta.ccnl_id, feature="base_salary"):
         effective.base_salary.value_at(as_of)
@@ -56,6 +65,7 @@ def require_preserved_seniority(
     months: int | None,
     *,
     earned: EarnedIncrements | None = None,
+    absent: Absences | None = None,
 ) -> None:
     """Refuse promotions that would reprice previously matured junior steps.
 
@@ -68,7 +78,13 @@ def require_preserved_seniority(
         and months >= 24
         and earned is None
         and transitioned_level(
-            ccnl, level, contract_type, as_of, started_on, hired_on=hired_on
+            ccnl,
+            level,
+            contract_type,
+            as_of,
+            started_on,
+            hired_on=hired_on,
+            absent=absent,
         ).code
         != level.code
     ):
@@ -87,8 +103,14 @@ def transitioned_level(
     started_on: date | None,
     *,
     hired_on: date | None = None,
+    absent: Absences | None = None,
 ) -> Level:
     """Return the target level when tenure or a mandatory cutoff has passed.
+
+    A level counted in months of effective service
+    (``Level.transition_service_months``) runs them from ``hired_on``,
+    pushed later by the ``absent`` days; ``None`` keeps the level, which only
+    the run that knows the days resolves (:func:`require_effective_salary`).
 
     Returns:
         The effective level for this month's pay.
@@ -103,6 +125,8 @@ def transitioned_level(
         return ccnl.level_by_code(target)
     if isinstance(contract_type, Apprentice):
         return _apprentice_level(ccnl, level, target, contract_type)
+    if (months := level.transition_service_months) is not None:
+        return _service_level(ccnl, (level, target, months), as_of, hired_on, absent)
     wait = level.transition_after_months
     if level.transition_hire_bands:
         if hired_on is None:
@@ -128,6 +152,41 @@ def transitioned_level(
         started_on, SenioritySource.EMPLOYER_RECORDS
     ).months_in_month(as_of.year, as_of.month)
     return ccnl.level_by_code(target) if elapsed >= wait else level
+
+
+def _service_level(
+    ccnl: CCNL,
+    entry: tuple[Level, str, int],
+    as_of: date,
+    hired_on: date | None,
+    absent: Absences | None,
+) -> Level:
+    """Return the target level once the months of effective service are past.
+
+    Args:
+        ccnl: The CCNL.
+        entry: The entry level, its target and its months of service.
+        as_of: First day of the competence month.
+        hired_on: First day of the employment.
+        absent: Time not of effective service, ``None`` when not given.
+
+    Returns:
+        The effective level for this month's pay; the entry level when the
+        days are not given.
+
+    Raises:
+        InvalidInputError: If the hire date is unknown.
+    """
+    level, target, months = entry
+    if absent is None:
+        return level
+    if hired_on is None:
+        msg = "hire date is required to count the months of effective service"
+        raise InvalidInputError(
+            msg, field="Employment.employment_period", feature="base_salary"
+        )
+    served = past_service(hired_on, months, absent, as_of)
+    return ccnl.level_by_code(target) if served else level
 
 
 def _apprentice_level(

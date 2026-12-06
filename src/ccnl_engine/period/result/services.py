@@ -14,6 +14,7 @@ from ccnl_engine.assurance.rule_source.services import (
 from ccnl_engine.assurance.ruleset.services import run_rulesets
 from ccnl_engine.balance.closing.services import RunOutcome, closing_state
 from ccnl_engine.capability.registry.services import capability_report, case_facts
+from ccnl_engine.compensation.entry.absences import entry_absences
 from ccnl_engine.compensation.meal.services import meal_benefit_issue
 from ccnl_engine.compensation.proration.holiday import paid_holiday_issue
 from ccnl_engine.compensation.renewal_minimum.services import renewal_minimum
@@ -52,10 +53,7 @@ if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationDecision
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.period.posting.services import (
-        RunCredits,
-        RunPostings,
-    )
+    from ccnl_engine.period.posting.services import RunCredits, RunPostings
     from ccnl_engine.period.step.services import (
         RunAmounts,
         RunEvents,
@@ -122,6 +120,7 @@ def _closing(
             ),
             history_known=_chainable(ctx),
             employment_spells=ctx.employment_spells,
+            entry_absences=entry_absences(ctx),
         ),
     )
 
@@ -162,9 +161,9 @@ def _input_issues(
     """Return the issues of the facts and rules the run read.
 
     Returns:
-        The issues of the employment facts, the proration, the INPS
-        amounts, the opening state, the TFR revaluation and the renewal
-        regime on the minimo, in the order listed below, when raised.
+        The issues of the employment facts, the proration, the INPS amounts,
+        the opening state, the TFR revaluation and the renewal regime on the
+        minimo, in the order listed below, when raised.
     """
     ivs = amounts.ivs_ceiling
     base = amounts.inps_base(ctx.monthly_gross + events.totals.inps_base)

@@ -9,6 +9,20 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
+#: Elements of a service lodging an allowance can stand for.
+type LodgingElement = Literal[
+    "housing",
+    "energy",
+    "heating",
+    "heating_substitute",
+    "probation_housing",
+    "room_substitute",
+    "energy_substitute",
+    "heating_refund",
+]
+#: The lodging elements provided in kind, valued for the TFR only.
+IN_KIND: frozenset[str] = frozenset({"housing", "energy", "heating"})
+
 
 class Allowance(BaseModel):
     """A named fixed monthly allowance attached to a CCNL level.
@@ -62,6 +76,9 @@ class Allowance(BaseModel):
     ``territorial=True`` marks an element of a territorial agreement
     (``EmployerProfile.second_level_elements``): an hourly percentage on the
     provincial wage counts it (``HourlyPercentage.include_territorial``).
+    ``company=True`` marks an element of a company agreement there: an
+    hourly percentage on the salario integrativo counts it
+    (``HourlyPercentage.include_company``).
 
     ``in_service_on`` limits the allowance to the workers in service on
     that day (Logistica Confetra art. 60 c. 8: the EDR of the workers "in
@@ -96,6 +113,12 @@ class Allowance(BaseModel):
     istituto contrattuale'): it is neither deducted nor topped up.
     ``in_kind=True``: a benefit in kind (board and lodging, domestico art. 36),
     unpaid on a regular run but in the TFR base, paid in cash in extra months.
+    ``lodging`` marks an element of a service lodging
+    (:mod:`~ccnl_engine.employment.lodging.chain` keeps it by the lodging):
+    the conventional TFR value of an element in kind (Portieri art. 134 c. 3:
+    ``housing``, ``energy``, ``heating``), in the TFR base only and never
+    paid in an extra month, or a cash substitute (``heating_substitute``,
+    ``probation_housing``, ``room_substitute``).
     ``in_global_pay=True``: its value enters the bases the CCNL measures on
     the "retribuzione globale di fatto" (domestico, chiarimento a verbale 5:
     "ivi incluse le indennità di vitto e alloggio"), the hourly base of the
@@ -130,6 +153,7 @@ class Allowance(BaseModel):
     part_time_proportionable: bool = True
     in_kind: bool = False
     in_global_pay: bool = False
+    lodging: LodgingElement | None = None
     replaced_by: Literal["provincial_element", "second_level_premium"] | None = None
     service_months_threshold: int | None = Field(default=None, ge=0)
     service_months_until: int | None = Field(default=None, ge=1)
@@ -140,6 +164,7 @@ class Allowance(BaseModel):
     below_weekly_hours: Decimal | None = Field(default=None, gt=0)
     individual: bool = False
     territorial: bool = False
+    company: bool = False
     absorbed_by_individual_excess: bool = False
     absorbed_by_absorbable_only: bool = False
     absorbing_codes: tuple[str, ...] = ()
@@ -166,6 +191,9 @@ class Allowance(BaseModel):
             raise ValueError(msg)
         if self.in_global_pay and not self.in_kind:
             msg = f"allowance {self.code}: in_global_pay is for a benefit in kind"
+            raise ValueError(msg)
+        if self.lodging is not None and self.in_kind != (self.lodging in IN_KIND):
+            msg = f"allowance {self.code}: lodging {self.lodging} in kind mismatch"
             raise ValueError(msg)
         if not self.contribution_relevant:
             msg = (

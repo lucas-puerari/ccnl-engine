@@ -29,7 +29,7 @@ from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
-from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.leave.accrual.rules import AccrualFacts, accrue_month, month_service
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.flexibility.services import (
@@ -135,6 +135,9 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         roles=request.roles,
         entry_pay=isinstance(request.contract_type, Permanent)
         and request.contract_type.entry_pay,
+        seasonal_term=request.contract_type.seasonal_or_peak
+        if isinstance(request.contract_type, FixedTerm)
+        else False,
     )
 
 

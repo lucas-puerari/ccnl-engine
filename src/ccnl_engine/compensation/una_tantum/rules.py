@@ -191,7 +191,9 @@ def _level(request: PeriodCalculationRequest, ccnl: CCNL, una: UnaTantum) -> str
         return request.level_code
     employment = request.contract_type
     if isinstance(employment, Apprentice) and employment.programme not in _DUAL:
-        return apprentice_pay_level(ccnl, request.level_code, employment)
+        return apprentice_pay_level(
+            ccnl, request.level_code, employment, request.category
+        )
     return request.level_code
 
 
