@@ -506,7 +506,7 @@ from the default.
 
 | Option | CCNL | Choices | Effect |
 |---|---|---|---|
-| `patron_permits` | Logistica Confetra, personale viaggiante (art. 60 c. 7) | `holiday` (default), `permits` | `permits`: the patron saint day is a working day, with no coincidence quota of art. 60 c. 2. The 10 hours of permits that replace it are not accrued yet (open limitation `patron_permit_accrual`) |
+| `patron_permits` | Logistica Confetra, personale viaggiante (art. 60 c. 7) | `holiday` (default), `permits` | `permits`: the patron saint day is a working day, with no coincidence quota of art. 60 c. 2. The 10 hours of permits that replace it are not accrued yet: the run of the month of the patron day reports the open limitation `patron_permit_accrual` and is not payable |
 
 ## Bilateral funds (*fondi bilaterali*)
 

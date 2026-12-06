@@ -39,7 +39,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, leave |
+| **Limits of this contract** | base_salary |
 
 4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -153,10 +153,10 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: art. 77 injury treatment and the conditional art. 71(5) holiday target reach full actual daily pay; the national coincident-holiday quota is calculated separately; local patron holidays remain outside the calendar.
 
-!!! warning "logistica-trasporto-confetra-viaggiante/patron_permit_accrual · leave · impact yes · open"
-    Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.
+!!! warning "logistica-trasporto-confetra-viaggiante/patron_permit_accrual · base_salary · impact yes · open"
+    Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. The run of the month of the patron day (EmployerProfile.patron_saint_day), within the employment, of an employer that chose the permits reports this limitation. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Applies when:** `base_salary` applies; the run takes the engine code path.
 
     **Remediation:** Accrue the 10 hours of art. 60 c. 7 on the patron day in a permit bucket of the travelling staff, consume them with the permits taken and pay those left under art. 9 c. 14.
 

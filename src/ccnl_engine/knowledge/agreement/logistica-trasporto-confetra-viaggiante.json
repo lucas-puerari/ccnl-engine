@@ -67,13 +67,13 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.",
-        "capability": "leave",
+        "text": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. The run of the month of the patron day (EmployerProfile.patron_saint_day), within the employment, of an employer that chose the permits reports this limitation. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.",
+        "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "patron_permit_accrual",
           "applies_when": {
-            "trigger": "outside_input"
+            "trigger": "path"
           },
           "remediation": "Accrue the 10 hours of art. 60 c. 7 on the patron day in a permit bucket of the travelling staff, consume them with the permits taken and pay those left under art. 9 c. 14."
         }
@@ -3566,7 +3566,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "070f6237510f41403364c7fbc4483a82a3381459cbb2e9cddf2bc54cf3ca8719",
+    "source_hash": "b4da571df574d3614ffce7997e1d2e4aaa7a60ecee3a8cc1c394dd1b3867215b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

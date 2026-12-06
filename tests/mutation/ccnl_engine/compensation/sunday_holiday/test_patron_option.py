@@ -194,3 +194,43 @@ def test_the_patron_holiday_of_the_employer() -> None:
     assert patron_holiday(open_option, employer({PATRON_PERMITS: "holiday"})) == (
         "06-29"
     )
+
+
+_ACCRUAL = f"{_SLUG}/patron_permit_accrual"
+
+
+def _accrual_flags(result: PeriodResult) -> tuple[bool, bool]:
+    limited = _ACCRUAL in {limitation.id for limitation in result.limitations}
+    blocked = any(b.detail == _ACCRUAL for b in result.blockers)
+    return limited, blocked
+
+
+def test_permits_in_the_patron_month_report_the_accrual_limitation() -> None:
+    """The 10 hours are not accrued: the run is blocked by the limitation."""
+    assert _accrual_flags(_run({PATRON_PERMITS: "permits"})) == (True, True)
+
+
+@pytest.mark.parametrize(
+    ("options", "month", "patron", "hired"),
+    [
+        ({}, 9, "09-19", None),
+        ({PATRON_PERMITS: "holiday"}, 9, "09-19", None),
+        ({PATRON_PERMITS: "permits"}, 8, "09-19", None),
+        ({PATRON_PERMITS: "permits"}, 9, None, None),
+        ({PATRON_PERMITS: "permits"}, 9, "09-19", date(2026, 9, 20)),
+        ({PATRON_PERMITS: "permits"}, 2, "02-29", None),
+    ],
+    ids=["default", "holiday", "other-month", "no-patron", "hired-after", "feb-29"],
+)
+def test_no_accrual_limitation_off_the_permits_patron_month(
+    options: dict[str, str], month: int, patron: str | None, hired: date | None
+) -> None:
+    """The holiday, another month or an undated patron report nothing."""
+    result = _run(options, month=month, patron=patron, hired=hired)
+    assert _accrual_flags(result) == (False, False)
+
+
+def test_the_accrual_limitation_on_a_weekday_patron_hired_that_day() -> None:
+    """Any weekday counts, and the day of the hire is within the employment."""
+    result = _run({PATRON_PERMITS: "permits"}, patron="09-18", hired=date(2026, 9, 18))
+    assert _accrual_flags(result) == (True, True)
