@@ -1,0 +1,1580 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-BG"
+  ],
+  "description": "Cassa Edile di Mutualità ed Assistenza di Bergamo (CCNL edilizia industria); no Cassa Edile contribution: the circolari state the base only for the Fondo Sanitario and the FIO",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-bergamo-paghe-2026-03",
+      "title": "Cassa Edile di Bergamo: circolare 25 marzo 2026, tabelle paghe e integrazione in vigore dal 1 marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+      "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+    },
+    {
+      "document_id": "cassa-edile-bergamo-paghe-2025-02",
+      "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+      "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+    },
+    {
+      "document_id": "cassa-edile-bergamo-circolare-2026-01",
+      "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+      "kind": "altro",
+      "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+      "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+    },
+    {
+      "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+      "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+      "kind": "altro",
+      "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+      "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+    },
+    {
+      "document_id": "cassa-edile-bergamo-circolare-2023-12",
+      "title": "Cassa Edile di Bergamo: circolare 21 dicembre 2023, percentuali dal 1 dicembre 2023 e variazione indennità sostitutiva di mensa e di trasporto (CCPL 13 dicembre 2022)",
+      "kind": "altro",
+      "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10170",
+      "sha256": "5100e324ff8fca5e537598c562e67f099e1d848b5b94a7f3e0f4dc5adabf7725"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore (column of the prospetto paghe orarie). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-paghe-2025-02",
+                    "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+                    "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+                  },
+                  "quote": "O1/D3 N/A 6,17 1,12 2,96",
+                  "page": "2",
+                  "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-paghe-2026-03",
+                    "title": "Cassa Edile di Bergamo: circolare 25 marzo 2026, tabelle paghe e integrazione in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+                    "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+                  },
+                  "quote": "O1/D3 N/A 6,46 1,12 2,96",
+                  "page": "2",
+                  "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-paghe-2025-02",
+                    "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+                    "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+                  },
+                  "quote": "O2/D4 N/A 7,22 1,30 2,99",
+                  "page": "2",
+                  "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-paghe-2026-03",
+                    "title": "Cassa Edile di Bergamo: circolare 25 marzo 2026, tabelle paghe e integrazione in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+                    "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+                  },
+                  "quote": "O2/D4 N/A 7,56 1,30 2,99",
+                  "page": "2",
+                  "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.45",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-paghe-2025-02",
+                    "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+                    "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+                  },
+                  "quote": "O3/D5 N/A 8,02 1,45 3,00",
+                  "page": "2",
+                  "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.45",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-paghe-2026-03",
+                    "title": "Cassa Edile di Bergamo: circolare 25 marzo 2026, tabelle paghe e integrazione in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+                    "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+                  },
+                  "quote": "O3/D5 N/A 8,40 1,45 3,00",
+                  "page": "2",
+                  "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-paghe-2025-02",
+                    "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+                    "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+                  },
+                  "quote": "O4/D6 N/A 8,64 1,55 3,01",
+                  "page": "2",
+                  "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-paghe-2026-03",
+                    "title": "Cassa Edile di Bergamo: circolare 25 marzo 2026, tabelle paghe e integrazione in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+                    "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+                  },
+                  "quote": "O4/D6 N/A 9,04 1,55 3,01",
+                  "page": "2",
+                  "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bergamo-paghe-2025-02",
+            "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+            "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+          },
+          "quote": "O1/D3 N/A 6,17 1,12 2,96",
+          "page": "2",
+          "section": "Prospetto paghe orarie, column Indennità territoriale di settore 01/01/2011"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amounts not found in the documents of the Cassa. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per hour, the amounts in force confirmed for 2025 and 2026 after the territorial verification (circolari 30 gennaio 2025 and 28 gennaio 2026). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "Operaio comune 0,20 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "Operaio comune 0,20 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "Operaio qualificato 0,23 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "Operaio qualificato 0,23 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "Operaio specializzato 0,26 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "Operaio specializzato 0,26 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "Operaio 4° livello 0,28 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "Operaio 4° livello 0,28 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+            "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+            "kind": "altro",
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+            "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+          },
+          "quote": "Operaio comune 0,20 euro",
+          "page": "1",
+          "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly, the amounts confirmed for 2025 and 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "34.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "4^ categoria primo impiego – 1° livello 34,60 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "34.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "4^ categoria primo impiego – 1° livello 34,60 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "39.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "4^ categoria – 2° livello 39,79 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "39.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "4^ categoria – 2° livello 39,79 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "44.98",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "3^ categoria – 3° livello 44,98 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "44.98",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "3^ categoria – 3° livello 44,98 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "48.44",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "Assistente tecnico già in 3^ categoria – 4° livello 48,44 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "48.44",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "Assistente tecnico già in 3^ categoria – 4° livello 48,44 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "51.90",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "2^ categoria – 5° livello 51,90 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "51.90",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "2^ categoria – 5° livello 51,90 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "62.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "1^ categoria – 6° livello 62,28 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "62.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "1^ categoria – 6° livello 62,28 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "69.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+                    "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+                    "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+                  },
+                  "quote": "1^ categoria super – 7° livello 69,20 euro",
+                  "page": "1",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "69.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bergamo-circolare-2026-01",
+                    "title": "Cassa Edile di Bergamo: circolare 28 gennaio 2026, percentuali dal 1 gennaio 2026 ed EVR erogazione 2026",
+                    "kind": "altro",
+                    "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10222",
+                    "sha256": "aebbd23160ffddc6803763ce1b072a6df1195114db51edf52ae6e41bf4399914"
+                  },
+                  "quote": "1^ categoria super – 7° livello 69,20 euro",
+                  "page": "2",
+                  "section": "Elemento Variabile della Retribuzione, erogazione 2026"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bergamo-circolare-evr-2025",
+            "title": "Cassa Edile di Bergamo: circolare 30 gennaio 2025, EVR erogazione 2025",
+            "kind": "altro",
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10200",
+            "sha256": "9818202b9f3e6e2b55599f67ff7b634433853de694c23febcb103fba18c4e115"
+          },
+          "quote": "4^ categoria primo impiego – 1° livello 34,60 euro",
+          "page": "1",
+          "section": "Elemento Variabile della Retribuzione, erogazione 2025"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità giornaliera sostitutiva di mensa operai, 9.50 EUR a day from 1 December 2023 (CCPL 13 dicembre 2022 art. 6). Indennità sostitutiva di mensa per day of presence, owed only when the employer runs no canteen or equivalent service; the exemption up to 5.29 EUR a day (TUIR art. 51 c. 2 lett. c) is not applied.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "9.50",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bergamo-paghe-2025-02",
+                  "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+                  "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+                },
+                "quote": "O2/D4 N/A 7,22 1,30 2,99 11,50 0,06 11,56 0,23 9,50 2,55",
+                "page": "2",
+                "section": "Prospetto paghe orarie, columns Indennità giornaliera sostitutiva di mensa and Indennità giornaliera di trasporto dal 01/12/2023"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "9.50",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bergamo-paghe-2026-03",
+                  "title": "Cassa Edile di Bergamo: circolare 25 marzo 2026, tabelle paghe e integrazione in vigore dal 1 marzo 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+                  "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+                },
+                "quote": "O2/D4 N/A 7,56 1,30 2,99 11,84 0,06 11,90 0,23 9,50 2,55",
+                "page": "2",
+                "section": "Prospetto paghe orarie, columns Indennità giornaliera sostitutiva di mensa and Indennità giornaliera di trasporto dal 01/12/2023"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bergamo-paghe-2025-02",
+            "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+            "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+          },
+          "quote": "O2/D4 N/A 7,22 1,30 2,99 11,50 0,06 11,56 0,23 9,50 2,55",
+          "page": "2",
+          "section": "Prospetto paghe orarie, columns Indennità giornaliera sostitutiva di mensa and Indennità giornaliera di trasporto dal 01/12/2023"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità giornaliera di trasporto operai, 2.55 EUR a day from 1 December 2023 (CCPL 13 dicembre 2022 art. 7).",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "2.55",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bergamo-paghe-2025-02",
+                  "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+                  "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+                },
+                "quote": "O2/D4 N/A 7,22 1,30 2,99 11,50 0,06 11,56 0,23 9,50 2,55",
+                "page": "2",
+                "section": "Prospetto paghe orarie, columns Indennità giornaliera sostitutiva di mensa and Indennità giornaliera di trasporto dal 01/12/2023"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "2.55",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bergamo-paghe-2026-03",
+                  "title": "Cassa Edile di Bergamo: circolare 25 marzo 2026, tabelle paghe e integrazione in vigore dal 1 marzo 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+                  "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+                },
+                "quote": "O2/D4 N/A 7,56 1,30 2,99 11,84 0,06 11,90 0,23 9,50 2,55",
+                "page": "2",
+                "section": "Prospetto paghe orarie, columns Indennità giornaliera sostitutiva di mensa and Indennità giornaliera di trasporto dal 01/12/2023"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bergamo-paghe-2025-02",
+            "title": "Cassa Edile di Bergamo: tabelle paghe e integrazione in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10201",
+            "sha256": "ab086639349f03b218dc52c66154952c9f8838ffd658e2d2e83010ceb9a75405"
+          },
+          "quote": "O2/D4 N/A 7,22 1,30 2,99 11,50 0,06 11,56 0,23 9,50 2,55",
+          "page": "2",
+          "section": "Prospetto paghe orarie, columns Indennità giornaliera sostitutiva di mensa and Indennità giornaliera di trasporto dal 01/12/2023"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa impiegati e quadri, 181.00 EUR a month from 1 December 2023 (CCPL 13 dicembre 2022 art. 24; the Cassa tables of 2025 and 2026 still print the operai amounts of the same date); not paid on the extra months.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "181.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bergamo-circolare-2023-12",
+                  "title": "Cassa Edile di Bergamo: circolare 21 dicembre 2023, percentuali dal 1 dicembre 2023 e variazione indennità sostitutiva di mensa e di trasporto (CCPL 13 dicembre 2022)",
+                  "kind": "altro",
+                  "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10170",
+                  "sha256": "5100e324ff8fca5e537598c562e67f099e1d848b5b94a7f3e0f4dc5adabf7725"
+                },
+                "quote": "A decorrere dal 1° dicembre 2023 la misura dell'indennità sostitutiva di mensa prevista dall'art. 24 del Contratto Collettivo Provinciale di Lavoro viene fissata a € 181,00 mensili, e la misura dell'indennità di trasporto prevista dall'art. 25 assume un valore pari a € 48,00 mensili.",
+                "page": "2",
+                "section": "Variazione indennità sostitutiva di mensa e indennità di trasporto, impiegati"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2023-12-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bergamo-circolare-2023-12",
+            "title": "Cassa Edile di Bergamo: circolare 21 dicembre 2023, percentuali dal 1 dicembre 2023 e variazione indennità sostitutiva di mensa e di trasporto (CCPL 13 dicembre 2022)",
+            "kind": "altro",
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10170",
+            "sha256": "5100e324ff8fca5e537598c562e67f099e1d848b5b94a7f3e0f4dc5adabf7725"
+          },
+          "quote": "A decorrere dal 1° dicembre 2023 la misura dell'indennità sostitutiva di mensa prevista dall'art. 24 del Contratto Collettivo Provinciale di Lavoro viene fissata a € 181,00 mensili, e la misura dell'indennità di trasporto prevista dall'art. 25 assume un valore pari a € 48,00 mensili.",
+          "page": "2",
+          "section": "Variazione indennità sostitutiva di mensa e indennità di trasporto, impiegati"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2023-12-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto impiegati e quadri, 48.00 EUR a month from 1 December 2023 (CCPL 13 dicembre 2022 art. 25); not paid on the extra months.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "48.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bergamo-circolare-2023-12",
+                  "title": "Cassa Edile di Bergamo: circolare 21 dicembre 2023, percentuali dal 1 dicembre 2023 e variazione indennità sostitutiva di mensa e di trasporto (CCPL 13 dicembre 2022)",
+                  "kind": "altro",
+                  "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10170",
+                  "sha256": "5100e324ff8fca5e537598c562e67f099e1d848b5b94a7f3e0f4dc5adabf7725"
+                },
+                "quote": "A decorrere dal 1° dicembre 2023 la misura dell'indennità sostitutiva di mensa prevista dall'art. 24 del Contratto Collettivo Provinciale di Lavoro viene fissata a € 181,00 mensili, e la misura dell'indennità di trasporto prevista dall'art. 25 assume un valore pari a € 48,00 mensili.",
+                "page": "2",
+                "section": "Variazione indennità sostitutiva di mensa e indennità di trasporto, impiegati"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2023-12-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bergamo-circolare-2023-12",
+            "title": "Cassa Edile di Bergamo: circolare 21 dicembre 2023, percentuali dal 1 dicembre 2023 e variazione indennità sostitutiva di mensa e di trasporto (CCPL 13 dicembre 2022)",
+            "kind": "altro",
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10170",
+            "sha256": "5100e324ff8fca5e537598c562e67f099e1d848b5b94a7f3e0f4dc5adabf7725"
+          },
+          "quote": "A decorrere dal 1° dicembre 2023 la misura dell'indennità sostitutiva di mensa prevista dall'art. 24 del Contratto Collettivo Provinciale di Lavoro viene fissata a € 181,00 mensili, e la misura dell'indennità di trasporto prevista dall'art. 25 assume un valore pari a € 48,00 mensili.",
+          "page": "2",
+          "section": "Variazione indennità sostitutiva di mensa e indennità di trasporto, impiegati"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2023-12-01"
+        }
+      }
+    }
+  ]
+}

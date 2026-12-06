@@ -1,0 +1,1048 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-VE"
+  ],
+  "description": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia (CCNL edilizia industria); no Cassa Edile contribution: the contribution circolari state no base",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-venezia-operai-2026-03",
+      "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20260301.pdf",
+      "sha256": "a5a8c8524408c212939bc94458250a51ca8b71ef4d784537d703efc804466c33"
+    },
+    {
+      "document_id": "cassa-edile-venezia-operai-2025-02",
+      "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 febbraio 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20250201.pdf",
+      "sha256": "ebea28c05996c67792457134ab82b80c1c435492ff80b1bbda64558b66ffd53e"
+    },
+    {
+      "document_id": "ance-venezia-accordo-evr-2025-07-15",
+      "title": "ANCE Venezia, Feneal, Filca, Fillea: verbale di accordo collettivo territoriale 15 luglio 2025 sull'EVR 2025-2027",
+      "kind": "associazione",
+      "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=CIRC2026_2_VERBALE%20ACCORDO%20EVR%2015072025.pdf",
+      "sha256": "30d6a41b15e2ad94a0656796e81877bfe4a5124d6a2ce3d8cd54a0f6dd35e959"
+    },
+    {
+      "document_id": "cassa-edile-venezia-circolare-evr-2025-1",
+      "title": "Cassa Edile di Venezia: circolare 1/2025, EVR anno 2024, erogazione marzo 2025",
+      "kind": "altro",
+      "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Circ2025_1_EVR_MOD.pdf",
+      "sha256": "c13661f7d88e8bcecf977413dd2d57ed0ca9b258a2f69172a8684afd83e72321"
+    },
+    {
+      "document_id": "ccpl-venezia-2022-07-21",
+      "title": "Contratto collettivo territoriale provinciale edili di Venezia, 21 luglio 2022 (in force 1 September 2022 to 31 December 2024)",
+      "kind": "associazione",
+      "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=CCPLVENEZIA21.07.2022.pdf",
+      "sha256": "8044669c2578a2e684e361d0f839b1aff2b6dd374e1bb6d014772e2f687ce420"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore (column 2 of tab. A). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-venezia-operai-2025-02",
+                    "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20250201.pdf",
+                    "sha256": "ebea28c05996c67792457134ab82b80c1c435492ff80b1bbda64558b66ffd53e"
+                  },
+                  "quote": "1° OP. COMUNE €uro 6,17 1,17 2,96 0,06",
+                  "page": "1",
+                  "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-venezia-operai-2026-03",
+                    "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20260301.pdf",
+                    "sha256": "a5a8c8524408c212939bc94458250a51ca8b71ef4d784537d703efc804466c33"
+                  },
+                  "quote": "1° OP. COMUNE €uro 6,46 1,17 2,96 0,06",
+                  "page": "1",
+                  "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-venezia-operai-2025-02",
+                    "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20250201.pdf",
+                    "sha256": "ebea28c05996c67792457134ab82b80c1c435492ff80b1bbda64558b66ffd53e"
+                  },
+                  "quote": "2° OP. QUALIFICATO €uro 7,22 1,35 2,99 0,06",
+                  "page": "1",
+                  "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-venezia-operai-2026-03",
+                    "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20260301.pdf",
+                    "sha256": "a5a8c8524408c212939bc94458250a51ca8b71ef4d784537d703efc804466c33"
+                  },
+                  "quote": "2° OP. QUALIFICATO €uro 7,56 1,35 2,99 0,06",
+                  "page": "1",
+                  "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-venezia-operai-2025-02",
+                    "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20250201.pdf",
+                    "sha256": "ebea28c05996c67792457134ab82b80c1c435492ff80b1bbda64558b66ffd53e"
+                  },
+                  "quote": "3° OP. SPECIALIZZATO €uro 8,02 1,50 3,00 0,06",
+                  "page": "1",
+                  "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-venezia-operai-2026-03",
+                    "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20260301.pdf",
+                    "sha256": "a5a8c8524408c212939bc94458250a51ca8b71ef4d784537d703efc804466c33"
+                  },
+                  "quote": "3° OP. SPECIALIZZATO €uro 8,40 1,50 3,00 0,06",
+                  "page": "1",
+                  "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-venezia-operai-2025-02",
+                    "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20250201.pdf",
+                    "sha256": "ebea28c05996c67792457134ab82b80c1c435492ff80b1bbda64558b66ffd53e"
+                  },
+                  "quote": "4° OP. QUARTO LIV. €uro 8,64 1,60 3,01 0,06",
+                  "page": "1",
+                  "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-venezia-operai-2026-03",
+                    "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20260301.pdf",
+                    "sha256": "a5a8c8524408c212939bc94458250a51ca8b71ef4d784537d703efc804466c33"
+                  },
+                  "quote": "4° OP. QUARTO LIV. €uro 9,04 1,60 3,01 0,06",
+                  "page": "1",
+                  "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-venezia-operai-2025-02",
+            "title": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia: tabella oraria delle retribuzioni operai (tab. A) in vigore dal 01 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20250201.pdf",
+            "sha256": "ebea28c05996c67792457134ab82b80c1c435492ff80b1bbda64558b66ffd53e"
+          },
+          "quote": "1° OP. COMUNE €uro 6,17 1,17 2,96 0,06",
+          "page": "1",
+          "section": "Tabella oraria delle retribuzioni operai, tab. A, column 2 Indennità territoriale dal 1/1/2011"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amount not found for 2025 and 2026 (the contratto provinciale 21 luglio 2022 that set it expired on 31 December 2024 and no later document with the amount was found). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai of the accordo territoriale 15 luglio 2025 (competence years 2025-2027; the EVR 2024 of the CCPL with the pay of March 2025, circolare 1/2025): paid once, with the April pay, on the ordinary hours worked in the year before at the hourly amount of the level, so outside a monthly amount; the amount of the payment month is a gap, the other months owe none; a company with one negative indicator pays 50%. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-venezia-accordo-evr-2025-07-15",
+            "title": "ANCE Venezia, Feneal, Filca, Fillea: verbale di accordo collettivo territoriale 15 luglio 2025 sull'EVR 2025-2027",
+            "kind": "associazione",
+            "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=CIRC2026_2_VERBALE%20ACCORDO%20EVR%2015072025.pdf",
+            "sha256": "30d6a41b15e2ad94a0656796e81877bfe4a5124d6a2ce3d8cd54a0f6dd35e959"
+          },
+          "quote": "nel caso in cui l'importo dell'E.V.R. debba essere erogato stabiliscono che questo avvenga con la busta paga del mese di Aprile 2026 per l'anno 2025, di Aprile 2027 per l'anno 2026 e di Aprile 2028 per l'anno 2027.",
+          "page": "2",
+          "section": "Lettera h), erogazione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2"
+        },
+        "transformation": "Not owed outside the payment months (2025-03, 2026-04, 2027-04, 2028-04); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri of the accordo territoriale 15 luglio 2025 (competence years 2025-2027; the EVR 2024 of the CCPL with the pay of March 2025, circolare 1/2025): paid once, with the April pay, on the ordinary hours worked in the year before at the hourly amount of the level, so outside a monthly amount; the amount of the payment month is a gap, the other months owe none; a company with one negative indicator pays 50%. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
+              "valid_until": "2028-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-05-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-venezia-accordo-evr-2025-07-15",
+            "title": "ANCE Venezia, Feneal, Filca, Fillea: verbale di accordo collettivo territoriale 15 luglio 2025 sull'EVR 2025-2027",
+            "kind": "associazione",
+            "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=CIRC2026_2_VERBALE%20ACCORDO%20EVR%2015072025.pdf",
+            "sha256": "30d6a41b15e2ad94a0656796e81877bfe4a5124d6a2ce3d8cd54a0f6dd35e959"
+          },
+          "quote": "nel caso in cui l'importo dell'E.V.R. debba essere erogato stabiliscono che questo avvenga con la busta paga del mese di Aprile 2026 per l'anno 2025, di Aprile 2027 per l'anno 2026 e di Aprile 2028 per l'anno 2027.",
+          "page": "2",
+          "section": "Lettera h), erogazione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2"
+        },
+        "transformation": "Not owed outside the payment months (2025-03, 2026-04, 2027-04, 2028-04); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa: 5.29 EUR a day under art. 12 of the contratto provinciale 21 luglio 2022; amount not found for 2025 and 2026 (the contratto provinciale 21 luglio 2022 that set it expired on 31 December 2024 and no later document with the amount was found).",
+      "kind": "daily_allowance",
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    }
+  ]
+}
