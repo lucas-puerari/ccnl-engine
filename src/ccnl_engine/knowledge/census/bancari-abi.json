@@ -35,22 +35,6 @@
       }
     },
     {
-      "id": "inps_sector_rates_unsourced",
-      "institute": "inps_employer",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "INPS RATES: the employer and worker INPS rates of the sector (credito) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them.",
-      "calculation": "ccnl/bancari-abi:coverage.notes",
-      "state": "unverified",
-      "remediation": "Source the credito rates of 2026 on an INPS or association table, mark the inps block of contribution/2026/credito.json derived, then remove this note.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "bancari-abi/inps_sector_rates_unsourced"
-        ]
-      }
-    },
-    {
       "id": "scatti_freeze_2013_2014",
       "institute": "seniority",
       "variant": "all",

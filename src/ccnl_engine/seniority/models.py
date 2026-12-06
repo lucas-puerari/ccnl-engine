@@ -12,6 +12,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.seniority.age.models import SeniorityAge
+from ccnl_engine.seniority.cadence.models import CadenceChange
 from ccnl_engine.seniority.cohort.apprentice import ApprenticeCohort
 from ccnl_engine.seniority.cohort.models import InServiceCohort
 from ccnl_engine.seniority.definitions import PromotionRepricing, SeniorityTier
@@ -57,6 +58,9 @@ class SeniorityIncrements(BaseModel):
     ``counted_from_age`` counts the service only after an age; ``freezes``
     leave periods out of it (Bancari ABI art. 103 c. 3); ``hired_until``
     keeps the increments to the staff in service on that day (CED art. 166).
+    ``cadence_change`` keeps an older cadence for the increments matured
+    before a date and the one in progress on its eve (Turismo
+    Confesercenti from 1 January 2018), flat mode only.
     ``in_service_cohort`` raises the maximum of the staff in service on a day
     (BCC artt. 101, 113: 12 instead of 8).
     ``apprentice_level_amount`` pays an apprentice the amounts of the level
@@ -99,6 +103,7 @@ class SeniorityIncrements(BaseModel):
     on_promotion: PromotionRepricing | None = None
     counted_from_age: SeniorityAge | None = None
     freezes: tuple[SeniorityFreeze, ...] = ()
+    cadence_change: CadenceChange | None = None
     hired_until: date | None = None
     in_service_cohort: InServiceCohort | None = None
     apprentice_level_amount: bool = False
@@ -127,7 +132,33 @@ class SeniorityIncrements(BaseModel):
             self._check_tiered_constraints()
         else:
             self._check_flat_constraints()
+        if self.cadence_change is not None:
+            self._check_cadence_change()
         return self
+
+    def _check_cadence_change(self) -> None:
+        """Keep a cadence change to the plain service of a flat ladder.
+
+        Raises:
+            ValueError: If a field that moves the first increment or the
+                months counted is set alongside ``cadence_change``.
+        """
+        moved = {
+            "tiers": bool(self.tiers),
+            "first_cadence_months": self.first_cadence_months is not None,
+            "first_cadence_months_by_level": bool(self.first_cadence_months_by_level),
+            "first_cadence_months_by_category": bool(
+                self.first_cadence_months_by_category
+            ),
+            "counted_from_age": self.counted_from_age is not None,
+            "freezes": bool(self.freezes),
+            "apprenticeship_credit_share": self.apprenticeship_credit_share is not None,
+        }
+        set_fields = [name for name, on in moved.items() if on]
+        if set_fields:
+            joined = ", ".join(set_fields)
+            msg = f"seniority_increments.cadence_change is not supported with {joined}"
+            raise ValueError(msg)
 
     def _check_tiered_constraints(self) -> None:
         """Validate invariants that apply only when ``tiers`` is non-empty.

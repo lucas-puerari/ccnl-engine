@@ -52,6 +52,7 @@ if TYPE_CHECKING:
         MothersExemption,
     )
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.employment.lodging.inputs import ServiceLodging
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.family.inputs import FamilyComposition
@@ -119,17 +120,15 @@ class PeriodCalculationRequest:
         roles: Role codes of allowances and former-worker pay; ``None`` unknown.
         fund_opt_ins: Funds whose optional worker share the worker pays, or
             that the worker joins and has not waived in writing.
-        presence_days: Count of days actually present at work in the month.
-        site_presence_days: Subset of those days present at the work site.
-            ``None`` means the count is missing, not zero.
+        presence_days: Days present at work in the month, ``site_presence_days``
+            those at the work site; ``None`` means the count is missing, not zero.
         meal_benefit_days: Verified eligible days for electronic meal vouchers,
             excluding absences; ``None`` is unknown. Not for paper vouchers.
-        individual_elements: Pay agreed above the CCNL minimum, fixed allowances.
+        individual_elements: Pay agreed above the CCNL minimum.
         hourly_pay_elements: Additional hourly remuneration elements, excluding
             monthly elements already counted in monthly pay; ``None`` is unknown.
-        commission_average: Monthly average of the commissions an extra
-            month of a commission level pays; ``None`` is unknown.
-        commission_fixed_part: Agreed fixed part of a commission worker.
+        commission_average: Average monthly commissions an extra month pays;
+            ``commission_fixed_part`` the agreed fixed part.
         category: Worker category declared on the employment.  ``None``
             takes the category fixed by the level, if any.  Must match the
             level's category when the level fixes one, and is required when
@@ -164,8 +163,7 @@ class PeriodCalculationRequest:
             judged to miss them.
         tfr_fund: TFR fund at 31 December of the year before, if known;
             ``tfr_treasury_fund`` whether the TFR goes to the Fondo Tesoreria.
-        holiday_company_offset: Company compensation already paid for eligible
-            former-worker holiday supplements of this month; zero means none.
+        holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period
             lost to absences, part time and reduced hours; ``None`` unknown.
         prior_extra_month_amount: Full extra monthly remuneration already
@@ -177,7 +175,8 @@ class PeriodCalculationRequest:
         contribution_exemption: The exemption of the employer contributions;
             ``mothers_exemption`` that of the worker's IVS share;
             ``type_b_disadvantaged`` the zero contributions of L. 381/1991.
-        personal_withholdings: Garnishments and assignments withheld from net.
+        personal_withholdings: Garnishments and assignments withheld from net;
+            ``service_lodging`` the lodging the worker is bound to live in.
     """
 
     period_id: PeriodId
@@ -239,6 +238,7 @@ class PeriodCalculationRequest:
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
     type_b_disadvantaged: bool | None = None
+    service_lodging: ServiceLodging | None = None
 
     def __post_init__(self) -> None:
         """Guard dates, cross-year state or schedule and hours above full time.

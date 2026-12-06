@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.employment.inputs import Apprentice, FixedTerm
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.seniority.cadence.rules import count_across_change
 from ccnl_engine.seniority.ladder.rules import (
     count_from_tiers,
     resolve_tier_amount,
@@ -137,9 +138,13 @@ def _resolve_seniority_count(
     seniority_months: int | None,
     *,
     worker_category: WorkerCategory | None = None,
+    months_at_change: int | None = None,
 ) -> int:
     """Resolve the seniority increment count from either explicit input.
 
+    Under a ``cadence_change`` the months count across it, with
+    ``months_at_change`` the months completed on its eve
+    (:func:`~ccnl_engine.seniority.cadence.rules.months_before_change`).
     Also applies the ``excluded_categories`` guard: returns 0 when
     ``worker_category`` is in ``seniority_rules.excluded_categories``.
 
@@ -151,8 +156,17 @@ def _resolve_seniority_count(
     """
     maximum = seniority_maximum(seniority_rules, level_code, worker_category)
     if seniority_months is not None:
+        change = seniority_rules.cadence_change
         if seniority_rules.tiers:
             count = count_from_tiers(seniority_rules.tiers, seniority_months)
+        elif change is not None:
+            count = count_across_change(
+                months=seniority_months,
+                cadence_months=seniority_rules.cadence_months,
+                previous_cadence_months=change.previous_cadence_months,
+                months_at_change=months_at_change,
+                maximum=maximum,
+            )
         else:
             first = seniority_first_cadence(
                 seniority_rules, level_code, worker_category

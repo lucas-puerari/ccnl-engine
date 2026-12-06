@@ -219,6 +219,16 @@ class SeniorityFact:
             )
         return months
 
+    def service_months_on(self, day: date) -> int | None:
+        """Return the completed months of recognised service on ``day``.
+
+        Returns:
+            The months of :meth:`months_at`; ``None`` when the recognised
+            service starts after ``day``.
+        """
+        months = self._aged(day)
+        return None if months < 0 else months
+
     def months_in_month(self, year: int, month: int) -> int:
         """Return the months of service a run of a month counts.
 

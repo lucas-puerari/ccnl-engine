@@ -186,6 +186,60 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.type_b_disadvantaged": absence_is_fact(
         "not a disadvantaged worker of a type-B social cooperative"
     ),
+    "Employment.service_lodging": requires_fact(
+        "fringe_benefit",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown service lodging of a porter who has one (Portieri A2, A4, A7, "
+        "A9): the TFR counts the central heating value and the run has a "
+        "non-blocking service_lodging notice, without the fringe benefit",
+    ),
+    "ServiceLodging.cadastral_income": requires_fact(
+        "fringe_benefit",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown rendita catastale: no fringe benefit of the lodging, with a "
+        "non-blocking service_lodging notice",
+    ),
+    "ServiceLodging.employer_expenses": requires_fact(
+        "fringe_benefit",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown expenses of the lodging the employer bears: no fringe "
+        "benefit of the lodging, with a non-blocking service_lodging notice",
+    ),
+    "ServiceLodging.heating_months": requires_fact(
+        "base_salary",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown heating period: an unheated lodging or a non-resident "
+        "substitute is paid no heating substitute, with a non-blocking "
+        "service_lodging notice",
+    ),
+    "ServiceLodging.autonomous_heating_refund": requires_fact(
+        "base_salary",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown refund of an autonomous heating: none is paid, with a "
+        "non-blocking service_lodging notice",
+    ),
+    "ServiceLodging.energy_substitute": requires_fact(
+        "base_salary",
+        "employment.service_lodging",
+        _REPORTED,
+        "unknown value of 40 kWh of a non-resident substitute: none is paid, "
+        "with a non-blocking service_lodging notice",
+    ),
+    "ServiceLodging.lodging_from": absence_is_fact(
+        "the worker takes the lodging from the hire (art. 33 c. 2 needs an "
+        "agreement to defer it)"
+    ),
+    "ServiceLodging.non_resident_rooms": absence_is_fact(
+        "the worker lives in the lodging, not a non-resident substitute"
+    ),
+    "ServiceLodging.rent_paid": absence_is_fact(
+        "the worker pays nothing: the lodging is free (Portieri art. 119 c. 1 lett. e)"
+    ),
     "ContributionExemption.made_permanent": absence_is_fact(
         "a hire, not a fixed term made permanent"
     ),
