@@ -42,6 +42,7 @@ _SLUG = "logistica-trasporto-confetra-viaggiante"
 _DAYS = LeaveBucket.GIORNATE_PERMESSO
 _PATRON = LeaveBucket.PATRONO
 _FERIE = LeaveBucket.FERIE
+_EX = LeaveBucket.EX_FESTIVITA
 _PERMITS = {PATRON_PERMITS: "permits"}
 
 
@@ -117,6 +118,7 @@ def test_a_month_accrues_the_ferie_and_the_permit_days_not_the_patron(
     assert balances[_FERIE, 2026].accrued_twelfths == Decimal(22)
     assert balances[_DAYS, 2026].accrued_twelfths == Decimal("4.5")
     assert balances[_DAYS, 2026].exact
+    assert balances[_EX, 2026].accrued_twelfths == Decimal(32)
     assert (_PATRON, 2026) not in balances
 
 
@@ -136,6 +138,9 @@ def test_a_part_time_keeps_the_whole_days() -> None:
     balances = _balances(september)
 
     assert balances[_DAYS, 2026].accrued_twelfths == Decimal("4.5")
+    assert balances[_EX, 2026].accrued_twelfths == Decimal(32) * Decimal(26) / Decimal(
+        39
+    )
     assert balances[_PATRON, 2026].accrued_twelfths == Decimal(80)
 
 
@@ -196,7 +201,8 @@ def test_december_pays_the_days_and_hours_left_of_the_year() -> None:
     days = LeaveBalance(_DAYS, 2026, Decimal("49.5"), Decimal(12))
     hours = LeaveBalance(_PATRON, 2026, Decimal(120), Decimal(48))
     old = LeaveBalance(_DAYS, 2025, Decimal(54), Decimal(54))
-    december = _run(12, old, days, hours, options=_PERMITS)
+    ex = LeaveBalance(_EX, 2026, Decimal(352), Decimal(240))
+    december = _run(12, ex, old, days, hours, options=_PERMITS)
 
     status, reason, pay = _decision(december, "leave")
     assert (status, reason) == ("final", "residual_leave_paid")
@@ -206,6 +212,7 @@ def test_december_pays_the_days_and_hours_left_of_the_year() -> None:
         money(Decimal("3.5") * pay / 22),
     )
     assert paid["patrono"] == (Decimal(6), money(6 * pay / Decimal(168)))
+    assert paid["ex_festivita"] == (Decimal(12), money(12 * pay / Decimal(168)))
     balances = _balances(december)
     assert balances[_DAYS, 2026].settled
     assert balances[_PATRON, 2026].settled
