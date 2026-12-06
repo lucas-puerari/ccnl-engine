@@ -122,7 +122,7 @@
       {
         "kind": "source",
         "capability": "base_salary",
-        "text": "C1 AND C2 (maintainer decision of 2026-12-06): monthly stipendio of Tabella C (PDF p. 11) 2236.10/2280.82/2326.44 (C1) and 2050.57/2091.58/2133.41 (C2) for 2026/2027/2028; overtime is not due (art. 62 c. 2, PDF p. 48, lifts the hours limits for them), so the overtime bands leave them out and an overtime event on C1 or C2 without a stated multiplier is rejected. C1 is the Quadri profile (art. 18) and takes the art. 30 indennità di funzione of EUR 155.00 for 13 months, absorbable; post-2004 scatti EUR 23.33 (C1) and 20.00 (C2) under art. 127 c. 4 (PDF p. 77). Open reading, not part of the decision: the night, Sunday and holiday premiums of art. 63 c. 2-3 and the coefficient 173 of art. 117 c. 3 name every profile C, so the supplement bands and the hourly divisor stay for C1 and C2 pending the maintainer's confirmation."
+        "text": "C1 AND C2 (maintainer decision of 2026-12-06): monthly stipendio of Tabella C (PDF p. 11) 2236.10/2280.82/2326.44 (C1) and 2050.57/2091.58/2133.41 (C2) for 2026/2027/2028; overtime is not due (art. 62 c. 2, PDF p. 48, lifts the hours limits for them), so the overtime bands leave them out and an overtime event on C1 or C2 without a stated multiplier is rejected. C1 is the Quadri profile (art. 18) and takes the art. 30 indennità di funzione of EUR 155.00 for 13 months, absorbable; post-2004 scatti EUR 23.33 (C1) and 20.00 (C2) under art. 127 c. 4 (PDF p. 77). The night, Sunday and holiday premiums of art. 63 c. 2-3 (PDF pp. 48-49) and the coefficient 173 of art. 117 c. 3 (PDF p. 72) name every profile C, C1 and C2 included: the supplement bands and the hourly divisor apply to them as the text reads."
       },
       {
         "kind": "source",
@@ -4630,7 +4630,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "819e7b7704b046bc739d52f9b05711e244be40b884db4289d52328071d7e0bca",
+    "source_hash": "0d42dbed10bf93a605bf27b983ae9059fd91ba18aeb8a6c71d8ba7b6908ebe56",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4879,6 +4879,102 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-05T00:00:00Z",
               "review_id": "2026-12-05-ai-portieri-fabbricati-confedilizia-supplements-sb"
+            }
+          }
+        },
+        {
+          "code": "P_TURNO_ROTAZIONE_DIURNO",
+          "description": "Maggiorazione del 27% del salario per le ore di turno diurno avvicendato a rotazione (art. 44 c. 9)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.27"
+              }
+            ]
+          },
+          "base": "minimo_tabellare",
+          "hours_paid_apart": false,
+          "levels": [
+            "A2",
+            "A4",
+            "A7",
+            "A9"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "42",
+              "section": "Art. 44 c. 9 - Lavoro a turni",
+              "quote": "9. Ai lavoratori turnisti, quando i turni sono avvicendati a rotazione, in modo da consentire un'equa distribuzione dei turni comprendenti le ore notturne, sarà riconosciuta una maggiorazione nella misura del 27%, da attribuire al salario o stipendio mensile indipendentemente dal turno diurno o notturno effettuato dal lavoratore."
+            },
+            "transformation": "Art. 44 sits in Titolo VI Capo I, the porters with the service lodging (A2, A4, A7, A9). A turnista in shifts rotated so that the night hours are shared evenly takes 27% of the monthly salario (art. 114, the base salary alone), whatever the shift: 27% of the hourly salario on every hour of the rotation, day or night, which on a month all worked in rotation is 27% of the salario. The hours are ordinary hours the monthly pay covers. The caller states the hours of the rotation as ShiftWorkEvent only when the turns rotate with an even share of night hours; other shifts take no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:21:55Z",
+              "effective_from": "2025-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:21:55Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        },
+        {
+          "code": "P_TURNO_ROTAZIONE_NOTTURNO",
+          "description": "Maggiorazione del 27% del salario per le ore di turno notturno avvicendato a rotazione (art. 44 c. 9)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "valid_until": null,
+                "value": "0.27"
+              }
+            ]
+          },
+          "base": "minimo_tabellare",
+          "hours_paid_apart": false,
+          "levels": [
+            "A2",
+            "A4",
+            "A7",
+            "A9"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "42",
+              "section": "Art. 44 c. 9 - Lavoro a turni",
+              "quote": "9. Ai lavoratori turnisti, quando i turni sono avvicendati a rotazione, in modo da consentire un'equa distribuzione dei turni comprendenti le ore notturne, sarà riconosciuta una maggiorazione nella misura del 27%, da attribuire al salario o stipendio mensile indipendentemente dal turno diurno o notturno effettuato dal lavoratore."
+            },
+            "transformation": "Art. 44 sits in Titolo VI Capo I, the porters with the service lodging (A2, A4, A7, A9). A turnista in shifts rotated so that the night hours are shared evenly takes 27% of the monthly salario (art. 114, the base salary alone), whatever the shift: 27% of the hourly salario on every hour of the rotation, day or night, which on a month all worked in rotation is 27% of the salario. The hours are ordinary hours the monthly pay covers. The caller states the hours of the rotation as ShiftWorkEvent only when the turns rotate with an even share of night hours; other shifts take no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T10:21:55Z",
+              "effective_from": "2025-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T10:21:55Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
             }
           }
         }
@@ -5381,7 +5477,8 @@
           "A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority.",
           "C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06).",
           "The pre-2004 frozen scatti of art. 125 c. 5 are the worker's EarnedIncrements (SeniorityFact.earned); the limitation no longer lists them.",
-          "C4 1° impiego: maternity, paternity, parental leave and injury count as effective service by law and by art. 95 c. 2; absences of hours add up to days at the worker's daily hours (coordinator correction of 2026-12-06)."
+          "C4 1° impiego: maternity, paternity, parental leave and injury count as effective service by law and by art. 95 c. 2; absences of hours add up to days at the worker's daily hours (coordinator correction of 2026-12-06).",
+          "Art. 44 c. 9: the 27% rotating-shift premium of the porters with lodging modelled as day and night shift bands on the salario; the C1/C2 premiums of art. 63 recorded as the text's reading (coordinator correction of 2026-12-06)."
         ],
         "independence": "same_process",
         "checked": [
@@ -5395,7 +5492,8 @@
           "levels.A9.fixed_allowances",
           "coverage.notes",
           "levels.C4_PRIMO_IMPIEGO.transition_service_months",
-          "work_rules.time_supplements.overtime_bands.levels"
+          "work_rules.time_supplements.overtime_bands.levels",
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ]
