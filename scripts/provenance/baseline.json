@@ -322,10 +322,6 @@
     "agreement/assicurazioni-ania.json": [
       "assicurazioni-ania/sickness_serious_extensions"
     ],
-    "agreement/bcc-credito-cooperativo.json": [
-      "bcc-credito-cooperativo/movement_loyalty_award",
-      "bcc-credito-cooperativo/pre_1998_cohort_scatti"
-    ],
     "agreement/ced-assoced.json": [
       "ced-assoced/conditional_allowances_title_xxiii",
       "ced-assoced/fixed_night_shift_allowance",

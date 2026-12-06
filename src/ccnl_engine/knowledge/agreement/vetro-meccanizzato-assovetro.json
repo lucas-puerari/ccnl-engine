@@ -16819,7 +16819,7 @@
     {
       "code": "LD_D",
       "order": 42,
-      "category": null,
+      "category": "impiegato",
       "description": "Tabella D (lampade e display), livello D",
       "provenance": {
         "status": "verified",
@@ -19466,7 +19466,7 @@
       },
       {
         "kind": "source",
-        "text": "LAMPADE E DISPLAY, OWN RULES: chapter XVII of the CCNL (CNEL 135749, p. 159; the same in the text of 21 May 2024, CNEL 192160, pp. 182-188) makes the articles 15-24 of its chapter VIII 'integralmente sostitutive' of the general ones (p. 184). Its art. 19 (pp. 189-190) is modelled as the time supplements of the sub-sector lampade_display (work_rules.subsector_rules), which replace the general bands for its levels: overtime 20% from the 41st to the 48th weekly hour on minimo and contingenza, 26% beyond, 50% night, 60% on a festivo by day (the higher absorbs the lower), 65% night on a festivo; ordinary hours 60% on a festivo or the compensatory rest day (paid besides the monthly pay), 15% Sunday with compensatory rest, 38% night, 41,5% night shift, 5% day shift, 45% Sunday night shift; the other bands on the hourly quota of points 1 and 2 of art. 25. The festivi are those of art. 23 of the chapter (Sundays or compensatory rest days and the holidays): art. 15 cites 'art. 21', the Festività of the former CCNL Lampade. Not modelled, as for the other sectors: the fixed amount per night shift of art. 20 (p. 191), the averaged hours of art. 15 (10% on minimo and contingenza) and the discontinui of art. 18, whose hours the caller states as overtime only when the text makes them so.",
+        "text": "LAMPADE E DISPLAY, OWN RULES: chapter XVII of the CCNL (CNEL 135749, p. 159; the same in the text of 21 May 2024, CNEL 192160, pp. 182-188) makes the articles 15-24 of its chapter VIII 'integralmente sostitutive' of the general ones (p. 184). Its art. 19 (pp. 189-190) is modelled as the time supplements of the sub-sector lampade_display (work_rules.subsector_rules), which replace the general bands for its levels: overtime 20% from the 41st to the 48th weekly hour on minimo and contingenza, 26% beyond, 50% night, 60% on a festivo by day (the higher absorbs the lower), 65% night on a festivo; ordinary hours 60% on a festivo or the compensatory rest day (paid besides the monthly pay), 15% Sunday with compensatory rest, 38% night, 41,5% night shift, 5% day shift, 45% Sunday night shift; the other bands on the hourly quota of points 1 and 2 of art. 25. The festivi are those of art. 23 of the chapter (Sundays or compensatory rest days and the holidays): art. 15 cites 'art. 21', the Festività of the former CCNL Lampade. Art. 20 pays a fixed amount per night shift (U_NIGHT_SHIFT_FIXED). Not modelled, as for the other sectors: the averaged hours of art. 15 (10% on minimo and contingenza) and the discontinui of art. 18, whose hours the caller states as overtime only when the text makes them so.",
         "capability": "overtime"
       },
       {
@@ -19490,6 +19490,11 @@
       {
         "kind": "info",
         "text": "POSITIONS (Tabella 'A', signed tables of 9 April 2026, p. 3): levels E2, E3, D2, D3, C2, B2 and A2 are the organisational positions above the first, paid the Min. of the category plus the Ipo of the position, from January 2026; their increments follow art. 35 (D2-D3 13,94, E2-E3 12,39). A change of position keeps the increments accrued (art. 35 c. 4-5): not modelled, state the seniority amounts as individual elements."
+      },
+      {
+        "kind": "source",
+        "capability": "absence",
+        "text": "DAILY QUOTA OF AN ABSENCE AND NIGHT SHIFTS: the CCNL sets no daily quota of an absence for the general sectors (art. 28: hourly pay over 173; 1/25 in art. 23 and art. 40 for a day paid on top of the month): by maintainer decision of 2026-12-06, following the decisions for Legno-lapidei artigianato (2026-12-05) and Materiali da costruzione Confapi (2026-12-06): a day of absence is the monthly pay over 26. Art. 28 of the lampade e display prices a day of the stipendio of groups 1) and 2) (quadri, impiegati, qualifiche speciali) at 1/25, by maintainer decision of 2026-12-06 (the text is explicit, so the worker-favourable criterion does not apply): a 25th per Monday to Saturday, capped at the monthly pay, for a partial month, a sick day and an unpaid absence. Level D (impiegati and qualifiche speciali only, art. 11 p. 161) is impiegato in the bundle; the qualifiche speciali follow the impiegati where their rules are silent (p. 162). Art. 20 pays a fixed amount for each night shift of at least 6 hours, on top of the percentage: 5,50 / 6,50 (1.9.2022) / 7,50 (1.1.2025) in the general sectors, 3,50 / 4,50 / 5,50 on the same dates in the lampade e display (CNEL 192160 pp. 88 and 189; renewal of 10 February 2023)."
       }
     ]
   },
@@ -19789,6 +19794,41 @@
           "work_rules.time_supplements.overtime_bands",
           "parameters.seniority_increments.amount_by_level"
         ]
+      },
+      {
+        "id": "2026-12-06-ai-vetro-meccanizzato-assovetro-absence-night-shift",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The daily quota of an absence (art. 23, 28 and 40 of CNEL 135749, pp. 96, 100, 113, page images) and the fixed amount per night shift of art. 20 in the general sectors and in the lampade e display (CNEL 135749 pp. 93 and 191, CNEL 192160 pp. 88 and 189, renewal of 10 February 2023 p. 12, renewal of 9 April 2026). Art. 11 of chapter XVII (groups, pp. 161-162).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+            "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+          },
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2F5774884f-db46-4f8b-9685-7794bb4b452b%2F19985.pdf",
+            "sha256": "1f68c6c6a6c3b453acb3088c5560a8708649b74d53e97b8c27a63ee08cddec3c"
+          }
+        ],
+        "findings": [
+          "No absence rule: a daily quota of 1/26 by maintainer decision of 2026-12-06; the lampade e display quadri, impiegati and qualifiche speciali take the 1/25 of art. 28 (maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply), as absence_rules_by_category of the sub-sector.",
+          "The fixed amount per night shift of art. 20 was not modelled: added as a band on top of the night-shift percentage, 5,50 / 6,50 / 7,50 in the general sectors and 3,50 / 4,50 / 5,50 in the lampade e display.",
+          "The 25-day quota is derived on the Mondays to Saturdays, capped at the monthly pay, for a partial month and the sick days too; level LD_D, whose workers are impiegati or qualifiche speciali (both 1/25, the qualifiche speciali following the impiegati, pp. 161-162), is impiegato in the bundle."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.subsector_rules.lampade_display.time_supplements.supplement_bands",
+          "work_rules.subsector_rules.lampade_display.absence_rules_by_category",
+          "levels.LD_D.category"
+        ]
       }
     ]
   },
@@ -19801,7 +19841,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "3cd495c0167a20a70d5226e61e2238d8811f2a1a834e6f1685894bc82c177e79"
+    "source_hash": "65240c9d9c3a2a5881d8c1ac2fd3cc64c3efcab7234455b5cc9dc4142d59272b"
   },
   "work_rules": {
     "parental_hourly": {
@@ -20104,7 +20144,7 @@
               "section": "Art. 20, elenco maggiorazioni",
               "quote": "- lavoro notturno compreso in turni avvicendati (fino al 30.09.03) 42,00%\n{dal 1.10.03) s0u000100:43,34%"
             },
-            "transformation": "43,34% on the night hours of rotating shifts from 1.10.2003; ordinary hours, the supplement only. The fixed night-shift amount of art. 20 and the day-shift rates (2%, 1,33% in semi-continuous cycles) are not modelled here.",
+            "transformation": "43,34% on the night hours of rotating shifts from 1.10.2003; ordinary hours, the supplement only. The fixed amount per night shift of art. 20 is the added band U_NIGHT_SHIFT_FIXED. The day-shift rates (2%, 1,33% in semi-continuous cycles) are not modelled here.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -20114,6 +20154,59 @@
               "verified_at": "2026-12-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-night-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_FIXED",
+          "description": "Indennità in cifra fissa per turno notturno (art. 20)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2022-09-01",
+                "value": "5.50"
+              },
+              {
+                "valid_from": "2022-09-01",
+                "valid_until": "2025-01-01",
+                "value": "6.50"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "7.50"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-192160",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+              },
+              "page": "88",
+              "section": "Art. 20, lavoro notturno: indennità in cifra fissa (scanned page read on the image)",
+              "quote": "Per il lavoro effettuato in turno notturno in aggiunta alle maggiorazioni previste dal presente articolo, per le prestazioni effettivamente svolte per un minimo di 6 ore tra le 22 e le 6, sarà corrisposto un importo in cifra fissa pari a Euro 1 per turno con decorrenza 1° gennaio 2005; [...] a partire dal 1° aprile 2016 l'importo passerà a Euro 5,5; a partire dal 1° settembre 2022 l'importo passerà a Euro 6,50; a partire dal 1° gennaio 2025 l'importo passerà a Euro 7,50."
+            },
+            "transformation": "A fixed amount for each night shift of at least 6 hours between 22 and 6, on top of the night-shift percentage (SupplementBand.added): 5,50 from 1.4.2016, 6,50 from 1.9.2022, 7,50 from 1.1.2025; the caller counts only the shifts of 6 hours or more. The same amounts in CNEL 135749 p. 93 up to 6,50 (p. 93) and in the renewal of 10 February 2023 (CNEL 165070, p. 12: 'Incremento da 6,50 euro a 7,50 euro [...] e da 4,50 euro a 5,50 euro [...] del CAP. XVII'); the renewal of 9 April 2026 does not change them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T13:12:33Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T13:12:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-absence-night-shift"
             }
           }
         }
@@ -20891,7 +20984,7 @@
                   "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
                   "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
                 },
-                "transformation": "41,5% on the night hours of rotating shifts from 1.7.2004; ordinary hours, the supplement only. The fixed amount per night shift of art. 20 (p. 191) is not modelled, as for the other sectors.",
+                "transformation": "41,5% on the night hours of rotating shifts from 1.7.2004; ordinary hours, the supplement only. The fixed amount per night shift of art. 20 is the added band U_NIGHT_SHIFT_FIXED.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
@@ -20985,8 +21078,153 @@
                   "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
                 }
               }
+            },
+            {
+              "code": "U_NIGHT_SHIFT_FIXED",
+              "description": "Indennità in cifra fissa per turno notturno (cap. XVII, art. 20)",
+              "work": "night_shift",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": "2022-09-01",
+                    "value": "3.50"
+                  },
+                  {
+                    "valid_from": "2022-09-01",
+                    "valid_until": "2025-01-01",
+                    "value": "4.50"
+                  },
+                  {
+                    "valid_from": "2025-01-01",
+                    "valid_until": null,
+                    "value": "5.50"
+                  }
+                ]
+              },
+              "per_shift": true,
+              "hours_paid_apart": false,
+              "added": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-192160",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                    "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+                  },
+                  "page": "189",
+                  "section": "Cap. XVII, art. 20 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "Per il lavoro effettuato in turno notturno, in aggiunta alle maggiorazioni previste per le prestazioni effettivamente svolte per un minimo di 6 ore tra le 22 e le 6, è corrisposto un importo in cifra fissa pari a Euro 1,00 per turno con decorrenza 1° gennaio 2005; [...] a partire dal 1° aprile 2016 l'importo è fissato a Euro 3,50; a partire dal 1° settembre 2022 l'importo è fissato a Euro 4,50; a partire dal 1° gennaio 2025 l'importo è fissato a Euro 5,50."
+                },
+                "transformation": "A fixed amount for each night shift of at least 6 hours between 22 and 6, on top of the night-shift percentage (SupplementBand.added): 3,50 from 1.4.2016, 4,50 from 1.9.2022, 5,50 from 1.1.2025; the caller counts only the shifts of 6 hours or more. The same amounts in CNEL 135749 p. 191 up to 6,50 (lampade e display, 4,50 from 1.9.2022) and in the renewal of 10 February 2023 (CNEL 165070, p. 12: 'Incremento da 6,50 euro a 7,50 euro [...] e da 4,50 euro a 5,50 euro [...] del CAP. XVII'); the renewal of 9 April 2026 does not change them.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T13:12:33Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T13:12:33Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-absence-night-shift"
+                }
+              }
             }
           ]
+        },
+        "absence_rules_by_category": {
+          "impiegato": {
+            "daily_divisor_method": "by_25",
+            "daily_hours": null,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                  "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                },
+                "page": "100, 161-162",
+                "section": "Art. 28, specificità settoriali lampade e display; cap. XVII art. 11, chiarimento a verbale and qualifiche speciali (scanned pages read on the image)",
+                "quote": "Specificità settoriali lampade e display: Per i lavoratori di cui al gruppo 1) e 2) per determinare la quota giornaliera dello stipendio mensile si divide lo stipendio stesso per 25 (venticinque). [...] ogniqualvolta si indicano i lavoratori di gruppo 1) si fà riferimento a quadri ed impiegati, gruppo 2) a qualifiche speciali, 3) a operai. [...] Per quanto non contemplato nella presente regolamentazione si rinvia alle disposizioni normative stabilite dal presente contratto per gli impiegati di pari livello"
+              },
+              "transformation": "In the lampade e display the daily quota of the stipendio of groups 1) (quadri, impiegati) and 2) (qualifiche speciali) is the monthly pay over 25; the operai of group 3) keep the 1/26 of the CCNL. maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply. The qualifiche speciali follow the impiegati where their rules are silent (p. 162) and art. 28 names both groups: they are impiegato for this rule; level D, whose workers are impiegati or qualifiche speciali only (p. 161: 'impiegati Liv. B-C-D-E-F-G-H-I', 'qualifiche speciali Liv. D-E-F'), is impiegato in the bundle, while levels E and F, shared with the operai, need the declared category (a qualifica speciale is declared impiegato). A day is a 25th per Monday to Saturday, never more than one monthly pay, for a partial month, a sick day and an unpaid absence alike.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T13:22:22Z",
+                "effective_from": "2021-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T13:22:22Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-absence-night-shift"
+              }
+            }
+          },
+          "quadro": {
+            "daily_divisor_method": "by_25",
+            "daily_hours": null,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                  "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                },
+                "page": "100, 161-162",
+                "section": "Art. 28, specificità settoriali lampade e display; cap. XVII art. 11, chiarimento a verbale and qualifiche speciali (scanned pages read on the image)",
+                "quote": "Specificità settoriali lampade e display: Per i lavoratori di cui al gruppo 1) e 2) per determinare la quota giornaliera dello stipendio mensile si divide lo stipendio stesso per 25 (venticinque). [...] ogniqualvolta si indicano i lavoratori di gruppo 1) si fà riferimento a quadri ed impiegati, gruppo 2) a qualifiche speciali, 3) a operai. [...] Per quanto non contemplato nella presente regolamentazione si rinvia alle disposizioni normative stabilite dal presente contratto per gli impiegati di pari livello"
+              },
+              "transformation": "In the lampade e display the daily quota of the stipendio of groups 1) (quadri, impiegati) and 2) (qualifiche speciali) is the monthly pay over 25; the operai of group 3) keep the 1/26 of the CCNL. maintainer decision of 2026-12-06: the text is explicit, so the worker-favourable criterion does not apply. The qualifiche speciali follow the impiegati where their rules are silent (p. 162) and art. 28 names both groups: they are impiegato for this rule; level D, whose workers are impiegati or qualifiche speciali only (p. 161: 'impiegati Liv. B-C-D-E-F-G-H-I', 'qualifiche speciali Liv. D-E-F'), is impiegato in the bundle, while levels E and F, shared with the operai, need the declared category (a qualifica speciale is declared impiegato). A day is a 25th per Monday to Saturday, never more than one monthly pay, for a partial month, a sick day and an unpaid absence alike.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T13:22:22Z",
+                "effective_from": "2021-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T13:22:22Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-absence-night-shift"
+              }
+            }
+          }
+        }
+      }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_26",
+      "daily_hours": null,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          "page": "96, 100",
+          "section": "Art. 23 (festività cadenti di domenica) and art. 28 (retribuzione oraria, specificità lampade e display)",
+          "quote": "Qualora taluna delle festività di cui alle lettere b) e c) cada di domenica, è dovuta ai lavoratori, in aggiunta alla retribuzione mensile, una giornata di retribuzione nella misura di 1/25 della retribuzione mensile [...] A partire dal 1° gennaio 2001 la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173. [...] Specificità settoriali lampade e display: Per i lavoratori di cui al gruppo 1) e 2) per determinare la quota giornaliera dello stipendio mensile si divide lo stipendio stesso per 25 (venticinque)."
+        },
+        "transformation": "The CCNL sets no daily quota of an absence for the general sectors: art. 28 gives the hourly pay (over 173), and the 1/25 of art. 23 and of the trasferta (art. 40) price a day paid on top of the monthly pay. By maintainer decision of 2026-12-06, following the decisions for Legno-lapidei artigianato (2026-12-05) and Materiali da costruzione Confapi (2026-12-06): a day of absence is the monthly pay over 26, the quota that deducts the least. The lampade e display quadri, impiegati and qualifiche speciali divide by 25 (art. 28; subsector_rules.lampade_display.absence_rules_by_category).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T13:12:33Z",
+          "effective_from": "2021-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T13:12:33Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-absence-night-shift"
         }
       }
     }

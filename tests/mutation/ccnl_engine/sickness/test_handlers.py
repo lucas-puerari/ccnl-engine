@@ -350,14 +350,16 @@ class _OneTwentyFifth(BundledKnowledgeRepository):
         return ccnl.model_copy(update={"work_rules": rules})
 
 
-def test_a_quota_of_one_25th_sets_no_daily_quota() -> None:
-    """A CCNL that states 1/25 but not which days are payable pays no sick day."""
+def test_a_quota_of_one_25th_counts_the_mondays_to_saturdays() -> None:
+    """A quota of 1/25: carenza 9-11 March, then 12-13 March, each a 25th."""
     request = _req(3, _MARCH, slug="concia-unic", level="D2")
-    result = calculate_period(
-        request, repo=_OneTwentyFifth(), resolver=bundled_policies()
-    )
-    assert _decision(result).reason_code == "sickness_daily_quota_missing"
-    assert _sick(result) == {}
+    inputs = _decision(
+        calculate_period(request, repo=_OneTwentyFifth(), resolver=bundled_policies())
+    ).inputs
+    assert inputs["divisor_method"] == "by_25"
+    segments = str(inputs["segments"])
+    assert "carenza:index=1:units=3:" in segments
+    assert "indemnified:index=4:units=2:" in segments
 
 
 def test_month_hours_quota_counts_the_working_days_of_the_month() -> None:
