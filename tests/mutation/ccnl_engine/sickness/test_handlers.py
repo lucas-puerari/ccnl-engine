@@ -812,6 +812,28 @@ class TestCommercioApprentice:
         } <= self._codes(result)
 
 
+def test_the_abi_comporto_of_each_illness_has_no_window_limitation() -> None:
+    """ABI Art. 66 c. 1 keeps the job for each illness and its relapses.
+
+    The 48-month summed counting is the alternative of c. 2: without it an
+    unrelated January episode is no window limitation.
+    """
+    relapse = sickness_episode("m", date(2026, 3, 2), date(2026, 3, 3), "f")
+    result = calculate_period(
+        _req(
+            3,
+            relapse,
+            opening=_after_january_and_february(),
+            slug="bancari-abi",
+            level="3A1",
+            category=WorkerCategory.IMPIEGATO,
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert "sickness_cumulation_window" not in {lim.id for lim in result.limitations}
+
+
 def test_the_agricultural_comporto_left_to_equity_counts_one_episode() -> None:
     """Operai agricoli arts. 61-62: 180 days, no window, none in the law.
 

@@ -325,11 +325,6 @@
     "agreement/autoferrotranvieri-internavigatori.json": [
       "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
     ],
-    "agreement/bancari-abi.json": [
-      "bancari-abi/abi_remaining_sickness_exceptions",
-      "bancari-abi/apprentice_net_equivalent_allowance",
-      "bancari-abi/scatti_freeze_2013_2014"
-    ],
     "agreement/bcc-credito-cooperativo.json": [
       "bcc-credito-cooperativo/movement_loyalty_award",
       "bcc-credito-cooperativo/pre_1998_cohort_scatti"

@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 101/136 CCNLs**; complete except declared residuals: 0. Bundle: 79 weak rules, 146 open limitations (146 with a monetary impact), 9 declared residuals.
+**Complete: 102/136 CCNLs**; complete except declared residuals: 0. Bundle: 79 weak rules, 143 open limitations (143 with a monetary impact), 9 declared residuals.
 
 ## Declared window
 
@@ -91,7 +91,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [autoscuole-unasca](../contracts/autoscuole-unasca.md) | `servizi-automobilistici` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [autostrade-trafori](../contracts/autostrade-trafori.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [aziende-termali-federterme](../contracts/aziende-termali-federterme.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [bancari-abi](../contracts/bancari-abi.md) | `credito` | exploratory | 2026-03-31 | 4 rows | 4 open requirements; 2 monetary limitations; 2 outside_input limitations; 3 non-native capabilities |
+| [bancari-abi](../contracts/bancari-abi.md) | `credito` | exploratory | 2026-03-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [bcc-credito-cooperativo](../contracts/bcc-credito-cooperativo.md) | `credito` | exploratory | — | 2 rows | 2 open requirements; 2 outside_input limitations; 2 non-native capabilities |
 | [calzaturiero-assocalzaturifici](../contracts/calzaturiero-assocalzaturifici.md) | `pelli-calzature` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [carta-cartone-assocarta](../contracts/carta-cartone-assocarta.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

@@ -284,7 +284,7 @@ def test_the_cumulation_window_covers_the_per_episode_ccnls(
 
     A CCNL with a cumulation, or with a comporto over the calendar year or
     over windows, counts the sickness of several episodes and never takes
-    its path.
+    its path; nor does one whose comporto is of each illness (ABI).
     """
     limitations = {lim.id: lim for lim in load_engine_limitations()}
     window, equity = limitations[CUMULATION_LIMITATION], limitations[CUMULATION_EQUITY]
@@ -304,5 +304,13 @@ def test_the_cumulation_window_covers_the_per_episode_ccnls(
         and (rules := ccnl.work_rules.sickness_rules) is not None
         and rules.comporto_by_equity
     }
-    assert set(window.rulesets) == per_episode - by_equity
+    per_illness = {
+        ccnl.meta.ccnl_id
+        for ccnl in ccnls
+        if ccnl.work_rules is not None
+        and (rules := ccnl.work_rules.sickness_rules) is not None
+        and rules.comporto_per_illness
+    }
+    assert per_illness == {"bancari-abi"}
+    assert set(window.rulesets) == per_episode - by_equity - per_illness
     assert set(equity.rulesets) == by_equity

@@ -11,6 +11,8 @@ episodes:
   in 20, twelve in 24 above three and a half years);
 - the comporto of one illness by the worker's seniority, in place of
   ``max_duration_days`` (ABI Art. 66 c. 1: 6 to 22 months);
+- past a comporto summed over windows, the statutory pay the last illness
+  keeps (ABI Art. 66 c. 3: R.D.L. 1825/1924);
 - the carenza: paid at a lower rate from the n-th event of the year
   (:class:`~ccnl_engine.sickness.integration.condition.models.CarenzaByEvent`).  A
   relapse continues its event; an event the CCNL exempts is not counted.
@@ -32,6 +34,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
+from ccnl_engine.sickness.cumulation.year.minimum import hospital_days, last_period
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 
 if TYPE_CHECKING:
@@ -50,18 +53,6 @@ _ONE = Decimal(1)
 def _overlap(episode: SicknessEpisode, first: date, last: date) -> int:
     span = episode.within(first, last)
     return 0 if span is None else (span[1] - span[0]).days + 1
-
-
-def _hospital(episode: SicknessEpisode, first: date, last: date) -> int:
-    """Return the hospital days of ``episode`` from ``first`` to ``last``.
-
-    Returns:
-        The days of its stated stays within the span, zero without stays.
-    """
-    return sum(
-        max(0, (min(end, last) - max(start, first)).days + 1)
-        for start, end in episode.hospital_stays or ()
-    )
 
 
 @dataclass(frozen=True)
@@ -121,7 +112,7 @@ class YearTreatment:
         first = window.first_day(day, [e.started_on for e in episodes])
         days = self.days_from(first, day)
         if window.hospital_excluded:
-            days -= sum(_hospital(e, first, day) for e in episodes)
+            days -= sum(hospital_days(e, first, day) for e in episodes)
         return days
 
     @cached_property
@@ -253,11 +244,12 @@ class YearTreatment:
             window
         )
         serious = self._serious_rate(day, count)
-        return CcnlDay(
+        treatment = CcnlDay(
             beyond_comporto=count > limit or summed,
             rate=self.target_rate(index) if serious is None else serious,
             carenza_rate=self.carenza_rate if serious is None else serious,
         )
+        return last_period(self.rules, self._months, index, treatment)
 
     def _count(self, index: int, day: date) -> int:
         """Count the day against one illness, excluding qualifying treatment.
