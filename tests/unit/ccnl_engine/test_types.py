@@ -150,3 +150,11 @@ def test_a_frozen_dict_pickles_to_an_equal_frozen_dict() -> None:
 
     assert restored == frozen
     assert type(restored) is FrozenDict
+
+
+def test_a_frozen_dict_hashes_by_its_items() -> None:
+    """Equal mappings hash alike; an unhashable value cannot be hashed."""
+    assert hash(FrozenDict({"a": 1, "b": 2})) == hash(FrozenDict({"b": 2, "a": 1}))
+    assert hash(FrozenDict({"a": 1})) == hash(frozenset({("a", 1)}))
+    with pytest.raises(TypeError):
+        hash(FrozenDict({"a": [1]}))

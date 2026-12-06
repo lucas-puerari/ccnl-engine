@@ -146,6 +146,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py and "
         "test_rollout.py compare stated and unknown dates directly"
     ),
+    "EmployerProfile.options": (
+        "no bundled CCNL declares an option without a default, and the cases "
+        "run the Concia D2, which declares none; tests/mutation/ccnl_engine/"
+        "compensation/sunday_holiday/test_patron_option.py exercises the "
+        "missing choice and the stated one"
+    ),
     "EmployerProfile.contractual_funds": (
         "read only by a CCNL with health_funds, which the cases do not run; "
         "tests/mutation/ccnl_engine/fund/health/test_services.py shows its "

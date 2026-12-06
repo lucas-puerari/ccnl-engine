@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.equalisation.rules import pay_above_issue
 from ccnl_engine.compensation.presence.issues import presence_issues
+from ccnl_engine.compensation.sunday_holiday.issues import patron_option_issue
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -270,8 +271,8 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
 
     Returns:
         The full time, no-pay, roles, provincial element, company premium,
-        INPS sector, CIGO activity, sub-sector and provincial table issues,
-        each ``None`` when not raised.
+        INPS sector, CIGO activity, sub-sector, provincial table and patron
+        option issues, each ``None`` when not raised.
     """
     return (
         level_start_issue(ctx),
@@ -287,4 +288,5 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         cigo_activity_issue(ctx),
         subsector_issue(ctx),
         territorial_issue(ctx),
+        patron_option_issue(ctx),
     )
