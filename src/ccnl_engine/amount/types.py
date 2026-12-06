@@ -77,9 +77,11 @@ class _AmountsInput:
     ``fixed_term_in_year`` tells whether one of them is fixed-term, which
     sets the art. 13 c. 1 lett. a) TUIR minimum at 1,380 EUR.
     ``period_days`` are the days of the pay period of a regular run, zero
-    for any other run.  ``event_separate_base`` is the part of
-    ``event_irpef_base`` withheld apart from the pay of the period (art. 23
-    c. 2 lett. b) DPR 600/1973), and so is the whole of an
+    for any other run.  ``fpls_days`` are the FPLS days of a fixed term
+    under the sickness and maternity ceiling, ``None`` outside it.
+    ``event_separate_base`` is the part of ``event_irpef_base`` withheld
+    apart from the pay of the period (art. 23 c. 2 lett. b) DPR 600/1973),
+    and so is the whole of an
     :attr:`additional_month` run.  ``event_apart_inps_base`` is the part
     of ``event_inps_base`` taxed apart (art. 17 TUIR): its employee
     contributions are no deduction of the ordinary taxable.
@@ -141,6 +143,7 @@ class _AmountsInput:
     fixed_term_in_year: bool = False
     extra_tfr_quota: Decimal = Decimal(0)
     period_days: int = 0
+    fpls_days: Decimal | None = None
     event_separate_base: Decimal = Decimal(0)
     event_apart_inps_base: Decimal = Decimal(0)
     recovery_plan: RecoveryPlan | None = None
