@@ -111,13 +111,18 @@
       },
       {
         "kind": "source",
-        "text": "COMPORTO EXCLUSIONS (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): art. 43 B c. 3 (PDF p. 118) leaves the hospital stays, day hospital and home hospitalisation included, out of the 365 days 'fino ad un massimo complessivo di 120 giorni di calendario nel medesimo arco temporale' of 1,095 days; c. 4 (pp. 118-119) leaves out, for the serious illnesses that need life-saving or invasive and prolonged therapies, the stays 'ed i giorni di assenza direttamente correlati alle citate terapie' up to 300; art. 14 c. 14 (p. 42) gives the apprentice 240 days with exclusions 'pari rispettivamente a 80 e 200 giorni nelle fattispecie di cui all'art. 43, lett B), commi 3 e 4'. Modelled as comporto_windows exclusions (the stays of SicknessEpisode.hospital_stays, the therapy days of excluded_comporto_days on a serious_illness episode) and the apprentice window (contract_type apprentice). The window stays of 1,095 calendar days: the days are left out of the count, not of the window. Each day counts once; the days of a serious illness count against the 300 only, so 120 and 300 are not summed for the same illness, while separate illnesses each use their own maximum, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The apprentice clause names 'ricovero ospedaliero e/o day hospital' but refers to the cases of cc. 3 and 4: home hospitalisation and therapy days count for the apprentice too, by the same decision. Not modelled: the short-sickness deductions of art. 43 G (35 and 45 EUR an event and double counting from the 12th event when the yearly absence rate of the company reaches 4.7%), facts of the company.",
+        "text": "COMPORTO EXCLUSIONS (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): art. 43 B c. 3 (PDF p. 118) leaves the hospital stays, day hospital and home hospitalisation included, out of the 365 days 'fino ad un massimo complessivo di 120 giorni di calendario nel medesimo arco temporale' of 1,095 days; c. 4 (pp. 118-119) leaves out, for the serious illnesses that need life-saving or invasive and prolonged therapies, the stays 'ed i giorni di assenza direttamente correlati alle citate terapie' up to 300; art. 14 c. 14 (p. 42) gives the apprentice 240 days with exclusions 'pari rispettivamente a 80 e 200 giorni nelle fattispecie di cui all'art. 43, lett B), commi 3 e 4'. Modelled as comporto_windows exclusions (the stays of SicknessEpisode.hospital_stays, the therapy days of excluded_comporto_days on a serious_illness episode) and the apprentice window (contract_type apprentice). The window stays of 1,095 calendar days: the days are left out of the count, not of the window. Each day counts once; the days of a serious illness count against the 300 only, so 120 and 300 are not summed for the same illness, while separate illnesses each use their own maximum, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The apprentice clause names 'ricovero ospedaliero e/o day hospital' but refers to the cases of cc. 3 and 4: home hospitalisation and therapy days count for the apprentice too, by the same decision.",
         "capability": "sickness"
       },
       {
         "kind": "source",
         "capability": "shift_work",
         "text": "SHIFT ALLOWANCE (art. 32 lett. g, testo consolidato, PDF pp. 103-104, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): rotating continuous shifts on 24 hours, 3.65% of the monthly base parametrale with the Sunday rest moved, 2.45% with the Sunday rest, paid 1/22 a day on three shifts and 1/26 on four; the companies that apply the CCNL as the renewal of the Assoambiente CCNL of 6 December 2016 keep art. 33 lett. a of that CCNL (Appendix B, p. 195): 3.65% of the daily base parametrale, the monthly over 26 (art. 28 c. 2), for each day of a continuous cycle on three shifts over seven days. Modelled as supplement_bands of day_shift and night_shift paid per turn, each regime a service (ShiftWorkEvent.service) the employer states. Onnicomprensive: no hours paid apart; the Sundays worked take the 7 EUR of lett. c instead."
+      },
+      {
+        "kind": "source",
+        "capability": "sickness",
+        "text": "SHORT SICKNESS (art. 43 G c. 1, testo consolidato, PDF p. 121, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): in the year after one whose company absence rate reached 4.7%, the short events (at most 5 days) cost 35 EUR from the 6th of the year (the 5th past 13 days), 45 EUR from the 9th, and count twice towards the comporto from the 12th, never touching the INPS indemnity, in proportion to part-time hours (work_rules.sickness_rules.short_absence_deductions). The rate is a fact of the employer: the option short_sickness_deductions (EmployerProfile.options) applies them; without a stated choice they are not applied, with a non-blocking notice on a short event (maintainer decision of 2026-12-06)."
       }
     ]
   },
@@ -1174,6 +1179,41 @@
           "verification_status": "verified",
           "verified_by": "claude-opus-5-5",
           "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-inps-fund"
+        }
+      }
+    },
+    "employer_options": {
+      "short_sickness_deductions": {
+        "choices": [
+          "not_applied",
+          "applied"
+        ],
+        "default": "not_applied",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "121",
+            "section": "Art. 43 G c. 1 - Malattia di breve durata",
+            "quote": "1. A fronte di un tasso medio annuo di assenza per malattia o infortunio non sul lavoro uguale o superiore al 4,7%, rilevato dall'azienda e comunicato ai soggetti sindacali competenti [...] alla data del 31 dicembre di ciascun anno, l'azienda, nell'anno solare successivo, effettuerà, per ogni episodio di malattia o infortunio non sul lavoro di durata pari o inferiore a 5 giorni di assenza, le seguenti trattenute retributive, fatto comunque salvo quanto indennizzato dall'INPS: a) a partire dal 6º evento morboso (ovvero dal 5º se le assenze complessivamente considerate hanno comunque già superato i 13 giorni di calendario anche non continuativi): trattenuta di 35 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale in relazione all'orario di lavoro contrattuale individuale; b) dal 9º evento morboso in poi: trattenuta di 45 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale [...]; c) a partire dal 12º evento morboso, in aggiunta alla misura precedente, le giornate di assenza verranno computate in via definitiva in misura doppia ai fini del raggiungimento dei limiti del periodo di comporto contrattuale."
+          },
+          "transformation": "The deductions hold in the year after one whose company absence rate reached 4.7%, a fact of the employer the CCNL fixes no default for: without a stated choice they are not applied, by maintainer decision of 2026-12-06 (general criterion: an option without a contractual default applies the worker-favourable default with a non-blocking notice); a short event of the run has the notice short_sickness_deductions_unstated.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-short-sickness"
+          }
         }
       }
     }
@@ -5767,7 +5807,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "2ab4908c4cb2727757709bd32cdcbe7aca8e3e8464d2a03f8594fd8d334b9bc2",
+    "source_hash": "7391620af53714cec9a297cf9a188752613ef9fff69a56dc54b5d81459e8ee0b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6731,7 +6771,50 @@
             }
           }
         }
-      ]
+      ],
+      "short_absence_deductions": {
+        "max_days": 5,
+        "bands": [
+          {
+            "from_event": 6,
+            "amount": "35.00"
+          },
+          {
+            "from_event": 9,
+            "amount": "45.00"
+          }
+        ],
+        "early_from_event": 5,
+        "early_after_days": 13,
+        "double_from_event": 12,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "121",
+            "section": "Art. 43 G c. 1 - Malattia di breve durata",
+            "quote": "1. A fronte di un tasso medio annuo di assenza per malattia o infortunio non sul lavoro uguale o superiore al 4,7%, rilevato dall'azienda e comunicato ai soggetti sindacali competenti [...] alla data del 31 dicembre di ciascun anno, l'azienda, nell'anno solare successivo, effettuerà, per ogni episodio di malattia o infortunio non sul lavoro di durata pari o inferiore a 5 giorni di assenza, le seguenti trattenute retributive, fatto comunque salvo quanto indennizzato dall'INPS: a) a partire dal 6º evento morboso (ovvero dal 5º se le assenze complessivamente considerate hanno comunque già superato i 13 giorni di calendario anche non continuativi): trattenuta di 35 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale in relazione all'orario di lavoro contrattuale individuale; b) dal 9º evento morboso in poi: trattenuta di 45 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale [...]; c) a partire dal 12º evento morboso, in aggiunta alla misura precedente, le giornate di assenza verranno computate in via definitiva in misura doppia ai fini del raggiungimento dei limiti del periodo di comporto contrattuale."
+          },
+          "transformation": "Short events: the episodes of at most 5 calendar days that start in the calendar year, a relapse continuing its event. Their rank counts the short events alone and the 13 days are the sick days of the earlier short events, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). 35 EUR from the 6th (the 5th past 13 days), 45 EUR from the 9th, days counted twice towards the comporto from the 12th; taken once, from the employer pay of the event, never from the INPS indemnity; in proportion to the hours of a part-time worker. Applied only when the employer states the option short_sickness_deductions.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-short-sickness"
+          }
+        }
+      }
     },
     "insured_absence": {
       "maternity": {
@@ -7348,6 +7431,28 @@
         "checked": [
           "work_rules.sickness_rules",
           "coverage.notes.comporto_exclusion_caps"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-short-sickness",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The short-sickness deductions and double counting of art. 43 G.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The file did not model art. 43 G; it is now an employer option, unapplied by default with a notice."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules.short_absence_deductions",
+          "parameters.employer_options.short_sickness_deductions"
         ]
       }
     ]

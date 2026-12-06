@@ -34,6 +34,7 @@ from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from ccnl_engine.sickness.short.rules import doubled_days
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -112,7 +113,10 @@ class YearTreatment:
         days = self.days_from(first, day)
         if window.hospital_excluded:
             days -= sum(hospital_days(e, first, day) for e in episodes)
-        return days - excluded_days(window, episodes, first, day)
+        doubled = doubled_days(
+            self.rules.short_absence_deductions, episodes, first, day
+        )
+        return days - excluded_days(window, episodes, first, day) + doubled
 
     @cached_property
     def _months(self) -> int:

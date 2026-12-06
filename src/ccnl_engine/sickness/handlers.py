@@ -53,6 +53,7 @@ from ccnl_engine.sickness.pay.handlers import (
     EpisodePay,
     episode_pay,
 )
+from ccnl_engine.sickness.short.rules import short_notice, with_short_deduction
 
 if TYPE_CHECKING:
     from datetime import date
@@ -190,8 +191,10 @@ def _handle_sickness_episode(
     """
     terms = ctx.sickness
     span = _span(event, terms)
-    pay = episode_pay(event, span, terms)
+    pay = with_short_deduction(episode_pay(event, span, terms), event, span, terms)
     issues = episode_issues(event, pay, terms)
+    notice = short_notice(terms.short_unstated, event)
+    issues = issues if notice is None else (*issues, notice)
     rules = terms.rules
     if rules is not None and terms.holidays is not None:
         employer = None if ctx.insured is None else ctx.insured.employer

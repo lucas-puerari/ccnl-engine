@@ -1,0 +1,266 @@
+"""Igiene ambientale art. 43 G: deductions on the short sickness events.
+
+35 EUR from the 6th short event of the year (the 5th past 13 days of the
+earlier ones), 45 EUR from the 9th, the days counted twice towards the
+comporto from the 12th; never from the INPS indemnity; part time in
+proportion.  The employer applies them with an option; without a choice
+they are not applied and a short event has a notice.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+from pydantic import ValidationError
+
+from ccnl_engine import EmployerProfile, Employment, Headcount
+from ccnl_engine.agreement.types import TaxSector
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WeeklyHours,
+)
+from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
+from ccnl_engine.sickness.pay.handlers import EpisodePay
+from ccnl_engine.sickness.short.models import ShortSicknessDeductions
+from ccnl_engine.sickness.short.rules import (
+    applied_rules,
+    doubled_days,
+    short_notice,
+    short_rank,
+    with_short_deduction,
+)
+from ccnl_engine.sickness.term.rules import SicknessTerms
+from tests.knowledge.ccnl_engine.support import regular_period
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.sickness.day.models import SickPayRules
+    from ccnl_engine.sickness.integration.models import SicknessRules
+
+
+def _load() -> tuple[SicknessRules, ShortSicknessDeductions]:
+    rules = load_ccnl("igiene-ambientale-utilitalia").work_rules
+    assert rules is not None
+    sickness = rules.sickness_rules
+    assert sickness is not None
+    spec = sickness.short_absence_deductions
+    assert spec is not None
+    return sickness, spec
+
+
+_SICKNESS, _SPEC = _load()
+_START = date(2026, 1, 5)
+_D = Decimal
+
+
+def _short(n: int, days: int = 2, relapse_of: str | None = None) -> SicknessEpisode:
+    first = _START + timedelta(days=10 * n)
+    return SicknessEpisode(
+        f"e{n}", first, first + timedelta(days=days - 1), relapse_of=relapse_of
+    )
+
+
+def _earlier(count: int, days: int = 2) -> tuple[SicknessEpisode, ...]:
+    return tuple(_short(n, days) for n in range(count))
+
+
+@pytest.mark.parametrize(
+    ("rank", "days", "amount"),
+    [
+        (4, 30, "0"),
+        (5, 13, "0"),
+        (5, 14, "35.00"),
+        (6, 0, "35.00"),
+        (8, 0, "35.00"),
+        (9, 0, "45.00"),
+        (12, 0, "45.00"),
+    ],
+)
+def test_the_amount_by_rank(rank: int, days: int, amount: str) -> None:
+    """35 from the 6th (the 5th past 13 days), 45 from the 9th."""
+    assert _SPEC.amount(rank, days) == Decimal(amount)
+
+
+def test_the_rank_counts_the_short_events_of_the_year() -> None:
+    """A long episode, a relapse and an event of 2025 are not counted."""
+    long = SicknessEpisode("long", date(2026, 3, 1), date(2026, 3, 20))
+    relapse = _short(3, relapse_of="e2")
+    old = SicknessEpisode("old", date(2025, 12, 1), date(2025, 12, 2))
+    now = _short(9)
+    assert short_rank(_SPEC, now, (*_earlier(3), long, relapse, old)) == (4, 6)
+
+
+def _terms(
+    history: tuple[SicknessEpisode, ...],
+    spec: ShortSicknessDeductions | None = _SPEC,
+) -> SicknessTerms:
+    sick = _SICKNESS.model_copy(update={"short_absence_deductions": spec})
+    rules = cast("SickPayRules", SimpleNamespace(ccnl=sick))
+    return SicknessTerms(history=SicknessHistory(history), rules=rules)
+
+
+def _pay(carenza: str = "20", integration: str = "100") -> EpisodePay:
+    return EpisodePay(
+        (), (), Decimal(200), Decimal(80), Decimal(integration), Decimal(carenza)
+    )
+
+
+def test_the_deduction_from_the_waiting_days_then_the_integration() -> None:
+    """The 6th event: 35, 20 from the carenza and 15 from the integration."""
+    episode = _short(5)
+    span = (episode.started_on, episode.ended_on)
+    pay = with_short_deduction(_pay(), episode, span, _terms(_earlier(5)))
+    assert pay is not None
+    assert (pay.carenza, pay.integration, pay.inps) == (_D(0), _D(85), _D(80))
+
+
+def test_never_the_inps_indemnity() -> None:
+    """The 9th event, 45, against 30 of employer pay: 30."""
+    episode = _short(8)
+    span = (episode.started_on, episode.ended_on)
+    pay = with_short_deduction(_pay("10", "20"), episode, span, _terms(_earlier(8)))
+    assert pay is not None
+    assert (pay.carenza, pay.integration, pay.inps) == (_D(0), _D(0), _D(80))
+
+
+@pytest.mark.parametrize("case", ["no_rule", "long", "later_run", "no_pay"])
+def test_no_deduction(case: str) -> None:
+    """No rule, a long episode, a run after its first day, or no pay."""
+    episode = _short(5, days=6) if case == "long" else _short(5)
+    first = episode.started_on + timedelta(days=1 if case == "later_run" else 0)
+    terms = _terms(_earlier(5), None if case == "no_rule" else _SPEC)
+    pay = None if case == "no_pay" else _pay()
+    assert with_short_deduction(pay, episode, (first, episode.ended_on), terms) == pay
+
+
+def test_the_days_count_twice_from_the_twelfth_event() -> None:
+    """Twelve events of 2 days: the 12th counts its 2 days again."""
+    episodes = _earlier(12)
+    last = episodes[-1].ended_on
+    assert doubled_days(_SPEC, episodes, _START, last) == 2
+    assert doubled_days(_SPEC, episodes, _START, last - timedelta(days=5)) == 0
+    assert doubled_days(None, episodes, _START, last) == 0
+    no_double = _SPEC.model_copy(update={"double_from_event": None})
+    assert doubled_days(no_double, episodes, _START, last) == 0
+
+
+def test_the_notice_of_a_short_event() -> None:
+    """Only a short event under deductions left unstated."""
+    notice = short_notice(_SPEC, _short(0))
+    assert notice is not None
+    assert not notice.blocks
+    assert short_notice(_SPEC, _short(0, days=6)) is None
+    assert short_notice(None, _short(0)) is None
+
+
+def _ctx(
+    options: dict[str, str], weekly: int | None = None, full: int | None = None
+) -> RunContext:
+    request = SimpleNamespace(
+        employer=SimpleNamespace(options=options),
+        weekly_hours=None if weekly is None else WeeklyHours(Decimal(weekly)),
+        full_time_weekly_hours=None if full is None else WeeklyHours(Decimal(full)),
+    )
+    contract = SimpleNamespace(ccnl=load_ccnl("igiene-ambientale-utilitalia"))
+    return cast("RunContext", SimpleNamespace(request=request, contract=contract))
+
+
+_APPLIED = {"short_sickness_deductions": "applied"}
+
+
+@pytest.mark.parametrize(
+    ("options", "weekly", "full", "first", "notice"),
+    [
+        ({}, None, None, None, True),
+        ({"short_sickness_deductions": "not_applied"}, None, None, None, False),
+        (_APPLIED, None, None, "35.00", False),
+        (_APPLIED, 38, 38, "35.00", False),
+        (_APPLIED, 19, None, "35.00", False),
+        (_APPLIED, 19, 38, "17.500", False),
+    ],
+)
+def test_the_option(
+    options: dict[str, str],
+    weekly: int | None,
+    full: int | None,
+    first: str | None,
+    notice: bool,
+) -> None:
+    """Applied when stated (part time in proportion), else a notice."""
+    rules, unstated = applied_rules(_SICKNESS, _ctx(options, weekly, full))
+    assert rules is not None
+    spec = rules.short_absence_deductions
+    assert (None if spec is None else spec.bands[0].amount) == (
+        None if first is None else Decimal(first)
+    )
+    assert (unstated is not None) is notice
+
+
+def test_without_a_rule_the_option_is_not_read() -> None:
+    """A CCNL without short deductions, or without sickness rules."""
+    plain = _SICKNESS.model_copy(update={"short_absence_deductions": None})
+    assert applied_rules(plain, _ctx({})) == (plain, None)
+    assert applied_rules(None, _ctx({})) == (None, None)
+
+
+def test_a_proportional_rule_needs_the_hours() -> None:
+    """A rule not in proportion keeps its amounts for part time."""
+    fixed = _SPEC.model_copy(update={"part_time_proportional": False})
+    sick = _SICKNESS.model_copy(update={"short_absence_deductions": fixed})
+    rules, _ = applied_rules(sick, _ctx(_APPLIED, 19, 38))
+    assert rules is not None
+    assert rules.short_absence_deductions == fixed
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {
+            "bands": [
+                {"from_event": 9, "amount": "45"},
+                {"from_event": 6, "amount": "35"},
+            ]
+        },
+        {"bands": [{"from_event": 6, "amount": "35"}], "early_from_event": 5},
+    ],
+    ids=["decreasing", "early_alone"],
+)
+def test_the_model_checks(data: dict[str, object]) -> None:
+    """Bands increase in rank; the early rule has both parts."""
+    with pytest.raises(ValidationError):
+        ShortSicknessDeductions.model_validate({
+            "max_days": 5,
+            "provenance": {"status": "missing"},
+            **data,
+        })
+
+
+def test_a_run_notices_a_short_event_and_stays_payable() -> None:
+    """No choice stated: not applied, a notice that does not block."""
+    hired = date(2026, 1, 1)
+    employment = Employment(
+        ccnl_id="igiene-ambientale-utilitalia",
+        level_code="C1",
+        contract_type=Permanent(),
+        employment_period=EmploymentPeriod(hired, None),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        pension_fund=NoPensionFund(),
+    )
+    episode = SicknessEpisode(
+        "e", date(2026, 3, 10), date(2026, 3, 12), inps_recognized=True
+    )
+    employer = EmployerProfile(headcount=Headcount(30), inps_sector=TaxSector.INDUSTRIA)
+    result = regular_period(
+        employment=employment, month=3, events=(episode,), employer=employer
+    )
+    codes = {i.code for i in result.notices}
+    assert "short_sickness_deductions_unstated" in codes
