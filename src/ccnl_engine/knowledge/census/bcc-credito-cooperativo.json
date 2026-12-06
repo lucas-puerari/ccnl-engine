@@ -1,38 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "bcc-credito-cooperativo",
-  "requirements": [
-    {
-      "id": "movement_loyalty_award",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 102 (2024 CCNL, PDF p. 117): the once-only loyalty award is paid in the month 25 cumulative years of cooperative-banking movement service are reached, only at QD3/QD4, at 90.66% of the enumerated monthly salary items. The caller must state movement service in Employment.seniority, including earlier employers and breaks. The monthly run-chain may include items outside the enumerated base (salary, seniority increment, restructuring amount per increment, increment/table difference allowances, deputy-director and branch-manager allowances); the engine cannot restrict the award base to those items.",
-      "calculation": "ccnl/bcc-credito-cooperativo:coverage.notes",
-      "state": "absent",
-      "remediation": "Restrict the award base to the Art. 102 enumerated salary items; supply a movement-specific credited seniority fact rather than general increment seniority when these differ.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "bcc-credito-cooperativo/movement_loyalty_award"
-        ]
-      }
-    },
-    {
-      "id": "pre_1998_cohort_scatti",
-      "institute": "seniority",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SCATTI: at most 8 for the 1st and 2nd level of the quadri direttivi and for the aree professionali, 7 for the 3rd and 4th level of the quadri (Art. 101, Art. 113); 12 (9 for the 3rd and 4th level of the quadri) for the staff in service on 31 December 1997 (seniority_increments.in_service_cohort), read from the stated employment period (the caller states a period covering 31 December 1997 only for a worker in service on that day). Not modelled: the 'ulteriore aumento periodico' after the 12th scatto (Allegato A §5: 8.68 for the quadri and the 3a area, 7.35, 6.19 and 6.69 for the 2a and 1a), reached at the earliest in mid-2033 by a worker hired in 1997 (48 months, a 30-month scatto in progress in 2001, then every 36); the 30-month scatto in progress at the change of cadence of 2001.",
-      "calculation": "ccnl/bcc-credito-cooperativo:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the further increase of Allegato A §5 from the 12th scatto of the 1997 cohort.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "bcc-credito-cooperativo/pre_1998_cohort_scatti"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

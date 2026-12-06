@@ -129,11 +129,55 @@ def test_hourly_quota_without_its_figures_is_no_rule(
     assert proration is None
 
 
-def test_a_quota_of_one_25th_has_no_proration() -> None:
-    """The CCNL states 1/25 but not which days are payable: no rule applies."""
+def test_a_quota_of_one_25th_pays_the_mondays_to_saturdays() -> None:
+    """15-30 June 2026: 14 Mondays to Saturdays at a 25th."""
     span = (date(2026, 6, 15), date(2026, 6, 30))
+    proration = MonthProration.of(DailyDivisorMethod.BY_25, span)
 
-    assert MonthProration.of(DailyDivisorMethod.BY_25, span) is None
+    assert proration is not None
+    assert (proration.days, proration.divisor, proration.units) == (
+        14,
+        Decimal(25),
+        Decimal(14),
+    )
+    assert proration.absent_days is None
+    assert not proration.full
+
+
+@pytest.mark.parametrize(
+    ("first", "units", "absent"),
+    [
+        # June 2026 has 26 Mondays to Saturdays, half is 13.
+        (date(2026, 6, 10), Decimal(17), 8),  # 18 present: 25 - 8 absent
+        (date(2026, 6, 16), Decimal(12), 13),  # 13 present, exactly half
+        (date(2026, 6, 17), Decimal(12), None),  # 12 present, below half
+        (date(2026, 6, 1), Decimal(25), 0),  # the whole month
+    ],
+)
+def test_past_half_the_month_the_absent_days_are_deducted(
+    first: date, units: Decimal, absent: int | None
+) -> None:
+    """Attività minerarie operai art. 9 c. 5: presences below half, else absences."""
+    span = (first, date(2026, 6, 30))
+    proration = MonthProration.of(DailyDivisorMethod.BY_25, span, absent_past_half=True)
+
+    assert proration is not None
+    assert (proration.units, proration.absent_days) == (units, absent)
+    assert proration.full is (units == Decimal(25))
+
+
+def test_absent_days_never_take_the_share_below_zero() -> None:
+    """More absent days than the divisor: nothing, not a negative share."""
+    proration = MonthProration(
+        method=DailyDivisorMethod.BY_25,
+        first=date(2026, 6, 1),
+        last=date(2026, 6, 30),
+        days=14,
+        divisor=Decimal(25),
+        absent_days=26,
+    )
+
+    assert proration.units == Decimal(0)
 
 
 @pytest.mark.parametrize(

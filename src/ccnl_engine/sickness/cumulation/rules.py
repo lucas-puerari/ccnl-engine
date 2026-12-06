@@ -28,6 +28,7 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.cumulation import limits as lim
 from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
@@ -73,11 +74,6 @@ def _restarts(episode: SicknessEpisode, ended: date | None, months: int | None) 
     if months is None or ended is None:
         return False
     return episode.started_on >= months_after(ended, months)
-
-
-def _stay_overlap(stay: tuple[date, date], first: date, last: date) -> int:
-    start, end = max(stay[0], first), min(stay[1], last)
-    return max((end - start).days + 1, 0)
 
 
 def _overlap(episode: SicknessEpisode, first: date, last: date) -> int:
@@ -169,6 +165,8 @@ class CumulativeTreatment:
         """
         if self.cumulation.reset_after_days is None:
             return self.window_days(day, self.band.pay_window_months)
+        if lim.pays_over_comporto(self.cumulation):
+            return self.comporto_count(day)
         restart = self._hospital_restart(day)
         if restart is not None:
             return (day - restart).days + 1
@@ -196,11 +194,11 @@ class CumulativeTreatment:
 
         Returns:
             The first day of the treatment chain for a comporto over the
-            chain; else the start of the band's own window in months when
-            it has one, else of the ``window_years`` of the cumulation.
+            chain, within the band's ``window_days``; else the start of the
+            band's own window, else of the ``window_years`` of the cumulation.
         """
         if self.cumulation.comporto_over_chain:
-            return self.chain[1]
+            return lim.chain_window_first(self.chain[1], self.band, day)
         if (days := self.band.window_days) is not None:
             return day - timedelta(days=days - 1)
         months = self.band.window_months
@@ -224,7 +222,7 @@ class CumulativeTreatment:
         if self.cumulation.hospital_excluded_from_counts:
             episodes = (e for e in (*self.earlier, self.episode) if self._counted(e))
             hospital = sum(
-                _stay_overlap(stay, first, day)
+                lim.stay_overlap(stay, first, day)
                 for episode in episodes
                 for stay in episode.hospital_stays or ()
             )
@@ -238,19 +236,12 @@ class CumulativeTreatment:
             :meth:`window_days` less the days of long hospital stays the
             CCNL leaves out, up to their maximum.
         """
-        days = self.window_days(day)
-        rule = self.cumulation.hospital_comporto
-        if rule is None:
-            return days
-        first = self.window_first(day)
+        first, serious = self.window_first(day), self.special_eligible()
         episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
-        stays = sum(
-            _stay_overlap(stay, first, day)
-            for e in episodes
-            for stay in e.hospital_stays or ()
-            if (stay[1] - stay[0]).days + 1 > rule.more_than_days
+        excluded = lim.hospital_excluded(
+            self.cumulation, episodes, first, day, serious=serious
         )
-        return days - min(stays, rule.max_days)
+        return self.window_days(day) - excluded
 
     def comporto_limit(self) -> int:
         """Return the comporto of the band, extended for a serious illness.
@@ -264,9 +255,11 @@ class CumulativeTreatment:
         extended = band.serious_comporto_days
         serious = extended is not None and self.special_eligible()
         limit = extended if serious and extended is not None else band.comporto_days
-        limit = max(limit, self.prolonged_limit())
-        cap = self.cumulation.fixed_term_comporto_days
-        return limit if cap is None or not self.worker.fixed_term else min(limit, cap)
+        limit = max(
+            limit + lim.extra_days(self.cumulation, self.episode),
+            self.prolonged_limit(),
+        )
+        return lim.capped(self.cumulation, self.worker, limit)
 
     def prolonged_limit(self) -> int:
         """Return the comporto prolungato the history reaches, else zero.
@@ -290,7 +283,9 @@ class CumulativeTreatment:
         """
         if self.cumulation.qualifying_kinds:
             return self.episode.serious_illness_kind in self.cumulation.qualifying_kinds
-        return self.episode.serious_illness is True
+        return self.episode.serious_illness is True or lim.therapy(
+            self.cumulation, self.episode
+        )
 
     def full_pay_limit(self) -> int:
         """Return the full-pay limit for this episode's qualifying condition.
@@ -300,7 +295,7 @@ class CumulativeTreatment:
         """
         extended = self.band.serious_full_pay_days
         if extended is not None and self.special_eligible():
-            return extended
+            return extended + lim.extra_days(self.cumulation, self.episode)
         return self.band.full_pay_days
 
     def _counted(self, episode: SicknessEpisode) -> bool:
@@ -428,7 +423,9 @@ class CumulativeTreatment:
             the episode whose window holds more than the full-pay days, or
             the day after the episode when none does.
         """
-        if self.cumulation.reset_after_days is None:
+        if self.cumulation.reset_after_days is None or lim.pays_over_comporto(
+            self.cumulation
+        ):
             first, last = self.episode.started_on, self.episode.ended_on
             days = (first + timedelta(days=n) for n in range((last - first).days + 1))
             return next(

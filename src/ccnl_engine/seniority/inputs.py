@@ -264,10 +264,18 @@ class SeniorityFact:
             ``career_months`` aged to the first day of the month, at least
             0; ``None`` when the career is not stated.
         """
+        return self.career_months_at(date(year, month, 1))
+
+    def career_months_at(self, day: date) -> int | None:
+        """Return the completed career months on ``day``, if stated.
+
+        Returns:
+            ``career_months`` aged like ``months`` to ``day``, at least 0;
+            ``None`` when the career is not stated.
+        """
         if self.career_months is None:
             return None
-        aged = self._aged(date(year, month, 1)) - self.months
-        return max(0, self.career_months + aged)
+        return max(0, self.career_months + self._aged(day) - self.months)
 
     def _aged(self, day: date) -> int:
         elapsed = (day.year - self.as_of.year) * 12 + day.month - self.as_of.month

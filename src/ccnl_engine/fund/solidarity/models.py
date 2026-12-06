@@ -10,8 +10,10 @@ A fund comes in one of two shapes.  A fund of a sector whose INPS rates
 hold no wage-integration share (the credito) charges one rate on top of
 them, to the workers its decree covers.  A fund of a sector that would
 otherwise be in the FIS (the Fondo di solidarietà bilaterale per le
-attività professionali) charges a rate by headcount in place of the FIS and
-CIGS shares of the sector rates, to every worker the sector rates apply to.
+attività professionali), or of an industrial sector outside the CIGO and
+CIGS (the Fondo del trasporto pubblico), charges a rate by headcount in
+place of the wage-integration shares (CIGO, CIGS, FIS) of the sector rates,
+to every worker the sector rates apply to.
 A fund of D.Lgs. 148/2015 art. 27 (the FSBA of the artigianato) charges a
 rate by headcount on top of sector rates that hold no such share.
 
@@ -199,7 +201,7 @@ def with_solidarity_tiers(
     *,
     covered: bool = True,
 ) -> YearRules:
-    """Return ``rules`` with the fund's tier in place of the FIS and CIGS shares.
+    """Return ``rules`` with the fund's tier in place of the wage-integration shares.
 
     The shares of the sector rates and the tier of the fund are both
     unreduced: the cut of art. 29 c. 8-bis D.Lgs. 148/2015 that
