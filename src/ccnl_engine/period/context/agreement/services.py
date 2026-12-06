@@ -18,6 +18,7 @@ from ccnl_engine.compensation.hourly.inclusive import with_all_inclusive_rate
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.contribution.cigs.models import with_cigs_indotto
 from ccnl_engine.contribution.fis.models import with_fis_reduction
+from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
 from ccnl_engine.contribution.zone.models import with_zone_reduction
 from ccnl_engine.employer.option.rules import check_options
 from ccnl_engine.employment.context.models import EffectiveDateContext, TemporalContext
@@ -238,6 +239,13 @@ def load_contract(
             headcount,
         )
         year_rules = year_rules.model_copy(update={"inps": inps})
+    year_rules = with_fpls_discontinuity(
+        year_rules,
+        ccnl.parameters.fpls_discontinuity,
+        _category(ccnl, request),
+        request.employer.subsector,
+        request.contract_type,
+    )
     catalog = repo.load_capability_catalog(tctx.fiscal_year)
     return RunContract(
         ccnl,

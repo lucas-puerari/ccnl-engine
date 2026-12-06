@@ -40,6 +40,7 @@ def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(services, "_raised", lambda _inp, base: base)
     monkeypatch.setattr(services, "_ordinary_breakdown", lambda *_: _BREAKDOWN)
     monkeypatch.setattr(services, "with_end_of_service", lambda _inp, b: b)
+    monkeypatch.setattr(services, "with_minor_ceiling", lambda _inp, b, _base: b)
     monkeypatch.setattr(services, "ivs_employer_base", lambda _b: Decimal(0))
     monkeypatch.setattr(
         services, "end_of_service_employee_rate", lambda _i: Decimal("0.001")
@@ -60,6 +61,55 @@ def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
     _, employee = services.run_contributions(cast("_AmountsInput", inp))
     assert employee == Decimal("0.1229")
     assert seen == [(_CONTRACT, _CATEGORY)]
+
+
+def test_the_ceiling_nets_the_ordinary_breakdown(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The FPLS ceiling reads the ordinary breakdown and the raised base."""
+    netted = ContributionBreakdown(Decimal(1), Decimal(2), ())
+    seen: list[tuple[object, object, object]] = []
+
+    def ceiling(inp: object, breakdown: object, base: object) -> ContributionBreakdown:
+        seen.append((inp, breakdown, base))
+        return netted
+
+    ended: list[object] = []
+
+    def end_of_service(_inp: object, breakdown: object) -> object:
+        ended.append(breakdown)
+        return breakdown
+
+    monkeypatch.setattr(services, "_raised", lambda _inp, base: base + 1)
+    monkeypatch.setattr(services, "_ordinary_breakdown", lambda *_: _BREAKDOWN)
+    monkeypatch.setattr(services, "with_minor_ceiling", ceiling)
+    monkeypatch.setattr(services, "with_end_of_service", end_of_service)
+    monkeypatch.setattr(services, "ivs_employer_base", lambda _b: Decimal(0))
+    monkeypatch.setattr(services, "end_of_service_employee_rate", lambda _i: Decimal(0))
+    for name in (
+        "with_public_credit",
+        "with_life_insurance",
+        "with_enam",
+        "with_solidarity_fund",
+    ):
+        monkeypatch.setattr(services, name, _with("0"))
+    monkeypatch.setattr(services, "with_sick_pay_supplement", lambda _i, b, _base: b)
+    monkeypatch.setattr(
+        services,
+        "resolve_rates",
+        lambda *_: SimpleNamespace(employee_rate=Decimal(0)),
+    )
+    inp = SimpleNamespace(
+        rules=SimpleNamespace(inps=object()),
+        monthly_gross=Decimal(1000),
+        event_inps_base=Decimal(5),
+        contract_type=_CONTRACT,
+        category=_CATEGORY,
+    )
+    breakdown, _ = services.run_contributions(cast("_AmountsInput", inp))
+    assert seen == [(inp, _BREAKDOWN, Decimal(1006))]
+    assert ended == [netted]
+    assert breakdown is netted
 
 
 def test_domestic_reads_the_contract(monkeypatch: pytest.MonkeyPatch) -> None:

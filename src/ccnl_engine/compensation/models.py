@@ -21,6 +21,7 @@ from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
+from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
 from ccnl_engine.employer.option.models import EmployerOption, check_declared
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
@@ -92,6 +93,8 @@ class CCNLParameters(BaseModel):
     raising the minimo (L. 199/2025);
     ``health_funds``, with their elemento distinto; ``hourly_pay``,
     ``fixed_term_pay`` (operai edilizia, OTD); ``loyalty_premium`` (fedeltà).
+    ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
+    discontinuity regime (D.Lgs. 175/2023 art. 7).
     Loyalty awards may recur annually or pay once at a service milestone,
     with eligible worker categories and employer subsectors.
     ``daily_presence_allowances``: rates paid per counted qualifying day,
@@ -137,6 +140,7 @@ class CCNLParameters(BaseModel):
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
     fixed_term_pay: FixedTermPay | None = None
+    fpls_discontinuity: FplsDiscontinuousWorkers | None = None
     renewals: tuple[RenewalAgreement, ...] = ()
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()
