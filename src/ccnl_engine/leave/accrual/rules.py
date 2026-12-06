@@ -24,6 +24,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -31,7 +32,7 @@ if TYPE_CHECKING:
     from ccnl_engine.leave.accrual.patron import PatronDay
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.permit.models import PermitRules, RampStep
+    from ccnl_engine.leave.permit.models import PermitRules
     from ccnl_engine.leave.types import MonthCredit
 
 __all__ = ["AccrualFacts", "MonthService", "accrue_month", "month_service"]
@@ -89,6 +90,8 @@ class AccrualFacts:
         entry_pay: Whether the worker was hired on the entry pay of the CCNL
             (``Permanent.entry_pay``; Studi art. 56, the contratto di
             reimpiego).
+        seasonal_term: Whether the contract is a seasonal or peak fixed term
+            (Pubblici esercizi artt. 89-90), ``None`` when not known.
         patron: The patron day of an employer that replaced that holiday
             with permits, ``None`` when it keeps the holiday.
     """
@@ -106,6 +109,7 @@ class AccrualFacts:
     weekly_shifts: int | None = None
     roles: frozenset[str] | None = None
     entry_pay: bool = False
+    seasonal_term: bool | None = False
     patron: PatronDay | None = None
 
     @property
@@ -226,17 +230,9 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
         if not item.paid_with_thirteenth
     ):
         exact = False
-    ramp = permit.ramp
-    months = facts.months_since_hire()
-    if facts.entry_pay and permit.entry_ramp:
-        hours *= _step_share(permit.entry_ramp, months)
-        exact = exact and months is not None
-    elif ramp is not None and ramp.covers(facts.headcount, facts.subsector):
-        if facts.hired_on is None or months is None:
-            hours *= ramp.steps[0].share
-            exact = False
-        else:
-            hours *= ramp.share(facts.hired_on, months)
+    share, known = ramp_factor(permit, facts, facts.months_since_hire())
+    hours *= share
+    exact = exact and known
     if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
         hours *= facts.part_time_ratio
     return (hours if credited else _ZERO), exact
@@ -257,17 +253,6 @@ def _patron(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
     if facts.part_time_ratio is not None:
         hours *= facts.part_time_ratio
     return hours, True
-
-
-def _step_share(steps: tuple[RampStep, ...], months: int | None) -> Decimal:
-    """Return the share of the last step ``months`` of service reached.
-
-    Returns:
-        The share of the first step when the months are not known.
-    """
-    if months is None:
-        return steps[0].share
-    return [s for s in steps if s.service_months_min <= months][-1].share
 
 
 def accrue_month(

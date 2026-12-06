@@ -82,6 +82,52 @@ def test_malformed_work_rules_yield_no_band() -> None:
         assert rule.path == "accrual_rule"
 
 
+def test_subsector_bands_are_payable_under_their_prefix() -> None:
+    """Vetro chapter XVII: the lampade e display bands, apart from the CCNL's."""
+    own = {
+        "hourly_base_provenance": _RECORD,
+        "overtime_bands": [
+            _band("OT_41_48"),
+            _band("OT_OLTRE", hour_threshold_per_week=8),
+        ],
+        "supplement_bands": [
+            {"code": "U_NIGHT", "work": "night", "provenance": _RECORD}
+        ],
+    }
+    data = {
+        "parameters": {"accrual_rule": {"provenance": _RECORD}},
+        "work_rules": {
+            "subsector_rules": {
+                "lampade": {"time_supplements": own},
+                "soffio": {"time_supplements": None},
+                "piano": [],
+            }
+        },
+    }
+    rules = [
+        r for r in ccnl_rules("agreement/x.json", data) if r.path != "accrual_rule"
+    ]
+    assert [(r.path, r.capabilities[0], r.status) for r in rules] == [
+        ("subsector_rules[lampade].overtime_bands[OT_41_48]", "overtime", "derived"),
+        (
+            "subsector_rules[lampade].time_supplements.hourly_base",
+            "overtime",
+            "derived",
+        ),
+        ("subsector_rules[lampade].supplement_bands[U_NIGHT]", "night_work", "derived"),
+    ]
+
+
+def test_subsector_rules_not_an_object_add_no_rule() -> None:
+    """A malformed sub-sector map adds no rule."""
+    data = {
+        "parameters": {"accrual_rule": {}},
+        "work_rules": {"subsector_rules": ["lampade"]},
+    }
+    (rule,) = ccnl_rules("agreement/x.json", data)
+    assert rule.path == "accrual_rule"
+
+
 def test_absence_and_sickness_rules_carry_their_records() -> None:
     """Each block is one rule; the absence rule feeds proration and sickness."""
     data = {

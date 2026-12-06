@@ -108,9 +108,11 @@ def test_solidarity_on_the_contractual_part() -> None:
     assert _decision_inputs(result)["solidarity"] == Decimal("1.30")
 
 
-@pytest.mark.parametrize(("hired", "expected"), [(15, "13.00"), (20, "0")])
+@pytest.mark.parametrize(
+    ("hired", "expected"), [(15, "13.00"), (17, "13.00"), (20, "0")]
+)
 def test_partial_month_needs_15_days(hired: int, expected: str) -> None:
-    """Allegato Y: in full with 15 calendar days in the month, none below."""
+    """Allegato Y: in full with 15 calendar days in the month (17-31), none below."""
     result = _january(
         NoPensionFund(), period=EmploymentPeriod(started_on=date(2026, 1, hired))
     )

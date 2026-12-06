@@ -16,8 +16,9 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import EmployerProfile, Headcount, InvalidInputError
+from ccnl_engine import EmployerProfile, Employment, Headcount, InvalidInputError
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
 from ccnl_engine.working_time.subsector.rules import with_subsector
 from tests.knowledge.ccnl_engine.support import regular_period
 
@@ -101,3 +102,36 @@ def test_a_subsector_level_needs_its_subsector(
     with pytest.raises(InvalidInputError) as exc:
         _items(level_code, subsector)
     assert exc.value.field == field
+
+
+@pytest.mark.parametrize(
+    ("level_code", "subsector", "increment"),
+    [
+        ("TR_5A", "trasformazione", "14.98"),
+        ("TR_6A", "trasformazione", "16.53"),
+        ("TR_8A", "trasformazione", "17.56"),
+        ("SO_8A", "soffio", "17.56"),
+        ("SO_9A", "soffio", "17.56"),
+    ],
+)
+def test_an_a_level_takes_the_increment_of_the_next_row(
+    level_code: str, subsector: str, increment: str
+) -> None:
+    """Art. 35 has no A row: the next row up, the top row as cap (worker-favourable)."""
+    result = regular_period(
+        employment=Employment(
+            ccnl_id=_VETRO,
+            level_code=level_code,
+            seniority=SeniorityFact(
+                months=30,
+                as_of=date(2026, 1, 1),
+                source=SenioritySource.EMPLOYER_RECORDS,
+            ),
+            pension_fund=NoPensionFund(),
+            contract_type=Permanent(),
+        ),
+        month=6,
+        employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
+    )
+    (item,) = [i for i in result.pay_items if i.kind == "seniority_earning"]
+    assert item.amount == Decimal(increment)

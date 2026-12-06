@@ -95,6 +95,11 @@ def components(
     found: list[tuple[str, Decimal]] = [("base_salary", chain.base)]
     if method is HourlyBaseMethod.MINIMO_TABELLARE:
         return tuple(found)
+    if method is HourlyBaseMethod.MINIMO_E_SECONDO_LIVELLO:
+        found.extend(
+            (a.code, v) for a, v in chain.allowances if a.territorial or a.company
+        )
+        return tuple(found)
     if method is HourlyBaseMethod.MINIMO_E_CONTINGENZA:
         found.extend(
             (a.code, v)

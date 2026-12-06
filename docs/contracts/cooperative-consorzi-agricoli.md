@@ -32,10 +32,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 44 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 52 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-19 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the source text. | corrected | Added the comporto window of the CCNL. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Travel allowance: the clause located in the cited file by sha256. | corrected | Applied: travel delegated to second-level bargaining. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:night_holiday], bands[3:night], bands[4:holiday], bands[5:night_holiday], bands[8:day_shift].<br>Left out: bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind delegated applied by hand. |
+| 2026-12-06 | claude-opus-5-5 (ai) | Art. 24 apprenticeship (impiegati progression, seasonal cycles) and the OTD salario integrativo and overtime TFR of artt. 58, 60 and 66, read on the signed texts of 3 August 2022 and 19 July 2024 by sha256 and physical page. | corrected | The impiegati apprentices skip the 5th level (skipped_levels); the seasonal-cycle tracks of operai (3rd-5th) and impiegati (1st-4th) pay one level below for the first half, then the destination.<br>The terzo elemento and the overtime TFR of an OTD include the salario integrativo the employer states as a second-level element.<br>Settled by the maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the impiegato apprentice to the 6th starts at the 7th; the seasonal operai apprentices keep the permanent treatment; the overtime hour is paid on the minimo and the salario integrativo, its maggiorazione on the minimo.<br>Corrected: the overtime bands of art. 58 (operai 25% and 50%) and of art. 46 (impiegati 30% and 60%, on the elements of art. 48) by worker category. |
 
 ## Salary table
 
@@ -104,23 +105,18 @@ Destination levels: `1`, `2`, `3`, `4`, `5`
 **professionalizzante (livello 6)** (type: `under_classification`)  
 Destination levels: `6`
 
+**professionalizzante impiegati (livello 6)** (type: `under_classification`)  
+Destination levels: `6`
+
+**cicli stagionali operai (livelli 3-5)** (type: `under_classification`)  
+Destination levels: `3`, `4`, `5`
+
+**cicli stagionali impiegati (livelli 1-4)** (type: `under_classification`)  
+Destination levels: `1`, `2`, `3`, `4`
+
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "cooperative-consorzi-agricoli/apprenticeship_passthrough · base_salary · impact yes · open"
-    APPRENTICESHIP (art. 24, text signed 3 August 2022 p. 40, unchanged by the renewal of 19 July 2024): destinations 1st-6th by under-classification (two levels below, one below, destination; the 6th after the first 12 months). Not modelled: the impiegati skip the 5th level, reserved to operai ('la progressione dei livelli sarà ad esempio la seguente: 7°-6°-4°, 6°-4°-3°'), so an impiegato apprentice destined to the 4th or 3rd is paid one level too high in the first or second period; and the apprentices of seasonal cycles, one level below for half the period and then the destination.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Skip the 5th level for impiegati apprentices and model the seasonal-cycle track of art. 24.
-
-!!! warning "cooperative-consorzi-agricoli/otd_terzo_elemento_missing · base_salary · impact yes · open"
-    OTD (Art. 60, verbale 19 July 2024, pp. 14-15; Art. 66 of the stesura 2019-2023, p. 85): a fixed-term operaio is paid the hours worked (PeriodFacts.ordinary_hours_worked, minimo over 169) with the terzo elemento of 30.44% on them and on the overtime hours, outside the TFR base; TFR 8.63% of the minimo, and of the minimo of the overtime hours worked with 'costanza e continuità' (OvertimeEvent.non_occasional; p. 86); no extra month and no leave pay accrue (parameters.fixed_term_pay). Not modelled: the terzo elemento and the TFR on the salario integrativo of the second level, which the bundle does not hold; the balance of the ferie the OTD still takes, unpaid ('mera anticipazione economica').
-
-    **Applies when:** `base_salary` applies; contract type in fixed_term; category in operaio.
-
-    **Remediation:** Model the salario integrativo and the TFR of the non-occasional overtime hours.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -292,6 +288,12 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%.
     
     COMPORTO OF SEVERAL ILLNESSES (Conservazione del posto, operai agricoli a tempo indeterminato, PDF p. 113, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e): 'L'operaio agricolo a tempo indeterminato, nel caso di malattia o di infortunio non sul lavoro, ha diritto alla conservazione del posto per un periodo di 180 giorni, anche per più eventi, nell'arco degli ultimi 12 mesi.' Modelled as sickness_rules.comporto_windows: 180 days within the 12 months before the day; the 12 months of a grave oncological illness in 18 are not modelled.
+    
+    APPRENTICESHIP (art. 24, CCNL of 19 July 2024, PDF pp. 61-62 and 64-65, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e; the same text in the stesura of 3 August 2022, pp. 40 and 42): professionalising destinations 1st-6th by under-classification (two levels below for 12 months, one below for 12, then the destination; the 6th after the first 12 months). The impiegati do not count the 5th level, 'riferito soltanto a qualifiche operaie' ('7°-6°-4°, 6°-4°-3°'; skipped_levels): the category is the stated worker category, a missing fact only for the destinations where it changes the level. Seasonal cycles ('più rapporti a tempo determinato', the fixed-term apprenticeship of D.Lgs. 81/2015 art. 44 c. 5): a fixed-term apprentice (Apprentice.fixed_term) is paid by the seasonal tracks, operai to the 3rd-5th and impiegati to the 1st-4th, 'a un livello inferiore a quello di arrivo per metà del periodo di apprendistato, successivamente [...] al livello di arrivo'. The half is read on Apprentice.programme_months and the months of apprenticeship service: the 'limite massimo di durata' of the apprenticeship runs on the service, the 48 months on the calendar 'dalla data di prima assunzione'. An impiegato to the 4th starts at the 6th, the 5th having only operai profiles (art. 19, PDF p. 54). An impiegato to the 6th starts at the 7th, not at the np area of the operai agricoli (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): two levels below the 6th falls outside the impiegati ladder). A fixed-term operaio apprentice of the seasonal cycles is paid as the permanent operai (monthly pay, extra months, leave, TFR over 13.5): art. 24 gives every apprentice operaio that treatment and 'Gli operai apprendisti a tempo determinato possono essere retribuiti con le stesse modalità previste per gli operai a tempo indeterminato' (PDF p. 65), the reading more favourable to the worker (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).
+    
+    OTD (art. 60, PDF pp. 110-111, and art. 66 with its dichiarazioni a verbale, PDF pp. 119-120, of the CCNL of 19 July 2024, https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e; verbale of 19 July 2024, pp. 14-15): a fixed-term operaio is paid the hours worked (PeriodFacts.ordinary_hours_worked, minimo over 169) with the terzo elemento of 30.44% on them and on the overtime hours, outside the TFR base; TFR 8.63% 'sull'insieme del minimo contrattuale nazionale conglobato e del salario integrativo', also on the salario of the overtime hours worked with 'costanza e continuità' (OvertimeEvent.non_occasional); no extra month and no leave pay accrue (parameters.fixed_term_pay). The salario integrativo is 'fissato in sede di contratto di II livello' (territoriale, di settore merceologico, aziendale o consortile, art. 3, PDF p. 14), which the bundle does not hold: the employer states it as EmployerProfile.second_level_elements (territorial or company, TFR-relevant), paid by the hour with the minimo; 'Sul salario integrativo si applica il terzo elemento' (TERZO_ELEMENTO include_territorial and include_company), and it joins the salario of the overtime TFR (fixed_term_pay.overtime_tfr_second_level). The ferie the OTD takes are hours not worked, unpaid: the terzo elemento is their 'mera anticipazione economica'. The overtime hour of the operai is paid on the minimo and the salario integrativo, its maggiorazione on the minimo (art. 60 'lavoro straordinario [...] su entrambe le voci salariali'; art. 58 'Le maggiorazioni [...] opereranno sulla retribuzione (minimo contrattuale nazionale conglobato)'; time_supplements.hourly_base_method minimo_e_secondo_livello, premium_base minimo_tabellare): maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The night, holiday and shift supplements stay on the minimo.
+    
+    OVERTIME (art. 58, PDF p. 107, for the operai; art. 46, PDF p. 94, with art. 48, PDF pp. 95-96, for the impiegati; https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf, sha256 2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e): operai 25% weekday, 50% holiday, impiegati 30% and 60%, by worker category (the bands of a category need Employment.category). The operai hour is paid on the minimo and the salario integrativo, the maggiorazione on the minimo; the impiegati hour and maggiorazione on the minimo, the minimo di stipendio integrativo and the seniority (OvertimeBand.hour_base and premium_base). The text lists no overtime at night: 50%, the rate of the lavoro notturno; overtime on a holiday night 65%, the rate of the lavoro festivo notturno (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The earlier bands (20%, 15%, 40%) came from a secondary source and were corrected.
     
 
 ## Raw data
