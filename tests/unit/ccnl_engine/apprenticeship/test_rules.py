@@ -11,10 +11,8 @@ import pytest
 
 from ccnl_engine.agreement.models import CCNL
 from ccnl_engine.apprenticeship.period import _find_period_index
-from ccnl_engine.apprenticeship.rules import (
-    _apprentice_chain,
-    _select_track,
-)
+from ccnl_engine.apprenticeship.rules import _apprentice_chain
+from ccnl_engine.apprenticeship.selection import select_track
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import OutOfScopeError
 from tests.unit.ccnl_engine.builders import make_ccnl_dict, make_minimal_ccnl
@@ -55,14 +53,14 @@ class TestFindPeriodIndex:
 
 
 class TestSelectTrack:
-    """_select_track error and success paths."""
+    """select_track error and success paths."""
 
     def test_explicit_named_track_returns_track(self) -> None:
         """Named track matching the level is returned directly."""
         ccnl = make_minimal_ccnl(app_type="percentage")
         level = ccnl.level_by_code("4")
         employment = Apprentice(months_elapsed=0, track="standard")
-        track = _select_track(ccnl, level, employment)
+        track = select_track(ccnl, level, employment)
         assert track.name == "standard"
 
     def test_explicit_wrong_level_raises(self) -> None:
@@ -71,7 +69,7 @@ class TestSelectTrack:
         level_2 = ccnl.level_by_code("2")
         employment = Apprentice(months_elapsed=0, track="standard")
         with pytest.raises(OutOfScopeError, match="does not cover destination level"):
-            _select_track(ccnl, level_2, employment)
+            select_track(ccnl, level_2, employment)
 
     def test_no_track_for_level_raises(self) -> None:
         """Level with no applicable track raises OutOfScopeError."""
@@ -79,7 +77,7 @@ class TestSelectTrack:
         level_2 = ccnl.level_by_code("2")
         employment = Apprentice(months_elapsed=0, track=None)
         with pytest.raises(OutOfScopeError, match="has no apprenticeship track"):
-            _select_track(ccnl, level_2, employment)
+            select_track(ccnl, level_2, employment)
 
     def test_ambiguous_tracks_raises(self) -> None:
         """Level with multiple tracks raises OutOfScopeError when track is None."""
@@ -89,7 +87,7 @@ class TestSelectTrack:
         with pytest.raises(
             OutOfScopeError, match="covered by several apprenticeship tracks"
         ):
-            _select_track(ccnl, level, employment)
+            select_track(ccnl, level, employment)
 
 
 def _allowance(level: dict[str, Any], code: str, value: str) -> dict[str, Any]:

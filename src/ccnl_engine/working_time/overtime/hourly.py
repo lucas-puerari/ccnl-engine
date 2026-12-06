@@ -49,8 +49,13 @@ def hourly_paid(
     paid = rate.paid(event)
     decisions: list[CalculationDecision] = []
     if paid.hourly_rate is None:
+        band = rate.derived_band
         base = hourly.base(
-            event.event_date, "OvertimeEvent.hourly_rate", "overtime", overtime=True
+            event.event_date,
+            "OvertimeEvent.hourly_rate",
+            "overtime",
+            None if band is None else band.hour_base,
+            overtime=True,
         )
         paid = replace(paid, hourly_rate=base.rate)
         inputs = {"hours": event.hours, **base.inputs()}

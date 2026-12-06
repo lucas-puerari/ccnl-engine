@@ -1,38 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "vetro-meccanizzato-assovetro",
-  "requirements": [
-    {
-      "id": "lampade_display_overtime",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "LAMPADE E DISPLAY, OWN RULES: chapter XVII of the CCNL (CNEL 135749, p. 159) replaces art. 19 for the lampade and display sector: overtime 20% from the 41st to the 48th weekly hour, 26% beyond, 50% night, 65% night holiday, 60% holiday work, on the hourly quota of points 1 and 2 of art. 25 (pp. 189-190). The bands of this file are those of the general art. 19 (18%, 22%, 30%, 50%, 65%) and apply to the LD levels too.",
-      "calculation": "ccnl/vetro-meccanizzato-assovetro:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the overtime and holiday bands of chapter XVII as bands of the sub-sector lampade_display, with the general bands restricted to the other sectors.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "vetro-meccanizzato-assovetro/lampade_display_overtime"
-        ]
-      }
-    },
-    {
-      "id": "subsector_a_levels_seniority",
-      "institute": "seniority",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SUB-SECTOR A LEVELS, INCREMENTS: art. 35 (CNEL 135749, p. 110, printed 106) prints the biennial increment of the levels 1 to 8 of the trasformazione and 1 to 9 of the soffio sectors only; the levels 5A, 6A and 8A of Tabella B and 8A and 9A of Tabella C have no row. The engine pays them no increment: a worker of these levels with two years of service is short of the increment the contract may owe.",
-      "calculation": "ccnl/vetro-meccanizzato-assovetro:coverage.notes",
-      "state": "absent",
-      "remediation": "Find the signed amount of the increment of the levels 5A, 6A, 8A (Tabella B) and 8A, 9A (Tabella C), or a clause that gives them the amount of another level.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "vetro-meccanizzato-assovetro/subsector_a_levels_seniority"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

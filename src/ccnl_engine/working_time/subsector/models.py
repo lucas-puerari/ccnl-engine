@@ -3,7 +3,8 @@
 Pubblici esercizi FIPE, special parts of the stabilimenti balneari (artt.
 245, 250) and of the alberghi diurni (art. 266): their own sickness
 supplement and, for the balneari non impiegati, a 44-hour week paid over
-190 hours.
+190 hours.  Vetro chapter XVII: the lampade e display have their own
+overtime, night and holiday premiums in place of the general art. 19.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
+from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["SubsectorRules"]
@@ -40,6 +42,9 @@ class SubsectorRules(BaseModel):
             place of the CCNL's (operai florovivaisti art. 42).
         travel_allowance: The trasferta of the sub-sector, in place of the
             CCNL's (Legno-lapidei artigianato art. 48 bis: the lapidei).
+        time_supplements: The overtime and supplement bands and the hourly
+            base of the sub-sector, in place of the CCNL's (Vetro chapter
+            XVII: art. 19 of the lampade e display replaces the general one).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -55,3 +60,4 @@ class SubsectorRules(BaseModel):
     hourly_minimum_provenance: RuleProvenance | None = None
     sunday_holidays: SundayHolidayPay | None = None
     travel_allowance: CcnlTravelAllowance | None = None
+    time_supplements: TimeSupplements | None = None

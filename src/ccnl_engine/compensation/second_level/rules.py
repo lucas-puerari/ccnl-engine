@@ -66,6 +66,7 @@ def with_second_level_elements(
             tfr_relevant=e.tfr_relevant,
             apprenticeship_pct_relevant=False,
             territorial=e.agreement is SecondLevelAgreement.TERRITORIAL,
+            company=e.agreement is SecondLevelAgreement.COMPANY,
         )
         for e in paid
     )

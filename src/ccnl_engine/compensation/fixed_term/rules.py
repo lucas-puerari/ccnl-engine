@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.fixed_term.models import FixedTermPay
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.sector.models import YearRules
@@ -134,6 +135,19 @@ def overtime_hours(ccnl: CCNL, events: Iterable[object]) -> Decimal:
     return sum((e.hours for e in events if isinstance(e, OvertimeEvent)), Decimal(0))
 
 
+def _second_level(rule: FixedTermPay, level: Level, day: date) -> Decimal:
+    if not rule.overtime_tfr_second_level:
+        return Decimal(0)
+    return sum(
+        (
+            a.monthly.value_at(day)
+            for a in level.fixed_allowances
+            if (a.territorial or a.company) and a.tfr_relevant
+        ),
+        Decimal(0),
+    )
+
+
 def overtime_tfr(
     ccnl: CCNL, level: Level, events: Iterable[object], day: date
 ) -> Decimal:
@@ -143,10 +157,15 @@ def overtime_tfr(
     a titolo non occasionale, tale misura è elevata al 10 per cento del
     salario contrattuale, limitatamente alle anzidette ore".
 
+    With ``overtime_tfr_second_level`` the salario adds the elements of a
+    second-level agreement that enter the TFR (Cooperative agricole art.
+    66: the minimo "e del salario integrativo").
+
     Returns:
         ``overtime_tfr_rate`` of the salario of those hours (the base salary
-        of ``level`` over the hourly divisor), 0 for a worker the pay does not
-        cover or without such overtime.
+        of ``level``, and the second-level elements the rule adds, over the
+        hourly divisor), 0 for a worker the pay does not cover or without
+        such overtime.
     """
     rule = ccnl.parameters.fixed_term_pay
     if rule is None or rule.overtime_tfr_rate is None:
@@ -158,5 +177,7 @@ def overtime_tfr(
         Decimal(0),
     )
     divisor = ccnl.parameters.hourly_divisor.value_at(day)
-    hourly = level.base_salary.value_at(day) / divisor
+    hourly = (
+        level.base_salary.value_at(day) + _second_level(rule, level, day)
+    ) / divisor
     return money(hourly * hours * rule.overtime_tfr_rate.value_at(day))

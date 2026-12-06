@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | overtime, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 392 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 404 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-04-09 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2028-07-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Night and night-shift supplements of arts. 19-20 against the signed text. | corrected | The file had no night or shift band. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Overtime of art. 19 against the page image of the signed text (CNEL 135749, p. 91). | corrected | The file had no overtime band. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Tabelle B, B-bis, C and D as sub-sector levels (maintainer decision of 2026-12-05): minimums of every level and tranche against the signed tables 2023-2025 (text layer, pp. 5-6) and 2026-2028 (page images, pp. 3-4), EDR and superminimo footnotes, increments of art. 35 (CNEL 135749 pp. 110-111, page images) and the categories of the declaratorie (pp. 63-80, 161). | corrected | The file modelled Tabella A only; the tables B, C and D are added as levels of the sub-sectors trasformazione, trasformazione_vetro_piano, soffio and lampade_display, with Tabella A the main table of a run that states none.<br>Tabella B-bis has the amounts of Tabella B with the tranches of 1 April 2024 and 1 July 2025; the 2026 tables print one Tabella B, so the two sub-sectors share the amounts from 1 January 2026.<br>The tranches of 1 January 2027, 1 June 2027 and 1 July 2028 are read on the page images of the 2026 tables; each step is the level 1 step times the parameter of the level.<br>Art. 35 prints no increment for the levels 5A, 6A, 8A of Tabella B and 8A, 9A of Tabella C: recorded as the limitation subsector_a_levels_seniority.<br>Chapter XVII gives the lampade e display sector its own overtime percentages, not modelled: recorded as the limitation lampade_display_overtime. |
+| 2026-12-06 | claude-opus-5-5 (ai) | Chapter XVII, art. 19 of the lampade e display (overtime, night, holiday and shift percentages, base, hours paid apart) and art. 15 and 23 (night and festivi), on the page images of CNEL 135749 pp. 159-160, 184-192 and of the text of 21 May 2024 (CNEL 192160) pp. 182-188. Art. 35 and the renewals of 2023 and 2026 searched for the increments of the A levels of Tabelle B and C. | corrected | The LD levels took the general art. 19 bands (18%, 22%, 30%, 50%, 55%, 65%, night 32%, night shift 43,34%); chapter XVII replaces them: modelled as the time supplements of the sub-sector lampade_display and the limitation lampade_display_overtime closed.<br>The 20% band names its base, minimo tabellare and contingenza; the other percentages are on points 1 and 2 of art. 25 'ove non diversamente previsto'.<br>No daytime holiday overtime rate is printed: 60% by the absorption clause; the night holiday overtime 65%.<br>Art. 15 defines the festivo by 'art. 21', the Festività of the former CCNL Lampade (art. 23 heading 'ex art. 21 CCNL Lampade'): the days of art. 23.<br>The 2024 text prints the same percentages (CNEL 192160 p. 188).<br>The weekly thresholds of OT_49 and OT_OLTRE_49 were 8 and 9, read by the engine as hours already worked in the week: a run stating weekly_hours_before paid every overtime hour at 30%. Corrected to 48 and 49 (the 49th hour and the following ones of art. 19).<br>Art. 35 searched again for the levels 5A, 6A, 8A (Tabella B) and 8A, 9A (Tabella C): no row in CNEL 135749 p. 110 nor CNEL 192160 p. 106, no clause in the renewals of 10 February 2023 (CNEL 165070) and 9 April 2026. Closed by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the next row up, the top row as cap; limitation subsector_a_levels_seniority removed. |
 
 ## Salary table
 
@@ -146,9 +147,12 @@ Latest effective values per level (monthly gross, EUR).
 | `TR_3` | € 12.39 |
 | `TR_4` | € 12.91 |
 | `TR_5` | € 13.94 |
+| `TR_5A` | € 14.98 |
 | `TR_6` | € 14.98 |
+| `TR_6A` | € 16.53 |
 | `TR_7` | € 16.53 |
 | `TR_8` | € 17.56 |
+| `TR_8A` | € 17.56 |
 | `SO_1` | € 8.26 |
 | `SO_2` | € 9.30 |
 | `SO_3` | € 10.33 |
@@ -157,7 +161,9 @@ Latest effective values per level (monthly gross, EUR).
 | `SO_6` | € 13.94 |
 | `SO_7` | € 14.72 |
 | `SO_8` | € 16.53 |
+| `SO_8A` | € 17.56 |
 | `SO_9` | € 17.56 |
+| `SO_9A` | € 17.56 |
 | `LD_A` | € 17.56 |
 | `LD_B` | € 17.56 |
 | `LD_C` | € 16.53 |
@@ -172,20 +178,6 @@ Latest effective values per level (monthly gross, EUR).
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "vetro-meccanizzato-assovetro/subsector_a_levels_seniority · seniority · impact yes · open"
-    SUB-SECTOR A LEVELS, INCREMENTS: art. 35 (CNEL 135749, p. 110, printed 106) prints the biennial increment of the levels 1 to 8 of the trasformazione and 1 to 9 of the soffio sectors only; the levels 5A, 6A and 8A of Tabella B and 8A and 9A of Tabella C have no row. The engine pays them no increment: a worker of these levels with two years of service is short of the increment the contract may owe.
-
-    **Applies when:** `seniority` applies; level in SO_8A, SO_9A, TR_5A, TR_6A, TR_8A; seniority of at least 24 months.
-
-    **Remediation:** Find the signed amount of the increment of the levels 5A, 6A, 8A (Tabella B) and 8A, 9A (Tabella C), or a clause that gives them the amount of another level.
-
-!!! warning "vetro-meccanizzato-assovetro/lampade_display_overtime · overtime · impact yes · open"
-    LAMPADE E DISPLAY, OWN RULES: chapter XVII of the CCNL (CNEL 135749, p. 159) replaces art. 19 for the lampade and display sector: overtime 20% from the 41st to the 48th weekly hour, 26% beyond, 50% night, 65% night holiday, 60% holiday work, on the hourly quota of points 1 and 2 of art. 25 (pp. 189-190). The bands of this file are those of the general art. 19 (18%, 22%, 30%, 50%, 65%) and apply to the LD levels too.
-
-    **Applies when:** `overtime` applies; level in LD_A, LD_B, LD_C, LD_D, LD_E, LD_F, LD_G, LD_H, LD_I, LD_L.
-
-    **Remediation:** Model the overtime and holiday bands of chapter XVII as bands of the sub-sector lampade_display, with the general bands restricted to the other sectors.
 
 !!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
     The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
@@ -354,6 +346,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     POSITIONS (Tabella 'A', signed tables of 9 April 2026, p. 3): levels E2, E3, D2, D3, C2, B2 and A2 are the organisational positions above the first, paid the Min. of the category plus the Ipo of the position, from January 2026; their increments follow art. 35 (D2-D3 13,94, E2-E3 12,39). A change of position keeps the increments accrued (art. 35 c. 4-5): not modelled, state the seniority amounts as individual elements.
     
     SUB-SECTORS (maintainer decision of 2026-12-05): Tabella 'A' (settori meccanizzati, levels F to A and the positions E2, E3, D2, D3, C2, B2, A2) is the main table and names no sub-sector: a run without EmployerProfile.subsector is priced on it. Tabelle 'B', 'C' and 'D' are levels of their sub-sector, selected by EmployerProfile.subsector: 'trasformazione' (Tabella B, seconde lavorazioni del vetro, levels TR_1 to TR_8A), 'trasformazione_vetro_piano' (Tabella B-bis of 2023-2025, the same levels and amounts with the tranches of 1 April 2024 and 1 July 2025; the 2026 tables print one Tabella B for every seconda lavorazione, so the two sub-sectors share the amounts from 1 January 2026), 'soffio' (Tabella C, settori a soffio, a mano e con macchine semi-automatiche, levels SO_1 to SO_9A) and 'lampade_display' (Tabella D, levels LD_L to LD_A). Sources: signed tables 2023-2025 pp. 5-6 and 2026-2028 pp. 3-4 (FILCTEM), art. 35 of the CNEL text 135749 pp. 110-111 for the increments. Tabelle B and C carry the EDR of 10,33 (TER) on every level and a superminimo on the level 1 minimum (5,16; Tabella C 5,28 from 1 January 2026); Tabella D has neither note. A level whose declaratoria admits more than one group has no category: the caller declares Employment.category.
+    
+    SUB-SECTOR A LEVELS, INCREMENTS: art. 35 (CNEL 135749, p. 110; the same table in CNEL 192160, p. 106) prints the biennial increment of the levels 1 to 8 of the trasformazione and 1 to 9 of the soffio sectors only; the levels 5A, 6A, 8A of Tabella B and 8A, 9A of Tabella C have no row, and the renewals of 10 February 2023 (CNEL 165070) and 9 April 2026 add none. By maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): an A level ranks above the level of its number (parameters 152 > 147, 161 > 157, 207 > 201 in Tabella B; 181 > 179, 207 > 201 in Tabella C), so it takes the increment of the next row up, the top row where none is higher: TR_5A 14,98 (row 6), TR_6A 16,53 (row 7), TR_8A 17,56 (row 8), SO_8A 17,56 (row 9), SO_9A 17,56 (row 9). The reading of the row of the same number would pay 1,04 (5A), 1,55 (6A) and 1,03 (SO_8A) less per increment.
+    
+    LAMPADE E DISPLAY, OWN RULES: chapter XVII of the CCNL (CNEL 135749, p. 159; the same in the text of 21 May 2024, CNEL 192160, pp. 182-188) makes the articles 15-24 of its chapter VIII 'integralmente sostitutive' of the general ones (p. 184). Its art. 19 (pp. 189-190) is modelled as the time supplements of the sub-sector lampade_display (work_rules.subsector_rules), which replace the general bands for its levels: overtime 20% from the 41st to the 48th weekly hour on minimo and contingenza, 26% beyond, 50% night, 60% on a festivo by day (the higher absorbs the lower), 65% night on a festivo; ordinary hours 60% on a festivo or the compensatory rest day (paid besides the monthly pay), 15% Sunday with compensatory rest, 38% night, 41,5% night shift, 5% day shift, 45% Sunday night shift; the other bands on the hourly quota of points 1 and 2 of art. 25. The festivi are those of art. 23 of the chapter (Sundays or compensatory rest days and the holidays): art. 15 cites 'art. 21', the Festività of the former CCNL Lampade. Not modelled, as for the other sectors: the fixed amount per night shift of art. 20 (p. 191), the averaged hours of art. 15 (10% on minimo and contingenza) and the discontinui of art. 18, whose hours the caller states as overtime only when the text makes them so.
     
 
 ## Raw data

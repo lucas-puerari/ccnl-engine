@@ -44,6 +44,11 @@ class FixedTermPay(BaseModel):
             overtime hours (OTD art. 44: 'anche per le ore straordinarie');
             false when the CCNL excludes them (Ortofrutticoli art. 72: 'con
             esclusione di tutte le ore di lavoro straordinario').
+        overtime_tfr_second_level: Whether the elements of a territorial or
+            company agreement that enter the TFR join the salario of the
+            overtime hours (Cooperative agricole art. 66: 'sull'insieme del
+            minimo contrattuale nazionale conglobato e del salario
+            integrativo').
         provenance: Source of the clause.
     """
 
@@ -56,4 +61,5 @@ class FixedTermPay(BaseModel):
     overtime_tfr_rate: TimeSeries | None = None
     seasonal_only: bool = False
     percentages_on_overtime: bool = True
+    overtime_tfr_second_level: bool = False
     provenance: RuleProvenance

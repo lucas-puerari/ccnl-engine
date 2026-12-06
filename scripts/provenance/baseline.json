@@ -363,10 +363,6 @@
       "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables",
       "comunicazione-artigianato-confartigianato/travel_monthly_day_cap"
     ],
-    "agreement/cooperative-consorzi-agricoli.json": [
-      "cooperative-consorzi-agricoli/apprenticeship_passthrough",
-      "cooperative-consorzi-agricoli/otd_terzo_elemento_missing"
-    ],
     "agreement/cooperative-sociali.json": [
       "cooperative-sociali/coop_sociali_unmodelled_elements",
       "cooperative-sociali/inps_rate_not_reconciled",
@@ -532,10 +528,6 @@
       "turismo-federalberghi/extras_hourly_table",
       "turismo-federalberghi/guarantee_element_2027",
       "turismo-federalberghi/quadri_absorption_extra_months"
-    ],
-    "agreement/vetro-meccanizzato-assovetro.json": [
-      "vetro-meccanizzato-assovetro/lampade_display_overtime",
-      "vetro-meccanizzato-assovetro/subsector_a_levels_seniority"
     ],
     "agreement/vigilanza-privata-federdat-sf.json": [
       "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",
