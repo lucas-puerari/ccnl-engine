@@ -108,11 +108,11 @@
       },
       {
         "kind": "source",
-        "text": "EVR (Art. 46 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, monthly, not on the extra months, outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). The table amount is the territorial one, owed in full when both company indicators are equal or positive. Bundled tables (knowledge/territorial/edilizia-industria): Milano, Lodi and Monza e Brianza; Roma; Torino; Napoli; Modena; Alessandria. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
+        "text": "EVR (Art. 46 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, monthly, not on the extra months, outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). The table amount is the territorial one, owed in full when both company indicators are equal or positive. Where the agreement pays the EVR once a year on the hours or months of the year before (Verona, Vicenza, Padova: with the August pay; Venezia: April, March in 2025; Brescia: April and September), the table carries it as not owed (not_applicable) in the other months and as a missing gap in the payment month, so only that month is named unpriced. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Roma; Torino; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
       {
         "kind": "simplification",
-        "text": "EVR company verification (Art. 38): a company whose indicators are negative pays a reduced EVR (e.g. 65% in Roma, 2.34% instead of 3.6% in Torino) or none after the procedure of art. 38; the engine pays the territorial amount of the table. The substitute tax on productivity premiums (L. 208/2015 art. 1 c. 182) is not applied to it.",
+        "text": "EVR company verification (Art. 38): a company whose indicators are negative pays a reduced EVR (e.g. 65% in Roma and Bari, 2.34% instead of 3.6% in Torino, 50% in Bologna and Venezia) or none after the procedure of art. 38; the engine pays the territorial amount of the table (Brescia: 75% of the 4% for 2025 and 2026). The yearly EVR paid on the hours or months of the year before (Veneto, Venezia, Brescia) is a missing gap in its payment month. The substitute tax on productivity premiums (L. 208/2015 art. 1 c. 182) is not applied to it.",
         "capability": "territorial_supplement",
         "monetary_impact": "yes",
         "limitation": {
@@ -156,11 +156,11 @@
       },
       {
         "kind": "source",
-        "text": "Mensa and trasporto of the impiegati: paid from the edilizia-industria provincial table as the agreement states them, monthly (Milano, Napoli, Alessandria; not on the extra months) or per day of presence (Roma, Torino 2025: state PeriodFacts.presence_days); in the TFR base (Art. 72). Bundled tables (knowledge/territorial/edilizia-industria): Milano, Lodi and Monza e Brianza; Roma; Torino; Napoli; Modena; Alessandria. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
+        "text": "Mensa and trasporto of the impiegati: paid from the edilizia-industria provincial table as the agreement states them, monthly (Milano, Napoli, Alessandria, Bologna trasporto, Bergamo; not on the extra months) or per day of presence (Roma, Torino 2025, Bologna mensa, Palermo, Verona, Vicenza, Padova, Brescia: state PeriodFacts.presence_days); in the TFR base (Art. 72). Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Roma; Torino; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
       {
         "kind": "simplification",
-        "text": "Provincial trasferta (kilometric diaria and car allowances, e.g. Alessandria accordo 2026 p. 16) is not modelled. The provincial mensa is paid whenever the table states it: the condition that the employer runs no canteen or equivalent service, the ticket the employer may give instead, and the exemption of the indennità sostitutiva di mensa up to 5.29 EUR a day for site workers (TUIR art. 51 c. 2 lett. c) are not applied; the trasporto is paid also to a worker using free company transport. The part-time rules of the monthly amounts (Napoli 2026: proration on 21.625 days for vertical part time) are not applied.",
+        "text": "Provincial trasferta (kilometric diaria and car allowances, e.g. Alessandria accordo 2026 p. 16) is not modelled. The provincial mensa is paid whenever the table states it: the condition that the employer runs no canteen or equivalent service, the ticket the employer may give instead, and the exemption of the indennità sostitutiva di mensa up to 5.29 EUR a day for site workers (TUIR art. 51 c. 2 lett. c) are not applied; the trasporto is paid also to a worker using free company transport. The part-time rules of the monthly amounts (Napoli 2026: proration on 21.625 days for vertical part time) are not applied, nor the reductions for absences (Bologna presence premium 1/26 a day), the fraction below 4 hours worked (Bologna, Brescia), the buono pasto of Bologna (the 5.50 EUR indennità sostitutiva is paid) and the limit of the Veneto mensa to the impiegati working at the sites. A mensa of an expired provincial agreement with no later amount (Torino from 2026, Venezia, Catania) is a missing gap.",
         "capability": "territorial_supplement",
         "monetary_impact": "yes",
         "limitation": {
@@ -199,7 +199,7 @@
       },
       {
         "kind": "source",
-        "text": "PREMIO DI PRODUZIONE (Art. 44 n. 5, Art. 46 nota verbale): paid monthly from the edilizia-industria provincial table of PeriodFacts.work_province, also on the tredicesima and the premio annuo (Art. 63-64: elements 1-15 of Art. 44) and in the TFR base (Art. 72), to impiegati and quadri. Amounts bundled for Milano, Napoli and Alessandria; the tables of Roma, Torino and Modena carry it as a missing gap, so their runs name it unpriced. Bundled tables (knowledge/territorial/edilizia-industria): Milano, Lodi and Monza e Brianza; Roma; Torino; Napoli; Modena; Alessandria. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
+        "text": "PREMIO DI PRODUZIONE (Art. 44 n. 5, Art. 46 nota verbale): paid monthly from the edilizia-industria provincial table of PeriodFacts.work_province, also on the tredicesima and the premio annuo (Art. 63-64: elements 1-15 of Art. 44) and in the TFR base (Art. 72), to impiegati and quadri. Amounts bundled for Milano, Napoli, Alessandria, Bologna, Palermo (from April 2026), Verona, Vicenza, Padova, Brescia and Catania; the tables of Roma, Torino, Modena, Genova, Bari, Venezia and Bergamo carry it as a missing gap, so their runs name it unpriced. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Catania; Genova; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Roma; Torino; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
       {
         "kind": "info",
@@ -2766,7 +2766,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "1c79c549c54e35b747d93619cc6519e761fb2729ae2a2e795f905ebd0a4d2bb4",
+    "source_hash": "ba4f885033e0f37a498c73cc527349b9fc5418284475fa6e4ba7796cfade6548",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3821,6 +3821,74 @@
           "coverage.notes.provincial_evr",
           "coverage.notes.provincial_meals_transport_travel",
           "coverage.notes.provincial_production_premium"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-edilizia-provincial-tables-2",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The provincial elements of the CCNL read from the edilizia-industria tables of twelve more Casse Edili (Bologna, Bari with BAT, Palermo, Genova, Verona, Vicenza, Padova, Venezia, Brescia, Bergamo, Catania; Firenze not added), each value checked on the cited page of the downloaded document (sha256 checked).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_03_2026-Pag-1_2.pdf",
+            "sha256": "c765bdf29a8b28c539a98ee53a3b99f5105c1308a938935445f2a1356664bace"
+          },
+          {
+            "url": "https://www.cedabologna.it/dl.php?id=1084",
+            "sha256": "b501c062a6dd284f11fdcda2c8b75991cf6dde398d4707a48b0a1394ee37de51"
+          },
+          {
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+            "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+          },
+          {
+            "url": "https://www.cassaedilegenovese.it/wp-content/uploads/2026/01/Contributi_Gennaio_2026.pdf",
+            "sha256": "7263a6e407bade1f1d0100c66cfc5e2cc2a48f19ee1d3c929a04e338f6581fbb"
+          },
+          {
+            "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+            "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+          },
+          {
+            "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
+            "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+          },
+          {
+            "url": "https://cevi.it/wp-content/uploads/2026/01/Disposizioni-Gennaio-2026.pdf",
+            "sha256": "9e29904b6fd31af87fc8a43e35e07fa9350a55a5a6914565894dcbc6ac2113cc"
+          },
+          {
+            "url": "https://www.ceiv.eu/wp-content/uploads/2026/01/Contribuzione-CEIV-da-1o-gennaio-2026-PD-TV-RO.pdf",
+            "sha256": "f159181ffb07944d24536f7a051beed4d14cce4bd2414c123de4edadd012bca3"
+          },
+          {
+            "url": "https://www.cedileve.it/cassaedile/VE/salvadocumenti.asp?nomefile=Operai_retribuzioni_20260301.pdf",
+            "sha256": "a5a8c8524408c212939bc94458250a51ca8b71ef4d784537d703efc804466c33"
+          },
+          {
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+            "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+          },
+          {
+            "url": "https://cassaedilebergamo.azurewebsites.net/Home/Document/GetDocumentoId?p1=10226",
+            "sha256": "5eab42812372a4cf8f40182b255297667cf655505ac18f893c6a2c3bb49efa8a"
+          },
+          {
+            "url": "https://www.cassaedilecatania.it/public/Imprese/Paghe%20Orarie/18/2026.03%20Tab.%20retribuzioni%20industria.pdf",
+            "sha256": "04e9d6905b1b5ad17b4db6697391a26409375ef40240c0e42e57f1167dda180a"
+          }
+        ],
+        "findings": [
+          "The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.",
+          "Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero.",
+          "The yearly EVR paid on the hours or months of the year before (Verona, Vicenza and Padova in August, Venezia in April, Brescia in April and September) is not owed in the other months and a missing gap in the payment month."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.provincial_evr_company_verification",
+          "coverage.notes.provincial_travel_and_meal_conditions"
         ]
       }
     ],
