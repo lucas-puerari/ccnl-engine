@@ -123,6 +123,11 @@
         "kind": "source",
         "capability": "sickness",
         "text": "SHORT SICKNESS (art. 43 G c. 1, testo consolidato, PDF p. 121, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): in the year after one whose company absence rate reached 4.7%, the short events (at most 5 days) cost 35 EUR from the 6th of the year (the 5th past 13 days), 45 EUR from the 9th, and count twice towards the comporto from the 12th, never touching the INPS indemnity, in proportion to part-time hours (work_rules.sickness_rules.short_absence_deductions). The rate is a fact of the employer: the option short_sickness_deductions (EmployerProfile.options) applies them; without a stated choice they are not applied, with a non-blocking notice on a short event (maintainer decision of 2026-12-06)."
+      },
+      {
+        "kind": "source",
+        "capability": "overtime",
+        "text": "OVERTIME (art. 19 c. 3, testo consolidato, PDF pp. 80-81, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): daytime weekday 13% on the first 75 hours of the year, 20% on the next 75, 33% beyond (yearly tiers placed by OvertimeEvent.yearly_overtime_hours_before); daytime festivo 65%, night weekday 50%, night festivo 75%; on the retribuzione individuale oraria (art. 27 c. 3 over 169), individual elements included."
       }
     ]
   },
@@ -5807,7 +5812,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "7391620af53714cec9a297cf9a188752613ef9fff69a56dc54b5d81459e8ee0b",
+    "source_hash": "9eae8f9e71e030ead5ed861f70d87a7d527277630d85b67bc335ca233b555276",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5817,15 +5822,14 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale (1-75h/anno)",
+          "description": "Straordinario diurno feriale, prime 75 ore annue: 13%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.13,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.13"
               }
             ]
           },
@@ -5833,109 +5837,130 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — 13% prime 75 ore annue"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "13% on the first 75 hours of the year. The tiers count the daytime weekday overtime hours of the calendar year ('ore annue'): OvertimeEvent.yearly_overtime_hours_before places the event, the hours of the weeks with paid absences included in the count by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; c. 5 keeps them out of the monte of 150 hours, not out of the tiers). Without the yearly hours the first tier applies and the run notices the tiers left out. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
           }
         },
         {
           "code": "OT_DIURNO_EXTRA",
-          "description": "Straordinario feriale (76-150h/anno)",
+          "description": "Straordinario diurno feriale, dalla 76ª alla 150ª ora annua: 20%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.2,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.20"
               }
             ]
           },
           "applies_to_kinds": [
             "weekday"
           ],
+          "hour_threshold_per_year": 75,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — 20% ore 76-150 annue"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "20% past 75 hours of the year. The tiers count the daytime weekday overtime hours of the calendar year ('ore annue'): OvertimeEvent.yearly_overtime_hours_before places the event, the hours of the weeks with paid absences included in the count by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; c. 5 keeps them out of the monte of 150 hours, not out of the tiers). Without the yearly hours the first tier applies and the run notices the tiers left out. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
-          },
-          "hour_threshold_per_week": 8
+          }
         },
         {
           "code": "OT_DIURNO_EXTRA_2",
-          "description": "Straordinario feriale (oltre 150h/anno)",
+          "description": "Straordinario diurno feriale oltre la 150ª ora annua: 33%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.33,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.33"
               }
             ]
           },
           "applies_to_kinds": [
             "weekday"
           ],
+          "hour_threshold_per_year": 150,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — 33% oltre 150 ore annue"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "33% past 150 hours of the year. The tiers count the daytime weekday overtime hours of the calendar year ('ore annue'): OvertimeEvent.yearly_overtime_hours_before places the event, the hours of the weeks with paid absences included in the count by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; c. 5 keeps them out of the monte of 150 hours, not out of the tiers). Without the yearly hours the first tier applies and the run notices the tiers left out. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
-          },
-          "hour_threshold_per_week": 16
+          }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno feriale (22-6): 50%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -5943,57 +5968,116 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — maggiorazione notturno"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "50% at night (22-6, c. 8) on a weekday. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario diurno festivo: 65%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.65"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "rest_day"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — maggiorazione festivo"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "65% by day on a festivo of art. 20 c. 1, the Sunday when it is the weekly rest day included (rest_day). Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo: 75%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
+            },
+            "transformation": "75% at night on a festivo. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
           }
         }
@@ -6671,7 +6755,36 @@
             }
           }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "91",
+            "section": "Art. 27 c. 3",
+            "quote": "3. La retribuzione individuale mensile è costituita dai seguenti elementi tassativi: a) la retribuzione base parametrale mensile; b) gli aumenti periodici di anzianità di cui all'art. 30; c) l'eventuale aumento di merito o superminimo, a carattere individuale; d) l'eventuale assegno ad personam."
+          },
+          "transformation": "Overtime, night and festivo work are paid on the retribuzione individuale oraria (art. 19 cc. 3, 7, 12): the individual elements of the worker enter the hour and its maggiorazione.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2022-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -7453,6 +7566,30 @@
         "checked": [
           "work_rules.sickness_rules.short_absence_deductions",
           "parameters.employer_options.short_sickness_deductions"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The overtime bands of art. 19 c. 3 against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The 20% and 33% tiers had weekly thresholds of 8 and 16 hours, read as 8 and 16 hours already worked in the week; the text sets yearly tiers of 75 and 150 overtime hours.",
+          "Holiday overtime was 50% (the ordinary festivo rate); the text pays 65% by day and 75% at night on a festivo, the latter missing.",
+          "The individual elements were not in the hourly base, though the text pays the retribuzione individuale oraria."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.individual_elements"
         ]
       }
     ]

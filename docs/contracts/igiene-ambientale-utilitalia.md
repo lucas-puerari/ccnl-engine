@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 102 verified / 76 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 108 verified / 73 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -83,6 +83,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | The shift allowance of art. 32 lett. g and of Appendix B. | corrected | The file had no shift band: the caller stated every amount. The four regimes of art. 32 lett. g and the Assoambiente one of Appendix B are now bands paid per turn on the monthly base salary. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The sickness treatment and comporto of art. 43 and art. 14 c. 14; closes comporto_exclusion_caps. | corrected | The file paid 60% of the gross on the waiting days and 70% after, up to 180 days, from a secondary source; art. 43 C c. 1 pays the whole net monthly pay for the whole comporto of 365 days.<br>The window counted every sick day: the hospital stays (120), the stays and therapies of a serious illness (300) and the apprentice comporto (240, 80 and 200) are now left out or applied. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The short-sickness deductions and double counting of art. 43 G. | corrected | The file did not model art. 43 G; it is now an employer option, unapplied by default with a notice. |
+| 2026-12-06 | claude-opus-5-5 (ai) | The overtime bands of art. 19 c. 3 against the signed text. | corrected | The 20% and 33% tiers had weekly thresholds of 8 and 16 hours, read as 8 and 16 hours already worked in the week; the text sets yearly tiers of 75 and 150 overtime hours.<br>Holiday overtime was 50% (the ordinary festivo rate); the text pays 65% by day and 75% at night on a festivo, the latter missing.<br>The individual elements were not in the hourly base, though the text pays the retribuzione individuale oraria. |
 
 ## Salary table
 
@@ -335,6 +336,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SHIFT ALLOWANCE (art. 32 lett. g, testo consolidato, PDF pp. 103-104, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): rotating continuous shifts on 24 hours, 3.65% of the monthly base parametrale with the Sunday rest moved, 2.45% with the Sunday rest, paid 1/22 a day on three shifts and 1/26 on four; the companies that apply the CCNL as the renewal of the Assoambiente CCNL of 6 December 2016 keep art. 33 lett. a of that CCNL (Appendix B, p. 195): 3.65% of the daily base parametrale, the monthly over 26 (art. 28 c. 2), for each day of a continuous cycle on three shifts over seven days. Modelled as supplement_bands of day_shift and night_shift paid per turn, each regime a service (ShiftWorkEvent.service) the employer states. Onnicomprensive: no hours paid apart; the Sundays worked take the 7 EUR of lett. c instead.
     
     SHORT SICKNESS (art. 43 G c. 1, testo consolidato, PDF p. 121, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): in the year after one whose company absence rate reached 4.7%, the short events (at most 5 days) cost 35 EUR from the 6th of the year (the 5th past 13 days), 45 EUR from the 9th, and count twice towards the comporto from the 12th, never touching the INPS indemnity, in proportion to part-time hours (work_rules.sickness_rules.short_absence_deductions). The rate is a fact of the employer: the option short_sickness_deductions (EmployerProfile.options) applies them; without a stated choice they are not applied, with a non-blocking notice on a short event (maintainer decision of 2026-12-06).
+    
+    OVERTIME (art. 19 c. 3, testo consolidato, PDF pp. 80-81, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): daytime weekday 13% on the first 75 hours of the year, 20% on the next 75, 33% beyond (yearly tiers placed by OvertimeEvent.yearly_overtime_hours_before); daytime festivo 65%, night weekday 50%, night festivo 75%; on the retribuzione individuale oraria (art. 27 c. 3 over 169), individual elements included.
     
 
 ## Raw data
