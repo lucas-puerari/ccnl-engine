@@ -61,7 +61,7 @@
       },
       {
         "kind": "simplification",
-        "text": "A1-A9: monthly conglobated salary and ordinary hourly base are available for full-time workers; other pay elements remain limited. A1, A3, A5, A6, A8 work 45 hours/week (Art. 49; hourly divisor 195 under Art. 117(2)); A2, A4, A7, A9 with accommodation work 48 hours/week (Art. 43; hourly divisor 208 under Art. 117(1)). The A-profile hourly coefficients are modelled per level. Free accommodation, electricity, water and heating under Art. 119 are not fully priced: Table A-bis prints only conventional TFR values (accommodation EUR 19.34, energy EUR 1.72, heating EUR 1.72), not a general monthly remuneration value; modelling these as an in-kind allowance would incorrectly include them in other bases. Substitute accommodation and heating depend on conditions not represented here. A-profile post-2004 seniority steps are EUR 10.00 per triennium (Art. 125); the pre-2004 frozen value and historical maturation rules require individual history. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate. C1 and C2 remain excluded (technical or administrative managers without a fixed hourly ceiling under Art. 62(2)).",
+        "text": "A1-A9: monthly conglobated salary and ordinary hourly base are available for full-time workers; other pay elements remain limited. A1, A3, A5, A6, A8 work 45 hours/week (Art. 49; hourly divisor 195 under Art. 117(2)); A2, A4, A7, A9 with accommodation work 48 hours/week (Art. 43; hourly divisor 208 under Art. 117(1)). The A-profile hourly coefficients are modelled per level. Free accommodation, electricity, water and heating under Art. 119 are not fully priced: Table A-bis prints only conventional TFR values (accommodation EUR 19.34, energy EUR 1.72, heating EUR 1.72), not a general monthly remuneration value; modelling these as an in-kind allowance would incorrectly include them in other bases. Substitute accommodation and heating depend on conditions not represented here. A-profile post-2004 seniority steps are EUR 10.00 per triennium (Art. 125); the pre-2004 frozen value and historical maturation rules require individual history. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -69,7 +69,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "A-profile hourly coefficients and ordinary hourly base are modelled; accommodation-dependent bases need TFR-only in-kind valuation. C1/C2 need separate schedule evidence."
+          "remediation": "A-profile hourly coefficients and ordinary hourly base are modelled; accommodation-dependent bases need TFR-only in-kind valuation."
         }
       },
       {
@@ -129,6 +129,11 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 105 c. 7, CCNL (CNEL archive, PDF in base64), PDF p. 55, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/238224, sha256 8e06dc0540dce0b2e2d06329ea732f7ae5e0eabc1df519ba1eac6e1d6d16d2b6): 'Durante la malattia il lavoratore ha diritto alla conservazione del posto fino a 180 giorni di calendario per ogni evento, con il massimo di 180 giorni nell'arco di un anno civile, per tale intendendosi il periodo dal 1° gennaio al 31 dicembre di ogni anno.' Modelled as sickness_rules.comporto_calendar_year with max_duration_days 180."
+      },
+      {
+        "kind": "source",
+        "capability": "base_salary",
+        "text": "C1 AND C2 (maintainer decision of 2026-12-06): monthly stipendio of Tabella C (PDF p. 11) 2236.10/2280.82/2326.44 (C1) and 2050.57/2091.58/2133.41 (C2) for 2026/2027/2028; art. 62 c. 2 (PDF p. 48) lifts the hours limits for them, so the overtime bands leave them out and an overtime event on C1 or C2 prices nothing. The night, Sunday and holiday premiums of art. 63 c. 2-3 and the coefficient 173 of art. 117 c. 3 name every profile C, so they stay. C1 is the Quadri profile (art. 18) and takes the art. 30 indennità di funzione of EUR 155.00 for 13 months, absorbable; post-2004 scatti EUR 23.33 (C1) and 20.00 (C2) under art. 127 c. 4 (PDF p. 77)."
       }
     ]
   },
@@ -583,6 +588,76 @@
               "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "10.00"
+            }
+          ]
+        },
+        "C1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "23.33",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                    "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                    "kind": "associazione",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "77",
+                  "section": "Art. 127 c. 1 and 4 - Lavoratori con profili professionali C)",
+                  "quote": "4. La misura fissa mensile degli scatti di anzianità è la seguente: > Per gli scatti maturati dal 1° gennaio 2004 in poi: C1 € 23,33 C2 € 20,00 C3 € 16,67 C4 € 13,33"
+                },
+                "transformation": "C1: post-2004 triennial seniority step; the pre-2004 frozen value (art. 126 c. 5) is the individual history of the worker (maintainer decision of 2026-12-06).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T09:15:51Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T09:15:51Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+                }
+              }
+            }
+          ]
+        },
+        "C2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "20.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                    "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                    "kind": "associazione",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "77",
+                  "section": "Art. 127 c. 1 and 4 - Lavoratori con profili professionali C)",
+                  "quote": "4. La misura fissa mensile degli scatti di anzianità è la seguente: > Per gli scatti maturati dal 1° gennaio 2004 in poi: C1 € 23,33 C2 € 20,00 C3 € 16,67 C4 € 13,33"
+                },
+                "transformation": "C2: post-2004 triennial seniority step; the pre-2004 frozen value (art. 126 c. 5) is the individual history of the worker (maintainer decision of 2026-12-06).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T09:15:51Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T09:15:51Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+                }
+              }
             }
           ]
         }
@@ -3636,6 +3711,306 @@
           "effective_from": "2020-01-01"
         }
       }
+    },
+    {
+      "code": "C2",
+      "order": 22,
+      "description": "C2 — impiegato con funzioni ad alto contenuto professionale (art. 18); monthly stipendio, no hours limit under art. 62 c. 2, no overtime",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2027-01-01",
+            "value": "2050.57",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                  "kind": "associazione",
+                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                },
+                "page": "11",
+                "section": "Tabella C - Lavoratori con profili professionali C), Art. 123",
+                "quote": "Validità 1.1.'26 - 31.12.'26 C1) C2) C3) C4) C4) 1° Impiego (per i primi 12 mesi) Salario conglobato (art. 123) 2236,10 2050,57 1795,94 1512,61 1290,52"
+              },
+              "transformation": "C2: printed 2026 full-time monthly stipendio of Tabella C (maintainer decision of 2026-12-06).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T09:15:51Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T09:15:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2091.58",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                  "kind": "associazione",
+                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                },
+                "page": "11",
+                "section": "Tabella C - Lavoratori con profili professionali C), Art. 123",
+                "quote": "Validità 1.1.'27 - 31.12.'27 Salario conglobato (art. 123) 2280,82 2091,58 1831,86 1542,86 1316,33"
+              },
+              "transformation": "C2: printed 2027 full-time monthly stipendio of Tabella C (maintainer decision of 2026-12-06).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T09:15:51Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T09:15:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "2133.41",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                  "kind": "associazione",
+                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                },
+                "page": "11",
+                "section": "Tabella C - Lavoratori con profili professionali C), Art. 123",
+                "quote": "Validità 1.1.'28 - 31.12.'28 Salario conglobato (art. 123) 2326,44 2133,41 1868,50 1573,72 1342,66"
+              },
+              "transformation": "C2: printed 2028 full-time monthly stipendio of Tabella C (maintainer decision of 2026-12-06).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T09:15:51Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T09:15:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+            "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "23",
+          "section": "Art. 18 - Profili professionali C)",
+          "quote": "C2) Impiegati con funzioni ad alto contenuto professionale, anche con responsabilità di direzione esecutiva, che sovraintendono all'intera amministrazione o ad una funzione organizzativa di rilievo"
+        },
+        "transformation": "Profile C2 of art. 18, modelled by maintainer decision of 2026-12-06.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T09:15:51Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T09:15:51Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+        }
+      }
+    },
+    {
+      "code": "C1",
+      "order": 23,
+      "description": "C1 — quadro (administrative manager, art. 18); monthly stipendio, no hours limit under art. 62 c. 2, no overtime",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2027-01-01",
+            "value": "2236.10",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                  "kind": "associazione",
+                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                },
+                "page": "11",
+                "section": "Tabella C - Lavoratori con profili professionali C), Art. 123",
+                "quote": "Validità 1.1.'26 - 31.12.'26 C1) C2) C3) C4) C4) 1° Impiego (per i primi 12 mesi) Salario conglobato (art. 123) 2236,10 2050,57 1795,94 1512,61 1290,52"
+              },
+              "transformation": "C1: printed 2026 full-time monthly stipendio of Tabella C (maintainer decision of 2026-12-06).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T09:15:51Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T09:15:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2280.82",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                  "kind": "associazione",
+                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                },
+                "page": "11",
+                "section": "Tabella C - Lavoratori con profili professionali C), Art. 123",
+                "quote": "Validità 1.1.'27 - 31.12.'27 Salario conglobato (art. 123) 2280,82 2091,58 1831,86 1542,86 1316,33"
+              },
+              "transformation": "C1: printed 2027 full-time monthly stipendio of Tabella C (maintainer decision of 2026-12-06).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T09:15:51Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T09:15:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "2326.44",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                  "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                  "kind": "associazione",
+                  "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                  "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                },
+                "page": "11",
+                "section": "Tabella C - Lavoratori con profili professionali C), Art. 123",
+                "quote": "Validità 1.1.'28 - 31.12.'28 Salario conglobato (art. 123) 2326,44 2133,41 1868,50 1573,72 1342,66"
+              },
+              "transformation": "C1: printed 2028 full-time monthly stipendio of Tabella C (maintainer decision of 2026-12-06).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T09:15:51Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T09:15:51Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "QUADRO_FUNZIONE",
+          "description": "Indennità di funzione dei Quadri C1 (art. 30), assorbibile",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "155.00"
+              }
+            ]
+          },
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+                "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "32",
+              "section": "Art. 30 - Indennità di funzione; Tabella C, Note (p. 11)",
+              "quote": "A decorrere dal 1° gennaio 2000 o, se successiva, dalla data di attribuzione della categoria di Quadro da parte del datore di lavoro, verrà corrisposta ai lavoratori interessati un'indennità di funzione di € 155,00 lordi per 13 mensilità, assorbibili da indennità similari, da eventuali superminimi individuali nonché da elementi retributivi concessi con clausole espresse di assorbimento."
+            },
+            "transformation": "EUR 155.00 a month for the 13 monthly pays of every C1: art. 18 defines the C1 profile as the Quadri, and the Tabella C note adds the allowance to the C1 salario conglobato. Reduced by the absorbable individual elements of the worker, down to zero; an element agreed as non-absorbable keeps it whole.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T09:15:51Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T09:15:51Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+            "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "23",
+          "section": "Art. 18 - Profili professionali C)",
+          "quote": "C1) Quadri. Lavoratori che svolgono con carattere continuativo funzioni loro attribuite di rilevante importanza per l'attuazione degli obiettivi della proprietà"
+        },
+        "transformation": "Profile C1 of art. 18, modelled by maintainer decision of 2026-12-06.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T09:15:51Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T09:15:51Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-portieri-fabbricati-confedilizia-closure"
+        }
+      }
     }
   ],
   "apprenticeship": [
@@ -3764,7 +4139,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "b1559f8d11a42a916217337be01f900b047c00228feb1d222d4bd614ea5e4e38",
+    "source_hash": "c0bbea75c6f9a52f82c270a6c73e48cd8bbff3414578b2562497cba676d68187",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3806,7 +4181,30 @@
               "verification_status": "unverified",
               "effective_from": "2025-10-01"
             }
-          }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "B5",
+            "C4_PRIMO_IMPIEGO",
+            "B4",
+            "D4",
+            "D3",
+            "D2",
+            "D1",
+            "B3",
+            "B2",
+            "C4",
+            "B1",
+            "C3"
+          ]
         },
         {
           "code": "OT_DIURNO",
@@ -3843,7 +4241,30 @@
               "effective_from": "2025-10-01"
             }
           },
-          "hour_threshold_per_week": 5
+          "hour_threshold_per_week": 5,
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "B5",
+            "C4_PRIMO_IMPIEGO",
+            "B4",
+            "D4",
+            "D3",
+            "D2",
+            "D1",
+            "B3",
+            "B2",
+            "C4",
+            "B1",
+            "C3"
+          ]
         }
       ],
       "supplement_bands": [
@@ -4464,11 +4885,16 @@
           }
         ],
         "findings": [
-          "Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06)."
+          "Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06).",
+          "C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06)."
         ],
         "independence": "separate_model",
         "checked": [
-          "work_rules.capability_basis.travel_allowance"
+          "work_rules.capability_basis.travel_allowance",
+          "levels.C1",
+          "levels.C2",
+          "parameters.seniority_increments.amount_by_level",
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]
