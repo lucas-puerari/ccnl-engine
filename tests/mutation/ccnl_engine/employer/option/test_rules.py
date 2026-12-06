@@ -45,6 +45,9 @@ def test_a_code_the_ccnl_does_not_declare_raises() -> None:
     assert exc.value.field == "EmployerProfile.options"
     assert exc.value.feature == "employer_facts"
     assert exc.value.ruleset == "ccnl-a"
+    two = {"b_option": _OPEN[PATRON_PERMITS], "a_option": _OPEN[PATRON_PERMITS]}
+    with pytest.raises(InvalidInputError, match=r"\(options: a_option, b_option\)"):
+        check_options("ccnl-a", two, {"other": "holiday"})
     with pytest.raises(InvalidInputError) as none:
         check_options("ccnl-b", {}, {PATRON_PERMITS: "holiday"})
     assert str(none.value).startswith(

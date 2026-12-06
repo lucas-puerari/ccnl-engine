@@ -16,6 +16,7 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employer.option.models import PATRON_PERMITS
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.services import bundled_policies, calculate_period
@@ -42,6 +43,19 @@ class _NoDefault(BundledKnowledgeRepository):
         return ccnl.model_copy(update={"parameters": params.model_copy(update=update)})
 
 
+class _RestDayClause(_NoDefault):
+    """The open option, with a clause that pays a holiday on the rest day."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        ccnl = super().load_ccnl(ccnl_id)
+        rules = ccnl.work_rules
+        assert rules is not None
+        assert rules.sunday_holidays is not None
+        clause = rules.sunday_holidays.model_copy(update={"on_rest_day": True})
+        work = rules.model_copy(update={"sunday_holidays": clause})
+        return ccnl.model_copy(update={"work_rules": work})
+
+
 def _run(
     options: dict[str, str],
     *,
@@ -49,6 +63,7 @@ def _run(
     patron: str | None = "09-19",
     repo: BundledKnowledgeRepository | None = None,
     hired: date | None = None,
+    rest: Weekday = Weekday.SUNDAY,
 ) -> PeriodResult:
     request = _req(month, slug=_SLUG, level="C3", category=WorkerCategory.OPERAIO)
     employer = EmployerProfile(
@@ -57,7 +72,7 @@ def _run(
         inps_sector=TaxSector.INDUSTRIA,
         options=options,
     )
-    request = replace(request, employer=employer)
+    request = replace(request, employer=employer, weekly_rest_day=rest)
     if hired is not None:
         request = replace(request, employment_period=EmploymentPeriod(hired))
     return calculate_period(
@@ -115,9 +130,33 @@ def test_an_option_without_a_default_names_the_missing_choice() -> None:
     assert _option_issues(result) == ["option_patron_permits_unknown"]
     (issue,) = (i for i in result.issues if i.fact == "options")
     assert issue.capability == "sunday_holiday"
-    assert "the coincidence quota of the patron saint holiday is left out" in (
-        issue.message
+    assert issue.message == (
+        "the CCNL leaves the employer to choose 'patron_permits' and fixes no "
+        "default, and the employer states no choice: the coincidence quota of "
+        "the patron saint holiday is left out; state "
+        "EmployerProfile.options['patron_permits']"
     )
+
+
+@pytest.mark.parametrize(
+    ("patron", "named"),
+    [("09-20", True), ("09-21", False)],
+    ids=["sunday", "monday-not-rest"],
+)
+def test_the_issue_reads_the_sunday_rest_day(patron: str, *, named: bool) -> None:
+    """A patron on the Sunday rest day is read; a plain Monday is not."""
+    result = _run({}, patron=patron, repo=_NoDefault())
+    assert _option_issues(result) == (
+        ["option_patron_permits_unknown"] if named else []
+    )
+
+
+def test_the_issue_reads_the_rest_day_of_the_clause() -> None:
+    """A clause paying the rest day reads the worker's Monday rest."""
+    result = _run({}, patron="09-21", repo=_RestDayClause(), rest=Weekday.MONDAY)
+    assert _option_issues(result) == ["option_patron_permits_unknown"]
+    sunday = _run({}, patron="09-20", repo=_RestDayClause(), rest=Weekday.MONDAY)
+    assert _option_issues(sunday) == []
 
 
 @pytest.mark.parametrize(
