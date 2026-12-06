@@ -78,7 +78,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS: the industria rates (Poste Italiane S.p.A., universal postal service) with the Fondo di quiescenza ex IPOST in place of the FPLD and the Fondo di solidarietà of the Gruppo Poste in place of the CIGO and CIGS. IVS 23.80 employer and 8.85 worker on the pay with the 18% uplift of the fixed pay, credit 0.35% and assistance 0.40% on 80% of the net fixed pay of the worker, no CUAF for the capogruppo, no TFR deduction of L. 297/1982 (parameters.special_pension_fund, INPS circ. 35/2011, msg. 3193/2020); fund 0.333 employer and 0.167 worker, permanent workers and apprentices only (parameters.solidarity_fund, INPS circ. 95/2015). Maintainer decision of 2026-12-06 (general criterion: statutory derivation of INPS rates without an item-by-item official source).",
+        "text": "INPS: the industria rates (Poste Italiane S.p.A., universal postal service) with the Fondo di quiescenza ex IPOST in place of the FPLD and the Fondo di solidarietà of the Gruppo Poste in place of the CIGO and CIGS. IVS 23.80 employer and 8.85 worker on the pay with the 18% uplift of the fixed pay without the contingenza (read as the IIS L. 724/1994 excludes, maintainer decision of 2026-12-06, open until a real payslip or UniEmens flow settles it), credit 0.35% and assistance 0.40% on 80% of the net fixed pay of the worker, no CUAF for the capogruppo, no TFR deduction of L. 297/1982 (parameters.special_pension_fund, INPS circ. 35/2011, msg. 3193/2020); fund 0.333 employer and 0.167 worker, permanent workers and apprentices only (parameters.solidarity_fund, INPS circ. 95/2015). Maintainer decision of 2026-12-06 (general criterion: statutory derivation of INPS rates without an item-by-item official source).",
         "capability": "inps_employer"
       },
       {
@@ -413,13 +413,15 @@
         "findings": [
           "The file read the industria rates: IVS 23.81/9.19 of the FPLD, CUAF 0.68, CIGO and CIGS. The staff is in the Fondo di quiescenza ex IPOST at 23.80/8.85 (circ. 35/2011 p. 3, circ. 72/2012 p. 5), on the State base with the 18% uplift of the fixed pay (p. 2, p. 4), plus credit 0.35% and assistance 0.40% of the worker (p. 3).",
           "Poste Italiane S.p.A. is outside the CUAF (msg. 3193/2020 p. 2); the group fund of D.I. 78642/2014 replaces CIGO and CIGS at 0.50%, permanent staff only (circ. 95/2015 p. 10).",
-          "No INPS table for 2026 restates the rates: statutory derivation, maintainer decision of 2026-12-06 (general criterion); the TFR deduction of L. 297/1982 art. 3 c. 16 is not owed on an exclusive fund whose rate L. 662/1996 c. 240 sets."
+          "No INPS table for 2026 restates the rates: statutory derivation, maintainer decision of 2026-12-06 (general criterion); the TFR deduction of L. 297/1982 art. 3 c. 16 is not owed on an exclusive fund whose rate L. 662/1996 c. 240 sets.",
+          "The 18% uplift leaves out the contingenza, read as the IIS that L. 724/1994 art. 15 c. 1 excludes (maintainer decision of 2026-12-06), until a real payslip or UniEmens sample settles whether Poste declares it as IIS."
         ],
         "independence": "same_process",
         "checked": [
           "parameters.special_pension_fund",
           "parameters.solidarity_fund",
-          "coverage.notes.fondo_quiescenza_poste_rates"
+          "coverage.notes.fondo_quiescenza_poste_rates",
+          "parameters.special_pension_fund.uplift_excluded"
         ]
       },
       {
@@ -806,6 +808,9 @@
         "base_share": "0.80"
       },
       "fixed_pay_uplift": "0.18",
+      "uplift_excluded": [
+        "CONTINGENZA"
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -821,7 +826,7 @@
           "section": "Par. 2.1, 2.2, 3, 4 and 5.3",
           "quote": "Pertanto dal 1° gennaio 2007 l’aliquota di finanziamento del trattamento di quiescenza è pari a 32,65%, di cui 23,80% a carico del datore di lavoro e 8,85% a carico del lavoratore."
         },
-        "transformation": "The staff of Poste Italiane S.p.A. is enrolled in the Fondo di quiescenza ex IPOST, run by INPS since 31 May 2010 (D.L. 78/2010 art. 7), not in the FPLD. IVS 23.80 employer and 8.85 worker (L. 662/1996 art. 1 c. 240, plus 0.30 of L. 296/2006 art. 1 c. 769; circ. 35/2011 par. 2.2, p. 3; the same 32.65% 'attualmente' in circ. 72/2012 p. 5) in place of the 23.81 and 9.19 of the industria. Base: the State rules (D.L. 487/1993 art. 6 c. 7), so the fixed pay is raised by 18% and the competenze accessorie count only past that 18% (L. 724/1994 art. 15 c. 1, L. 335/1995 art. 2 cc. 9-10; circ. 35/2011 par. 2.1, p. 2), the difference declared with the IVS alone (par. 5.3, p. 4, <ImponibileFondoIntegr>); the minor contributions stay on the pay without the 18% (<Imponibile>, which msg. 409/2026 p. 2 still defines as the four items Retribuzione ex L. 177/76, tredicesima, competenze accessorie and IIS). The fixed pay is the monthly pay chain (minimo, contingenza, funzione, individual elements); the accessory pay the events of the month; the tredicesima and quattordicesima get no uplift. Gestione fondo credito: 0.35% of the worker on the same base (L. 662/1996 art. 1 cc. 242 and 246; par. 4, p. 3). Gestione assistenza: 0.40% of the worker on 80% of the fixed pay net of the pension withholding (L. 208/1952 art. 3 c. 3; par. 3, p. 3), read as the fixed pay less the worker IVS of 8.85%. CUAF: Poste Italiane S.p.A., the capogruppo, is outside the CUAF (L. 449/1997 art. 53 c. 8, confirmed by D.L. 162/2019 art. 11 c. 5-bis; INPS msg. 3193/2020 p. 2), so the 0.68 of the industria rate is taken off; a group company that applies this CCNL pays the 0.68 of the FPLD (same page), not modelled: the CCNL is that of Poste Italiane S.p.A. The additional IVS of L. 297/1982 art. 3 c. 15 raises the rates of the assicurazione generale obbligatoria for the FPLD: the ex IPOST rate is set by L. 662/1996 c. 240 instead, so c. 16 deducts nothing from the TFR. The minor contributions (NASpI, maternity, sickness of the operai, Fondo di garanzia TFR, continuing training) stay those of the industria: no source read gives the ex IPOST staff rates of its own (circ. 35/2011 par. 5.2 keeps the 'contribuzioni cd. minori' the employers already declared), and the State companies privatised pay maternity and the operai sickness since 2009 (D.L. 112/2008 art. 20 c. 2). Statutory derivation with no INPS rate table for 2026 (maintainer criterion of 2026-12-06 on INPS rates without an item-by-item source).",
+        "transformation": "The staff of Poste Italiane S.p.A. is enrolled in the Fondo di quiescenza ex IPOST, run by INPS since 31 May 2010 (D.L. 78/2010 art. 7), not in the FPLD. IVS 23.80 employer and 8.85 worker (L. 662/1996 art. 1 c. 240, plus 0.30 of L. 296/2006 art. 1 c. 769; circ. 35/2011 par. 2.2, p. 3; the same 32.65% 'attualmente' in circ. 72/2012 p. 5) in place of the 23.81 and 9.19 of the industria. Base: the State rules (D.L. 487/1993 art. 6 c. 7), so the fixed pay is raised by 18% and the competenze accessorie count only past that 18% (L. 724/1994 art. 15 c. 1, L. 335/1995 art. 2 cc. 9-10; circ. 35/2011 par. 2.1, p. 2), the difference declared with the IVS alone (par. 5.3, p. 4, <ImponibileFondoIntegr>); the minor contributions stay on the pay without the 18% (<Imponibile>, which msg. 409/2026 p. 2 still defines as the four items Retribuzione ex L. 177/76, tredicesima, competenze accessorie and IIS). The fixed pay is the monthly pay chain (minimo, contingenza, funzione, individual elements); the accessory pay the events of the month; the tredicesima and quattordicesima get no uplift. The 18% is computed on the fixed pay without the contingenza: L. 724/1994 art. 15 c. 1 leaves the indennità integrativa speciale out of the raised pay, and the frozen contingenza of the Poste staff is read as that IIS (UniEmens declares the IIS as an item of its own, msg. 409/2026 p. 2). Maintainer decision of 2026-12-06: the doubt stays open until a real Poste payslip or UniEmens flow shows whether the contingenza is declared as IIS; if it is not, the contingenza is raised too. Gestione fondo credito: 0.35% of the worker on the same base (L. 662/1996 art. 1 cc. 242 and 246; par. 4, p. 3). Gestione assistenza: 0.40% of the worker on 80% of the fixed pay net of the pension withholding (L. 208/1952 art. 3 c. 3; par. 3, p. 3), read as the fixed pay less the worker IVS of 8.85%. CUAF: Poste Italiane S.p.A., the capogruppo, is outside the CUAF (L. 449/1997 art. 53 c. 8, confirmed by D.L. 162/2019 art. 11 c. 5-bis; INPS msg. 3193/2020 p. 2), so the 0.68 of the industria rate is taken off; a group company that applies this CCNL pays the 0.68 of the FPLD (same page), not modelled: the CCNL is that of Poste Italiane S.p.A. The additional IVS of L. 297/1982 art. 3 c. 15 raises the rates of the assicurazione generale obbligatoria for the FPLD: the ex IPOST rate is set by L. 662/1996 c. 240 instead, so c. 16 deducts nothing from the TFR. The minor contributions (NASpI, maternity, sickness of the operai, Fondo di garanzia TFR, continuing training) stay those of the industria: no source read gives the ex IPOST staff rates of its own (circ. 35/2011 par. 5.2 keeps the 'contribuzioni cd. minori' the employers already declared), and the State companies privatised pay maternity and the operai sickness since 2009 (D.L. 112/2008 art. 20 c. 2). Statutory derivation with no INPS rate table for 2026 (maintainer criterion of 2026-12-06 on INPS rates without an item-by-item source).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2539,7 +2544,7 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "adab36d31d5531b97d2be91d4701ea053fcddecada9894fe855f0511e07f832e",
+    "source_hash": "ee328d766f51aa63aa86ad5ae7ff2923b96502bebaec5e63b13d34d228296054",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -107,3 +107,14 @@ def test_the_ria_enters_the_overtime_hour() -> None:
     without = _run(Permanent(), events=(overtime,))
     with_ria = _run(Permanent(), individual=(_RIA,), events=(overtime,))
     assert with_ria.period_gross - without.period_gross > Decimal("50.00")
+
+
+def test_the_uplift_leaves_the_contingenza_out() -> None:
+    """Level C: 18% of the fixed pay less the contingenza of 524.86 (as IIS)."""
+    result = _run(Permanent())
+    bases = {c.name: c.base for c in result.contribution_breakdown.components}
+    raised = (result.period_gross - Decimal("524.86")) * Decimal("0.18")
+    assert bases[UPLIFT_EMPLOYEE] == raised.quantize(Decimal("0.01"))
+    assert bases[ASSISTANCE_EMPLOYEE] == (
+        result.period_gross * Decimal("0.9115") * Decimal("0.80")
+    ).quantize(Decimal("0.01"))

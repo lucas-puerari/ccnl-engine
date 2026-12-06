@@ -22,6 +22,7 @@ from ccnl_engine.contribution.additional_ivs.services import (
 from ccnl_engine.contribution.domestic.services import _domestic_hourly_rate
 from ccnl_engine.contribution.enam.services import enam_stipendio
 from ccnl_engine.contribution.fpls.services import fpls_days
+from ccnl_engine.contribution.special_fund.services import uplift_excluded
 from ccnl_engine.employment.spell.models import spell_days, unpaid_days_between
 from ccnl_engine.event.allocation.services import _process_events
 from ccnl_engine.event.facade import FringeEvent
@@ -138,8 +139,6 @@ def _children_within_limit(ctx: RunContext) -> bool | None:
 def _public_terms(ctx: RunContext) -> PublicTerms:
     """Return what the contributions of a public employee depend on.
 
-    The Assicurazione Sociale Vita is the employer's statement, else the CCNL's.
-
     Returns:
         The regime, the ASV, the ENAM stipendio and the special fund.
     """
@@ -150,6 +149,7 @@ def _public_terms(ctx: RunContext) -> PublicTerms:
         life_insurance=fixed if stated is None else stated,
         enam_stipendio=enam_stipendio(ctx),
         special_fund=ctx.contract.ccnl.parameters.special_pension_fund,
+        uplift_excluded=uplift_excluded(ctx),
     )
 
 

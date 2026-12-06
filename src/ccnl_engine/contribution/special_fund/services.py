@@ -10,7 +10,8 @@ part (the pay chain of the month) and its accessory part (the events):
   the accessory pay when that is more (INPS circ. 35/2011 par. 2.1: "le
   competenze accessorie sono assoggettabili a contribuzione [...] solo per
   la eventuale parte eccedente la maggiorazione del 18%"), declared apart
-  with the IVS on it alone (par. 5.3, <ImponibileFondoIntegr>);
+  with the IVS on it alone (par. 5.3, <ImponibileFondoIntegr>); the
+  allowances the fund names in ``uplift_excluded`` are not raised;
 - the assistance contribution of the worker on a share of the fixed pay
   net of the worker's IVS on it (par. 3).
 
@@ -33,12 +34,14 @@ if TYPE_CHECKING:
     from ccnl_engine.amount.types import _AmountsInput
     from ccnl_engine.contribution.results import ContributionBreakdown
     from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
+    from ccnl_engine.period.context.services import RunContext
 
 __all__ = [
     "ASSISTANCE_EMPLOYEE",
     "UPLIFT_EMPLOYEE",
     "UPLIFT_EMPLOYER",
     "FundContributions",
+    "uplift_excluded",
     "with_fund_contributions",
 ]
 
@@ -90,7 +93,8 @@ def _uplift(inp: _AmountsInput, fund: SpecialPensionFund, ivs_base: Decimal) -> 
     if fund.fixed_pay_uplift is None:
         return _ZERO
     fixed, accessory = _fixed_and_accessory(inp)
-    uplift = max(money(fixed * fund.fixed_pay_uplift) - accessory, _ZERO)
+    raised = max(fixed - inp.public.uplift_excluded, _ZERO)
+    uplift = max(money(raised * fund.fixed_pay_uplift) - accessory, _ZERO)
     ceiling = None if inp.rules.inps is None else inp.rules.inps.ceiling
     if inp.ivs_ceiling_applies and ceiling is not None:
         room = max(ceiling - inp.ytd_inps_base - ivs_base, _ZERO)
@@ -162,3 +166,15 @@ def with_fund_contributions(
     return FundContributions(
         _with(breakdown, tuple(employee), tuple(employer)), uplift, rate
     )
+
+
+def uplift_excluded(ctx: RunContext) -> Decimal:
+    """Return the pay of the run in the allowances the uplift leaves out.
+
+    Returns:
+        The sum of the pay chain's allowances whose code the special fund of
+        the CCNL names in ``uplift_excluded``; zero without one.
+    """
+    fund = ctx.contract.ccnl.parameters.special_pension_fund
+    codes = () if fund is None else fund.uplift_excluded
+    return sum((v for a, v in ctx.chain.allowances if a.code in codes), _ZERO)

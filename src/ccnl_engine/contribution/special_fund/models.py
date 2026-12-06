@@ -21,7 +21,9 @@ changes:
 - ``fixed_pay_uplift`` raises the fixed monthly pay by a share, for the IVS
   and the credit only, less the accessory pay of the month (L. 724/1994
   art. 15 c. 1, L. 335/1995 art. 2 c. 10: the competenze accessorie are
-  contributory only past the 18% of the fixed pay).
+  contributory only past the 18% of the fixed pay), the allowances of
+  ``uplift_excluded`` left out of the raised pay (the indennità integrativa
+  speciale, which the same article excludes).
 """
 
 from __future__ import annotations
@@ -72,6 +74,8 @@ class SpecialPensionFund(BaseModel):
             is owed.
         fixed_pay_uplift: Share the fixed monthly pay is raised by for the
             IVS, less the accessory pay; ``None`` for no uplift.
+        uplift_excluded: Codes of the allowances of the pay chain the uplift
+            leaves out (the IIS of L. 724/1994 art. 15 c. 1).
         provenance: Source of the rates.
     """
 
@@ -85,6 +89,7 @@ class SpecialPensionFund(BaseModel):
     credit_employee_rate: NonNegativeRate | None = None
     assistance: FundAssistance | None = None
     fixed_pay_uplift: NonNegativeRate | None = None
+    uplift_excluded: tuple[str, ...] = ()
     provenance: RuleProvenance
 
 

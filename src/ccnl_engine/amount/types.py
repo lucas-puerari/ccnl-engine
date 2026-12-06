@@ -62,12 +62,15 @@ class PublicTerms:
             when none is owed.
         special_fund: Special pension fund of the CCNL, ``None`` when
             the worker is in the FPLD.
+        uplift_excluded: Pay of the run in the allowances the fund leaves
+            out of its uplift.
     """
 
     end_of_service: PublicEndOfService | None = None
     life_insurance: bool | None = None
     enam_stipendio: Decimal | None = None
     special_fund: SpecialPensionFund | None = None
+    uplift_excluded: Decimal = Decimal(0)
 
 
 @dataclass(frozen=True)

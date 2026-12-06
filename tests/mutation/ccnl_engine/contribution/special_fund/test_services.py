@@ -199,3 +199,25 @@ def test_without_a_fund_nothing_is_added() -> None:
     result = _run(_Input(inps_year_rules(), public=PublicTerms()))
     assert result.breakdown is _BREAKDOWN
     assert (result.uplift, result.employee_rate) == (Decimal(0), Decimal(0))
+
+
+@pytest.mark.parametrize(
+    ("events", "uplift"),
+    [(Decimal(0), Decimal("270.00")), (Decimal("100.00"), Decimal("170.00"))],
+)
+def test_the_excluded_allowances_are_not_raised(
+    events: Decimal, uplift: Decimal
+) -> None:
+    """A contingenza of 500.00 read as IIS: 18% of 1500.00 = 270.00."""
+    terms = PublicTerms(special_fund=_FUND, uplift_excluded=Decimal("500.00"))
+    inp = _Input(_rules(), event_inps_base=events, public=terms)
+    result = _run(inp)
+    assert result.uplift == uplift
+    bases = {c.name: c.base for c in result.breakdown.components}
+    assert bases[ASSISTANCE_EMPLOYEE] == Decimal("1458.40")
+
+
+def test_an_excluded_allowance_above_the_fixed_pay_raises_nothing() -> None:
+    """Nothing is left to raise; the accessory pay stays contributory as is."""
+    terms = PublicTerms(special_fund=_FUND, uplift_excluded=Decimal("2500.00"))
+    assert _run(_Input(_rules(), public=terms)).uplift == Decimal(0)
