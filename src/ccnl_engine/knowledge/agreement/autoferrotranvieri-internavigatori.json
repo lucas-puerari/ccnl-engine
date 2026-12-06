@@ -126,6 +126,14 @@
       {
         "kind": "info",
         "text": "APPRENTICE SENIORITY (Art. 22 Contratto di apprendistato professionalizzante, cc. 9-10, p. 150 of the CCNL TPL testo integrato published by AMT Genova, https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf, sha256 288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36): 'L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità di servizio, con esclusione dei primi 24 mesi ai soli fini della maturazione degli aumenti periodici di anzianità. 10. Agli apprendisti spettano il trattamento economico [...] secondo quanto previsto dai singoli CCNL.' Reading: the apprentice matures the aumenti periodici after the first 24 months and is paid them at the amounts of the level (seniority_increments.apprentice_level_amount); the exclusion of the first 24 months is in the months the caller states in Employment.seniority."
+      },
+      {
+        "kind": "source",
+        "text": "TIME SUPPLEMENTS: art. 11 of the CCNL 12 marzo 1980 (p. 29): overtime 10%, lavoro festivo (holidays and the missed rest day) 20%, night (22 to 5) 10% in rotating shifts and 15% outside them, cumulable, on the hourly quota of the retribuzione normale (art. 3 of 2000: every element of the level, the seniority and the fixed allowances) increased by the ratei of the 13th and 14th months; hourly quota the monthly pay over 30 x the weekly hours / 6 (art. 15 of 1976): 195 for 39 hours, the divisor of a company week in week_divisors. The guardiani di notte take no night maggiorazione (state no night hours for them). The 50% of the hours not worked on a rest day worked short of the normal day and the indemnity for a rest day lost for good are stated by the caller."
+      },
+      {
+        "kind": "source",
+        "text": "WORKER CATEGORY: the INPS rates and sickness cover read the qualifica (operaio or impiegato), and the classification of the CCNL 27 novembre 2000 (art. 2, profiles and parametri, pp. 72-76; derivation tables E.1/1-E.1/4, pp. 83-85) names areas and profiles, not qualifiche. The old qualifiche of the derivation tables, with art. 4/A.2 (personale operaio) and 4/A.3 (impiegati tecnici ed amministrativi) of 1976 (p. 7), settle the category only where a parametro holds the profiles of one area: 155 is only the operatore qualificato di ufficio (parametro 2°) of the area amministrazione e servizi (old segretario, operatore CED): impiegato; 160 is only the operatore qualificato (parametro 2°) of the area manutenzione, impianti e officine (old 'operaio qualificato'): operaio. Every other parametro mixes areas (130: operatore di ufficio and operatore di manutenzione; 140: operatore di esercizio, capo treno, operatore qualificato di ufficio and di manutenzione; 175: operatore di esercizio and collaboratore di ufficio) or holds the esercizio staff, whose qualifica the CCNL and the INPS sources read do not state, or area 1, whose workers the company names quadri (CCNL 27 novembre 2000 art. 2 lett. A punto 8, p. 70): the request states Employment.category for them."
       }
     ]
   },
@@ -3679,7 +3687,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "impiegato"
     },
     {
       "code": "158",
@@ -4001,7 +4010,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "category": "operaio"
     },
     {
       "code": "165",
@@ -6313,25 +6323,25 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "66f82f61f9350c7c655da35c7b6b5524cdc925e7694ddbf28492a5c0120a0dd0",
+    "source_hash": "ec9f8333c5d39f51e2d18ff0035f3b373554d25071b5252008dffd4588ae2b02",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario diurno",
+          "description": "Straordinario diurno feriale (art. 11 del 1980)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "1976-07-23",
+                "valid_from": "2024-12-11",
+                "valid_until": null,
                 "value": "0.10",
-                "provenance": null,
-                "valid_until": null
+                "provenance": null
               }
             ]
           },
@@ -6339,35 +6349,45 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-internavigatori",
-                "title": "CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/autoferrotranvieri/"
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
               },
-              "section": "Straordinario — 10% diurno feriale"
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
+            "transformation": "10% on the hourly quota with the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "1976-07-23"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Lavoro notturno (22-05h)",
+          "code": "OT_NOTTURNO_TURNI",
+          "description": "Straordinario notturno in turni avvicendati",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "1976-07-23",
-                "value": "0.15",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.20",
+                "provenance": null
               }
             ]
           },
@@ -6375,58 +6395,722 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-internavigatori",
-                "title": "CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/autoferrotranvieri/"
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
               },
-              "section": "Notturno non in turni — 15%"
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
+            "transformation": "Cumulated: 10% overtime and 10% night in rotating shifts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "1976-07-23"
-            }
-          }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          },
+          "shift_workers": true
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Lavoro festivo",
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno non in turni avvicendati",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "1976-07-23",
-                "value": "0.20",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.25",
+                "provenance": null
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "night"
           ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "Cumulated: 10% overtime and 15% night outside rotating shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          },
+          "shift_workers": false
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo (festività o riposo periodico)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.30",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "rest_day"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "Cumulated: 10% overtime and 20% festivo; lavoro festivo is the work on the missed rest day (Sunday or periodic) and on the holidays of art. 16 of 1976.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_TURNI",
+          "description": "Straordinario festivo notturno in turni avvicendati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.40",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "Cumulated: 10% overtime, 20% festivo and 10% night in rotating shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          },
+          "shift_workers": true
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Straordinario festivo notturno non in turni avvicendati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.45",
+                "provenance": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "Cumulated: 10% overtime, 20% festivo and 15% night outside rotating shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          },
+          "shift_workers": false
+        }
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+            "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+            "kind": "associazione",
+            "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+            "published_on": "2013-02-01",
+            "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+          },
+          "page": "86",
+          "section": "CCNL 27 novembre 2000, art. 3 c. 1 (retribuzione normale); CCNL 23 luglio 1976 art. 15 p. 9 (retribuzione oraria)",
+          "quote": "Gli elementi retributivi di cui alle precedenti lettere costituiscono la retribuzione “normale” e sono corrisposti per 14 mensilità."
+        },
+        "transformation": "The hourly quota of the maggiorazioni of art. 11 of 1980 is that of the retribuzione normale: retribuzione tabellare, ex contingenza with the EDR, aumenti periodici di anzianità, TDR, indennità di mensa, indennità di funzione, competenze accessorie unificate, trattamenti sostitutivi and assegni ad personam (art. 3 lett. a-i of 2000): every element of the level, the seniority and the fixed allowances. Art. 15 of 1976 divides the monthly amount by 30 for the day and the day by the average daily hours, the weekly hours over 6: 39 hours give 30 x 6.5 = 195. The EDR of 2024 (14 payments) enters it, the text naming no exclusion: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "effective_from": "2024-12-11",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+        },
+        "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+              "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+              "kind": "associazione",
+              "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+              "published_on": "2013-02-01",
+              "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+            },
+            "page": "86",
+            "section": "CCNL 27 novembre 2000, art. 3 c. 1 lett. i",
+            "quote": "i) assegni ad personam, eventualmente spettanti in base a norme di legge, di regolamento o di accordo e trattamenti ad personam di cui al successivo punto 2)."
+          },
+          "transformation": "The assegni and trattamenti ad personam are elements of the retribuzione normale: they enter the hour and its maggiorazione.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "effective_from": "2024-12-11",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+          }
+        }
+      },
+      "hourly_base_yearly_payments": 14,
+      "hourly_divisor_weekly_hours": "39",
+      "week_divisors": [
+        {
+          "weekly_hours": "35",
+          "divisor": "175",
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-internavigatori",
-                "title": "CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/autoferrotranvieri/"
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
               },
-              "section": "Festivo — 20% (doppio dello straordinario); cumulabile con notturno"
+              "page": "9",
+              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
             },
+            "transformation": "A company week of 35 hours: 30 x 35/6 = 175 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "1976-07-23"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
             }
+          }
+        },
+        {
+          "weekly_hours": "36",
+          "divisor": "1.8E+2",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "9",
+              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+            },
+            "transformation": "A company week of 36 hours: 30 x 36/6 = 1.8E+2 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            }
+          }
+        },
+        {
+          "weekly_hours": "37",
+          "divisor": "185",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "9",
+              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+            },
+            "transformation": "A company week of 37 hours: 30 x 37/6 = 185 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            }
+          }
+        },
+        {
+          "weekly_hours": "37.5",
+          "divisor": "187.5",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "9",
+              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+            },
+            "transformation": "A company week of 37.5 hours: 30 x 37.5/6 = 187.5 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            }
+          }
+        },
+        {
+          "weekly_hours": "38",
+          "divisor": "1.9E+2",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "9",
+              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+            },
+            "transformation": "A company week of 38 hours: 30 x 38/6 = 1.9E+2 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            }
+          }
+        },
+        {
+          "weekly_hours": "38.5",
+          "divisor": "192.5",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "9",
+              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+            },
+            "transformation": "A company week of 38.5 hours: 30 x 38.5/6 = 192.5 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            }
+          }
+        },
+        {
+          "weekly_hours": "40",
+          "divisor": "2E+2",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "9",
+              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+            },
+            "transformation": "A company week of 40 hours: 30 x 40/6 = 2E+2 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            }
+          }
+        }
+      ],
+      "supplement_bands": [
+        {
+          "code": "NOTTURNO",
+          "description": "Lavoro notturno ordinario non in turni avvicendati (22-5)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.175",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "15% on the ordinary night hours (22 to 5) outside rotating shifts, not paid to the guardiani di notte. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.15 x 14/12 = 0.175 of the hourly quota of the monthly pay, the same amount.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          }
+        },
+        {
+          "code": "NOTTURNO_TURNI",
+          "description": "Lavoro notturno ordinario in turni avvicendati",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.1166667",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "10% on the ordinary night hours in rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.10 x 14/12 = 0.1166667 of the hourly quota of the monthly pay, the same amount.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          }
+        },
+        {
+          "code": "FESTIVO",
+          "description": "Lavoro festivo ordinario nelle festività",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.2333333",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "20% on the hours worked on a holiday of art. 16 of 1976; whether the hours are paid apart follows the law (L. 260/1949 art. 5). The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.20 x 14/12 = 0.2333333 of the hourly quota of the monthly pay, the same amount.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          }
+        },
+        {
+          "code": "FESTIVO_NOTTURNO",
+          "description": "Lavoro festivo notturno",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.4083333",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "29",
+              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
+              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "Cumulated: 20% festivo and 15% night. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.35 x 14/12 = 0.4083333 of the hourly quota of the monthly pay, the same amount.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+          }
+        },
+        {
+          "code": "RIPOSO",
+          "description": "Lavoro nel giorno di riposo periodico",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.2333333",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "52",
+              "section": "Accordo nazionale 25 luglio 1997, art. 14 - Riposo periodico",
+              "quote": "In aggiunta al pagamento delle ore effettivamente lavorate con la maggiorazione del lavoro festivo e al 50% della retribuzione tabellare per le ore eventualmente non lavorate ove il servizio prestato fosse inferiore all’orario normale giornaliero"
+            },
+            "transformation": "The work on the periodic rest day is lavoro festivo (art. 11 of 1980): the hours worked are paid on top of the monthly pay with the 20% (Accordo nazionale 25 luglio 1997 art. 14, p. 52). The 50% of the retribuzione tabellare for the hours not worked, when the service is shorter than the normal day, and the compensatory indemnity for a rest day lost for good are amounts the caller states (WorkEvent or BonusEvent): the engine has no input for the hours of the day not worked. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.20 x 14/12 = 0.2333333 of the hourly quota of the monthly pay, the same amount.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            },
+            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
           }
         }
       ]
@@ -6752,6 +7436,29 @@
           "meta.tax_sector",
           "parameters.solidarity_fund",
           "coverage.notes.public_operator_inps_scheme"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Hourly base and divisor, overtime, night, holiday, rest-day and shift supplements: art. 15 of 1976, art. 11 of 1980, art. 3 of 2000, art. 14 of 1997, against the national compilation; renewals after 2013 searched.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+            "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+          }
+        ],
+        "findings": [
+          "The overtime bands (10, 15, 20%) were unverified and on the minimo tabellare: the text cumulates 10% overtime, 20% festivo and 10/15% night on the retribuzione normale with the ratei; no night, holiday or shift band existed.",
+          "The hourly base had no verified record: the engine derived no hourly rate and every time supplement was left to the caller."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "parameters.hourly_divisor"
         ]
       }
     ]
