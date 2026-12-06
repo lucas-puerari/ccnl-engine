@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 97/136 CCNLs**; complete except declared residuals: 0. Bundle: 79 weak rules, 155 open limitations (155 with a monetary impact), 10 declared residuals.
+**Complete: 98/136 CCNLs**; complete except declared residuals: 0. Bundle: 79 weak rules, 154 open limitations (154 with a monetary impact), 10 declared residuals.
 
 ## Declared window
 
@@ -200,7 +200,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [tessile-smi](../contracts/tessile-smi.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 3 rows | 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 3 non-native capabilities |
 | [trasporto-ferroviario-agens](../contracts/trasporto-ferroviario-agens.md) | `trasporti-logistica` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
-| [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability |
+| [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [turismo-federalberghi](../contracts/turismo-federalberghi.md) | `turismo` | production | — | 4 rows | 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 1 non-native capability; 2 declared residuals |
 | [turismo-federalberghi-alberghi-minori](../contracts/turismo-federalberghi-alberghi-minori.md) | `turismo` | exploratory | — | 5 rows | 5 open requirements; 2 monetary limitations; 3 outside_input limitations; 1 non-native capability; 1 declared residual |
 | [uneba-uneba](../contracts/uneba-uneba.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
