@@ -7,9 +7,11 @@ its hourly base (:mod:`~ccnl_engine.working_time.hourly.policies`):
 - ``by_hourly``: each absent hour at ``monthly / hourly divisor`` (CCNL
   chimica art. 20 punto 3: "in ragione di 1/175 della retribuzione mensile
   per ogni ora non lavorata");
-- ``by_22``, ``by_26``, ``by_30``: each of the ``working_days`` at
-  ``monthly / days`` (CCNL Turismo art. 150: the 26th is valid "ivi compresi
-  i casi di trattenuta per assenze non retribuite").
+- ``by_22``, ``by_25``, ``by_26``, ``by_30``: each of the ``working_days``
+  at ``monthly / days`` (CCNL Turismo art. 150: the 26th is valid "ivi
+  compresi i casi di trattenuta per assenze non retribuite"; Vetro art. 28:
+  "per determinare la quota giornaliera dello stipendio mensile si divide
+  lo stipendio stesso per 25").
 
 The engine derives it only when the absence rule is ``verified``: a rule
 taken by analogy (``derived``, the metalmeccanici read the 1/26 of a
@@ -52,6 +54,7 @@ _FEATURE = "absence"
 _FIELD = "AbsenceEvent.hourly_rate"
 _DAILY = {
     DailyDivisorMethod.BY_22: Decimal(22),
+    DailyDivisorMethod.BY_25: Decimal(25),
     DailyDivisorMethod.BY_26: Decimal(26),
     DailyDivisorMethod.BY_30: Decimal(30),
 }

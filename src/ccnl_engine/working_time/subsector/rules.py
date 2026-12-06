@@ -24,6 +24,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.overlap import rules as overlap
 
 if TYPE_CHECKING:
+    from ccnl_engine.absence.models import AbsenceRules
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
@@ -247,12 +248,11 @@ def _with_levels(ccnl: CCNL, subsector: str | None) -> CCNL:
 def _with_sector_rules(
     ccnl: CCNL, subsector: str | None, category: WorkerCategory | None
 ) -> CCNL:
-    """Return the CCNL with the seniority and apprenticeship of the sub-sector.
+    """Return the CCNL with the seniority, apprenticeship and rules of the sub-sector.
 
-    Tessile-moda artigianato art. 67-68: the chimica and ceramica sectors
-    have their own increments and apprenticeship tables.  The increments of
-    ``seniority_increments_by_subsector`` replace the CCNL's; the
-    apprenticeship tracks naming the sub-sector replace those naming none.
+    Tessile-moda artigianato art. 67-68: own increments and apprenticeship
+    tables replace the CCNL's; Vetro art. 28: the lampade e display quadri
+    and impiegati take their own daily quota (``absence_rules_by_category``).
 
     Returns:
         The CCNL, unchanged when neither depends on the sub-sector.
@@ -275,17 +275,19 @@ def _with_sector_rules(
         "parameters": parameters.model_copy(update=changed),
     }
     if work is not None and rules is not None:
-        update["work_rules"] = _own_work_rules(work, rules)
+        absence = rules.absence_rules_by_category.get(category) if category else None
+        update["work_rules"] = _own_work_rules(work, rules, absence)
     return ccnl.model_copy(update=update)
 
 
-def _own_work_rules(work: CCNLWorkRules, rules: SubsectorRules) -> CCNLWorkRules:
+def _own_work_rules(
+    work: CCNLWorkRules, rules: SubsectorRules, absence: AbsenceRules | None
+) -> CCNLWorkRules:
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
-        ``work`` with the sickness rules, those by category, the
-        Sunday-holiday rules, the trasferta and the time supplements of
-        ``rules`` that are set.
+        ``work`` with the sickness, Sunday-holiday, trasferta, time-supplement
+        and ``absence`` rules of ``rules`` that are set.
     """
     own = {
         "sickness_rules": rules.sickness_rules,
@@ -293,5 +295,6 @@ def _own_work_rules(work: CCNLWorkRules, rules: SubsectorRules) -> CCNLWorkRules
         "sunday_holidays": rules.sunday_holidays,
         "travel_allowance": rules.travel_allowance,
         "time_supplements": rules.time_supplements,
+        "absence_rules": absence,
     }
     return work.model_copy(update={k: v for k, v in own.items() if v is not None})
