@@ -120,6 +120,11 @@
           },
           "remediation": "Leave hospital stays out of the window up to 120 days (300 for serious illnesses) and give apprentices 240 days with 80/200-day exclusions."
         }
+      },
+      {
+        "kind": "source",
+        "capability": "shift_work",
+        "text": "SHIFT ALLOWANCE (art. 32 lett. g, testo consolidato, PDF pp. 103-104, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): rotating continuous shifts on 24 hours, 3.65% of the monthly base parametrale with the Sunday rest moved, 2.45% with the Sunday rest, paid 1/22 a day on three shifts and 1/26 on four; the companies that apply the CCNL as the renewal of the Assoambiente CCNL of 6 December 2016 keep art. 33 lett. a of that CCNL (Appendix B, p. 195): 3.65% of the daily base parametrale, the monthly over 26 (art. 28 c. 2), for each day of a continuous cycle on three shifts over seven days. Modelled as supplement_bands of day_shift and night_shift paid per turn, each regime a service (ShiftWorkEvent.service) the employer states. Onnicomprensive: no hours paid apart; the Sundays worked take the 7 EUR of lett. c instead."
       }
     ]
   },
@@ -5769,7 +5774,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "74f1bbe10f1bdb17b291802a7a8b19a059be367a8a92e1b615ed9fdcb1453169",
+    "source_hash": "bc7c2bb7dd3880602559caf94695675e2b50027e2650e268179d0da0517465df",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6190,6 +6195,446 @@
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-igiene-ambientale-utilitalia-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_ROTATING_THREE_SHIFTS",
+          "description": "Tre turni su 24 ore con spostamento del riposo domenicale: 3,65% della retribuzione base parametrale mensile, 1/22 per giornata.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 22,
+          "hours_paid_apart": false,
+          "service": "rotating_three_shifts",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 22 for each day of the shift (rotating_three_shifts); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_ROTATING_FOUR_SHIFTS",
+          "description": "Quattro turni su 24 ore con spostamento del riposo domenicale: 3,65% della retribuzione base parametrale mensile, 1/26 per giornata.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "rotating_four_shifts",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 26 for each day of the shift (rotating_four_shifts); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_ROTATING_THREE_SHIFTS_SUNDAY_REST",
+          "description": "Tre turni su 24 ore con riposo domenicale: 2,45% della retribuzione base mensile, 1/22 per giornata.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0245"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 22,
+          "hours_paid_apart": false,
+          "service": "rotating_three_shifts_sunday_rest",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0245 of the monthly base salary of the level over 22 for each day of the shift (rotating_three_shifts_sunday_rest); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_ROTATING_FOUR_SHIFTS_SUNDAY_REST",
+          "description": "Quattro turni su 24 ore con riposo domenicale: 2,45% della retribuzione base mensile, 1/26 per giornata.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0245"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "rotating_four_shifts_sunday_rest",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0245 of the monthly base salary of the level over 26 for each day of the shift (rotating_four_shifts_sunday_rest); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_CONTINUOUS_CYCLE_ASSOAMBIENTE",
+          "description": "Aziende che applicano il CCNL come rinnovo del CCNL Assoambiente 6 dicembre 2016 (art. 32 lett. g c. 5, Appendice B, art. 33 lett. a): ciclo continuo su tre turni nei sette giorni, 3,65% della retribuzione base parametrale giornaliera (la mensile per 39/6/169, cioè 1/26).",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "continuous_cycle_assoambiente",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "195",
+              "section": "Appendice B, art. 32 lett. G (rif. art. 33 lett. a CCNL Assoambiente 6-12-2016)",
+              "quote": "a) Indennità giornaliera turni a ciclo continuo e avvicendato pari al 3,65% della retribuzione base parametrale giornaliera riconosciuta ai dipendenti addetti a lavorazioni a ciclo continuo su tre turni avvicendati nell'intero arco continuo di sette giorni per ogni giornata di effettivo svolgimento delle mansioni. Tale indennità è assorbita dall'indennità per lavoro domenicale eventualmente corrisposta."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 26 for each day of the shift (continuous_cycle_assoambiente); Appendix B: the daily base parametrale is the monthly over 169 times 39 over 6 (art. 28 c. 2, p. 97), the monthly over 26. Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_ROTATING_THREE_SHIFTS",
+          "description": "Tre turni su 24 ore con spostamento del riposo domenicale: 3,65% della retribuzione base parametrale mensile, 1/22 per giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 22,
+          "hours_paid_apart": false,
+          "service": "rotating_three_shifts",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 22 for each day of the shift (rotating_three_shifts); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_ROTATING_FOUR_SHIFTS",
+          "description": "Quattro turni su 24 ore con spostamento del riposo domenicale: 3,65% della retribuzione base parametrale mensile, 1/26 per giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "rotating_four_shifts",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 26 for each day of the shift (rotating_four_shifts); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_ROTATING_THREE_SHIFTS_SUNDAY_REST",
+          "description": "Tre turni su 24 ore con riposo domenicale: 2,45% della retribuzione base mensile, 1/22 per giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0245"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 22,
+          "hours_paid_apart": false,
+          "service": "rotating_three_shifts_sunday_rest",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0245 of the monthly base salary of the level over 22 for each day of the shift (rotating_three_shifts_sunday_rest); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_ROTATING_FOUR_SHIFTS_SUNDAY_REST",
+          "description": "Quattro turni su 24 ore con riposo domenicale: 2,45% della retribuzione base mensile, 1/26 per giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0245"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "rotating_four_shifts_sunday_rest",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0245 of the monthly base salary of the level over 26 for each day of the shift (rotating_four_shifts_sunday_rest); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_CONTINUOUS_CYCLE_ASSOAMBIENTE",
+          "description": "Aziende che applicano il CCNL come rinnovo del CCNL Assoambiente 6 dicembre 2016 (art. 32 lett. g c. 5, Appendice B, art. 33 lett. a): ciclo continuo su tre turni nei sette giorni, 3,65% della retribuzione base parametrale giornaliera (la mensile per 39/6/169, cioè 1/26).",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "continuous_cycle_assoambiente",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "195",
+              "section": "Appendice B, art. 32 lett. G (rif. art. 33 lett. a CCNL Assoambiente 6-12-2016)",
+              "quote": "a) Indennità giornaliera turni a ciclo continuo e avvicendato pari al 3,65% della retribuzione base parametrale giornaliera riconosciuta ai dipendenti addetti a lavorazioni a ciclo continuo su tre turni avvicendati nell'intero arco continuo di sette giorni per ogni giornata di effettivo svolgimento delle mansioni. Tale indennità è assorbita dall'indennità per lavoro domenicale eventualmente corrisposta."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 26 for each day of the shift (continuous_cycle_assoambiente); Appendix B: the daily base parametrale is the monthly over 169 times 39 over 6 (art. 28 c. 2, p. 97), the monthly over 26. Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
             }
           }
         }
@@ -6846,6 +7291,27 @@
           "parameters.additional_months",
           "parameters.seniority_increments",
           "parameters.employer_funds.PREVIAMBIENTE.seniority_conversion"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The shift allowance of art. 32 lett. g and of Appendix B.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The file had no shift band: the caller stated every amount. The four regimes of art. 32 lett. g and the Assoambiente one of Appendix B are now bands paid per turn on the monthly base salary."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ]
