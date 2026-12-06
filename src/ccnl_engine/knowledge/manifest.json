@@ -1139,7 +1139,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/igiene-ambientale-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "10b378b7f5d90ad55ba64e16fbd1d2df4bead05ed9e5265b4780840a8143096e",
+      "source_hash": "9d92921e94d4682cd9d1565205760552c1b161c537efd351ae3cce97c9621da7",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/igiene-ambientale-utilitalia.json.gz"

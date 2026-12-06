@@ -59,7 +59,7 @@ FACT = "pension_fund"
 _ONE = Decimal(1)
 
 
-def pension_terms(ctx: RunContext, event_inps_base: Decimal) -> PensionFundTerms | None:
+def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | None:
     """Return the rates of the fund the worker is enrolled in.
 
     A fund due on the pay of the month (``paid_month_only``) takes the
@@ -71,7 +71,8 @@ def pension_terms(ctx: RunContext, event_inps_base: Decimal) -> PensionFundTerms
 
     Args:
         ctx: Context of the run.
-        event_inps_base: INPS base the events of the run add or take away.
+        event_pay: Pay the events of the run add or take away (their IRPEF
+            base: the INPS indemnities the payslip advances included).
 
     Returns:
         ``None`` when the worker is not enrolled or the enrolment is
@@ -98,7 +99,7 @@ def pension_terms(ctx: RunContext, event_inps_base: Decimal) -> PensionFundTerms
         extra = sum((v for a, v in ctx.chain.allowances if a.code in named), _ZERO)
         terms = replace(terms, minimum_base=terms.minimum_base + extra)
     if terms.fund.paid_month_only:
-        terms = _paid_part(terms, paid_share(ctx, event_inps_base))
+        terms = _paid_part(terms, paid_share(ctx, event_pay))
     converted = converted_seniority(ctx)
     if converted:
         terms = replace(terms, enrolled_monthly=terms.enrolled_monthly + converted)
@@ -157,25 +158,24 @@ def enrolment_unknown(ctx: RunContext) -> bool:
     )
 
 
-def paid_share(ctx: RunContext, event_inps_base: Decimal) -> Decimal:
+def paid_share(ctx: RunContext, event_pay: Decimal) -> Decimal:
     """Return the share of the pay of its month a regular run pays.
 
-    Previambiente art. 65 c. 8: no contribution "in caso di assenza non
-    retribuita per il mese"; with a paid absence it "è commisurato alla
-    retribuzione corrisposta".  The pay the run pays is its INPS base, the
-    gross of the pay chain and what its events add or take away (an unpaid
-    absence, the sick days the INPS indemnity pays): an indemnity of the
-    INPS is not retribuzione.  A month paid in part owes the contributions
-    of c. 5 in that share, by maintainer decision of 2026-12-06.
+    Previambiente art. 65 c. 8: with a paid absence the contribution "è
+    commisurato alla retribuzione corrisposta": the gross of the pay chain
+    and what the events add or take away (``event_pay``), the INPS
+    indemnities the payslip advances included (art. 43 C: the whole net pay
+    "mediante integrazione delle indennità [...] anticipate"; maintainer
+    decision of 2026-12-06, worker-favourable reading).
 
     Returns:
-        The INPS base of the run over the gross of a fully employed
-        regular month, from zero to one; one without such a gross.
+        That pay over the gross of a fully employed regular month, from
+        zero to one; one without such a gross.
     """
     regular = ctx.regular_gross
     if regular <= 0:
         return _ONE
-    paid = ctx.monthly_gross + event_inps_base
+    paid = ctx.monthly_gross + event_pay
     return min(max(paid / regular, _ZERO), _ONE)
 
 
