@@ -1,0 +1,2457 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-BA",
+    "IT-BT"
+  ],
+  "description": "Cassa Edile della Provincia di Bari, for Bari and BAT (CCNL edilizia industria); the agreements name the comuni of the Area Metropolitana di Bari and Andria, Barletta, Bisceglie, Canosa, Minervino Murge, Spinazzola, Trani",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-bari-paghe-industria-2026-03",
+      "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_03_2026-Pag-1_2.pdf",
+      "sha256": "c765bdf29a8b28c539a98ee53a3b99f5105c1308a938935445f2a1356664bace"
+    },
+    {
+      "document_id": "cassa-edile-bari-paghe-industria-2025-02",
+      "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 febbraio 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_02_2025-Pag-1_2.pdf",
+      "sha256": "5b71eb75087adc5ea5cd6a017a02a8e7e2574202160cd9348a0c3c42dcb0d1ab"
+    },
+    {
+      "document_id": "ance-bari-bat-verbale-evr-2026",
+      "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+      "kind": "associazione",
+      "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+      "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+    },
+    {
+      "document_id": "ance-bari-bat-verbale-evr-2025",
+      "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+      "kind": "associazione",
+      "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+      "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+    },
+    {
+      "document_id": "ccpl-bari-bat-2024-01-10",
+      "title": "Contratto territoriale integrativo edilizia industria di Bari e BAT, verbale di accordo 10 gennaio 2024 (valid to 31 December 2025)",
+      "kind": "associazione",
+      "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2010.01.2024%20-%20Rinnovo%20Contratto%20Collettivo%20Provinciale%20di%20Lavoro%20Bari%20e%20Bat.pdf",
+      "sha256": "fe231ea8d5dc10eb7ca7b478c5de3f2e7a11d9268abd21c96d8380d90a41f9eb"
+    },
+    {
+      "document_id": "cassa-edile-bari-contributi-2026-02",
+      "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+      "kind": "altro",
+      "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+      "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+    },
+    {
+      "document_id": "cassa-edile-bari-contributi-2026-01",
+      "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di gennaio 2026 (pagina web)",
+      "kind": "altro",
+      "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-01-2026/",
+      "sha256": "c14a5ffa1f3751033129e371cee6cfda7004c431606609eb460851358e37d536"
+    },
+    {
+      "document_id": "cassa-edile-bari-contributi-2025-10",
+      "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+      "kind": "altro",
+      "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+      "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore (row INDENNITA' TERRITORIALE SETTORE of the paghe orarie). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.08",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bari-paghe-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_02_2025-Pag-1_2.pdf",
+                    "sha256": "5b71eb75087adc5ea5cd6a017a02a8e7e2574202160cd9348a0c3c42dcb0d1ab"
+                  },
+                  "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+                  "page": "1",
+                  "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.08",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bari-paghe-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_03_2026-Pag-1_2.pdf",
+                    "sha256": "c765bdf29a8b28c539a98ee53a3b99f5105c1308a938935445f2a1356664bace"
+                  },
+                  "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+                  "page": "1",
+                  "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bari-paghe-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_02_2025-Pag-1_2.pdf",
+                    "sha256": "5b71eb75087adc5ea5cd6a017a02a8e7e2574202160cd9348a0c3c42dcb0d1ab"
+                  },
+                  "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+                  "page": "1",
+                  "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bari-paghe-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_03_2026-Pag-1_2.pdf",
+                    "sha256": "c765bdf29a8b28c539a98ee53a3b99f5105c1308a938935445f2a1356664bace"
+                  },
+                  "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+                  "page": "1",
+                  "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bari-paghe-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_02_2025-Pag-1_2.pdf",
+                    "sha256": "5b71eb75087adc5ea5cd6a017a02a8e7e2574202160cd9348a0c3c42dcb0d1ab"
+                  },
+                  "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+                  "page": "1",
+                  "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.38",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bari-paghe-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_03_2026-Pag-1_2.pdf",
+                    "sha256": "c765bdf29a8b28c539a98ee53a3b99f5105c1308a938935445f2a1356664bace"
+                  },
+                  "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+                  "page": "1",
+                  "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bari-paghe-industria-2025-02",
+                    "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_02_2025-Pag-1_2.pdf",
+                    "sha256": "5b71eb75087adc5ea5cd6a017a02a8e7e2574202160cd9348a0c3c42dcb0d1ab"
+                  },
+                  "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+                  "page": "1",
+                  "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-bari-paghe-industria-2026-03",
+                    "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_03_2026-Pag-1_2.pdf",
+                    "sha256": "c765bdf29a8b28c539a98ee53a3b99f5105c1308a938935445f2a1356664bace"
+                  },
+                  "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+                  "page": "1",
+                  "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-paghe-industria-2025-02",
+            "title": "Cassa Edile della Provincia di Bari: paghe orarie edili industria in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Paghe-Orarie-Industria-in-vigore-dal-01_02_2025-Pag-1_2.pdf",
+            "sha256": "5b71eb75087adc5ea5cd6a017a02a8e7e2574202160cd9348a0c3c42dcb0d1ab"
+          },
+          "quote": "INDENNITA' TERRITORIALE SETTORE 1,50 1,38 1,25 1,08",
+          "page": "1",
+          "section": "Operai, columns 4° livello, specializzato, qualificato, comune"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amounts not found in the documents of the Cassa. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per ordinary hour actually worked, at most 173 a month, the full measure (4%) of the years 2025 and 2026 (verbali 27 gennaio 2025 and 12 febbraio 2026); the reduced measure (65%) after a negative company verification is not applied. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "1 Impiegati 4^ cat. primo impiego e operai comuni 39,49 0,23",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "1 Impiegati 4^ cat. primo impiego e operai comuni 39,49 0,23",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "2 Impiegati di 4^ cat. e operai qualificati 46,21 0,27",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "2 Impiegati di 4^ cat. e operai qualificati 46,21 0,27",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "3 Impiegati di 3^ cat. e operai specializzati 51,34 0,30",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "3 Impiegati di 3^ cat. e operai specializzati 51,34 0,30",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "4 Impiegati ed operai di 4° livello 55,29 0,32",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "4 Impiegati ed operai di 4° livello 55,29 0,32",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Orario"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-bari-bat-verbale-evr-2025",
+            "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+            "kind": "associazione",
+            "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+            "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+          },
+          "quote": "1 Impiegati 4^ cat. primo impiego e operai comuni 39,49 0,23",
+          "page": "2",
+          "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Orario"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly, the full measure (4%) of the years 2025 and 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "39.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "1 Impiegati 4^ cat. primo impiego e operai comuni 39,49 0,23",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "39.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "1 Impiegati 4^ cat. primo impiego e operai comuni 39,49 0,23",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "46.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "2 Impiegati di 4^ cat. e operai qualificati 46,21 0,27",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "46.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "2 Impiegati di 4^ cat. e operai qualificati 46,21 0,27",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "51.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "3 Impiegati di 3^ cat. e operai specializzati 51,34 0,30",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "51.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "3 Impiegati di 3^ cat. e operai specializzati 51,34 0,30",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "55.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "4 Impiegati ed operai di 4° livello 55,29 0,32",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "55.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "4 Impiegati ed operai di 4° livello 55,29 0,32",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "59.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "5 Impiegati di 2^ cat. 59,24",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "59.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "5 Impiegati di 2^ cat. 59,24",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "71.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "6 Impiegati di 1^ cat. 71,09",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "71.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "6 Impiegati di 1^ cat. 71,09",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "78.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2025",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+                    "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+                  },
+                  "quote": "7 Quadri ed impiegati di 1^ cat. super 78,99",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "78.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-bari-bat-verbale-evr-2026",
+                    "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 12 febbraio 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2012.02.2026%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202026.pdf",
+                    "sha256": "1043f8e6d8dca10eb2797caa6caef4e7ebaad023f60a79562cd043d05fec501b"
+                  },
+                  "quote": "7 Quadri ed impiegati di 1^ cat. super 78,99",
+                  "page": "2",
+                  "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2026 al 31 dicembre 2026, misura piena (4%), column Mensile"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-bari-bat-verbale-evr-2025",
+            "title": "ANCE Bari e BAT, Feneal, Filca, Fillea: verbale di accordo 27 gennaio 2025, verifica e determinazione EVR anno 2025",
+            "kind": "associazione",
+            "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2027.01.2025%20-%20VERIFICA%20E%20DETERMINAZIONE%20EVR%20ANNO%202025.pdf",
+            "sha256": "349a16fe55deaa40c4090d99a4d34d31dc3bac53cd35f932c53a26d5cde8b61f"
+          },
+          "quote": "1 Impiegati 4^ cat. primo impiego e operai comuni 39,49 0,23",
+          "page": "2",
+          "section": "Elemento variabile della retribuzione, importi dal 1° gennaio 2025 al 31 dicembre 2025, misura piena (4%), column Mensile"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai, 89.96 EUR a month (contratto integrativo 10 gennaio 2024, valid to 31 December 2025), outside the 18.5% of art. 18; the reduction of 1/173 an hour of absence is not applied; no amount found from 2026.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-01-01",
+            "value": "89.96",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-bari-bat-2024-01-10",
+                  "title": "Contratto territoriale integrativo edilizia industria di Bari e BAT, verbale di accordo 10 gennaio 2024 (valid to 31 December 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2010.01.2024%20-%20Rinnovo%20Contratto%20Collettivo%20Provinciale%20di%20Lavoro%20Bari%20e%20Bat.pdf",
+                  "sha256": "fe231ea8d5dc10eb7ca7b478c5de3f2e7a11d9268abd21c96d8380d90a41f9eb"
+                },
+                "quote": "a favore degli operai venga erogata una indennità sostitutiva di mensa nella misura di euro 89,96 mensili a decorrere dalla data di sottoscrizione del presente accordo.",
+                "page": "8",
+                "section": "Indennità sostitutiva di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-bari-bat-2024-01-10",
+            "title": "Contratto territoriale integrativo edilizia industria di Bari e BAT, verbale di accordo 10 gennaio 2024 (valid to 31 December 2025)",
+            "kind": "associazione",
+            "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2010.01.2024%20-%20Rinnovo%20Contratto%20Collettivo%20Provinciale%20di%20Lavoro%20Bari%20e%20Bat.pdf",
+            "sha256": "fe231ea8d5dc10eb7ca7b478c5de3f2e7a11d9268abd21c96d8380d90a41f9eb"
+          },
+          "quote": "a favore degli operai venga erogata una indennità sostitutiva di mensa nella misura di euro 89,96 mensili a decorrere dalla data di sottoscrizione del presente accordo.",
+          "page": "8",
+          "section": "Indennità sostitutiva di mensa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto operai, 1.60 EUR a day of actual presence at the site (contratto integrativo 10 gennaio 2024, valid to 31 December 2025), outside the 18.5% of art. 18; not owed when the employer carries the operai or a trasferta is paid; no amount found from 2026.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "day_kind": "site",
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-01-01",
+            "value": "1.60",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-bari-bat-2024-01-10",
+                  "title": "Contratto territoriale integrativo edilizia industria di Bari e BAT, verbale di accordo 10 gennaio 2024 (valid to 31 December 2025)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2010.01.2024%20-%20Rinnovo%20Contratto%20Collettivo%20Provinciale%20di%20Lavoro%20Bari%20e%20Bat.pdf",
+                  "sha256": "fe231ea8d5dc10eb7ca7b478c5de3f2e7a11d9268abd21c96d8380d90a41f9eb"
+                },
+                "quote": "All'operaio è dovuta, a partire dalla data di sottoscrizione del presente accordo, una indennità di trasporto concordata nella misura di € 1,60 giornalieri per ogni giornata di effettiva presenza in cantiere.",
+                "page": "9",
+                "section": "Indennità di trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-bari-bat-2024-01-10",
+            "title": "Contratto territoriale integrativo edilizia industria di Bari e BAT, verbale di accordo 10 gennaio 2024 (valid to 31 December 2025)",
+            "kind": "associazione",
+            "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2010.01.2024%20-%20Rinnovo%20Contratto%20Collettivo%20Provinciale%20di%20Lavoro%20Bari%20e%20Bat.pdf",
+            "sha256": "fe231ea8d5dc10eb7ca7b478c5de3f2e7a11d9268abd21c96d8380d90a41f9eb"
+          },
+          "quote": "All'operaio è dovuta, a partire dalla data di sottoscrizione del presente accordo, una indennità di trasporto concordata nella misura di € 1,60 giornalieri per ogni giornata di effettiva presenza in cantiere.",
+          "page": "9",
+          "section": "Indennità di trasporto"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-01-01"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (Cassa Edile della Provincia di Bari)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2025-10",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+                  "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+                },
+                "quote": "Contributo Cassa Edile | 2,250 | 1,875 | 0,375",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-01",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-01-2026/",
+                  "sha256": "c14a5ffa1f3751033129e371cee6cfda7004c431606609eb460851358e37d536"
+                },
+                "quote": "Contributo Cassa Edile | 2,250 | 1,875 | 0,375",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-02",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+                  "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+                },
+                "quote": "Contributo Cassa Edile | 2,250 | 1,875 | 0,375",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-02-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2025-10",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+                  "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+                },
+                "quote": "Contributo Cassa Edile | 2,250 | 1,875 | 0,375",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-01",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-01-2026/",
+                  "sha256": "c14a5ffa1f3751033129e371cee6cfda7004c431606609eb460851358e37d536"
+                },
+                "quote": "Contributo Cassa Edile | 2,250 | 1,875 | 0,375",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-02",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+                  "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+                },
+                "quote": "Contributo Cassa Edile | 2,250 | 1,875 | 0,375",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-02-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-contributi-2025-10",
+            "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+            "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+          },
+          "quote": "Contributo Cassa Edile | 2,250 | 1,875 | 0,375",
+          "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "Contributo APE ordinaria (Cassa Edile della Provincia di Bari; the minimum of 160 hours, 36 EUR, is not applied)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0224",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2025-10",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+                  "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+                },
+                "quote": "Contributo APE ordinaria | 2,240 | 2,240 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "0.0224",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-01",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-01-2026/",
+                  "sha256": "c14a5ffa1f3751033129e371cee6cfda7004c431606609eb460851358e37d536"
+                },
+                "quote": "Contributo APE ordinaria | 2,240 | 2,240 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "value": "0.0224",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-02",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+                  "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+                },
+                "quote": "Contributo APE ordinaria | 2,240 | 2,240 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-02-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-contributi-2025-10",
+            "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+            "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+          },
+          "quote": "Contributo APE ordinaria | 2,240 | 2,240 | -",
+          "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "Contributo Ente Unico Territoriale Formazione e Sicurezza (Cassa Edile della Provincia di Bari)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2025-10",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+                  "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+                },
+                "quote": "Contributo Ente Unico Territoriale Formazione e Sicurezza | 1,000 | 1,000 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-01",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-01-2026/",
+                  "sha256": "c14a5ffa1f3751033129e371cee6cfda7004c431606609eb460851358e37d536"
+                },
+                "quote": "Contributo Ente Unico Territoriale Formazione e Sicurezza | 1,000 | 1,000 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-02",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+                  "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+                },
+                "quote": "Contributo Ente Unico Territoriale Formazione e Sicurezza | 1,000 | 1,000 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-02-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-contributi-2025-10",
+            "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+            "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+          },
+          "quote": "Contributo Ente Unico Territoriale Formazione e Sicurezza | 1,000 | 1,000 | -",
+          "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+      }
+    },
+    {
+      "code": "rlst",
+      "description": "Contributo RLST (Cassa Edile della Provincia di Bari)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2025-10",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+                  "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+                },
+                "quote": "Contributo RLST | 0,100 | 0,100 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-01",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-01-2026/",
+                  "sha256": "c14a5ffa1f3751033129e371cee6cfda7004c431606609eb460851358e37d536"
+                },
+                "quote": "Contributo RLST | 0,100 | 0,100 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-02",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+                  "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+                },
+                "quote": "Contributo RLST | 0,100 | 0,100 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-02-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-contributi-2025-10",
+            "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+            "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+          },
+          "quote": "Contributo RLST | 0,100 | 0,100 | -",
+          "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Contributo Fondo prepensionamenti (Cassa Edile della Provincia di Bari)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2025-10",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+                  "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+                },
+                "quote": "Contributo Fondo prepensionamenti | 0,200 | 0,200 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-01",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-01-2026/",
+                  "sha256": "c14a5ffa1f3751033129e371cee6cfda7004c431606609eb460851358e37d536"
+                },
+                "quote": "Contributo Fondo prepensionamenti | 0,200 | 0,200 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-02",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+                  "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+                },
+                "quote": "Contributo Fondo prepensionamenti | 0,200 | 0,200 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-02-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-contributi-2025-10",
+            "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+            "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+          },
+          "quote": "Contributo Fondo prepensionamenti | 0,200 | 0,200 | -",
+          "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Contributo Fondo Qualificazione-Formazione-Incremento Competenze (Cassa Edile della Provincia di Bari)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2025-10",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+                  "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+                },
+                "quote": "Contributo Fondo Qualificazione-Formazione-Incremento Competenze | 0,200 | 0,200 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-01",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-01-2026/",
+                  "sha256": "c14a5ffa1f3751033129e371cee6cfda7004c431606609eb460851358e37d536"
+                },
+                "quote": "Contributo Fondo Qualificazione-Formazione-Incremento Competenze | 0,200 | 0,200 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-01"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-02",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+                  "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+                },
+                "quote": "Contributo Fondo Qualificazione-Formazione-Incremento Competenze | 0,200 | 0,200 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-02-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-contributi-2025-10",
+            "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+            "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+          },
+          "quote": "Contributo Fondo Qualificazione-Formazione-Incremento Competenze | 0,200 | 0,200 | -",
+          "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+      }
+    },
+    {
+      "code": "diritto_studio",
+      "description": "Contributo diritto allo studio (Cassa Edile della Provincia di Bari), in the rates from the denuncia of February 2026",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-02-01",
+            "gap_kind": "not_applicable"
+          },
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "value": "0.0005",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2026-02",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+                  "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+                },
+                "quote": "Diritto allo studio | 0,050 | 0,050 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-02-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-contributi-2026-02",
+            "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di febbraio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-02-2026/",
+            "sha256": "4f9b666821f072de659e9889cd936a5f3817da2d40e14293a65454d16c8cb92b"
+          },
+          "quote": "Diritto allo studio | 0,050 | 0,050 | -",
+          "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2026-02"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-02-01"
+        },
+        "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+      }
+    },
+    {
+      "code": "fondo_incentivo_occupazione",
+      "description": "Contributo Fondo incentivo occupazione (Cassa Edile della Provincia di Bari), suspended from 1 January 2026 to 31 December 2027",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-bari-contributi-2025-10",
+                  "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+                  "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+                },
+                "quote": "Contributo Fondo incentivo occupazione | 0,100 | 0,100 | -",
+                "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "gap_kind": "not_applicable"
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-bari-contributi-2025-10",
+            "title": "Cassa Edile della Provincia di Bari: contribuzione e versamenti dalla denuncia di ottobre 2025 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilebari.it/contribuzione-e-versamenti-10-2025/",
+            "sha256": "6fa0a607525a7d271fbd124d37dc8fb89e35e9e3b40dc04012db15e4753ca953"
+          },
+          "quote": "Contributo Fondo incentivo occupazione | 0,100 | 0,100 | -",
+          "section": "Contribuzione CCNL Industria, Cooperative, Artigianato e Confapi, dalla denuncia del periodo di paga di 2025-10"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the hourly elements of the paghe orarie (s. 1 March 2026 table, p. 1): 'Retribuzioni orarie minime utili ai fini dell'assolvimento degli obblighi contributivi nei confronti della Cassa Edile della provincia di Bari: PAGA BASE, INDENNITA' DI CONTINGENZA, INDENNITA' TERRITORIALE SETTORE, E.D.R.'."
+      }
+    }
+  ]
+}

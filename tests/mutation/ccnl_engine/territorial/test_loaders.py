@@ -13,10 +13,39 @@ from ccnl_engine.territorial.loaders import load_territorial_tables, parse_table
 from tests.mutation.ccnl_engine.territorial.builders import FAMILY, document
 
 
-def test_the_bundle_holds_no_table_yet() -> None:
-    """No CCNL declares a family: the bundle lists no territorial resource."""
+def test_the_bundle_holds_the_tables_of_twenty_three_provincial_groups() -> None:
+    """Edilizia industria: one table a Cassa (C.E.I.V. one a province).
+
+    Milano, Bari and Cagliari cover more provinces.
+    """
     load_territorial_tables.cache_clear()
-    assert load_territorial_tables(FAMILY) == ()
+    provinces = [sorted(t.provinces) for t in load_territorial_tables(FAMILY)]
+    assert provinces == [
+        ["IT-AL"],
+        ["IT-AN"],
+        ["IT-BA", "IT-BT"],
+        ["IT-BG"],
+        ["IT-BO"],
+        ["IT-BS"],
+        ["IT-CA", "IT-SU"],
+        ["IT-CT"],
+        ["IT-GE"],
+        ["IT-LO", "IT-MB", "IT-MI"],
+        ["IT-MO"],
+        ["IT-NA"],
+        ["IT-PD"],
+        ["IT-PA"],
+        ["IT-PG"],
+        ["IT-RM"],
+        ["IT-RO"],
+        ["IT-SA"],
+        ["IT-TO"],
+        ["IT-TV"],
+        ["IT-VE"],
+        ["IT-VR"],
+        ["IT-VI"],
+    ]
+    assert load_territorial_tables("another-family") == ()
 
 
 def test_tables_keep_their_order() -> None:

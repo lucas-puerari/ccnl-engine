@@ -1,0 +1,1731 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-RM"
+  ],
+  "description": "Cassa Edile di Mutualità ed Assistenza di Roma e Provincia (CCNL edilizia industria)",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "document_id": "cassa-edile-roma-evr-2026",
+      "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+      "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+    },
+    {
+      "document_id": "ccpl-roma-2025-08-04",
+      "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+      "kind": "associazione",
+      "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+      "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+    },
+    {
+      "document_id": "cassa-edile-roma-aliquote",
+      "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+      "kind": "altro",
+      "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+      "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore: amounts not found in the provincial documents of the Cassa. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "percentage_base": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri: amounts not found in the provincial documents of the Cassa. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per ordinary hour (Tabella A of the EVR 2026). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "1° livello – operaio comune € 0,25 € 0,26",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "1° livello – operaio comune € 0,25 € 0,26",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "2° livello – operaio qualificato € 0,29 € 0,30",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "2° livello – operaio qualificato € 0,29 € 0,30",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "3° livello – operaio specializzato € 0,32 € 0,34",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "3° livello – operaio specializzato € 0,32 € 0,34",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "4° livello – operaio di 4° livello € 0,35 € 0,36",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.36",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "4° livello – operaio di 4° livello € 0,35 € 0,36",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-roma-evr-2026",
+            "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+            "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+          },
+          "quote": "1° livello – operaio comune € 0,25 € 0,26",
+          "page": "2",
+          "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly (Tabella A of the EVR 2026). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "42.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "1° livello – 4^ categoria primo impiego € 42,69 € 44,69",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "44.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "1° livello – 4^ categoria primo impiego € 42,69 € 44,69",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "49.95",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "2° livello – 4^ categoria € 49,95 € 52,29",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "52.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "2° livello – 4^ categoria € 49,95 € 52,29",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "55.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "3° livello – 3^ categoria € 55,50 € 58,10",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "58.10",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "3° livello – 3^ categoria € 55,50 € 58,10",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "59.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "4° livello – Impiegati di 4° livello € 59,77 € 62,57",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "62.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "4° livello – Impiegati di 4° livello € 59,77 € 62,57",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "64.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "5° livello – 2^ categoria € 64,04 € 67,04",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "67.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "5° livello – 2^ categoria € 64,04 € 67,04",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "76.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "6° livello – 1^ categoria € 76,85 € 80,45",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "80.45",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "6° livello – 1^ categoria € 76,85 € 80,45",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "85.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "7° livello – Quadri e 1^ categoria super € 85,39 € 89,39",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "89.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-roma-evr-2026",
+                    "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+                    "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+                  },
+                  "quote": "7° livello – Quadri e 1^ categoria super € 85,39 € 89,39",
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/3/26 – 31/12/26"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-roma-evr-2026",
+            "title": "Cassa Edile di Roma e Provincia: c.c.p.l. 04/08/2025, EVR per anno 2026 (tabelle A e B)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilediroma.it/wp-content/uploads/EVR-2026.pdf",
+            "sha256": "78764619e29d3c0d4f2e56e2f13d856c1920c381511f8c81fabbcbad1ad029c9"
+          },
+          "quote": "1° livello – 4^ categoria primo impiego € 42,69 € 44,69",
+          "page": "2",
+          "section": "Tabella A, imprese con entrambi i parametri aziendali pari o positivi, column 1/1/26 – 28/2/26"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai edili, 1.00 EUR per ordinary hour worked (c.c.p.l. 4 agosto 2025, in force from 1 October 2025); not owed when the employer gives a ticket of 8 EUR a day of presence instead; outside the art. 17 and 18 treatments.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "1.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-roma-2025-08-04",
+                  "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+                  "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+                },
+                "quote": "l’indennità sostitutiva di mensa per gli operai edili, è fissata nella misura di euro 1 (euro uno/00) per ogni ora di lavoro ordinario prestata",
+                "page": "20",
+                "section": "Mensa, operai"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-roma-2025-08-04",
+            "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+            "kind": "associazione",
+            "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+            "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+          },
+          "quote": "l’indennità sostitutiva di mensa per gli operai edili, è fissata nella misura di euro 1 (euro uno/00) per ogni ora di lavoro ordinario prestata",
+          "page": "20",
+          "section": "Mensa, operai"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Concorso spese per il trasporto urbano operai, 0.39 EUR per ordinary hour worked (c.c.p.l. 4 agosto 2025, in force from 1 October 2025).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.39",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-roma-2025-08-04",
+                  "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+                  "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+                },
+                "quote": "il concorso spese per il trasporto urbano ivi previsto è fissato nella misura di euro 0,39 (euro zero/39) per ogni ora di lavoro ordinario prestata",
+                "page": "22",
+                "section": "Trasporto, operai"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-roma-2025-08-04",
+            "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+            "kind": "associazione",
+            "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+            "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+          },
+          "quote": "il concorso spese per il trasporto urbano ivi previsto è fissato nella misura di euro 0,39 (euro zero/39) per ogni ora di lavoro ordinario prestata",
+          "page": "22",
+          "section": "Trasporto, operai"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa impiegati, 8.00 EUR a day of actual presence (c.c.p.l. 4 agosto 2025), or a ticket of the same value. Indennità sostitutiva di mensa per day of presence, owed only when the employer runs no canteen or equivalent service; the exemption up to 5.29 EUR a day (TUIR art. 51 c. 2 lett. c) is not applied.",
+      "kind": "daily_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "8.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-roma-2025-08-04",
+                  "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+                  "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+                },
+                "quote": "l’indennità sostitutiva di mensa per gli impiegati è fissata nella misura di euro 8 (euro otto/00) per ogni giornata di effettiva presenza",
+                "page": "20",
+                "section": "Mensa, impiegati"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-roma-2025-08-04",
+            "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+            "kind": "associazione",
+            "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+            "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+          },
+          "quote": "l’indennità sostitutiva di mensa per gli impiegati è fissata nella misura di euro 8 (euro otto/00) per ogni giornata di effettiva presenza",
+          "page": "20",
+          "section": "Mensa, impiegati"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Concorso spese per il trasporto urbano impiegati, 3.12 EUR a day of actual presence (c.c.p.l. 4 agosto 2025).",
+      "kind": "daily_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "3.12",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-roma-2025-08-04",
+                  "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+                  "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+                },
+                "quote": "il concorso spese per il trasporto urbano ivi previsto è fissato nella misura di euro 3,12 (euro tre/12) per ogni giornata di effettiva presenza.",
+                "page": "22",
+                "section": "Trasporto, impiegati"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-roma-2025-08-04",
+            "title": "Rinnovo del contratto integrativo di Roma e Provincia, 4 agosto 2025 (ANCE Roma-ACER, Feneal, Filca, Fillea)",
+            "kind": "associazione",
+            "url": "https://www.cassaedilediroma.it/wp-content/uploads/2025-Rinnovo-C.C.P.L.-4.08.2025.pdf",
+            "sha256": "b1c6e10f1ca1befbd061476b8ca41124301dd9ce321dcec991e73be7973ff536"
+          },
+          "quote": "il concorso spese per il trasporto urbano ivi previsto è fissato nella misura di euro 3,12 (euro tre/12) per ogni giornata di effettiva presenza.",
+          "page": "22",
+          "section": "Trasporto, impiegati"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (Cassa Edile di Roma)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-roma-aliquote",
+                  "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+                  "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+                },
+                "quote": "Contributo Cassa Edile | 1,875% | 0,375% | 2,25%",
+                "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-roma-aliquote",
+                  "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+                  "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+                },
+                "quote": "Contributo Cassa Edile | 1,875% | 0,375% | 2,25%",
+                "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-roma-aliquote",
+            "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+            "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+          },
+          "quote": "Contributo Cassa Edile | 1,875% | 0,375% | 2,25%",
+          "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "Fondo APE, anzianità professionale edile (Cassa Edile di Roma)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.0243",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-roma-aliquote",
+                  "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+                  "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+                },
+                "quote": "Fondo APE | 2,43% | - | 2,43%",
+                "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-roma-aliquote",
+            "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+            "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+          },
+          "quote": "Fondo APE | 2,43% | - | 2,43%",
+          "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "Contributo Ente Unico Formazione e Sicurezza (Cassa Edile di Roma)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-roma-aliquote",
+                  "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+                  "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+                },
+                "quote": "Contributo Ente Unico Formazione e Sicurezza | 1,00% | - | 1,00%",
+                "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-roma-aliquote",
+            "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+            "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+          },
+          "quote": "Contributo Ente Unico Formazione e Sicurezza | 1,00% | - | 1,00%",
+          "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+      }
+    },
+    {
+      "code": "fondo_mutualizzazione_prevedi",
+      "description": "Fondo mutualizzazione Prevedi (Cassa Edile di Roma)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-roma-aliquote",
+                  "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+                  "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+                },
+                "quote": "Fondo Mutual. PREVEDI | 0,10% | - | 0,10%",
+                "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-roma-aliquote",
+            "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+            "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+          },
+          "quote": "Fondo Mutual. PREVEDI | 0,10% | - | 0,10%",
+          "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Fondo prepensionamenti, ex lavori usuranti (Cassa Edile di Roma)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-roma-aliquote",
+                  "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+                  "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+                },
+                "quote": "Fondo Prepensionamenti (ex Lavori Usuranti) | 0,20% | - | 0,20%",
+                "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-roma-aliquote",
+            "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+            "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+          },
+          "quote": "Fondo Prepensionamenti (ex Lavori Usuranti) | 0,20% | - | 0,20%",
+          "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Fondo territoriale qualificazione settore (Cassa Edile di Roma)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-roma-aliquote",
+                  "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+                  "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+                },
+                "quote": "Fondo Territoriale Qualificazione Settore | 0,20% | - | 0,20%",
+                "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-roma-aliquote",
+            "title": "Cassa Edile di Roma e Provincia: versamenti, accantonamenti e contributi, aliquote dal 1 ottobre 2025 e dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilediroma.it/area-imprese/versamenti-accantonamenti-e-contributi/",
+            "sha256": "dfe17e4a6459db1ec1e63224e645f17efdb443f1fe238cd0747263768988b6a9"
+          },
+          "quote": "Fondo Territoriale Qualificazione Settore | 0,20% | - | 0,20%",
+          "section": "Aliquote in vigore dal 1° Ottobre 2025 e dal 1° Gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
+      }
+    }
+  ]
+}

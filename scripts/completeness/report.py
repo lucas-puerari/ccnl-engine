@@ -34,7 +34,7 @@ import argparse
 import json
 import sys
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -88,12 +88,15 @@ class Weakness:
         by_sector: Weak rules of the yearly INPS and sector files, by
             INPS sector.
         common: Weak rules of the files every CCNL reads.
+        by_family: Weak rules of the provincial tables, by the territorial
+            family of the CCNLs that read them.
     """
 
     ids: frozenset[str]
     by_ccnl: Mapping[str, int]
     by_sector: Mapping[str, int]
     common: int
+    by_family: Mapping[str, int] = field(default_factory=dict)
 
 
 def rule_id(rule: PayableRule) -> str:
@@ -137,6 +140,7 @@ def weakness(
     weak = [rule for rule in rules if rule.status in WEAK and rule.file not in pending]
     by_ccnl: Counter[str] = Counter()
     by_sector: Counter[str] = Counter()
+    by_family: Counter[str] = Counter()
     common = 0
     for rule in weak:
         parts = Path(rule.file).with_suffix("").parts
@@ -144,9 +148,12 @@ def weakness(
             by_ccnl[parts[-1]] += 1
         elif parts[0] in {"contribution", "sector"}:
             by_sector[parts[-1]] += 1
+        elif parts[0] == "territorial":
+            by_family[parts[1]] += 1
         else:
             common += 1
-    return Weakness(frozenset(map(rule_id, weak)), by_ccnl, by_sector, common)
+    ids = frozenset(map(rule_id, weak))
+    return Weakness(ids, by_ccnl, by_sector, common, by_family)
 
 
 @dataclass(frozen=True)
@@ -597,7 +604,8 @@ def assess(
         census_errors=errors,
         weak_rules=weak.by_ccnl.get(meta.ccnl_id, 0),
         shared_weak_rules=weak.common
-        + sum(weak.by_sector.get(sector, 0) for sector in _sectors(ccnl)),
+        + sum(weak.by_sector.get(sector, 0) for sector in _sectors(ccnl))
+        + weak.by_family.get(meta.territorial_family or "", 0),
         limitations=met,
         outside_input=outside,
         capabilities=non_native(ccnl, years, today),
