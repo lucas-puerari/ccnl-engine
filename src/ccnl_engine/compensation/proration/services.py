@@ -436,7 +436,11 @@ def run_proration(
     if rules.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY:
         return RunProration(
             span=span,
-            proration=MonthProration.of(rules.daily_divisor_method, span),
+            proration=MonthProration.of(
+                rules.daily_divisor_method,
+                span,
+                absent_past_half=worker_category in rules.half_month_categories,
+            ),
             rules=(absence,),
             source=source,
         )

@@ -92,7 +92,7 @@ def _method(ccnl: CCNL) -> DailyDivisorMethod:
     method = None if rules is None else rules.daily_divisor_method
     if ccnl.parameters.hourly_pay is not None:
         _reject("a CCNL that pays a category by the hour has one monthly total")
-    if method is None or method is DailyDivisorMethod.BY_25:
+    if method is None:
         _reject("the CCNL sets no daily quota whose payable days split the month")
     return method
 

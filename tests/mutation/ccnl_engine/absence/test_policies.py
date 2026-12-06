@@ -67,9 +67,17 @@ def test_a_part_time_day_is_not_a_26th() -> None:
         resolve_absence(_absence(1), _terms(part_time=True))
 
 
+def test_a_25th_deducts_each_stated_working_day() -> None:
+    """by_25: one working day of 1680 / 25."""
+    quota = resolve_absence(_absence(1), _terms(_with_method(DailyDivisorMethod.BY_25)))
+
+    assert quota.amount == Decimal("67.20")
+    assert quota.divisor == Decimal(25)
+
+
 def test_a_quota_of_unstated_days_is_not_derived() -> None:
-    """by_25 leaves the payable days of a month open."""
-    terms = _terms(_with_method(DailyDivisorMethod.BY_25))
+    """by_month_hours deducts hours of the month, not stated days."""
+    terms = _terms(_with_method(DailyDivisorMethod.BY_MONTH_HOURS))
 
     with pytest.raises(MissingRuleError, match="does not derive"):
         resolve_absence(_absence(1), terms)
