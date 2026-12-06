@@ -1,0 +1,2302 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-RE"
+  ],
+  "description": "Edili Reggio Emilia Cassa, ente bilaterale di mutualità ed assistenza (CCNL edilizia industria); no Cassa Edile contribution: the contribution tables state the base only for the fondo sanitario",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+      "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+      "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+    },
+    {
+      "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+      "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+      "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+    },
+    {
+      "document_id": "edili-reggio-emilia-circolare-evr-2025",
+      "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+      "kind": "altro",
+      "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+      "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+    },
+    {
+      "document_id": "edili-reggio-emilia-circolare-evr-2026",
+      "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+      "kind": "altro",
+      "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+      "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+    },
+    {
+      "document_id": "edili-reggio-emilia-circolare-evr-2027",
+      "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+      "kind": "altro",
+      "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+      "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+    },
+    {
+      "document_id": "reggio-emilia-integrativo-2023-06-19",
+      "title": "Contratto integrativo dell'edilizia della provincia di Reggio Emilia, 19 giugno 2023 (ANCE, cooperative, artigiani, Confapi; 1 June 2023 to 31 May 2026)",
+      "kind": "associazione",
+      "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/03/INTEGRATIVO-ANCE-COOP-ARTIGIANI-CONFAPI-19-06-2023.pdf",
+      "sha256": "ef9b2d3708fbf352ea92a6a179bf9ee8c6304c1338ee7d11ad0f511d1edc3dd1"
+    },
+    {
+      "document_id": "reggio-emilia-integrativo-2026-10-27",
+      "title": "Accordo integrativo territoriale della provincia di Reggio Emilia, 27 ottobre 2026 (1 October 2026 to 30 September 2029)",
+      "kind": "associazione",
+      "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/11/INTEGRATIVO-ANCE-COOP-ARTIGIANI-CONFAPI-27-10-26.pdf",
+      "sha256": "0bc80f98367953db412e7b1fd68a44c9576d13dcc205daf9a1dfb15688c27b57"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore inclusive of the ex EET (column PP-ITS-ex EET of the Cassa tables, the composite territorial element of the operai). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.21168",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "1 6,16971 2,96457 0,05971 1,21168 10,40567 O1 OPERAIO COMUNE",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.21168",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "1 6,45873 2,96457 0,05971 1,21168 10,69469 O1 OPERAIO COMUNE",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.4104",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "2 7,21855 2,98514 0,05971 1,4104 11,6738 O2 OPERAIO QUALIFICATO",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.4104",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "2 7,55671 2,98514 0,05971 1,4104 12,01196 O2 OPERAIO QUALIFICATO",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.5659",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "3 8,02058 3,00092 0,05971 1,5659 12,64711 O3 OPERAIO SPECIALIZZZATO",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.5659",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "3 8,3963 3,00092 0,05971 1,5659 13,02283 O3 OPERAIO SPECIALIZZZATO",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.67798",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "4 8,63763 3,01301 0,05971 1,67798 13,38833 O4 OPERAIO IV LIVELLO",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.67798",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "4 9,04225 3,01301 0,05971 1,67798 13,79295 O4 OPERAIO IV LIVELLO",
+                  "page": "1",
+                  "section": "Operai, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+            "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+            "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+          },
+          "quote": "1 6,16971 2,96457 0,05971 1,21168 10,40567 O1 OPERAIO COMUNE",
+          "page": "1",
+          "section": "Operai, column PP-ITS-ex EET"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri inclusive of the ex EET (column PP-ITS-ex EET of the Cassa tables; the quadro row prints the amount of level 7). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "203.75",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "1 1067,36 512,87 10,33 203,75 1794,31 I1 IMPIEGATO 4 CAT. 1 IMPIEGO",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "203.75",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "1 1117,36 512,87 10,33 203,75 1844,31 I1 IMPIEGATO 4 CAT. 1 IMPIEGO",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "237.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "2 1248,81 516,43 10,33 237,43 2013 I2 IMPIEGATO 4 CAT.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "237.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "2 1307,31 516,43 10,33 237,43 2071,5 I2 IMPIEGATO 4 CAT.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "263.70",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "3 1387,56 519,15 10,33 263,7 2180,74 I3 IMPIEGATO 3 CAT.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "263.70",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "3 1452,56 519,15 10,33 263,7 2245,74 I3 IMPIEGATO 3 CAT.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "282.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "4 1494,31 521,25 10,33 282,6 2308,49 I4 IMPIEGATO 3 CAT. TEC.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "282.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "4 1564,31 521,25 10,33 282,6 2378,49 I4 IMPIEGATO 3 CAT. TEC.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "304.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "5 1601,02 523,35 10,33 304,97 2439,67 I5 IMPIEGATO 2 CAT.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "304.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "5 1676,02 523,35 10,33 304,97 2514,67 I5 IMPIEGATO 2 CAT.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "365.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "6 1921,23 529,63 10,33 365,28 2826,47 I6 IMPIEGATO 1 CAT.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "365.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "6 2011,23 529,63 10,33 365,28 2916,47 I6 IMPIEGATO 1 CAT.",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "400.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+                    "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+                  },
+                  "quote": "7 2134,71 533,82 10,33 400,16 3079,02 I7 IMPIEGATO 1 SUPER",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "400.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-paghe-industria-2026-03",
+                    "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/03/2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/PAGHE-CCNL-EDILI-INDUSTRIA-01-03-2026.pdf",
+                    "sha256": "fa779cb0798c896c442423d97567319efadc9bf79e8d5e130f82891c3d90101e"
+                  },
+                  "quote": "7 2234,71 533,82 10,33 400,16 3179,02 I7 IMPIEGATO 1 SUPER",
+                  "page": "1",
+                  "section": "Impiegati, column PP-ITS-ex EET"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edili-reggio-emilia-paghe-industria-2025-02",
+            "title": "Edili Reggio Emilia Cassa: paghe CCNL edili industria in vigore dal 01/02/2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/02/PAGHE-CCNL-EDILI-INDUSTRIA.pdf",
+            "sha256": "7d3c160b00f3b07284f47b61b1660f5373e112ae71c2a687814081182953d8be"
+          },
+          "quote": "1 1067,36 512,87 10,33 203,75 1794,31 I1 IMPIEGATO 4 CAT. 1 IMPIEGO",
+          "page": "1",
+          "section": "Impiegati, column PP-ITS-ex EET"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai of the Reggio Emilia agreements (EVR unitario of the provincial accordi, circolari of the Cassa of 4 December 2024, 2025 and 2026), owed per ordinary hour worked, at most 173 a month, for the months of actual work from April to December of 2025, 2026 and 2027 (100% in 2025 and 2026, 75% in 2027 of the territorial base) in full when at least two company indicators are positive, 50% with one, none with none; January to March owe none; no amount from 2028. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "0.2035",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "1 35,2120 0,2035",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "0.2035",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "1 35,2120 0,2035",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "0.2209",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "1 38,2151 0,2209",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "0.2330",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "2 40,3140 0,2330",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "0.2330",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "2 40,3140 0,2330",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "0.2576",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "2 44,5635 0,2576",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "0.2636",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "3 45,6048 0,2636",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "0.2636",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "3 45,6048 0,2636",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "0.2872",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "3 49,6874 0,2872",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "0.2819",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "4 48,7640 0,2819",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "0.2819",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "4 48,7640 0,2819",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "0.3087",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "4 53,4104 0,3087",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column operai valori orari"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edili-reggio-emilia-circolare-evr-2025",
+            "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+            "kind": "altro",
+            "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+            "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+          },
+          "quote": "1 35,2120 0,2035",
+          "page": "2",
+          "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column operai valori orari"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-04-01"
+        },
+        "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri of the Reggio Emilia agreements (EVR unitario of the provincial accordi, circolari of the Cassa of 4 December 2024, 2025 and 2026), owed monthly for the months of actual work from April to December of 2025, 2026 and 2027 (100% in 2025 and 2026, 75% in 2027 of the territorial base) in full when at least two company indicators are positive, 50% with one, none with none; January to March owe none; no amount from 2028. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "35.2120",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "1 35,2120 0,2035",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "35.2120",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "1 35,2120 0,2035",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "38.2151",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "1 38,2151 0,2209",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "40.3140",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "2 40,3140 0,2330",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "40.3140",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "2 40,3140 0,2330",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "44.5635",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "2 44,5635 0,2576",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "45.6048",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "3 45,6048 0,2636",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "45.6048",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "3 45,6048 0,2636",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "49.6874",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "3 49,6874 0,2872",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "48.7640",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "4 48,7640 0,2819",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "48.7640",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "4 48,7640 0,2819",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "53.4104",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "4 53,4104 0,3087",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "52.6416",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "5 52,6416 0,3043",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "52.6416",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "5 52,6416 0,3043",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "57.3257",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "5 57,3257 0,3314",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "63.1792",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "6 63,1792",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "63.1792",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "6 63,1792",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "68.7852",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "6 68,7852",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-01-01",
+              "value": "72.1944",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2025",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+                    "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+                  },
+                  "quote": "7 72,1944",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2025-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2027-01-01",
+              "value": "72.1944",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2026",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2025, EVR territoriale da valere per l'anno 2026",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2025-EVR-2026-Rif-anno-edile-2024-2025.pdf",
+                    "sha256": "2cf6cbd3634ac2a32e18645191891d9e51449651e1e8e6c983de51f80533175f"
+                  },
+                  "quote": "7 72,1944",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2026, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2026-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2028-01-01",
+              "value": "77.3115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "edili-reggio-emilia-circolare-evr-2027",
+                    "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2026, EVR territoriale da valere per l'anno 2027",
+                    "kind": "altro",
+                    "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/12/CIRCOLARE-04-12-2026-%E2%80%93-EVR-2027-Rif-anno-edile-2025-2026.pdf",
+                    "sha256": "1fcdbd9afd9c33a137bae9bfe37217d3720fe60e796da8b66cce44ebdc5f2593"
+                  },
+                  "quote": "7 77,3115",
+                  "page": "2",
+                  "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2027, column impiegati valori mensili"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T22:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T22:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                  "effective_from": "2027-04-01"
+                },
+                "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+              }
+            },
+            {
+              "valid_from": "2028-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edili-reggio-emilia-circolare-evr-2025",
+            "title": "Edili Reggio Emilia Cassa: circolare 4 dicembre 2024, EVR territoriale da valere per l'anno 2025",
+            "kind": "altro",
+            "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/04/CIRCOLARE-04-12-2024-EVR-2025-Rif-anno-edile-2023-2024.pdf",
+            "sha256": "76d58aa52dc770b42745bed6a4a04955f1ddf4a978ac3a4b6c746057134de265"
+          },
+          "quote": "1 35,2120 0,2035",
+          "page": "2",
+          "section": "Tabella B (almeno due indicatori positivi), periodi di paga da aprile a dicembre 2025, column impiegati valori mensili"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2025-04-01"
+        },
+        "transformation": "Scanned page; the amount read on the page image. Rows of the EVR unitario of the Reggio Emilia agreements, applied by level number as the worked examples of the circolare do (operaio di quarto livello, impiegata di terzo livello); the row 8 of the impiegati and the row 5 of the operai have no level of the CCNL and are not applied."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa owed to all workers when the employer provides no meal: 5.50 EUR a day from 1 June 2024 (contratto integrativo 19 giugno 2023, expired on 31 May 2026), 8.00 EUR a day of actual presence from 1 January 2027 (accordo integrativo 27 ottobre 2026, in force from 1 October 2026, which replaces the earlier rules on the matters it governs and sets the new amount only from 2027), so June to December 2026 is a gap; the exemption up to 5.29 EUR a day is not applied.",
+      "kind": "daily_allowance",
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-06-01",
+            "value": "5.50",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "reggio-emilia-integrativo-2023-06-19",
+                  "title": "Contratto integrativo dell'edilizia della provincia di Reggio Emilia, 19 giugno 2023 (ANCE, cooperative, artigiani, Confapi; 1 June 2023 to 31 May 2026)",
+                  "kind": "associazione",
+                  "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/03/INTEGRATIVO-ANCE-COOP-ARTIGIANI-CONFAPI-19-06-2023.pdf",
+                  "sha256": "ef9b2d3708fbf352ea92a6a179bf9ee8c6304c1338ee7d11ad0f511d1edc3dd1"
+                },
+                "quote": "Si conviene che l’indennità sostitutiva mensa giornaliera a partire dal 01/06/2023 sarà di € 5,00 e dal 01/06/2024 sarà di € 5,50.",
+                "page": "1",
+                "section": "B) Incrementi indennità dal 01/06/2023, indennità di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2024-06-01"
+              },
+              "transformation": "Scanned page; the amount read on the page image."
+            }
+          },
+          {
+            "valid_from": "2026-06-01",
+            "valid_until": "2027-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "8.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "reggio-emilia-integrativo-2026-10-27",
+                  "title": "Accordo integrativo territoriale della provincia di Reggio Emilia, 27 ottobre 2026 (1 October 2026 to 30 September 2029)",
+                  "kind": "associazione",
+                  "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/11/INTEGRATIVO-ANCE-COOP-ARTIGIANI-CONFAPI-27-10-26.pdf",
+                  "sha256": "0bc80f98367953db412e7b1fd68a44c9576d13dcc205daf9a1dfb15688c27b57"
+                },
+                "quote": "In mancanza di convenzione a decorrere dal 01/01/2027 l'impresa riconoscerà ai lavoratori un'indennità sostitutiva di mensa, pari a € 8,00, per ogni giornata di effettiva presenza.",
+                "page": "4",
+                "section": "Indennità di mensa sostitutiva"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T22:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T22:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "effective_from": "2027-01-01"
+              },
+              "transformation": "Scanned page; the amount read on the page image."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "reggio-emilia-integrativo-2023-06-19",
+            "title": "Contratto integrativo dell'edilizia della provincia di Reggio Emilia, 19 giugno 2023 (ANCE, cooperative, artigiani, Confapi; 1 June 2023 to 31 May 2026)",
+            "kind": "associazione",
+            "url": "https://www.edili-cassa.re.it/wp-content/uploads/2026/03/INTEGRATIVO-ANCE-COOP-ARTIGIANI-CONFAPI-19-06-2023.pdf",
+            "sha256": "ef9b2d3708fbf352ea92a6a179bf9ee8c6304c1338ee7d11ad0f511d1edc3dd1"
+          },
+          "quote": "Si conviene che l’indennità sostitutiva mensa giornaliera a partire dal 01/06/2023 sarà di € 5,00 e dal 01/06/2024 sarà di € 5,50.",
+          "page": "1",
+          "section": "B) Incrementi indennità dal 01/06/2023, indennità di mensa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T22:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "effective_from": "2024-06-01"
+        },
+        "transformation": "Scanned page; the amount read on the page image."
+      }
+    }
+  ]
+}
