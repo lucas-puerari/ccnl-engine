@@ -319,9 +319,6 @@
     }
   },
   "open_limitations": {
-    "agreement/assicurazioni-ania.json": [
-      "assicurazioni-ania/sickness_serious_extensions"
-    ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
       "bancari-abi/apprentice_net_equivalent_allowance",
