@@ -18353,6 +18353,41 @@
             }
           ]
         },
+        "TR_5A": {
+          "periods": [
+            {
+              "valid_from": "2023-03-01",
+              "valid_until": null,
+              "value": "14.98",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b132-135749",
+                    "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "110",
+                  "section": "Art. 35, seconde lavorazioni del vetro e produzione a soffio, a mano e con macchine semiautomatiche; column 'Settori della trasformazione' (scanned page read on the image)",
+                  "quote": "SETTORI DELLA TRASFORMAZIONE livello importo (€) [...] 6 14,98"
+                },
+                "transformation": "Art. 35 prints no row for level 5A; maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): an A level ranks above the level of its number (higher parameter in Tabelle B and C), so it takes the increment of the next row up, row 6: 14.98. At most five.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:27:28Z",
+                  "effective_from": "2023-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:27:28Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            }
+          ]
+        },
         "TR_6": {
           "periods": [
             {
@@ -18383,6 +18418,41 @@
                   "verified_at": "2026-12-05T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-subsector-tables"
+                }
+              }
+            }
+          ]
+        },
+        "TR_6A": {
+          "periods": [
+            {
+              "valid_from": "2023-03-01",
+              "valid_until": null,
+              "value": "16.53",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b132-135749",
+                    "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "110",
+                  "section": "Art. 35, seconde lavorazioni del vetro e produzione a soffio, a mano e con macchine semiautomatiche; column 'Settori della trasformazione' (scanned page read on the image)",
+                  "quote": "SETTORI DELLA TRASFORMAZIONE livello importo (€) [...] 7 16,53"
+                },
+                "transformation": "Art. 35 prints no row for level 6A; maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): an A level ranks above the level of its number (higher parameter in Tabelle B and C), so it takes the increment of the next row up, row 7: 16.53. At most five.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:27:28Z",
+                  "effective_from": "2023-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:27:28Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
                 }
               }
             }
@@ -18453,6 +18523,41 @@
                   "verified_at": "2026-12-05T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-subsector-tables"
+                }
+              }
+            }
+          ]
+        },
+        "TR_8A": {
+          "periods": [
+            {
+              "valid_from": "2023-03-01",
+              "valid_until": null,
+              "value": "17.56",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b132-135749",
+                    "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "110",
+                  "section": "Art. 35, seconde lavorazioni del vetro e produzione a soffio, a mano e con macchine semiautomatiche; column 'Settori della trasformazione' (scanned page read on the image)",
+                  "quote": "SETTORI DELLA TRASFORMAZIONE livello importo (€) [...] 8 17,56"
+                },
+                "transformation": "Art. 35 prints no row for level 8A; maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): an A level ranks above the level of its number (higher parameter in Tabelle B and C), so it takes the increment of the next row up, here the top row 8 (no higher row exists): 17.56. At most five.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:27:28Z",
+                  "effective_from": "2023-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:27:28Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
                 }
               }
             }
@@ -18738,6 +18843,41 @@
             }
           ]
         },
+        "SO_8A": {
+          "periods": [
+            {
+              "valid_from": "2023-03-01",
+              "valid_until": null,
+              "value": "17.56",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b132-135749",
+                    "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "110",
+                  "section": "Art. 35, seconde lavorazioni del vetro e produzione a soffio, a mano e con macchine semiautomatiche; column 'Settori a soffio, a mano e con macchine semiautomatiche' (scanned page read on the image)",
+                  "quote": "SETTORI A SOFFIO, A MANO E CON MACCHINE SEMIAUTOMATICHE livello importo (€) [...] 9 17,56"
+                },
+                "transformation": "Art. 35 prints no row for level 8A; maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): an A level ranks above the level of its number (higher parameter in Tabelle B and C), so it takes the increment of the next row up, row 9: 17.56. At most five.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:27:28Z",
+                  "effective_from": "2023-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:27:28Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            }
+          ]
+        },
         "SO_9": {
           "periods": [
             {
@@ -18768,6 +18908,41 @@
                   "verified_at": "2026-12-05T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-subsector-tables"
+                }
+              }
+            }
+          ]
+        },
+        "SO_9A": {
+          "periods": [
+            {
+              "valid_from": "2023-03-01",
+              "valid_until": null,
+              "value": "17.56",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b132-135749",
+                    "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "110",
+                  "section": "Art. 35, seconde lavorazioni del vetro e produzione a soffio, a mano e con macchine semiautomatiche; column 'Settori a soffio, a mano e con macchine semiautomatiche' (scanned page read on the image)",
+                  "quote": "SETTORI A SOFFIO, A MANO E CON MACCHINE SEMIAUTOMATICHE livello importo (€) [...] 9 17,56"
+                },
+                "transformation": "Art. 35 prints no row for level 9A; maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): an A level ranks above the level of its number (higher parameter in Tabelle B and C), so it takes the increment of the next row up, here the top row 9 (no higher row exists): 17.56. At most five.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:27:28Z",
+                  "effective_from": "2023-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:27:28Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
                 }
               }
             }
@@ -19285,50 +19460,14 @@
         "text": "SUB-SECTORS (maintainer decision of 2026-12-05): Tabella 'A' (settori meccanizzati, levels F to A and the positions E2, E3, D2, D3, C2, B2, A2) is the main table and names no sub-sector: a run without EmployerProfile.subsector is priced on it. Tabelle 'B', 'C' and 'D' are levels of their sub-sector, selected by EmployerProfile.subsector: 'trasformazione' (Tabella B, seconde lavorazioni del vetro, levels TR_1 to TR_8A), 'trasformazione_vetro_piano' (Tabella B-bis of 2023-2025, the same levels and amounts with the tranches of 1 April 2024 and 1 July 2025; the 2026 tables print one Tabella B for every seconda lavorazione, so the two sub-sectors share the amounts from 1 January 2026), 'soffio' (Tabella C, settori a soffio, a mano e con macchine semi-automatiche, levels SO_1 to SO_9A) and 'lampade_display' (Tabella D, levels LD_L to LD_A). Sources: signed tables 2023-2025 pp. 5-6 and 2026-2028 pp. 3-4 (FILCTEM), art. 35 of the CNEL text 135749 pp. 110-111 for the increments. Tabelle B and C carry the EDR of 10,33 (TER) on every level and a superminimo on the level 1 minimum (5,16; Tabella C 5,28 from 1 January 2026); Tabella D has neither note. A level whose declaratoria admits more than one group has no category: the caller declares Employment.category."
       },
       {
-        "kind": "simplification",
-        "text": "SUB-SECTOR A LEVELS, INCREMENTS: art. 35 (CNEL 135749, p. 110, printed 106) prints the biennial increment of the levels 1 to 8 of the trasformazione and 1 to 9 of the soffio sectors only; the levels 5A, 6A and 8A of Tabella B and 8A and 9A of Tabella C have no row. The engine pays them no increment: a worker of these levels with two years of service is short of the increment the contract may owe.",
+        "kind": "source",
         "capability": "seniority",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "subsector_a_levels_seniority",
-          "applies_when": {
-            "trigger": "run",
-            "levels": [
-              "TR_5A",
-              "TR_6A",
-              "TR_8A",
-              "SO_8A",
-              "SO_9A"
-            ],
-            "seniority_months_from": 24
-          },
-          "remediation": "Find the signed amount of the increment of the levels 5A, 6A, 8A (Tabella B) and 8A, 9A (Tabella C), or a clause that gives them the amount of another level."
-        }
+        "text": "SUB-SECTOR A LEVELS, INCREMENTS: art. 35 (CNEL 135749, p. 110; the same table in CNEL 192160, p. 106) prints the biennial increment of the levels 1 to 8 of the trasformazione and 1 to 9 of the soffio sectors only; the levels 5A, 6A, 8A of Tabella B and 8A, 9A of Tabella C have no row, and the renewals of 10 February 2023 (CNEL 165070) and 9 April 2026 add none. By maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): an A level ranks above the level of its number (parameters 152 > 147, 161 > 157, 207 > 201 in Tabella B; 181 > 179, 207 > 201 in Tabella C), so it takes the increment of the next row up, the top row where none is higher: TR_5A 14,98 (row 6), TR_6A 16,53 (row 7), TR_8A 17,56 (row 8), SO_8A 17,56 (row 9), SO_9A 17,56 (row 9). The reading of the row of the same number would pay 1,04 (5A), 1,55 (6A) and 1,03 (SO_8A) less per increment."
       },
       {
-        "kind": "simplification",
-        "text": "LAMPADE E DISPLAY, OWN RULES: chapter XVII of the CCNL (CNEL 135749, p. 159) replaces art. 19 for the lampade and display sector: overtime 20% from the 41st to the 48th weekly hour, 26% beyond, 50% night, 65% night holiday, 60% holiday work, on the hourly quota of points 1 and 2 of art. 25 (pp. 189-190). The bands of this file are those of the general art. 19 (18%, 22%, 30%, 50%, 65%) and apply to the LD levels too.",
-        "capability": "overtime",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "lampade_display_overtime",
-          "applies_when": {
-            "trigger": "run",
-            "levels": [
-              "LD_L",
-              "LD_I",
-              "LD_H",
-              "LD_G",
-              "LD_F",
-              "LD_E",
-              "LD_D",
-              "LD_C",
-              "LD_B",
-              "LD_A"
-            ]
-          },
-          "remediation": "Model the overtime and holiday bands of chapter XVII as bands of the sub-sector lampade_display, with the general bands restricted to the other sectors."
-        }
+        "kind": "source",
+        "text": "LAMPADE E DISPLAY, OWN RULES: chapter XVII of the CCNL (CNEL 135749, p. 159; the same in the text of 21 May 2024, CNEL 192160, pp. 182-188) makes the articles 15-24 of its chapter VIII 'integralmente sostitutive' of the general ones (p. 184). Its art. 19 (pp. 189-190) is modelled as the time supplements of the sub-sector lampade_display (work_rules.subsector_rules), which replace the general bands for its levels: overtime 20% from the 41st to the 48th weekly hour on minimo and contingenza, 26% beyond, 50% night, 60% on a festivo by day (the higher absorbs the lower), 65% night on a festivo; ordinary hours 60% on a festivo or the compensatory rest day (paid besides the monthly pay), 15% Sunday with compensatory rest, 38% night, 41,5% night shift, 5% day shift, 45% Sunday night shift; the other bands on the hourly quota of points 1 and 2 of art. 25. The festivi are those of art. 23 of the chapter (Sundays or compensatory rest days and the holidays): art. 15 cites 'art. 21', the Festività of the former CCNL Lampade. Not modelled, as for the other sectors: the fixed amount per night shift of art. 20 (p. 191), the averaged hours of art. 15 (10% on minimo and contingenza) and the discontinui of art. 18, whose hours the caller states as overtime only when the text makes them so.",
+        "capability": "overtime"
       },
       {
         "kind": "info",
@@ -19608,6 +19747,48 @@
           "parameters.seniority_increments.amount_by_level",
           "coverage.notes.other_subsectors_tables"
         ]
+      },
+      {
+        "id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Chapter XVII, art. 19 of the lampade e display (overtime, night, holiday and shift percentages, base, hours paid apart) and art. 15 and 23 (night and festivi), on the page images of CNEL 135749 pp. 159-160, 184-192 and of the text of 21 May 2024 (CNEL 192160) pp. 182-188. Art. 35 and the renewals of 2023 and 2026 searched for the increments of the A levels of Tabelle B and C.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+            "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028.pdf",
+            "sha256": "555b4ffc28096fd226f073f44e150cca0239eebda7e8e863edf15808519d8a5b"
+          },
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2F5774884f-db46-4f8b-9685-7794bb4b452b%2F19985.pdf",
+            "sha256": "1f68c6c6a6c3b453acb3088c5560a8708649b74d53e97b8c27a63ee08cddec3c"
+          }
+        ],
+        "findings": [
+          "The LD levels took the general art. 19 bands (18%, 22%, 30%, 50%, 55%, 65%, night 32%, night shift 43,34%); chapter XVII replaces them: modelled as the time supplements of the sub-sector lampade_display and the limitation lampade_display_overtime closed.",
+          "The 20% band names its base, minimo tabellare and contingenza; the other percentages are on points 1 and 2 of art. 25 'ove non diversamente previsto'.",
+          "No daytime holiday overtime rate is printed: 60% by the absorption clause; the night holiday overtime 65%.",
+          "Art. 15 defines the festivo by 'art. 21', the Festività of the former CCNL Lampade (art. 23 heading 'ex art. 21 CCNL Lampade'): the days of art. 23.",
+          "The 2024 text prints the same percentages (CNEL 192160 p. 188).",
+          "The weekly thresholds of OT_49 and OT_OLTRE_49 were 8 and 9, read by the engine as hours already worked in the week: a run stating weekly_hours_before paid every overtime hour at 30%. Corrected to 48 and 49 (the 49th hour and the following ones of art. 19).",
+          "Art. 35 searched again for the levels 5A, 6A, 8A (Tabella B) and 8A, 9A (Tabella C): no row in CNEL 135749 p. 110 nor CNEL 192160 p. 106, no clause in the renewals of 10 February 2023 (CNEL 165070) and 9 April 2026. Closed by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the next row up, the top row as cap; limitation subsector_a_levels_seniority removed."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.lampade_display.time_supplements",
+          "coverage.notes.lampade_display_overtime",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.seniority_increments.amount_by_level"
+        ]
       }
     ]
   },
@@ -19620,7 +19801,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "cbbf96547da9567606f122f756b7a0907b0b2f1fb9f6e750379be81923d2a877"
+    "source_hash": "3cd495c0167a20a70d5226e61e2238d8811f2a1a834e6f1685894bc82c177e79"
   },
   "work_rules": {
     "parental_hourly": {
@@ -20023,7 +20204,7 @@
               "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
             }
           },
-          "hour_threshold_per_week": "8"
+          "hour_threshold_per_week": "48"
         },
         {
           "code": "OT_OLTRE_49",
@@ -20067,7 +20248,7 @@
               "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-overtime"
             }
           },
-          "hour_threshold_per_week": "9"
+          "hour_threshold_per_week": "49"
         },
         {
           "code": "OT_NOTTURNO",
@@ -20262,6 +20443,550 @@
           "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-vetro-meccanizzato-assovetro-travel"
+        }
+      }
+    },
+    "subsector_rules": {
+      "lampade_display": {
+        "time_supplements": {
+          "hourly_base_method": "gross_incl_allowances",
+          "hourly_base_provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "190",
+              "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+              "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+            },
+            "transformation": "Chapter XVII art. 19: the percentages on the hourly quota of points 1 and 2 of art. 25 (p. 98: minimo tabellare, scatti di anzianità, elemento retributivo individuale, superminimi; the contingenza of point 2 for the seconde lavorazioni and the soffio), over the divisor 173 of art. 28; Tabella D prints no allowance, so the base is the minimo and the increments.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T11:04:09Z",
+              "effective_from": "2021-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T11:04:09Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+            }
+          },
+          "overtime_bands": [
+            {
+              "code": "OT_41_48",
+              "description": "Straordinario diurno feriale dalla 41a alla 48a ora (lampade e display)",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.20"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "premium_base": "minimo_e_contingenza",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "189",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "Le percentuali di maggiorazione sono stabilite come segue: 1) lavoro straordinario diurno (feriale): a) dalla 41ma alla 48ma ora settimanale (su minimo tabellare e indennità contingenza) 20% b) oltre la 48ma ora settimanale 26%"
+                },
+                "transformation": "20% from the 41st to the 48th weekly hour, on 'minimo tabellare e indennità contingenza': the item names its own base, which the closing 'ove non diversamente previsto' keeps apart from points 1 and 2 of art. 25; without a contingenza on Tabella D it is the minimo.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "OT_OLTRE_48",
+              "description": "Straordinario diurno feriale oltre la 48a ora (lampade e display)",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.26"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "hour_threshold_per_week": "48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "189",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "Le percentuali di maggiorazione sono stabilite come segue: 1) lavoro straordinario diurno (feriale): a) dalla 41ma alla 48ma ora settimanale (su minimo tabellare e indennità contingenza) 20% b) oltre la 48ma ora settimanale 26%"
+                },
+                "transformation": "26% beyond the 48th weekly hour (the hours past 48 worked in the week), on the hourly quota of points 1 and 2 of art. 25.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "OT_NOTTURNO",
+              "description": "Straordinario notturno feriale (lampade e display)",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "night"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "50% on night overtime of a working day (22-6, art. 15).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "OT_FESTIVO",
+              "description": "Straordinario festivo diurno (lampade e display)",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.60"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "holiday",
+                "sunday",
+                "rest_day"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "Daytime overtime on a festivo: the 60% of 'lavoro in giorni festivi' and the 20%/26% of overtime do not add up, the higher absorbs the lower (art. 19: 'la maggiore assorbe la minore'); festivi are the days of art. 23 of the chapter, 'a) le domeniche oppure i giorni di riposo compensativo' and the holidays b)-d) (p. 192; art. 15 sends to 'art. 21', the number of the Festività in the former CCNL Lampade, as the heading 'Art. 23 - Festività (ex art. 21 CCNL Lampade)' shows).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "OT_FESTIVO_NOTTURNO",
+              "description": "Straordinario notturno festivo (lampade e display)",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.65"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "night_holiday",
+                "night_sunday"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "65% on night overtime of a festivo; festivi are the days of art. 23 of the chapter, 'a) le domeniche oppure i giorni di riposo compensativo' and the holidays b)-d) (p. 192; art. 15 sends to 'art. 21', the number of the Festività in the former CCNL Lampade, as the heading 'Art. 23 - Festività (ex art. 21 CCNL Lampade)' shows).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            }
+          ],
+          "supplement_bands": [
+            {
+              "code": "U_HOLIDAY",
+              "description": "Lavoro in giorni festivi (lampade e display)",
+              "work": "holiday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.60"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "60% on the hours worked on a festivo, paid besides the monthly pay ('oltre alla retribuzione mensile, le corrispondenti quote'); festivi are the days of art. 23 of the chapter, 'a) le domeniche oppure i giorni di riposo compensativo' and the holidays b)-d) (p. 192; art. 15 sends to 'art. 21', the number of the Festività in the former CCNL Lampade, as the heading 'Art. 23 - Festività (ex art. 21 CCNL Lampade)' shows).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "U_REST_DAY",
+              "description": "Lavoro nel giorno di riposo compensativo (lampade e display)",
+              "work": "rest_day",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.60"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "The compensatory rest day is a festivo of art. 23 a): 60%, the hours paid besides the monthly pay.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "U_SUNDAY",
+              "description": "Lavoro domenicale con riposo compensativo (lampade e display)",
+              "work": "sunday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.15"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "15% on the Sunday hours of a worker given another day of rest (items 6 and 9, the turnisti at the same rate); ordinary hours, the supplement only.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "U_NIGHT",
+              "description": "Lavoro notturno non compreso in turni avvicendati (lampade e display)",
+              "work": "night",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.38"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "38% on ordinary night hours outside rotating shifts; ordinary hours, the supplement only.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "U_NIGHT_SHIFT",
+              "description": "Lavoro notturno compreso in turni avvicendati (lampade e display)",
+              "work": "night_shift",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.415"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "41,5% on the night hours of rotating shifts from 1.7.2004; ordinary hours, the supplement only. The fixed amount per night shift of art. 20 (p. 191) is not modelled, as for the other sectors.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "U_DAY_SHIFT",
+              "description": "Lavoro diurno compreso in turni avvicendati (lampade e display)",
+              "work": "day_shift",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.05"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "5% on the day hours of rotating shifts; ordinary hours, the supplement only.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            },
+            {
+              "code": "U_NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST",
+              "description": "Lavoro domenicale notturno compreso in turni avvicendati (lampade e display)",
+              "work": "night_holiday_shift_compensatory_rest",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-01-01",
+                    "valid_until": null,
+                    "value": "0.45"
+                  }
+                ]
+              },
+              "hours_paid_apart": null,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-135749",
+                    "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                    "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                  },
+                  "page": "190",
+                  "section": "Cap. XVII, art. 19 dei settori lampade e display (scanned page read on the image)",
+                  "quote": "2) lavoro straordinario notturno (feriale) 50% 3) lavoro straordinario notturno (festivo) 65% 4) lavoro notturno non compreso in turni avvicendati 38% 5) lavoro in giorni festivi 60% 6) lavoro domenicale con riposo compensativo 15% [...] lavoro notturno compreso in turni avvicendati (dall'1.7.2004) 41,5% 8) lavoro diurno compreso in turni avvicendati 5,0% 9) lavoro domenicale con riposo compensativo (turnisti) 15% 10) lavoro domenicale notturno compreso in turni avvicendati 45% Le maggiorazioni in percentuale sopraddette non sono cumulabili intendendosi che la maggiore assorbe la minore. Le percentuali di cui sopra vanno calcolate (ove non diversamente previsto) sulla quota oraria della retribuzione di cui ai punti 1 e 2 dell'art. 25 [...] Nel caso di lavoro straordinario e festivo, al lavoratore competono, per le ore di lavoro prestato, oltre alla retribuzione mensile, le corrispondenti quote di retribuzione oraria maggiorate secondo le percentuali di cui sopra."
+                },
+                "transformation": "45% on the Sunday night hours of rotating shifts, the work the general bands pay 58%.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T11:04:09Z",
+                  "effective_from": "2021-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T11:04:09Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-lampade-overtime"
+                }
+              }
+            }
+          ]
         }
       }
     }
