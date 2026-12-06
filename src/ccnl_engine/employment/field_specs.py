@@ -14,6 +14,7 @@ from ccnl_engine.contribution.exemption.inputs import (
     MothersExemption,
 )
 from ccnl_engine.employment.fact.inputs import WeeklyHours, WorkPattern
+from ccnl_engine.employment.lodging.inputs import ServiceLodging
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.pension_fund.inputs import PENSION_FUND_TYPES
 from ccnl_engine.seniority.inputs import SeniorityFact
@@ -51,4 +52,5 @@ def employment_fields(
         ("contribution_exemption", e.contribution_exemption, Exemption, True),
         ("mothers_exemption", e.mothers_exemption, MothersExemption, True),
         ("type_b_disadvantaged", e.type_b_disadvantaged, bool, True),
+        ("service_lodging", e.service_lodging, ServiceLodging, True),
     )

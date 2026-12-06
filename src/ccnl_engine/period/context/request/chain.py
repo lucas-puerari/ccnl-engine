@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.apprenticeship.dual.settlement import ratei_apprentice
 from ccnl_engine.compensation.change.rules import blended
 from ccnl_engine.compensation.element.services import _resolve_chain
+from ccnl_engine.employment.lodging.chain import with_lodging
 from ccnl_engine.pay_item.services import _hours_value
 from ccnl_engine.pension_fund.conversion.services import (
     kept_seniority_months,
@@ -82,7 +83,7 @@ def base_chain(
     increment_months = credited_increment_months(
         months, contract.ccnl.parameters.seniority_increments, request
     )
-    return _resolve_chain(
+    chain, scaling = _resolve_chain(
         contract.ccnl,
         contract.level,
         request.contract_type,
@@ -108,6 +109,8 @@ def base_chain(
             )
         ),
     )
+    lodging = request.service_lodging
+    return with_lodging(chain, lodging, contract.tctx.competence), scaling
 
 
 def with_change(

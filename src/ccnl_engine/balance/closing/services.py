@@ -26,6 +26,8 @@ from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.services import _sum_ledger
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.amount.types import _PeriodAmounts
     from ccnl_engine.calendar.payment.models import PaymentId
     from ccnl_engine.decision.models import CalculationDecision
@@ -88,6 +90,8 @@ class RunOutcome:
             residence; every run that descends from it then blocks.
         employment_spells: Employment spells of the tax year after the
             run, the run's included.
+        entry_absences: Entry absence days and hours after the run, ``None``
+            to keep the state's.
     """
 
     tax_year: int
@@ -107,6 +111,9 @@ class RunOutcome:
     additional_ivs: Decimal = _ZERO
     history_known: bool = True
     employment_spells: tuple[EmploymentSpell, ...] = ()
+    entry_absences: tuple[tuple[date, ...], tuple[tuple[date, Decimal], ...]] | None = (
+        None
+    )
 
 
 def closing_state(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
@@ -173,6 +180,7 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
             outcome.additional_ivs,
             tfr_quota=_held_tfr(outcome.entries),
             leave=outcome.events.leave,
+            entry_absences=outcome.entry_absences,
         ),
         cash=_closing_cash(opening.cash, outcome, obligations),
         history_known=outcome.history_known,

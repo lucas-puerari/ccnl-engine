@@ -86,17 +86,14 @@
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 165 cc. 1-2, CCNL 2003 as deposited at CNEL (RTF in base64; the 2024 renewal leaves the article unchanged), https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715, sha256 of the decoded RTF 1486bf5d6b3347b61638a9146bbbdc527bad9b65ba5d4688614d67317597e651): 'il personale che non sia in periodo di prova o di preavviso ha diritto alla conservazione del posto per un periodo di 180 giorni per anno, intendendosi per tale il periodo compreso tra il 1° gennaio e il 31 dicembre. 2) Ove il lavoratore si ammali o si infortuni più volte nel corso dell'anno i relativi periodi di assenza sono cumulabili'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 180."
       },
       {
-        "kind": "simplification",
-        "text": "SENIORITY BY COMPARTO (CNEL 246905: art. 164, PDF p. 120; arts. 320, 364, 385, 407, 408): six increments at the same amounts by level in every comparto. The alberghi and campeggi (the file's own rule) every 36 months; the pubblici esercizi and their aziende minori (art. 320, p. 213), the stabilimenti balneari (art. 364, p. 237) and the alberghi diurni (art. 385, pp. 248-249), all of the sub-sector pubblici_esercizi or aziende_minori, and the ristorazione collettiva (ristorazione_collettiva, art. 320) every 48 months from 1 January 2018; the agenzie di viaggio (agenzie_viaggio, art. 407, p. 263) every 36 months, eight for the staff in service on 30 April 1990 (art. 408, in_service_cohort, read from the stated employment period). The special rule of the ristorazione collettiva is that of the cambi di gestione (art. 339 c. 2, p. 222): the incoming contractor counts 'l'intero periodo di servizio prestato senza interruzione presso la gestione uscente', which the caller states as the start of the recognised seniority (SeniorityFact.since). The agenzie overtime (art. 394, pp. 257-258: 30% daytime, 40% festivo, 50% night from 22 to 6, 'non sono cumulabili fra loro') and ordinary festivo (art. 395, p. 258: 40%) replace the bands of the other comparti; the 22-6 window and the exclusion of regular night shifts are the caller's classification of the hours. Not modelled: the increment in progress on 31 December 2017 in the comparti that turned quadriennial, which still matures after three years (arts. 320, 364, 385 c. 2: 'resta valida la disciplina di cui all'articolo 158 del CCNL Turismo 4 marzo 2010'; renewal of 18 July 2018, CNEL 90033, PDF p. 64): the engine counts the whole service every 48 months, so a worker of those comparti in service before 2018 can be paid an increment in a different month; and the agenzie increments of the staff in service on 30 April 1990 matured before 1 July 1993, re-proportioned by art. 317 of the CCNL of 22 July 2003 (art. 408 c. 2, p. 264), which are priced at the amounts of art. 407.",
+        "kind": "info",
+        "text": "SENIORITY BY COMPARTO (CNEL 246905: art. 164, PDF p. 120; arts. 320, 364, 385, 407, 408): six increments at the same amounts by level in every comparto. The alberghi and campeggi (the file's own rule) every 36 months; the pubblici esercizi and their aziende minori (art. 320, p. 213), the stabilimenti balneari (art. 364, p. 237) and the alberghi diurni (art. 385, pp. 248-249), all of the sub-sector pubblici_esercizi or aziende_minori, and the ristorazione collettiva (ristorazione_collettiva, art. 320) every 48 months from 1 January 2018; the agenzie di viaggio (agenzie_viaggio, art. 407, p. 263) every 36 months, eight for the staff in service on 30 April 1990 (art. 408, in_service_cohort, read from the stated employment period). The special rule of the ristorazione collettiva is that of the cambi di gestione (art. 339 c. 2, p. 222): the incoming contractor counts 'l'intero periodo di servizio prestato senza interruzione presso la gestione uscente', which the caller states as the start of the recognised seniority (SeniorityFact.since). The agenzie overtime (art. 394, pp. 257-258: 30% daytime, 40% festivo, 50% night from 22 to 6, 'non sono cumulabili fra loro') and ordinary festivo (art. 395, p. 258: 40%) replace the bands of the other comparti; the 22-6 window and the exclusion of regular night shifts are the caller's classification of the hours. The increment in progress on 31 December 2017 in the comparti that turned quadriennial still matures after three years (arts. 320, 364, 385 c. 2: 'resta valida la disciplina di cui all'articolo 158 del CCNL Turismo 4 marzo 2010'; renewal of 18 July 2018, CNEL 90033, PDF p. 64, cc. 3-4), modelled as the cadence_change of those sub-sectors: the increments matured by 31 December 2017 and the one in progress on that day every 36 months, the later ones every 48; the start of the service is read back from the stated seniority (SeniorityFact months and as_of).",
+        "capability": "seniority"
+      },
+      {
+        "kind": "source",
         "capability": "seniority",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "seniority_cadence_by_comparto",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Count the increment in progress on 31 December 2017 at 36 months and the later ones at 48, and re-proportion the agenzie increments matured before 1 July 1993 by art. 317 of the CCNL of 2003."
-        }
+        "text": "AGENZIE STAFF OF 1990: art. 408 c. 2 (CNEL 246905, p. 264) re-proportions the increments of the agenzie staff in service on 30 April 1990 matured before 1 July 1993 by art. 317 of the CCNL of 22 July 2003 (CNEL H058, agreement 715, plain text, sha256 18cd59a16ab6d5d5b5a152b0502cda95218d83faf50c5adb05032f314e856171). Art. 317 c. 3: at each new increment 'il numero degli scatti maturati così ragguagliato, compresa l'eventuale frazione, sommato al nuovo scatto maturato, moltiplicato per il valore fisso dello scatto' of art. 78 of the CCNL of 16 February 1987 or of art. 151 of 2003 'darà l'importo complessivo degli scatti spettante'. The caller states the matured amount of such a worker in SeniorityFact.earned and the engine pays it instead of the art. 407 amounts; art. 317 is not applied, because art. 78 of 1987 is available only as an untranscribed scan (CNEL 92818); every member of the cohort had matured all eight increments by about 2015 (288 months from 30 April 1990 at the latest, or from the eighteenth or twenty-first birthday of art. 151 c. 2), so no re-proportioning event falls in a run on the current tables; later increments, if any, add at the amounts of art. 407 up to the eight of art. 408 (maintainer decision of 2026-12-06)."
       }
     ]
   },
@@ -305,6 +302,36 @@
       "pubblici_esercizi": {
         "cadence_months": 48,
         "maximum_count": 6,
+        "cadence_change": {
+          "previous_cadence_months": 36,
+          "changed_on": "2018-01-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-90033",
+                "title": "Rinnovo CCNL Turismo (Confesercenti) del 18 luglio 2018, CNEL accordo 90033, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90033",
+                "sha256": "58c26b5cf30bd09349b5b53e10e7fe8eeffea2310f52ed782aa1632d5f5c5f3c"
+              },
+              "page": "64",
+              "section": "Scatti di anzianità, cc. 3-4 (pubblici esercizi, ristorazione collettiva)",
+              "quote": "(3) Dal 1° gennaio 2018, gli scatti di anzianità vengono riconosciuti con cadenza quadriennale. (4) Con riferimento al solo scatto di anzianità in corso di maturazione alla data del 31 dicembre 2017, resta valida la disciplina di cui al comma tre, come previsto dal CCNL Turismo 4 marzo 2010."
+            },
+            "transformation": "The increments matured by 31 December 2017 every 36 months from the start of the service, the one in progress on that day 36 months after the previous one, every later one 48 months after the previous one; a service started from 1 January 2018 every 48 months. Restated by CNEL 246905 arts. 320, 364 and 385 c. 2 ('resta valida la disciplina di cui all'articolo 158 del CCNL Turismo 4 marzo 2010', the triennial cadence).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-turismo-confesercenti-seniority-transition"
+            }
+          }
+        },
         "amount_by_level": {
           "7": {
             "periods": [
@@ -429,6 +456,36 @@
       "aziende_minori": {
         "cadence_months": 48,
         "maximum_count": 6,
+        "cadence_change": {
+          "previous_cadence_months": 36,
+          "changed_on": "2018-01-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-90033",
+                "title": "Rinnovo CCNL Turismo (Confesercenti) del 18 luglio 2018, CNEL accordo 90033, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90033",
+                "sha256": "58c26b5cf30bd09349b5b53e10e7fe8eeffea2310f52ed782aa1632d5f5c5f3c"
+              },
+              "page": "64",
+              "section": "Scatti di anzianità, cc. 3-4 (pubblici esercizi, ristorazione collettiva)",
+              "quote": "(3) Dal 1° gennaio 2018, gli scatti di anzianità vengono riconosciuti con cadenza quadriennale. (4) Con riferimento al solo scatto di anzianità in corso di maturazione alla data del 31 dicembre 2017, resta valida la disciplina di cui al comma tre, come previsto dal CCNL Turismo 4 marzo 2010."
+            },
+            "transformation": "The increments matured by 31 December 2017 every 36 months from the start of the service, the one in progress on that day 36 months after the previous one, every later one 48 months after the previous one; a service started from 1 January 2018 every 48 months. Restated by CNEL 246905 arts. 320, 364 and 385 c. 2 ('resta valida la disciplina di cui all'articolo 158 del CCNL Turismo 4 marzo 2010', the triennial cadence).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-turismo-confesercenti-seniority-transition"
+            }
+          }
+        },
         "amount_by_level": {
           "7": {
             "periods": [
@@ -553,6 +610,36 @@
       "ristorazione_collettiva": {
         "cadence_months": 48,
         "maximum_count": 6,
+        "cadence_change": {
+          "previous_cadence_months": 36,
+          "changed_on": "2018-01-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-90033",
+                "title": "Rinnovo CCNL Turismo (Confesercenti) del 18 luglio 2018, CNEL accordo 90033, scansione",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90033",
+                "sha256": "58c26b5cf30bd09349b5b53e10e7fe8eeffea2310f52ed782aa1632d5f5c5f3c"
+              },
+              "page": "64",
+              "section": "Scatti di anzianità, cc. 3-4 (pubblici esercizi, ristorazione collettiva)",
+              "quote": "(3) Dal 1° gennaio 2018, gli scatti di anzianità vengono riconosciuti con cadenza quadriennale. (4) Con riferimento al solo scatto di anzianità in corso di maturazione alla data del 31 dicembre 2017, resta valida la disciplina di cui al comma tre, come previsto dal CCNL Turismo 4 marzo 2010."
+            },
+            "transformation": "The increments matured by 31 December 2017 every 36 months from the start of the service, the one in progress on that day 36 months after the previous one, every later one 48 months after the previous one; a service started from 1 January 2018 every 48 months. Restated by CNEL 246905 arts. 320, 364 and 385 c. 2 ('resta valida la disciplina di cui all'articolo 158 del CCNL Turismo 4 marzo 2010', the triennial cadence).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-turismo-confesercenti-seniority-transition"
+            }
+          }
+        },
         "amount_by_level": {
           "7": {
             "periods": [
@@ -7269,7 +7356,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "6feb5e3a4eab7ed1ab8c5d479149bcdf9f0532a92bf1da09dc073c19e18d3757",
+    "source_hash": "f6e2354ac6cb4b2515bda4c30491c2925b6d8c921e871115aabcfa1264a20e40",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8285,6 +8372,60 @@
           "parameters.seniority_increments_by_subsector",
           "work_rules.time_supplements.overtime_bands",
           "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-turismo-confesercenti-seniority-transition",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Seniority transition of 1 January 2018 for the pubblici esercizi, aziende minori, stabilimenti balneari, alberghi diurni and ristorazione collettiva, read on the page image of the renewal of 18 July 2018, CNEL 90033 (PDF p. 64, cc. 3-4), against CNEL 246905 arts. 320, 364 and 385 c. 2.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/90033",
+            "sha256": "58c26b5cf30bd09349b5b53e10e7fe8eeffea2310f52ed782aa1632d5f5c5f3c"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "Sub-sectors pubblici_esercizi, aziende_minori and ristorazione_collettiva: the increments matured by 31 December 2017 and the one in progress on that day every 36 months, the later ones every 48 (were every 48 for the whole service).",
+          "The alberghi and campeggi and the agenzie di viaggio keep the 36-month cadence.",
+          "Still open: the agenzie increments of the staff in service on 30 April 1990 matured before 1 July 1993 (art. 317 of the CCNL of 22 July 2003)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.seniority_increments_by_subsector"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-turismo-confesercenti-agenzie-1990",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Agenzie di viaggio staff in service on 30 April 1990: art. 408 c. 2 of CNEL 246905 (p. 264) and the art. 317 it refers to, read in the plain text of the CCNL of 22 July 2003 (CNEL 715).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715",
+            "sha256": "18cd59a16ab6d5d5b5a152b0502cda95218d83faf50c5adb05032f314e856171"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "The limitation agenzie_pre_1993_reproportioning is closed by the maintainer decision of 2026-12-06: the matured amount of the 1990 cohort is the caller's SeniorityFact.earned, later increments at the art. 407 amounts up to eight.",
+          "Art. 317 is not applied: art. 78 of the CCNL of 16 February 1987 is available only as an untranscribed scan, and no re-proportioning event falls after about 2015."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "parameters.seniority_increments_by_subsector"
         ]
       }
     ]

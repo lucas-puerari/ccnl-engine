@@ -320,7 +320,6 @@
   },
   "open_limitations": {
     "agreement/assicurazioni-ania.json": [
-      "assicurazioni-ania/inps_sector_rates_unsourced",
       "assicurazioni-ania/sickness_serious_extensions"
     ],
     "agreement/autoferrotranvieri-internavigatori.json": [
@@ -329,11 +328,9 @@
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
       "bancari-abi/apprentice_net_equivalent_allowance",
-      "bancari-abi/inps_sector_rates_unsourced",
       "bancari-abi/scatti_freeze_2013_2014"
     ],
     "agreement/bcc-credito-cooperativo.json": [
-      "bcc-credito-cooperativo/inps_sector_rates_unsourced",
       "bcc-credito-cooperativo/movement_loyalty_award",
       "bcc-credito-cooperativo/pre_1998_cohort_scatti"
     ],
@@ -487,10 +484,6 @@
       "operai-agricoli-florovivaisti/provincial_profile_scatti",
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
     ],
-    "agreement/portieri-fabbricati-confedilizia.json": [
-      "portieri-fabbricati-confedilizia/c4_first_employment_eligibility",
-      "portieri-fabbricati-confedilizia/unpriced_accommodation_and_excluded_profiles"
-    ],
     "agreement/poste-italiane-k700.json": [
       "poste-italiane-k700/edr_pre_privatization",
       "poste-italiane-k700/fondo_quiescenza_poste_rates",
@@ -525,9 +518,6 @@
       "trasporto-aereo-assaeroporti/art_g6_reclassification",
       "trasporto-aereo-assaeroporti/role_conditional_allowances",
       "trasporto-aereo-assaeroporti/sickness_hospital_and_serious_illness"
-    ],
-    "agreement/turismo-confesercenti.json": [
-      "turismo-confesercenti/seniority_cadence_by_comparto"
     ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
       "turismo-federalberghi-alberghi-minori/apprenticeship_durations_unsourced",

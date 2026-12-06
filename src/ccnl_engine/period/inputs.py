@@ -203,6 +203,7 @@ class PeriodInput:
             contribution_exemption=employment.contribution_exemption,
             mothers_exemption=employment.mothers_exemption,
             type_b_disadvantaged=employment.type_b_disadvantaged,
+            service_lodging=employment.service_lodging,
             prior_year=self.prior_year,
             current_year=self.current_year,
             extra_month_accrual=extra_month_accrual,

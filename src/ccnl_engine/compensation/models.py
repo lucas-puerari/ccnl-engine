@@ -208,6 +208,9 @@ class Level(BaseModel):
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
             apprentice's comes after its months of apprenticeship.
+        transition_service_months: Entry promotion after these months of
+            effective service from the hire date, pushed later by the days
+            not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
         fixed_allowances, category: Fixed allowances and optional worker category.
         ladder: Career ladder of its own the level sits on, apart from the
             ordinary levels (``operatori_vendita``); ``None`` on the ordinary one.
@@ -235,6 +238,7 @@ class Level(BaseModel):
     transition_hire_bands: tuple[TransitionHireBand, ...] = ()
     transition_by: date | None = None
     transition_apprentice_months: int | None = Field(default=None, gt=0)
+    transition_service_months: int | None = Field(default=None, gt=0)
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

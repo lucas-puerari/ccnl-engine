@@ -34,6 +34,10 @@ state types.
 
 ::: ccnl_engine.inputs.Weekday
 
+::: ccnl_engine.inputs.ServiceLodging
+
+::: ccnl_engine.inputs.LodgingHeating
+
 ::: ccnl_engine.inputs.Rota
 
 ::: ccnl_engine.inputs.ContributableHours
