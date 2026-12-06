@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Run the CI quality gates locally before committing: ruff, mypy, pytest and
-# cognitive complexity, on the same paths as .github/workflows/quality-gates.yml.
+# Run the fast CI quality gates before committing: ruff, mypy and cognitive
+# complexity, on the same paths as .github/workflows/quality-gates.yml.  The
+# test suite runs once per push, in .githooks/pre-push.
 set -euo pipefail
 
 # Any staged change under the checked trees runs the gates: a data file
@@ -22,13 +23,6 @@ uv run mypy src tests
 uv run mypy scripts --explicit-package-bases
 
 echo "Lint passed."
-
-echo "pytest (coverage 100%)..."
-# A few workers: every worker loads the whole bundle, and as many workers
-# as cores freeze the machine.  PYTEST_WORKERS overrides it.
-uv run pytest -n "${PYTEST_WORKERS:-2}"
-
-echo "Tests passed."
 
 echo "cognitive complexity..."
 PY_STAGED=$(echo "$STAGED" | grep '\.py$' || true)
