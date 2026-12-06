@@ -319,9 +319,6 @@
     }
   },
   "open_limitations": {
-    "agreement/autoferrotranvieri-internavigatori.json": [
-      "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
-    ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
       "bancari-abi/apprentice_net_equivalent_allowance",
@@ -438,10 +435,6 @@
     ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
-    ],
-    "agreement/materiali-costruzione-lapidei-confapi.json": [
-      "materiali-costruzione-lapidei-confapi/contractual_fund_partial",
-      "materiali-costruzione-lapidei-confapi/parental_top_up_scope"
     ],
     "agreement/metalmeccanico-confapi.json": [
       "metalmeccanico-confapi/child_sickness_and_oncological_permits",
