@@ -73,7 +73,7 @@ def test_bundled_missing_notes_and_limitations() -> None:
         )
     }
     assert limited == {
-        "assicurazioni-ania": ["sickness"],
+        "assicurazioni-ania": [],
         "ced-assoced": [
             "base_salary",
             "inps_employer",

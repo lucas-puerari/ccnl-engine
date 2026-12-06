@@ -319,9 +319,6 @@
     }
   },
   "open_limitations": {
-    "agreement/assicurazioni-ania.json": [
-      "assicurazioni-ania/sickness_serious_extensions"
-    ],
     "agreement/autoferrotranvieri-internavigatori.json": [
       "autoferrotranvieri-internavigatori/public_operator_inps_scheme"
     ],

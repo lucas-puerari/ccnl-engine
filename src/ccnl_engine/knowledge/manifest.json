@@ -184,7 +184,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/assicurazioni-ania",
       "ruleset_version": "2026.2",
-      "source_hash": "1df3ee9e181a1fa6c97258f77fa66d2a8f33b9b543efb9d3ac0a2fe4073cf4ec",
+      "source_hash": "88a8ccea63c0c4346038d82db5a4a4adf89fe2359ba6122aaf76c31b95d465c2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/assicurazioni-ania.json.gz"
@@ -2601,7 +2601,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4ce745fde5e74c807d45a7cd46a147400c0b5b4ff9588d8a35c0757368b07d2e",
+      "source_hash": "3301572a0be8aef8daf02360a3dee483edc9534a0e524c2485b30587802a8a37",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/assicurazioni-ania.json.gz",
