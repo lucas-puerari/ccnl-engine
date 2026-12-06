@@ -92,7 +92,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICESHIP (art. 36 c. 1, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF pp. 53-54): the apprentice of a 3a area profile is placed one level below the destination; 'trascorsi i primi 18 mesi viene attribuito il trattamento economico tabellare, da riconoscere con assegno temporaneo, corrispondente, al netto, a quello del livello retributivo al cui conseguimento è finalizzato il contratto stesso'; at most 3 years. Every 3a area level is a destination: an apprentice to 3A1 starts at the Area unificata (1e2A). The text says neither whose deductions make the net nor how the assegno is computed. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the assegno brings the apprentice to the tabellare of the destination level, and the net is the apprentice's own on it, so the engine pays the destination gross (the lower level plus the difference). The other reading, the gross whose net under the apprentice rate (5.84%) equals the net of a qualified worker (9.19%), would pay about 3.6% less.",
+        "text": "APPRENTICESHIP (art. 36 c. 1, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF pp. 53-54): the apprentice of a 3a area profile is placed one level below the destination for the first 18 months; then 'viene attribuito il trattamento economico tabellare, da riconoscere con assegno temporaneo, corrispondente, al netto, a quello del livello retributivo al cui conseguimento è finalizzato il contratto stesso'; at most 3 years. Every 3a area level is a destination: an apprentice to 3A1 starts at the Area unificata (1e2A). Maintainer decision of 2026-12-06 ('al netto' is explicit): from the 19th month the apprentice is paid the gross whose net equals the net of a qualified worker of the destination level. With the same taxable pay the IRPEF is the same, so the gross is the destination tabellare times (1 - 9.19% - 0.067%) / (1 - 5.84% - 0.067%) = 0.964397: the worker IVS rate of the credito (contribution/2026/credito.json) and of the apprentice (INPS circ. 108/2018 par. 3.3, https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20108%20del%2014-11-2018.pdf, sha256 093ea76917b2898c8d464384db0521fec5f927009c38ad1ffc75676008372711: 'pari al 5,84%'), both with the 0.067% of the solidarity fund, which the apprentices owe as permanent workers (apprenticeship period percentage). Example, 3A1 from 1 March 2026: 2,742.34 x 0.964397 = 2,644.70, the Area unificata 2,479.45 plus an assegno of 165.25; taxable pay 2,488.48 for both. The share rests on the 2026 rates and must follow them.",
         "capability": "base_salary"
       },
       {
@@ -1818,7 +1818,8 @@
         {
           "months_from": 18,
           "months_until": null,
-          "levels_below": 0
+          "levels_below": 0,
+          "percentage": "0.964397"
         }
       ]
     }
@@ -1830,7 +1831,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "0de7f7043aeb55c003119b5038cf8d81594bcb3fe95bfc8593c4b9191c52058f",
+    "source_hash": "9248660ed2e331a1a8f53f62336bfccc2d37b29f52782c80b1c3c1869584442b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3149,17 +3150,21 @@
         "date": "2026-12-06",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
-        "scope": "The assegno temporaneo of art. 36 c. 1 against the testo coordinato.",
+        "scope": "The assegno temporaneo of art. 36 c. 1 against the testo coordinato and the apprentice rate of INPS circ. 108/2018.",
         "outcome": "corrected",
         "sources": [
           {
             "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
             "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20108%20del%2014-11-2018.pdf",
+            "sha256": "093ea76917b2898c8d464384db0521fec5f927009c38ad1ffc75676008372711"
           }
         ],
         "findings": [
-          "The net-equivalent assegno was an open limitation; the destination gross is kept by the worker-favourable reading.",
-          "APPRENTICESHIP (art. 36 c. 1, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF pp. 53-54): the apprentice of a 3a area profile is placed one level below the destination; 'trascorsi i primi 18 mesi viene attribuito il trattamento economico tabellare, da riconoscere con assegno temporaneo, corrispondente, al netto, a quello del livello retributivo al cui conseguimento è finalizzato il contratto stesso'; at most 3 years. Every 3a area level is a destination: an apprentice to 3A1 starts at the Area unificata (1e2A). The text says neither whose deductions make the net nor how the assegno is computed. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the assegno brings the apprentice to the tabellare of the destination level, and the net is the apprentice's own on it, so the engine pays the destination gross (the lower level plus the difference). The other reading, the gross whose net under the apprentice rate (5.84%) equals the net of a qualified worker (9.19%), would pay about 3.6% less."
+          "The engine paid the destination gross, so the apprentice netted more than the qualified worker: the assegno now gives the qualified net.",
+          "APPRENTICESHIP (art. 36 c. 1, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF pp. 53-54): the apprentice of a 3a area profile is placed one level below the destination for the first 18 months; then 'viene attribuito il trattamento economico tabellare, da riconoscere con assegno temporaneo, corrispondente, al netto, a quello del livello retributivo al cui conseguimento è finalizzato il contratto stesso'; at most 3 years. Every 3a area level is a destination: an apprentice to 3A1 starts at the Area unificata (1e2A). Maintainer decision of 2026-12-06 ('al netto' is explicit): from the 19th month the apprentice is paid the gross whose net equals the net of a qualified worker of the destination level. With the same taxable pay the IRPEF is the same, so the gross is the destination tabellare times (1 - 9.19% - 0.067%) / (1 - 5.84% - 0.067%) = 0.964397: the worker IVS rate of the credito (contribution/2026/credito.json) and of the apprentice (INPS circ. 108/2018 par. 3.3, https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20108%20del%2014-11-2018.pdf, sha256 093ea76917b2898c8d464384db0521fec5f927009c38ad1ffc75676008372711: 'pari al 5,84%'), both with the 0.067% of the solidarity fund, which the apprentices owe as permanent workers (apprenticeship period percentage). Example, 3A1 from 1 March 2026: 2,742.34 x 0.964397 = 2,644.70, the Area unificata 2,479.45 plus an assegno of 165.25; taxable pay 2,488.48 for both. The share rests on the 2026 rates and must follow them."
         ],
         "independence": "separate_model",
         "checked": [

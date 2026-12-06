@@ -48,7 +48,10 @@ class UnderClassificationPeriod(BaseModel):
     arithmetic mean between that level and the destination level.  ``half``
     names the half of the programme (1 or 2) the period pays, in place of
     its months, for a CCNL that splits any length of apprenticeship in two
-    (the track then reads ``Apprentice.programme_months``).
+    (the track then reads ``Apprentice.programme_months``).  ``percentage``
+    pays that share of the level's pay (ABI art. 36: the destination
+    tabellare "corrispondente, al netto", the gross whose net under the
+    apprentice rate equals the qualified worker's); ``None`` pays it whole.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -56,6 +59,7 @@ class UnderClassificationPeriod(BaseModel):
     months_from: int = Field(ge=0)
     months_until: int | None
     levels_below: int = Field(ge=0)
+    percentage: Decimal | None = Field(default=None, gt=0, le=1)
     midpoint_to_destination: bool = False
     half: Literal[1, 2] | None = None
 

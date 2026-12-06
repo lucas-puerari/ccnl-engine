@@ -95,14 +95,14 @@ def _underclass_track_chain(
     *,
     worker_category: WorkerCategory | None,
     seniority_months: int | None,
-) -> tuple[MonthlyPayChain, None, str]:
+) -> tuple[MonthlyPayChain, Decimal | None, str]:
     """Build the pay chain for an under-classification apprenticeship track.
 
     The level is counted on the ladder of the worker's category
     (:func:`pay_level`).
 
     Returns:
-        A tuple of (chain, None, pay_level_code).
+        A tuple of (chain, the period's percentage, pay_level_code).
     """
     period = track.periods[period_index]
     paid = pay_level(ccnl, track, level, below, worker_category)
@@ -118,7 +118,7 @@ def _underclass_track_chain(
     )
     if period.midpoint_to_destination:
         chain = _midpoint_chain(chain, ccnl, level, roles, as_of, seniority_months)
-    return chain, None, paid.code
+    return chain, period.percentage, paid.code
 
 
 def _midpoint_chain(
