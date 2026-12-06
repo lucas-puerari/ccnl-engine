@@ -31,10 +31,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | inps_employer |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -73,7 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS position of the broadcasters' employees: FPLS enrolment, CIGO or FIS, minor rates. | corrected | The file used the industria rates, with CIGO and no malattia for impiegati; the broadcasters pay FIS and CIGS and every FPLS worker pays malattia: the terziario totals match. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The FPLS solidarity and daily bands against INPS circ. 6/2026 par. 10. | corrected | The FPLS rules above the massimali were a limitation: the spettacolo sector models them. |
-| 2026-12-06 | claude-opus-5-5 (ai) | FPLS fixed terms: IDIS 1%, 1.10% additional NASpI and the sickness and maternity ceiling of 120 euro a day. | corrected | Every fixed term owes the IDIS 1% and the 1.10% additional NASpI (maintainer decision of 2026-12-06 on circ. 56/2024 p. 8): modelled through parameters.fpls_discontinuity; permanent workers unchanged.<br>The 120 euro daily ceiling of the fixed-term sickness and maternity contributions is flagged by a path limitation. |
+| 2026-12-06 | claude-opus-5-5 (ai) | FPLS fixed terms: IDIS 1%, 1.10% additional NASpI and the sickness and maternity ceiling of 120 euro a day. | corrected | Every fixed term owes the IDIS 1% and the 1.10% additional NASpI (maintainer decision of 2026-12-06 on circ. 56/2024 p. 8): modelled through parameters.fpls_discontinuity; permanent workers unchanged.<br>The 120 euro daily ceiling of the fixed-term sickness and maternity contributions (circ. 6/2026 p. 11) is modelled as the net of the R808/R809 recovery by maintainer decision of 2026-12-06. |
 
 ## Salary table
 
@@ -121,13 +121,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "radiotelevisive-televisivo/fpls_fixed_term_minor_ceiling · inps_employer · impact yes · open"
-    FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). The run charges them on the whole base; a fixed term whose pay exceeds the ceiling of its days (120 x 26 in a full regular month, one day otherwise) traverses this limitation.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path; contract type in fixed_term.
-
-    **Remediation:** Recover the sickness and maternity contributions above the daily ceiling times the FPLS days of the run as a credit apart from the whole-rate contribution.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -302,6 +295,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     INPS: the employees of radio and television companies, administrative and technical staff included, are insured with the FPLS (D.M. 15 March 2005, G.U. 80/2005, voce 17: 'impiegati amministrativi e tecnici dipendenti [...] dalle imprese radiofoniche, televisive o di audiovisivi'). The broadcasters have CSC 1.18.08 (ATECO 60.10/60.20, INPS circ. 80/2014 all. 1, p. 201) but are outside the CIGO of art. 10 D.Lgs. 148/2015, so they pay the FIS and, over 15 employees, the CIGS. The FPLS minor rates of a permanent worker (malattia 2.22 for every category, maternità 0.46, CUAF 0.68, NASpI 1.61, Fondo garanzia 0.20; INPS circ. 124/2017 and 56/2024) with FIS and CIGS give the same totals as the terziario totals (malattia 2.44 + maternità 0.24): the spettacolo sector holds them with the FPLS solidarity above the massimali and the daily bands of the workers enrolled by 1995 (contribution/2026/spettacolo.json).
     
     FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): from 1 January 2024 the employer of a fixed-term FPLS worker owes the discontinuity contribution IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (0.5 points more at each renewal, the c. 29 exclusions unchanged), both on the whole INPS base without the massimale. Circ. 56/2024 p. 8 excludes only the qualification codes of racecourses, gaming, betting and sport; the FPLS qualifications of radio and television companies' employees (group A 011-142, 156, 201, 204, 205, INPS circ. 83/2016 all. 1) are none of them. By maintainer decision of 2026-12-06 every fixed term of this CCNL owes the regime, the generic operai of code 205 included, which the D.M. 25 July 2023 list does not name (parameters.fpls_discontinuity). Permanent workers keep their rates (circ. 56/2024 p. 7).
+    
+    FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). By maintainer decision of 2026-12-06 the run charges the net: the two contributions on min(INPS base of the run, 120 x FPLS days), the days being 26 times the share of the calendar days of the month the employment covers, an extra month paid apart taking its month of payment (spettacolo inps.fpls.fixed_term_minor_ceiling).
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     

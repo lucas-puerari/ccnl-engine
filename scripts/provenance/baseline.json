@@ -346,9 +346,6 @@
       "chimica-farmaceutica-federchimica/sickness_scales_and_comporto",
       "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
     ],
-    "agreement/cinema-audiovisivi-industria.json": [
-      "cinema-audiovisivi-industria/fpls_fixed_term_minor_ceiling"
-    ],
     "agreement/comunicazione-artigianato-confartigianato.json": [
       "comunicazione-artigianato-confartigianato/function_allowance_half_absorption",
       "comunicazione-artigianato-confartigianato/level_category_not_declared",
@@ -492,12 +489,6 @@
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
-    ],
-    "agreement/radiotelevisive-radiofonico.json": [
-      "radiotelevisive-radiofonico/fpls_fixed_term_minor_ceiling"
-    ],
-    "agreement/radiotelevisive-televisivo.json": [
-      "radiotelevisive-televisivo/fpls_fixed_term_minor_ceiling"
     ],
     "agreement/sanita-privata-aiop-aris.json": [
       "sanita-privata-aiop-aris/daily_rotating_shift_allowances",

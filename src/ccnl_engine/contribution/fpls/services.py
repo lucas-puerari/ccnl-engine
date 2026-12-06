@@ -1,53 +1,94 @@
-"""Limitation path of the sickness and maternity ceiling of an FPLS fixed term.
+"""Sickness and maternity ceiling of an FPLS fixed term.
 
 INPS circ. 6/2026 par. 10.4: the sickness and maternity contributions of a
 fixed-term FPLS worker fall on the daily pay up to a ceiling (120 euro in
-2026); the employer pays them on the whole pay and recovers the excess
-(UniEmens codes R808 and R809).  The engine charges them on the whole base:
-a run whose pay may exceed the ceiling traverses :data:`MINOR_CEILING_VARIANT`.
+2026); the employer pays them at the whole rate and recovers the excess in
+the UniEmens flow (codes R808 and R809).  Maintainer decision of
+2026-12-06: the run charges the net, the ceiling times the FPLS days of the
+run, with no line of its own.
 """
 
 from __future__ import annotations
 
+import calendar
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.run.models import RunKind
+from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
+    from ccnl_engine.amount.types import _AmountsInput
+    from ccnl_engine.contribution.results import ContributionBreakdown
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["MINOR_CEILING_VARIANT", "minor_ceiling_paths"]
+__all__ = ["fpls_days", "with_minor_ceiling"]
 
-#: Variant of the CCNL limitation of the ceiling not recovered.
-MINOR_CEILING_VARIANT = "fpls_fixed_term_minor_ceiling"
+_ZERO = Decimal(0)
+#: Component of the breakdown the employer share of the run is settled in.
+_EMPLOYER_COMPONENT = "non_ivs_employer"
 
 
-def minor_ceiling_paths(ctx: RunContext, event_inps_base: Decimal) -> frozenset[str]:
-    """Return the limitation path of a fixed term above the daily ceiling.
+def fpls_days(ctx: RunContext) -> Decimal | None:
+    """Return the FPLS days of a fixed-term run under the ceiling.
 
-    A full regular month spreads its pay over the FPLS days of the month
-    (:attr:`~ccnl_engine.contribution.fpls.models.FplsRules.days_per_month`);
-    any other run has unknown days, so one day above the ceiling is enough.
+    The days of a month (``days_per_month``, 26) times the share of its
+    calendar days the employment covers, for any run kind: an extra month
+    paid apart takes the days of its month of payment.
 
     Returns:
-        The path when the sector carries the ceiling, the contract is
-        fixed-term and the pay of the run exceeds the ceiling of its days;
-        else nothing.
+        The days, ``None`` when the sector carries no ceiling or the
+        contract is not fixed-term.
     """
     inps = ctx.contract.year_rules.inps
     fpls = None if inps is None else inps.fpls
-    ceiling = None if fpls is None else fpls.fixed_term_minor_ceiling
     if (
         fpls is None
-        or ceiling is None
+        or fpls.fixed_term_minor_ceiling is None
         or not isinstance(ctx.request.contract_type, FixedTerm)
     ):
-        return frozenset()
-    full_month = ctx.run_kind is RunKind.REGULAR and not ctx.proration.partial
-    days = fpls.days_per_month if full_month else 1
-    if ctx.monthly_gross + event_inps_base <= ceiling.daily * days:
-        return frozenset()
-    return frozenset({f"{ctx.contract.ccnl.meta.ccnl_id}/{MINOR_CEILING_VARIANT}"})
+        return None
+    year, month = ctx.request.period_id.year, ctx.request.period_id.month
+    length = calendar.monthrange(year, month)[1]
+    first, last = date(year, month, 1), date(year, month, length)
+    period = ctx.request.employment_period
+    if period is not None:
+        first = max(first, period.started_on)
+        last = last if period.ended_on is None else min(last, period.ended_on)
+    employed = max(0, (last - first).days + 1)
+    return Decimal(fpls.days_per_month) * employed / length
+
+
+def with_minor_ceiling(
+    inp: _AmountsInput, breakdown: ContributionBreakdown, base: Decimal
+) -> ContributionBreakdown:
+    """Return ``breakdown`` net of the sickness and maternity above the ceiling.
+
+    The excess of ``base`` over the ceiling times :attr:`_AmountsInput.fpls_days`
+    is recovered at the sickness and at the maternity rate, each to cents
+    like its UniEmens credit, from the employer share.
+
+    Returns:
+        ``breakdown`` without days, a ceiling or an excess; else the copy
+        whose employer total and non-IVS employer component are net.
+    """
+    inps = inp.rules.inps
+    fpls = None if inps is None else inps.fpls
+    ceiling = None if fpls is None else fpls.fixed_term_minor_ceiling
+    if inp.fpls_days is None or ceiling is None:
+        return breakdown
+    excess = base - ceiling.daily * inp.fpls_days
+    if excess <= _ZERO:
+        return breakdown
+    credit = money(excess * ceiling.sickness_rate) + money(
+        excess * ceiling.maternity_rate
+    )
+    components = tuple(
+        replace(c, amount=c.amount - credit) if c.name == _EMPLOYER_COMPONENT else c
+        for c in breakdown.components
+    )
+    return replace(
+        breakdown, employer=breakdown.employer - credit, components=components
+    )

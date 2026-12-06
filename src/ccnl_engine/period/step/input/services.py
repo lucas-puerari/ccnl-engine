@@ -21,6 +21,7 @@ from ccnl_engine.contribution.additional_ivs.services import (
 )
 from ccnl_engine.contribution.domestic.services import _domestic_hourly_rate
 from ccnl_engine.contribution.enam.services import enam_stipendio
+from ccnl_engine.contribution.fpls.services import fpls_days
 from ccnl_engine.employment.spell.models import spell_days, unpaid_days_between
 from ccnl_engine.event.allocation.services import _process_events
 from ccnl_engine.event.facade import FringeEvent
@@ -241,6 +242,7 @@ def amounts_input(
             contract.ccnl, contract.level, request.events, contract.tctx.competence
         ),
         period_days=_period_days(ctx),
+        fpls_days=fpls_days(ctx),
         recovery_plan=trattamento,
         ulteriore_plan=ulteriore,
         installment_run=ctx.installment_run,

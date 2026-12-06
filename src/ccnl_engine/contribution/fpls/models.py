@@ -130,13 +130,19 @@ class FplsMinorCeiling(BaseModel):
 
     Attributes:
         daily: Daily base ceiling.
-        provenance: Where it is read from.
+        sickness_rate: Sickness rate the employer recovers on the excess.
+        maternity_rate: Maternity rate the employer recovers on the excess.
+        provenance: Where the ceiling is read from.
+        rates_provenance: Where the two rates are read from.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     daily: Decimal = Field(gt=Decimal(0))
+    sickness_rate: NonNegativeRate
+    maternity_rate: NonNegativeRate
     provenance: RuleProvenance | None = None
+    rates_provenance: RuleProvenance | None = None
 
 
 class FplsRules(BaseModel):

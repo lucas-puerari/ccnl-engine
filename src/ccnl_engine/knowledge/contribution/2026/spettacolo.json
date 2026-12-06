@@ -357,6 +357,8 @@
       },
       "fixed_term_minor_ceiling": {
         "daily": "120.00",
+        "sickness_rate": "0.0222",
+        "maternity_rate": "0.0046",
         "provenance": {
           "status": "verified",
           "location": {
@@ -372,7 +374,34 @@
             "quote": "Con l’articolo 10, comma 1, della legge 15 luglio 2022, n. 106, è stato disposto, a decorrere dal 1° luglio 2022, l’innalzamento del massimale contributivo giornaliero, previsto dall’articolo 6, comma 15, del decreto-legge 30 dicembre 1987, n. 536, convertito, con modificazioni, dalla legge 29 febbraio 1988, n. 48, da prendere a riferimento ai fini del calcolo della contribuzione di finanziamento dell’indennità economica di malattia e di maternità per i lavoratori dello spettacolo con contratto a tempo determinato[21]. Il predetto massimale giornaliero, per l’anno 2026, è pari a 120,00 euro."
           },
           "transformation": "Fixed-term FPLS workers: the sickness and maternity contributions fall on the daily pay up to 120 euro.",
-          "note": "The employer pays the contributions on the whole pay and recovers the excess in the UniEmens flow (<MalACredAltre> code R808, <MatACredAltre> code R809; same page). Sickness 2.22% and maternity 0.46% of the FPLS (circ. 56/2024 p. 6). The engine charges them on the whole base: a fixed term above the ceiling traverses the limitation path fpls_fixed_term_minor_ceiling.",
+          "note": "The employer pays the contributions on the whole pay and recovers the excess in the UniEmens flow (<MalACredAltre> code R808, <MatACredAltre> code R809; same page). Sickness 2.22% and maternity 0.46% of the FPLS (circ. 56/2024 p. 6). Maintainer decision of 2026-12-06: the run charges the net of the recovery, sickness and maternity on min(INPS base of the run, 120 x FPLS days), the days being 26 times the share of the calendar days of the month of the run the employment covers (an extra month paid apart takes its month of payment), each credit rounded to cents, with no line of its own.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified"
+          }
+        },
+        "rates_provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "inps-circolare-56-2024",
+              "title": "INPS Circolare n. 56 dell'8 aprile 2024",
+              "kind": "inps_circolare",
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/04/Circolare_14543/Allegati/14889_Circolare-numero-56-del-08-04-2024.pdf",
+              "published_on": "2024-04-08",
+              "sha256": "05736c2520ed94195c8b3b9061112e0ffa7a8e1f1c43db2d58939a9e13622f2d"
+            },
+            "page": "7",
+            "section": "par. 2.5, Riepilogo dell’assetto e della misura delle contribuzioni minori",
+            "quote": "Maternità 0,46% Malattia 2,22%"
+          },
+          "transformation": "Sickness 2.22% and maternity 0.46% of a fixed-term FPLS worker: the rates recovered on the pay above the daily ceiling.",
+          "note": "Rates of the fixed terms of D.Lgs. 175/2023 art. 1 (table pp. 6-7); the FPLS sickness and maternity rates of the fixed terms the IDIS does not reach are the same (circ. 124/2017 p. 6 for sickness).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -473,7 +502,7 @@
     "published_at": "2026-09-07",
     "source": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2022/10/Circolare_13970/Allegati/13873_Circolare-numero-117-del-20-10-2022_Allegato-n-1.pdf",
     "verification_status": "unverified",
-    "source_hash": "79bfe00e91cd60487eac89e27568ec456150ec79641e1240c7bced405abae51b",
+    "source_hash": "799e05cc3c2c8e0e9926689dc3bbe779673fef7fbc13789c7bbb4aaad16d1ea2",
     "source_type": "institutional_secondary"
   }
 }

@@ -77,20 +77,8 @@
         "text": "FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): from 1 January 2024 the employer of a fixed-term FPLS worker owes the discontinuity contribution IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (0.5 points more at each renewal, the c. 29 exclusions unchanged), both on the whole INPS base without the massimale. Circ. 56/2024 p. 8 excludes only the qualification codes of racecourses, gaming, betting and sport; the FPLS qualifications of radio and television companies' employees (group A 011-142, 156, 201, 204, 205, INPS circ. 83/2016 all. 1) are none of them. By maintainer decision of 2026-12-06 every fixed term of this CCNL owes the regime, the generic operai of code 205 included, which the D.M. 25 July 2023 list does not name (parameters.fpls_discontinuity). Permanent workers keep their rates (circ. 56/2024 p. 7)."
       },
       {
-        "kind": "simplification",
-        "text": "FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). The run charges them on the whole base; a fixed term whose pay exceeds the ceiling of its days (120 x 26 in a full regular month, one day otherwise) traverses this limitation.",
-        "capability": "inps_employer",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "fpls_fixed_term_minor_ceiling",
-          "applies_when": {
-            "trigger": "path",
-            "contract_types": [
-              "fixed_term"
-            ]
-          },
-          "remediation": "Recover the sickness and maternity contributions above the daily ceiling times the FPLS days of the run as a credit apart from the whole-rate contribution."
-        }
+        "kind": "source",
+        "text": "FPLS FIXED-TERM SICKNESS AND MATERNITY CEILING (L. 106/2022 art. 10 c. 1; INPS circ. 6/2026 p. 11): the sickness (2.22%) and maternity (0.46%) contributions of a fixed-term FPLS worker fall on the daily pay up to 120 euro in 2026, the excess paid being recovered in the UniEmens flow (codes R808 and R809). By maintainer decision of 2026-12-06 the run charges the net: the two contributions on min(INPS base of the run, 120 x FPLS days), the days being 26 times the share of the calendar days of the month the employment covers, an extra month paid apart taking its month of payment (spettacolo inps.fpls.fixed_term_minor_ceiling)."
       },
       {
         "kind": "info",
@@ -474,12 +462,12 @@
         ],
         "findings": [
           "Every fixed term owes the IDIS 1% and the 1.10% additional NASpI (maintainer decision of 2026-12-06 on circ. 56/2024 p. 8): modelled through parameters.fpls_discontinuity; permanent workers unchanged.",
-          "The 120 euro daily ceiling of the fixed-term sickness and maternity contributions is flagged by a path limitation."
+          "The 120 euro daily ceiling of the fixed-term sickness and maternity contributions (circ. 6/2026 p. 11) is modelled as the net of the R808/R809 recovery by maintainer decision of 2026-12-06."
         ],
         "independence": "separate_model",
         "checked": [
           "parameters.fpls_discontinuity",
-          "coverage.notes.fpls_fixed_term_minor_ceiling"
+          "coverage.notes"
         ]
       }
     ]
@@ -2603,7 +2591,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "9ab07c167eaa4f45d91fd430605c291591c9b0a8f09fcc55204b6126126ebdf8"
+    "source_hash": "ef72228b2c640717de4e08c5dbbbc2db6c0a5682910f8385c47ffc5acc5ae242"
   },
   "work_rules": {
     "notice": {

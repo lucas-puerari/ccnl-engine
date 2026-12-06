@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.contribution.domestic.services import (
     compute_domestic_breakdown,
 )
+from ccnl_engine.contribution.fpls.services import with_minor_ceiling
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.contribution.rules import resolve_contributions
 from ccnl_engine.contribution.sick_pay_supplement.services import (
@@ -129,7 +130,9 @@ def run_contributions(inp: _AmountsInput) -> tuple[ContributionBreakdown, Decima
     """
     if inp.rules.inps is not None:
         base = _raised(inp, inp.monthly_gross + inp.event_inps_base)
-        breakdown = with_end_of_service(inp, _ordinary_breakdown(inp, base))
+        breakdown = with_end_of_service(
+            inp, with_minor_ceiling(inp, _ordinary_breakdown(inp, base), base)
+        )
         # The pension base of the credit and ASV contributions stops at the
         # IVS massimale, like the IVS share itself.
         pension_base = ivs_employer_base(breakdown)

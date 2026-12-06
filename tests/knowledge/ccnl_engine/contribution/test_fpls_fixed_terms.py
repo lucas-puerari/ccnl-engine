@@ -9,18 +9,27 @@ and of the two Radiotelevisive sectors owes it (the circular's code list
 excludes only racecourses, gaming, betting and sport).  Permanent workers
 keep their rates (p. 7).
 
-November 2026, 20 employees, one contribution at the whole rate (worker
-9.75667%, employer 30.11333%, fixed term + 1% + 1.10%):
+INPS circ. 6/2026 p. 11: the sickness (2.22%) and maternity (0.46%)
+contributions of a fixed term fall on 120 euro a day; by maintainer
+decision of 2026-12-06 the run charges the net of the recovery, on 120 x
+26 x (employed days / calendar days of the month), each credit to cents.
 
-* Cinema level 4, base 1,939: permanent 1939 x 39.87% = 773.08, employer
-  773.08 - 189.18 = 583.90; fixed term 1939 x 41.97% = 813.80, employer
-  624.62; one renewal (+ 1.60%) 1939 x 42.47% = 823.49, employer 634.31;
-  seasonal (IDIS only) 1939 x 40.87% = 792.47, employer 603.29.
-* Cinema level 4 with a superminimo of 1,500, base 3,554, above 120 x 26
-  (INPS circ. 6/2026 p. 11): fixed term 1491.61 - 346.75 = 1144.86, and the
-  sickness and maternity ceiling not recovered is flagged.
-* A thirteenth of a fixed term has no FPLS days: above one day of 120 it
-  is flagged.
+20 employees, one contribution at the whole rate (worker 9.75667%,
+employer 30.11333%, fixed term + 1% + 1.10%):
+
+* Cinema level 4, November, base 1,939: permanent 1939 x 39.87% = 773.08,
+  employer 773.08 - 189.18 = 583.90; fixed term 1939 x 41.97% = 813.80,
+  employer 624.62; one renewal (+ 1.60%) 1939 x 42.47% = 823.49, employer
+  634.31; seasonal (IDIS only) 1939 x 40.87% = 792.47, employer 603.29.
+* Superminimo 1,500, November, base 3,554 above 120 x 26 = 3,120: 1491.61
+  - 346.75 = 1144.86, less 434 x 2.22% = 9.63 and 434 x 0.46% = 2.00:
+  1133.23 (permanent 1416.98 - 346.75 = 1070.23).
+* The same hired on 16 November, base 1,650: 26 x 15/30 = 13 days, ceiling
+  1,560; 692.51 - 160.99 = 531.52, less 90 x 2.22% = 2.00 and 90 x 0.46% =
+  0.41: 529.11 (permanent 657.86 - 160.99 = 496.87).
+* Its thirteenth paid in December, base 3,300, 26 days, ceiling 3,120:
+  1385.01 - 321.97 = 1063.04, less 180 x 2.22% = 4.00 and 180 x 0.46% =
+  0.83: 1058.21 (permanent 1315.71 - 321.97 = 993.74).
 * Radiofonico level 3, base 1,601: permanent 638.32 - 156.20 = 482.12;
   fixed term 671.94 - 156.20 = 515.74.
 * Televisivo level 3, base 1,681: permanent 670.21 - 164.01 = 506.20;
@@ -29,6 +38,7 @@ November 2026, 20 employees, one contribution at the whole rate (worker
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
@@ -53,39 +63,49 @@ from ccnl_engine.inputs import (
 )
 
 _CINEMA = "cinema-audiovisivi-industria"
-_CEILING = "fpls_fixed_term_minor_ceiling"
-_CLOSED = "fpls_fixed_term_rates"
+_CLOSED = frozenset({"fpls_fixed_term_rates", "fpls_fixed_term_minor_ceiling"})
+_OPERAIO = WorkerCategory.OPERAIO
+_IMPIEGATO = WorkerCategory.IMPIEGATO
+_NOVEMBER = PayrollRun.regular(2026, 11)
+
+
+@dataclass(frozen=True)
+class _Case:
+    ccnl_id: str = _CINEMA
+    level: str = "4"
+    category: WorkerCategory | None = _IMPIEGATO
+    subsector: str | None = "produzione"
+    superminimo: int = 0
+    hired_on: date = date(2026, 1, 1)
+    run: PayrollRun = _NOVEMBER
+    payment_date: date = date(2026, 11, 27)
 
 
 def _run(
-    ccnl_id: str,
-    level: str,
-    contract: FixedTerm | Permanent,
-    category: WorkerCategory | None = None,
-    subsector: str | None = None,
-    superminimo: int = 0,
-    run: PayrollRun | None = None,
+    case: _Case, contract: FixedTerm | Permanent
 ) -> tuple[Decimal | None, Decimal | None, frozenset[str]]:
     fixed = isinstance(contract, FixedTerm)
     elements = (
-        (IndividualElement("superminimo", Decimal(superminimo)),) if superminimo else ()
+        (IndividualElement("superminimo", Decimal(case.superminimo)),)
+        if case.superminimo
+        else ()
     )
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=run or PayrollRun.regular(2026, 11),
-            payment_date=date(2026, 11, 27) if run is None else date(2026, 12, 18),
+            run=case.run,
+            payment_date=case.payment_date,
             employment=Employment(
-                ccnl_id=ccnl_id,
-                level_code=level,
+                ccnl_id=case.ccnl_id,
+                level_code=case.level,
                 contract_type=contract,
-                category=category,
+                category=case.category,
                 individual_elements=elements,
                 employment_period=EmploymentPeriod(
-                    date(2026, 1, 1), date(2026, 12, 31) if fixed else None
+                    case.hired_on, date(2026, 12, 31) if fixed else None
                 ),
                 pension_fund=NoPensionFund(),
             ),
-            employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
+            employer=EmployerProfile(headcount=Headcount(20), subsector=case.subsector),
         )
     )
     decisions = {d.capability: d for d in result.decisions}
@@ -100,10 +120,6 @@ def _fixed(
     renewals: int = 0, exclusion: NaspiExclusion = NaspiExclusion.NONE
 ) -> FixedTerm:
     return FixedTerm(renewals=renewals, naspi_exclusion=exclusion)
-
-
-_OPERAIO = WorkerCategory.OPERAIO
-_IMPIEGATO = WorkerCategory.IMPIEGATO
 
 
 @pytest.mark.parametrize(
@@ -132,29 +148,40 @@ def test_cinema_fixed_terms_owe_the_regime(
 ) -> None:
     """Every fixed term, whatever the category; worker share unchanged."""
     employer_amount, employee_amount, limitations = _run(
-        _CINEMA, "4", contract, category, subsector
+        _Case(category=category, subsector=subsector), contract
     )
     assert employer_amount == employer
     assert employee_amount == Decimal("189.18")
-    assert not limitations & {_CLOSED, _CEILING}
+    assert not limitations & _CLOSED
+
+
+_ABOVE = _Case(superminimo=1500)
+_PARTIAL = _Case(superminimo=1500, hired_on=date(2026, 11, 16))
+_THIRTEENTH = _Case(
+    superminimo=1500,
+    run=PayrollRun.thirteenth(2026, 12),
+    payment_date=date(2026, 12, 18),
+)
 
 
 @pytest.mark.parametrize(
-    ("contract", "employer", "flagged"),
+    ("case", "contract", "employer", "employee"),
     [
-        (_fixed(), Decimal("1144.86"), True),
-        (Permanent(), Decimal("1070.23"), False),
+        (_ABOVE, _fixed(), "1133.23", "346.75"),
+        (_ABOVE, Permanent(), "1070.23", "346.75"),
+        (_PARTIAL, _fixed(), "529.11", "160.99"),
+        (_PARTIAL, Permanent(), "496.87", "160.99"),
+        (_THIRTEENTH, _fixed(), "1058.21", "321.97"),
+        (_THIRTEENTH, Permanent(), "993.74", "321.97"),
     ],
 )
-def test_a_fixed_term_above_the_daily_ceiling_is_flagged(
-    contract: FixedTerm | Permanent, employer: Decimal, *, flagged: bool
+def test_a_fixed_term_above_the_daily_ceiling_pays_the_net(
+    case: _Case, contract: FixedTerm | Permanent, employer: str, employee: str
 ) -> None:
-    """3,554 is above 120 x 26: the ceiling not recovered concerns the run."""
-    employer_amount, employee_amount, limitations = _run(
-        _CINEMA, "4", contract, _IMPIEGATO, "produzione", superminimo=1500
-    )
-    assert (employer_amount, employee_amount) == (employer, Decimal("346.75"))
-    assert (_CEILING in limitations) is flagged
+    """Sickness and maternity stop at 120 a FPLS day; permanent unchanged."""
+    employer_amount, employee_amount, limitations = _run(case, contract)
+    assert (employer_amount, employee_amount) == (Decimal(employer), Decimal(employee))
+    assert not limitations & _CLOSED
 
 
 @pytest.mark.parametrize(
@@ -170,19 +197,7 @@ def test_radiotelevisive_fixed_terms_owe_the_regime(
     ccnl_id: str, contract: FixedTerm | Permanent, employer: str, employee: str
 ) -> None:
     """Fixed terms + 1% + 1.10%; permanent workers unchanged."""
-    employer_amount, employee_amount, limitations = _run(ccnl_id, "3", contract)
+    case = _Case(ccnl_id=ccnl_id, level="3", category=None, subsector=None)
+    employer_amount, employee_amount, limitations = _run(case, contract)
     assert (employer_amount, employee_amount) == (Decimal(employer), Decimal(employee))
-    assert _CEILING not in limitations
-
-
-def test_a_run_of_unknown_days_is_flagged_above_one_day() -> None:
-    """A thirteenth has no FPLS days: one day of 120 is the threshold."""
-    _, _, limitations = _run(
-        _CINEMA,
-        "4",
-        _fixed(),
-        _IMPIEGATO,
-        "produzione",
-        run=PayrollRun.thirteenth(2026, 12),
-    )
-    assert _CEILING in limitations
+    assert not limitations & _CLOSED
