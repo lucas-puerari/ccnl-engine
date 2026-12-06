@@ -181,7 +181,8 @@ def _segment_pay(
 
     A day past the fixed-term limit (D.L. 463/1983 art. 5) is unpaid; a day
     past the comporto has the INPS share alone (art. 2110 c.c.); an INPS
-    share paid by INPS directly is not advanced.
+    share paid by INPS directly is not advanced.  An ``employer_share`` is
+    paid on the pay, whatever INPS pays.
 
     Returns:
         ``(inps, integration, carenza)`` of the segment.
@@ -208,6 +209,10 @@ def _segment_pay(
         band.gross_basis and band.holds(segment.first_index)
         for band in rules[0].ccnl.day_bands
     )
+    if rules[0].ccnl.employer_share is not None:
+        # A share of the pay of its own (Pubblici esercizi art. 250 c. 3):
+        # it makes up no INPS shortfall.
+        return advanced, money(base * segment.employer_rate), _ZERO
     integration = max(_ZERO, worker - (share if gross else _grossed(share, *rules)))
     return advanced, integration, _ZERO
 

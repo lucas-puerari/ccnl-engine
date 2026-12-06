@@ -167,6 +167,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "read by the agricoltura rates only, and the cases run the Concia D2 "
         "of industria; test_services_contract_agricultural_zone shows its blocker"
     ),
+    "FixedTerm.peak_period": (
+        "an unknown cause takes the new-hire ramp and marks the leave balance "
+        "inexact, without an issue to compare; "
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it"
+    ),
     "FixedTerm.qualifying_years": (
         "an OTD run from 2027 raises MissingRequiredFactError without it: no "
         "result to compare; "

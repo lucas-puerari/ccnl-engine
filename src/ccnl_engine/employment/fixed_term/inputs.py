@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Literal
 
-from ccnl_engine.validators import parse_enum, require_int
+from ccnl_engine.validators import parse_enum, require_bool, require_int
 
 __all__ = ["FixedTerm", "NaspiExclusion"]
 
@@ -88,16 +88,24 @@ class FixedTerm:
             days a CCNL element asks (operai agricoli art. 54-bis: 150 days).
             ``None`` means not known: a run that pays such an element raises
             ``MissingRequiredFactError``.
+        peak_period: Whether the contract is for an intensification of the
+            activity in given periods of the year (Pubblici esercizi art.
+            90: festivities, events, promotions, the seasonal peaks of a
+            business open all year).  ``None`` means not known: a CCNL that
+            spares such contracts its new-hire ramp of the permits (art.
+            114 c. 5) applies it and marks the balance inexact.
 
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not
-            a non-negative int or
-            ``naspi_exclusion`` names no exclusion.
+            a non-negative int,
+            ``naspi_exclusion`` names no exclusion or ``peak_period`` is not
+            a bool.
     """
 
     renewals: int | None = None
     naspi_exclusion: NaspiExclusion | None = None
     qualifying_years: int | None = None
+    peak_period: bool | None = None
     type: Literal["fixed_term"] = field(default="fixed_term", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -117,3 +125,23 @@ class FixedTerm:
                 feature=_FEATURE,
             )
             object.__setattr__(self, "naspi_exclusion", exclusion)
+        if self.peak_period is not None:
+            require_bool(self.peak_period, "FixedTerm.peak_period", feature=_FEATURE)
+
+    @property
+    def seasonal_or_peak(self) -> bool | None:
+        """Whether the contract is a seasonal or a peak-period fixed term.
+
+        Pubblici esercizi art. 89 c. 2 reads the seasonal contracts on the
+        list of DPR 1525/1963 (``naspi_exclusion`` seasonal); art. 90 names
+        the peak periods (``peak_period``).
+
+        Returns:
+            ``True`` when either is stated, ``None`` when neither is and one
+            is not known, else ``False``.
+        """
+        if self.naspi_exclusion is NaspiExclusion.SEASONAL or self.peak_period:
+            return True
+        if self.naspi_exclusion is None or self.peak_period is None:
+            return None
+        return False

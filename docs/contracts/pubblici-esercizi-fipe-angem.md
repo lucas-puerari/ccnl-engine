@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | leave, overtime, sickness |
+| **Limits of this contract** | overtime |
 
-6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 68 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 70 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏭 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel.<br>Left out: none.shift_work: skipped. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Shift supplement and the contingenza of the aziende minori: quotes located in the cited files by sha256. | corrected | No shift supplement: arts. 124, 130 and 132 price night, Sunday and holiday hours only.<br>The 2024 table of the aziende minori keeps the general contingenza; the reduced contingenza of art. 163 c. 2 (2018) is not applied. |
 | 2026-12-05 | claude-opus-5-5 (ai) | A reading the texts leave open, settled by the maintainer decision of 2026-12-05: guarantee_premium_2027. | corrected | The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05). |
+| 2026-12-06 | claude-opus-5-5 (ai) | Art. 114 cc. 1-6 (balneari reduction, new-hire ramp, seasonal and peak contracts) read on the signed scan p. 94 by OCR and on the FIPE text pp. 85-86 and 96; artt. 250 c. 3 and 266 c. 3 on the FIPE text pp. 167 and 175. | corrected | The stabilimenti balneari accrue 76 ROL hours beside the 32 of ex festività (108 in all), 38 after two years; the seasonal (art. 89) and peak (art. 90) fixed terms are spared the ramp.<br>The 28% of the balneari and alberghi diurni is paid only for an illness INPS recognizes; the fixed share never makes up a reduced indemnity.<br>Settled by the maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the 28% is due on every day of a recognised illness; a reduced INPS indemnity is stated through SicknessEpisode.inps_base. |
 
 ## Salary table
 
@@ -151,20 +152,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Confirm whether the 20% of art. 132 is added to the overtime rate on a festività; if so set the bands to 0.5 and 0.8, else close this note.
-
-!!! warning "pubblici-esercizi-fipe-angem/balneari_diurni_rules · sickness · impact yes · open"
-    BALNEARI AND ALBERGHI DIURNI (artt. 245, 250, 266 of the text of 8 February 2018): for an employer of the sub-sector stabilimenti_balneari or alberghi_diurni (EmployerProfile.subsector) the sickness pays the whole pay for the three days of carenza and 28% of the pay from the employer over the INPS indemnity (work_rules.subsector_rules); the non impiegati of the balneari have the hourly divisor 190 of the 44-hour week. The 44-hour week reaches the engine through the divisor alone: the caller states the overtime hours (OvertimeEvent). Not modelled: an INPS indemnity that INPS itself reduces (art. 250 c. 3: the employer does not make up the difference); the 28% is added to the rate the engine computes.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Let the caller state an INPS indemnity reduced by INPS and leave the difference unpaid.
-
-!!! warning "pubblici-esercizi-fipe-angem/balneari_and_seasonal_hours · leave · impact yes · open"
-    LEAVE, STABILIMENTI BALNEARI (Art. 114 cc.2 and 4): 108 hours a year and 38 more hours after two years for the new hires, instead of 104 and 36; the seasonal contracts of Artt. 89-90 keep the whole reduction. The engine accrues the hours of the generalità.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Add employer and contract facts for the balneari and the seasonal contracts.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -355,7 +342,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement).
     
+    BALNEARI AND ALBERGHI DIURNI (artt. 245, 250, 266 of the text of 8 February 2018): for an employer of the sub-sector stabilimenti_balneari or alberghi_diurni (EmployerProfile.subsector) the sickness pays the whole pay for the three days of carenza and 28% of the pay from the employer over the INPS indemnity (work_rules.subsector_rules); the non impiegati of the balneari have the hourly divisor 190 of the 44-hour week, which reaches the engine through the divisor alone: the caller states the overtime hours (OvertimeEvent). 'L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico' (art. 250 c. 3, art. 266 c. 3): the 28% is paid for an illness INPS recognizes (SicknessEpisode.inps_recognized); an unknown recognition pays no share and has a provisional sickness_recognition_unknown issue; the carenza is not conditioned. The 28% is a fixed share of the pay, not a top-up to a target, so the part of an indemnity INPS reduces is never made up ('il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta'). Within a recognised illness the 28% is due on every day the engine computes an INPS indemnity, a day INPS reduces or withholds included: the text conditions it on the recognition of the illness alone (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). An indemnity INPS reduces (a sanction) is a rare case the caller states through SicknessEpisode.inps_base, the daily base of the INPS share, which leaves the 28% of the pay whole.
+    
     Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the worker's choice to pay the amount to Fon.Te. (comma 12) and the crisis exemption of comma 13. Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05).
+    
+    LEAVE, STABILIMENTI BALNEARI AND SEASONAL CONTRACTS (Art. 114 cc. 1-5 of the text of 8 February 2018, signed scan p. 94, https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf, sha256 32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85): the reduction is 104 hours, 108 for the stabilimenti balneari (EmployerProfile.subsector), the 32 hours of the ex festività included: ROL 72, or 76. A worker hired after 1 January 2018 has the 32 hours for two years, 36 (balneari 38) more after two years and the whole reduction after four. 'La norma di cui al comma precedente si applica anche ai contratti a tempo determinato ad esclusione dei contratti a tempo determinato in aziende di stagione di cui all'articolo 89 e dei contratti a tempo determinato di cui all'articolo 90.': the seasonal contracts of art. 89, whose activities are those of DPR 1525/1963 (art. 89 c. 2, FIPE text p. 85, sha256 fd96943d477e6cfee703c130723cdf61bf39935d3deef58791032616f9ef9520; FixedTerm.naspi_exclusion seasonal), and the peak-period contracts of art. 90 (FixedTerm.peak_period) accrue the whole reduction from the hire. A fixed term whose cause is not stated takes the ramp, the balance marked inexact where it reduces it.
     
 
 ## Raw data
