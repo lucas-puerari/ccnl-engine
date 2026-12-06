@@ -134,6 +134,10 @@
       {
         "kind": "source",
         "text": "WORKER CATEGORY: the INPS rates and sickness cover read the qualifica (operaio or impiegato), and the classification of the CCNL 27 novembre 2000 (art. 2, profiles and parametri, pp. 72-76; derivation tables E.1/1-E.1/4, pp. 83-85) names areas and profiles, not qualifiche. The old qualifiche of the derivation tables, with art. 4/A.2 (personale operaio) and 4/A.3 (impiegati tecnici ed amministrativi) of 1976 (p. 7), settle the category only where a parametro holds the profiles of one area: 155 is only the operatore qualificato di ufficio (parametro 2°) of the area amministrazione e servizi (old segretario, operatore CED): impiegato; 160 is only the operatore qualificato (parametro 2°) of the area manutenzione, impianti e officine (old 'operaio qualificato'): operaio. Every other parametro mixes areas (130: operatore di ufficio and operatore di manutenzione; 140: operatore di esercizio, capo treno, operatore qualificato di ufficio and di manutenzione; 175: operatore di esercizio and collaboratore di ufficio) or holds the esercizio staff, whose qualifica the CCNL and the INPS sources read do not state, or area 1, whose workers the company names quadri (CCNL 27 novembre 2000 art. 2 lett. A punto 8, p. 70): the request states Employment.category for them."
+      },
+      {
+        "kind": "source",
+        "text": "TRASFERTA: art. 20 of the CCNL 23 luglio 1976 (ASSTRA companies, ex Federtrasporti) pays shares of the quota giornaliera of the retribuzione normale (monthly pay over 30): diaria parziale 15% and intera 50% past 7 and 12 hours away in the road services, 4 and 7 in rail (EmployerProfile.subsector 'ferrovie'), 5 and 8 in inland navigation ('navigazione'), plus the pernottazione 40% on a night away. Art. 20/B (ANAV companies, ex ANAC, subsector 'anav') pays 13.27, 26.55 or 39.82 past 7, 14 or 21 hours to the travelling staff, 39.82 a day past 21 hours of mission to the impiegati. An employer stating no sub-sector is priced with the ASSTRA road rule, the general one and the higher, with a notice that does not block the payment (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The diaria ridotta of art. 21, the concorso pasti and the pernottamento indemnity of art. 20/B c. 2 are separate allowances the caller states."
       }
     ]
   },
@@ -6323,7 +6327,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "ec9f8333c5d39f51e2d18ff0035f3b373554d25071b5252008dffd4588ae2b02",
+    "source_hash": "604c6ad1bb9ede278253ea0f4cf54ca5bfe97758538432c760af7ad59cf5a5f3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7264,6 +7268,328 @@
           "review_id": "2026-11-29-ai-autoferrotranvieri-sunday-holidays"
         }
       }
+    },
+    "travel_allowance": {
+      "bands": [
+        {
+          "hours_from": "7",
+          "hours_until": "12",
+          "hours_from_exclusive": true,
+          "hours_until_inclusive": true,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "12",
+          "hours_until": null,
+          "hours_from_exclusive": true,
+          "hours_until_inclusive": false,
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          }
+        }
+      ],
+      "tfr_base": "above_exempt",
+      "bands_divisor": "30",
+      "overnight_share": "0.40",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+            "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+            "kind": "associazione",
+            "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+            "published_on": "2013-02-01",
+            "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+          },
+          "page": "10-11",
+          "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
+          "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
+        },
+        "transformation": "Every service but rail and inland navigation (c. 3 c): diaria parziale 15% past 7 hours away, diaria intera 50% past 12, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "effective_from": "2024-12-11",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta"
+        }
+      },
+      "by_subsector": {
+        "ferrovie": {
+          "bands": [
+            {
+              "hours_from": "4",
+              "hours_until": "7",
+              "hours_from_exclusive": true,
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-12-11",
+                    "valid_until": null,
+                    "value": "0.15"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "7",
+              "hours_until": null,
+              "hours_from_exclusive": true,
+              "hours_until_inclusive": false,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-12-11",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "above_exempt",
+          "bands_divisor": "30",
+          "overnight_share": "0.40",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "10-11",
+              "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
+              "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
+            },
+            "transformation": "Rail (c. 3 a): diaria parziale 15% past 4 hours away, diaria intera 50% past 7, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta"
+            }
+          }
+        },
+        "navigazione": {
+          "bands": [
+            {
+              "hours_from": "5",
+              "hours_until": "8",
+              "hours_from_exclusive": true,
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-12-11",
+                    "valid_until": null,
+                    "value": "0.15"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "8",
+              "hours_until": null,
+              "hours_from_exclusive": true,
+              "hours_until_inclusive": false,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-12-11",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "above_exempt",
+          "bands_divisor": "30",
+          "overnight_share": "0.40",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "10-11",
+              "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
+              "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
+            },
+            "transformation": "Inland navigation (c. 3 b): diaria parziale 15% past 5 hours away, diaria intera 50% past 8, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta"
+            }
+          }
+        },
+        "anav": {
+          "bands": [
+            {
+              "hours_from": "7",
+              "hours_until": "14",
+              "hours_from_exclusive": true,
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-12-11",
+                    "valid_until": null,
+                    "value": "13.27"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "14",
+              "hours_until": "21",
+              "hours_from_exclusive": true,
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-12-11",
+                    "valid_until": null,
+                    "value": "26.55"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "21",
+              "hours_until": null,
+              "hours_from_exclusive": true,
+              "hours_until_inclusive": false,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-12-11",
+                    "valid_until": null,
+                    "value": "39.82"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "above_exempt",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "kind": "associazione",
+                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                "published_on": "2013-02-01",
+                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              },
+              "page": "11-12",
+              "section": "CCNL 23 luglio 1976, art. 20/B c. 1 B) - Indennità di trasferta del personale viaggiante (ANAC, now ANAV)",
+              "quote": "a) importo dell’indennità di trasferta: euro 39.82 [...] nella misura intera per assenza dalla residenza superiore a ore 21 e fino a ore 24; nella misura di due frazioni (2/3), per un importo di euro 26,55 [...] per assenza della residenza superiore a ore 14 e fino a ore 21; nella misura di una frazione (1/3), per un importo di euro 13,27 [...] per assenza dalla residenza superiore a 7 ore e fino a 14 ore."
+            },
+            "transformation": "The ANAV companies: one third (13.27) past 7 hours away, two thirds (26.55) past 14, the whole (39.82) past 21 (amounts of the AN 28 agosto 2001, the last the national texts set). The TFR rule as the ASSTRA allowance (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). Not told apart, stated by the caller as TravelAllowanceEvent.daily_amount: the third paid for 4 to 7 hours at meal times, the fraction exchanged for 0.26 with company lodging, the 0.52 per meal of tourist trips and the forfait of hourly quotas where the overtime cannot be counted.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta"
+            }
+          },
+          "by_category": {
+            "impiegato": {
+              "bands": [
+                {
+                  "hours_from": "21",
+                  "hours_until": null,
+                  "hours_from_exclusive": true,
+                  "hours_until_inclusive": false,
+                  "italy": {
+                    "periods": [
+                      {
+                        "valid_from": "2024-12-11",
+                        "valid_until": null,
+                        "value": "39.82"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "mission_duration": true,
+              "tfr_base": "none",
+              "habitual_discount": "0.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
+                    "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                    "kind": "associazione",
+                    "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+                    "published_on": "2013-02-01",
+                    "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                  },
+                  "page": "11",
+                  "section": "CCNL 23 luglio 1976, art. 20/B c. 1 A) - Indennità di trasferta del personale impiegatizio (ANAC)",
+                  "quote": "d) una indennità di trasferta pari a euro 39,82 [...] Le indennità di cui al punto d) non saranno dovute nel caso che l’assenza dalla sede per trasferta non superi le 21 ore. Quando la trasferta abbia una durata superiore alle 21 ore tali indennità verranno corrisposte per tutta la durata della trasferta stessa. Le indennità di cui al punto d) non fanno parte della retribuzione a nessun effetto del rapporto di lavoro"
+                },
+                "transformation": "39.82 a day for every day of a trasferta past 21 hours (read on the hours of the whole mission), nothing below; reduced to 15% for an impiegato whose job is travel (habitual_travel: discount 0.85); outside the retribuzione to every effect: no TFR. The reduction to 20% past ten days a month with an overnight stay is stated by the caller (daily_amount).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2024-12-11",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T00:00:00Z",
+                  "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -7459,6 +7785,31 @@
         "checked": [
           "work_rules.time_supplements",
           "parameters.hourly_divisor"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta of art. 20 (Federtrasporti/ASSTRA) and art. 20/B (ANAC/ANAV), with the AN 28 agosto 2001 amounts, against the national compilation; the AMTAB agreement of July 2017 (p. 59) still applies the 90% of the CCNL.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
+            "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+          },
+          {
+            "url": "https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf",
+            "sha256": "83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance: every trasferta was left to the caller."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]

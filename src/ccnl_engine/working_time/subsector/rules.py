@@ -59,7 +59,8 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
 
     Returns:
         The codes of the time bands, of the permits, of the sub-sector
-        rules and of the travel allowance.
+        rules and of the travel allowance, its own and those it is
+        replaced for.
     """
     supplements = rules.time_supplements
     bands: tuple[OvertimeBand | SupplementBand, ...] = (
@@ -76,7 +77,7 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
     named.update(code for p in permits for h in p.annual_hours for code in h.subsectors)
     named.update(rules.subsector_rules)
     travel = rules.travel_allowance
-    named.update(() if travel is None else travel.subsectors)
+    named.update(() if travel is None else (*travel.subsectors, *travel.by_subsector))
     return named
 
 
