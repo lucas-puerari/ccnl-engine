@@ -234,7 +234,11 @@ def _monthly(
         worked_days(ctx) < spec.minimum_days_in_month
     ):
         return read
-    partial = ctx.proration.partial and spec.minimum_days_in_month is None
+    partial = (
+        ctx.proration.partial
+        and spec.minimum_days_in_month is None
+        and not spec.whole_in_partial_month
+    )
     unruled = partial or (part_time and spec.part_time_proportional is None)
     paths = frozenset(
         {f"{ctx.contract.ccnl.meta.ccnl_id}/{PARTIAL_VARIANT}"} if unruled else ()

@@ -519,7 +519,12 @@ def test_lapidei_starts_in_july_and_excludes_enhanced_months() -> None:
     )
     assert _top_up_days(single, days, (july_day, july_day), rule, Decimal("0.3")) == []
     july = lapidei(leave(2026, 7, date(2022, 1, 1)))
-    assert "insured_absence_without_daily_quota" in {i.code for i in july.issues}
+    assert "insured_absence_without_daily_quota" not in {i.code for i in july.issues}
+    # Daily quota 1/26 (maintainer decision of 2026-12-06): INPS 30% of the
+    # daily base 2400 x 13/12 / 30 = 86.67 for 10 days, top-up 20% of it.
+    amounts = _amounts(july)
+    assert amounts["maternity_item"] == ("inps", Decimal("260.00"))
+    assert amounts["absence_integration_item"] == ("intg", Decimal("173.33"))
 
 
 def test_the_leave_ends_before_the_child_is_fourteen() -> None:
