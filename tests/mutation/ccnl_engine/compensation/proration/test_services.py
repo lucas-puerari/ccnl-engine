@@ -37,7 +37,7 @@ if TYPE_CHECKING:
     from ccnl_engine.run.models import PayrollRunId
 
 _FEDERMECCANICA = "metalmeccanico-federmeccanica"
-_VETRO = "vetro-meccanizzato-assovetro"
+_TESSILE_PMI = "tessile-pmi-uniontessile"
 _SANITA = "dirigenza-sanitaria-area-sanita-aran"
 _EDILIZIA = "edilizia-ance"
 _CHAIN = MonthlyPayChain(
@@ -175,9 +175,9 @@ def test_span_worth_a_month_keeps_the_monthly_pay() -> None:
 
 
 def test_ccnl_without_rule_pays_nothing_and_raises_an_issue() -> None:
-    """The vetro CCNL records no daily divisor: the month is undetermined."""
+    """Tessile PMI records no daily divisor: the month is undetermined."""
     proration = run_proration(
-        _request(date(2026, 3, 15)), load_ccnl(_VETRO), RunKind.REGULAR
+        _request(date(2026, 3, 15)), load_ccnl(_TESSILE_PMI), RunKind.REGULAR
     )
     issue = proration.issue()
 

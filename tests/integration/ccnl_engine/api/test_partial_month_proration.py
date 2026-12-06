@@ -293,7 +293,7 @@ def test_accruals_follow_the_employed_days(
 
 
 def test_ccnl_without_rule_never_pays_a_full_month() -> None:
-    """The vetro CCNL records no daily quota: March is undetermined.
+    """Tessile PMI records no daily quota: March is undetermined.
 
     The run posts no pay, its ``base_salary`` decision carries no amount
     and the result is not payable.
@@ -302,8 +302,8 @@ def test_ccnl_without_rule_never_pays_a_full_month() -> None:
         3,
         _employment(
             EmploymentPeriod(date(2026, 3, 15)),
-            ccnl="vetro-meccanizzato-assovetro",
-            level="C",
+            ccnl="tessile-pmi-uniontessile",
+            level="3",
         ),
     )
 
