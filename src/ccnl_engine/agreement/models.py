@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from itertools import product
 from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -25,6 +26,7 @@ from ccnl_engine.agreement.validators import (
     _collect_transition_dates,
 )
 from ccnl_engine.apprenticeship.dual.models import DualTrack
+from ccnl_engine.apprenticeship.ladder import category_ladders
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipTrack,
@@ -234,8 +236,8 @@ class CCNL(BaseModel):
     ) -> None:
         # Each sub-sector of the destination has its own ladder.
         for subsector in dest.subsectors or (None,):
-            ladder = levels_for(self.levels, subsector)
-            for period in track.periods:
+            ladders = category_ladders(track, levels_for(self.levels, subsector), dest)
+            for ladder, period in product(ladders, track.periods):
                 try:
                     level_below(ladder, dest, period.levels_below)
                 except ValueError as exc:

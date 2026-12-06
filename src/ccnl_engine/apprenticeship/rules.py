@@ -7,15 +7,14 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.apprenticeship.area import of_area
+from ccnl_engine.apprenticeship.ladder import pay_level
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
 )
 from ccnl_engine.apprenticeship.period import period_index
+from ccnl_engine.apprenticeship.selection import select_track
 from ccnl_engine.apprenticeship.stated import levels_below
 from ccnl_engine.compensation.element.rules import _allowance_active, _level_chain
-from ccnl_engine.compensation.ladder.rules import level_below
-from ccnl_engine.errors import OutOfScopeError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -23,7 +22,6 @@ if TYPE_CHECKING:
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.apprenticeship.models import (
-        ApprenticeshipTrack,
         ApprenticeshipUnderClassification,
     )
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -42,70 +40,6 @@ PCT_UNDECLARED = "apprenticeship_pct_undeclared_components"
 #: Variant of the CCNL limitation of a midpoint period whose components the
 #: CCNL text read for the ruleset does not settle.
 MIDPOINT_VARIANT = "apprenticeship_midpoint_components"
-
-
-def _eligible_destination_levels(ccnl: CCNL) -> list[str]:
-    """Return sorted destination-level codes across all apprenticeship tracks.
-
-    Returns:
-        Sorted list of level codes covered by at least one apprenticeship track.
-    """
-    return sorted({c for t in ccnl.apprenticeship for c in t.destination_levels})
-
-
-def _select_track(
-    ccnl: CCNL, level: Level, employment: Apprentice
-) -> ApprenticeshipTrack:
-    if employment.track is not None:
-        track = ccnl.apprenticeship_track_named(employment.track)
-        if level.code not in track.destination_levels:
-            msg = (
-                f"apprenticeship track {track.name!r} does not cover destination "
-                f"level {level.code!r} (covers {track.destination_levels})"
-            )
-            remediation = (
-                f"Choose a track whose destination_levels includes {level.code!r}."
-            )
-            raise OutOfScopeError(
-                msg,
-                reason="no_track",
-                feature="apprenticeship",
-                ruleset=ccnl.meta.ccnl_id,
-                remediation=remediation,
-            )
-        return track
-    candidates = of_area(ccnl, ccnl.apprenticeship_tracks_for(level.code), employment)
-    if len(candidates) == 1:
-        return candidates[0]
-    if not candidates:
-        eligible = _eligible_destination_levels(ccnl)
-        msg = (
-            f"CCNL '{ccnl.meta.ccnl_id}' has no apprenticeship track for destination "
-            f"level {level.code!r} (eligible destination levels: {eligible})"
-        )
-        raise OutOfScopeError(
-            msg,
-            reason="no_track",
-            feature="apprenticeship",
-            ruleset=ccnl.meta.ccnl_id,
-            remediation=(
-                "Use a level code listed in eligible_destination_levels, "
-                "or use a standard (non-apprenticeship) contract type."
-            ),
-        )
-    names = [t.name for t in candidates]
-    msg = (
-        f"destination level {level.code!r} is covered by several apprenticeship "
-        f"tracks {names}; set Apprentice.track to choose one"
-    )
-    remediation = f"Set Apprentice.track to one of: {names}."
-    raise OutOfScopeError(
-        msg,
-        reason="ambiguous_track",
-        feature="apprenticeship",
-        ruleset=ccnl.meta.ccnl_id,
-        remediation=remediation,
-    )
 
 
 def _percentage_track_chain(
@@ -164,14 +98,17 @@ def _underclass_track_chain(
 ) -> tuple[MonthlyPayChain, None, str]:
     """Build the pay chain for an under-classification apprenticeship track.
 
+    The level is counted on the ladder of the worker's category
+    (:func:`pay_level`).
+
     Returns:
         A tuple of (chain, None, pay_level_code).
     """
     period = track.periods[period_index]
-    pay_level = level_below(ccnl.levels, level, below)
+    paid = pay_level(ccnl, track, level, below, worker_category)
     chain = _level_chain(
         ccnl,
-        pay_level,
+        paid,
         count,
         roles,
         as_of,
@@ -181,7 +118,7 @@ def _underclass_track_chain(
     )
     if period.midpoint_to_destination:
         chain = _midpoint_chain(chain, ccnl, level, roles, as_of, seniority_months)
-    return chain, None, pay_level.code
+    return chain, None, paid.code
 
 
 def _midpoint_chain(
@@ -250,7 +187,7 @@ def _apprentice_chain(
     worker_category: WorkerCategory | None = None,
     seniority_months: int | None = None,
 ) -> tuple[MonthlyPayChain, Decimal | None, str | None]:
-    track = _select_track(ccnl, level, employment)
+    track = select_track(ccnl, level, employment, worker_category)
     index = period_index(ccnl, track, employment)
     if isinstance(track, ApprenticeshipPercentage):
         return _percentage_track_chain(
@@ -279,7 +216,12 @@ def _apprentice_chain(
     return chain, pct, code
 
 
-def apprentice_pay_level(ccnl: CCNL, level_code: str, employment: Apprentice) -> str:
+def apprentice_pay_level(
+    ccnl: CCNL,
+    level_code: str,
+    employment: Apprentice,
+    category: WorkerCategory | None = None,
+) -> str:
     """Return the level an apprentice to ``level_code`` is paid at.
 
     An under-classification track pays the level its period sets below
@@ -291,8 +233,8 @@ def apprentice_pay_level(ccnl: CCNL, level_code: str, employment: Apprentice) ->
         The code of the level of the period the apprentice is in.
     """
     level = ccnl.level_by_code(level_code)
-    track = _select_track(ccnl, level, employment)
+    track = select_track(ccnl, level, employment, category)
     if isinstance(track, ApprenticeshipPercentage):
         return level_code
     below = levels_below(track, period_index(ccnl, track, employment), employment)
-    return level_below(ccnl.levels, level, below).code
+    return pay_level(ccnl, track, level, below, category).code
