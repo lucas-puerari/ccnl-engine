@@ -92,6 +92,10 @@ class OpeningBalances:
             counts the sickness of earlier years (Federmeccanica: the
             comporto over three years) has a ``missing_fact`` blocker when
             the days before it could change a sick day it pays.
+        entry_absence_days: Days of the employment before the import that
+            were not effective service and not sick days (maternity,
+            parental leave, injury, unpaid absence), for an entry level
+            counted in months of effective service (Portieri C4 1° impiego).
         gross: Contractual gross earnings paid.
         taxable: IRPEF taxable income.
         inps_employee: Employee INPS contributions withheld.
@@ -171,6 +175,7 @@ class OpeningBalances:
     inps_bases: tuple[InpsBaseYtd, ...] = field(kw_only=True)
     sickness_episodes: tuple[SicknessEpisode, ...] = ()
     sickness_known_from: date | None = None
+    entry_absence_days: tuple[date, ...] = ()
     gross: Decimal = _ZERO
     taxable: Decimal = _ZERO
     inps_employee: Decimal = _ZERO
@@ -225,6 +230,7 @@ class OpeningBalances:
             ("competence_runs", PayrollRunId),
             ("inps_bases", InpsBaseYtd),
             ("sickness_episodes", SicknessEpisode),
+            ("entry_absence_days", date),
             ("employment_spells", EmploymentSpell),
         ):
             object.__setattr__(self, name, items(getattr(self, name), name, item))

@@ -35,6 +35,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import (
     ContributableHours,
     EarnedIncrements,
+    EmploymentPeriod,
     Permanent,
     SeniorityFact,
     SenioritySource,
@@ -93,6 +94,12 @@ def _employment(ccnl: CCNL, level_code: str) -> Employment:
         ),
         category=pricing_category(ccnl.parameters.seniority_increments, level_code),
         contract_type=Permanent(),
+        employment_period=(
+            # An entry level counted in effective service needs the hire.
+            EmploymentPeriod(date(_YEAR, 1, 1))
+            if ccnl.level_by_code(level_code).transition_service_months
+            else None
+        ),
     )
 
 

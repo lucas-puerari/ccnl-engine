@@ -27,6 +27,7 @@ from datetime import date
 from decimal import Decimal
 from typing import final
 
+from ccnl_engine.balance.competence.order import check_next
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.errors import InvalidInputError
@@ -86,6 +87,10 @@ class EmploymentAccrualState:
             count in full (balances imported without them: the year after
             the import); ``None`` for every year.
         leave: Ferie, ROL and ex festività balances, per bucket and year.
+        entry_absence_days: Days that were not effective service, recorded
+            while the worker was paid an entry level counted in months of
+            effective service (Portieri C4 1° impiego), in day order; the
+            sick days are read from :attr:`sickness_episodes` too.
 
     Raises:
         InvalidInputError: When a run id is not a
@@ -102,12 +107,13 @@ class EmploymentAccrualState:
     tfr_quotas: tuple[tfr.TfrQuotaYtd, ...] = ()
     tfr_quotas_known_from: int | None = None
     leave: LeaveAccount = field(default_factory=LeaveAccount)
+    entry_absence_days: tuple[date, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         runs = _items(self.competence_runs, _FIELD, PayrollRunId)
         object.__setattr__(self, "competence_runs", runs)
         for index, run_id in enumerate(runs):
-            _check_next(runs[:index], run_id)
+            check_next(runs[:index], run_id)
         bases = _items(self.inps_bases, _BASES, InpsBaseYtd)
         object.__setattr__(self, "inps_bases", bases)
         years = [b.year for b in bases]
@@ -124,6 +130,13 @@ class EmploymentAccrualState:
             optional=True,
         )
         require_instance(self.leave, LeaveAccount, f"{_STATE}.leave", feature=_FEATURE)
+        days = _items(self.entry_absence_days, f"{_STATE}.entry_absence_days", date)
+        if list(days) != sorted(set(days)):
+            msg = "entry_absence_days must be distinct days, in day order"
+            raise InvalidInputError(
+                msg, field=f"{_STATE}.entry_absence_days", feature=_FEATURE
+            )
+        object.__setattr__(self, "entry_absence_days", days)
 
     def check_next_run(self, run_id: PayrollRunId) -> None:
         """Check that ``run_id`` can close next.
@@ -132,7 +145,7 @@ class EmploymentAccrualState:
         of its competence year, or a run after its termination run raises
         ``InvalidInputError``.
         """
-        _check_next(self.competence_runs, run_id)
+        check_next(self.competence_runs, run_id)
 
     def after(
         self,
@@ -142,6 +155,7 @@ class EmploymentAccrualState:
         additional_ivs: Decimal = _ZERO,
         tfr_quota: Decimal = _ZERO,
         leave: LeaveAccount | None = None,
+        entry_absence_days: tuple[date, ...] | None = None,
     ) -> EmploymentAccrualState:
         """Return the state with ``run_id`` closed and its INPS base added.
 
@@ -156,6 +170,8 @@ class EmploymentAccrualState:
             tfr_quota: TFR the run accrued with the employer, added to its
                 competence year.
             leave: Leave account after the run, ``None`` to keep the state's.
+            entry_absence_days: Entry absence days after the run, ``None``
+                to keep the state's.
 
         Returns:
             A new state with ``run_id`` appended; it is validated again.
@@ -175,6 +191,11 @@ class EmploymentAccrualState:
             ),
             tfr_quotas=tfr.quotas_with(self.tfr_quotas, run_id.year, tfr_quota),
             leave=self.leave if leave is None else leave,
+            entry_absence_days=(
+                self.entry_absence_days
+                if entry_absence_days is None
+                else entry_absence_days
+            ),
         )
 
     def tfr_quota(self, year: int) -> tfr.TfrQuotaYtd | None:
@@ -229,50 +250,6 @@ class EmploymentAccrualState:
             liquidati.
         """
         return tuple(r for r in self.runs_of(year) if r.kind in _EXTRA_MONTHS)
-
-
-def _check_next(closed: tuple[PayrollRunId, ...], run_id: PayrollRunId) -> None:
-    """Check that ``run_id`` can close after the runs ``closed``.
-
-    Raises:
-        InvalidInputError: When ``run_id``, or the extra month of its year
-            paid in another month, is in ``closed``; when it is a
-            regular month and a later regular month of its competence year
-            is in ``closed``; or when a termination run of its competence
-            year is in ``closed`` and ``run_id`` is not an adjustment.
-    """
-    twin = next((r for r in closed if r.payment_key == run_id.payment_key), None)
-    if twin is not None:
-        msg = (
-            f"run '{run_id}' is already closed as '{twin}': a run closes once, "
-            "an extra month once per year whatever its month"
-        )
-        raise InvalidInputError(msg, field=_FIELD, feature=_FEATURE)
-    if run_id.kind is RunKind.ADJUSTMENT:
-        return
-    same_year = [r for r in closed if r.year == run_id.year]
-    termination = next((r for r in same_year if r.kind is RunKind.TERMINATION), None)
-    if termination is not None:
-        msg = (
-            f"run '{run_id}' cannot close: the termination run '{termination}' "
-            "ended the employment this state belongs to, and only an "
-            "adjustment run closes after it.  A rehire is a new employment: "
-            "open its first run with PeriodState.zero() and the employment "
-            "period of the rehire; the income and the days of the earlier "
-            "employment are then not merged into its withholding"
-        )
-        raise InvalidInputError(msg, field=_FIELD, feature=_FEATURE)
-    blocking = []
-    if run_id.kind is RunKind.REGULAR:
-        blocking = [
-            r for r in same_year if r.kind is RunKind.REGULAR and r.month > run_id.month
-        ]
-    if blocking:
-        msg = (
-            f"run '{run_id}' is out of order: run '{blocking[0]}' of competence "
-            f"year {run_id.year} is already closed"
-        )
-        raise InvalidInputError(msg, field=_FIELD, feature=_FEATURE)
 
 
 def _episodes(state: EmploymentAccrualState, path: str) -> tuple[SicknessEpisode, ...]:

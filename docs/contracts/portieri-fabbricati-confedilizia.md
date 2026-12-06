@@ -33,7 +33,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | base_salary |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -70,7 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement band. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The normale paga oraria of art. 117 against the signed renewal of 30.10.2025. | corrected | The file divided every profile by 173 on the minimo only; art. 117 divides the profiles A by 208 or 195 and takes the elements of art. 119. |
-| 2026-12-06 | claude-opus-5-5 (ai) | Closure of the open items by maintainer decision of 2026-12-06 against the signed renewal of 30.10.2025. | corrected | Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06).<br>C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06).<br>A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority. |
+| 2026-12-06 | claude-opus-5-5 (ai) | Closure of the open items by maintainer decision of 2026-12-06 against the signed renewal of 30.10.2025. | corrected | Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06).<br>C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06).<br>A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority.<br>C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06). |
 
 ## Salary table
 
@@ -96,7 +96,7 @@ Latest effective values per level (monthly gross, EUR).
 | `B4` | B4 — addetto pulizie aree comuni (common areas cleaner) | € 1,396.57 | 2028-01-01 |
 | `A7` | A7 — porter with service accommodation (48 hours/week); full-time monthly base and level-specific hourly divisor | € 1,352.29 | 2028-01-01 |
 | `A6` | A6 — porter without service accommodation (45 hours/week); full-time monthly base and level-specific hourly divisor | € 1,352.29 | 2028-01-01 |
-| `C4_PRIMO_IMPIEGO` | C4 first-employment office clerk; caller selects only during the first 12 months of effective service, then switches to C4 | € 1,342.66 | 2028-01-01 |
+| `C4_PRIMO_IMPIEGO` | C4 first-employment office clerk: the caller states the first job by selecting it; the engine pays C4 once 12 months of effective service from the hire date are past | € 1,342.66 | 2028-01-01 |
 | `B5` | B5 — pulitore/lavascale (cleaner/stair cleaner) | € 1,315.60 | 2028-01-01 |
 | `A5` | A5 — porter without service accommodation (45 hours/week); full-time monthly base and level-specific hourly divisor | € 1,290.53 | 2028-01-01 |
 | `A2` | A2 — porter with service accommodation (48 hours/week); full-time monthly base and level-specific hourly divisor | € 1,290.53 | 2028-01-01 |
@@ -152,13 +152,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Caller states the art. 115 indennità supplementari and the heating or housing substitutes as individual elements or events; the in-kind TFR values and the lodging fringe benefit are modelled.
-
-!!! warning "portieri-fabbricati-confedilizia/c4_first_employment_eligibility · base_salary · impact yes · open"
-    FIRST-EMPLOYMENT C4: select C4_PRIMO_IMPIEGO only for a first-employment office clerk during at most 12 months of effective service. The engine cannot measure effective service or verify first employment; the caller must switch to C4 when eligibility expires. Elapsed calendar months are not a substitute for effective service. The published entry-rate table ends on 31 December 2028; the data model requires an open-ended final period, so a mandatory cutoff redirects to regular C4 on 1 January 2029 rather than paying the entry rate after its published end. The source does not specify an entry rate for 2029.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Caller verifies first employment and effective service and switches to C4 after at most 12 months; elapsed-month transition does not measure effective service.
 
 !!! note "portieri-fabbricati-confedilizia/b5_short_schedule_premium · base_salary · impact yes · resolved"
     B5 SHORT SCHEDULE (art. 122 c. 2, PDF p. 75): a B5 worker with stated weekly hours below 8 receives 15% of the salario conglobato as allowance B5_ORARIO_RIDOTTO, proportioned to the hours like the conglobato. The percentage base is the conglobato alone, without scatti or individual elements (art. 122 c. 1 lett. a); a worker without stated weekly hours is treated as full time and receives nothing.
@@ -346,6 +339,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Artt. 126, 127, 128 c. 3 - Scatti di anzianità (profili B, C, D), p. 76-78): no increment during the apprenticeship: 'L'eventuale periodo di apprendistato non sarà considerato utile agli effetti degli scatti di anzianità.' seniority_increments.apprentice_amount 0. OCR of the scan; art. 36 c. 5 admits apprentices only to profiles B, C and D, whose three articles carry the same comma.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 105 c. 7, CCNL (CNEL archive, PDF in base64), PDF p. 55, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/238224, sha256 8e06dc0540dce0b2e2d06329ea732f7ae5e0eabc1df519ba1eac6e1d6d16d2b6): 'Durante la malattia il lavoratore ha diritto alla conservazione del posto fino a 180 giorni di calendario per ogni evento, con il massimo di 180 giorni nell'arco di un anno civile, per tale intendendosi il periodo dal 1° gennaio al 31 dicembre di ogni anno.' Modelled as sickness_rules.comporto_calendar_year with max_duration_days 180.
+    
+    FIRST-EMPLOYMENT C4 (maintainer decision of 2026-12-06): Tabella C note (PDF p. 11): 'Le retribuzioni indicate alla colonna C4) - 1° impiego, sono dovute all'impiegato d'ordine di 1° impiego, per un periodo massimo di 12 mesi di effettivo servizio.' Selecting C4_PRIMO_IMPIEGO states the first job. Level.transition_service_months 12: the months run from Employment.employment_period start, pushed one day later per calendar day not of effective service (sickness episodes, maternity, parental, paternity and extraordinary leave, work injury, unpaid absences of whole days), those inside the extension too; the run of the month holding the end pays C4 for the whole month, so the entry rate never exceeds 12 months. The days come from the run's events, the sickness episodes of the opening state and the absences recorded by earlier runs on the entry level (EmploymentAccrualState.entry_absence_days); an employment imported mid-way states its earlier non-sickness absences in OpeningBalances.entry_absence_days. A missing hire date rejects the run. The published entry-rate table ends on 31 December 2028 and no 2029 entry rate is printed, so transition_by redirects to regular C4 on 1 January 2029.
     
     C1 AND C2 (maintainer decision of 2026-12-06): monthly stipendio of Tabella C (PDF p. 11) 2236.10/2280.82/2326.44 (C1) and 2050.57/2091.58/2133.41 (C2) for 2026/2027/2028; art. 62 c. 2 (PDF p. 48) lifts the hours limits for them, so the overtime bands leave them out and an overtime event on C1 or C2 prices nothing. The night, Sunday and holiday premiums of art. 63 c. 2-3 and the coefficient 173 of art. 117 c. 3 name every profile C, so they stay. C1 is the Quadri profile (art. 18) and takes the art. 30 indennità di funzione of EUR 155.00 for 13 months, absorbable; post-2004 scatti EUR 23.33 (C1) and 20.00 (C2) under art. 127 c. 4 (PDF p. 77).
     

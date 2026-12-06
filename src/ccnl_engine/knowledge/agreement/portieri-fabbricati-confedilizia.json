@@ -73,20 +73,9 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "FIRST-EMPLOYMENT C4: select C4_PRIMO_IMPIEGO only for a first-employment office clerk during at most 12 months of effective service. The engine cannot measure effective service or verify first employment; the caller must switch to C4 when eligibility expires. Elapsed calendar months are not a substitute for effective service. The published entry-rate table ends on 31 December 2028; the data model requires an open-ended final period, so a mandatory cutoff redirects to regular C4 on 1 January 2029 rather than paying the entry rate after its published end. The source does not specify an entry rate for 2029.",
+        "kind": "source",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "c4_first_employment_eligibility",
-          "applies_when": {
-            "trigger": "outside_input",
-            "levels": [
-              "C4_PRIMO_IMPIEGO"
-            ]
-          },
-          "remediation": "Caller verifies first employment and effective service and switches to C4 after at most 12 months; elapsed-month transition does not measure effective service."
-        }
+        "text": "FIRST-EMPLOYMENT C4 (maintainer decision of 2026-12-06): Tabella C note (PDF p. 11): 'Le retribuzioni indicate alla colonna C4) - 1° impiego, sono dovute all'impiegato d'ordine di 1° impiego, per un periodo massimo di 12 mesi di effettivo servizio.' Selecting C4_PRIMO_IMPIEGO states the first job. Level.transition_service_months 12: the months run from Employment.employment_period start, pushed one day later per calendar day not of effective service (sickness episodes, maternity, parental, paternity and extraordinary leave, work injury, unpaid absences of whole days), those inside the extension too; the run of the month holding the end pays C4 for the whole month, so the entry rate never exceeds 12 months. The days come from the run's events, the sickness episodes of the opening state and the absences recorded by earlier runs on the entry level (EmploymentAccrualState.entry_absence_days); an employment imported mid-way states its earlier non-sickness absences in OpeningBalances.entry_absence_days. A missing hire date rejects the run. The published entry-rate table ends on 31 December 2028 and no 2029 entry rate is printed, so transition_by redirects to regular C4 on 1 January 2029."
       },
       {
         "kind": "info",
@@ -2911,7 +2900,7 @@
       "order": 5,
       "transition_to": "C4",
       "transition_by": "2029-01-01",
-      "description": "C4 first-employment office clerk; caller selects only during the first 12 months of effective service, then switches to C4",
+      "description": "C4 first-employment office clerk: the caller states the first job by selecting it; the engine pays C4 once 12 months of effective service from the hire date are past",
       "base_salary": {
         "periods": [
           {
@@ -3031,7 +3020,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-10-ai-c4-entry"
         }
-      }
+      },
+      "transition_service_months": 12
     },
     {
       "code": "B4",
@@ -4640,7 +4630,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "a1260ed86ab2be31e7e7102217c6b0f89b8a5587a6e96dffe553ab6bb208fbab",
+    "source_hash": "554f233992ca31ff5b9356e4c2c98970d4e4bffe854e7362832fac50e94ef14a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5388,7 +5378,8 @@
         "findings": [
           "Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06).",
           "C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06).",
-          "A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority."
+          "A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority.",
+          "C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06)."
         ],
         "independence": "separate_model",
         "checked": [
@@ -5401,7 +5392,8 @@
           "levels.A4.fixed_allowances",
           "levels.A7.fixed_allowances",
           "levels.A9.fixed_allowances",
-          "coverage.notes"
+          "coverage.notes",
+          "levels.C4_PRIMO_IMPIEGO.transition_service_months"
         ]
       }
     ]

@@ -102,6 +102,20 @@ def _no_form730(tree: object) -> object:
     return migrated
 
 
+def _no_entry_absences(tree: object) -> object:
+    """Add the entry absence days of schema 19 to a schema 18 state: none.
+
+    A state of schema 18 recorded no absence of an entry level counted in
+    months of effective service: only its sickness episodes are known.
+
+    Returns:
+        A copy of ``tree`` whose accrual state records no entry absence.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    migrated["fields"]["accrual"]["fields"]["entry_absence_days"] = {"$tuple": []}
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -110,4 +124,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     15: _leave_unknown,
     16: _no_personal_withholdings,
     17: _no_form730,
+    18: _no_entry_absences,
 })

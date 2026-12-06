@@ -3,22 +3,6 @@
   "ccnl_id": "portieri-fabbricati-confedilizia",
   "requirements": [
     {
-      "id": "c4_first_employment_eligibility",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "FIRST-EMPLOYMENT C4: select C4_PRIMO_IMPIEGO only for a first-employment office clerk during at most 12 months of effective service. The engine cannot measure effective service or verify first employment; the caller must switch to C4 when eligibility expires. Elapsed calendar months are not a substitute for effective service. The published entry-rate table ends on 31 December 2028; the data model requires an open-ended final period, so a mandatory cutoff redirects to regular C4 on 1 January 2029 rather than paying the entry rate after its published end. The source does not specify an entry rate for 2029.",
-      "calculation": "ccnl/portieri-fabbricati-confedilizia:coverage.notes",
-      "state": "absent",
-      "remediation": "Caller verifies first employment and effective service and switches to C4 after at most 12 months; elapsed-month transition does not measure effective service.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "portieri-fabbricati-confedilizia/c4_first_employment_eligibility"
-        ]
-      }
-    },
-    {
       "id": "unpriced_accommodation_and_excluded_profiles",
       "institute": "base_salary",
       "variant": "all",
