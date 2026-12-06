@@ -1,0 +1,1514 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-VR"
+  ],
+  "description": "Cassa Edile di Verona (CCNL edilizia industria); no Cassa Edile contribution: the contribution table states no base",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cassa-edile-verona-tabelle-2026-03",
+      "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+      "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+    },
+    {
+      "document_id": "cassa-edile-verona-tabelle-2025-02",
+      "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+      "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+    },
+    {
+      "document_id": "veneto-accordo-evr-2025-06-30",
+      "title": "Accordo collettivo territoriale 30 giugno 2025 sull'EVR di competenza 2024-2027, province di Padova, Rovigo, Treviso, Verona e Vicenza (ANCE and Feneal, Filca, Fillea)",
+      "kind": "associazione",
+      "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
+      "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore (column 2 of the tables). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "OPERAIO COMUNE - 1° livello 6,17 1,17 2,96 0,06",
+                  "page": "4",
+                  "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "OPERAIO COMUNE - 1° livello 6,46 1,17 2,96 0,06",
+                  "page": "4",
+                  "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "OPERAIO QUALIFICATO - 2° livello 7,22 1,35 2,99 0,06",
+                  "page": "4",
+                  "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "OPERAIO QUALIFICATO - 2° livello 7,56 1,35 2,99 0,06",
+                  "page": "4",
+                  "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "OPERAIO SPECIALIZZATO - 3° livello 8,02 1,49 3,00 0,06",
+                  "page": "4",
+                  "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "OPERAIO SPECIALIZZATO - 3° livello 8,40 1,49 3,00 0,06",
+                  "page": "4",
+                  "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "OPERAIO DI 4° LIVELLO - 4° livello 8,64 1,60 3,01 0,06",
+                  "page": "4",
+                  "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "OPERAIO DI 4° LIVELLO - 4° livello 9,04 1,60 3,01 0,06",
+                  "page": "4",
+                  "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-verona-tabelle-2025-02",
+            "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+            "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+          },
+          "quote": "OPERAIO COMUNE - 1° livello 6,17 1,17 2,96 0,06",
+          "page": "4",
+          "section": "Tabelle delle retribuzioni orarie, operai, column 2 Indennità Territoriale di Settore"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri (column 3 of the tables). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "212.76",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "4^ CATEGORIA 1° IMPIEGO - 1° livello 0 1.067,36 212,76",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "212.76",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "4^ CATEGORIA 1° IMPIEGO - 1° livello 0 1.117,36 212,76",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "247.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "4^ CATEGORIA - 2° livello 0 1.248,81 247,60",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "247.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "4^ CATEGORIA - 2° livello 0 1.307,31 247,60",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "279.80",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "3^ CATEGORIA - 3° livello 0 1.387,56 279,80",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "279.80",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "3^ CATEGORIA - 3° livello 0 1.452,56 279,80",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "303.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "4° LIVELLO - 4° livello 0 1.494,31 303,09",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "303.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "4° LIVELLO - 4° livello 0 1.564,31 303,09",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "329.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "2^ CATEGORIA - 5° livello 0 1.601,02 329,69",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "329.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "2^ CATEGORIA - 5° livello 0 1.676,02 329,69",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "392.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "1 CATEGORIA - 6° livello 0 1.921,23 392,99",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "392.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "1 CATEGORIA - 6° livello 0 2.011,23 392,99",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "431.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2025-02",
+                    "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                    "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                  },
+                  "quote": "1^ CATEGORIA SUPER - 7° livello 0 2.134,71 431,12",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "431.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-verona-tabelle-2026-03",
+                    "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                    "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                  },
+                  "quote": "1^ CATEGORIA SUPER - 7° livello 0 2.234,71 431,12",
+                  "page": "5",
+                  "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-verona-tabelle-2025-02",
+            "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+            "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+          },
+          "quote": "4^ CATEGORIA 1° IMPIEGO - 1° livello 0 1.067,36 212,76",
+          "page": "5",
+          "section": "Tabella delle retribuzioni mensili, impiegati, column 3 Premio di Produzione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai of the accordo territoriale 30 giugno 2025 (Padova, Rovigo, Treviso, Verona, Vicenza; competence years 2024-2027): paid a consuntivo, once with the August pay (or the pay of a termination from April to July), on every ordinary hour worked in the year before up to 173 a month, so outside a monthly amount; the August EVR is a gap, the other months owe none. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "veneto-accordo-evr-2025-06-30",
+            "title": "Accordo collettivo territoriale 30 giugno 2025 sull'EVR di competenza 2024-2027, province di Padova, Rovigo, Treviso, Verona e Vicenza (ANCE and Feneal, Filca, Fillea)",
+            "kind": "associazione",
+            "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
+            "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+          },
+          "quote": "Gli importi dell'E.V.R. verificati come effettivamente erogabili in quota oraria a livello aziendale per l'anno di competenza saranno corrisposti a consuntivo, per tutte le ore ordinarie effettivamente lavorate ed equiparate nell'anno di competenza fino ad un massimo di 173 ore mensili per singolo mese, in unica soluzione con la retribuzione del mese di competenza di agosto",
+          "section": "Art. 4, modalità di erogazione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2"
+        },
+        "transformation": "Not owed outside the payment months (2025-08, 2026-08, 2027-08, 2028-08); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri of the accordo territoriale 30 giugno 2025 (Padova, Rovigo, Treviso, Verona, Vicenza; competence years 2024-2027): paid a consuntivo, once with the August pay (or the pay of a termination from April to July), on every ordinary hour worked in the year before up to 173 a month, so outside a monthly amount; the August EVR is a gap, the other months owe none. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-08-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-08-01",
+              "valid_until": "2027-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-09-01",
+              "valid_until": "2028-08-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-08-01",
+              "valid_until": "2028-09-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2028-09-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "veneto-accordo-evr-2025-06-30",
+            "title": "Accordo collettivo territoriale 30 giugno 2025 sull'EVR di competenza 2024-2027, province di Padova, Rovigo, Treviso, Verona e Vicenza (ANCE and Feneal, Filca, Fillea)",
+            "kind": "associazione",
+            "url": "https://ceverona.it/wp-content/uploads/2025/07/Accordo-Collettivo-Territoriale-EVR-Verona-Tabelle.pdf",
+            "sha256": "be019117940f8e216976714f4ab53a3e58941346dd6ef5389d5555f599de552c"
+          },
+          "quote": "Gli importi dell'E.V.R. verificati come effettivamente erogabili in quota oraria a livello aziendale per l'anno di competenza saranno corrisposti a consuntivo, per tutte le ore ordinarie effettivamente lavorate ed equiparate nell'anno di competenza fino ad un massimo di 173 ore mensili per singolo mese, in unica soluzione con la retribuzione del mese di competenza di agosto",
+          "section": "Art. 4, modalità di erogazione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2"
+        },
+        "transformation": "Not owed outside the payment months (2025-08, 2026-08, 2027-08, 2028-08); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità giornaliera sostitutiva di mensa, 5.29 EUR a day of actual work (accordo interprovinciale 30 giugno 2025 from 1 February 2026, before it CCPL Verona 12 dicembre 2006), owed to operai not in trasferta and impiegati working at the sites when no hot meal is provided, outside the percentages of artt. 18 and 5; a buono pasto up to 8 EUR may replace it. The exemption up to 5.29 EUR a day is not applied.",
+      "kind": "daily_allowance",
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "5.29",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-verona-tabelle-2025-02",
+                  "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+                  "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+                },
+                "quote": "l'erogazione di un'indennità giornaliera sostitutiva di mensa - Euro 5,29 (vedere casistica prevista dall'art. 8 CCPL Verona 12/12/2006)",
+                "page": "4",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "5.29",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-verona-tabelle-2026-03",
+                  "title": "Cassa Edile di Verona: circolare 23 marzo 2026, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 marzo 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-tabelle-paga-032026-vr-unito.pdf",
+                  "sha256": "fb9859cd380b704b25d61c5600b013286158d865282cb16f90849cd5de5be230"
+                },
+                "quote": "l'erogazione di un'indennità giornaliera sostitutiva di mensa - Euro 5,29 (vedere casistica articolo Mensa accordo interprovinciale 30-06-2025)",
+                "page": "4",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-verona-tabelle-2025-02",
+            "title": "Cassa Edile di Verona: circolare, tabelle delle retribuzioni di operai e impiegati in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://ceverona.it/wp-content/uploads/2026/03/Circolare-Nuove-Tabelle-Paga-022025-unito-1.pdf",
+            "sha256": "18837455b7c8d54af7e31393f8a4d148767287291431a744d91a6e14204c4d67"
+          },
+          "quote": "l'erogazione di un'indennità giornaliera sostitutiva di mensa - Euro 5,29 (vedere casistica prevista dall'art. 8 CCPL Verona 12/12/2006)",
+          "page": "4",
+          "section": "Operai, note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2317 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-PA"
+  ],
+  "description": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA), tables of ANCE Palermo (CCNL edilizia industria)",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "ance-palermo-tabelle-2026-09",
+      "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+      "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+    },
+    {
+      "document_id": "ance-palermo-tabelle-2026-04",
+      "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+      "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+    },
+    {
+      "document_id": "cepima-contributi-2026-09",
+      "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+      "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore, inclusive of the elemento economico territoriale since 1 January 2011. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "1.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Indennità Territoriale di Settore (I.T.S.) 1,57 1,46 1,32 1,12 1,01 0,90",
+                  "page": "1",
+                  "section": "Tabella A, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "1.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "4. Indennità territoriale di settore (I.T.S.) (dal 1-1-2011) 1,57 1,46 1,32 1,12",
+                  "page": "1",
+                  "section": "Costo del salario orario, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "1.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Indennità Territoriale di Settore (I.T.S.) 1,57 1,46 1,32 1,12 1,01 0,90",
+                  "page": "1",
+                  "section": "Tabella A, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "1.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "4. Indennità territoriale di settore (I.T.S.) (dal 1-1-2011) 1,57 1,46 1,32 1,12",
+                  "page": "1",
+                  "section": "Costo del salario orario, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "1.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Indennità Territoriale di Settore (I.T.S.) 1,57 1,46 1,32 1,12 1,01 0,90",
+                  "page": "1",
+                  "section": "Tabella A, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "1.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "4. Indennità territoriale di settore (I.T.S.) (dal 1-1-2011) 1,57 1,46 1,32 1,12",
+                  "page": "1",
+                  "section": "Costo del salario orario, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "1.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Indennità Territoriale di Settore (I.T.S.) 1,57 1,46 1,32 1,12 1,01 0,90",
+                  "page": "1",
+                  "section": "Tabella A, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "1.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "4. Indennità territoriale di settore (I.T.S.) (dal 1-1-2011) 1,57 1,46 1,32 1,12",
+                  "page": "1",
+                  "section": "Costo del salario orario, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-palermo-tabelle-2026-04",
+            "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+            "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+          },
+          "quote": "Indennità Territoriale di Settore (I.T.S.) 1,57 1,46 1,32 1,12 1,01 0,90",
+          "page": "1",
+          "section": "Tabella A, operai IV, III, II, I livello"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-04-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "190.74",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. IV - PRIMO IMPIEGO Liv. 1 1.117,36 512,87 190,74 10,33 1.831,30 33,52 1.864,82",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "190.74",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. IV - PRIMO IMPIEGO Liv. 1 1.117,36 512,87 190,74 10,33 1.831,30 33,52 1.864,82",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "221.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. IV Liv. 2 1.307,31 516,43 221,64 10,33 2.055,71 39,23 2.094,94",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "221.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. IV Liv. 2 1.307,31 516,43 221,64 10,33 2.055,71 39,23 2.094,94",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "248.01",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. III Liv. 3 1.452,56 519,16 248,01 10,33 2.230,06 43,58 2.273,64",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "248.01",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. III Liv. 3 1.452,56 519,16 248,01 10,33 2.230,06 43,58 2.273,64",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "269.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. IIB Liv. 4 1.564,31 521,25 269,05 10,33 2.364,94 46,93 2.411,87",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "269.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. IIB Liv. 4 1.564,31 521,25 269,05 10,33 2.364,94 46,93 2.411,87",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "297.07",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. II Liv. 5 1.676,02 523,35 297,07 10,33 2.506,77 50,28 2.557,05",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "297.07",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. II Liv. 5 1.676,02 523,35 297,07 10,33 2.506,77 50,28 2.557,05",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "358.15",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. I Liv. 6 2.011,23 529,63 358,15 10,33 2.909,34 60,34 2.969,68",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "358.15",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. I Liv. 6 2.011,23 529,63 358,15 10,33 2.909,34 60,34 2.969,68",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "390.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. I Liv. 7 2.234,71 533,82 390,22 10,33 3.169,08 67,04 3.236,12",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "390.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. I Liv. 7 2.234,71 533,82 390,22 10,33 3.169,08 67,04 3.236,12",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-palermo-tabelle-2026-04",
+            "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+            "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+          },
+          "quote": "Cat. IV - PRIMO IMPIEGO Liv. 1 1.117,36 512,87 190,74 10,33 1.831,30 33,52 1.864,82",
+          "page": "2",
+          "section": "Retribuzione mensile degli impiegati edili, column Premio di produzione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-04-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per hour, 3% of the minimi from 1 April 2026 ('Dalla procedura annuale di verifica dei parametri dell'EVR per l'anno 2026, condivisa dalle Parti Sociali in data 23.04.2026, risulta che sussistono le condizioni per l'applicazione dell'EVR. Pertanto a decorrere dal 1° aprile 2026, l'EVR resta determinato nel 3% dei minimi in vigore.'); no amount found before April 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "0.19",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19 0,17 0,16",
+                  "page": "1",
+                  "section": "Tabella A, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "0.19",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "11. Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19",
+                  "page": "1",
+                  "section": "Costo del salario orario, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19 0,17 0,16",
+                  "page": "1",
+                  "section": "Tabella A, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "11. Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19",
+                  "page": "1",
+                  "section": "Costo del salario orario, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "0.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19 0,17 0,16",
+                  "page": "1",
+                  "section": "Tabella A, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "0.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "11. Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19",
+                  "page": "1",
+                  "section": "Costo del salario orario, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "0.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19 0,17 0,16",
+                  "page": "1",
+                  "section": "Tabella A, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "0.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "11. Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19",
+                  "page": "1",
+                  "section": "Costo del salario orario, operai IV, III, II, I livello"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-palermo-tabelle-2026-04",
+            "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+            "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+          },
+          "quote": "Elemento Variabile della Retribuzione - EVR 0,27 0,25 0,23 0,19 0,17 0,16",
+          "page": "1",
+          "section": "Tabella A, operai IV, III, II, I livello"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-04-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly, 3% of the minimi from 1 April 2026; no amount found before April 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "33.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. IV - PRIMO IMPIEGO Liv. 1 1.117,36 512,87 190,74 10,33 1.831,30 33,52 1.864,82",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "33.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. IV - PRIMO IMPIEGO Liv. 1 1.117,36 512,87 190,74 10,33 1.831,30 33,52 1.864,82",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "39.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. IV Liv. 2 1.307,31 516,43 221,64 10,33 2.055,71 39,23 2.094,94",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "39.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. IV Liv. 2 1.307,31 516,43 221,64 10,33 2.055,71 39,23 2.094,94",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "43.58",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. III Liv. 3 1.452,56 519,16 248,01 10,33 2.230,06 43,58 2.273,64",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "43.58",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. III Liv. 3 1.452,56 519,16 248,01 10,33 2.230,06 43,58 2.273,64",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "46.93",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. IIB Liv. 4 1.564,31 521,25 269,05 10,33 2.364,94 46,93 2.411,87",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "46.93",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. IIB Liv. 4 1.564,31 521,25 269,05 10,33 2.364,94 46,93 2.411,87",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "50.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. II Liv. 5 1.676,02 523,35 297,07 10,33 2.506,77 50,28 2.557,05",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "50.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. II Liv. 5 1.676,02 523,35 297,07 10,33 2.506,77 50,28 2.557,05",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "60.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. I Liv. 6 2.011,23 529,63 358,15 10,33 2.909,34 60,34 2.969,68",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "60.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. I Liv. 6 2.011,23 529,63 358,15 10,33 2.909,34 60,34 2.969,68",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-09-01",
+              "value": "67.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-04",
+                    "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                    "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                  },
+                  "quote": "Cat. I Liv. 7 2.234,71 533,82 390,22 10,33 3.169,08 67,04 3.236,12",
+                  "page": "2",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-04-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "67.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-palermo-tabelle-2026-09",
+                    "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                    "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                  },
+                  "quote": "Cat. I Liv. 7 2.234,71 533,82 390,22 10,33 3.169,08 67,04 3.236,12",
+                  "page": "5",
+                  "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-palermo-tabelle-2026-04",
+            "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+            "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+          },
+          "quote": "Cat. IV - PRIMO IMPIEGO Liv. 1 1.117,36 512,87 190,74 10,33 1.831,30 33,52 1.864,82",
+          "page": "2",
+          "section": "Retribuzione mensile degli impiegati edili, column E.V.R."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-04-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai per hour as the ANCE tables print it (0.661 EUR from 1 April 2026, 0.875 from 1 September 2026: the 5.29 and 7.00 EUR a day of the impiegati over 8 hours; CCPL 29 luglio 2026 art. 10, which allows a buono pasto instead).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "value": "0.661",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-palermo-tabelle-2026-04",
+                  "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                  "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                },
+                "quote": "Indennità sostitutiva di mensa 0,661 0,661 0,661 0,661 0,661 0,661",
+                "page": "1",
+                "section": "Tabella A, operai IV, III, II, I livello"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-04-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-palermo-tabelle-2026-09",
+                  "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                  "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                },
+                "quote": "21. Indennità sostitutiva di mensa 0,875 0,875 0,875 0,875",
+                "page": "1",
+                "section": "Costo del salario orario, operai IV, III, II, I livello"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-palermo-tabelle-2026-04",
+            "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+            "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+          },
+          "quote": "Indennità sostitutiva di mensa 0,661 0,661 0,661 0,661 0,661 0,661",
+          "page": "1",
+          "section": "Tabella A, operai IV, III, II, I livello"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-04-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa impiegati per day of actual presence (5.29 EUR, CCPL 19 giugno 2023 art. 27; 7.00 EUR from 1 September 2026, CCPL 29 luglio 2026 art. 10). Indennità sostitutiva di mensa per day of presence, owed only when the employer runs no canteen or equivalent service; the exemption up to 5.29 EUR a day (TUIR art. 51 c. 2 lett. c) is not applied.",
+      "kind": "daily_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "value": "5.29",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-palermo-tabelle-2026-04",
+                  "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+                  "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+                },
+                "quote": "Agli impiegati è dovuta un'indennità sostitutiva di mensa nella misura di 5,29 per ogni giornata di effettiva presenza (CCPL 19.06.2023 art.27).",
+                "page": "2",
+                "section": "Note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-04-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "7.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-palermo-tabelle-2026-09",
+                  "title": "ANCE Palermo, tab. n. 68: costo del salario orario operai, tabella A e retribuzione mensile impiegati dal 01.09.2026 (pubblicata dalla CEPIMA)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/Tabella-Manodopera-valevole-dal-01-settembre-2026-con-allegati.pdf",
+                  "sha256": "b9e63e18523ad3bddb531a1346935b8b3106c1b7571b2a89a249116118cdf685"
+                },
+                "quote": "Agli impiegati è dovuta un'indennità sostitutiva di mensa nella misura di 7,00 per ogni giornata di effettiva presenza (CCPL 29.07.2026 art.10).",
+                "page": "5",
+                "section": "Note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-palermo-tabelle-2026-04",
+            "title": "ANCE Palermo, tab. n. 67: tabella A operai e retribuzione mensile impiegati dal 01.04.2026 (pubblicata dalla CEPIMA)",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/05/tabelle-A-e-impiegati-01.04.2026.pdf",
+            "sha256": "4ce03fb00cff40ce75d7f8244c7269ef7373ff1227ad212e509a41d655bc4bcc"
+          },
+          "quote": "Agli impiegati è dovuta un'indennità sostitutiva di mensa nella misura di 5,29 per ogni giornata di effettiva presenza (CCPL 19.06.2023 art.27).",
+          "page": "2",
+          "section": "Note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-04-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto operai: by distance band (from 2 to 10 km 0.16 EUR an hour, beyond 10 km 0.25; CCPL 29 luglio 2026 art. 11), a fact the engine does not read; the 0.205 of the cost table is their average, so the amount is a gap.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (CEPIMA); the rates of 1 January 2026 are on an 'imponibile contributivo' the Cassa table does not define, so April-August 2026 is a gap",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cepima-contributi-2026-09",
+                  "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+                  "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+                },
+                "quote": "Cassa Edile 2,25 1,875 0,375",
+                "page": "1",
+                "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              },
+              "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cepima-contributi-2026-09",
+                  "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+                  "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+                },
+                "quote": "Cassa Edile 2,25 1,875 0,375",
+                "page": "1",
+                "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              },
+              "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cepima-contributi-2026-09",
+            "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+            "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+          },
+          "quote": "Cassa Edile 2,25 1,875 0,375",
+          "page": "1",
+          "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-09-01"
+        },
+        "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "Anzianità Professionale Edile (APE) (CEPIMA); the rates of 1 January 2026 are on an 'imponibile contributivo' the Cassa table does not define, so April-August 2026 is a gap",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.0186",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cepima-contributi-2026-09",
+                  "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+                  "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+                },
+                "quote": "Anzianità Professionale Edile (APE) 1,86 1,86 –",
+                "page": "1",
+                "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              },
+              "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cepima-contributi-2026-09",
+            "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+            "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+          },
+          "quote": "Anzianità Professionale Edile (APE) 1,86 1,86 –",
+          "page": "1",
+          "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-09-01"
+        },
+        "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "Formazione Professionale e Sicurezza (PANORMEDIL-CPT) (CEPIMA); the rates of 1 January 2026 are on an 'imponibile contributivo' the Cassa table does not define, so April-August 2026 is a gap",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cepima-contributi-2026-09",
+                  "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+                  "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+                },
+                "quote": "Formazione Professionale e Sicurezza (PANORMEDIL-CPT) 1,00 1,00 –",
+                "page": "1",
+                "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              },
+              "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cepima-contributi-2026-09",
+            "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+            "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+          },
+          "quote": "Formazione Professionale e Sicurezza (PANORMEDIL-CPT) 1,00 1,00 –",
+          "page": "1",
+          "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-09-01"
+        },
+        "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+      }
+    },
+    {
+      "code": "rlst",
+      "description": "Rappresentanti dei Lavoratori per la Sicurezza Territoriale (RLST) (CEPIMA); the rates of 1 January 2026 are on an 'imponibile contributivo' the Cassa table does not define, so April-August 2026 is a gap",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.0011",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cepima-contributi-2026-09",
+                  "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+                  "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+                },
+                "quote": "Rappresentanti dei Lavoratori per la Sicurezza Territoriale (RLST) 0,11 0,11 –",
+                "page": "1",
+                "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              },
+              "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cepima-contributi-2026-09",
+            "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+            "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+          },
+          "quote": "Rappresentanti dei Lavoratori per la Sicurezza Territoriale (RLST) 0,11 0,11 –",
+          "page": "1",
+          "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-09-01"
+        },
+        "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Fondo Territoriale per la Qualificazione del Settore (FTQS) (CEPIMA); the rates of 1 January 2026 are on an 'imponibile contributivo' the Cassa table does not define, so April-August 2026 is a gap",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cepima-contributi-2026-09",
+                  "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+                  "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+                },
+                "quote": "Fondo Territoriale per la Qualificazione del Settore (FTQS) 0,20 0,20 –",
+                "page": "1",
+                "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              },
+              "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cepima-contributi-2026-09",
+            "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+            "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+          },
+          "quote": "Fondo Territoriale per la Qualificazione del Settore (FTQS) 0,20 0,20 –",
+          "page": "1",
+          "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-09-01"
+        },
+        "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Fondo Prepensionamenti (CEPIMA); the rates of 1 January 2026 are on an 'imponibile contributivo' the Cassa table does not define, so April-August 2026 is a gap",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-04-01",
+            "valid_until": "2026-09-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cepima-contributi-2026-09",
+                  "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+                  "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+                },
+                "quote": "Fondo Prepensionamenti 0,20 0,20 –",
+                "page": "1",
+                "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-09-01"
+              },
+              "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cepima-contributi-2026-09",
+            "title": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA): tabella ufficiale dei contributi in vigore dal 1 settembre 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://cassaedilepalermo.it/wp-content/uploads/2026/09/CONTRIBUTI-IN-VIGORE-DAL-1-SETTEMBRE-2026-1.pdf",
+            "sha256": "cd89f7a4fa2b60d06737aaf831a7ef9da32e83ee7d2590369dc769b4293ae2b1"
+          },
+          "quote": "Fondo Prepensionamenti 0,20 0,20 –",
+          "page": "1",
+          "section": "Tabella ufficiale dei contributi in vigore dal 1° settembre 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2026-09-01"
+        },
+        "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
+      }
+    }
+  ]
+}

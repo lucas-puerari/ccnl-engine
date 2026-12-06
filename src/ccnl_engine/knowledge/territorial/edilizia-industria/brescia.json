@@ -1,0 +1,2816 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-BS"
+  ],
+  "description": "CAPE Cassa Edile Brescia (CCNL edilizia industria)",
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "document_id": "cape-brescia-retribuzioni-2026-03",
+      "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+      "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+    },
+    {
+      "document_id": "cape-brescia-retribuzioni-2025-02",
+      "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+      "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+    },
+    {
+      "document_id": "cape-brescia-contributi-2026-01",
+      "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+      "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+    },
+    {
+      "document_id": "cape-brescia-contributi-2025-10",
+      "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+      "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+    },
+    {
+      "document_id": "cape-brescia-riepilogo-evr-2026",
+      "title": "CAPE Cassa Edile Brescia: riepilogo E.V.R. 2025 e 2026",
+      "kind": "altro",
+      "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/04/Riepilogo-E.V.R.-2026-1.pdf",
+      "sha256": "28217b32aff77cf9dd50e670f2fd96f3440b72bc54f7ea19800166a9ed5ddff4"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale (column Indenn. Terr. of the CAPE tables). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.19",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "O1 Comune 1° LIV. 6,17 2,96 1,19 0,06",
+                  "page": "1",
+                  "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.19",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "O1 Comune 1° LIV. 6,46 2,96 1,19 0,06",
+                  "page": "1",
+                  "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "O2 Qualificato 2° LIV. 7,22 2,99 1,39 0,06",
+                  "page": "1",
+                  "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "O2 Qualificato 2° LIV. 7,56 2,99 1,39 0,06",
+                  "page": "1",
+                  "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "O3 Specializzato 3° LIV. 8,02 3,00 1,55 0,06",
+                  "page": "1",
+                  "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "O3 Specializzato 3° LIV. 8,40 3,00 1,55 0,06",
+                  "page": "1",
+                  "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.66",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "O4 IV livello 4° LIV. 8,64 3,01 1,66 0,06",
+                  "page": "1",
+                  "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.66",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "O4 IV livello 4° LIV. 9,04 3,01 1,66 0,06",
+                  "page": "1",
+                  "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-retribuzioni-2025-02",
+            "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+            "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+          },
+          "quote": "O1 Comune 1° LIV. 6,17 2,96 1,19 0,06",
+          "page": "1",
+          "section": "Operai di produzione, column Indenn. Terr. 01/01/2011"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "194.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "1° LIV. 4^ cat. 1°imp. 1.067,36 512,87 194,92 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "194.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "1° LIV. 4^ cat. 1°imp. 1.117,36 512,87 194,92 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "226.82",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "2° LIV. 4^ categoria 1.248,81 516,43 226,82 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "226.82",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "2° LIV. 4^ categoria 1.307,31 516,43 226,82 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "252.42",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "3° LIV. 3^ categoria 1.387,56 519,16 252,42 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "252.42",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "3° LIV. 3^ categoria 1.452,56 519,16 252,42 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "274.67",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "4° LIV. Assistente Tec. 1.494,31 521,25 274,67 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "274.67",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "4° LIV. Assistente Tec. 1.564,31 521,25 274,67 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "301.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "5° LIV. 2^ categoria 1.601,02 523,35 301,79 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "301.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "5° LIV. 2^ categoria 1.676,02 523,35 301,79 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "363.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "6° LIV. 1^ categoria 1.921,23 529,63 363,21 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "363.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "6° LIV. 1^ categoria 2.011,23 529,63 363,21 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "397.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2025-02",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                    "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                  },
+                  "quote": "7° LIV. 1^ cat. Super 2.134,71 533,82 397,22 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2025-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "397.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cape-brescia-retribuzioni-2026-03",
+                    "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                    "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                  },
+                  "quote": "7° LIV. 1^ cat. Super 2.234,71 533,82 397,22 10,33",
+                  "page": "1",
+                  "section": "Impiegati, column Premio Produz. 01/01/2011"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-06T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-06T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-retribuzioni-2025-02",
+            "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+            "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+          },
+          "quote": "1° LIV. 4^ cat. 1°imp. 1.067,36 512,87 194,92 10,33",
+          "page": "1",
+          "section": "Impiegati, column Premio Produz. 01/01/2011"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai (CCPL 30 novembre 2022, allegato 4): 4% of the September 2020 minimi, 75% in 2025 and 2026 (three territorial parameters of four), paid in two halves on the hours of GNF accrual of the year before: entered in the denuncia of April (paid by the Cassa in July) and of September (paid in December); so outside a monthly amount; the amounts of April and September are a gap, the other months owe none. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-riepilogo-evr-2026",
+            "title": "CAPE Cassa Edile Brescia: riepilogo E.V.R. 2025 e 2026",
+            "kind": "altro",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/04/Riepilogo-E.V.R.-2026-1.pdf",
+            "sha256": "28217b32aff77cf9dd50e670f2fd96f3440b72bc54f7ea19800166a9ed5ddff4"
+          },
+          "quote": "Una volta ricevuta la comunicazione dalla CAPE, l'impresa è tenuta a inserire l'EVR nella denuncia del mese di aprile al netto delle trattenute contributive fiscali.",
+          "page": "5",
+          "section": "Prima tranche di pagamento"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2"
+        },
+        "transformation": "Not owed outside the payment months (2025-04, 2025-09, 2026-04, 2026-09); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri (CCPL 30 novembre 2022, allegato 4): 4% of the September 2020 minimi, 75% in 2025 and 2026 (three territorial parameters of four), paid in two halves on the months of ordinary work (at most 12) of the year before: with the pay of April and of September; so outside a monthly amount; the amounts of April and September are a gap, the other months owe none. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2025-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-01",
+              "valid_until": "2025-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2025-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2026-09-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2026-10-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-riepilogo-evr-2026",
+            "title": "CAPE Cassa Edile Brescia: riepilogo E.V.R. 2025 e 2026",
+            "kind": "altro",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/04/Riepilogo-E.V.R.-2026-1.pdf",
+            "sha256": "28217b32aff77cf9dd50e670f2fd96f3440b72bc54f7ea19800166a9ed5ddff4"
+          },
+          "quote": "X * mesi di lavoro ordinari effettivi prestati dell'anno precedente/2 = pagamento busta paga di aprile (1° tranche) X * mesi di lavoro ordinari effettivi prestati dell'anno precedente/2 = pagamento busta paga di settembre (2° tranche)",
+          "page": "9",
+          "section": "Come si calcola? Impiegati"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2"
+        },
+        "transformation": "Not owed outside the payment months (2025-04, 2025-09, 2026-04, 2026-09); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai, 9.60 EUR a day of work, instead of the canteen (CCPL 15 aprile 1998 art. 9); in full from 4 hours worked, 1/8 an hour below. The exemption up to 5.29 EUR a day is not applied.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "9.60",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-retribuzioni-2025-02",
+                  "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                  "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                },
+                "quote": "INDENNITA' SOST. DI MENSA: € 9,60 giornalieri per ogni giorno lavorativo di presenza (in alternativa al servizio mensa)",
+                "page": "1",
+                "section": "Operai di produzione"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "9.60",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-retribuzioni-2026-03",
+                  "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                  "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                },
+                "quote": "INDENNITA' SOST. DI MENSA: € 9,60 giornalieri per ogni giorno lavorativo di presenza (in alternativa al servizio mensa)",
+                "page": "1",
+                "section": "Operai di produzione"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-retribuzioni-2025-02",
+            "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+            "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+          },
+          "quote": "INDENNITA' SOST. DI MENSA: € 9,60 giornalieri per ogni giorno lavorativo di presenza (in alternativa al servizio mensa)",
+          "page": "1",
+          "section": "Operai di produzione"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa impiegati e quadri, 8.56 EUR a day of work (188.32 EUR for a whole month; CCPL 15 aprile 1998 art. 22); in full from 4 hours worked, 1/8 an hour below; outside the tax and contribution base up to 5.29 EUR a day only for site staff, which the engine does not apply.",
+      "kind": "daily_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "8.56",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-retribuzioni-2025-02",
+                  "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                  "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                },
+                "quote": "INDENNITA' SOST. DI MENSA: € 8,56 giornalieri per ogni giorno lavorativo di presenza o € 188,32 mensili in caso di presenza per l'intero mese",
+                "page": "1",
+                "section": "Impiegati"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "8.56",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-retribuzioni-2026-03",
+                  "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                  "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                },
+                "quote": "INDENNITA' SOST. DI MENSA: € 8,56 giornalieri per ogni giorno lavorativo di presenza o € 188,32 mensili in caso di presenza per l'intero mese",
+                "page": "1",
+                "section": "Impiegati"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-retribuzioni-2025-02",
+            "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+            "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+          },
+          "quote": "INDENNITA' SOST. DI MENSA: € 8,56 giornalieri per ogni giorno lavorativo di presenza o € 188,32 mensili in caso di presenza per l'intero mese",
+          "page": "1",
+          "section": "Impiegati"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto impiegati e quadri, 2.30 EUR a day of work (50.58 EUR for a whole month).",
+      "kind": "daily_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "2.30",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-retribuzioni-2025-02",
+                  "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+                  "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+                },
+                "quote": "INDENNITA' DI TRASPORTO: € 2,30 giornalieri per ogni giorno lavorativo di presenza o € 50,58 mensili in caso di presenza per l'intero mese",
+                "page": "1",
+                "section": "Impiegati"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "2.30",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-retribuzioni-2026-03",
+                  "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                  "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+                },
+                "quote": "INDENNITA' DI TRASPORTO: € 2,30 giornalieri per ogni giorno lavorativo di presenza o € 50,58 mensili in caso di presenza per l'intero mese",
+                "page": "1",
+                "section": "Impiegati"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-retribuzioni-2025-02",
+            "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/03/35-PAGHE-FEBBRAIO-2025.pdf",
+            "sha256": "3b851519fbdecef4ad6c0ef450aa1dd4e97a022a1b5879634ee19e254323adc9"
+          },
+          "quote": "INDENNITA' DI TRASPORTO: € 2,30 giornalieri per ogni giorno lavorativo di presenza o € 50,58 mensili in caso di presenza per l'intero mese",
+          "page": "1",
+          "section": "Impiegati"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-02-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto operai: 28.00 EUR a month within the comune of residence, outside it by distance band (from 2.25 EUR a day up to 7 km to 5.05 beyond 41 km, each with a monthly cap), facts the engine does not read, so the amount is a gap.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "missing",
+        "note": "No table of the Cassa found states the amount; a gap, not zero."
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "IMPRESA 1,875% contributo CASSA EDILE",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "IMPRESA 1,875% contributo CASSA EDILE",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "OPERAIO 0,375% contributo CASSA EDILE",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "OPERAIO 0,375% contributo CASSA EDILE",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "IMPRESA 1,875% contributo CASSA EDILE",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    },
+    {
+      "code": "ape",
+      "description": "FNAPE, fondo nazionale APE (the minimum of 160 hours and 45 EUR a month is not applied) (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0283",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "2,830% FNAPE: fondo nazionale APE",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0283",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "2,830% FNAPE: fondo nazionale APE",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "2,830% FNAPE: fondo nazionale APE",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    },
+    {
+      "code": "fondo_mutualizzazione_prevedi",
+      "description": "Fondo mutualizzazione Prevedi (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0005",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "0,050% fondo mutualizzazione PREVEDI",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0005",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "0,050% fondo mutualizzazione PREVEDI",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "0,050% fondo mutualizzazione PREVEDI",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Fondo nazionale prepensionamenti (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "0,200% fondo nazionale prepensionamenti (ex fondo lavori usuranti)",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "0,200% fondo nazionale prepensionamenti (ex fondo lavori usuranti)",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "0,200% fondo nazionale prepensionamenti (ex fondo lavori usuranti)",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Fondo territoriale per la qualificazione del settore (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "0,200% fondo territoriale per la qualificazione del settore",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "0,200% fondo territoriale per la qualificazione del settore",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "0,200% fondo territoriale per la qualificazione del settore",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    },
+    {
+      "code": "vestiario",
+      "description": "Contributo fornitura vestiario (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "0,200% contributo fornitura VESTIARIO",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "0,200% contributo fornitura VESTIARIO",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "0,200% contributo fornitura VESTIARIO",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    },
+    {
+      "code": "istruzione_professionale",
+      "description": "ESEB, formazione professionale (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0075",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "0,750% ESEB - formazione professionale",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0075",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "0,750% ESEB - formazione professionale",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "0,750% ESEB - formazione professionale",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    },
+    {
+      "code": "cpt",
+      "description": "ESEB, sicurezza sui cantieri (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0027",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "0,270% ESEB - sicurezza sui cantieri",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0027",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "0,270% ESEB - sicurezza sui cantieri",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "0,270% ESEB - sicurezza sui cantieri",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    },
+    {
+      "code": "fondo_sicurezza",
+      "description": "Fondo per la sicurezza (CAPE Cassa Edile Brescia)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": "2026-01-01",
+            "value": "0.0007",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2025-10",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+                  "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+                },
+                "quote": "0,070% fondo per la sicurezza",
+                "page": "1",
+                "section": "Contributi in vigore da 2025-10, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2025-10-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0007",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cape-brescia-contributi-2026-01",
+                  "title": "CAPE Cassa Edile Brescia: contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+                  "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+                },
+                "quote": "0,070% fondo per la sicurezza",
+                "page": "1",
+                "section": "Contributi in vigore da 2026-01, impresa e operaio"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cape-brescia-contributi-2025-10",
+            "title": "CAPE Cassa Edile Brescia: contributi in vigore da ottobre 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          "quote": "0,070% fondo per la sicurezza",
+          "page": "1",
+          "section": "Contributi in vigore da 2025-10, impresa e operaio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "effective_from": "2025-10-01"
+        },
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+      }
+    }
+  ]
+}
