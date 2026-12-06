@@ -62,57 +62,57 @@
     {
       "level_code": "QD4",
       "as_of": "2024-09-01",
-      "expected_amount": "95.31"
+      "expected_amount": "109.61"
     },
     {
       "level_code": "QD3",
       "as_of": "2024-09-01",
-      "expected_amount": "95.31"
+      "expected_amount": "109.61"
     },
     {
       "level_code": "QD2",
       "as_of": "2024-09-01",
-      "expected_amount": "41.55"
+      "expected_amount": "49.54"
     },
     {
       "level_code": "QD1",
       "as_of": "2024-09-01",
-      "expected_amount": "41.55"
+      "expected_amount": "49.54"
     },
     {
       "level_code": "3AP4",
       "as_of": "2024-09-01",
-      "expected_amount": "41.55"
+      "expected_amount": "49.54"
     },
     {
       "level_code": "3AP3",
       "as_of": "2024-09-01",
-      "expected_amount": "41.55"
+      "expected_amount": "49.54"
     },
     {
       "level_code": "3AP2",
       "as_of": "2024-09-01",
-      "expected_amount": "41.55"
+      "expected_amount": "49.54"
     },
     {
       "level_code": "3AP1",
       "as_of": "2024-09-01",
-      "expected_amount": "41.55"
+      "expected_amount": "49.54"
     },
     {
       "level_code": "2AP2",
       "as_of": "2024-09-01",
-      "expected_amount": "35.57"
+      "expected_amount": "42.40"
     },
     {
       "level_code": "2AP1",
       "as_of": "2024-09-01",
-      "expected_amount": "29.07"
+      "expected_amount": "34.66"
     },
     {
       "level_code": "1AP",
       "as_of": "2024-09-01",
-      "expected_amount": "20.12"
+      "expected_amount": "23.99"
     }
   ],
   "apprenticeship_uc_checks": [

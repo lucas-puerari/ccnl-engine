@@ -32,10 +32,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 40 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 39 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -68,6 +68,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:holiday]: the bundle already has a holiday band; bands[1:rest_day]: the bundle already has a rest_day band; bands[2:day_shift]: the bundle already has a day_shift band; bands[3:night_shift]: more night_shift bands the engine cannot tell apart; bands[4:night_shift]: more night_shift bands the engine cannot tell apart; travel: kind bands applied by hand; none.night_work: skipped; none.sunday: skipped. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The INPS rates of credito and assicurazioni item by item against the statutes, the INPS table of 2012 and the INPS circulars 140/2012 and 70/2023 and msg. 59/2001. | confirmed | INPS RATES (credito e assicurazioni, contribution/2026/credito.json): no INPS table of the 2026 employee rates of the sector is published; the rates are kept as derived item by item from the statutes, by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker, plus the 1% of D.L. 384/1992 art. 3-ter above the first band), NASpI 1.31 + 0.30 (L. 92/2012 art. 2 c. 25, L. 845/1978 art. 25; INPS circ. 140/2012), Fondo di garanzia TFR 0.20 (L. 297/1982 art. 2, D.Lgs. 80/1992 art. 4; INPS circ. 70/2023), CUAF 2.48 less the exemptions of L. 388/2000 art. 120 (0.80) and L. 266/2005 art. 1 c. 361-362 (1.00) = 0.68, maternità 0.46, malattia 2.55 for the operai: employer 26.76, operai 29.31. The INPS table of 2012 (CSC 6.01.01, 6.01.02, 6.02.01) and the INPS open-data table of 2013 give the same totals. Resting only on the derivation: the IVS split, the gross CUAF 2.48, the maternità 0.46 and the malattia 2.55. The solidarity fund is outside the rate: 0.36% of D.I. 82761/2014 (parameters.solidarity_fund). |
+| 2026-12-06 | claude-opus-5-5 (ai) | The scatti of artt. 100, 101, 112 and 113 and Allegato A punti 2, 3 and 5 against the signed testo coordinato, and the further increase of the 1997 cohort. | corrected | The scatti left out the importo ex ristrutturazione tabellare that artt. 100 and 112 (PDF pp. 115, 126) owe 'per ciascuno scatto di anzianità' (Allegato A punto 3, pp. 144-145): it is now part of each scatto.<br>SCATTI (artt. 101 and 113, Allegato A punto 5, testo coordinato of 19 December 2024, PDF pp. 115, 126 and 145, https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf, sha256 3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429): at most 8 for the 1st and 2nd level of the quadri direttivi and for the aree professionali, 7 for the 3rd and 4th level of the quadri; 12 (9 for the 3rd and 4th level of the quadri) for the staff in service on 31 December 1997 (seniority_increments.in_service_cohort), read from the stated employment period. Each scatto carries the importo ex ristrutturazione tabellare (artt. 100 and 112, 'per ciascuno scatto di anzianità', Allegato A punto 3). The 1997 cohort is a closed historical group, so its residual items are stated by the caller (maintainer criterion of 2026-12-06 on rare and historical cases): the 'ulteriore aumento periodico' that artt. 101 and 113 grant 'più' the 12 scatti ('ULTERIORE SCATTO DOPO LA MATURAZIONE DEL 12°', 13 mensilità: 8.68 for the quadri direttivi and the 3a area, 7.35 for the 2a area 2nd level, 6.19 for the 1st level, 6.69 for the 1a area) is an IndividualElement with code 'ulteriore_aumento_periodico', not absorbable, on the extra months, from the month after the 12th scatto matures; the scatti matured before the triennial cadence of 2001 and the 30-month scatto in progress at that change are stated through SeniorityFact.earned. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): 'dopo la maturazione del 12°' gives no further wait, so the increase is due from the month after the 12th scatto matures, not one more cadence later; a quadro of the 3rd or 4th level (9 scatti by art. 101) is owed it when the 12th scatto matured before the promotion, which is why Allegato A lists those levels. |
+| 2026-12-06 | claude-opus-5-5 (ai) | The loyalty award of art. 102 against the signed testo coordinato: the enumerated base and the service in the movement. | corrected | The award was valued on the whole monthly chain, any caller element included, and counted the service of the scatti.<br>LOYALTY AWARD (art. 102, testo coordinato of 19 December 2024, PDF p. 116, https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf, sha256 3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429): 'Al compimento dei 25 anni di anzianità di servizio complessivamente maturati nel movimento, ai quadri direttivi di 3° e 4° livello' 90.66% of one month of the enumerated items, paid 'nel mese di maturazione' (parameters.loyalty_premium). The base is the stipendio and the scatti of the chain (the importo ex ristrutturazione included) and only the allowances the caller states under the codes of base_allowances: 'assegno_ex_differenza_valore_scatto' and 'assegno_ex_differenza_tabelle' (art. 45, ad personam for the staff in service on 31 December 2000), 'speciale_indennita_vice_direttore' and 'indennita_preposto_succursale' (Allegato A punti 7 and 8), 'ulteriore_aumento_periodico' (a scatto); any other element, a superminimo included, stays out. The service in the movement is SeniorityFact.career_months when stated (service_basis 'career'), else the recognised service of Employment.seniority. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): 'complessivamente' sums the service at every BCC and Cassa Rurale, breaks included, which the caller states in the career months. Explicit text: the award is owed only to a quadro of the 3rd or 4th level in the month of the 25th year; a later promotion does not pay it. |
 
 ## Salary table
 
@@ -94,17 +96,17 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Increment (monthly) |
 |---|---:|
-| `QD4` | € 95.31 |
-| `QD3` | € 95.31 |
-| `QD2` | € 41.55 |
-| `QD1` | € 41.55 |
-| `3AP4` | € 41.55 |
-| `3AP3` | € 41.55 |
-| `3AP2` | € 41.55 |
-| `3AP1` | € 41.55 |
-| `2AP2` | € 35.57 |
-| `2AP1` | € 29.07 |
-| `1AP` | € 20.12 |
+| `QD4` | € 109.61 |
+| `QD3` | € 109.61 |
+| `QD2` | € 49.54 |
+| `QD1` | € 49.54 |
+| `3AP4` | € 49.54 |
+| `3AP3` | € 49.54 |
+| `3AP2` | € 49.54 |
+| `3AP1` | € 49.54 |
+| `2AP2` | € 42.40 |
+| `2AP1` | € 34.66 |
+| `1AP` | € 23.99 |
 
 ## Apprenticeship
 
@@ -114,20 +116,6 @@ Destination levels: `3AP1`, `3AP2`, `3AP3`, `3AP4`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "bcc-credito-cooperativo/pre_1998_cohort_scatti · seniority · impact yes · open"
-    SCATTI: at most 8 for the 1st and 2nd level of the quadri direttivi and for the aree professionali, 7 for the 3rd and 4th level of the quadri (Art. 101, Art. 113); 12 (9 for the 3rd and 4th level of the quadri) for the staff in service on 31 December 1997 (seniority_increments.in_service_cohort), read from the stated employment period (the caller states a period covering 31 December 1997 only for a worker in service on that day). Not modelled: the 'ulteriore aumento periodico' after the 12th scatto (Allegato A §5: 8.68 for the quadri and the 3a area, 7.35, 6.19 and 6.69 for the 2a and 1a), reached at the earliest in mid-2033 by a worker hired in 1997 (48 months, a 30-month scatto in progress in 2001, then every 36); the 30-month scatto in progress at the change of cadence of 2001.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Pay the further increase of Allegato A §5 from the 12th scatto of the 1997 cohort.
-
-!!! warning "bcc-credito-cooperativo/movement_loyalty_award · base_salary · impact yes · open"
-    Art. 102 (2024 CCNL, PDF p. 117): the once-only loyalty award is paid in the month 25 cumulative years of cooperative-banking movement service are reached, only at QD3/QD4, at 90.66% of the enumerated monthly salary items. The caller must state movement service in Employment.seniority, including earlier employers and breaks. The monthly run-chain may include items outside the enumerated base (salary, seniority increment, restructuring amount per increment, increment/table difference allowances, deputy-director and branch-manager allowances); the engine cannot restrict the award base to those items.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Restrict the award base to the Art. 102 enumerated salary items; supply a movement-specific credited seniority fact rather than general increment seniority when these differ.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -296,7 +284,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     First period valid_from set to 2024-09-01 (first tranche date per Allegato A). Pre-tranche salaries belong to the previous CCNL and are not modelled.
     
-    Seniority (Art. 113): first scatto after 4 years (48 months), then every 36 months; maximum 8 scatti for the Aree Professionali and the 1st and 2nd level of the Quadri Direttivi, 7 for the 3rd and 4th level (Art. 101), via maximum_count_by_level; 12 (9) only for the staff in service on 31 December 1997 (review of 2026-10-30).
+    Seniority (Art. 113): first scatto after 4 years (48 months), then every 36 months; maximum 8 scatti for the Aree Professionali and the 1st and 2nd level of the Quadri Direttivi, 7 for the 3rd and 4th level (Art. 101), via maximum_count_by_level; each scatto includes the importo ex ristrutturazione tabellare of artt. 100 and 112 (review of 2026-12-06); 12 (9) only for the staff in service on 31 December 1997 (review of 2026-10-30).
     
     Apprenticeship (Art. 30) modelled for destination levels 3AP1-3AP4: months 0-18 one level below the destination, then the destination level. The Art. 3 comma 3 derogation keeps the same 18-month steps: 'le lavoratrici e/o i lavoratori di cui all'art. 3, comma 3, primo alinea del presente contratto sono inquadrati, per i primi diciotto mesi di apprendistato, nel primo livello retributivo della 2a area professionale e, per gli ulteriori diciotto mesi, al secondo livello retributivo della 2a area professionale' (CCNL 9 luglio 2024, art. 30 c. 1, PDF p. 38, https://apilavoro.eutekne.it/v1/notizie/allegato/f571390d-5db7-457d-bde1-59ed2112e1e9/CCNL%2009.07.2024.pdf/download, sha256 of the copy read 7e8c9343708f1005d92eb72a72e0af2f84a8a4e0b40378be80001bf9ff675f4d; the server returns copies with different hashes).
     
@@ -309,6 +297,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Art. 30 - Apprendistato professionalizzante, punto 4 Anzianità, p. 39): no increment during the apprenticeship; half of it counts for the increments when the employment continues, which the caller states in Employment.seniority.
     
     INPS RATES (credito e assicurazioni, contribution/2026/credito.json): no INPS table of the 2026 employee rates of the sector is published; the rates are kept as derived item by item from the statutes, by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker, plus the 1% of D.L. 384/1992 art. 3-ter above the first band), NASpI 1.31 + 0.30 (L. 92/2012 art. 2 c. 25, L. 845/1978 art. 25; INPS circ. 140/2012), Fondo di garanzia TFR 0.20 (L. 297/1982 art. 2, D.Lgs. 80/1992 art. 4; INPS circ. 70/2023), CUAF 2.48 less the exemptions of L. 388/2000 art. 120 (0.80) and L. 266/2005 art. 1 c. 361-362 (1.00) = 0.68, maternità 0.46, malattia 2.55 for the operai: employer 26.76, operai 29.31. The INPS table of 2012 (CSC 6.01.01, 6.01.02, 6.02.01) and the INPS open-data table of 2013 give the same totals. Resting only on the derivation: the IVS split, the gross CUAF 2.48, the maternità 0.46 and the malattia 2.55. The solidarity fund is outside the rate: 0.36% of D.I. 82761/2014 (parameters.solidarity_fund).
+    
+    SCATTI (artt. 101 and 113, Allegato A punto 5, testo coordinato of 19 December 2024, PDF pp. 115, 126 and 145, https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf, sha256 3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429): at most 8 for the 1st and 2nd level of the quadri direttivi and for the aree professionali, 7 for the 3rd and 4th level of the quadri; 12 (9 for the 3rd and 4th level of the quadri) for the staff in service on 31 December 1997 (seniority_increments.in_service_cohort), read from the stated employment period. Each scatto carries the importo ex ristrutturazione tabellare (artt. 100 and 112, 'per ciascuno scatto di anzianità', Allegato A punto 3). The 1997 cohort is a closed historical group, so its residual items are stated by the caller (maintainer criterion of 2026-12-06 on rare and historical cases): the 'ulteriore aumento periodico' that artt. 101 and 113 grant 'più' the 12 scatti ('ULTERIORE SCATTO DOPO LA MATURAZIONE DEL 12°', 13 mensilità: 8.68 for the quadri direttivi and the 3a area, 7.35 for the 2a area 2nd level, 6.19 for the 1st level, 6.69 for the 1a area) is an IndividualElement with code 'ulteriore_aumento_periodico', not absorbable, on the extra months, from the month after the 12th scatto matures; the scatti matured before the triennial cadence of 2001 and the 30-month scatto in progress at that change are stated through SeniorityFact.earned. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): 'dopo la maturazione del 12°' gives no further wait, so the increase is due from the month after the 12th scatto matures, not one more cadence later; a quadro of the 3rd or 4th level (9 scatti by art. 101) is owed it when the 12th scatto matured before the promotion, which is why Allegato A lists those levels.
+    
+    LOYALTY AWARD (art. 102, testo coordinato of 19 December 2024, PDF p. 116, https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf, sha256 3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429): 'Al compimento dei 25 anni di anzianità di servizio complessivamente maturati nel movimento, ai quadri direttivi di 3° e 4° livello' 90.66% of one month of the enumerated items, paid 'nel mese di maturazione' (parameters.loyalty_premium). The base is the stipendio and the scatti of the chain (the importo ex ristrutturazione included) and only the allowances the caller states under the codes of base_allowances: 'assegno_ex_differenza_valore_scatto' and 'assegno_ex_differenza_tabelle' (art. 45, ad personam for the staff in service on 31 December 2000), 'speciale_indennita_vice_direttore' and 'indennita_preposto_succursale' (Allegato A punti 7 and 8), 'ulteriore_aumento_periodico' (a scatto); any other element, a superminimo included, stays out. The service in the movement is SeniorityFact.career_months when stated (service_basis 'career'), else the recognised service of Employment.seniority. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): 'complessivamente' sums the service at every BCC and Cassa Rurale, breaks included, which the caller states in the career months. Explicit text: the award is owed only to a quadro of the 3rd or 4th level in the month of the 25th year; a later promotion does not pay it.
     
 
 ## Raw data

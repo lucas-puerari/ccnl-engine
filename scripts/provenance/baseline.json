@@ -330,10 +330,6 @@
       "bancari-abi/apprentice_net_equivalent_allowance",
       "bancari-abi/scatti_freeze_2013_2014"
     ],
-    "agreement/bcc-credito-cooperativo.json": [
-      "bcc-credito-cooperativo/movement_loyalty_award",
-      "bcc-credito-cooperativo/pre_1998_cohort_scatti"
-    ],
     "agreement/ced-assoced.json": [
       "ced-assoced/conditional_allowances_title_xxiii",
       "ced-assoced/fixed_night_shift_allowance",

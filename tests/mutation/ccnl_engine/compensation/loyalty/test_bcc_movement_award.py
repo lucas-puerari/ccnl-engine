@@ -5,6 +5,7 @@ At the 25-year movement milestone, 0.9066 x 2,000 = EUR 1,813.20;
 chain is only an approximation of the enumerated Art. 102 pay components.
 """
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -13,6 +14,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.loyalty.rules import loyalty_premium
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -48,6 +50,7 @@ def test_movement_milestone_only_in_qualifying_month_and_levels() -> None:
         early_hours={},
         dismissal_pro_rata=False,
         manual_hours=None,
+        base_allowances=None,
         provenance=SimpleNamespace(location=SimpleNamespace(section="Art. 102")),
     )
     ctx.request.level_code = "QD3"
@@ -73,9 +76,9 @@ def test_movement_milestone_only_in_qualifying_month_and_levels() -> None:
 
 
 def test_bundled_bcc_qd3_movement_award() -> None:
-    """EUR 4,396.88 + 7 x EUR 95.31 = EUR 5,064.05.
+    """EUR 4,396.88 + 7 x EUR 109.61 (95.31 + 14.30 ex ristrutturazione) = 5,164.15.
 
-    The QD3 award is 0.9066 x 5,064.05 = EUR 4,591.07 in April;
+    The QD3 award is 0.9066 x 5,164.15 = EUR 4,681.82 in April;
     an area worker, or a QD3 with only 24 years, receives EUR 0.
     This excludes unprovided individual allowances.
     """
@@ -101,9 +104,62 @@ def test_bundled_bcc_qd3_movement_award() -> None:
             item.amount for item in result.pay_items if item.kind == "bonus_earning"
         ]
 
-    assert run("QD3", date(2001, 4, 15)) == [Decimal("4591.07")]
+    assert run("QD3", date(2001, 4, 15)) == [Decimal("4681.82")]
     assert run("3AP3", date(2001, 4, 15)) == []
     assert run("QD3", date(2002, 4, 15)) == []
+
+
+def _bundled_award(
+    seniority: SeniorityFact, elements: tuple[IndividualElement, ...] = ()
+) -> list[Decimal]:
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(20)),
+            period_id=PeriodId(2026, 4),
+            payment_date=date(2026, 4, 27),
+            ccnl_id="bcc-credito-cooperativo",
+            level_code="QD3",
+            opening_state=PeriodState.zero(),
+            roles=frozenset(),
+            events=(),
+            employment_period=EmploymentPeriod(started_on=date(2010, 7, 15)),
+            seniority=seniority,
+            individual_elements=elements,
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    return [item.amount for item in result.pay_items if item.kind == "bonus_earning"]
+
+
+def test_bundled_bcc_award_takes_only_the_enumerated_elements() -> None:
+    """0.9066 x (5,164.15 + 220.00 preposto) = EUR 4,881.27.
+
+    The superminimo of EUR 500 is not among the items of art. 102.
+    """
+    elements = (
+        IndividualElement(code="indennita_preposto_succursale", monthly=Decimal(220)),
+        IndividualElement(code="superminimo", monthly=Decimal(500)),
+    )
+    service = SeniorityFact.since(date(2001, 4, 15), SenioritySource.PAYSLIP)
+    assert _bundled_award(service, elements) == [Decimal("4881.27")]
+
+
+def test_bundled_bcc_award_counts_the_movement_career() -> None:
+    """QD3 since July 2020 (68 months on 15 March 2026), 299 movement months.
+
+    The 300th month of the movement falls on 15 April 2026; one scatto
+    since the nomina: 0.9066 x (4,396.88 + 109.61) = EUR 4,085.58. Without
+    the career the 69 months of the scatti pay nothing.
+    """
+    since_nomina = SeniorityFact(
+        months=68,
+        as_of=date(2026, 3, 15),
+        source=SenioritySource.EMPLOYER_RECORDS,
+        career_months=299,
+    )
+    assert _bundled_award(since_nomina) == [Decimal("4085.58")]
+    assert _bundled_award(replace(since_nomina, career_months=None)) == []
 
 
 @pytest.mark.parametrize(
@@ -125,6 +181,7 @@ def test_recognised_service_requires_active_milestone(case: str) -> None:
         early_hours={},
         dismissal_pro_rata=False,
         manual_hours=None,
+        base_allowances=None,
         provenance=SimpleNamespace(location=SimpleNamespace(section="Art. 102")),
     )
     ctx.request.level_code = "QD3"
