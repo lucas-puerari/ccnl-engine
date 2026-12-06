@@ -84,7 +84,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->7281<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->7347<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -119,7 +119,7 @@ Without the residence or the family, each run also carries a
 the capabilities the engine does not compute (INAIL, health funds, maternity,
 ...) do not apply to an ordinary month or are outside the request (see the
 [capability matrix](../contracts/capability-matrix.md)). The bundle holds
-<!-- trust:rules-missing -->0<!-- /trust:rules-missing --> `missing` rules
+<!-- trust:rules-missing -->8<!-- /trust:rules-missing --> `missing` rules
 (see [Provenance](provenance.md#current-counts)); a run that reads one also
 raises a `rule_source_missing` issue and is `incomplete`.
 
@@ -203,7 +203,7 @@ is `False` on its closing state). See
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->321<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->320<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
 amount, and <!-- trust:limitations-engine -->33<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
@@ -220,10 +220,10 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->341<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->340<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->204<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-yes -->203<!-- /trust:simplification-yes --> `yes`,
 <!-- trust:simplification-unknown -->84<!-- /trust:simplification-unknown --> `unknown`
 and <!-- trust:simplification-no -->53<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
@@ -233,7 +233,7 @@ bundle build fails on an unmapped note.
 A limitation applies to a run only when its predicate holds. Its trigger
 classifies it by obligation:
 
-- <!-- trust:limitations-owed -->12<!-- /trust:limitations-owed -->
+- <!-- trust:limitations-owed -->10<!-- /trust:limitations-owed -->
   limitations are `owed`: an amount the CCNL owes for every worker it scopes
   that the engine does not compute (a health or bilateral fund, a provincial
   element owed in every province). They apply to every run of the CCNL
@@ -246,7 +246,7 @@ classifies it by obligation:
 - an engine limitation applies only when the run takes its code path, and the
   run records the traversal (an apprentice in a midpoint period of a CCNL
   whose midpoint components are unsourced);
-- <!-- trust:limitations-outside-input -->155<!-- /trust:limitations-outside-input -->
+- <!-- trust:limitations-outside-input -->156<!-- /trust:limitations-outside-input -->
   limitations depend on a fact the request cannot express (a hire date before
   a transitional regime, a fund the worker joins, a sector section): they are
   documented on the contract page and never recorded on a run. An amount

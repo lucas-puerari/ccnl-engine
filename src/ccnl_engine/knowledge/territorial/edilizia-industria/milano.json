@@ -1,0 +1,2496 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-MI",
+    "IT-LO",
+    "IT-MB"
+  ],
+  "description": "Cassa Edile di Milano, Lodi, Monza e Brianza (CCNL edilizia industria)",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "document_id": "cassa-edile-milano-paghe-2026-01",
+      "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+      "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+    },
+    {
+      "document_id": "cassa-edile-milano-paghe-2026-03",
+      "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+      "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+    },
+    {
+      "document_id": "cassa-edile-milano-contributi-2026",
+      "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+      "kind": "altro",
+      "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+      "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "1.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "allievo conducente rulli compressori stradali 6,17 1,16 3,02 10,35 0,51 1,91 0,25 13,02 0,0685",
+                  "page": "3",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "OPERAI COMUNI - 1° LIVELLO 6,46 1,16 3,02 10,64 0,53 1,97 0,25 13,39 0,0685 O1",
+                  "page": "1",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "1.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "linoleum, aiutante posatore di pavimenti o di 7,22 1,35 3,05 11,62 0,58 2,15 0,29 14,64 0,0801",
+                  "page": "2",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "OPERAI QUALIFICATI - 2° LIVELLO 7,56 1,35 3,05 11,96 0,59 2,21 0,29 15,05 0,0801 O2",
+                  "page": "1",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "1.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "posatore di pavimenti in legno (parchetti), posatore di 8,02 1,50 3,06 12,58 0,62 2,33 0,32 15,85 0,0890",
+                  "page": "1",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "OPERAI SPECIALIZZATI - 3° LIVELLO 8,40 1,50 3,06 12,96 0,64 2,40 0,32 16,32 0,0890 O3",
+                  "page": "1",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "1.61",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "OPERAI DI 4° LIVELLO 8,64 1,61 3,07 13,32 0,66 2,46 0,35 16,79 0,0959",
+                  "page": "1",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.61",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "OPERAI DI 4° LIVELLO 9,04 1,61 3,07 13,72 0,68 2,54 0,35 17,29 0,0959 O4",
+                  "page": "1",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "percentage_base": true,
+      "apprenticeship_pct_relevant": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-paghe-2026-01",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+            "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+          },
+          "quote": "allievo conducente rulli compressori stradali 6,17 1,16 3,02 10,35 0,51 1,91 0,25 13,02 0,0685",
+          "page": "3",
+          "section": "Operai, column 2"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per ordinary hour actually worked, at most 173 a month (accordo provinciale 18 febbraio 2026). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "allievo conducente rulli compressori stradali 6,17 1,16 3,02 10,35 0,51 1,91 0,25 13,02 0,0685",
+                  "page": "3",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "OPERAI COMUNI - 1° LIVELLO 6,46 1,16 3,02 10,64 0,53 1,97 0,25 13,39 0,0685 O1",
+                  "page": "1",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "linoleum, aiutante posatore di pavimenti o di 7,22 1,35 3,05 11,62 0,58 2,15 0,29 14,64 0,0801",
+                  "page": "2",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "OPERAI QUALIFICATI - 2° LIVELLO 7,56 1,35 3,05 11,96 0,59 2,21 0,29 15,05 0,0801 O2",
+                  "page": "1",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "posatore di pavimenti in legno (parchetti), posatore di 8,02 1,50 3,06 12,58 0,62 2,33 0,32 15,85 0,0890",
+                  "page": "1",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "OPERAI SPECIALIZZATI - 3° LIVELLO 8,40 1,50 3,06 12,96 0,64 2,40 0,32 16,32 0,0890 O3",
+                  "page": "1",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "OPERAI DI 4° LIVELLO 8,64 1,61 3,07 13,32 0,66 2,46 0,35 16,79 0,0959",
+                  "page": "1",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "OPERAI DI 4° LIVELLO 9,04 1,61 3,07 13,72 0,68 2,54 0,35 17,29 0,0959 O4",
+                  "page": "1",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "tfr_relevant": false,
+      "apprenticeship_pct_relevant": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-paghe-2026-01",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+            "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+          },
+          "quote": "allievo conducente rulli compressori stradali 6,17 1,16 3,02 10,35 0,51 1,91 0,25 13,02 0,0685",
+          "page": "3",
+          "section": "Operai, column 7"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly for the months of ordinary work (accordo provinciale 18 febbraio 2026). Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "42.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "1° livello - 4.a categoria primo impiego (**) 1.067,36 185,64 523,20 1.776,20 42,69 1.818,89 10,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "42.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "1° livello - 4.a categoria primo impiego (**) 1.117,36 185,64 523,20 1.826,20 42,69 1.868,89 10,00 I1",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "49.95",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "2° livello - 4.a categoria 1.248,81 215,94 526,76 1.991,51 49,95 2.041,46 11,70",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "49.95",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "2° livello - 4.a categoria 1.307,31 215,94 526,76 2.050,01 49,95 2.099,96 11,70 I2",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "55.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "3° livello - 3.a categoria 1.387,56 241,22 529,49 2.158,27 55,50 2.213,77 13,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "55.50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "3° livello - 3.a categoria 1.452,56 241,22 529,49 2.223,27 55,50 2.278,77 13,00 I3",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "59.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "4° livello - Impiegati di 4° livello 1.494,31 261,62 531,58 2.287,51 59,77 2.347,28 14,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "59.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "4° livello - Impiegati di 4° livello 1.564,31 261,62 531,58 2.357,51 59,77 2.417,28 14,00 I4",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "64.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "5° livello - 2.a categoria 1.601,02 288,74 533,68 2.423,44 64,04 2.487,48 15,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "64.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "5° livello - 2.a categoria 1.676,02 288,74 533,68 2.498,44 64,04 2.562,48 15,00 I5",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "76.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "6° livello - 1.a categoria 1.921,23 347,35 539,96 2.808,54 76,85 2.885,39 18,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "76.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "6° livello - 1.a categoria 2.011,23 347,35 539,96 2.898,54 76,85 2.975,39 18,00 I6",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "85.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "7° livello - quadri (*) e 1.a categoria super 2.134,71 379,43 544,15 3.058,29 85,39 3.143,68 20,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "85.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "7° livello - quadri (*) e 1.a categoria super 2.234,71 379,43 544,15 3.158,29 85,39 3.243,68 20,00 I7",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 5"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "tfr_relevant": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-paghe-2026-01",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+            "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+          },
+          "quote": "1° livello - 4.a categoria primo impiego (**) 1.067,36 185,64 523,20 1.776,20 42,69 1.818,89 10,00",
+          "page": "5",
+          "section": "Impiegati e quadri, column 5"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione impiegati e quadri. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "185.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "1° livello - 4.a categoria primo impiego (**) 1.067,36 185,64 523,20 1.776,20 42,69 1.818,89 10,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "185.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "1° livello - 4.a categoria primo impiego (**) 1.117,36 185,64 523,20 1.826,20 42,69 1.868,89 10,00 I1",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "215.94",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "2° livello - 4.a categoria 1.248,81 215,94 526,76 1.991,51 49,95 2.041,46 11,70",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "215.94",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "2° livello - 4.a categoria 1.307,31 215,94 526,76 2.050,01 49,95 2.099,96 11,70 I2",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "241.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "3° livello - 3.a categoria 1.387,56 241,22 529,49 2.158,27 55,50 2.213,77 13,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "241.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "3° livello - 3.a categoria 1.452,56 241,22 529,49 2.223,27 55,50 2.278,77 13,00 I3",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "261.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "4° livello - Impiegati di 4° livello 1.494,31 261,62 531,58 2.287,51 59,77 2.347,28 14,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "261.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "4° livello - Impiegati di 4° livello 1.564,31 261,62 531,58 2.357,51 59,77 2.417,28 14,00 I4",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "288.74",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "5° livello - 2.a categoria 1.601,02 288,74 533,68 2.423,44 64,04 2.487,48 15,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "288.74",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "5° livello - 2.a categoria 1.676,02 288,74 533,68 2.498,44 64,04 2.562,48 15,00 I5",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "347.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "6° livello - 1.a categoria 1.921,23 347,35 539,96 2.808,54 76,85 2.885,39 18,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "347.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "6° livello - 1.a categoria 2.011,23 347,35 539,96 2.898,54 76,85 2.975,39 18,00 I6",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "379.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "7° livello - quadri (*) e 1.a categoria super 2.134,71 379,43 544,15 3.058,29 85,39 3.143,68 20,00",
+                  "page": "5",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "379.43",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "7° livello - quadri (*) e 1.a categoria super 2.234,71 379,43 544,15 3.158,29 85,39 3.243,68 20,00 I7",
+                  "page": "3",
+                  "section": "Impiegati e quadri, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-05T12:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-05T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "extra_months": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-paghe-2026-01",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+            "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+          },
+          "quote": "1° livello - 4.a categoria primo impiego (**) 1.067,36 185,64 523,20 1.776,20 42,69 1.818,89 10,00",
+          "page": "5",
+          "section": "Impiegati e quadri, column 2"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai, 10.00 EUR a day (contratto provinciale 24 maggio 2022). Indennità sostitutiva di mensa per day of presence, owed only when the employer runs no canteen or equivalent service; the exemption up to 5.29 EUR a day (TUIR art. 51 c. 2 lett. c) is not applied.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-03-01",
+            "value": "10.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-paghe-2026-01",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                  "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                },
+                "quote": "dal 1° settembre 2023, la misura dell'indennità sostitutiva di mensa è pari ad euro 10,00 giornalieri, mentre l'indennità trasporti è pari ad euro 4,82 giornalieri.",
+                "page": "1",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "10.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-paghe-2026-03",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                  "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                },
+                "quote": "Dal 1° settembre 2023 la misura dell'indennità sostitutiva di mensa è pari euro 10,00 giornalieri, mentre l'indennità trasporti è pari ad euro 4,82 giornalieri.",
+                "page": "1",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-paghe-2026-01",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+            "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+          },
+          "quote": "dal 1° settembre 2023, la misura dell'indennità sostitutiva di mensa è pari ad euro 10,00 giornalieri, mentre l'indennità trasporti è pari ad euro 4,82 giornalieri.",
+          "page": "1",
+          "section": "Operai, note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità trasporti operai, 4.82 EUR a day of presence (contratto provinciale 24 maggio 2022); not owed to the operai of lavori ferroviari e tramviari, absorbed by the 15% cantiere ferroviario allowance.",
+      "kind": "daily_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-03-01",
+            "value": "4.82",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-paghe-2026-01",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                  "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                },
+                "quote": "dal 1° settembre 2023, la misura dell'indennità sostitutiva di mensa è pari ad euro 10,00 giornalieri, mentre l'indennità trasporti è pari ad euro 4,82 giornalieri.",
+                "page": "1",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "4.82",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-paghe-2026-03",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                  "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                },
+                "quote": "Dal 1° settembre 2023 la misura dell'indennità sostitutiva di mensa è pari euro 10,00 giornalieri, mentre l'indennità trasporti è pari ad euro 4,82 giornalieri.",
+                "page": "1",
+                "section": "Operai, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-paghe-2026-01",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+            "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+          },
+          "quote": "dal 1° settembre 2023, la misura dell'indennità sostitutiva di mensa è pari ad euro 10,00 giornalieri, mentre l'indennità trasporti è pari ad euro 4,82 giornalieri.",
+          "page": "1",
+          "section": "Operai, note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa impiegati e quadri, 160.78 EUR a month (contratto provinciale 24 maggio 2022); not paid on the extra months.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-03-01",
+            "value": "160.78",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-paghe-2026-01",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                  "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                },
+                "quote": "dal 1° settembre 2023, la misura dell'indennità sostitutiva di mensa è pari a euro 160,78 mensili, mentre l'indennità trasporti è pari ad euro 90,56 mensili.",
+                "page": "5",
+                "section": "Impiegati e quadri, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "160.78",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-paghe-2026-03",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                  "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                },
+                "quote": "Dal 1° settembre 2023 la misura dell'indennità sostitutiva di mensa è pari ad euro 160,78 mensili, mentre l'indennità trasporti è pari ad euro 90,56 mensili.",
+                "page": "3",
+                "section": "Impiegati e quadri, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-paghe-2026-01",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+            "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+          },
+          "quote": "dal 1° settembre 2023, la misura dell'indennità sostitutiva di mensa è pari a euro 160,78 mensili, mentre l'indennità trasporti è pari ad euro 90,56 mensili.",
+          "page": "5",
+          "section": "Impiegati e quadri, note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità trasporti impiegati e quadri, 90.56 EUR a month (contratto provinciale 24 maggio 2022); not paid on the extra months.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-03-01",
+            "value": "90.56",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-paghe-2026-01",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                  "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                },
+                "quote": "dal 1° settembre 2023, la misura dell'indennità sostitutiva di mensa è pari a euro 160,78 mensili, mentre l'indennità trasporti è pari ad euro 90,56 mensili.",
+                "page": "5",
+                "section": "Impiegati e quadri, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "90.56",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-paghe-2026-03",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                  "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                },
+                "quote": "Dal 1° settembre 2023 la misura dell'indennità sostitutiva di mensa è pari ad euro 160,78 mensili, mentre l'indennità trasporti è pari ad euro 90,56 mensili.",
+                "page": "3",
+                "section": "Impiegati e quadri, note"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-03-01"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-paghe-2026-01",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+            "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+          },
+          "quote": "dal 1° settembre 2023, la misura dell'indennità sostitutiva di mensa è pari a euro 160,78 mensili, mentre l'indennità trasporti è pari ad euro 90,56 mensili.",
+          "page": "5",
+          "section": "Impiegati e quadri, note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (Previdenze sociali, Cassa Edile di Milano)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-contributi-2026",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+                  "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+                },
+                "quote": "Previdenze sociali (5) | 1,875% | 0,375% | 2,250%",
+                "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-contributi-2026",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+                  "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+                },
+                "quote": "Previdenze sociali (5) | 1,875% | 0,375% | 2,250%",
+                "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-contributi-2026",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+            "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+          },
+          "quote": "Previdenze sociali (5) | 1,875% | 0,375% | 2,250%",
+          "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+      }
+    },
+    {
+      "code": "fondo_mutualizzazione_prevedi",
+      "description": "Fondo MIPI, mutualizzazione imprese previdenza integrativa (Cassa Edile di Milano)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-contributi-2026",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+                  "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+                },
+                "quote": "Fondo MIPI - Mutualizzazione Imprese Previdenza Integrativa (2) | 0,100% | - | 0,100%",
+                "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-contributi-2026",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+            "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+          },
+          "quote": "Fondo MIPI - Mutualizzazione Imprese Previdenza Integrativa (2) | 0,100% | - | 0,100%",
+          "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+      }
+    },
+    {
+      "code": "istruzione_professionale",
+      "description": "Istruzione professionale (Cassa Edile di Milano)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-contributi-2026",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+                  "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+                },
+                "quote": "Istruzione professionale | 1,000% | - | 1,000%",
+                "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-contributi-2026",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+            "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+          },
+          "quote": "Istruzione professionale | 1,000% | - | 1,000%",
+          "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+      }
+    },
+    {
+      "code": "fondo_giovani_imprenditori",
+      "description": "Fondo per la formazione dei giovani imprenditori edili industriali (Cassa Edile di Milano)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0015",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-contributi-2026",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+                  "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+                },
+                "quote": "Fondo per la formazione dei giovani imprenditori edili industriali (3) | 0,150% | - | 0,150%",
+                "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-contributi-2026",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+            "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+          },
+          "quote": "Fondo per la formazione dei giovani imprenditori edili industriali (3) | 0,150% | - | 0,150%",
+          "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Fondo territoriale per la qualificazione del settore (Cassa Edile di Milano)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-contributi-2026",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+                  "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+                },
+                "quote": "Fondo territoriale per la qualificazione del settore (4) | 0,200% | - | 0,200%",
+                "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-contributi-2026",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+            "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+          },
+          "quote": "Fondo territoriale per la qualificazione del settore (4) | 0,200% | - | 0,200%",
+          "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Fondo prepensionamenti (Cassa Edile di Milano)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-milano-contributi-2026",
+                  "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+                  "kind": "altro",
+                  "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+                  "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+                },
+                "quote": "Fondo prepensionamenti (6) | 0,200% | - | 0,200%",
+                "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-05T12:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-05T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "effective_from": "2026-01-01"
+              },
+              "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-milano-contributi-2026",
+            "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: percentuali contributi in vigore dal 1 gennaio 2026 (pagina web)",
+            "kind": "altro",
+            "url": "https://www.cassaedilemilano.it/imprese/contributi-in-vigore/",
+            "sha256": "e859089abcb7348d96466af031f364e7779b0af3742e938cc5269c4df0966d22"
+          },
+          "quote": "Fondo prepensionamenti (6) | 0,200% | - | 0,200%",
+          "section": "Percentuali contributi in vigore dal 1° gennaio 2026"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-05T12:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-05T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "effective_from": "2026-01-01"
+        },
+        "transformation": "Rate of the line, on the base of the NOTE: 'Le aliquote contributive si computano sui seguenti elementi della retribuzione: paga base di fatto, ex indennità di contingenza, indennità territoriale di settore'."
+      }
+    }
+  ]
+}

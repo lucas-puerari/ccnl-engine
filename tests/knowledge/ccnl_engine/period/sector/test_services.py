@@ -163,12 +163,13 @@ _DMO_OWED = frozenset({"contractual_funds"})
 _FIPE_OWED = frozenset({"contractual_funds"})
 _RISTORAZIONE_OWED = frozenset({"contractual_funds"})
 _CONFAPI_OWED = frozenset({"contractual_funds"})
-_EDILIZIA_IMPIEGATI_OWED = frozenset({
-    f"{_EDILIZIA_IMPIEGATI}/provincial_production_premium"
-})
+#: The oracles of the ANCE CCNLs leave the provincial elements out: the
+#: scenarios state no work province, so the run leaves them out too and
+#: names the missing fact, owed like an open limitation.
+_EDILIZIA_IMPIEGATI_OWED = frozenset({"work_province"})
 _EDIL_OWED = frozenset({
-    f"{_EDIL}/cassa_edile_contribution",
-    f"{_EDIL}/territorial_sector_allowance",
+    f"{_EDIL}/cassa_edile_contribution_partial",
+    "work_province",
 })
 
 SCENARIOS = {

@@ -13,10 +13,19 @@ from ccnl_engine.territorial.loaders import load_territorial_tables, parse_table
 from tests.mutation.ccnl_engine.territorial.builders import FAMILY, document
 
 
-def test_the_bundle_holds_no_table_yet() -> None:
-    """No CCNL declares a family: the bundle lists no territorial resource."""
+def test_the_bundle_holds_the_tables_of_six_casse_edili() -> None:
+    """Edilizia industria: one table a Cassa, Milano covering Lodi and Monza."""
     load_territorial_tables.cache_clear()
-    assert load_territorial_tables(FAMILY) == ()
+    provinces = [sorted(t.provinces) for t in load_territorial_tables(FAMILY)]
+    assert provinces == [
+        ["IT-AL"],
+        ["IT-LO", "IT-MB", "IT-MI"],
+        ["IT-MO"],
+        ["IT-NA"],
+        ["IT-RM"],
+        ["IT-TO"],
+    ]
+    assert load_territorial_tables("another-family") == ()
 
 
 def test_tables_keep_their_order() -> None:

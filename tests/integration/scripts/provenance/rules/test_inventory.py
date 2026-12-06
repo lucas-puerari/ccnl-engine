@@ -45,3 +45,17 @@ def test_the_insured_absences_are_in_the_inventory() -> None:
         "extraordinary_leave",
         "injury",
     }
+
+
+def test_each_element_of_a_provincial_table_is_a_rule() -> None:
+    """An allowance feeds the territorial supplement, a fund rate the funds."""
+    rules = {
+        rule.path: rule
+        for rule in inventory()
+        if rule.file == "territorial/edilizia-industria/roma.json"
+    }
+
+    assert rules["elements[0:its]"].status == "missing"
+    assert rules["elements[0:its]"].capabilities == ("territorial_supplement",)
+    fund = rules["elements[8:cassa_edile_contributi]"]
+    assert (fund.status, fund.capabilities) == ("verified", ("contractual_funds",))

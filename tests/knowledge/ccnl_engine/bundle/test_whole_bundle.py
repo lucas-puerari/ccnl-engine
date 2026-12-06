@@ -31,6 +31,7 @@ from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from ccnl_engine.surtax.loaders import load_surtax_rules
 from ccnl_engine.tax_credit.somma_esente.loaders import load_somma_esente_rules
 from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
+from ccnl_engine.territorial.loaders import load_territorial_tables
 from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
 from scripts.provenance.rules import KNOWLEDGE_DIR
 
@@ -69,6 +70,7 @@ _LOADERS: dict[str, Callable[[dict[str, Any]], object]] = {
     "tax_credit/somma_esente": lambda r: load_somma_esente_rules(r["year"]),
     "irpef/work_deduction": lambda r: load_work_deduction_rules(r["year"]),
     "variable_pay": lambda r: load_variable_pay_rules(r["year"]),
+    "territorial": lambda r: load_territorial_tables(r["path"].split("/")[1]),
 }
 
 

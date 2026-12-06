@@ -121,7 +121,7 @@ def _allowance(
         hourly=series if hourly else None,
         months_per_year=None if element.extra_months else _MONTHS,
         tfr_relevant=element.tfr_relevant,
-        territorial=True,
+        territorial=element.percentage_base,
         provenance=element.provenance,
     )
     declared = element.apprenticeship_pct_relevant
