@@ -3,54 +3,6 @@
   "ccnl_id": "sanita-privata-aiop-aris",
   "requirements": [
     {
-      "id": "daily_rotating_shift_allowances",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "DAILY ROTATING SHIFT ALLOWANCES (Art. 61(c), p. 91): EUR 4.50 per counted actual service day for eligible staff stably rotating across three shifts, or EUR 2.06 for eligible staff stably alternating scheduled morning and afternoon shifts; these rates are mutually exclusive. Caller-stated roles assert both the qualifying profile and stable monthly rotation; night-hour facts do not establish either. The PDF cover prints 8 October 2020 and Art. 4 makes effects start the following day, 9 October 2020.",
-      "calculation": "ccnl/sanita-privata-aiop-aris:coverage.notes",
-      "state": "absent",
-      "remediation": "Caller must verify qualifying profile, scheduled service and stable monthly rotation before stating a rotation role; no automatic inference from night hours. The engine does not independently verify qualifying roles or stable rotation.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-privata-aiop-aris/daily_rotating_shift_allowances"
-        ]
-      }
-    },
-    {
-      "id": "enterprise_on_call_adoption_profiles",
-      "institute": "standby",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "ENTERPRISE ON-CALL ADOPTION AND COVERED PROFILES (Art. 60, p. 89): enterprise-level evaluation and regulation, after consultation, defines the profiles involved. The caller asserts the enterprise has adopted the service and the worker is covered by submitting on-call events; the engine does not verify the enterprise agreement or profile eligibility.",
-      "calculation": "ccnl/sanita-privata-aiop-aris:coverage.notes",
-      "state": "absent",
-      "remediation": "Verify the enterprise-level adoption and covered profiles before submitting on-call events; add qualifying facts if automated validation is needed.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-privata-aiop-aris/enterprise_on_call_adoption_profiles"
-        ]
-      }
-    },
-    {
-      "id": "frozen_individual_seniority",
-      "institute": "seniority",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 56 freezes the worker's RIA balance acquired by 31 December 1993; maximum_count=0 stops new accrual but does not provide the balance. Supply the actual preserved monthly balance as IndividualElement(code='frozen_ria', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). It is paid monthly and included in the Art. 58 daily/hourly base and Art. 66 thirteenth; Art. 73 applies the ordinary TFR base. No national amount is specified.",
-      "calculation": "ccnl/sanita-privata-aiop-aris:coverage.notes",
-      "state": "absent",
-      "remediation": "Require the worker's actual frozen monthly RIA balance as an individual element; without that fact, no historical amount can be inferred.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sanita-privata-aiop-aris/frozen_individual_seniority"
-        ]
-      }
-    },
-    {
       "id": "shift_on_call_allowances",
       "institute": "overtime",
       "variant": "all",

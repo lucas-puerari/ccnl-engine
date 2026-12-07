@@ -15,6 +15,9 @@ if TYPE_CHECKING:
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
     from ccnl_engine.working_time.models import TimeSupplements
 
+#: Code of the seniority increments in ``TimeSupplements.hourly_base_excluded``.
+_SENIORITY = "seniority"
+
 
 def base_record(
     supplements: TimeSupplements | None, level: Level | None
@@ -89,8 +92,10 @@ def components(
     """Return the monthly pay elements ``method`` names, from ``chain``.
 
     Returns:
-        The base salary, then the seniority, then each cash allowance not
-        ``excluded``, as far as the method reaches.
+        The base salary, then the seniority unless ``excluded`` names it
+        (Edilizia artigianato art. 57: the items of art. 48 but the scatti),
+        then each cash allowance not ``excluded``, as far as the method
+        reaches.
     """
     found: list[tuple[str, Decimal]] = [("base_salary", chain.base)]
     if method is HourlyBaseMethod.MINIMO_TABELLARE:
@@ -107,7 +112,8 @@ def components(
             if a.code == "CONTINGENZA" and not a.in_kind and not a.individual
         )
         return tuple(found)
-    found.append(("seniority", chain.seniority))
+    if _SENIORITY not in excluded:
+        found.append((_SENIORITY, chain.seniority))
     if method is HourlyBaseMethod.GROSS_INCL_ALLOWANCES:
         found.extend(
             (a.code, v)
