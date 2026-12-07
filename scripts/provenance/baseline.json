@@ -15,9 +15,6 @@
     "agreement/forze-polizia-ordinamento-civile.json": {
       "additional_months[2022-04-01]": "assumed"
     },
-    "agreement/lapidei-industria.json": {
-      "additional_months[2022-12-31]": "assumed"
-    },
     "agreement/legno-arredamento-federlegno.json": {
       "additional_months[2023-07-01]": "assumed"
     },
@@ -404,10 +401,6 @@
       "forze-polizia-ordinamento-civile/assegno_funzionale_conditions_and_special_ranks",
       "forze-polizia-ordinamento-civile/renewal_2025_2027_pending_dpr"
     ],
-    "agreement/lapidei-industria.json": [
-      "lapidei-industria/apprenticeship_passthrough",
-      "lapidei-industria/daily_divisor_25"
-    ],
     "agreement/legno-arredamento-federlegno.json": [
       "legno-arredamento-federlegno/renewal_2026_ipotesi"
     ],
@@ -495,7 +488,6 @@
       "vigilanza-privata-federdat-sf/ordinary_hours_premiums"
     ],
     "limitation/engine.json": [
-      "apprenticeship_pct_undeclared_components",
       "parental_hourly_ccnl_rule",
       "sickness_cumulation_window",
       "sunday_holiday_ccnl_clause",
