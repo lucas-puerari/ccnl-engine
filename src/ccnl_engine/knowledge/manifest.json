@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "d79c0e6d2f3e5fa37a0d9cb3486f130176d806cbeb3dbaadd549ed55b155ec3b",
+      "source_hash": "214cf6473961b9664eb6e2ad335f8e6cd645b2752e858bb6b05e284c3f6b2f34",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"

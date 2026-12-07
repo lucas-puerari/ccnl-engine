@@ -8154,7 +8154,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "d79c0e6d2f3e5fa37a0d9cb3486f130176d806cbeb3dbaadd549ed55b155ec3b"
+    "source_hash": "214cf6473961b9664eb6e2ad335f8e6cd645b2752e858bb6b05e284c3f6b2f34"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -8758,11 +8758,11 @@
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
             "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
           },
-          "page": "63-64",
-          "section": "Art. 48 - Retribuzione oraria, modalità di corresponsione della retribuzione, settore tessile-abbigliamento-moda",
-          "quote": "b) Agli operai che abbiano prestato la loro opera per un periodo inferiore ad un mese, o comunque per parte dell'orario contrattuale, verrà detratta una quota di retribuzione proporzionale alle ore non lavorate. Le quote relative alle ore normali non lavorate, o comunque non retribuibili, nell'ambito dell'orario contrattuale, saranno calcolate applicando il seguente rapporto (riferito al singolo lavoratore): retribuzione di fatto mensile / ore lavorative del mese"
+          "page": "62",
+          "section": "Art. 48 - Determinazione della retribuzione oraria, settore tessile-abbigliamento-moda",
+          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173. [...] Per procedere alle detrazioni si opererà secondo la seguente formula: retribuzione mensile / ore lavorative del mese. Per ore lavorative del mese si intendono quelle che si sarebbero prestate secondo l'intero orario contrattuale come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)."
         },
-        "transformation": "The unpaid hours are deducted at the monthly pay over the working hours of the month, 'come se non ci fossero assenze di alcun genere': by_month_hours. The calzature, pelli e cuoio and giocattoli sections print the same formula.",
+        "transformation": "Art. 48 of the parte generale, for every category of the tessile sector: the unpaid hours are deducted at the monthly pay over the working hours of the month, as if there were no absences: by_month_hours. The calzature, pelli e cuoio and giocattoli sections print the same formula; the operai 'modalità di corresponsione' (PDF p. 64) repeat it.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
