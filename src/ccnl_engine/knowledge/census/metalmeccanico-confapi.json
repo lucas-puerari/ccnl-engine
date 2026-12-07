@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "metalmeccanico-confapi",
-  "requirements": [
-    {
-      "id": "child_sickness_and_oncological_permits",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 58 bis and Art. 55 bis: the child sickness indemnity from 2027 and the oncological permits.",
-      "calculation": "ccnl/metalmeccanico-confapi:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the indemnity of Art. 58 bis and the permits of Art. 55 bis.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-confapi/child_sickness_and_oncological_permits"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

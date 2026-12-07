@@ -213,7 +213,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 58 bis and Art. 55 bis: the child sickness indemnity from 2027 and the oncological permits.",
+        "text": "Art. 58 bis: the child sickness leave of up to 3 days a year for a child up to 4 years is paid 50% from 2027 and 80% from 2028 (AbsenceEvent.reason child_sickness, absence_rules.paid_reasons). Art. 55 bis: the ten hours of oncological permits keep the normal pay (no absence is recorded).",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -221,7 +221,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the indemnity of Art. 58 bis and the permits of Art. 55 bis."
+          "remediation": "Resolved (2026-12-07): absence_rules.paid_reasons child_sickness on AbsenceEvent.reason; the oncological permit hours are paid as worked hours.",
+          "status": "resolved"
         }
       },
       {
@@ -347,6 +348,11 @@
           "remediation": "Resolved (2026-12-07): extra_hours of 4 in 2027-2028 on the role production_unit_50 (general criteria 1 and 2).",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "info",
+        "text": "ONCOLOGICAL PERMITS (art. 55 bis, ipotesi of 4 June 2026, PDF p. 29; L. 106/2025 art. 2, from 1 January 2026): ten more hours a year for visits and treatments of a worker, or of the parent of a minor child, with an oncological or invalidating illness (74%): 'Per tali permessi sarà riconosciuta un’integrazione a carico azienda fino al raggiungimento della normale retribuzione che avrebbe percepito se avesse lavorato.' The worker keeps the normal pay of the hours: the run records no absence for them. The indemnity of art. 2 c. 2 the employer advances and recovers from the contributions (c. 3) is part of that pay; the 24-month congedo is unpaid (AbsenceEvent, suspends_accrual).",
+        "capability": "sickness"
       }
     ]
   },
@@ -3335,7 +3341,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "948f1f97020d4c46a523eeb888e865591057adc2f97a260909b40d222c0d2342",
+    "source_hash": "4af00ab4586a87d281207a46cba91225acbe27e2e472540c78efcb31eca166f2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4340,7 +4346,50 @@
           "effective_from": "2021-06-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "paid_reasons": [
+        {
+          "reason": "child_sickness",
+          "shares": [
+            {
+              "valid_from": "2027-01-01",
+              "share": "0.5"
+            },
+            {
+              "valid_from": "2028-01-01",
+              "share": "0.8"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionmeccanica-ipotesi-rinnovo-2026-06-04",
+                "title": "Ipotesi di accordo per il rinnovo del CCNL Unionmeccanica-Confapi 2025-2028, Roma 4 giugno 2026 (signed; ratified 23 July 2026)",
+                "kind": "associazione",
+                "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+                "published_on": "2026-06-04",
+                "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+              },
+              "page": "30",
+              "section": "Art. 58 bis - permessi per la malattia dei figli",
+              "quote": "A decorrere dal 1° gennaio 2027, nell’ambito dei permessi annui previsti dalla normativa vigente per la malattia dei figli, sarà riconosciuta per la malattia dei figli di età non superiore a 4 anni e per un numero massimo annuo di 3 giorni, al genitore, anche adottivo o affidatario, una indennità a carico azienda pari al 50% della normale retribuzione che il lavoratore o lavoratrice avrebbe percepito se avesse prestato normale attività lavorativa. A decorrere dal 1° gennaio 2028 l'indennità di cui sopra sarà pari all’80% della normale retribuzione"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness deducts the pay of its hours less 50% from 2027 and 80% from 2028.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2027-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+            },
+            "note": "The caller gives the reason to the days within the CCNL limit: three days a year for each child of at most 4 years, that is until the day before the fifth birthday, each child apart (maintainer decision of 2026-12-07, general criterion 1: the reading that covers more days)."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
@@ -7974,6 +8023,53 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-metalmeccanico-confapi-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The open items of the completeness report: sickness art. 55, child sickness and oncological permits, PAR, conto ore, flexibility and hours bank, art. 29 shift column, holidays, six-day ferie, standby, IPCA top-up.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+            "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+            "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+            "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+          }
+        ],
+        "findings": [
+          "The renewal of 4 June 2026 lists 4 October in letter b) of art. 32: the holiday top-ups of sickness, maternity and injury no longer exclude it.",
+          "Art. 55: comporto prolungato with its full pay, pay count exclusions and doubled short absences, disability extension of the renewal modelled; the reading of the prolonged pay from the first day is a maintainer decision (general criterion 1).",
+          "Art. 28 reperibilità of 2024-2026 read on the signed verbali; art. 29 shift column and row i; art. 23 flexibility; art. 29 banked hours to the PAR account.",
+          "Art. 21 a) PAR on the production areas, art. 24 steel shift hours paid with the tredicesima, renewal 2027-2028 unit hours; art. 33 six-day ferie; art. 58 bis child sickness days."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.leave_rules",
+          "work_rules.time_supplements",
+          "work_rules.standby_rules",
+          "work_rules.absence_rules",
+          "work_rules.legacy_holiday_payment",
+          "work_rules.insured_absence",
+          "coverage.notes"
         ]
       }
     ],

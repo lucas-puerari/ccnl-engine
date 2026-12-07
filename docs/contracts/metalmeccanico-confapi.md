@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Limits of this contract** | base_salary |
 
 14 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2017-07-03 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi from 1 June 2025 against the signed tables of 19 June 2025, 24 July 2025 and the renewal of 4 June 2026 (pi job). | corrected | Corrected by one to five cents: 1: 1587.26 -> 1587.31; 2: 1752.96 -> 1752.97; 4: 2029.28 -> 2029.27; 5: 2173.76 -> 2173.77; 9: 3023.98 -> 3023.99<br>PAR 2027-2028 for units of at least 50 employees declared as a limitation. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The open items of the completeness report: sickness art. 55, child sickness and oncological permits, PAR, conto ore, flexibility and hours bank, art. 29 shift column, holidays, six-day ferie, standby, IPCA top-up. | corrected | The renewal of 4 June 2026 lists 4 October in letter b) of art. 32: the holiday top-ups of sickness, maternity and injury no longer exclude it.<br>Art. 55: comporto prolungato with its full pay, pay count exclusions and doubled short absences, disability extension of the renewal modelled; the reading of the prolonged pay from the first day is a maintainer decision (general criterion 1).<br>Art. 28 reperibilità of 2024-2026 read on the signed verbali; art. 29 shift column and row i; art. 23 flexibility; art. 29 banked hours to the PAR account.<br>Art. 21 a) PAR on the production areas, art. 24 steel shift hours paid with the tredicesima, renewal 2027-2028 unit hours; art. 33 six-day ferie; art. 58 bis child sickness days. |
 
 ## Salary table
 
@@ -176,12 +177,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (2026-12-07): cumulation.prolonged with its full pay, cumulation.pay_count and cumulation.disability; hospital stays are SicknessEpisode.hospital_stays.
 
-!!! warning "metalmeccanico-confapi/child_sickness_and_oncological_permits · sickness · impact yes · open"
-    Art. 58 bis and Art. 55 bis: the child sickness indemnity from 2027 and the oncological permits.
+!!! note "metalmeccanico-confapi/child_sickness_and_oncological_permits · sickness · impact yes · resolved"
+    Art. 58 bis: the child sickness leave of up to 3 days a year for a child up to 4 years is paid 50% from 2027 and 80% from 2028 (AbsenceEvent.reason child_sickness, absence_rules.paid_reasons). Art. 55 bis: the ten hours of oncological permits keep the normal pay (no absence is recorded).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the indemnity of Art. 58 bis and the permits of Art. 55 bis.
+    **Remediation:** Resolved (2026-12-07): absence_rules.paid_reasons child_sickness on AbsenceEvent.reason; the oncological permit hours are paid as worked hours.
 
 !!! note "metalmeccanico-confapi/apprentice_seniority_credit · base_salary · impact yes · resolved"
     Art. 10 p. 49: 65% of the apprenticeship counts towards the seniority increments of the worker kept on (from 1 November 2018), modelled by apprenticeship_credit_share with the stated SeniorityFact.apprenticeship_months. The text does not say how a fractional credited month is rounded; the engine compares the exact credit with the increment threshold.
@@ -428,6 +429,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     LEAVE, CONTO ORE: the hourly elements of art. 38 are included in the PAR payout at expiry when the caller states hourly_pay_elements (zero confirms none; missing blocks payment). The PAR and the ferie left when the employment ends before the expiry are paid at the termination (work_rules.leave_rules.termination).
     
     SICKNESS (Art. 55 points 2-3, CCNL 3 luglio 2017, PDF pp. 136-138, https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf, sha256 c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad; the renewal of 4 June 2026, PDF pp. 25-28, https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf, sha256 ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53, keeps them): comporto breve of 6, 9 or 12 months up to 3 years of seniority, over 3 to 6, over 6, over 'le assenze complessivamente verificatesi nei tre anni precedenti ogni nuovo ultimo episodio morboso'; 'intera retribuzione globale per i primi 2 mesi e metà retribuzione globale per i 4 mesi successivi' (3 and 6, 4 and 8 above). Modelled as sickness_rules.cumulation over three years, months of 30 days, net basis as before.
+    
+    ONCOLOGICAL PERMITS (art. 55 bis, ipotesi of 4 June 2026, PDF p. 29; L. 106/2025 art. 2, from 1 January 2026): ten more hours a year for visits and treatments of a worker, or of the parent of a minor child, with an oncological or invalidating illness (74%): 'Per tali permessi sarà riconosciuta un’integrazione a carico azienda fino al raggiungimento della normale retribuzione che avrebbe percepito se avesse lavorato.' The worker keeps the normal pay of the hours: the run records no absence for them. The indemnity of art. 2 c. 2 the employer advances and recovers from the contributions (c. 3) is part of that pay; the 24-month congedo is unpaid (AbsenceEvent, suspends_accrual).
     
 
 ## Raw data

@@ -25,7 +25,11 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import absence_decision, resolve_absence
+from ccnl_engine.absence.policies import (
+    absence_decision,
+    resolve_absence,
+    unpaid_part,
+)
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.event.facade import (
@@ -275,9 +279,9 @@ def resolve_work_event(
         return _overtime(event, bands, hourly)
     if isinstance(event, AbsenceEvent):
         if event.hourly_rate is not None:
-            return WorkResolution(event)
+            return WorkResolution(unpaid_part(event, hourly, event.hourly_rate))
         quota = resolve_absence(event, hourly)
-        paid_absence = replace(event, hourly_rate=quota.hourly_rate)
+        paid_absence = unpaid_part(event, hourly, quota.hourly_rate)
         gross = _standard_event_gross(paid_absence)
         return WorkResolution(paid_absence, (absence_decision(quota, hourly, gross),))
     if event.supplement_amount is not None:
