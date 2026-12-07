@@ -54,6 +54,14 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "disability, or certified life-saving therapy related to either condition)"
     ),
     "SicknessEpisode.excluded_comporto_days": absence_is_fact("every sick day counts"),
+    "SicknessEpisode.convalescence": requires_fact(
+        "sickness",
+        "event.convalescence",
+        FactEnforcement.REPORTED,
+        "unknown convalescence after a hospital stay: a CCNL that leaves it "
+        "out of the counts counts its days, with a provisional "
+        "sickness_convalescence_unknown issue",
+    ),
     "SicknessEpisode.prior_worked_days": requires_fact(
         "sickness",
         "event.prior_worked_days",

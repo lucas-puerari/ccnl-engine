@@ -82,7 +82,6 @@ def test_bundled_missing_notes_and_limitations() -> None:
 @pytest.mark.parametrize(
     ("ccnl_id", "features"),
     [
-        ("trasporto-aereo-assaeroporti", ("sickness",)),
         ("chimica-farmaceutica-federchimica", ("overtime",)),
     ],
 )

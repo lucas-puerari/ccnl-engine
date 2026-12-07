@@ -77,6 +77,11 @@ class SicknessSeniorityBand(BaseModel):
         single_comporto_days: Comporto of one illness and the relapses it
             continues, shorter than the window's (Orafi art. 35: 183 of 274);
             a serious illness reaches ``serious_comporto_days`` if longer.
+        extra_steps: Rates of the days of the comporto count past
+            ``single_comporto_days``, by day of the count (Edilizia art. 66:
+            the three months several illnesses add, 'l'intero trattamento
+            economico per il primo mese e del 50% per i mesi restanti'): a
+            day of an extra step takes its rate, not the one of its illness.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -91,6 +96,28 @@ class SicknessSeniorityBand(BaseModel):
     window_days: int | None = Field(default=None, ge=1)
     pay_window_months: int | None = Field(default=None, ge=1)
     steps: tuple[SicknessDayBand, ...] = ()
+    extra_steps: tuple[SicknessDayBand, ...] = ()
+
+    @model_validator(mode="after")
+    def _extra_steps_after_single(self) -> Self:
+        single = self.single_comporto_days
+        if self.extra_steps and (
+            single is None or any(s.day_from <= single for s in self.extra_steps)
+        ):
+            msg = "extra_steps must start after the single_comporto_days"
+            raise ValueError(msg)
+        return self
+
+    def extra_rate(self, count: int) -> Decimal | None:
+        """Return the rate of comporto day ``count`` in an extra step, if any.
+
+        Returns:
+            The rate of the first extra step holding ``count``, ``None``
+            otherwise.
+        """
+        return next(
+            (s.integration_rate for s in self.extra_steps if s.holds(count)), None
+        )
 
     @model_validator(mode="after")
     def _steps_after_full_pay(self) -> Self:
