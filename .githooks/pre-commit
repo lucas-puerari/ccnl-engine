@@ -1,31 +1,39 @@
 #!/usr/bin/env bash
-# Run ruff, mypy, and pytest on staged Python files before committing.
+# Run the fast CI quality gates before committing: ruff, mypy and cognitive
+# complexity, on the same paths as .github/workflows/quality-gates.yml.  The
+# test suite runs once per push, in .githooks/pre-push.
 set -euo pipefail
 
-STAGED=$(git diff --cached --name-only --diff-filter=ACM | grep '\.py$' || true)
+# Any staged change under the checked trees runs the gates: a data file
+# (agreement JSON, census, manifest) can break tests as much as code.
+STAGED=$(git diff --cached --name-only --diff-filter=ACMD \
+  | grep -E '^(src|tests|scripts)/' || true)
 [ -z "$STAGED" ] && exit 0
 
 echo "ruff check..."
-uv run ruff check $STAGED
+uv run ruff check src tests scripts
 
 echo "ruff format --check..."
-uv run ruff format --check $STAGED
+uv run ruff format --check src tests scripts
 
+# Whole trees, as in CI: a change in src can make a type: ignore in an
+# untouched test unused, which mypy on the staged files alone misses.
 echo "mypy..."
-uv run mypy $STAGED
+uv run mypy src tests
+uv run mypy scripts --explicit-package-bases
 
 echo "Lint passed."
 
-echo "pytest (coverage 100%)..."
-# A few workers: every worker loads the whole bundle, and as many workers
-# as cores freeze the machine.  PYTEST_WORKERS overrides it.
-uv run pytest -n "${PYTEST_WORKERS:-2}"
-
-echo "Tests passed."
-
 echo "cognitive complexity..."
-SRC_STAGED=$(echo "$STAGED" | grep -v '^demo/' || true)
-if [ -n "$SRC_STAGED" ]; then
-  uv run complexipy $SRC_STAGED
+PY_STAGED=$(echo "$STAGED" | grep '\.py$' || true)
+if [ -n "$PY_STAGED" ]; then
+  # Deleted files cannot be analysed: keep only the ones still on disk.
+  EXISTING=""
+  for f in $PY_STAGED; do
+    if [ -f "$f" ]; then EXISTING="$EXISTING $f"; fi
+  done
+  if [ -n "$EXISTING" ]; then
+    uv run complexipy $EXISTING
+  fi
 fi
 echo "Cognitive Complexity check passed."

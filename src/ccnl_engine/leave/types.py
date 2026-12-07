@@ -30,11 +30,14 @@ class LeaveBucket(StrEnum):
     ROL = "rol"
     EX_FESTIVITA = "ex_festivita"
     FLESSIBILITA = "flessibilita"
+    GIORNATE_PERMESSO = "giornate_permesso"
+    PATRONO = "patrono"
 
     @property
     def unit(self) -> str:
         """Unit the bucket is counted in: ``"days"`` or ``"hours"``."""
-        return "days" if self is LeaveBucket.FERIE else "hours"
+        by_day = {LeaveBucket.FERIE, LeaveBucket.GIORNATE_PERMESSO}
+        return "days" if self in by_day else "hours"
 
 
 #: Days of a month above which a month fraction counts as a whole month.

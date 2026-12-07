@@ -319,9 +319,6 @@
     }
   },
   "open_limitations": {
-    "agreement/assicurazioni-ania.json": [
-      "assicurazioni-ania/sickness_serious_extensions"
-    ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
       "bancari-abi/apprentice_net_equivalent_allowance",
@@ -427,10 +424,6 @@
     ],
     "agreement/legno-arredamento-federlegno.json": [
       "legno-arredamento-federlegno/renewal_2026_ipotesi"
-    ],
-    "agreement/logistica-trasporto-confetra-viaggiante.json": [
-      "logistica-trasporto-confetra-viaggiante/patron_permit_accrual",
-      "logistica-trasporto-confetra-viaggiante/travelling_allowances"
     ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"

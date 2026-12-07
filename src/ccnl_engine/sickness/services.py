@@ -129,6 +129,8 @@ def _worker(ctx: RunContext) -> SicknessWorker:
         known_from=ctx.opening.accrual.sickness_known_from,
         fixed_term=request.contract_type.type == "fixed_term",
         probation_until=None if period is None else period.probation_until,
+        apprentice=request.contract_type.type == "apprentice",
+        programme_months=getattr(request.contract_type, "programme_months", None),
     )
 
 

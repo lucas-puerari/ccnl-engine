@@ -23,6 +23,9 @@ class SicknessWorker:
         fixed_term: Whether the contract is fixed-term.
         probation_until: Last day of the periodo di prova, ``None`` when
             not stated.
+        apprentice: Whether the contract is an apprenticeship.
+        programme_months: Length in months of the whole apprenticeship,
+            ``None`` when not stated.
     """
 
     seniority: SeniorityFact | None = None
@@ -30,6 +33,8 @@ class SicknessWorker:
     known_from: date | None = None
     fixed_term: bool = False
     probation_until: date | None = None
+    apprentice: bool = False
+    programme_months: int | None = None
 
 
 @dataclass(frozen=True)
