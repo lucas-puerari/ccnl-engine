@@ -229,9 +229,6 @@
       "metalmeccanico-confapi/standby_and_travel",
       "metalmeccanico-confapi/sunday_holiday_and_ex_operai"
     ],
-    "agreement/multiservizi-anip.json": [
-      "multiservizi-anip/multiservizi_hardship_allowance"
-    ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
       "turismo-federalberghi-alberghi-minori/hires_2016_ramp"
     ]

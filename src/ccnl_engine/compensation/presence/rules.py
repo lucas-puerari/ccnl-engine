@@ -19,13 +19,19 @@ def add_daily_presence(
     work_days: int | None,
     site_days: int | None,
     ferie_days: Decimal = Decimal(0),
+    *,
+    tabellare: Decimal = Decimal(0),
+    week_days: int | None = None,
 ) -> MonthlyPayChain:
     """Add actual daily earnings to an already-prorated regular pay chain.
 
     A missing count leaves only the applicable daily earning out; the
     missing-fact issue is reported independently by the employment facts.
     A rule paid on the ferie from a date on or before ``as_of`` adds the
-    ``ferie_days`` taken in the month to its days.
+    ``ferie_days`` taken in the month to its days.  A rule paid as a share
+    of the daily tabellare reads ``tabellare``, the full-time monthly
+    tabellare of the level, and the full-time ``week_days``; its day is
+    rounded to the cent before the days multiply it.
 
     Returns:
         The chain with each payable daily earning added once.
@@ -57,7 +63,10 @@ def add_daily_presence(
             part_time_proportionable=False,
             provenance=rule.provenance,
         )
-        earnings.append((allowance, money(rule.rate.value_at(as_of) * paid)))
+        day = rule.daily_amount(as_of, tabellare, week_days)
+        if rule.tabellare_divisors:
+            day = money(day)
+        earnings.append((allowance, money(day * paid)))
     return replace(chain, allowances=(*chain.allowances, *earnings))
 
 
