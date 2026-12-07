@@ -178,6 +178,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "inexact, without an issue to compare; "
         "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py shows it"
     ),
+    "FixedTerm.planned_months": (
+        "a Chimica sickness episode of a fixed-term contract raises "
+        "MissingRequiredFactError without it: no result to compare; "
+        "tests/mutation/ccnl_engine/sickness/test_chimica_fixed_term.py shows it"
+    ),
     "FixedTerm.qualifying_years": (
         "an OTD run from 2027 raises MissingRequiredFactError without it: no "
         "result to compare; "

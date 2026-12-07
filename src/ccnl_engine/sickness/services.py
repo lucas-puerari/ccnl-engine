@@ -25,7 +25,7 @@ from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import DataIntegrityError
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.sickness.cumulation.worker import SicknessWorker, disabled_of
+from ccnl_engine.sickness.cumulation.worker import worker_of
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.holiday.rules import covered_holidays
 from ccnl_engine.sickness.models import SicknessHistory
@@ -110,29 +110,6 @@ def _employed(ctx: RunContext) -> tuple[date, date] | None:
     return date(year, month, 1), date(year, month, calendar.monthrange(year, month)[1])
 
 
-def _worker(ctx: RunContext) -> SicknessWorker:
-    """Return the facts of the worker a cumulated treatment is counted with.
-
-    Returns:
-        The seniority, the employment, the known sickness history, the
-        probation, the week and the holidays.
-    """
-    request = ctx.request
-    period = request.employment_period
-    return SicknessWorker(
-        seniority=request.seniority,
-        hired_on=None if period is None else period.started_on,
-        known_from=ctx.opening.accrual.sickness_known_from,
-        fixed_term=request.contract_type.type == "fixed_term",
-        probation_until=None if period is None else period.probation_until,
-        apprentice=request.contract_type.type == "apprentice",
-        programme_months=getattr(request.contract_type, "programme_months", None),
-        week_days=request.full_time_week_days,
-        holidays=ctx.repo.load_national_holidays(),
-        disabled=disabled_of(request.roles),
-    )
-
-
 def sickness_terms(ctx: RunContext) -> SicknessTerms:
     """Return the rules and facts the run pays sickness episodes with.
 
@@ -159,7 +136,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             inps=inps,
             inps_cover=cover,
             ccnl=ccnl_rules,
-            worker=_worker(ctx),
+            worker=worker_of(ctx),
             fixed_term=ctx.request.contract_type.type == "fixed_term",
             holidays=covered_holidays(
                 ccnl_rules,

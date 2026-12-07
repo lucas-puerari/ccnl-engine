@@ -28,9 +28,11 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.cumulation import events, term
 from ccnl_engine.sickness.cumulation import extended as ext
 from ccnl_engine.sickness.cumulation import limits as lim
 from ccnl_engine.sickness.cumulation.exclusions import excluded_days
+from ccnl_engine.sickness.cumulation.restart import restart_day
 from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
@@ -104,7 +106,7 @@ class CumulativeTreatment:
         """
         seniority = self.worker.seniority
         months = 0 if seniority is None else seniority.months_at(day)
-        return self.cumulation.band_of(months)
+        return term.band_of(self.cumulation, self.worker, months)
 
     @cached_property
     def band(self) -> SicknessSeniorityBand:
@@ -165,28 +167,11 @@ class CumulativeTreatment:
             return ext.pay_count(self, day, window)
         if lim.pays_over_comporto(self.cumulation):
             return self.comporto_count(day)
-        restart = self._hospital_restart(day)
+        restart = restart_day(self, day)
         if restart is not None:
             return (day - restart).days + 1
         earlier = lim.paid_before(self.cumulation, self.chain[0])
         return earlier + (day - self.episode.started_on).days + 1
-
-    def _hospital_restart(self, day: date) -> date | None:
-        """Return the day the treatment started anew in a hospital stay.
-
-        Returns:
-            The ``hospital_restart_day``-th day of the latest stay of the
-            episode that reached it by ``day``; ``None`` without one.
-        """
-        nth = self.cumulation.hospital_restart_day
-        if nth is None:
-            return None
-        starts = [
-            first + timedelta(days=nth - 1)
-            for first, last in self.episode.hospital_stays or ()
-            if first + timedelta(days=nth - 1) <= min(last, day)
-        ]
-        return max(starts, default=None)
 
     def window_first(self, day: date) -> date:
         """Return the first day of the window of the band that ends on ``day``.
@@ -237,10 +222,14 @@ class CumulativeTreatment:
         first, serious = self.window_first(day), self.special_eligible()
         episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
         days = lim.counter(self.cumulation, self.worker)
-        excluded = lim.hospital_excluded(
+        excluded = events.hospital_left_out(
             self.cumulation, episodes, first, day, serious=serious, days=days
         )
-        therapy = lim.treatment_days(self.rules, episodes, first, day, days)
+        therapy = term.therapy_left_out(
+            self.cumulation,
+            lim.treatment_days(self.rules, episodes, first, day, days),
+            self.comporto_limit(),
+        )
         return self.window_days(day) - excluded - therapy
 
     def comporto_limit(self) -> int:
@@ -260,7 +249,8 @@ class CumulativeTreatment:
             + lim.extra_days(self.cumulation, self.episode),
             self.prolonged_limit(),
         )
-        return lim.capped(self.cumulation, self.worker, limit)
+        limit = lim.capped(self.cumulation, self.worker, limit)
+        return term.disabled_limit(self.cumulation, self.worker.disabled, limit)
 
     def prolonged_limit(self) -> int:
         """Return the comporto prolungato the history reaches, else zero.
@@ -354,7 +344,7 @@ class CumulativeTreatment:
             illness, and its rates.
         """
         single = self._single_limit()
-        rate = self._rate(self.chain_days(day), day)
+        rate = self.paid_rate(day)
         extra = self.band.extra_rate(self.comporto_count(day))
         rate = rate if extra is None else extra
         short = self.cumulation.short_absences
@@ -368,6 +358,14 @@ class CumulativeTreatment:
             carenza_rate=min(self.rules.carenza_integration_rate, rate),
         )
         return ext.disability_day(self, day, treated)
+
+    def paid_rate(self, day: date) -> Decimal:
+        """Return the integration rate of ``day`` by the treatment chain.
+
+        Returns:
+            :meth:`_rate` of the chain's count on ``day``.
+        """
+        return self._rate(self.chain_days(day), day)
 
     def _single_limit(self) -> int | None:
         band = self.band

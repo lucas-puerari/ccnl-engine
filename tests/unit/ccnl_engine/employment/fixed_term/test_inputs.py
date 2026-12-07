@@ -14,6 +14,8 @@ def test_facts_default_to_unknown() -> None:
 
     assert (contract.renewals, contract.naspi_exclusion) == (None, None)
     assert contract.type == "fixed_term"
+    assert contract.planned_months is None
+    assert FixedTerm(planned_months=1).planned_months == 1
 
 
 def test_exclusion_is_parsed_from_its_value() -> None:
@@ -30,6 +32,8 @@ def test_exclusion_is_parsed_from_its_value() -> None:
         pytest.param({"renewals": -1}, id="negative-renewals"),
         pytest.param({"renewals": True}, id="bool-renewals"),
         pytest.param({"naspi_exclusion": "apprentice"}, id="unknown-exclusion"),
+        pytest.param({"planned_months": 0}, id="zero-planned-months"),
+        pytest.param({"planned_months": "9"}, id="text-planned-months"),
     ],
 )
 def test_rejects_invalid_facts(fields: dict[str, object]) -> None:

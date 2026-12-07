@@ -235,7 +235,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Sickness: the scales of fixed-term contracts and apprentices (75/60/45/30 days in full, as many at half), the comporto 30% longer for disabled workers (L. 68/1999), the therapies of oncological and degenerative illnesses outside the comporto, the restart of an exhausted treatment on a hospital stay of more than 10 days; hospital stays are left out of the comporto over the whole window, the CCNL does it within one continuous event.",
+        "text": "Sickness (art. 40 B-C of 2006, art. 31 B-C of the 2025 renewal): seniority scale 3+5, 4+6, 5+7 months (90/240, 120/300, 150/360 days of full pay and comporto, the pay ending with the half days); contracts of a planned length up to 3 years and apprenticeships by the length (30/60, 45/90, 60/120, 75/150, FixedTerm.planned_months or Apprentice.programme_months); the comporto 30% longer, rounded up, for a worker with a certified disability (role certified_disability; the pay not extended); the therapy days of oncological and degenerative illnesses out of the comporto up to 100% of it (SicknessEpisode.excluded_comporto_days); hospital stays over 7 days out of the comporto up to 40 days of each continuous event; the treatment restarts from the 15th day of a stay and, once exhausted in an episode, from the first day of a stay of more than 10 days. Maintainer decisions of 2026-12-07 (general criterion: worker-favourable reading) for the 40 days per event, the restart from the first day of the stay and the rounding up.",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -243,7 +243,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the fixed-term and apprentice scales and the comporto rules of the sickness article."
+          "remediation": "Resolved: term bands, disability increase, therapy cap, hospital stays per event and the restart of an exhausted treatment (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
@@ -7398,7 +7399,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "fba2b2f2acedeb898e0687a00380beb25a59c7c37ae1d20a8687c8203053df8a",
+    "source_hash": "25ee24ecf4d5d651a800da588332ad4c745a6c952067e03c8814e1bacf04bc57",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8794,6 +8795,7 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "net_basis": true,
+      "excluded_treatment_days": true,
       "cumulation": {
         "window_years": 3,
         "reset_after_days": 120,
@@ -8802,25 +8804,97 @@
           {
             "seniority_months_from": 0,
             "full_pay_days": 90,
-            "comporto_days": 240
+            "comporto_days": 240,
+            "steps": [
+              {
+                "day_from": 241,
+                "integration_rate": "0"
+              }
+            ]
           },
           {
             "seniority_months_from": 36,
             "full_pay_days": 120,
-            "comporto_days": 300
+            "comporto_days": 300,
+            "steps": [
+              {
+                "day_from": 301,
+                "integration_rate": "0"
+              }
+            ]
           },
           {
             "seniority_months_from": 72,
             "full_pay_days": 150,
-            "comporto_days": 360
+            "comporto_days": 360,
+            "steps": [
+              {
+                "day_from": 361,
+                "integration_rate": "0"
+              }
+            ]
           }
         ],
         "hospital_comporto": {
           "more_than_days": 7,
-          "max_days": 40
+          "max_days": 40,
+          "per_event": true
         },
         "hospital_restart_day": 15,
-        "restart_after_full_pay_months": 12
+        "restart_after_full_pay_months": 12,
+        "term_bands": [
+          {
+            "seniority_months_from": 0,
+            "term_months_until": 9,
+            "full_pay_days": 30,
+            "comporto_days": 60,
+            "steps": [
+              {
+                "day_from": 61,
+                "integration_rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 0,
+            "term_months_until": 12,
+            "full_pay_days": 45,
+            "comporto_days": 90,
+            "steps": [
+              {
+                "day_from": 91,
+                "integration_rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 0,
+            "term_months_until": 24,
+            "full_pay_days": 60,
+            "comporto_days": 120,
+            "steps": [
+              {
+                "day_from": 121,
+                "integration_rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 0,
+            "term_months_until": 36,
+            "full_pay_days": 75,
+            "comporto_days": 150,
+            "steps": [
+              {
+                "day_from": 151,
+                "integration_rate": "0"
+              }
+            ]
+          }
+        ],
+        "disabled_comporto_increase": "0.30",
+        "therapy_cap_share": "1",
+        "exhausted_restart_stay_days": 10
       },
       "provenance": {
         "status": "derived",
@@ -8836,8 +8910,8 @@
           "section": "Art. 40 C - Trattamento economico durante l'assenza (now art. 31); Art. 40 B",
           "quote": "intera retribuzione netta per tre mesi e alla metà di essa per"
         },
-        "transformation": "Net pay in full for 3, 4 or 5 months and half of it for the next 5, 6 or 7 months, by seniority up to 3 years, up to 6 years and over 6 years (art. 40 C), a month taken as 30 days: full_pay_days 90/120/150, comporto 8/10/12 months = 240/300/360 days over 36 months (art. 40 B, confirmed by the 2025 renewal p. 36). The treatment restarts after 4 months without sickness (reset_after_days 120), 12 months after the end of the 100% (restart_after_full_pay_months 12) and from the 15th day of a hospital stay; hospital stays of more than 7 days, up to 40, are left out of the comporto (2025 renewal p. 36: 'superiore a 7 20 giorni [...] 40 60', 20 and 60 struck).",
-        "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. 2025 renewal pp. 36-37 (scan; OCR text ocr/250415_p36.txt and ocr/250415_p37.txt; struck and new figures read on the page images). Derived: two signed texts differ on the hospital day the treatment restarts from: the 2022 renewal (p. 8) reads the 14th day, the 2025 renewal (p. 37) prints '15 esimo' with no change mark; the 2006 text read the 21st. 15 is kept as the latest signed text.",
+        "transformation": "Net pay in full for 3, 4 or 5 months and half of it for the next 5, 6 or 7 months, by seniority up to 3 years, up to 6 years and over 6 years (art. 40 C), a month taken as 30 days: full_pay_days 90/120/150, comporto 8/10/12 months = 240/300/360 days over 36 months (art. 40 B, confirmed by the 2025 renewal p. 36). The treatment restarts after 4 months without sickness (reset_after_days 120), 12 months after the end of the 100% (restart_after_full_pay_months 12) and from the 15th day of a hospital stay; hospital stays of more than 7 days, up to 40, are left out of the comporto (2025 renewal p. 36: 'superiore a 7 20 giorni [...] 40 60', 20 and 60 struck). The half pay ends with the months of the scale: past the full and half days of the chain (240, 300, 360) the rate is 0 (steps), so the comporto extended for a disability does not extend the pay. Contracts of a planned length up to three years and apprenticeships (art. 40 B-C: 'Nel caso di contratti di lavoro di durata prevista fino a tre anni e di apprendistato'): comporto 60, 90, 120, 150 days and pay 30, 45, 60, 75 days in full and as many at half, for contracts up to 9 months, 1, 2 and 3 years (term_bands, by FixedTerm.planned_months or Apprentice.programme_months). 2025 renewal p. 36: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999, i termini di conservazione del posto di cui sopra, sono estesi di un ulteriore 30% rispetto alle durate già indicate' (disabled_comporto_increase 0.30, the role certified_disability, days rounded up); 'In caso di patologie oncologiche e degenerative, ai fini dei suddetti termini di comporto, non saranno tenuti in considerazione i giorni di assenza per malattia, anche non continuativi, necessari per le connesse terapie, certificati dalla struttura sanitaria pubblica o convenzionata, fino ad un massimo di un periodo pari al 100% del periodo di comporto spettante' (excluded_treatment_days, the days stated in SicknessEpisode.excluded_comporto_days, therapy_cap_share 1 of the comporto with the disability increase). The hospital stays of more than 7 days are left out up to 40 days of each continuous event (per_event). p. 37: 'Qualora un unico evento morboso continuativo abbia comportato l’esaurimento del trattamento economico spettante, il trattamento stesso ricomincia ex novo in caso di ricovero ospedaliero superiore a 14 10 giorni' (14 struck; exhausted_restart_stay_days 10).",
+        "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. 2025 renewal pp. 36-37 (scan; OCR text ocr/250415_p36.txt and ocr/250415_p37.txt; struck and new figures read on the page images). Derived: two signed texts differ on the hospital day the treatment restarts from: the 2022 renewal (p. 8) reads the 14th day, the 2025 renewal (p. 37) prints '15 esimo' with no change mark; the 2006 text read the 21st. 15 is kept as the latest signed text. Maintainer decisions of 2026-12-07 (general criterion: worker-favourable reading): the 40 days are of each continuous event ('Nel caso di unico evento morboso continuativo'), the episodes with no day of work between them; the treatment restarted by a stay of more than 10 days restarts from the first day of the stay; the 30% is rounded up. The scale of the short contracts is not reprinted by the 2025 renewal ('...Omissis...'): the 2006 text stands, its parenthesis '(4 anni per apprendistato)' moot as the apprenticeship lasts at most 3 years (stesura 2012, p. 16). These rules of the 2025 renewal apply from 1/7/2025, before the first supported tax year.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

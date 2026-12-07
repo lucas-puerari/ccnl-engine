@@ -17,6 +17,7 @@ from ccnl_engine.sickness.cumulation.pay_count import (
     doubled_short_days,
     excluded_pay_days,
 )
+from ccnl_engine.sickness.cumulation.term import disabled_limit
 
 if TYPE_CHECKING:
     from datetime import date
@@ -140,6 +141,13 @@ def disability_unknown(treatment: CumulativeTreatment, day: date) -> bool:
 
     Returns:
         ``True`` when the worker's disability is not stated and ``day`` is
-        within the days a disability adds.
+        within the days a disability adds, by the extension or by the
+        increase of the comporto (``disabled_comporto_increase``).
     """
-    return treatment.worker.disabled is None and _extension(treatment, day)
+    if treatment.worker.disabled is not None:
+        return False
+    if _extension(treatment, day):
+        return True
+    limit = treatment.comporto_limit()
+    grown = disabled_limit(treatment.cumulation, True, limit)
+    return limit < treatment.comporto_count(day) <= grown

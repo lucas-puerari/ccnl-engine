@@ -33,7 +33,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Limits of this contract** | base_salary |
 
 13 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -173,12 +173,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: absence_rules verified, by_hourly on the scheduled hours of the event (review of 2026-12-07).
 
-!!! warning "chimica-farmaceutica-federchimica/sickness_scales_and_comporto · sickness · impact yes · open"
-    Sickness: the scales of fixed-term contracts and apprentices (75/60/45/30 days in full, as many at half), the comporto 30% longer for disabled workers (L. 68/1999), the therapies of oncological and degenerative illnesses outside the comporto, the restart of an exhausted treatment on a hospital stay of more than 10 days; hospital stays are left out of the comporto over the whole window, the CCNL does it within one continuous event.
+!!! note "chimica-farmaceutica-federchimica/sickness_scales_and_comporto · sickness · impact yes · resolved"
+    Sickness (art. 40 B-C of 2006, art. 31 B-C of the 2025 renewal): seniority scale 3+5, 4+6, 5+7 months (90/240, 120/300, 150/360 days of full pay and comporto, the pay ending with the half days); contracts of a planned length up to 3 years and apprenticeships by the length (30/60, 45/90, 60/120, 75/150, FixedTerm.planned_months or Apprentice.programme_months); the comporto 30% longer, rounded up, for a worker with a certified disability (role certified_disability; the pay not extended); the therapy days of oncological and degenerative illnesses out of the comporto up to 100% of it (SicknessEpisode.excluded_comporto_days); hospital stays over 7 days out of the comporto up to 40 days of each continuous event; the treatment restarts from the 15th day of a stay and, once exhausted in an episode, from the first day of a stay of more than 10 days. Maintainer decisions of 2026-12-07 (general criterion: worker-favourable reading) for the 40 days per event, the restart from the first day of the stay and the rounding up.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the fixed-term and apprentice scales and the comporto rules of the sickness article.
+    **Remediation:** Resolved: term bands, disability increase, therapy cap, hospital stays per event and the restart of an exhausted treatment (review of 2026-12-07).
 
 !!! warning "chimica-farmaceutica-federchimica/other_sector_tables · base_salary · impact yes · open"
     Scope: the tables of the Fibre, Abrasivi, Lubrificanti e GPL and Ceramica sectors differ and are not modelled.

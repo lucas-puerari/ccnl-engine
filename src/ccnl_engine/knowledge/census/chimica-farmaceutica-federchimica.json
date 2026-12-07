@@ -17,22 +17,6 @@
           "chimica-farmaceutica-federchimica/other_sector_tables"
         ]
       }
-    },
-    {
-      "id": "sickness_scales_and_comporto",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Sickness: the scales of fixed-term contracts and apprentices (75/60/45/30 days in full, as many at half), the comporto 30% longer for disabled workers (L. 68/1999), the therapies of oncological and degenerative illnesses outside the comporto, the restart of an exhausted treatment on a hospital stay of more than 10 days; hospital stays are left out of the comporto over the whole window, the CCNL does it within one continuous event.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the fixed-term and apprentice scales and the comporto rules of the sickness article.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/sickness_scales_and_comporto"
-        ]
-      }
     }
   ]
 }

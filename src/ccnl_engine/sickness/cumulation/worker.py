@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
+    from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.seniority.inputs import SeniorityFact
 
 
@@ -32,6 +33,9 @@ class SicknessWorker:
         holidays: National holidays, not working days; ``None`` for none.
         disabled: Whether the worker has a certified disability (the role
             ``certified_disability``); ``None`` when the roles are not stated.
+        contract_months: Planned length in months of a fixed-term contract
+            (``FixedTerm.planned_months``) or of an apprenticeship
+            (``Apprentice.programme_months``); ``None`` when not stated.
     """
 
     seniority: SeniorityFact | None = None
@@ -44,6 +48,7 @@ class SicknessWorker:
     week_days: int | None = None
     holidays: NationalHolidays | None = None
     disabled: bool | None = None
+    contract_months: int | None = None
 
 
 @dataclass(frozen=True)
@@ -70,3 +75,31 @@ def disabled_of(roles: frozenset[str] | None) -> bool | None:
         Whether :data:`DISABLED` is among ``roles``; ``None`` without roles.
     """
     return None if roles is None else DISABLED in roles
+
+
+def worker_of(ctx: RunContext) -> SicknessWorker:
+    """Return the facts of the worker a cumulated treatment is counted with.
+
+    Returns:
+        The seniority, the employment, the known sickness history, the
+        probation, the week, the holidays, the disability and the planned
+        length of a fixed-term or apprenticeship contract.
+    """
+    request = ctx.request
+    period = request.employment_period
+    contract = request.contract_type
+    return SicknessWorker(
+        seniority=request.seniority,
+        hired_on=None if period is None else period.started_on,
+        known_from=ctx.opening.accrual.sickness_known_from,
+        fixed_term=contract.type == "fixed_term",
+        probation_until=None if period is None else period.probation_until,
+        apprentice=contract.type == "apprentice",
+        programme_months=getattr(contract, "programme_months", None),
+        week_days=request.full_time_week_days,
+        holidays=ctx.repo.load_national_holidays(),
+        disabled=disabled_of(request.roles),
+        contract_months=getattr(
+            contract, "planned_months", getattr(contract, "programme_months", None)
+        ),
+    )

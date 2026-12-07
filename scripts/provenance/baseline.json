@@ -257,8 +257,7 @@
   },
   "open_limitations": {
     "agreement/chimica-farmaceutica-federchimica.json": [
-      "chimica-farmaceutica-federchimica/other_sector_tables",
-      "chimica-farmaceutica-federchimica/sickness_scales_and_comporto"
+      "chimica-farmaceutica-federchimica/other_sector_tables"
     ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/loyalty_premium",
