@@ -252,6 +252,15 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "perequativo reads the individual elements, with a missing_fact "
         "pay_above_ccnl when the element is owed",
     ),
+    "PriorYearTaxFacts.unpaid_absence_days": requires_fact(
+        "base_salary",
+        "prior_year.unpaid_absence_days",
+        _REPORTED,
+        "unknown unpaid absence of the year before: an element paid in "
+        "proportion to the days worked (Turismo art. 13 c. 5) counts every "
+        "day of employment, with a missing_fact unpaid_absence_days when the "
+        "element is owed",
+    ),
     "Employment.weekly_shifts": requires_fact(
         "leave",
         "employment.weekly_shifts",

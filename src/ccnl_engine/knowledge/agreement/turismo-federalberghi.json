@@ -639,6 +639,9 @@
       "paid_in_year": 2027,
       "in_service_month_before": true,
       "part_time_proportional": true,
+      "worked_days": true,
+      "employer_option": true,
+      "welfare_yearly": "140",
       "provenance": {
         "status": "verified",
         "location": {
@@ -654,7 +657,7 @@
           "section": "Art. 13 commi 5-10",
           "quote": "(5) Il premio compete ai lavoratori qualificati in forza nel mese precedente la scadenza stabilita nei sopraindicati contratti e che risultino iscritti nel libro unico del lavoro da almeno sei mesi. L'azienda calcolerà l'importo spettante in proporzione alle giornate di effettiva prestazione lavorativa prestate alle proprie dipendenze nell'anno precedente. (6) Per i lavoratori a tempo parziale, l'ammontare del premio sarà calcolato in proporzione all'entità della prestazione lavorativa. (7) Il premio non è utile ai fini del calcolo di nessun istituto di legge o contrattuale [...] ivi compreso il trattamento di fine rapporto. (8) Il premio è assorbito, sino a concorrenza, da ogni trattamento economico individuale o collettivo aggiuntivo rispetto a quanto previsto dal presente Contratto, che venga riconosciuto successivamente al 1° luglio 2024. [...] (10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli non venga definito un accordo integrativo entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00. Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8 del presente articolo."
         },
-        "transformation": "Paid with the November 2027 pay to the worker in service in October 2027 with six months of service (commi 5 and 10), in proportion to a part-time (comma 6), outside the TFR and every institute (comma 7). Approximations, kept under the limitation guarantee_element_2027: the condition 'non venga definito un accordo integrativo entro il 31 ottobre 2026' is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the proportion 'alle giornate di effettiva prestazione' of 2026 is counted in months with more than 15 days of service; the absorption of comma 8 deducts only the individual elements of the run.",
+        "transformation": "Paid with the November 2027 pay to the worker in service in October 2027 with six months of service (commi 5 and 10), in proportion to the days of employment of 2026 less the unpaid absence days over 365 (c. 5, maintainer decision of 2026-12-07, worker-favourable reading) and to a part time (c. 6), outside the TFR and every institute (c. 7), less the individual treatments granted after 1 July 2024 stated as pay_above_ccnl (c. 8), when the employer has no second-level bargaining in 2026; the option guarantee_element settles it in cash (default), as the welfare of c. 11 or not at all (c. 13).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -662,7 +665,7 @@
           "verified_by": "gpt-6-sol",
           "verified_at": "2026-11-08T09:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-gpt-turismo-federalberghi-guarantee-element-2027"
+          "review_id": "2026-12-07-ai-turismo-federalberghi-guarantee-element"
         }
       }
     },
@@ -1585,6 +1588,42 @@
         "verification_status": "unverified"
       },
       "transformation": "The apprentice's pay less its employee contributions is capped at the qualified worker's pay of the same level less the ordinary employee contributions: the comparison is on the contributions, not the taxes (maintainer's decision of 2026-12-02). With the 80-95% of c. 1 it does not bind."
+    },
+    "employer_options": {
+      "guarantee_element": {
+        "choices": [
+          "cash",
+          "welfare",
+          "not_due"
+        ],
+        "default": "cash",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2024-07-05",
+              "title": "Ipotesi di accordo 5 luglio 2024 per il rinnovo del CCNL Turismo (Federalberghi, Faita, Confcommercio, Filcams, Fisascat, UILTuCS), scansione firmata, copia Federalberghi",
+              "kind": "associazione",
+              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+              "published_on": "2024-07-05",
+              "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+            },
+            "page": "12",
+            "section": "Art. 13 commi 10-13",
+            "quote": "(11) In alternativa alle modalità e alle somme di cui al comma 10, a seguito di accordo aziendale / territoriale, l'azienda destinerà la somma di euro 140 a strumenti di welfare di cui alla normativa vigente. Tale somma sarà riproporzionata per il personale a tempo parziale. [...] (13) A fronte di situazioni di crisi economiche di particolare rilievo o con riferimento ad eventi naturali estremi, accertate dalle organizzazioni stipulanti il presente accordo, anche a livello territoriale o aziendale, le aziende saranno esonerate dall'importo previsto ai commi 10 e 11."
+          },
+          "transformation": "Cash by default (c. 10), maintainer decision of 2026-12-07 (pay by default with a non-blocking notice): the presentation of a platform and the absence of an agreement by 31 October 2026 are facts of the firm; welfare (c. 11) after a company or territorial agreement; not_due without a platform or with the crisis exemption of c. 13.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T10:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T10:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-turismo-federalberghi-guarantee-element"
+          }
+        }
+      }
     }
   },
   "levels": [
@@ -4054,19 +4093,8 @@
         "text": "SUB-SECTOR: the lower paga base of Art. 152 c. 2 (renewal of 5 July 2024, p. 43) for the alberghi a una e due stelle and the campeggi up to 1200 presenze-licenza is the sibling turismo-federalberghi-alberghi-minori."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 13 c. 10 (ipotesi 5 July 2024, pp. 11-12, read on the page images): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6s-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an integrative agreement was defined by 31 October 2026 after a platform was presented; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 July 2024, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the crisis exemption of comma 13 and the territorial agreements of comma 14.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "guarantee_element_2027",
-          "applies_when": {
-            "trigger": "outside_input",
-            "effective_from": "2027-11-01",
-            "effective_until": "2027-12-01"
-          },
-          "remediation": "State the comma 10 condition and the days worked in 2026 as facts, take every treatment granted after 1 July 2024 into the absorption, and model commi 11, 13 and 14."
-        }
+        "kind": "source",
+        "text": "GUARANTEE ELEMENT 2027 (art. 13 of the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 10-12, read on the page images): c. 10 'Qualora, nonostante la presentazione di una piattaforma integrativa [...] non venga definito un accordo integrativo entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027' A and B 186, 1-3 158, 4-5 140, 6S-7 112 (parameters.equalisation_element), with cc. 5-8: to the qualified worker in service in October 2027 with six months in the libro unico, 'in proporzione alle giornate di effettiva prestazione lavorativa' of 2026, in proportion to a part time, outside every institute and the TFR, absorbed 'sino a concorrenza' by the individual or collective treatments granted after 1 July 2024. The engine pays it when the employer states no second-level bargaining in 2026 (EmployerProfile.second_level_premium, second_level_elements): a collective treatment granted after 1 July 2024 is such bargaining. The days of 2026 are the days of employment less the unpaid absence days (PriorYearTaxFacts.unpaid_absence_days, a missing fact when not stated) over the 365 days of the year: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the paid absences count as days of work. The absorption reads PriorYearTaxFacts.pay_above_ccnl, which the caller states as the 2026 amount of the individual treatments granted after 1 July 2024 (the individual elements of the run when not stated, with a missing fact). How the employer settles it is the option guarantee_element (EmployerProfile.options): cash by default, with a non-blocking notice (maintainer criterion of 2026-12-07: pay by default with a notice), since the presentation of a platform is a fact of the firm; welfare, the 140 of c. 11 'a strumenti di welfare' after a company or territorial agreement, in proportion to a part time; not_due, without a platform or with the crisis exemption the signatories assessed (c. 13). Rare cases the caller states through the existing inputs (maintainer criterion of 2026-12-07 on rare cases): the worker's choice to send the sums to Fon.Te. (c. 12) and the higher amount owed by a firm that does not apply a territorial agreement in force (c. 14), the choice not_due and a BonusEvent with the amount; the fixed elements of collective agreements before 1 July 1993, which absorb nothing (c. 8), left out of pay_above_ccnl."
       },
       {
         "kind": "source",
@@ -4180,7 +4208,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae88d155f6bd37658cff8d88ea04eee714c4ef727a5388113ecafc0c03adedae",
+    "source_hash": "adf97c72ccf02235b4018b0d9cf9bef9c9aa100b29ec31656c6cb83178af2731",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5663,6 +5691,30 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.hotel_legacy_award"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-turismo-federalberghi-guarantee-element",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 13 cc. 5-14 of the ipotesi of 5 July 2024 against the page images.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "The element was prorated by months, absorbed by every individual element and paid without the welfare alternative or the crisis exemption: it is now prorated by the days worked, settled by the option guarantee_element and absorbed by the stated treatments granted after 1 July 2024.",
+          "GUARANTEE ELEMENT 2027 (art. 13 of the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 10-12, read on the page images): c. 10 'Qualora, nonostante la presentazione di una piattaforma integrativa [...] non venga definito un accordo integrativo entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027' A and B 186, 1-3 158, 4-5 140, 6S-7 112 (parameters.equalisation_element), with cc. 5-8: to the qualified worker in service in October 2027 with six months in the libro unico, 'in proporzione alle giornate di effettiva prestazione lavorativa' of 2026, in proportion to a part time, outside every institute and the TFR, absorbed 'sino a concorrenza' by the individual or collective treatments granted after 1 July 2024. The engine pays it when the employer states no second-level bargaining in 2026 (EmployerProfile.second_level_premium, second_level_elements): a collective treatment granted after 1 July 2024 is such bargaining. The days of 2026 are the days of employment less the unpaid absence days (PriorYearTaxFacts.unpaid_absence_days, a missing fact when not stated) over the 365 days of the year: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the paid absences count as days of work. The absorption reads PriorYearTaxFacts.pay_above_ccnl, which the caller states as the 2026 amount of the individual treatments granted after 1 July 2024 (the individual elements of the run when not stated, with a missing fact). How the employer settles it is the option guarantee_element (EmployerProfile.options): cash by default, with a non-blocking notice (maintainer criterion of 2026-12-07: pay by default with a notice), since the presentation of a platform is a fact of the firm; welfare, the 140 of c. 11 'a strumenti di welfare' after a company or territorial agreement, in proportion to a part time; not_due, without a platform or with the crisis exemption the signatories assessed (c. 13). Rare cases the caller states through the existing inputs (maintainer criterion of 2026-12-07 on rare cases): the worker's choice to send the sums to Fon.Te. (c. 12) and the higher amount owed by a firm that does not apply a territorial agreement in force (c. 14), the choice not_due and a BonusEvent with the amount; the fixed elements of collective agreements before 1 July 1993, which absorb nothing (c. 8), left out of pay_above_ccnl."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.equalisation_element",
+          "parameters.employer_options.guarantee_element",
+          "coverage.notes.guarantee_element_2027"
         ]
       }
     ],
