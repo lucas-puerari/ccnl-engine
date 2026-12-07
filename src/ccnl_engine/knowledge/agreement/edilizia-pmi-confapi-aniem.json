@@ -2275,25 +2275,84 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "80576caa55f2b028423fbe0703151adb49bcba2bd87941c710ae8df2c39d5bf7",
+    "source_hash": "19d81c3d553907780942cb3822b6d82a5446aa2848a3b9426f1d4b7c65b26577",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "45, 59, 89, 84",
+          "section": "Art. 19 and Art. 24 point 3 (operai); Art. 54 and Art. 45 (impiegati)",
+          "quote": "Le suddette percentuali vengono calcolate, per gli operai che lavorano ad economia, sugli elementi della retribuzione di cui al punto 3 dell’art. 24 [...] a) per gli operai che lavorano ad economia: ~ paga base di fatto; ~ indennità di contingenza; ~ indennità territoriale di settore [...] Le percentuali di cui sopra vanno calcolate sulla quota oraria degli elementi di cui ai punti 1, 2, 3, 4, 5, 6, 8 e 9 dell’art. 45. [...] 1) stipendio minimo mensile: si intende lo stipendio riportato nella Tabella B) allegata al contratto (v. art. 46); 2) superminimo collettivo; 3) superminimo “ad personam” di merito; 4) indennità di contingenza; 5) ex premio di produzione territoriale; 6) Elemento economico territoriale (v. art. 47) – abrogato 7) indennità speciale per il personale non soggetto a limitazioni di orario (v. art. 48); 8) aumenti periodici di anzianità (v. art. 49);"
+        },
+        "transformation": "The hour of the percentages is the monthly pay over 173 (Art. 11) without the EDR: operai the paga base di fatto (minimo and superminimi), the ex contingenza and the ITS the employer states; impiegati the minimo, the superminimi, the contingenza, the premio di produzione and the scatti. The individual elements enter the hour.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+        }
+      },
+      "hourly_base_excluded": [
+        "EDR"
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "59",
+            "section": "Art. 24 points 2-3",
+            "quote": "2) Paga base oraria di fatto: • Si intende la paga attribuita all’operaio “ad personam” (minimo contrattuale più eventuale superminimo)."
+          },
+          "transformation": "The paga base di fatto includes the superminimo ad personam, and Art. 45 points 2-3 the superminimi of the impiegati: the individual elements enter the hour and every premium.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+          }
+        }
+      },
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-04-01",
-                "value": 0.35,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.35"
               }
             ]
           },
@@ -2301,71 +2360,138 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aniem-armonizzato-15042025",
-                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
               },
-              "section": "Art. 19 — maggiorazione straordinario diurno 35%"
+              "page": "45, 89",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai); Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "1) lavoro straordinario diurno: 35% [...] a) lavoro straordinario diurno: 35%;"
             },
+            "transformation": "35% on each overtime hour of a weekday, operai and impiegati.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2025-04-15"
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Lavoro notturno non in turni avvicendati",
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "Straordinario notturno (operai)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-04-01",
-                "value": 0.28,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.40"
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aniem-armonizzato-15042025",
-                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
               },
-              "section": "Art. 19 — notturno non in turni 28%"
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "9) lavoro notturno straordinario: 40%"
             },
+            "transformation": "40% on each night overtime hour (22-6) of an operaio.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2025-04-15"
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_IMPIEGATI",
+          "description": "Straordinario notturno (impiegati)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.47"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "89",
+              "section": "Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "f) lavoro straordinario notturno: 47%;"
+            },
+            "transformation": "47% on each night overtime hour (22-6) of an impiegato or quadro.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Lavoro festivo ordinario",
+          "description": "Straordinario festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-04-01",
-                "value": 0.45,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.55"
               }
             ]
           },
@@ -2373,111 +2499,43 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aniem-armonizzato-15042025",
-                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
               },
-              "section": "Art. 19 — festivo 45%"
+              "page": "45, 89",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai); Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "3) lavoro festivo straordinario: 55% [...] c) lavoro festivo straordinario: 55%;"
             },
+            "transformation": "55% on each overtime hour of a holiday.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2025-04-15"
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
           }
         },
         {
-          "code": "OT_FESTIVO_STRAORDINARIO",
-          "description": "Lavoro festivo straordinario",
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-04-01",
-                "value": 0.55,
-                "provenance": null,
-                "valid_until": null
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "holiday"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-aniem-armonizzato-15042025",
-                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
-              },
-              "section": "Art. 19 — festivo straordinario 55%"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "2025-04-15"
-            }
-          },
-          "hour_threshold_per_week": 8
-        },
-        {
-          "code": "OT_NOTTURNO_STRAORDINARIO",
-          "description": "Lavoro notturno straordinario",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2025-04-01",
-                "value": 0.4,
-                "provenance": null,
-                "valid_until": null
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "weekday"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-aniem-armonizzato-15042025",
-                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
-              },
-              "section": "Art. 19 — notturno straordinario 40%"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "verified",
-              "effective_from": "2025-04-15"
-            }
-          },
-          "required_context_kinds": [
-            "night"
-          ]
-        },
-        {
-          "code": "OT_FESTIVO_NOTTURNO",
-          "description": "Lavoro festivo notturno straordinario",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2025-04-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.70"
               }
             ]
           },
@@ -2485,60 +2543,575 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aniem-armonizzato-15042025",
-                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
               },
-              "section": "Art. 19 — festivo notturno 50%"
+              "page": "45, 89",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai); Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "11) lavoro festivo notturno straordinario: 70% [...] h) lavoro notturno festivo straordinario: 70%."
             },
+            "transformation": "70% on each night overtime hour of a holiday.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2025-04-15"
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
           }
-        },
+        }
+      ],
+      "supplement_bands": [
         {
-          "code": "OT_FESTIVO_NOTTURNO_STRAORDINARIO",
-          "description": "Lavoro festivo notturno straordinario",
-          "kind": "percentage",
+          "code": "U_HOLIDAY_OPERAI",
+          "description": "Lavoro festivo (operai)",
+          "work": "holiday",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-04-01",
-                "value": 0.7,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.45"
               }
             ]
           },
-          "applies_to_kinds": [
-            "night_holiday"
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-aniem-armonizzato-15042025",
-                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
               },
-              "section": "Art. 19 — festivo notturno straordinario 70%"
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "2) lavoro festivo: 45%"
             },
+            "transformation": "45% on each ordinary hour worked on a holiday of Art. 17, the hour paid apart (the operai are paid by the hour).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
               "verification_status": "verified",
-              "effective_from": "2025-04-15"
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
+          }
+        },
+        {
+          "code": "U_NIGHT_OPERAI",
+          "description": "Notturno fuori da turni (operai)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.28"
+              }
+            ]
           },
-          "hour_threshold_per_week": 8
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "4) lavoro notturno non compreso in turni regolari avvicendati: 28%"
+            },
+            "transformation": "28% on each ordinary night hour (22-6) outside regular rotating shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_GUARDIANO",
+          "description": "Notturno del guardiano",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.08"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "guardiano",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "7) lavoro notturno del guardiano: 8%"
+            },
+            "transformation": "8% on each night hour of the guardiano (role 'guardiano').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_CONTINUATIVO",
+          "description": "Notturno continuativo di lavori eseguibili solo di notte",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.16"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "notturno_continuativo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "8) lavoro notturno a carattere continuativo di operai che compiono lavori di costruzione o di riparazione che possono eseguirsi esclusivamente di notte: 16%"
+            },
+            "transformation": "16% on each night hour of operai on works that can be done only at night (role 'notturno_continuativo').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_OPERAI",
+          "description": "Turno diurno regolare avvicendato",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.09"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "5) lavoro diurno compreso in turni regolari avvicendati: 9%"
+            },
+            "transformation": "9% on each day hour of regular rotating shifts; the overtime and holiday percentages absorb it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_OPERAI",
+          "description": "Turno notturno regolare avvicendato",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.12"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "6) lavoro notturno compreso in turni regolari avvicendati: 12%"
+            },
+            "transformation": "12% on each night hour of regular rotating shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_OPERAI",
+          "description": "Festivo notturno (operai)",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "10) lavoro festivo notturno: 50%"
+            },
+            "transformation": "50% on each ordinary night hour of a holiday, the hour paid apart.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_SUNDAY_REST",
+          "description": "Lavoro domenicale con riposo compensativo, esclusi i turnisti",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.08"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "excludes_periodic_shift": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "45",
+              "section": "Art. 19 Lavoro straordinario, notturno e festivo (operai)",
+              "quote": "12) lavoro domenicale con riposo compensativo, esclusi i turnisti: 8%"
+            },
+            "transformation": "8% on each Sunday hour with a compensatory rest day, not to shift workers.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_IMPIEGATI",
+          "description": "Lavoro festivo (impiegati)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "89",
+              "section": "Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "b) lavoro festivo: 45%;"
+            },
+            "transformation": "45% on each ordinary hour worked on a holiday by an impiegato, on top of the monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_IMPIEGATI",
+          "description": "Notturno fuori da turni (impiegati)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.34"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "89",
+              "section": "Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "d) lavoro notturno non compreso in turni periodici: 34%;"
+            },
+            "transformation": "34% on each night hour (22-6) outside periodic shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_IMPIEGATI",
+          "description": "Notturno in turni periodici (impiegati)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "89",
+              "section": "Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "e) lavoro notturno compreso in turni periodici: 10%;"
+            },
+            "transformation": "10% on each night hour of periodic shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY_IMPIEGATI",
+          "description": "Festivo notturno (impiegati)",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "89",
+              "section": "Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "g) lavoro festivo notturno (escluso quello compreso in turni periodici): 50%;"
+            },
+            "transformation": "50% on each ordinary night hour of a holiday outside periodic shifts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
         }
       ]
     },
@@ -3193,6 +3766,86 @@
           "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-sunday-holidays"
         }
       }
+    },
+    "travel_allowance": {
+      "expense_share": "0.15",
+      "day_expense_share": "0.15",
+      "categories": [
+        "operaio",
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_base": "none",
+      "by_category": {
+        "operaio": {
+          "daily_share": {
+            "rate": "0.10",
+            "base": "pay",
+            "divisor": "173",
+            "excluded": [
+              "EDR"
+            ],
+            "day_trip_hour_rate": "0.10",
+            "day_trip_hour_divisor": "173",
+            "overnight_pays_none": true
+          },
+          "tfr_base": "none",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "49-50, 67",
+              "section": "Art. 21 lett. A Trasferta (operai); Art. 33",
+              "quote": "L’operaio in servizio, comandato a prestare la propria opera in un cantiere diverso da quello per il quale è stato assunto e situato oltre i limiti territoriali stabiliti dall’accordo locale di cui all’art. 39, ha diritto a percepire una diaria del 10% da [...] calcolarsi sugli elementi della retribuzione di cui al punto 3 dell’art. 24 oltre al rimborso delle spese di viaggio. [...] In caso di pernottamento in luogo, l’operaio non ha diritto alla diaria di cui al 2° comma. [...] la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi:"
+            },
+            "transformation": "Operai: 10% of the Art. 24 point 3 elements (minimo, ex contingenza, indennità territoriale; not the EDR) over 173 for each hour worked on a day of trasferta without an overnight stay (TravelAllowanceEvent.worked_hours), nothing on a day with one, the board and lodging refunded. The text says 'diaria del 10%' of hourly elements without the unit: each hour worked, as for edilizia-artigianato-cna (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The caller states the trasferta only past the territorial limits of the local agreement and away from the comune of residence. Not in the TFR base, which Art. 33 lists 'esclusivamente'. The indennità di cantiere ferroviario (lett. B), the calcestruzzo rule and the indennità territoriale temporanea are not modelled apart.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "90, 100",
+          "section": "Art. 56 Trasferta (impiegati); Art. 72",
+          "quote": "All’impiegato occasionalmente e temporaneamente comandato in missione per esigenze di servizio vanno rimborsate, entro i limiti della normalità, a piè di lista, le spese che lo stesso ha incontrate per trasporto, vitto e alloggio nel rispetto della tracciabilità prevista dalla normativa vigente. Inoltre, all’impiegato deve essere corrisposto: • nel caso di pernottamento fuori sede, una indennità giornaliera del quindici per cento sull’ammontare delle spese di soggiorno (spese di vitto e alloggio); • nel caso che non sia costretto a pernottare fuori sede e la missione si protragga per l’intera giornata, una indennità del quindici per cento sull’ammontare delle spese di vitto."
+        },
+        "transformation": "Impiegati and quadri: 15% of the board and lodging expenses of each day with an overnight stay, 15% of the board of a whole day without one, the expenses refunded at cost; a flat amount agreed in their place is stated by the caller. Not in the TFR base: Art. 72 lists the elements of the TFR and no indemnity of trasferta.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+        }
+      }
     }
   },
   "verification": {
@@ -3549,6 +4202,29 @@
           "apprenticeship",
           "coverage.notes",
           "parameters.loyalty_premium"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The overtime, night, holiday and shift percentages (Art. 19, Art. 54) and the trasferta (Art. 21, Art. 56) against the text of 15 April 2025 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The time supplements had no verified source and were left to the caller, with one rate for both categories and the ordinary night and holiday rates as overtime: they are now the Art. 19 percentages of the operai and the Art. 54 percentages of the impiegati, on the hour of Art. 24 point 3 and Art. 45 without the EDR.",
+          "The trasferta was not modelled: the operai take 10% of the hourly elements for each hour worked away without an overnight stay, the impiegati 15% of the board and lodging."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance"
         ]
       }
     ],
