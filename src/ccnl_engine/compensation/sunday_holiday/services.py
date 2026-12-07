@@ -41,6 +41,7 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
     unsourced,
     whole_year,
 )
+from ccnl_engine.compensation.sunday_holiday.supplements import month_supplements
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -76,7 +77,9 @@ def _paid(
     Returns:
         The quota of the monthly pay of a full month over ``by``, once a day,
         the pay of a day of ``found`` without its own codes
-        (:attr:`SundayHolidayPay.day_excluded`); of the clause's share of a
+        (:attr:`SundayHolidayPay.day_excluded`), with the night and shift
+        supplements of the month on a day of ``global_pay_days``; of the
+        clause's share of a
         twelfth of the annual pay when it sets one.
     """
     excluded = frozenset() if clause is None else clause.excluded
@@ -89,6 +92,15 @@ def _paid(
         "monthly": monthly,
     }
     pays = {d: monthly_pay(ctx.regular_chain, codes) for d, codes in own.items()}
+    global_days = (
+        set()
+        if clause is None
+        else {d for c, d in found if c in clause.global_pay_days}
+    )
+    if global_days & set(days):
+        supplements = month_supplements(ctx)
+        inputs["supplements"] = supplements
+        pays |= {d: pays.get(d, monthly) + supplements for d in global_days & set(days)}
     inputs |= {f"monthly_{d.isoformat()}": pays[d] for d in sorted(pays)}
     paid = sum((pays.get(d, monthly) for d in days), monthly * len(half) / 2)
     share = None if clause is None else clause.annual_share

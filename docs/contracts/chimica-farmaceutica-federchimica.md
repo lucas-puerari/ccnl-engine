@@ -133,15 +133,15 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: added band CHIM_TURNO_NOTTURNO_CIFRA, per hour of night shift, outside the TFR base (review of 2026-12-07).
 
-!!! warning "chimica-farmaceutica-federchimica/easter_and_sunday_holiday · base_salary · impact yes · open"
-    Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. Open: the recurring shift and night supplements of a turnista, part of the retribuzione globale di fatto on the worker-favourable reading, are not in the Easter base.
+!!! note "chimica-farmaceutica-federchimica/easter_and_sunday_holiday · base_salary · impact yes · resolved"
+    Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. The Easter quota also counts the night and shift supplements the month pays (NightShiftEvent, ShiftWorkEvent, the band CHIM_TURNO_NOTTURNO_CIFRA included): maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the recurring supplements of a turnista being part of the retribuzione globale di fatto.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the recurring shift and night supplements of the month to the base of the Easter quota.
+    **Remediation:** Resolved: the Easter quota counts the night and shift supplements of the month (sunday_holidays.global_pay_days, review of 2026-12-07).
 
 !!! note "chimica-farmaceutica-federchimica/participation_premiums · base_salary · impact yes · resolved"
-    Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14). The premio di partecipazione is set by the company agreement and the premio variabile PMI by an agreement with the RSU on company parameters: facts of the employer (EmployerProfile.second_level_premium true, its amounts in second_level_elements). An employer with neither pays the elemento perequativo (renewal of 15/10/2015, p. 9, art. 26; table p. 22 from 1/1/2018: A 41, B 37, C 33, D 31, E 26, F 21 a month), modelled as the allowance ELEMENTO_PEREQUATIVO replaced_by second_level_premium.
+    Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14). The premio di partecipazione is set by the company agreement and the premio variabile PMI by an agreement with the RSU on company parameters: facts of the employer (EmployerProfile.second_level_premium true, its amounts in second_level_elements). An employer with neither pays the elemento perequativo (renewal of 15/10/2015, p. 9, art. 26; table p. 22 from 1/1/2018: A 41, B 37, C 33, D 31, E 26, F 21 a month), modelled as the allowance ELEMENTO_PEREQUATIVO replaced_by second_level_premium. An employer that does not state second_level_premium pays it, with a non-blocking notice (paid_when_unstated; maintainer decision of 2026-12-07, general criterion 4: an employer option without a contractual default is paid by default).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 

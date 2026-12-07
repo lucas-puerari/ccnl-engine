@@ -29,7 +29,8 @@ from ccnl_engine import (
 from ccnl_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours, WorkPattern
 
 _ENGINE = PayrollEngine.bundled()
-_EMPLOYER = EmployerProfile(headcount=Headcount(50))
+# A firm with a second-level premium: no elemento perequativo on the TEM.
+_EMPLOYER = EmployerProfile(headcount=Headcount(50), second_level_premium=True)
 _CHIMICA = "chimica-farmaceutica-federchimica"
 _FULL_TIME = WeeklyHours(Decimal(40))
 _TEM_SPRING = Decimal("2360.26")

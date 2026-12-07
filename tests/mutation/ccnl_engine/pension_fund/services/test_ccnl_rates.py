@@ -51,6 +51,7 @@ the pay that enters the TFR, as their Scheda 'I destinatari e i contributi'
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -66,7 +67,7 @@ from ccnl_engine.inputs import (
     WorkerCategory,
 )
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
@@ -133,7 +134,9 @@ def test_fonchim_on_the_chemical_industry() -> None:
         ),
         contract_type=Permanent(),
     )
-    result = regular_period(employment=employment)
+    # A firm with a second-level premium: no elemento perequativo.
+    employer = replace(EMPLOYER, second_level_premium=True)
+    result = regular_period(employment=employment, employer=employer)
     decision = _pension_decision(result)
     assert decision.inputs["base"] == Decimal("2360.26")
     assert _entry(result, "pension_fund_employer") == Decimal("55.47")

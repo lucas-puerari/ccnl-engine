@@ -160,7 +160,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. Open: the recurring shift and night supplements of a turnista, part of the retribuzione globale di fatto on the worker-favourable reading, are not in the Easter base.",
+        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. The Easter quota also counts the night and shift supplements the month pays (NightShiftEvent, ShiftWorkEvent, the band CHIM_TURNO_NOTTURNO_CIFRA included): maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the recurring supplements of a turnista being part of the retribuzione globale di fatto.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -168,7 +168,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add the recurring shift and night supplements of the month to the base of the Easter quota."
+          "remediation": "Resolved: the Easter quota counts the night and shift supplements of the month (sunday_holidays.global_pay_days, review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
@@ -6100,7 +6101,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "a2c72d3ca839cd78014b132a213309927326f8681a4705e4bb8a8c82763e7342",
+    "source_hash": "cdf67f51544c6932e34f2adb76d34854f84f39b7e2524cc3416c75f2ea1fc35d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7674,7 +7675,7 @@
           "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 20."
         },
         "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter) of the national calendar; the patron saint is local and not in it. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal punto 1) dell’art. 15': the minimo and IPO of the level, the scatti and the individual elements of the pay chain over 25, without the EAR (art. 15 B 3, outside the hourly and daily quotas of art. 20), the EDR (art. 15 B 2: 'non hanno riflessi su altri istituti contrattuali') and the elemento perequativo (an element of the trattamento economico complessivo beside them, renewal of 2018 p. 14): excluded EAR, EDR and ELEMENTO_PEREQUATIVO. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid on the retribuzione globale di fatto: the monthly pay with every fixed element of the month, the EAR included, the EDR still out (day_excluded easter: EDR).",
-        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). The shift and night supplements of the month are not in the Easter base: limitation easter_and_sunday_holiday.",
+        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). The shift and night supplements of the month are not in the Easter base: limitation easter_and_sunday_holiday. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the 'retribuzione globale di fatto' of the Easter quota counts the night and shift supplements the month pays to a turnista (global_pay_days easter), the CHIM_TURNO_NOTTURNO_CIFRA indemnity included, since art. 12 names the global pay of fact and leaves out no element.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7698,7 +7699,10 @@
         "11-04": [
           "EDR"
         ]
-      }
+      },
+      "global_pay_days": [
+        "easter"
+      ]
     },
     "parental_hourly": {
       "provenance": {
