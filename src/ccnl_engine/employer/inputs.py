@@ -147,6 +147,16 @@ class EmployerProfile:
             not named takes the default of the CCNL; one without a default
             gives a ``missing_fact`` blocker on the runs that read it.  A
             code or choice the CCNL does not offer raises.
+        territorial_shares: The share, from 0 to 1, of a provincial element
+            of the table of the work province the employer owes, by element
+            code, where a condition of the CCNL
+            (``parameters.territorial_conditions``) does not hold in full:
+            ``{"evr": Decimal("0.65")}`` after a territorial verification
+            with one negative indicator (Edilizia ANCE Art. 38, Roma),
+            ``{"mensa": Decimal(0)}`` with a company canteen.  Zero leaves
+            the element out.  An element not named is owed in full; a
+            conditioned one then carries a non-blocking notice.  A fund rate
+            takes no share.
 
     Raises:
         InvalidInputError: When ``headcount`` is not a :class:`Headcount`,
@@ -159,7 +169,9 @@ class EmployerProfile:
             ``solidarity_fund_covered`` or
             ``sickness_window_counting`` is not a bool, ``subsector`` is
             not a non-blank string, ``inail_rate`` is not a non-negative
-            ``Decimal``, or ``options`` is not a mapping of strings.
+            ``Decimal``, ``options`` is not a mapping of strings, or
+            ``territorial_shares`` is not a mapping of element codes to
+            ``Decimal`` shares from 0 to 1.
     """
 
     headcount: Headcount
@@ -183,6 +195,9 @@ class EmployerProfile:
     inail_rate: Decimal | None = None
     second_level_rates: tuple[SecondLevelRate, ...] = ()
     options: Mapping[str, str] = field(default_factory=FrozenDict[str, str])
+    territorial_shares: Mapping[str, Decimal] = field(
+        default_factory=FrozenDict[str, Decimal]
+    )
 
     def __post_init__(self) -> None:  # noqa: D105
         for name, value in normalised_fields(self).items():

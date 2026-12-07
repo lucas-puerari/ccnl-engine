@@ -189,17 +189,11 @@
       "chimica-farmaceutica-federchimica/other_sector_tables",
       "chimica-farmaceutica-federchimica/sickness_scales_and_comporto"
     ],
-    "agreement/edilizia-ance-impiegati.json": [
-      "edilizia-ance-impiegati/provincial_evr_company_verification",
-      "edilizia-ance-impiegati/provincial_travel_and_meal_conditions"
-    ],
     "agreement/edilizia-ance.json": [
       "edilizia-ance/cassa_edile_contribution_partial",
       "edilizia-ance/hardship_allowances",
       "edilizia-ance/modena_accrual_split",
-      "edilizia-ance/part_time_supplementary_rate",
-      "edilizia-ance/provincial_evr_company_verification",
-      "edilizia-ance/provincial_travel_and_meal_conditions"
+      "edilizia-ance/part_time_supplementary_rate"
     ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"

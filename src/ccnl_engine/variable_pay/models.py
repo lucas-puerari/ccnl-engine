@@ -112,6 +112,25 @@ class TravelAllowanceRules(BaseModel):
         return {"none": caps.none, "one": caps.one, "both": caps.both}[meals_lodging]
 
 
+class SiteMealRules(BaseModel):
+    """Exempt part of the indennità sostitutiva di mensa of a site worker.
+
+    Art. 51 c. 2 lett. c) TUIR: the indennità sostitutive delle
+    somministrazioni di vitto paid to the workers of a building site are not
+    income up to a daily amount; the contribution base follows (art. 12 L.
+    153/1969).
+
+    Attributes:
+        daily_cap: Exempt amount of a day.
+        provenance: Source and status of the cap.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    daily_cap: Decimal = Field(gt=0)
+    provenance: RuleProvenance
+
+
 class VariablePayRules(BaseModel):
     """Container for all statutory variable-pay rules for a fiscal year.
 
@@ -126,6 +145,8 @@ class VariablePayRules(BaseModel):
             rest-day, and shift supplements (L. 199/2025 art. 1 cc. 10-11).
         travel_allowance: Exempt daily caps of the travel allowance (art.
             51 c. 5 TUIR).
+        site_meal: Exempt daily cap of the indennità sostitutiva di mensa of
+            a site worker (art. 51 c. 2 lett. c TUIR).
         ruleset: Provenance of the statutory source.
     """
 
@@ -138,4 +159,5 @@ class VariablePayRules(BaseModel):
     rinnovo: PreferentialTaxRegime
     notte_festivi_turni: PreferentialTaxRegime
     travel_allowance: TravelAllowanceRules
+    site_meal: SiteMealRules | None = None
     ruleset: RulesetIdentity | None = None

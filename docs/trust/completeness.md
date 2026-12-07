@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 130/136 CCNLs**; complete except declared residuals: 3. Bundle: 0 weak rules, 13 open limitations (13 with a monetary impact), 5 declared residuals.
+**Complete: 131/136 CCNLs**; complete except declared residuals: 3. Bundle: 0 weak rules, 9 open limitations (9 with a monetary impact), 5 declared residuals.
 
 ## Declared window
 
@@ -120,8 +120,8 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [distribuzione-cooperativa-ancc](../contracts/distribuzione-cooperativa-ancc.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [dmo-federdistribuzione](../contracts/dmo-federdistribuzione.md) | `commercio` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
-| [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 6 rows | 6 open requirements; 1 monetary limitation; 5 outside_input limitations; 1 non-native capability |
-| [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 2 rows | 2 open requirements; 2 outside_input limitations |
+| [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 4 rows | 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 1 non-native capability |
+| [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

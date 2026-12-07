@@ -138,6 +138,14 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "the clause would pay is left out); a CCNL reads only the options it "
         "declares",
     ),
+    "EmployerProfile.territorial_shares": requires_fact(
+        "territorial_supplement",
+        "employer.territorial_shares",
+        _REPORTED,
+        "every element of the provincial table owed in full; an element the "
+        "CCNL owes on a condition of the employer carries a non-blocking "
+        "territorial_condition_unstated notice naming the condition",
+    ),
     "EmployerProfile.second_level_elements": absence_is_fact("none agreed"),
     "EmployerProfile.second_level_rates": absence_is_fact(
         "none agreed: the CCNL bands price the work, or the event states it"

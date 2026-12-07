@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.meal.site.rules import site_meal_issue
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.territorial.element.rules import element_series, in_force
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -12,8 +14,10 @@ if TYPE_CHECKING:
 __all__ = [
     "CALLER_STATED",
     "CAPABILITY",
+    "CONDITION_UNSTATED",
     "WORK_PROVINCE_FACT",
     "caller_stated_issue",
+    "condition_issue",
     "province_issues",
     "territorial_issue",
 ]
@@ -21,6 +25,8 @@ __all__ = [
 WORK_PROVINCE_FACT = "work_province"
 #: Notice of the provincial elements the employer states and did not.
 CALLER_STATED = "territorial_value_caller_stated"
+#: Notice of the provincial elements paid in full on a condition not stated.
+CONDITION_UNSTATED = "territorial_condition_unstated"
 #: Capability the provincial elements are reported under.
 CAPABILITY = "territorial_supplement"
 
@@ -144,10 +150,68 @@ def caller_stated_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
-def province_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
-    """Return the issue of the provincial table and the caller-stated notice.
+def condition_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of the conditioned provincial elements paid in full.
 
     Returns:
-        :func:`territorial_issue` and :func:`caller_stated_issue`.
+        A provisional, non-blocking notice naming the elements of the table
+        of the province of work the run pays to the worker's category (all
+        of them when the category is not known) with a value on the day,
+        that the CCNL owes on a
+        condition of the employer (``parameters.territorial_conditions``)
+        and whose share the employer does not state, with the condition;
+        ``None`` when there is none.
     """
-    return territorial_issue(ctx), caller_stated_issue(ctx)
+    ccnl = ctx.contract.ccnl
+    conditions = {c.code: c.condition for c in ccnl.parameters.territorial_conditions}
+    family = ccnl.meta.territorial_family
+    province = ctx.request.work_province
+    if not conditions or family is None or province is None:
+        return None
+    category = ctx.worker_category
+    stated = ctx.request.employer.territorial_shares
+    level, day = ctx.request.level_code, ctx.contract.tctx.competence
+    paid = sorted({
+        element.code
+        for table in ctx.repo.load_territorial_tables(family)
+        if province in table.provinces
+        for element in table.elements
+        if element.code in conditions
+        and element.code not in stated
+        and element.kind != "fund_rate"
+        and element.applies_to(category) is not False
+        and in_force((element_series(element, level),), day)
+    })
+    if not paid:
+        return None
+    named = "; ".join(f"{code}: {conditions[code]}" for code in paid)
+    return CalculationIssue(
+        code=CONDITION_UNSTATED,
+        capability=CAPABILITY,
+        message=(
+            f"the provincial elements {', '.join(paid)} of {province} are "
+            f"paid in full, owed only on a condition of the employer ({named}); "
+            "state EmployerProfile.territorial_shares of these codes (0 when "
+            "not owed) if the condition does not hold"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.RULE,
+        fact="territorial_shares",
+        blocks=False,
+    )
+
+
+def province_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the issue of the provincial table and its non-blocking notices.
+
+    Returns:
+        :func:`territorial_issue`, :func:`caller_stated_issue`,
+        :func:`condition_issue` and the issue of the days of a site meal
+        allowance.
+    """
+    return (
+        territorial_issue(ctx),
+        caller_stated_issue(ctx),
+        condition_issue(ctx),
+        site_meal_issue(ctx),
+    )

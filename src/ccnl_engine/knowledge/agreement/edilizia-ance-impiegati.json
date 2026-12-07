@@ -98,17 +98,9 @@
         "text": "EVR (Art. 46 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, monthly, not on the extra months, outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). The table amount is the territorial one, owed in full when both company indicators are equal or positive. Where the agreement pays the EVR once a year on the hours or months of the year before (Verona, Vicenza, Padova, Treviso, Rovigo: with the August pay; Venezia: April, March in 2025; Brescia: April and September; Parma: the EVR 2025 in four rate, June to September 2026; Udine: January to June summed in the June pay, then month by month), the table carries it as not owed (not_applicable) in the other months and as a missing gap in the payment month, so only that month is named unpriced; an EVR owed only from April to December (Reggio Emilia) is not owed from January to March. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Como (not Lecco, which the same Cassa covers with its own rates and no pay table found); Genova; Lecce; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Parma; Perugia; Reggio Emilia; Roma; Rovigo; Salerno; Torino; Treviso; Udine; Varese; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
       {
-        "kind": "simplification",
-        "text": "EVR company verification (Art. 38): a company whose indicators are negative pays a reduced EVR (e.g. 65% in Roma and Bari, 2.34% instead of 3.6% in Torino, 50% in Bologna and Venezia, 30% plus half the excess in Ancona, 30% plus 65% of the excess in Salerno, 65% in Varese, 50% in Reggio Emilia and Parma, 70% of the 4% in Udine) or none after the procedure of art. 38; the engine pays the territorial amount of the table (Brescia: 75% of the 4% for 2025 and 2026). The yearly EVR paid on the hours or months of the year before (Veneto, Venezia, Brescia, Parma; Udine for January to June) is a missing gap in its payment month. The substitute tax on productivity premiums (L. 208/2015 art. 1 c. 182) is not applied to it.",
+        "kind": "info",
         "capability": "territorial_supplement",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "provincial_evr_company_verification",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Add the outcome of the company verification of art. 38 as an input and the substitute tax of the EVR."
-        }
+        "text": "EVR COMPANY VERIFICATION (Art. 38, PDF pp. 61-62): the table pays the territorial EVR in full, owed when both company indicators (hours declared to the Cassa Edile, or worked for a firm of impiegati only, and the IVA volume) are equal or positive against the three years before, and by a new firm. The outcome of the company verification is a fact of the employer: the run pays the full amount with a non-blocking territorial_condition_unstated notice (parameters.territorial_conditions), and an employer whose verification reduces the EVR states the share it owes as EmployerProfile.territorial_shares evr (0.65 in Roma or Bari with one negative indicator, the 30% plus part of the excess of Ancona and Salerno computed into the share, 0 when not owed), by the general criterion of 2026-12-06 (an employer option without a contractual default pays by default, with a notice). An EVR the provincial agreement pays once a year on the hours or months of the year before (Veneto, Venezia, Brescia, Parma; Udine for January to June) is not owed in the other months of the table and named unpriced in its payment month, where the employer states it with share 0 and a BonusEvent of the amount. The substitute tax of L. 208/2015 art. 1 c. 182 applies only when the employer meets its conditions (a deposited agreement, the income ceiling): such an employer states the EVR with share 0 and a BonusEvent of kind productivity_bonus, which the premio di risultato regime taxes."
       },
       {
         "kind": "info",
@@ -125,17 +117,9 @@
         "text": "Mensa and trasporto of the impiegati: paid from the edilizia-industria provincial table as the agreement states them, monthly (Milano, Napoli, Alessandria, Bologna trasporto, Bergamo, Salerno; not on the extra months) or per day of presence (Roma, Torino 2025, Bologna mensa, Palermo, Verona, Vicenza, Padova, Treviso, Brescia, Perugia, Varese, Reggio Emilia, Lecce: state PeriodFacts.presence_days); in the TFR base (Art. 72). Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Como (not Lecco, which the same Cassa covers with its own rates and no pay table found); Genova; Lecce; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Parma; Perugia; Reggio Emilia; Roma; Rovigo; Salerno; Torino; Treviso; Udine; Varese; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
       {
-        "kind": "simplification",
-        "text": "Provincial trasferta (kilometric diaria and car allowances, e.g. Alessandria accordo 2026 p. 16) is not modelled. The provincial mensa is paid whenever the table states it: the condition that the employer runs no canteen or equivalent service, the ticket the employer may give instead, and the exemption of the indennità sostitutiva di mensa up to 5.29 EUR a day for site workers (TUIR art. 51 c. 2 lett. c) are not applied; the trasporto is paid also to a worker using free company transport. The part-time rules of the monthly amounts (Napoli 2026: proration on 21.625 days for vertical part time) are not applied, nor the reductions for absences (Bologna presence premium 1/26 a day; the Salerno mensa and trasporto prorated on the days worked), the fraction below 4 hours worked (Bologna, Brescia, Ancona), the division by the hour of the Lecce mensa, the exclusion from the Varese mensa of staff working 4 hours a day or less off the site, the buono pasto of Bologna (the 5.50 EUR indennità sostitutiva is paid) and the limit of the Veneto mensa to the impiegati working at the sites. A mensa of an expired provincial agreement with no later amount (Torino from 2026, Venezia, Catania, Udine, Reggio Emilia from June to December 2026) is a missing gap; a mensa or trasporto of an expired provincial agreement that a later Cassa table still prints as in force (Perugia, Salerno from 2026), or of an agreement that keeps its effects until renewed and that a later verbale applies (Varese), is paid at that amount.",
+        "kind": "info",
         "capability": "territorial_supplement",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "provincial_travel_and_meal_conditions",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Add the provincial trasferta, the canteen and transport facts and the mensa exemption."
-        }
+        "text": "PROVINCIAL MEAL, TRANSPORT AND TRASFERTA CONDITIONS (Art. 38 lett. j, Art. 48, PDF pp. 60 and 68): the mensa and the trasporto of the table are paid in full with a non-blocking territorial_condition_unstated notice of their conditions (parameters.territorial_conditions). The employer states the share it owes as EmployerProfile.territorial_shares: mensa 0 with a company canteen, a ticket or the Bologna buono pasto in its place, or for an impiegato off the sites where the agreement limits it to them (Veneto); trasporto 0 with free company transport (Art. 55: 'sempreché l’impresa non provveda con mezzi propri al trasporto del personale'); the share of the month for the days a provincial agreement does not count in full (Bologna, Brescia, Ancona: a day of less than 4 hours; Lecce: divisible by the hour; Varese: staff working 4 hours a day or less off the site; Salerno: the mensa and trasporto on the days worked), by the general criterion of 2026-12-06. The vertical part time of Napoli 2026 (the monthly amounts over 21.625 days) is the proration of the monthly element by the part-time share the run applies. The indennità sostitutiva di mensa is exempt from IRPEF and INPS up to 5.29 EUR a day at the site (TUIR art. 51 c. 2 lett. c, parameters.site_meal_codes): the run takes the paid mensa, up to 5.29 times PeriodFacts.site_presence_days, out of both bases, and notices a month without them. A provincial trasferta allowance (the kilometric diaria of Alessandria, accordo 2026 p. 16) is stated through TravelAllowanceEvent.daily_amount; the reimbursement of the worker's own car is a reimbursement of expenses, not pay. A mensa whose agreement gives no amount (Venezia, Catania, Udine) is an element the employer states (caller_stated, with a notice), and one of an expired agreement with no later amount (Torino from 2026, Reggio Emilia from June to December 2026) a missing gap the run names unpriced: never a guessed amount."
       },
       {
         "kind": "info",
@@ -793,7 +777,102 @@
           "verification_status": "unverified"
         }
       }
-    }
+    },
+    "territorial_conditions": [
+      {
+        "code": "evr",
+        "condition": "the EVR of the table is owed in full when both company indicators of the territorial verification (hours declared to the Cassa Edile, or worked for a firm of impiegati only, and the IVA volume, last three years against the three before) are equal or positive, or for a new firm; with one negative the provincial agreement sets a reduced share, with both negative none (Art. 38)",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2010-fillea",
+              "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+              "published_on": "2010-04-19",
+              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            },
+            "page": "61-62",
+            "section": "Art. 38 Contrattazione integrativa territoriale, elemento variabile della retribuzione",
+            "quote": "Qualora i suddetti due parametri risultino entrambi pari o positivi rispetto al triennio precedente, l’azienda provvederà ad erogare l’EVR nella misura stabilita a livello provinciale, secondo i criteri sopra esposti. Qualora solo uno dei suddetti parametri risulti negativo nel confronto triennale, l’azienda dovrà erogare l’EVR esclusivamente nella misura del 30%, secondo quanto previsto al comma 11. [...] Le imprese di nuova costituzione dovranno erogare l’EVR nella misura fissata a livello territoriale."
+          },
+          "transformation": "The table pays the provincial EVR in full: owed when both company parameters are equal or positive, and by a new firm. The outcome of the company verification is a fact of the employer the request does not carry: by the general criterion of 2026-12-06 (an employer option without a contractual default pays by default) the full amount is paid with a non-blocking notice, and an employer whose verification gives a reduced EVR states its share (EmployerProfile.territorial_shares evr: the share of the provincial agreement, e.g. 0.65 in Roma, or 0 when not owed). An EVR the provincial agreement pays once a year, or under the substitute tax of L. 208/2015 art. 1 c. 182, the employer states as share 0 and a BonusEvent (kind productivity_bonus for the substitute tax) in its payment month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T22:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T22:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-impiegati-territorial-conditions"
+          }
+        }
+      },
+      {
+        "code": "mensa",
+        "condition": "the indennità sostitutiva di mensa is owed where the employer provides no canteen, meal or equivalent service in its place (a ticket, a restaurant agreement, the Bologna buono pasto), to the workers the provincial agreement names (Varese: not the staff working 4 hours a day or less off the site; Veneto: the impiegati at the sites), and in full only for a day of the presence the agreement counts (Bologna, Brescia, Ancona: not a day of less than 4 hours; Lecce: divisible by the hour)",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2010-fillea",
+              "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+              "published_on": "2010-04-19",
+              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            },
+            "page": "60, 68",
+            "section": "Art. 38 lett. j); Art. 48 Mense aziendali",
+            "quote": "Alle Organizzazioni territoriali predette è inoltre eventualmente demandato di provvedere: [...] j) alla regolamentazione dei servizi di mensa e trasporto e relative indennità sostitutive. [p. 68] Per le mense aziendali e per l’indennità sostitutiva si fa riferimento alle situazioni in atto in ciascuna circoscrizione territoriale."
+          },
+          "transformation": "The provincial mensa of the table is an indennità sostitutiva: not owed where the employer gives the meal or a service in its place, and owed on the presence each provincial agreement defines. The run cannot see the canteen nor the length of each day: by the general criterion of 2026-12-06 the table amount is paid with a non-blocking notice, and the employer states the share owed (EmployerProfile.territorial_shares mensa: 0 with a canteen or a ticket, the share of the month for the days of the agreement).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T22:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T22:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-impiegati-territorial-conditions"
+          }
+        }
+      },
+      {
+        "code": "trasporto",
+        "condition": "the indennità di trasporto is not owed when the employer carries the workers to the site with its own means, nor to a worker paid the trasferta of Art. 21 for the day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bari-contratto-integrativo-2024-01-10",
+              "title": "Verbale di accordo del 10 gennaio 2024, rinnovo del contratto collettivo provinciale di lavoro Bari e BAT (edilizia industria)",
+              "kind": "associazione",
+              "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2010.01.2024%20-%20Rinnovo%20Contratto%20Collettivo%20Provinciale%20di%20Lavoro%20Bari%20e%20Bat.pdf",
+              "published_on": "2024-01-10",
+              "sha256": "fe231ea8d5dc10eb7ca7b478c5de3f2e7a11d9268abd21c96d8380d90a41f9eb"
+            },
+            "page": "9",
+            "section": "Indennità di trasporto",
+            "quote": "Tale indennità non è comunque dovuta nel caso in cui l’impresa ritenga di provvedere al trasporto degli operai con mezzi propri o quando l’operaio stesso percepisca l’indennità di trasferta nei casi previsti dall’art. 21 del vigente C.C.N.L."
+          },
+          "transformation": "The provincial trasporto compensates the cost of reaching the site: the Bari agreement states the exclusion in words, and the national text for the impiegati the same ('sempreché l’impresa non provveda con mezzi propri al trasporto del personale', Art. 55, p. 72). The run does not see the company transport: by the general criterion of 2026-12-06 the table amount is paid with a non-blocking notice, and the employer states the share owed (EmployerProfile.territorial_shares trasporto: 0 with free company transport).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T22:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T22:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-impiegati-territorial-conditions"
+          }
+        }
+      }
+    ],
+    "site_meal_codes": [
+      "mensa"
+    ]
   },
   "levels": [
     {
@@ -4769,7 +4848,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "3334e7023de606990e57a1b8b3a1aced8e8a9acb9f36465d53a922e72fcd174a",
+    "source_hash": "96d5b31a612e6e10ac0895b0b070f1344906fb4e20b7538248f72e92091e0879",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6291,6 +6370,30 @@
         "independence": "separate_model",
         "checked": [
           "levels.fixed_allowances",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-impiegati-territorial-conditions",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The conditions of the provincial EVR, mensa and trasporto (Art. 38, Art. 48, Art. 55) against the FILLEA text of 2010 and the Bari agreement of 10 January 2024 (text layer), and the site meal exemption of TUIR art. 51 c. 2 lett. c.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "The EVR, mensa and trasporto were paid in full with no word of their conditions: they now carry a non-blocking notice and take the share the employer states (EmployerProfile.territorial_shares).",
+          "The mensa of a site worker was taxed in full: up to 5.29 EUR a day at the site now leaves the IRPEF and INPS bases."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.territorial_conditions",
+          "parameters.site_meal_codes",
           "coverage.notes"
         ]
       }

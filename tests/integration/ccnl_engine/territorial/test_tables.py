@@ -52,6 +52,10 @@ _DAYS = 21
 _RUN = "2026-03-regular"
 
 
+#: The non-blocking notices of the conditions and of the site meal days.
+_NOTICES = frozenset({"territorial_condition_unstated", "site_meal_days_unknown"})
+
+
 def _cent(amount: Decimal) -> Decimal:
     return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
@@ -104,7 +108,11 @@ def _amounts_of_funds(result: PeriodResult) -> dict[str, Decimal]:
 
 
 def _territorial_codes(result: PeriodResult) -> list[str]:
-    return [i.code for i in result.issues if i.capability == "territorial_supplement"]
+    return [
+        i.code
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    ]
 
 
 def test_milano_operaio_is_paid_the_table_of_march_2026() -> None:
@@ -179,7 +187,11 @@ def test_roma_leaves_the_its_without_a_signed_amount_to_the_caller() -> None:
     """
     result = _run("IT-RM")
     assert "allowance_its" not in _amounts(result)
-    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    (issue,) = (
+        i
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    )
     assert (issue.code, issue.status, issue.blocks) == (
         "territorial_value_caller_stated",
         "provisional",
@@ -211,7 +223,11 @@ def test_bari_pays_its_and_evr_and_charges_the_funds_on_a_base_with_the_edr() ->
     assert funds["cassa_edile_contributi_emp"] == Decimal("7.47")
     assert funds["ape_er"] == Decimal("44.60")
     assert funds["diritto_studio_er"] == Decimal("1.00")
-    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    (issue,) = (
+        i
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    )
     assert issue.code == "territorial_value_missing"
     assert "mensa, trasporto" in issue.message
 
@@ -349,7 +365,11 @@ def test_udine_impiegato_is_paid_premio_and_names_the_expired_mensa() -> None:
     assert amounts["allowance_premio_produzione"] == Decimal("213.03")
     assert "allowance_evr" not in amounts
     assert "allowance_mensa" not in amounts
-    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    (issue,) = (
+        i
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    )
     assert "of mensa:" in issue.message
 
 
