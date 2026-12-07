@@ -33,6 +33,7 @@ from ccnl_engine.sickness.day.rules import (
 )
 from ccnl_engine.sickness.pay.daily_share import with_daily_share
 from ccnl_engine.sickness.pay.hourly import hourly_segment_pay
+from ccnl_engine.sickness.pay.reduced import reduced_integration
 
 if TYPE_CHECKING:
     from datetime import date
@@ -151,9 +152,8 @@ def _within_month(
 def _grossed(share: Decimal, rules: SickPayRules, terms: SicknessTerms) -> Decimal:
     """Return the INPS share as gross pay, for a CCNL of the net daily pay.
 
-    The INPS indemnity bears no contributions, the company integration
-    does: on the net basis the share is divided by one less the worker's
-    INPS rate before the integration is taken from the target.
+    The INPS indemnity bears no contributions, the company integration does:
+    on the net basis the share is divided by one less the worker's INPS rate.
 
     Returns:
         ``share`` on the gross basis, grossed up on the net one.
@@ -229,7 +229,9 @@ def _segment_pay(
         # A share of the pay of its own (Pubblici esercizi art. 250 c. 3):
         # it makes up no INPS shortfall.
         return advanced, money(base * segment.employer_rate), _ZERO
-    integration = max(_ZERO, worker - (share if gross else _grossed(share, *rules)))
+    insurer = share if gross else _grossed(share, *rules)
+    reduced = reduced_integration(segment, rules[0].ccnl, base, insurer)
+    integration = max(_ZERO, worker - insurer) if reduced is None else reduced
     return advanced, integration, _ZERO
 
 
