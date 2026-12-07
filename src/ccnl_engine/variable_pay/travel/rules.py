@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -13,13 +14,15 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["divided_band", "travel_hours_pay"]
+__all__ = ["capped", "divided_band", "travel_hours_pay"]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
 
 
-def travel_hours_pay(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Decimal:
+def travel_hours_pay(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> Decimal:
     """Return the pay of the hours of travel outside the working hours of a day.
 
     Laterizi art. 89 lett. a: "un'indennità pari al 35% della retribuzione
@@ -29,7 +32,8 @@ def travel_hours_pay(event: TravelAllowanceEvent, terms: TravelTerms | None) -> 
     Returns:
         ``travel_hours`` times ``travel_hours_share`` of the hourly base of
         the worker; zero when the event states its own amount, the CCNL
-        pays no such share, or the worker or the place has no allowance.
+        pays no such share, the worker or the place has no allowance, or
+        the ``daily`` amount of the day absorbs the hours.
 
     Raises:
         MissingRuleError: When the CCNL pays the hours and the event does not
@@ -40,6 +44,8 @@ def travel_hours_pay(event: TravelAllowanceEvent, terms: TravelTerms | None) -> 
         return _ZERO
     share = rules.travel_hours_share
     if share is None or not terms.entitled(rules, event.event_date):
+        return _ZERO
+    if rules.travel_hours_absorbed and daily > _ZERO:
         return _ZERO
     if rules.outside_municipality_only and not event.outside_municipality:
         return _ZERO
@@ -84,3 +90,40 @@ def divided_band(
             raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
         share += overnight if event.overnight else _ZERO
     return money(share * monthly / (rules.bands_divisor or Decimal(1)))
+
+
+def capped(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> tuple[TravelAllowanceEvent, Decimal]:
+    """Return the days of ``event`` the CCNL pays in the month, and their amount.
+
+    Comunicazione artigianato art. 53: "per un massimo di 10 giornate
+    lavorative al mese".  The trasferta events of the run before ``event``
+    in the same month use the days first (the event itself, else an equal
+    one, else none); the cap is per run, a later run of the month does not
+    see the days of the earlier one.
+
+    Returns:
+        ``event`` and ``daily`` unchanged without a cap, a stated amount or
+        days left over; else the event of the days left and ``daily``, or
+        ``event`` and zero when none is left.
+    """
+    rules = None if terms is None else terms.resolved(event.event_date)
+    cap = None if rules is None else rules.max_days_per_month
+    if cap is None or terms is None or event.daily_amount is not None:
+        return event, daily
+    events = terms.events
+    index = next(
+        (i for i, e in enumerate(events) if e is event),
+        events.index(event) if event in events else 0,
+    )
+    month = (event.event_date.year, event.event_date.month)
+    used = sum(
+        e.days
+        for e in terms.events[:index]
+        if (e.event_date.year, e.event_date.month) == month
+    )
+    left = max(0, cap - used)
+    if left >= event.days:
+        return event, daily
+    return (replace(event, days=left), daily) if left else (event, _ZERO)

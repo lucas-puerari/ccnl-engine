@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 112/136 CCNLs**; complete except declared residuals: 0. Bundle: 75 weak rules, 126 open limitations (126 with a monetary impact), 8 declared residuals.
+**Complete: 116/136 CCNLs**; complete except declared residuals: 0. Bundle: 72 weak rules, 105 open limitations (105 with a monetary impact), 7 declared residuals.
 
 ## Declared window
 
@@ -59,7 +59,6 @@ Limitations awaiting a publication due by a known date (`awaiting_publication`):
 - `lavoro-domestico-convivente/tranches_from_2027`: The 2027 tables of the Commissione nazionale (art. 38), which add to each level the 2027 increase of art. 55 c. 1 (EUR 30 on level BS convivente, the others in proportion) together with the ISTAT adjustment (Appendice n. 1), by 2027-01-31
 - `lavoro-domestico-non-convivente/annual_minimi_not_updated`: The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027, by 2027-01-31
 - `lavoro-domestico-non-convivente/tranches_from_2027`: The 2027 tables of the Commissione nazionale (art. 38), which add to each level the 2027 increase of art. 55 c. 1 (EUR 30 on level BS convivente, the others in proportion) together with the ISTAT adjustment (Appendice n. 1), by 2027-01-31
-- `legno-arredamento-federlegno/renewal_2026_ipca`: The increases of the minimi from 1 January 2027 that FederlegnoArredo and Feneal UIL, Filca CISL, Fillea CGIL set in January 2027 on the IPCA of 2026 published by ISTAT (ipotesi of 3 September 2026, p. 52), by 2027-02-28
 - `parental_income_condition`: The INPS circular on the trattamento minimo di pensione of 2027 (published every year in January), by 2027-02-28
 - `provisional_inps_ruleset`: The INPS circulars on the 2027 contribution rates, massimale, minimale and domestic hourly contributions (published every year between January and February), by 2027-02-28
 - `provisional_ruleset`: The Legge di bilancio 2027 (Gazzetta Ufficiale, by 31 December 2026) and the regional and municipal IRPEF surtax resolutions of 2027 (MEF, Dipartimento delle Finanze, by the end of March 2027), by 2027-03-31
@@ -96,21 +95,21 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [bcc-credito-cooperativo](../contracts/bcc-credito-cooperativo.md) | `credito` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [calzaturiero-assocalzaturifici](../contracts/calzaturiero-assocalzaturifici.md) | `pelli-calzature` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [carta-cartone-assocarta](../contracts/carta-cartone-assocarta.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [ced-assoced](../contracts/ced-assoced.md) | `servizi-professionali` | exploratory | — | 6 rows | 6 open requirements; 1 monetary limitation; 5 outside_input limitations; 4 non-native capabilities |
+| [ced-assoced](../contracts/ced-assoced.md) | `servizi-professionali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [cemento-calce-gesso-industria](../contracts/cemento-calce-gesso-industria.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ceramica-industria-confindustria](../contracts/ceramica-industria-confindustria.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ceramica-sanitaria-stoviglieria-confindustria](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [chimica-affini-pmi-unionchimica](../contracts/chimica-affini-pmi-unionchimica.md) | `chimica` | exploratory | — | 3 rows | 3 open requirements; 1 weak rule; 2 monetary limitations; 4 non-native capabilities |
+| [chimica-affini-pmi-unionchimica](../contracts/chimica-affini-pmi-unionchimica.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [chimica-farmaceutica-federchimica](../contracts/chimica-farmaceutica-federchimica.md) | `chimica` | reviewed | — | 13 rows | 13 open requirements; 1 monetary limitation; 12 outside_input limitations; 5 non-native capabilities |
 | [cinema-audiovisivi-industria](../contracts/cinema-audiovisivi-industria.md) | `spettacolo-media` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [commercio-confcommercio](../contracts/commercio-confcommercio.md) | `commercio` | production | 2027-03-31 | 0 rows | complete; 3 limitations awaiting publication |
-| [comunicazione-artigianato-confartigianato](../contracts/comunicazione-artigianato-confartigianato.md) | `carta-grafica` | exploratory | — | 4 rows | 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 2 non-native capabilities |
+| [comunicazione-artigianato-confartigianato](../contracts/comunicazione-artigianato-confartigianato.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [concia-unic](../contracts/concia-unic.md) | `pelli-calzature` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [consorzi-agrari-assocap](../contracts/consorzi-agrari-assocap.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [consorzi-di-bonifica-snebi](../contracts/consorzi-di-bonifica-snebi.md) | `bonifica-forestazione` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [contoterzismo-caiagromec](../contracts/contoterzismo-caiagromec.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [cooperative-consorzi-agricoli](../contracts/cooperative-consorzi-agricoli.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [cooperative-sociali](../contracts/cooperative-sociali.md) | `socio-sanitario` | reviewed | — | 4 rows | 4 open requirements; 1 monetary limitation; 3 outside_input limitations; 3 non-native capabilities |
+| [cooperative-sociali](../contracts/cooperative-sociali.md) | `socio-sanitario` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [dirigenza-funzioni-centrali-aran](../contracts/dirigenza-funzioni-centrali-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [dirigenza-funzioni-locali-aran](../contracts/dirigenza-funzioni-locali-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [dirigenza-istruzione-ricerca-aran](../contracts/dirigenza-istruzione-ricerca-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
@@ -120,8 +119,8 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [dmo-federdistribuzione](../contracts/dmo-federdistribuzione.md) | `commercio` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 48 rows | 48 open requirements; 35 shared weak rules; 3 monetary limitations; 10 outside_input limitations; 3 non-native capabilities |
 | [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 43 rows | 43 open requirements; 35 shared weak rules; 2 monetary limitations; 6 outside_input limitations; 3 non-native capabilities |
-| [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 5 rows | 5 open requirements; 1 weak rule; 3 monetary limitations; 1 outside_input limitation; 2 non-native capabilities; 1 declared residual |
-| [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 1 monetary limitation; 2 outside_input limitations; 7 non-native capabilities |
+| [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 1 non-native capability |
+| [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |
 | [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 12 rows | 12 open requirements; 1 weak rule; 8 monetary limitations; 3 outside_input limitations; 8 non-native capabilities |
 | [elettrico-elettricita-futura](../contracts/elettrico-elettricita-futura.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [energia-petrolio-confindustria](../contracts/energia-petrolio-confindustria.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -147,13 +146,13 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [informatica-pmi-unimatica](../contracts/informatica-pmi-unimatica.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [istituzioni-servizi-socio-assistenziali-anaste](../contracts/istituzioni-servizi-socio-assistenziali-anaste.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [istruzione-ricerca-aran](../contracts/istruzione-ricerca-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [lapidei-industria](../contracts/lapidei-industria.md) | `materiali-estrattive` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 1 non-native capability |
+| [lapidei-industria](../contracts/lapidei-industria.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [laterizi-industria-f021](../contracts/laterizi-industria-f021.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [lavanderie-industriali-assosistema](../contracts/lavanderie-industriali-assosistema.md) | `pulizia-multiservizi` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [lavoro-domestico-convivente](../contracts/lavoro-domestico-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete; 5 limitations awaiting publication |
 | [lavoro-domestico-convivente-orario-ridotto](../contracts/lavoro-domestico-convivente-orario-ridotto.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete; 4 limitations awaiting publication |
 | [lavoro-domestico-non-convivente](../contracts/lavoro-domestico-non-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete; 5 limitations awaiting publication |
-| [legno-arredamento-federlegno](../contracts/legno-arredamento-federlegno.md) | `legno-arredamento` | exploratory | — | 0 rows | complete; 4 limitations awaiting publication |
+| [legno-arredamento-federlegno](../contracts/legno-arredamento-federlegno.md) | `legno-arredamento` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 1 non-native capability |
 | [legno-lapidei-artigianato-confartigianato](../contracts/legno-lapidei-artigianato-confartigianato.md) | `legno-arredamento` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [logistica-trasporto-confetra](../contracts/logistica-trasporto-confetra.md) | `trasporti-logistica` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [logistica-trasporto-confetra-viaggiante](../contracts/logistica-trasporto-confetra-viaggiante.md) | `trasporti-logistica` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -185,7 +184,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [recapito-corrispondenza-fise](../contracts/recapito-corrispondenza-fise.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [rsa-aiop](../contracts/rsa-aiop.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [sanita-aran](../contracts/sanita-aran.md) | `pubblico-impiego` | reviewed | 2024-12-31 | 0 rows | complete; 4 limitations awaiting publication |
-| [sanita-privata-aiop-aris](../contracts/sanita-privata-aiop-aris.md) | `socio-sanitario` | exploratory | 2018-12-31 | 5 rows | 5 open requirements; 1 monetary limitation; 4 outside_input limitations; 4 non-native capabilities |
+| [sanita-privata-aiop-aris](../contracts/sanita-privata-aiop-aris.md) | `socio-sanitario` | exploratory | 2018-12-31 | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 2 non-native capabilities |
 | [scuole-materne-fism](../contracts/scuole-materne-fism.md) | `istruzione-formazione` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [scuole-private-agidae](../contracts/scuole-private-agidae.md) | `istruzione-formazione` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [scuole-private-laiche-aninsei](../contracts/scuole-private-laiche-aninsei.md) | `istruzione-formazione` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -196,7 +195,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [tabacco-apti](../contracts/tabacco-apti.md) | `alimentare` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [telecomunicazioni-asstel](../contracts/telecomunicazioni-asstel.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [terziario-confesercenti](../contracts/terziario-confesercenti.md) | `commercio` | reviewed | 2027-03-31 | 0 rows | complete; 3 limitations awaiting publication |
-| [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 4 rows | 4 open requirements; 3 monetary limitations; 1 outside_input limitation; 4 non-native capabilities |
+| [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 2 rows | 2 open requirements; 1 monetary limitation; 1 outside_input limitation; 3 non-native capabilities |
 | [tessile-pmi-uniontessile](../contracts/tessile-pmi-uniontessile.md) | `tessile-moda` | exploratory | 2027-03-31 | 10 rows | 10 open requirements; 5 weak rules; 3 monetary limitations; 2 outside_input limitations; 3 non-native capabilities; 1 declared residual |
 | [tessile-smi](../contracts/tessile-smi.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 3 rows | 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 3 non-native capabilities |

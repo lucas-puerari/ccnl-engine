@@ -18,11 +18,13 @@ from ccnl_engine.sickness.indemnity.models import (
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.integration.band.models import SicknessDayBand
+from ccnl_engine.sickness.integration.band.models import (
+    SicknessDayBand,
+    SicknessSeniorityBand,
+)
 from ccnl_engine.sickness.integration.models import (
     SicknessCumulation,
     SicknessRules,
-    SicknessSeniorityBand,
 )
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 

@@ -18,7 +18,13 @@ if TYPE_CHECKING:
         TravelDailyShare,
     )
 
-__all__ = ["expense_amount", "meal_day_amount", "mission_quotas", "short_trip"]
+__all__ = [
+    "day_trip_amount",
+    "expense_amount",
+    "meal_day_amount",
+    "mission_quotas",
+    "short_trip",
+]
 
 _ZERO = Decimal(0)
 
@@ -74,17 +80,19 @@ def expense_amount(
 
     Returns:
         ``expense_share`` of ``documented_expenses`` for a day with an
-        overnight stay, zero without one (Tabacco art. 36: "Qualora il
+        overnight stay, ``day_expense_share`` of them (the meals of a whole
+        day away) or zero without one (Tabacco art. 36: "Qualora il
         servizio richieda il pernottamento fuori sede [...] più il 20% delle
         spese documentate"); ``None`` when the CCNL pays no such share.
     """
     if rules.expense_share is None:
         return None
     _require(event, "overnight", "whether the day has an overnight stay away")
-    if not event.overnight:
+    share = rules.expense_share if event.overnight else rules.day_expense_share
+    if share is None:
         return _ZERO
     _require(event, "documented_expenses", "the documented board and lodging")
-    return money((event.documented_expenses or _ZERO) * rules.expense_share)
+    return money((event.documented_expenses or _ZERO) * share)
 
 
 def meal_day_amount(
@@ -131,3 +139,32 @@ def short_trip(
     _require(event, "worked_hours", "the hours worked on the day trip")
     hourly = monthly / share.day_trip_hour_divisor
     return money(share.day_trip_hour_rate * hourly * (event.worked_hours or _ZERO))
+
+
+def day_trip_amount(
+    event: TravelAllowanceEvent, share: TravelDailyShare, level: str | None
+) -> Decimal | None:
+    """Return the amount of a level for a mission without an overnight stay.
+
+    Unionchimica art. 37: the table of the case of the rate (50%, 35%
+    past the first month, 20% past the second or for habitual travel), for
+    a mission of more than ``partial_from_hours`` (12) hours.
+
+    Returns:
+        The amount of the level and the case, zero up to the hours; ``None``
+        with an overnight stay, without a table or for a level it lacks.  An
+        event that does not state the overnight stay or the hours is
+        rejected by :func:`_require`.
+    """
+    amounts = None if level is None else share.day_trip_levels.get(level)
+    if amounts is None:
+        return None
+    _require(event, "overnight", "whether the mission has an overnight stay")
+    if event.overnight:
+        return None
+    _require(event, "hours_away", "the hours of the mission")
+    if (event.hours_away or _ZERO) <= (share.partial_from_hours or _ZERO):
+        return _ZERO
+    if event.habitual_travel or event.mission_over_two_months:
+        return amounts.reduced
+    return amounts.after_month if event.mission_over_month else amounts.whole

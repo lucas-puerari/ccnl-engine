@@ -20,10 +20,10 @@ from ccnl_engine.sickness.comporto.chain import ApprenticeComporto, ChainComport
 from ccnl_engine.sickness.comporto.models import HospitalComportoRule
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 from ccnl_engine.sickness.integration.models import (
     SicknessCumulation,
     SicknessRules,
-    SicknessSeniorityBand,
 )
 from ccnl_engine.sickness.models import SicknessEpisode
 

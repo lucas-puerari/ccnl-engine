@@ -167,19 +167,6 @@ def test_apprentice_seniority_without_level_series_is_kept() -> None:
 _PCT_UNDECLARED = "apprenticeship_pct_undeclared_components"
 
 
-def test_undeclared_reduction_flag_blocks_a_percentage_apprentice() -> None:
-    """A defaulted reduction flag on the apprentice's pay is unsourced."""
-    result = _run(
-        "lapidei-industria",
-        "D",
-        Apprentice(months_elapsed=0),
-        seniority=0,
-    )
-    assert (BlockerCode.OPEN_LIMITATION, "base_salary", _PCT_UNDECLARED) in {
-        (b.code, b.feature, b.detail) for b in result.blockers
-    }
-
-
 @pytest.mark.parametrize(
     ("slug", "level", "contract_type"),
     [

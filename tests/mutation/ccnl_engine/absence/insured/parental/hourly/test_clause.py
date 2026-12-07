@@ -47,7 +47,7 @@ if TYPE_CHECKING:
 
 _RECORD = RuleProvenance(status=ProvenanceStatus.MISSING)
 _COMMERCIO = ("commercio-confcommercio", "4")
-_UNRECORDED = ("chimica-affini-pmi-unionchimica", "D")
+_UNRECORDED = ("tessile-pmi-uniontessile", "5")
 
 
 @pytest.mark.parametrize(
@@ -99,9 +99,9 @@ def test_a_silent_ccnl_applies_the_criterion() -> None:
 
 def test_an_unrecorded_ccnl_keeps_the_limitation() -> None:
     """A CCNL whose rule is not in the bundle yet."""
-    leave = replace(_leave(2, 3), local_hourly_agreement=False)
-    result = _run(leave, ccnl_id=_UNRECORDED[0], level_code=_UNRECORDED[1])
-    assert HOURLY_CCNL_LIMITATION in {lim.id for lim in result.limitations}
+    assert _limitations((), None, unpublished=False) == (HOURLY_CCNL_LIMITATION,)
+    recorded = ParentalHourlyClause(provenance=_RECORD)
+    assert _limitations((), recorded, unpublished=False) == ()
 
 
 def test_no_hourly_leave_on_a_day_of_nursing_rest() -> None:

@@ -29,10 +29,7 @@ from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipUnderClassification,
 )
-from ccnl_engine.apprenticeship.rules import (
-    MIDPOINT_VARIANT,
-    PCT_UNDECLARED,
-)
+from ccnl_engine.apprenticeship.rules import MIDPOINT_VARIANT
 from ccnl_engine.assurance.ruleset.services import (
     PROVISIONAL_INPS_RULESET,
     PROVISIONAL_RULESET,
@@ -112,7 +109,6 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         for status in LimitationStatus
     }
     assert by_status[LimitationStatus.OPEN] == {
-        PCT_UNDECLARED,
         CUMULATION_LIMITATION,
         HOURLY_CCNL_LIMITATION,
         SUNDAY_CLAUSE,
@@ -123,6 +119,7 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         PARENTAL_INCOME_LIMITATION,
     }
     assert by_status[LimitationStatus.RESOLVED] == {
+        "apprenticeship_pct_undeclared_components",
         "arrears_unused_deductions",
         "una_tantum_readings",
         "inps_minimum_base_exempt_category",
@@ -201,14 +198,16 @@ def _has_undeclared_reduction_flag(ccnl: CCNL) -> bool:
     )
 
 
-def test_undeclared_reduction_rulesets_are_derived_from_data(
+def test_every_percentage_track_declares_its_reductions(
     ccnls: tuple[CCNL, ...],
 ) -> None:
-    """The CCNLs whose percentage track can reduce a defaulted allowance."""
-    rulesets = {lim.id: set(lim.rulesets) for lim in load_engine_limitations()}
-    assert rulesets[PCT_UNDECLARED] == {
-        c.meta.ccnl_id for c in ccnls if _has_undeclared_reduction_flag(c)
-    }
+    """No percentage track can reduce an allowance whose flag is defaulted.
+
+    The engine reduces such an allowance with the base salary; the data
+    states, for each allowance of a percentage track, whether the CCNL does
+    (the resolved engine limitation apprenticeship_pct_undeclared_components).
+    """
+    assert [c.meta.ccnl_id for c in ccnls if _has_undeclared_reduction_flag(c)] == []
 
 
 def _apprentice_seniority_notes(ccnl: CCNL) -> list[LimitationStatus]:

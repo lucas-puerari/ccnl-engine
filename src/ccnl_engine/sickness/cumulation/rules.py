@@ -33,10 +33,10 @@ from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
 if TYPE_CHECKING:
+    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
     from ccnl_engine.sickness.integration.models import (
         SicknessCumulation,
         SicknessRules,
-        SicknessSeniorityBand,
     )
     from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -74,11 +74,6 @@ def _restarts(episode: SicknessEpisode, ended: date | None, months: int | None) 
     if months is None or ended is None:
         return False
     return episode.started_on >= months_after(ended, months)
-
-
-def _overlap(episode: SicknessEpisode, first: date, last: date) -> int:
-    span = episode.within(first, last)
-    return 0 if span is None else (span[1] - span[0]).days + 1
 
 
 @dataclass(frozen=True)
@@ -218,31 +213,26 @@ class CumulativeTreatment:
         first = (
             self.window_first(day) if months is None else window_start(day, 0, months)
         )
-        earlier = sum(_overlap(e, first, day) for e in self.earlier if self._counted(e))
-        own = _overlap(self.episode, first, day) if self._counted(self.episode) else 0
-        if self.cumulation.hospital_excluded_from_counts:
-            episodes = (e for e in (*self.earlier, self.episode) if self._counted(e))
-            hospital = sum(
-                lim.stay_overlap(stay, first, day)
-                for episode in episodes
-                for stay in episode.hospital_stays or ()
-            )
-            return earlier + own - hospital
-        return earlier + own
+        days = lim.counter(self.cumulation, self.worker)
+        episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
+        sick = sum(days(*s) for e in episodes if (s := e.within(first, day)))
+        return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 
     def comporto_count(self, day: date) -> int:
         """Return the sick days the comporto counts on ``day``.
 
         Returns:
             :meth:`window_days` less the days of long hospital stays the
-            CCNL leaves out, up to their maximum.
+            CCNL leaves out, up to their maximum, and the treatment days.
         """
         first, serious = self.window_first(day), self.special_eligible()
         episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
+        days = lim.counter(self.cumulation, self.worker)
         excluded = lim.hospital_excluded(
-            self.cumulation, episodes, first, day, serious=serious
+            self.cumulation, episodes, first, day, serious=serious, days=days
         )
-        return self.window_days(day) - excluded
+        therapy = lim.treatment_days(self.rules, episodes, first, day, days)
+        return self.window_days(day) - excluded - therapy
 
     def comporto_limit(self) -> int:
         """Return the comporto of the band, extended for a serious illness.

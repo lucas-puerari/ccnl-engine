@@ -141,7 +141,7 @@
       "variant": "apprenticeship_pct_components",
       "summary": "A percentage apprenticeship reduces every fixed allowance whose apprenticeship_pct_relevant flag the data leaves at its default, together with the base salary. Whether the CCNL applies the percentage to that allowance (an EDR, a contingenza, a function allowance) was not sourced. The run is affected when such an allowance is in the apprentice's pay.",
       "monetary_impact": "unknown",
-      "status": "open",
+      "status": "resolved",
       "rulesets": [
         "lapidei-industria"
       ],
@@ -152,7 +152,7 @@
         ]
       },
       "source": "ccnl_engine.apprenticeship.rules (percentage track chain)",
-      "remediation": "Source, for each CCNL, the elements the apprenticeship percentage applies to and set apprenticeship_pct_relevant on every allowance; the limitation then no longer applies to its runs."
+      "remediation": "Resolved on 2026-12-07: no bundled CCNL pays a percentage apprenticeship with an allowance whose apprenticeship_pct_relevant flag is left at its default; Lapidei industria, the last one, pays the under-classification of its 2013 renewal. A CCNL that adds such a track declares the flags of its allowances."
     },
     {
       "id": "sickness_inps_daily_base",
@@ -300,8 +300,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
-        "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem"
       ],
       "applies_when": {
@@ -1707,7 +1705,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
         "tessile-pmi-uniontessile"
       ],
       "applies_when": {
@@ -3276,9 +3273,7 @@
       "status": "open",
       "rulesets": [
         "edilizia-ance",
-        "edilizia-artigianato-cna",
-        "edilizia-pmi-confapi-aniem",
-        "tessile-moda-artigianato-confartigianato"
+        "edilizia-pmi-confapi-aniem"
       ],
       "applies_when": {
         "trigger": "path"
