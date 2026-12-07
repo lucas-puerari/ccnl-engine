@@ -22,11 +22,16 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine import Employment
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
-from ccnl_engine.events import NightShiftEvent, SicknessEpisode
+from ccnl_engine.events import (
+    NightShiftEvent,
+    SicknessEpisode,
+    TravelAllowanceEvent,
+)
 from ccnl_engine.inputs import (
     ContributableHours,
     NoPensionFund,
@@ -35,6 +40,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
+from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
     employment_only,
 )
@@ -233,3 +239,102 @@ def test_impiegato_sickness_bands_of_art_66(
     assert band.single_comporto_days == single
     assert band.comporto_days == comporto
     assert (band.step_rate(200), band.step_rate(300)) == rates
+
+
+@pytest.mark.parametrize(
+    ("level", "category", "hours", "event", "amount"),
+    [
+        (
+            "3",
+            WorkerCategory.OPERAIO,
+            Decimal(173),
+            TravelAllowanceEvent(
+                date(2026, 3, 10),
+                1,
+                True,
+                "none",
+                overnight=False,
+                worked_hours=Decimal(8),
+            ),
+            "8.99",
+        ),
+        (
+            "3",
+            WorkerCategory.OPERAIO,
+            Decimal(173),
+            TravelAllowanceEvent(date(2026, 3, 10), 1, True, "both", overnight=True),
+            "0.00",
+        ),
+        (
+            "7",
+            WorkerCategory.IMPIEGATO,
+            None,
+            TravelAllowanceEvent(
+                date(2026, 3, 10),
+                1,
+                True,
+                "both",
+                overnight=True,
+                documented_expenses=Decimal(120),
+            ),
+            "18.00",
+        ),
+        (
+            "7",
+            WorkerCategory.IMPIEGATO,
+            None,
+            TravelAllowanceEvent(
+                date(2026, 3, 10),
+                1,
+                True,
+                "one",
+                overnight=False,
+                documented_expenses=Decimal(30),
+            ),
+            "4.50",
+        ),
+    ],
+    ids=[
+        "operaio_day_trip",
+        "operaio_overnight",
+        "impiegato_overnight",
+        "impiegato_day",
+    ],
+)
+def test_trasferta(
+    level: str,
+    category: WorkerCategory,
+    hours: Decimal | None,
+    event: TravelAllowanceEvent,
+    amount: str,
+) -> None:
+    """Art. 24 A and Art. 58.
+
+    Operaio, 8 hours away without an overnight stay: 1,944.57 / 173 x 10% x
+    8 = 8.99; nothing with one.  Impiegato: 15% of 120 of board and lodging,
+    18.00; of 30 of meals of a whole day away, 4.50.
+    """
+    employment = Employment(
+        ccnl_id=_CCNL,
+        level_code=level,
+        category=category,
+        seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+        pension_fund=NoPensionFund(),
+        contract_type=Permanent(),
+        roles=frozenset(),
+    )
+    result = regular_period(
+        employment=employment,
+        month=3,
+        current_year=employment_only(),
+        ordinary_hours_worked=None if hours is None else ContributableHours(hours),
+        events=(event,),
+    )
+
+    assert _item(result, "2026-03-regular_evt0") == Decimal(amount)
+
+
+def test_a_diaria_of_day_trips_only_needs_their_hourly_share() -> None:
+    """No diaria on an overnight stay leaves the day trips to the hourly share."""
+    with pytest.raises(ValidationError, match="day trips only"):
+        TravelDailyShare(rate=Decimal("0.10"), base="pay", overnight_pays_none=True)

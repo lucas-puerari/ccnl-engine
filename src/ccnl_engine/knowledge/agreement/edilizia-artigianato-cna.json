@@ -2872,7 +2872,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "9357e6b552e303fa51dac24562a230efd01cff7d426185070b0882694d390605",
+    "source_hash": "73f04eacd60b7e71c75bcd61cc7e732cb8f3ecd0227f304c5bd2162aed1dd3b4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4143,6 +4143,84 @@
           "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sunday-holidays"
         }
       }
+    },
+    "travel_allowance": {
+      "expense_share": "0.15",
+      "day_expense_share": "0.15",
+      "categories": [
+        "operaio",
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_base": "none",
+      "by_category": {
+        "operaio": {
+          "daily_share": {
+            "rate": "0.10",
+            "base": "pay",
+            "divisor": "173",
+            "excluded": [
+              "EDR"
+            ],
+            "day_trip_hour_rate": "0.10",
+            "day_trip_hour_divisor": "173",
+            "overnight_pays_none": true
+          },
+          "tfr_base": "none",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "47-48, 63",
+              "section": "Art. 24 lett. A Trasferta (operai); Art. 38",
+              "quote": "L’operaio in servizio comandato a prestare la propria opera in cantiere diverso da [...] quello per il quale è stato assunto e situato oltre i limiti territoriali stabiliti dall’accordo locale di cui all’Art. 42 ha diritto a percepire una diaria del 10% da calcolarsi sugli elementi della retribuzione di cui al punto 3) dell’Art. 25, oltre al rimborso delle spese di viaggio. [...] In caso di pernottamento in luogo, l’operaio non ha diritto alla diaria di cui al secondo comma. [...] Dal 1° luglio 1983, con riferimento al sopra citato comma dell’Art. 2120 del codice civile la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi:"
+            },
+            "transformation": "Operai: 10% of the Art. 25 point 3 elements (minimo, ex contingenza, indennità territoriale; not the EDR) over 173 for each hour worked on a day of trasferta without an overnight stay (TravelAllowanceEvent.worked_hours), nothing on a day with one, the board and lodging refunded. The text says 'diaria del 10%' of hourly elements without the unit: each hour worked, the practice of the edili and the reading more favourable to the worker (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). The caller states the trasferta only past the territorial limits of the local agreement and away from the comune of residence. Not in the TFR base, which Art. 38 lists 'esclusivamente'. The 15% indennità di cantiere ferroviario (lett. B) and the calcestruzzo rule are not modelled apart.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-travel"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "89, 96",
+          "section": "Art. 58 Trasferta (impiegati); Art. 70",
+          "quote": "All’impiegato occasionalmente e temporaneamente mandato in missione per esigenze di servizio vanno rimborsate entro i limiti della normalità, a piè di lista, le spese che lo stesso ha incontrato per trasporto, vitto e alloggio. Inoltre, all’impiegato deve essere corrisposto: – nel caso di pernottamento fuori sede, una indennità giornaliera del 15% sull’ammontare delle spese di soggiorno (spese di vitto e alloggio); – nel caso che non sia costretto a pernottare fuori sede e la missione si protragga per l’intera giornata, una indennità del 15% sull’ammontare delle spese di vitto; [...] Dal 1° luglio 1983, con riferimento al 2° comma dell’Art. 2120 del codice civile, la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi:"
+        },
+        "transformation": "Impiegati and quadri (Art. 78): the expenses refunded at cost, plus 15% of the documented board and lodging of a day with an overnight stay (expense_share), 15% of the documented meals of a whole day away without one (day_expense_share; the caller states the meals of such a day only). The forfait the employer agrees when it provides board or lodging, and the diaria of long missions, are agreed with the worker: stated by the caller. Not in the TFR base, which Art. 70 lists 'esclusivamente'.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T16:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T16:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -4751,6 +4829,28 @@
           "work_rules.sickness_rules",
           "work_rules.sickness_rules_by_category",
           "work_rules.absence_rules"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-artigianato-cna-travel",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta of the operai (Art. 24 A) and of the impiegati (Art. 58).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The file had no travel allowance: Art. 24 A pays the operai 10% of the hourly elements, none with an overnight stay; Art. 58 pays the impiegati 15% of the documented board and lodging, or of the meals of a whole day away.",
+          "The 10% of the operai is read per hour worked (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading))."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ]
