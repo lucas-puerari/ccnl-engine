@@ -238,6 +238,7 @@ def _hourly_request(
         ordinary_hours_worked=None if hours is None else ContributableHours(hours),
         weekly_hours=None if weekly is None else WeeklyHours(Decimal(weekly)),
         full_time_weekly_hours=None if weekly is None else WeeklyHours(Decimal(40)),
+        hourly_pay_elements=None,
         events=(),
         work_pattern=None,
     )

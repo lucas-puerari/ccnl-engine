@@ -273,3 +273,17 @@ def test_ancpl_operaio_comporto_of_2004(
     ][:1]
 
     assert (found.comporto_days, found.window_months) == (comporto, window)
+
+
+def test_injury_days_count_from_the_injury_before_the_month() -> None:
+    """Injury on Monday 23 February: 2-6 March are its days 7-11, at 7.4%.
+
+    Five working days, 40 hours, 449.61: 33.27 gross, 25.63 net; no riposi
+    and no day at 18.5%.
+    """
+    items = _items(_march(_CNA, WorkInjuryEvent(date(2026, 2, 23), date(2026, 3, 6))))
+
+    assert {k: v for k, v in items.items() if "injury" in k} == {
+        "cassa_edile_injury1": Decimal("33.27"),
+        "cassa_edile_injury1_accrual": Decimal("25.63"),
+    }

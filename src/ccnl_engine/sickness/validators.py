@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -90,6 +91,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
             raise InvalidInputError(
                 msg, field=f"{_OWNER}.hospital_stays", feature=_FEATURE
             )
+    _validate_convalescence(episode)
     if episode.ended_on < episode.started_on:
         msg = (
             f"{_OWNER}.ended_on ({episode.ended_on}) must not precede "
@@ -163,3 +165,23 @@ def _validate_serious(episode: SicknessEpisode) -> None:
         raise InvalidInputError(
             msg, field=f"{_OWNER}.excluded_comporto_days", feature=_FEATURE
         )
+
+
+def _validate_convalescence(episode: SicknessEpisode) -> None:
+    """Validate the convalescences after the hospital stays of the episode.
+
+    Raises:
+        InvalidInputError: If a convalescence is not two ordered dates
+            within the episode, starting the day after a stated stay ends.
+    """
+    field = f"{_OWNER}.convalescence"
+    stay_ends = {last for _, last in episode.hospital_stays or ()}
+    for first, last in episode.convalescence or ():
+        require_date(first, field, feature=_FEATURE)
+        require_date(last, field, feature=_FEATURE)
+        if not episode.started_on <= first <= last <= episode.ended_on:
+            msg = f"{field}: {first} - {last} must lie within the episode"
+            raise InvalidInputError(msg, field=field, feature=_FEATURE)
+        if first - timedelta(days=1) not in stay_ends:
+            msg = f"{field}: {first} must be the day after a hospital stay ends"
+            raise InvalidInputError(msg, field=field, feature=_FEATURE)

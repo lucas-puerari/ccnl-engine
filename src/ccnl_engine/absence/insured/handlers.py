@@ -294,6 +294,5 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     if missing is not None:
         effect.issues.append(missing)
     days = span_days(span[0], span[1], event.injury_on, 0)
-    length = (event.ended_on - event.injury_on).days + 1
-    post_absence(effect, terms.absence, "injury", days, length, ctx)
+    post_absence(effect, terms.absence, "injury", days, None, ctx)
     return effect

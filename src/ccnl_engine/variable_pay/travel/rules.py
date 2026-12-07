@@ -55,7 +55,10 @@ def travel_hours_pay(
         )
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
     base = terms.hourly.base(
-        event.event_date, "TravelAllowanceEvent.daily_amount", _FEATURE
+        event.event_date,
+        "TravelAllowanceEvent.daily_amount",
+        _FEATURE,
+        rules.travel_hours_base,
     )
     return money(event.travel_hours * share * base.rate)
 

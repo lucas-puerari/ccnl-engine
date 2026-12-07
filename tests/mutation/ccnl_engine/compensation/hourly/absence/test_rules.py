@@ -180,6 +180,16 @@ def test_band_holds(index: int, length: int, holds: bool) -> None:
     assert band.holds(index, length) is holds
 
 
+@pytest.mark.parametrize(
+    ("max_days", "holds"), [(6, False), (None, True)], ids=["capped", "open"]
+)
+def test_an_absence_without_length(max_days: int | None, holds: bool) -> None:
+    """An injury has no length: only a band without a cap holds its days."""
+    band = AbsenceBand(day_from=0, rate=Decimal("0.0495"), max_episode_days=max_days)
+
+    assert band.holds(1, None) is holds
+
+
 def test_open_band_holds_any_later_day() -> None:
     """A band without an end holds every later day of any absence."""
     band = AbsenceBand(day_from=91, rate=Decimal("0.046"))

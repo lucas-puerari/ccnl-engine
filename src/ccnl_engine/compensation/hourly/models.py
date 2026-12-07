@@ -154,6 +154,10 @@ class HourlyPay(BaseModel):
         holiday_hours: Hours paid per caller-stated eligible holiday, separately
             from hours actually worked.  ``None`` when no rule is encoded.
         holiday_provenance: Source of the holiday treatment.
+        minimum_service_hours: Hours a service paid by a selected rate is
+            paid at least, each service apart (Turismo art. 155 c. 3: "rapportato
+            ad un servizio minimo di quattro ore"); ``None`` without a minimum.
+        minimum_service_provenance: Source of the minimum.
         provenance: Source of the clause.
 
     Raises:
@@ -167,12 +171,19 @@ class HourlyPay(BaseModel):
     percentages: tuple[HourlyPercentage, ...] = ()
     holiday_hours: Decimal | None = Field(default=None, gt=0)
     holiday_provenance: RuleProvenance | None = None
+    minimum_service_hours: Decimal | None = Field(default=None, gt=0)
+    minimum_service_provenance: RuleProvenance | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check_codes(self) -> Self:
         if (self.holiday_hours is None) != (self.holiday_provenance is None):
             msg = "holiday hours require their own provenance"
+            raise ValueError(msg)
+        if (self.minimum_service_hours is None) != (
+            self.minimum_service_provenance is None
+        ):
+            msg = "a minimum per service requires its own provenance"
             raise ValueError(msg)
         if not self.categories and not self.rates:
             msg = "hourly_pay needs categories or rates"

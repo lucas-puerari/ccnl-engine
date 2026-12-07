@@ -1,0 +1,118 @@
+"""The facts an elemento perequativo of the run leaves open.
+
+- The pay above the CCNL of the year before, which reduces the element
+  "fino a concorrenza" (``PriorYearTaxFacts.pay_above_ccnl``).
+- The unpaid absence days of the year before, for an element paid in
+  proportion to the days worked (``PriorYearTaxFacts.unpaid_absence_days``,
+  Turismo art. 13 c. 5).
+- How the employer settles a guarantee element (``EmployerProfile.options``
+  ``guarantee_element``): without a stated choice it is paid in cash, with
+  a notice (Turismo art. 13 cc. 10, 11 and 13).
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.compensation.equalisation.rules import owed_elements
+from ccnl_engine.compensation.equalisation.share import served
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.employer.option.models import GUARANTEE
+from ccnl_engine.employer.option.rules import OPTIONS_FACT
+
+if TYPE_CHECKING:
+    from ccnl_engine.compensation.equalisation.models import EqualisationElement
+    from ccnl_engine.period.context.services import RunContext
+
+__all__ = ["equalisation_issues"]
+
+
+def equalisation_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the issues of the elements the run owes.
+
+    Returns:
+        The pay above the CCNL, the unpaid absence days and the guarantee
+        option issues, each ``None`` when not raised.
+    """
+    request = ctx.request
+    if request.employer.second_level_premium is not False:
+        return (None, None, None)
+    owed = [
+        e
+        for e in owed_elements(request, ctx.contract.ccnl, ctx.run_kind)
+        if served(e, request)
+    ]
+    return (
+        _pay_above(owed, ctx),
+        _unpaid_days(owed, ctx),
+        _option(owed, ctx),
+    )
+
+
+def _pay_above(
+    owed: list[EqualisationElement], ctx: RunContext
+) -> CalculationIssue | None:
+    if ctx.request.prior_year.pay_above_ccnl is not None:
+        return None
+    codes = [e.code for e in owed if e.deduct_individual]
+    if not codes:
+        return None
+    return CalculationIssue(
+        code="pay_above_ccnl_unknown",
+        capability="base_salary",
+        message=(
+            f"the elemento perequativo ({', '.join(codes)}) is reduced by the pay "
+            "above the CCNL of the year before, which the request does not state: "
+            "the amount shown reads the individual elements; state "
+            "PriorYearTaxFacts.pay_above_ccnl"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact="pay_above_ccnl",
+    )
+
+
+def _unpaid_days(
+    owed: list[EqualisationElement], ctx: RunContext
+) -> CalculationIssue | None:
+    if ctx.request.prior_year.unpaid_absence_days is not None:
+        return None
+    codes = [e.code for e in owed if e.worked_days]
+    if not codes:
+        return None
+    return CalculationIssue(
+        code="unpaid_absence_days_unknown",
+        capability="base_salary",
+        message=(
+            f"the element ({', '.join(codes)}) is paid in proportion to the days "
+            "worked in the year before, less its unpaid absence days, which the "
+            "request does not state: the amount shown counts every day of "
+            "employment; state PriorYearTaxFacts.unpaid_absence_days"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact="unpaid_absence_days",
+    )
+
+
+def _option(
+    owed: list[EqualisationElement], ctx: RunContext
+) -> CalculationIssue | None:
+    if GUARANTEE in ctx.request.employer.options:
+        return None
+    codes = [e.code for e in owed if e.employer_option]
+    if not codes:
+        return None
+    return CalculationIssue(
+        code="guarantee_element_settlement_unstated",
+        capability="base_salary",
+        message=(
+            f"the element ({', '.join(codes)}) is paid in cash: it is owed when "
+            "the unions presented an integrative platform and no agreement was "
+            "made by its deadline, a company or territorial agreement may turn "
+            "it into welfare and the signatories may exempt a firm in crisis; "
+            f"state EmployerProfile.options[{GUARANTEE!r}] (cash, welfare or "
+            "not_due)"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact=OPTIONS_FACT,
+        blocks=False,
+    )

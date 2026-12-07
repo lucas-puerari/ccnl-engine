@@ -330,6 +330,31 @@ def _operaio(
     )
 
 
+def _extra(
+    january: Callable[[Employment], PeriodInput], services: tuple[Decimal, ...]
+) -> PeriodInput:
+    """Build a Turismo extra paid by the national hourly rate.
+
+    Returns:
+        A January request of five hours, split by service or not.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="turismo-federalberghi",
+        level_code="5",
+        roles=frozenset({"extra"}),
+        pension_fund=NoPensionFund(),
+    )
+    request = january(employment)
+    worked = ContributableHours(Decimal(5), services=services)
+    return replace(
+        request,
+        facts=replace(
+            request.facts, ordinary_hours_worked=worked, hourly_pay_elements=Decimal(0)
+        ),
+    )
+
+
 def _airport_presence(
     january: Callable[[Employment], PeriodInput],
     roles: frozenset[str],
@@ -396,6 +421,13 @@ def pension_cases[C](
             case(
                 _operaio(january, Decimal(160)),
                 _operaio(january, None),
+                "ordinary_hours_worked",
+            ),
+        ),
+        "ContributableHours.services": (
+            case(
+                _extra(january, (Decimal(5),)),
+                _extra(january, ()),
                 "ordinary_hours_worked",
             ),
         ),
@@ -592,6 +624,31 @@ def _long_sickness(stays: tuple[tuple[date, date], ...] | None) -> PeriodInput:
         "LONG", date(2025, 11, 1), date(2026, 3, 20), hospital_stays=stays
     )
     return _march(PeriodState.zero(), episode)
+
+
+def _airport_convalescence(
+    convalescence: tuple[tuple[date, date], ...] | None,
+) -> PeriodInput:
+    """Return March 2026 of an Assaeroporti episode with a stay ending early.
+
+    Returns:
+        The March run of a level 9 worker, the convalescence given.
+    """
+    episode = SicknessEpisode(
+        "CONV",
+        date(2026, 3, 2),
+        date(2026, 3, 20),
+        hospital_stays=((date(2026, 3, 2), date(2026, 3, 5)),),
+        convalescence=convalescence,
+    )
+    run = _march(PeriodState.zero(), episode)
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="trasporto-aereo-assaeroporti",
+        level_code="9",
+        category=WorkerCategory.OPERAIO,
+    )
+    return replace(run, employment=employment)
 
 
 def _logistica_long(*, serious: bool | None) -> PeriodInput:
@@ -918,6 +975,13 @@ def sickness_cases[C](
                 _long_sickness(()),
                 _long_sickness(None),
                 "hospital_stays",
+            ),
+        ),
+        "SicknessEpisode.convalescence": (
+            case(
+                _airport_convalescence(()),
+                _airport_convalescence(None),
+                "convalescence",
             ),
         ),
         "SicknessEpisode.daily_contributions": (
