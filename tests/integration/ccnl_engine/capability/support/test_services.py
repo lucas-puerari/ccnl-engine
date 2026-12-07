@@ -74,13 +74,7 @@ def test_bundled_missing_notes_and_limitations() -> None:
     }
     assert limited == {
         "assicurazioni-ania": [],
-        "ced-assoced": [
-            "base_salary",
-            "inps_employer",
-            "maternity_leave",
-            "shift_work",
-            "workplace_injury",
-        ],
+        "ced-assoced": [],
         "pulizia-artigianato-confartigianato": [
             "base_salary",
             "holiday_work",

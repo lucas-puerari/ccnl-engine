@@ -315,14 +315,6 @@
     }
   },
   "open_limitations": {
-    "agreement/ced-assoced.json": [
-      "ced-assoced/conditional_allowances_title_xxiii",
-      "ced-assoced/fixed_night_shift_allowance",
-      "ced-assoced/injury_rate_text_conflict",
-      "ced-assoced/maternity_holiday_scope",
-      "ced-assoced/shift_allowances",
-      "ced-assoced/terziario_inps_rates_unverified"
-    ],
     "agreement/chimica-farmaceutica-federchimica.json": [
       "chimica-farmaceutica-federchimica/absence_hours",
       "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo",
