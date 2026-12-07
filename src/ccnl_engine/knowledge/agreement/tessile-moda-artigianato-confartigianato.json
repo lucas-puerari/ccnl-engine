@@ -111,7 +111,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma, plastica and vetro: levels 1-7 and 5s) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, ceramica and occhialeria, no 1-6 for ceramica). Chimica and ceramica take their own increments and apprenticeship groups; the other sectors keep the tessile ones.",
+        "text": "SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma and plastica: levels 1-7 and 5s), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, vetro, ceramica and occhialeria, no 1-6 for ceramica). Chimica, vetro and ceramica take their own increments and apprenticeship groups; the other sectors keep the tessile ones.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -172,6 +172,10 @@
       {
         "kind": "info",
         "text": "SICKNESS WINDOW (Area Tessile/Moda, art. 97, PDF p. 99): the job is kept for 12 months, and the obligation ends 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months). The pay bands of arts. 109 and 118 name no window across episodes: they are counted on the episode and its relapses. The chimica and ceramica sub-sectors of the same CCNL have comporto rules of their own, not modelled (see the sub-sector note)."
+      },
+      {
+        "kind": "source",
+        "text": "TRASFERTA (art. 85, stesura 16 July 2024, https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, PDF pp. 112-113, read on the page images): chimica, concia, gomma and plastica 50% of the monthly pay over 25 per day of a mission over 12 hours (35% after the first month, 20% after the second and for habitual travel); vetro operai 20% of the minimo over 25 past 24 hours (15% after the first month and for habitual travel); vetro impiegati 40% over 12 hours up to day 6, 25% from day 7 to day 30, 20% from day 31 or for habitual travel (work_rules.travel_allowance, by_subsector vetro). Tessile/moda and ceramica leave the diaria to company or territorial agreement: the caller states it as TravelAllowanceEvent.daily_amount, and a trasferta without it is paid none with a notice that does not block. The second month starts on day 31, the day after the 7-30 band ends: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: a calendar month may run past day 30, and the 25% then lasts no longer than the text's band). Vetro is its own sub-sector (maintainer decision of 2026-12-07): it takes the chimica tables, increments and apprenticeship, and its own trasferta and 5s increment. Art. 67 prints '5° S 16,01 solo settore vetro' and no amount for the 5s of chimica, concia, gomma and plastica, which the minimi of the verbale of 22 July 2024 (p. 5) still list: the 5s of vetro takes 16.01, the 5s of chimica the 15.49 of level 5, maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: an increment rather than none for a level the table prints)."
       }
     ]
   },
@@ -463,6 +467,30 @@
           "levels.fixed_allowances",
           "apprenticeship",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-tessile-moda-artigianato-trasferta",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 85 (trasferte) and art. 67 (5s increment) of the stesura of 16 July 2024 against the page images.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance",
+          "parameters.seniority_increments_by_subsector",
+          "coverage.notes"
+        ],
+        "findings": [
+          "The trasferta had no CCNL rule: chimica, vetro operai and vetro impiegati are priced, tessile and ceramica take the agreed amount; vetro is its own sub-sector, and the 5s increment of 16.01 is of vetro only.",
+          "TRASFERTA (art. 85, stesura 16 July 2024, https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, PDF pp. 112-113, read on the page images): chimica, concia, gomma and plastica 50% of the monthly pay over 25 per day of a mission over 12 hours (35% after the first month, 20% after the second and for habitual travel); vetro operai 20% of the minimo over 25 past 24 hours (15% after the first month and for habitual travel); vetro impiegati 40% over 12 hours up to day 6, 25% from day 7 to day 30, 20% from day 31 or for habitual travel (work_rules.travel_allowance, by_subsector vetro). Tessile/moda and ceramica leave the diaria to company or territorial agreement: the caller states it as TravelAllowanceEvent.daily_amount, and a trasferta without it is paid none with a notice that does not block. The second month starts on day 31, the day after the 7-30 band ends: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: a calendar month may run past day 30, and the 25% then lasts no longer than the text's band). Vetro is its own sub-sector (maintainer decision of 2026-12-07): it takes the chimica tables, increments and apprenticeship, and its own trasferta and 5s increment. Art. 67 prints '5° S 16,01 solo settore vetro' and no amount for the 5s of chimica, concia, gomma and plastica, which the minimi of the verbale of 22 July 2024 (p. 5) still list: the 5s of vetro takes 16.01, the 5s of chimica the 15.49 of level 5, maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: an increment rather than none for a level the table prints)."
         ]
       }
     ]
@@ -785,7 +813,7 @@
               {
                 "valid_from": "2024-07-16",
                 "valid_until": null,
-                "value": "16.01"
+                "value": "15.49"
               }
             ]
           },
@@ -885,7 +913,7 @@
             "section": "Art. 67, Settore chimica, concia gomma plastica, vetro",
             "quote": "Ai lavoratori per l'anzianità di servizio maturata presso la stessa azienda indipendentemente da qualsiasi aumento di merito sarà corrisposto per ogni biennio e fino ad un massimo di 5 bienni un aumento in cifra fissa differenziata per ciascun livello retributivo. [p. 90] 7° 18,59; 6° 17,04; 5° S 16,01 solo settore vetro; 5° 15,49; 4° 14,46; 3° S 13,68 solo settore concia; 3° 12,91; 2° 11,88; 1° 9,30"
           },
-          "transformation": "Five biennial increments at the amounts of the level (read on the page image); the 3° S of concia is not a level of the file.",
+          "transformation": "Five biennial increments at the amounts of the level (read on the page image); the 3° S of concia is not a level of the file. Art. 67 prints '5° S 16,01 solo settore vetro' and no amount for the 5s of chimica, concia, gomma and plastica, which the minimi of the verbale of 22 July 2024 (p. 5) still list: the 5s of vetro takes 16.01, the 5s of chimica the 15.49 of level 5, maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: an increment rather than none for a level the table prints).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -1016,6 +1044,145 @@
             "quote": "A partire dal 1° settembre 1980 vengono istituiti 5 aumenti periodici biennali di anzianità in cifra fissa per ciascun livello secondo gli importi qui di seguito riportati: A 11,36; B 9,39; C 8,78; D 8,00; E 7,75; F 7,23; G 6,97"
           },
           "transformation": "Five biennial increments at the amounts of the level (read on the page image).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-11-08T09:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-08T09:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
+          }
+        }
+      },
+      "vetro": {
+        "cadence_months": 24,
+        "maximum_count": 5,
+        "amount_by_level": {
+          "7": {
+            "periods": [
+              {
+                "valid_from": "2024-07-16",
+                "valid_until": null,
+                "value": "18.59"
+              }
+            ]
+          },
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2024-07-16",
+                "valid_until": null,
+                "value": "17.04"
+              }
+            ]
+          },
+          "5s": {
+            "periods": [
+              {
+                "valid_from": "2024-07-16",
+                "valid_until": null,
+                "value": "16.01"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2024-07-16",
+                "valid_until": null,
+                "value": "15.49"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2024-07-16",
+                "valid_until": null,
+                "value": "14.46"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2024-07-16",
+                "valid_until": null,
+                "value": "12.91"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2024-07-16",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2024-07-16",
+                "valid_until": null,
+                "value": "9.30"
+              }
+            ]
+          }
+        },
+        "apprentice_amount": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "6.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "96",
+                  "section": "Art. 68 punto 14",
+                  "quote": "A decorrere dal 1° gennaio 2025 gli apprendisti anche con rapporto in corso hanno diritto agli scatti di anzianità che vengono maturati ed erogati con le stesse modalità dei lavoratori qualificati. L'importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 6 euro, non rapportato alla percentuale di progressione retributiva."
+                },
+                "transformation": "6 EUR per increment of an apprentice, in every sector.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-08T09:00:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-08T09:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
+                }
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "89-90",
+            "section": "Art. 67, Settore chimica, concia gomma plastica, vetro",
+            "quote": "Ai lavoratori per l'anzianità di servizio maturata presso la stessa azienda indipendentemente da qualsiasi aumento di merito sarà corrisposto per ogni biennio e fino ad un massimo di 5 bienni un aumento in cifra fissa differenziata per ciascun livello retributivo. [p. 90] 7° 18,59; 6° 17,04; 5° S 16,01 solo settore vetro; 5° 15,49; 4° 14,46; 3° S 13,68 solo settore concia; 3° 12,91; 2° 11,88; 1° 9,30"
+          },
+          "transformation": "Five biennial increments at the amounts of the level (read on the page image); the 3° S of concia is not a level of the file. Art. 67 prints '5° S 16,01 solo settore vetro' and no amount for the 5s of chimica, concia, gomma and plastica, which the minimi of the verbale of 22 July 2024 (p. 5) still list: the 5s of vetro takes 16.01, the 5s of chimica the 15.49 of level 5, maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: an increment rather than none for a level the table prints).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -1842,6 +2009,134 @@
               }
             }
           ]
+        },
+        "vetro": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-01-01",
+              "value": "1393.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "1 | 1.393,55 | 1.429,26 | 1.473,01 | 1.532,83"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-10-01",
+              "value": "1429.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "1 | 1.393,55 | 1.429,26 | 1.473,01 | 1.532,83"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "1473.01",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "1 | 1.393,55 | 1.429,26 | 1.473,01 | 1.532,83"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1532.83",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "1 | 1.393,55 | 1.429,26 | 1.473,01 | 1.532,83"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            }
+          ]
         }
       },
       "absent_subsectors": [
@@ -2656,6 +2951,134 @@
                   "verified_at": "2026-12-07T17:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
+                }
+              }
+            }
+          ]
+        },
+        "vetro": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-01-01",
+              "value": "1491.65",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "2 | 1.491,65 | 1.529,86 | 1.576,67 | 1.640,68"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-10-01",
+              "value": "1529.86",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "2 | 1.491,65 | 1.529,86 | 1.576,67 | 1.640,68"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "1576.67",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "2 | 1.491,65 | 1.529,86 | 1.576,67 | 1.640,68"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1640.68",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "2 | 1.491,65 | 1.529,86 | 1.576,67 | 1.640,68"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
               }
             }
@@ -3478,6 +3901,134 @@
               }
             }
           ]
+        },
+        "vetro": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-01-01",
+              "value": "1560.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "3 | 1.560,46 | 1.600,46 | 1.649,46 | 1.716,46"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-10-01",
+              "value": "1600.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "3 | 1.560,46 | 1.600,46 | 1.649,46 | 1.716,46"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "1649.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "3 | 1.560,46 | 1.600,46 | 1.649,46 | 1.716,46"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1716.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "3 | 1.560,46 | 1.600,46 | 1.649,46 | 1.716,46"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            }
+          ]
         }
       },
       "absent_subsectors": [
@@ -4292,6 +4843,134 @@
                   "verified_at": "2026-12-07T17:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
+                }
+              }
+            }
+          ]
+        },
+        "vetro": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-01-01",
+              "value": "1652.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "4 | 1.652,99 | 1.695,49 | 1.747,55 | 1.818,74"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-10-01",
+              "value": "1695.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "4 | 1.652,99 | 1.695,49 | 1.747,55 | 1.818,74"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "1747.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "4 | 1.652,99 | 1.695,49 | 1.747,55 | 1.818,74"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1818.74",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "4 | 1.652,99 | 1.695,49 | 1.747,55 | 1.818,74"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
               }
             }
@@ -5114,6 +5793,134 @@
               }
             }
           ]
+        },
+        "vetro": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-01-01",
+              "value": "1743.69",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "5 | 1.743,69 | 1.788,33 | 1.843,02 | 1.917,80"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-10-01",
+              "value": "1788.33",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "5 | 1.743,69 | 1.788,33 | 1.843,02 | 1.917,80"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "1843.02",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "5 | 1.743,69 | 1.788,33 | 1.843,02 | 1.917,80"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1917.80",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "5 | 1.743,69 | 1.788,33 | 1.843,02 | 1.917,80"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            }
+          ]
         }
       },
       "absent_subsectors": [
@@ -5125,7 +5932,8 @@
       "order": 6,
       "description": "Livello 5s (chimica, concia, gomma, plastica, vetro only)",
       "subsectors": [
-        "chimica"
+        "chimica",
+        "vetro"
       ],
       "fixed_allowances": [],
       "category": null,
@@ -6142,6 +6950,134 @@
               }
             }
           ]
+        },
+        "vetro": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-01-01",
+              "value": "1937.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "6 | 1.937,97 | 1.987,61 | 2.048,42 | 2.131,57"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-10-01",
+              "value": "1987.61",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "6 | 1.937,97 | 1.987,61 | 2.048,42 | 2.131,57"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "2048.42",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "6 | 1.937,97 | 1.987,61 | 2.048,42 | 2.131,57"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "2131.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-artigianato-tessile-moda-chimica-ceramica-verbale-integrativo-2024-07-22",
+                    "title": "Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
+                    "published_on": "2024-07-22",
+                    "sha256": "bb247d37e3ded755807b69ca70531d4e7b47a5bb41018148f5d35b1b50ce8acc"
+                  },
+                  "page": "5",
+                  "section": "Tabelle retributive, Settori Chimica, Concia, Gomma, Plastica, Vetro, Nuovi minimi contrattuali",
+                  "quote": "6 | 1.937,97 | 1.987,61 | 2.048,42 | 2.131,57"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-07-ai-chimica-ceramica-tables"
+                }
+              }
+            }
+          ]
         }
       },
       "absent_subsectors": [
@@ -6693,7 +7629,8 @@
       "absent_subsectors": [
         "ceramica",
         "chimica",
-        "occhialeria"
+        "occhialeria",
+        "vetro"
       ]
     },
     {
@@ -6701,7 +7638,8 @@
       "order": 9,
       "description": "Livello 7 (chimica, concia, gomma, plastica, vetro only)",
       "subsectors": [
-        "chimica"
+        "chimica",
+        "vetro"
       ],
       "fixed_allowances": [
         {
@@ -8221,7 +9159,8 @@
         }
       ],
       "subsectors": [
-        "chimica"
+        "chimica",
+        "vetro"
       ],
       "provenance": {
         "status": "verified",
@@ -8300,7 +9239,8 @@
         }
       ],
       "subsectors": [
-        "chimica"
+        "chimica",
+        "vetro"
       ],
       "provenance": {
         "status": "verified",
@@ -8369,7 +9309,8 @@
         }
       ],
       "subsectors": [
-        "chimica"
+        "chimica",
+        "vetro"
       ],
       "provenance": {
         "status": "verified",
@@ -8726,7 +9667,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "cc5b48fbd26d855a8b6d26d6b40d2e1b9880a4013488a7383dbb4afed59e63b7",
+    "source_hash": "873fee228f54a87218aed62c0edde7884d11919cf0b954cc39fd11d9c604337c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9025,7 +9966,8 @@
             }
           },
           "subsectors": [
-            "chimica"
+            "chimica",
+            "vetro"
           ]
         },
         {
@@ -9069,7 +10011,8 @@
             }
           },
           "subsectors": [
-            "chimica"
+            "chimica",
+            "vetro"
           ]
         },
         {
@@ -9113,7 +10056,8 @@
             }
           },
           "subsectors": [
-            "chimica"
+            "chimica",
+            "vetro"
           ]
         },
         {
@@ -9157,7 +10101,8 @@
             }
           },
           "subsectors": [
-            "chimica"
+            "chimica",
+            "vetro"
           ]
         },
         {
@@ -9201,7 +10146,8 @@
             }
           },
           "subsectors": [
-            "chimica"
+            "chimica",
+            "vetro"
           ]
         },
         {
@@ -9653,6 +10599,186 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-tessile-moda-artigianato-sunday-holidays"
         }
+      }
+    },
+    "travel_allowance": {
+      "daily_share": {
+        "rate": "0.50",
+        "base": "pay",
+        "divisor": "25",
+        "mission_from_hours": "12"
+      },
+      "long_mission_discount": "0.30",
+      "two_month_mission_discount": "0.60",
+      "habitual_discount": "0.60",
+      "tfr_base": "none",
+      "subsectors": [
+        "chimica",
+        "vetro"
+      ],
+      "others_agreed": true,
+      "by_subsector": {
+        "vetro": {
+          "daily_share": {
+            "rate": "0.20",
+            "base": "minimum",
+            "divisor": "25",
+            "mission_from_hours": "24"
+          },
+          "long_mission_discount": "0.25",
+          "habitual_discount": "0.25",
+          "tfr_base": "none",
+          "by_category": {
+            "impiegato": {
+              "daily_share": {
+                "rate": "0.40",
+                "base": "minimum",
+                "divisor": "25",
+                "mission_from_hours": "12",
+                "habitual_rate": "0.20",
+                "day_rates": [
+                  {
+                    "from_day": 7,
+                    "rate": "0.25"
+                  },
+                  {
+                    "from_day": 31,
+                    "rate": "0.20"
+                  }
+                ]
+              },
+              "tfr_base": "none",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "113",
+                  "section": "Art. 85, Settore Chimica, Gomma Plastica, Vetro: impiegati del vetro",
+                  "quote": "d) una indennità giornaliera pari al 40% della retribuzione giornaliera (quest'ultima calcolata dividendo per 25 il minimo tabellare e la contingenza mensili) se la missione dura oltre le 12 ore e fino a 6 giorni. L'indennità di cui a questa lett. d) viene ridotta: 1) al 25% della retribuzione per i periodi di missione da 7 a 30 giorni; 2) al 20% della retribuzione nel caso di missione di durata e con decorrenza dall'inizio del secondo mese, o nei casi in cui la frequenza dei viaggi costituisca caratteristica propria delle mansioni che il lavoratore disimpegna normalmente."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
+                },
+                "transformation": "40% of the minimo over 25 (the tabellare holds the contingenza) for a mission of more than 12 hours, 25% from day 7, 20% from day 31 (TravelAllowanceEvent.mission_day) or for habitual travel. The second month starts on day 31, the day after the 7-30 band ends: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: a calendar month may run past day 30, and the 25% then lasts no longer than the text's band). Not part of the pay: the TFR base is none, as the chimica rule says of the same lett. d)."
+              }
+            },
+            "quadro": {
+              "daily_share": {
+                "rate": "0.40",
+                "base": "minimum",
+                "divisor": "25",
+                "mission_from_hours": "12",
+                "habitual_rate": "0.20",
+                "day_rates": [
+                  {
+                    "from_day": 7,
+                    "rate": "0.25"
+                  },
+                  {
+                    "from_day": 31,
+                    "rate": "0.20"
+                  }
+                ]
+              },
+              "tfr_base": "none",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "113",
+                  "section": "Art. 85, Settore Chimica, Gomma Plastica, Vetro: impiegati del vetro",
+                  "quote": "d) una indennità giornaliera pari al 40% della retribuzione giornaliera (quest'ultima calcolata dividendo per 25 il minimo tabellare e la contingenza mensili) se la missione dura oltre le 12 ore e fino a 6 giorni. L'indennità di cui a questa lett. d) viene ridotta: 1) al 25% della retribuzione per i periodi di missione da 7 a 30 giorni; 2) al 20% della retribuzione nel caso di missione di durata e con decorrenza dall'inizio del secondo mese, o nei casi in cui la frequenza dei viaggi costituisca caratteristica propria delle mansioni che il lavoratore disimpegna normalmente."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T18:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
+                },
+                "transformation": "40% of the minimo over 25 (the tabellare holds the contingenza) for a mission of more than 12 hours, 25% from day 7, 20% from day 31 (TravelAllowanceEvent.mission_day) or for habitual travel. The second month starts on day 31, the day after the 7-30 band ends: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: a calendar month may run past day 30, and the 25% then lasts no longer than the text's band). Not part of the pay: the TFR base is none, as the chimica rule says of the same lett. d)."
+              }
+            }
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "113",
+              "section": "Art. 85, Settore Chimica, Gomma Plastica, Vetro: operai del vetro",
+              "quote": "Per il solo settore del vetro le disposizioni di cui alla lett. d) per gli operai sono le seguenti: - una indennità pari al 20% della retribuzione giornaliera (1/25 del minimo tabellare e contingenza mensile), se la missione dura oltre 24 ore. L'indennità di cui alla lett. d) sarà corrisposta nella misura del 15% dopo il primo mese e nei casi in cui la frequenza dei viaggi costituisca caratteristica propria delle mansioni che il lavoratore disimpegna normalmente"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T18:00:00Z",
+              "effective_from": "2024-07-16",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
+            },
+            "transformation": "20% of the minimo over 25 for each day of a mission of more than 24 hours, 15% after the first month (mission_over_month) or for habitual travel. The impiegati and the quadri (level 7, the quadri of the sector: art. 30) take the impiegati rule."
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+            "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+            "kind": "associazione",
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "published_on": "2024-07-16",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          },
+          "page": "112-113",
+          "section": "Art. 85 Trasferte, Settore Chimica, Gomma Plastica, Vetro",
+          "quote": "d) una indennità per il rimborso delle spese non documentabili, diverse da quelle di cui alla lett. c), pari al 50% della retribuzione giornaliera se la missione dura oltre le 12 ore e sino alle 24. Se la missione dura più di 24 ore, l'indennità di cui sopra verrà calcolata moltiplicando il 50% della retribuzione giornaliera per il numero dei giorni di missione."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T18:00:00Z",
+          "effective_from": "2024-07-16",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
+        },
+        "transformation": "50% of the monthly pay over 25 ('Ai fini del presente articolo, la retribuzione giornaliera si ottiene dividendo per 25 quella mensile') for each day of a mission of more than 12 hours; 35% after the first month, 20% after the second and for habitual travel; 'non fa parte della retribuzione a nessun effetto': TFR base none. Area Tessile/Moda (p. 112): 'dovrà essere corrisposta una diaria giornaliera da determinarsi direttamente o, in difetto, dalle Organizzazioni territoriali competenti'; ceramica (p. 113): refunds, or daily allowances 'da stabilirsi d'accordo fra le parti': their diaria is the caller's TravelAllowanceEvent.daily_amount, a trasferta without it paid none with the notice travel_diaria_agreed (others_agreed)."
       }
     }
   }

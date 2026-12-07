@@ -110,7 +110,9 @@ class TravelTerms:
         """Return whether the employer's sub-sector has the CCNL allowance.
 
         Returns:
-            ``True`` without sub-sectors, else whether the employer's is one.
+            ``True`` without sub-sectors, else whether the employer's is one;
+            ``False`` for an employer stating none when the other
+            sub-sectors agree their diaria (``others_agreed``).
 
         Raises:
             MissingRuleError: When the allowance is of some sub-sectors and
@@ -118,6 +120,8 @@ class TravelTerms:
         """
         if not rules.subsectors:
             return True
+        if self.subsector is None and rules.others_agreed:
+            return False
         if self.subsector is None:
             msg = (
                 "the CCNL pays the trasferta to the employers of some "
