@@ -44,8 +44,10 @@ from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.proration.hourly import HourlyBasis
 from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_ratio,
+    paid_holiday_hours,
     reject_hourly_absences,
     selected_hourly_rate,
+    service_hours,
 )
 from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_rule as _hourly_rule,
@@ -58,7 +60,6 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.capability.rule.services import Rule
     from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.hourly.models import HourlyPay
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -92,6 +93,7 @@ HOURS_UNKNOWN = "hourly_pay_hours_unknown"
 MONTH_NOT_WORKED = "vertical_part_time_month_not_worked"
 #: Who posts the monthly pay of an adjustment run's month.
 _CORRECTED_RUN = "corrected_run"
+_ZERO = Decimal(0)
 _NONE = "none"
 _HOURS_ISSUE = CalculationIssue(
     code=HOURS_UNKNOWN,
@@ -99,10 +101,25 @@ _HOURS_ISSUE = CalculationIssue(
     message=(
         "the CCNL pays the worker by the ordinary hour worked, which the run "
         "does not state: the pay of the month is undetermined, the amounts "
-        "shown leave it out; state PeriodFacts.ordinary_hours_worked"
+        "shown leave it out; state PeriodFacts.ordinary_hours_worked, with the "
+        "hours of each service (ContributableHours.services) where the CCNL "
+        "pays a minimum per service"
     ),
     status=CalculationStatus.INCOMPLETE,
     fact="ordinary_hours_worked",
+)
+_ELEMENTS_NOTICE = CalculationIssue(
+    code="hourly_rate_elements_unknown",
+    capability="base_salary",
+    message=(
+        "the worker is paid by the national hourly rate of the CCNL, which "
+        "applies where no territorial agreement or better condition sets "
+        "another; the run pays the national rate: state the hourly amount "
+        "they add as PeriodFacts.hourly_pay_elements, zero for none"
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    fact="hourly_pay_elements",
+    blocks=False,
 )
 
 
@@ -231,7 +248,9 @@ class RunProration:
             run paid by the hour without the hours.
         """
         if self.hourly is not None:
-            return _HOURS_ISSUE if self.missing else None
+            if self.missing:
+                return _HOURS_ISSUE
+            return _ELEMENTS_NOTICE if self.hourly.elements_unknown else None
         if not self.missing or self.span is None:
             return None
         first, last = self.span
@@ -325,23 +344,6 @@ def _partial_span(
     return period.span_in_month(month.year, month.month)
 
 
-def _paid_holidays(
-    request: PeriodCalculationRequest, spec: HourlyPay, ratio: Decimal, name: str
-) -> tuple[Decimal | None, tuple[Rule, ...]]:
-    """Return the paid hours of the stated holidays and their rule.
-
-    Returns:
-        The hours, ``None`` without stated holidays or a CCNL rule, and the
-        rule of the holiday hours when both are known.
-    """
-    holidays = getattr(request, "paid_holiday_days", None)
-    if holidays is None or spec.holiday_hours is None:
-        return None, ()
-    assert spec.holiday_provenance is not None
-    hours = Decimal(holidays.value) * spec.holiday_hours * ratio
-    return hours, ((f"{name}:hourly_pay.holiday_hours", spec.holiday_provenance),)
-
-
 def _hourly_basis(
     request: PeriodCalculationRequest,
     ccnl: CCNL,
@@ -373,7 +375,7 @@ def _hourly_basis(
         rate = None if selected is None else selected.rate.value_at(day)
     ratio = hourly_ratio(request.weekly_hours, request.full_time_weekly_hours)
     divisor *= ratio
-    stated = request.ordinary_hours_worked
+    hours, minimum = service_hours(request, spec if selected else None, name)
     period = None if selected is None else selected.rate.period_at(day)
     assert selected is None or period is not None
     provenance = (
@@ -387,13 +389,18 @@ def _hourly_basis(
         else f"{name}:hourly_pay.rates[{selected.role},{selected.level}]",
         provenance,
     )
-    holiday_hours, holiday_rule = _paid_holidays(request, spec, ratio, name)
+    holiday_hours, holiday_rule = paid_holiday_hours(request, spec, ratio, name)
+    elements = request.hourly_pay_elements
     return RunProration(
         span=span,
-        rules=(pay, _hourly_rule(ccnl, name, day)[1], *holiday_rule),
+        rules=(pay, _hourly_rule(ccnl, name, day)[1], *holiday_rule, *minimum),
         source=provenance.location,
         hourly=HourlyBasis(
-            None if stated is None else stated.value, divisor, holiday_hours, rate
+            hours,
+            divisor,
+            holiday_hours,
+            None if rate is None else rate + (elements or _ZERO),
+            elements_unknown=rate is not None and elements is None,
         ),
     )
 
