@@ -38,8 +38,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
 2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 74 verified / 12 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 76 verified / 12 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The window the comporto is counted over. | corrected | Art. 97 (PDF p. 99): 12 months of comporto, summed over 21 months across illnesses; arts. 109 (pp. 108-109) and 118 (p. 114) set the pay bands without a window across episodes. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-07 | claude-opus-5-5 (ai) | The holidays falling on a Sunday, a Saturday or another holiday (Art. 49, 111 and 115). | corrected | The file had no clause for the holidays on a Sunday: Art. 111 pays the operai 8 hours, Art. 115 the impiegati 1/26, also on a Saturday and on another holiday. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The sector tables of the verbale of 22 July 2024, the levels each table prints, art. 68 administrative apprentices, arts. 119-120 quadri allowances. | corrected | Verbale pp. 2-4 (page images): calzaturiero, lavorazioni a mano e su misura, pulitintolavanderie and occhialeria minimi for the five columns; each column equals the 1 December 2022 minimo plus the printed aumenti retributivi. Modelled as base_salary_by_subsector from 1 July 2024.<br>The occhialeria scale prints no 6s, chimica no 6s, ceramica only A-G: those levels are rejected for those sectors instead of being paid the tessile table.<br>Art. 68 pp. 93, 95: the impiegati amministrativi of all sectors take 3 years at 70, 70, 75, 80, 85, 90%; modelled as a track the run names.<br>Art. 30 p. 54: chimica level 7 is the quadri level; art. 120 p. 134: EUR 51.60 indennità di funzione absorbing up to half of the superminimo. Art. 119 p. 133: 20.66 for the occhialeria quadri on level 6 (role).<br>Lavorazioni a mano e su misura 6S takes the art. 119 indennità of 20.66 like the abbigliamento it belongs to: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). |
 
 ## Salary table
 
@@ -153,23 +154,27 @@ percentage: 1.00
 Destination levels: `E`  
 percentage: 1.00
 
+**impiegati_amministrativi** (type: `percentage`)  
+Destination levels: `2`, `3`, `4`, `5`, `5s`, `6`, `6S`, `7`, `A`, `B`, `C`, `D`, `E`  
+percentage: 1.00
+
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors · base_salary · impact yes · open"
-    SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 5-6): the chimica, concia, gomma, plastica and vetro table is modelled as the sub-sector chimica (the base_salary_by_subsector chimica of levels 1-6 and the chimica levels 5s and 7), the ceramica, terracotta, gres and decorazione di piastrelle table as the sub-sector ceramica (levels A-G), both by EmployerProfile.subsector. Not modelled: the calzaturiero, lavorazioni a mano e su misura, pulitintolavanderie and occhialeria tables of the same verbale. Level 6S requested with chimica, and levels 1-6S with ceramica, are paid the tessile table, which those sectors do not print; levels 1-6 of chimica take the tessile seniority amounts and apprenticeship tracks.
+!!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors · base_salary · impact yes · resolved"
+    SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma, plastica and vetro: levels 1-7 and 5s) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, ceramica and occhialeria, no 1-6 for ceramica). Chimica and ceramica take their own increments and apprenticeship groups; the other sectors keep the tessile ones.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the other sector tables, source the seniority and apprenticeship of chimica and ceramica and reject the levels their tables lack, then remove this note.
+    **Remediation:** Resolved (review of 2026-12-07): the four other sector tables are modelled from the page images, checked against the printed increases, and the levels a table lacks are rejected.
 
-!!! warning "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules · seniority · impact yes · open"
-    SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95): their five biennial increments (seniority_increments_by_subsector) and three apprenticeship groups each (tracks naming the sub-sector) are modelled; apprentices 6 EUR per increment from 2025. Not modelled: the track of the impiegati amministrativi of all sectors (3 years, 70-90%), the fixed allowances of the sub-sector levels (such as the indennità di funzione of 6S), and their category, left to Employment.category.
+!!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules · seniority · impact yes · resolved"
+    SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95, 133-134): five biennial increments by sector and level and three apprenticeship groups each; apprentices 6 EUR per increment from 2025. The impiegati amministrativi of every sector take the track impiegati_amministrativi (3 years, 70-90%) when Apprentice.track names it. The quadri of chimica (level 7) take the art. 120 indennità di funzione of 51.60, the occhialeria quadri on level 6 the art. 119 one of 20.66 (role quadro_occhialeria), both absorbing up to half of the individual superminimo; ceramica prints no level allowance. The levels holding several categories read Employment.category, as the LEVEL CATEGORY note says.
 
     **Applies when:** `seniority` applies; level in 5s, 7, A, B, C, D, E, F, G.
 
-    **Remediation:** Model the impiegati amministrativi track by category and the allowances of the sub-sector levels.
+    **Remediation:** Resolved (review of 2026-12-07): the administrative track, the chimica quadri allowance and the occhialeria quadri allowance are modelled; the category stays a fact of the worker.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

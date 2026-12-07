@@ -387,10 +387,6 @@
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
     ],
-    "agreement/tessile-moda-artigianato-confartigianato.json": [
-      "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",
-      "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors"
-    ],
     "agreement/tessile-pmi-uniontessile.json": [
       "tessile-pmi-uniontessile/art_12_ter_top_up",
       "tessile-pmi-uniontessile/egr_termination_before_june",
