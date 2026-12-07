@@ -180,7 +180,7 @@
         "kind": "simplification",
         "capability": "bilateral_funds",
         "monetary_impact": "yes",
-        "text": "The 15% INPS treatment of the sums paid to the Casse Edili by the employer and the worker ('assoggettamento a contribuzione nella misura del 15% delle somme versate alla Cassa edile dal datore di lavoro e dal lavoratore', CNCE letter of January 2019 as summarised by the trade press; D.L. 82/1990 art. 3 c. 7 and L. 166/1991 cited earlier) is not modelled: no INPS circular or statute read states whether the 15% is a contribution rate on those sums or the share of them in the INPS base, nor which of the provincial funds it covers. It changes the employer cost and, as a base, the INPS of the worker.",
+        "text": "The INPS treatment of the Cassa Edile contributions of the provincial tables is not modelled. The trade press (fiscoetasse, 25 January 2019, summarising a CNCE letter) reports an 'assoggettamento a contribuzione nella misura del 15% delle somme versate alla Cassa edile dal datore di lavoro e dal lavoratore'; L. 166/1991 art. 9-bis c. 2, as summarised by INPS, sets a 10% solidarity contribution of the employer on the sums paid to funds for the workers' benefit other than pension ones, and Assimpredil ANCE names only Sanedil among them. No INPS circular or primary text read states whether the 15% is a contribution on the sums or their share of the INPS base, nor which provincial funds it or the 10% covers. Employer cost (and, as a base, the INPS of the worker): about 0.1 to 0.6% of the pay by the reading.",
         "limitation": {
           "variant": "cassa_edile_contribution_partial",
           "applies_when": {
@@ -2526,7 +2526,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "680028b1139bc881db02396a6389570d8cfc050c4a62ae03709f5d452e7e28b6",
+    "source_hash": "345769dc76844bd8939561c6b9924dd10afdd42916e6f1718bad5932b12497e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

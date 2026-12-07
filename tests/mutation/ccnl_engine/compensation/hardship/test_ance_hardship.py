@@ -263,8 +263,10 @@ def test_a_day_of_dives_is_whole_or_half(
 ) -> None:
     """100% on 8 hours, or on 4 for a single dive under an hour and a half."""
     result = _run(_event("palombaro", dives=dives, dive_hours=hours))
+    (decision,) = [d for d in result.decisions if d.capability == "hardship_allowance"]
 
     assert _shares(result) == {"palombaro": Decimal(amount)}
+    assert decision.inputs["paid_hours"] == ("4" if amount == "47.57" else "8")
 
 
 def test_a_day_of_dives_needs_its_dives() -> None:

@@ -104,6 +104,7 @@ def _amounts_of_funds(result: PeriodResult) -> dict[str, Decimal]:
         item.item_id.replace(f"_{_RUN}", ""): item.amount
         for item in result.pay_items
         if item.item_id.endswith(("_er", "_emp"))
+        and not item.item_id.startswith("sanedil_")
     }
 
 

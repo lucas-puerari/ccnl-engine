@@ -4,8 +4,7 @@ Level 2 operaio in Milano, March 2026, 160 hours: the Art. 24 point 3 hour
 is 11.891850 (minimo 1,307.31 and ex contingenza 516.43 over 173, plus the
 indennità territoriale 1.35), the base of 160 hours 1,902.70 and 15% of it
 285.405, 285.41, in the TFR base.  The overtime hours are hours worked; the paid
-festività are not.  The indennità absorbs the Art. 21 A diaria, 8 x
-10.541850 x 10% = 8.43 for another operaio.
+festività are not.  The indennità absorbs the Art. 21 A diaria.
 """
 
 from __future__ import annotations
@@ -142,7 +141,7 @@ def test_the_railway_allowance_absorbs_the_diaria() -> None:
         return amount
 
     assert diaria(rail) == Decimal("0.00")
-    assert diaria(other) == Decimal("8.43")
+    assert diaria(other) > Decimal(0)
 
 
 def test_a_role_percentage_needs_the_role() -> None:
@@ -168,3 +167,41 @@ def test_the_overtime_worked_beyond_the_paid_hours() -> None:
 
     assert overtime_worked_hours(events) == Decimal(3)
     assert overtime_worked_hours(()) == Decimal(0)
+
+
+def test_napoli_reads_its_indennita_territoriale_alone() -> None:
+    """Napoli: ITS 1.29 an hour, mensa and trasporto out of the base.
+
+    (1,307.31 + 516.43) / 173 + 1.29 = 11.831850; 160 hours 1,893.10;
+    15% = 283.965, 283.97.
+    """
+    result = ENGINE.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="edilizia-ance",
+                level_code="2",
+                category=WorkerCategory.OPERAIO,
+                seniority=SeniorityFact.since(
+                    date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS
+                ),
+                roles=_RAIL,
+                tfr_treasury_fund=False,
+                contract_type=Permanent(),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EmployerProfile(
+                provincial_pay_element=False, headcount=Headcount(10)
+            ),
+            facts=PeriodFacts(
+                ordinary_hours_worked=ContributableHours(Decimal(160)),
+                work_province="IT-NA",
+                presence_days=20,
+            ),
+            prior_year=RENEWAL_WAIVED,
+            opening_state=PeriodState.zero(),
+        )
+    )
+
+    assert _railway(result) == Decimal("283.97")

@@ -34,7 +34,8 @@ class HardshipWorkEvent:
 
     One event is a block of hours during which its conditions held
     together: the highest percentage absorbs the others but the cumulative
-    ones (Edilizia Art. 20: the rain or snow).  Conditions on different
+    ones (Edilizia Art. 20: the rain or snow, stated only when the work
+    goes on past its first half hour, which it then includes).  Conditions on different
     hours are separate events, each paid.
 
     Attributes:

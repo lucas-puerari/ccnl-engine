@@ -117,6 +117,7 @@ def _handle_hardship_work(
         amount=total,
         inputs={
             "hours": event.hours,
+            "paid_hours": ",".join(str(p.hours) for p in parts),
             "hourly_base": base,
             "conditions": ",".join(p.item.code for p in parts),
             "rates": ",".join(str(p.rate) for p in parts),

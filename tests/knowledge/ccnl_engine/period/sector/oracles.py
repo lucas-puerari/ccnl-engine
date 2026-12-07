@@ -1318,6 +1318,12 @@ _IMP_EDR = Decimal("10.33")
 #: vademecum, Comunicazione 559), with the 10% solidarity contribution of
 #: the employer (L. 166/1991 art. 9-bis).
 _IMP_PREVEDI = Decimal("13.00")
+#: Sanedil of the impiegati: 0.26% of minimo, contingenza and EDR (no premio
+#: di produzione in Sassari), on the extra months too, with the 10%
+#: solidarity of the employer (verbale 18 July 2018, Allegato 1, p. 11,
+#: sha256 ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df;
+#: L. 166/1991 art. 9-bis).
+_IMP_SANEDIL = Decimal("0.0026")
 
 
 def _imp_items(month: int) -> tuple[Decimal, ...]:
@@ -1336,7 +1342,14 @@ def _imp_pay(run_id: str, months: int, month: int, *, extra: bool = False) -> Pa
     pay = sum((_cents(i * months / 12) for i in items), _ZERO)
     edr = _cents(_IMP_EDR * months / 12)
     fund = _cents(_IMP_PREVEDI * months / 12) if extra else _IMP_PREVEDI
-    return Pay(run_id, pay + edr, pay, fund=fund, solidarity=_cents(fund / 10))
+    sanedil = _cents((pay + edr) * _IMP_SANEDIL)
+    return Pay(
+        run_id,
+        pay + edr,
+        pay,
+        fund=fund + sanedil,
+        solidarity=_cents(fund / 10) + _cents(sanedil / 10),
+    )
 
 
 def _imp_year() -> tuple[Pay, ...]:
@@ -1356,12 +1369,14 @@ def _imp_june() -> tuple[Pay, ...]:
     #: Six twelfths of the tredicesima are paid with the last month, with
     #: their Prevedi amount.
     ratei = _imp_pay(_run(6), 6, 6, extra=True)
+    prevedi = _IMP_PREVEDI + _cents(_IMP_PREVEDI * 6 / 12)
+    sanedil = _cents((month.gross + ratei.gross) * _IMP_SANEDIL)
     june = Pay(
         month.run_id,
         month.gross + ratei.gross,
         month.tfr_base + ratei.tfr_base,
-        fund=month.fund + ratei.fund,
-        solidarity=_cents((month.fund + ratei.fund) / 10),
+        fund=prevedi + sanedil,
+        solidarity=_cents(prevedi / 10) + _cents(sanedil / 10),
     )
     return (*pays, june, _imp_pay(_run(6, "fourteenth"), 6, 6, extra=True))
 
@@ -1413,6 +1428,10 @@ _CASSA_NET = Decimal("0.142")
 _HOURS = Decimal(173)
 _PREVEDI = _whole_euro(_HOURS * Decimal("0.0685"))
 _SOLIDARITY = _cents(_PREVEDI / 10)
+#: Sanedil of the operai: 0.60% of minimo, contingenza and EDR of the 173
+#: hours (no indennità territoriale in Sassari), all employer, with the 10%
+#: solidarity (verbale 18 July 2018, Allegato 1, p. 10).
+_SANEDIL = Decimal("0.0060")
 #: Edilizia operaio, 16 to 50 employees: Assimpredil ANCE table 1/2026
 #: (sha256 83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f):
 #: employer 34.28, of which IVS 23.81; worker IVS 9.19 and CIGS 0.30.
@@ -1430,12 +1449,13 @@ def _operaio(month: int) -> Pay:
     gross = base + _EDR + _cents(base * _RIPOSI) + _cents(base * _CASSA)
     #: The EDR of the Protocollo of 31 July 1992 bears on no other
     #: institute: outside the TFR base.
+    sanedil = _cents((base + _EDR) * _SANEDIL)
     return Pay(
         _run(month),
         gross,
         gross - _EDR,
-        fund=_PREVEDI,
-        solidarity=_SOLIDARITY,
+        fund=_PREVEDI + sanedil,
+        solidarity=_SOLIDARITY + _cents(sanedil / 10),
         cassa_net=_cents(base * _CASSA_NET),
     )
 

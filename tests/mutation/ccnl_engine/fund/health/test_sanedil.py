@@ -32,6 +32,7 @@ from ccnl_engine.fund.health.models import ContractualFund, FundAmount
 from ccnl_engine.inputs import (
     ContributableHours,
     NoPensionFund,
+    PaidHolidayDays,
     Permanent,
     SeniorityFact,
     SenioritySource,
@@ -51,6 +52,7 @@ def _run(
     hours: Decimal = Decimal(160),
     funds: frozenset[str] | None = None,
     run: PayrollRun | None = None,
+    holidays: PaidHolidayDays | None = None,
 ) -> PeriodResult:
     return ENGINE.calculate_period(
         PeriodInput(
@@ -77,6 +79,7 @@ def _run(
             ),
             facts=PeriodFacts(
                 ordinary_hours_worked=None if impiegato else ContributableHours(hours),
+                paid_holiday_days=holidays,
                 work_province="IT-MI",
                 presence_days=20,
             ),
@@ -116,6 +119,18 @@ def test_the_floor_of_120_hours() -> None:
         "er": Decimal("8.61"),
         "solidarity": Decimal("0.86"),
     }
+
+
+def test_the_hours_with_the_festivita_reach_the_floor() -> None:
+    """112 hours and one festività of 8 are 120 paid hours: no floor.
+
+    (1,307.31 + 516.43 + 10.33) x 120 / 173 = 1,272.07 and 1.35 x 112 =
+    151.20 of territorial: 1,423.27 x 0.60% = 8.54; the floor would read
+    120 hours of the territorial too, 8.61.
+    """
+    result = _run(hours=Decimal(112), holidays=PaidHolidayDays(1))
+
+    assert _sanedil(result)["er"] == Decimal("8.54")
 
 
 def test_the_impiegato_share() -> None:

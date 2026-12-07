@@ -91,21 +91,22 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
         return FundOutcome()
     stated = ctx.request.employer.contractual_funds
     funds = by_default(_one_per_group(covered, stated), stated)
-    notice = default_notice(funds, stated)
     chosen = tuple(f for f in funds if _a_choice(f))
     if stated is None and chosen:
         owed = tuple(f for f in funds if not _a_choice(f))
-        outcome = _post(ctx, owed, frozenset(f.code for f in owed))
-        return FundOutcome(
-            settlement=outcome.settlement,
-            decisions=outcome.decisions
+        posted = _post(ctx, owed, frozenset(f.code for f in owed))
+        outcome = FundOutcome(
+            settlement=posted.settlement,
+            decisions=posted.decisions
             + tuple(_decision(ctx, f, "required_fact_missing", None) for f in chosen),
-            issues=(unknown_issue(chosen), *notice),
+            issues=(unknown_issue(chosen),),
         )
-    paid = frozenset(stated or ()) | frozenset(
-        f.code for f in funds if not _a_choice(f)
-    )
-    outcome = with_opt_ins(ctx, funds, paid, _post)
+    else:
+        paid = frozenset(stated or ()) | frozenset(
+            f.code for f in funds if not _a_choice(f)
+        )
+        outcome = with_opt_ins(ctx, funds, paid, _post)
+    notice = default_notice(funds, stated)
     return replace(outcome, issues=(*outcome.issues, *notice))
 
 
@@ -216,7 +217,7 @@ def _monthly(
     if amount is None:
         return _ZERO
     day, paid = ctx.contract.tctx.competence, ctx.chain.base
-    rate_base = fund_rate_base(ctx, fund)
+    rate_base = fund_rate_base(ctx, fund, ratei=amount is not fund.alternative)
     full = ctx.contract.level.base_salary.value_at(day)
     fixed = _ZERO if amount.monthly is None else amount.monthly.value_at(day)
     if amount.annual is not None:
