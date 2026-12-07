@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | sickness |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 72 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 73 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -74,6 +74,7 @@ il quale è finalizzato il rela |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta basis from a pi proposal with its quote checked on the signed text. | corrected | The file had no travel allowance and no basis for its absence. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 5 bands had no hours_paid_apart. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Operai and impiegati of the cooperative text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base, the overtime and supplement bands by category, the absence days, the APE and the premio fedeltà, against the signed 2000 text and the 2008 renewal. | corrected | additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 96 tredicesima, Art. 97 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 58.<br>The operai were paid by the month without the 4.95% riposi annui (Art. 46 bis) and the 18.5% Cassa Edile accrual (Art. 58, net 14.2% of Allegato C): now paid by the hour like edilizia-ance.<br>The overtime bands rested on a secondary web page and the supplement bands on corrupted OCR quotes scoped to levels 1-4, which pay the operai rates to the impiegati of those levels: the bands are now by category, the operai rates of Art. 59 (2008, read from the page image) and the impiegati rates of Art. 90 (night 34%, night overtime 47%, shift 11%).<br>The APE and the provincial Cassa Edile contributions are territorial funds the employer states; the premio fedeltà of Art. 98 is a 1982 cohort the employer states as a bonus (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case)). |
+| 2026-12-07 | claude-opus-5-5 (ai) | The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 58, Art. 66, Art. 67, Allegato C) and the sickness of the operai (Art. 66 as amended in 2008) and of the impiegati (Art. 99), against the signed 2000 text and the 2008 renewal. | corrected | The ruleset held no sickness rule: a sickness episode paid nothing to an operaio and deducted nothing from an impiegato. Art. 66 (operai, coefficients of the 2008 renewal) and Art. 99 (impiegati) are now modelled.<br>The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the sick days within the comporto and the injury days now earn them at the Allegato C rates on the normal hours of the day.<br>A work injury of an operaio paid by the hour deducted the injury days from a pay already limited to the hours worked: the deduction is no longer posted for a worker paid by the hour.<br>The injury day is not named by Art. 67 for the 4.95%: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), paid on it like on the carenza days. |
 
 ## Salary table
 
@@ -119,13 +120,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "edilizia-cooperative-ancpl/cassa_edile_sickness_accrual · sickness · impact yes · open"
-    CASSA EDILE DURING SICKNESS AND INJURY (Art. 58, p. 63; Allegato C, p. 104): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all'operaio anche durante l'assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), 18.5% gross and 14.2% net for sickness, 7.4% and 5.7% on injury days 4-90, 4.6% and 3.6% from day 91. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.
-
-    **Applies when:** `sickness` applies; category in operaio.
-
-    **Remediation:** Accrue the Art. 58 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato C rates.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

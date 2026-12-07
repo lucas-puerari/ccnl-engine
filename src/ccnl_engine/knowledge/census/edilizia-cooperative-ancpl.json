@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "edilizia-cooperative-ancpl",
-  "requirements": [
-    {
-      "id": "cassa_edile_sickness_accrual",
-      "institute": "sickness",
-      "variant": "operaio",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "CASSA EDILE DURING SICKNESS AND INJURY (Art. 58, p. 63; Allegato C, p. 104): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all'operaio anche durante l'assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), 18.5% gross and 14.2% net for sickness, 7.4% and 5.7% on injury days 4-90, 4.6% and 3.6% from day 91. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.",
-      "calculation": "ccnl/edilizia-cooperative-ancpl:coverage.notes",
-      "state": "absent",
-      "remediation": "Accrue the Art. 58 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato C rates.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-cooperative-ancpl/cassa_edile_sickness_accrual"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

@@ -3,22 +3,6 @@
   "ccnl_id": "edilizia-artigianato-cna",
   "requirements": [
     {
-      "id": "cassa_edile_sickness_accrual",
-      "institute": "sickness",
-      "variant": "operaio",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "CASSA EDILE DURING SICKNESS AND INJURY (Art. 21, p. 42; Allegato B): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), at the Allegato B rates for the injury days. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.",
-      "calculation": "ccnl/edilizia-artigianato-cna:coverage.notes",
-      "state": "absent",
-      "remediation": "Accrue the Art. 21 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato B rates.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-artigianato-cna/cassa_edile_sickness_accrual"
-        ]
-      }
-    },
-    {
       "id": "impiegati_sickness_extra_months",
       "institute": "sickness",
       "variant": "impiegato_quadro",

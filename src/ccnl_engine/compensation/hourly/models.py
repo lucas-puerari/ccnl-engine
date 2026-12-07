@@ -16,6 +16,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -67,11 +68,15 @@ class HourlyPercentage(BaseModel):
             fixed-term worker needs to be paid it
             (``FixedTerm.qualifying_years``; operai agricoli art. 54-bis);
             ``None`` pays it to every worker of the rule.
+        absence: Its rates on the normal hours of the sick and injury
+            days (:mod:`~ccnl_engine.compensation.hourly.absence.models`);
+            ``None`` when it is paid on the hours worked alone.
         provenance: Source of the clause.
 
     Raises:
-        ValueError: When a rate is outside [0, 1], ``net_rate`` is set
-            against the settlement or exceeds ``rate``.
+        ValueError: When a rate is outside [0, 1], ``net_rate`` (or that
+            of an absence band) is set against the settlement or exceeds
+            ``rate``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -87,12 +92,16 @@ class HourlyPercentage(BaseModel):
     net_rate: TimeSeries | None = None
     tfr_relevant: bool = True
     fixed_term_years: int | None = Field(default=None, ge=1)
+    absence: AbsencePercentage | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check_rates(self) -> Self:
         accrued = self.settlement is PercentageSettlement.CASSA_EDILE
-        if accrued != (self.net_rate is not None):
+        bands = () if self.absence is None else self.absence.bands
+        if any(accrued != (band.net_rate is not None) for band in bands) or (
+            accrued != (self.net_rate is not None)
+        ):
             msg = f"percentage {self.code}: net_rate is set for cassa_edile alone"
             raise ValueError(msg)
         for series in (self.rate, self.net_rate):
