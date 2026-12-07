@@ -29,6 +29,7 @@ from ccnl_engine.leave.settlement.models import (
     LeaveSettlement,
     SettlementTerms,
 )
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.ledger.models import AccountKind, LedgerEntry
 from ccnl_engine.pay_item.facade import LeaveSettlementItem, PayItem
 from ccnl_engine.pay_item.rounding.policies import money
@@ -41,7 +42,6 @@ from ccnl_engine.pay_item.services import (
 if TYPE_CHECKING:
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.types import LeaveBucket
 
 __all__ = ["LEAVE_HISTORY_UNKNOWN", "settle_leave"]
 
@@ -161,8 +161,8 @@ def _quota(
     """Return the divisor of one day or hour of ``bucket``, and the pay divided.
 
     Returns:
-        ``(divisor, pay)``: the ferie divisor of the monthly pay for the
-        ferie and the other buckets counted in days; for a permit counted
+        ``(divisor, pay)``: the ferie divisor of the monthly pay, the ferie
+        daily extra added, for the buckets in days; for a permit counted
         in hours, of the full-time monthly pay, the ferie divisor times the
         hours of a day of a bucket paid by the day, else the hourly divisor.
         At an expiry requiring hourly elements, the permit pay also includes
@@ -171,7 +171,8 @@ def _quota(
     basis = _basis(rules, terms)
     divisor = None if basis is None else basis.ferie_divisor
     if bucket.unit == "days":
-        return divisor, terms.monthly_pay  # type: ignore[return-value]
+        extra = terms.ferie_day_extra if bucket is LeaveBucket.FERIE else _ZERO
+        return divisor, terms.monthly_pay + extra * (divisor or _ZERO)  # type: ignore[return-value]
     ratio = terms.part_time_ratio
     pay = terms.monthly_pay if ratio is None else terms.monthly_pay / ratio
     day = next((p.day_hours for p in rules.permits if p.bucket is bucket), None)

@@ -40,7 +40,7 @@ def test_five_hours_of_a_caller_selected_extra(slug: str) -> None:
         pension_fund=NoPensionFund(),
         roles=frozenset({"extra"}),
     )
-    hours = ContributableHours(Decimal(5))
+    hours = ContributableHours(Decimal(5), services=(Decimal(5),))
     extra = regular_period(
         employment=worker,
         year=2026,
@@ -68,6 +68,8 @@ def test_hourly_rate_table_requires_a_selection_and_unique_rows() -> None:
     payload = spec.model_dump()
     with pytest.raises(ValueError, match="needs categories or rates"):
         HourlyPay.model_validate(payload | {"rates": (), "categories": ()})
+    with pytest.raises(ValueError, match="minimum per service requires"):
+        HourlyPay.model_validate(payload | {"minimum_service_provenance": None})
     with pytest.raises(ValueError, match="repeat a role and level"):
         HourlyPay.model_validate(payload | {"rates": (spec.rates[0], spec.rates[0])})
 

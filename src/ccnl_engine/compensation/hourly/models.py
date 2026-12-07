@@ -16,6 +16,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -67,11 +68,15 @@ class HourlyPercentage(BaseModel):
             fixed-term worker needs to be paid it
             (``FixedTerm.qualifying_years``; operai agricoli art. 54-bis);
             ``None`` pays it to every worker of the rule.
+        absence: Its rates on the normal hours of the sick and injury
+            days (:mod:`~ccnl_engine.compensation.hourly.absence.models`);
+            ``None`` when it is paid on the hours worked alone.
         provenance: Source of the clause.
 
     Raises:
-        ValueError: When a rate is outside [0, 1], ``net_rate`` is set
-            against the settlement or exceeds ``rate``.
+        ValueError: When a rate is outside [0, 1], ``net_rate`` (or that
+            of an absence band) is set against the settlement or exceeds
+            ``rate``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -87,12 +92,16 @@ class HourlyPercentage(BaseModel):
     net_rate: TimeSeries | None = None
     tfr_relevant: bool = True
     fixed_term_years: int | None = Field(default=None, ge=1)
+    absence: AbsencePercentage | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check_rates(self) -> Self:
         accrued = self.settlement is PercentageSettlement.CASSA_EDILE
-        if accrued != (self.net_rate is not None):
+        bands = () if self.absence is None else self.absence.bands
+        if any(accrued != (band.net_rate is not None) for band in bands) or (
+            accrued != (self.net_rate is not None)
+        ):
             msg = f"percentage {self.code}: net_rate is set for cassa_edile alone"
             raise ValueError(msg)
         for series in (self.rate, self.net_rate):
@@ -145,6 +154,10 @@ class HourlyPay(BaseModel):
         holiday_hours: Hours paid per caller-stated eligible holiday, separately
             from hours actually worked.  ``None`` when no rule is encoded.
         holiday_provenance: Source of the holiday treatment.
+        minimum_service_hours: Hours a service paid by a selected rate is
+            paid at least, each service apart (Turismo art. 155 c. 3: "rapportato
+            ad un servizio minimo di quattro ore"); ``None`` without a minimum.
+        minimum_service_provenance: Source of the minimum.
         provenance: Source of the clause.
 
     Raises:
@@ -158,12 +171,19 @@ class HourlyPay(BaseModel):
     percentages: tuple[HourlyPercentage, ...] = ()
     holiday_hours: Decimal | None = Field(default=None, gt=0)
     holiday_provenance: RuleProvenance | None = None
+    minimum_service_hours: Decimal | None = Field(default=None, gt=0)
+    minimum_service_provenance: RuleProvenance | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check_codes(self) -> Self:
         if (self.holiday_hours is None) != (self.holiday_provenance is None):
             msg = "holiday hours require their own provenance"
+            raise ValueError(msg)
+        if (self.minimum_service_hours is None) != (
+            self.minimum_service_provenance is None
+        ):
+            msg = "a minimum per service requires its own provenance"
             raise ValueError(msg)
         if not self.categories and not self.rates:
             msg = "hourly_pay needs categories or rates"

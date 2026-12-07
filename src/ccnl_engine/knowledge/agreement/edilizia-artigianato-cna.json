@@ -122,22 +122,6 @@
         "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The Cassa Edile contribution of Art. 43 and the APE contribution of Art. 31 are set by the territorial agreements: the employer states them with BilateralFundEvent."
       },
       {
-        "kind": "simplification",
-        "capability": "sickness",
-        "text": "CASSA EDILE DURING SICKNESS AND INJURY (Art. 21, p. 42; Allegato B): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), at the Allegato B rates for the injury days. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "cassa_edile_sickness_accrual",
-          "applies_when": {
-            "trigger": "run",
-            "worker_categories": [
-              "operaio"
-            ]
-          },
-          "remediation": "Accrue the Art. 21 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato B rates."
-        }
-      },
-      {
         "kind": "info",
         "text": "Apprenticeship standard professionalizzante Group 4 (Art. 7, Allegato D, renewal May 2025): 36 months / 6 semesters, destination level 4, 74/76/79/86/91/96% per semester, track 'standard_gruppo_4'. Source: ediltecnico.it citing F015 Allegato D."
       },
@@ -824,6 +808,56 @@
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
             }
+          },
+          "absence": {
+            "sickness": [
+              {
+                "day_from": 1,
+                "day_until": 4,
+                "rate": "0.0495",
+                "max_episode_days": 6
+              }
+            ],
+            "injury": [
+              {
+                "day_from": 0,
+                "day_until": 1,
+                "rate": "0.0495"
+              },
+              {
+                "day_from": 1,
+                "day_until": 4,
+                "rate": "0.0297"
+              }
+            ],
+            "standard_weekly_hours": "40",
+            "week_days": 5,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "56, 57",
+                "section": "Art. 27 Trattamento in caso di malattia; Art. 28 Trattamento in caso di infortunio sul lavoro o malattia professionale",
+                "quote": "Per i giorni di carenza in caso di assenza per malattia di durata inferiore a 7 gg. la percentuale per i riposi annui del 4,95% è erogata per intero direttamente dall’impresa all’operaio. [...] Per il giorno dell’infortunio, la percentuale del 4,95% per i riposi annui di cui all’Art. 7, è erogata per intero direttamente dall’impresa all’operaio. Per il 1°, il 2° ed il 3° giorno successivi al giorno dell’infortunio o alla data di inizio della malattia professionale, tale percentuale è erogata nella misura del 60% (2,97%)."
+              },
+              "transformation": "The 4.95% of the Art. 7 base on the normal hours of the three carenza days of an illness of at most six days, and of the injury day; 2.97% on the three days after the injury; in cash with the pay.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T18:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-accrual"
+              }
+            }
           }
         },
         {
@@ -879,6 +913,62 @@
               "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
             },
             "note": "The accrual during sickness and injury (Art. 21; Allegato B point 1) is not modelled: limitation cassa_edile_sickness_accrual."
+          },
+          "absence": {
+            "sickness": [
+              {
+                "day_from": 1,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              }
+            ],
+            "injury": [
+              {
+                "day_from": 0,
+                "day_until": 4,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              },
+              {
+                "day_from": 4,
+                "day_until": 91,
+                "rate": "0.074",
+                "net_rate": "0.057"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.046",
+                "net_rate": "0.036"
+              }
+            ],
+            "standard_weekly_hours": "40",
+            "week_days": 5,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "30, 42-43, 157",
+                "section": "Art. 6 Orario di lavoro; Art. 21 Accantonamenti presso la cassa edile artigiana; Allegato B points 1-2",
+                "quote": "L’orario normale contrattuale di lavoro è di 40 ore settimanali di media annua [...] La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto con decorrenza dell’anzianità. [...] Nei casi di assenza dal lavoro per malattia o infortunio la percentuale va computata sulla base dell’orario normale di lavoro effettuato dal cantiere durante l’assenza dell’operaio ovvero sulla base dell’orario normale di lavoro localmente in vigore qualora i lavori del cantiere siano totalmente sospesi. [...] giornate di carenza INPS e INAIL 18,5% dal 4° giorno di malattia in poi 18,5% dal 4° al 90° giorno di infortunio o malattia professionale 7,4% dal 91° giorno d’infortunio o malattia professionale in poi 4,6% [...] giornate di carenza INPS e INAIL 14,2% dal 4° giorno di malattia in poi 14,2% dal 4° al 90° giorno di infortunio o malattia professionale 5,7% dal 91° giorno di infortunio o malattia professionale in poi 3,6%"
+              },
+              "transformation": "On each sick day within the comporto and each day of the inability after a work injury, Monday to Friday and not a national holiday, the hours of a normal day (the contracted weekly hours, else 40, over 5 days) earn the 18.5% gross and accrue the net with the Cassa Edile: sickness 18.5% and 14.2% on every day; injury 18.5% and 14.2% on the injury day and the three INAIL carenza days after it, 7.4% and 5.7% on days 4-90, 4.6% and 3.6% from day 91, counted from the injury. The normal hours of the site are those of the worker's contracted week: the engine holds no site schedule, and a site totally suspended takes the local normal hours, which the contracted week states.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T18:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-accrual"
+              }
+            }
           }
         }
       ],
@@ -2855,7 +2945,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "26b8924cc8885665bcde407aa39c0c66b4c4918560d3a39d314a2bfacaa835dd",
+    "source_hash": "f45ac1b0950bc658df7ca3dfab615c18c9ad2ee961a9719a156407564a770de1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4942,6 +5032,29 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-accrual",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 21, Art. 27, Art. 28, Allegato B) against the FENEAL text of 22 December 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the sick days within the comporto and the injury days now earn them at the Allegato B rates on the normal hours of the day.",
+          "A work injury of an operaio paid by the hour deducted the injury days from a pay already limited to the hours worked: the deduction is no longer posted for a worker paid by the hour."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.hourly_pay",
+          "coverage.notes"
         ]
       },
       {

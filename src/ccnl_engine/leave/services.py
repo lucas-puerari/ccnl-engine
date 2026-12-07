@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
+from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -168,6 +169,11 @@ def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
         context=ctx.policy_context,
         premiums=flexibility_premiums(
             ctx.contract.ccnl, terms.rules, ctx.contract.tctx.competence
+        ),
+        ferie_day_extra=ferie_day_rate(
+            ctx.contract.ccnl.parameters.daily_presence_allowances,
+            ctx.contract.tctx.competence,
+            ctx.request.roles or frozenset(),
         ),
     )
 

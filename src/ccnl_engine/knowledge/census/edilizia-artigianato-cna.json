@@ -3,18 +3,18 @@
   "ccnl_id": "edilizia-artigianato-cna",
   "requirements": [
     {
-      "id": "cassa_edile_sickness_accrual",
-      "institute": "sickness",
-      "variant": "operaio",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "CASSA EDILE DURING SICKNESS AND INJURY (Art. 21, p. 42; Allegato B): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), at the Allegato B rates for the injury days. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.",
-      "calculation": "ccnl/edilizia-artigianato-cna:coverage.notes",
+      "id": "cassa_edile_net_without_work",
+      "institute": "base_salary",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = path",
+      "rule": "In a pay period without any hour worked (a month wholly of sickness or injury), the Allegato on the withholdings of the edilizia CCNLs (point 4: 'Il sistema convenzionale previsto dai punti precedenti non si applica per i periodi di paga nei quali non vi sia retribuzione diretta a carico del datore di lavoro per lavoro prestato per l'intero periodo (malattia e infortunio). Pertanto in tali casi le imposte ed i contributi effettivi sugli accantonamenti sono detratti dall'impresa dagli accantonamenti stessi.') accrues with the Cassa Edile the gross percentage less the real contributions and taxes on it, not the conventional net rate. The engine withholds the conventional net rate (14.2%, 5.7%, 3.6%): the worker's total does not change, the split between the net pay of the month and the Cassa does.",
+      "calculation": "ccnl_engine.compensation.hourly.absence.handlers.post_absence; edilizia-cooperative-ancpl Allegato C point 4 (c_edilicoop2000.pdf p. 104, sha256 99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a); edilizia-artigianato-cna Allegato B point 4 (FENEAL text p. 158, sha256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94)",
       "state": "absent",
-      "remediation": "Accrue the Art. 21 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato B rates.",
+      "remediation": "Attribute to the accrual its share of the employee contributions and of the IRPEF of the period and withhold the gross percentage less that share, or settle by maintainer decision that the conventional net applies.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "edilizia-artigianato-cna/cassa_edile_sickness_accrual"
+          "cassa_edile_net_without_work"
         ]
       }
     }
