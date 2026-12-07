@@ -52,6 +52,10 @@ class SicknessEpisode:
         hospital_stays: Hospital stays within the episode, each its first
             and last day; ``()`` for none, ``None`` when not stated.  Read
             only by a CCNL that pays long stays in full.
+        convalescence: Certified continuous convalescences after a hospital
+            stay of the episode, each its first and last day, the first the
+            day after a stay ends; ``()`` for none, ``None`` when not stated.
+            Read only by a CCNL that leaves them out of the counts.
         serious_illness: Whether the illness is one the CCNL treats as
             particularly serious (Logistica: INPS circ. 95/2016); ``None``
             when not stated.  Read only by a CCNL with such a treatment.
@@ -109,6 +113,7 @@ class SicknessEpisode:
     short_absence_exempt: bool | None = None
     prior_worked_days: int | None = None
     hospital_stays: tuple[tuple[date, date], ...] | None = None
+    convalescence: tuple[tuple[date, date], ...] | None = None
     serious_illness: bool | None = None
     serious_illness_kind: SeriousIllnessKind | None = None
     excluded_comporto_days: tuple[date, ...] | None = None
@@ -168,18 +173,15 @@ class SicknessEpisode:
         """
         if self.ended_on <= day:
             return self
-        stays = None
-        if self.hospital_stays is not None:
-            stays = tuple(
-                (first, min(last, day))
-                for first, last in self.hospital_stays
-                if first <= day
-            )
         excluded = self.excluded_comporto_days
         if excluded is not None:
             excluded = tuple(d for d in excluded if d <= day)
         return replace(
-            self, ended_on=day, hospital_stays=stays, excluded_comporto_days=excluded
+            self,
+            ended_on=day,
+            hospital_stays=_cut(self.hospital_stays, day),
+            convalescence=_cut(self.convalescence, day),
+            excluded_comporto_days=excluded,
         )
 
     def before(self, day: date) -> SicknessEpisode | None:
@@ -192,3 +194,17 @@ class SicknessEpisode:
         if self.started_on >= day:
             return None
         return self.through(day - timedelta(days=1))
+
+
+def _cut(
+    spans: tuple[tuple[date, date], ...] | None, day: date
+) -> tuple[tuple[date, date], ...] | None:
+    """Return the parts of ``spans`` up to ``day``.
+
+    Returns:
+        Each span that starts by ``day``, ending at most on it; ``None``
+        for ``None``.
+    """
+    if spans is None:
+        return None
+    return tuple((first, min(last, day)) for first, last in spans if first <= day)

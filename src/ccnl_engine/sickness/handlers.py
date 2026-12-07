@@ -23,6 +23,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.hourly.absence.handlers import post_absence
+from ccnl_engine.compensation.hourly.absence.rules import span_days
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.handlers import (
     EventEffect,
@@ -158,6 +160,26 @@ def _postings(
     return items, intents, (deltas[0], deltas[1], deltas[2])
 
 
+_UNPAID = frozenset({SickDayKind.BEYOND_COMPORTO, SickDayKind.FIXED_TERM_LIMIT})
+
+
+def _absence_days(pay: EpisodePay) -> tuple[tuple[date, int], ...]:
+    """Return the sick days within the comporto with their episode index.
+
+    Returns:
+        The days of every segment but those past the comporto or the
+        fixed-term limit.
+    """
+    return tuple(
+        day
+        for segment in pay.segments
+        if segment.kind not in _UNPAID
+        for day in span_days(
+            segment.first, segment.last, segment.first, segment.first_index
+        )
+    )
+
+
 def _span(episode: SicknessEpisode, terms: SicknessTerms) -> tuple[date, date]:
     """Return the sick days of ``episode`` the run pays.
 
@@ -218,4 +240,7 @@ def _handle_sickness_episode(
     effect.sick_days = pay.sick_days
     effect.paid_sick_gap = pay.paid_gap
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
+    length = terms.history.offset(event) + event.days
+    absence = None if ctx.insured is None else ctx.insured.absence
+    post_absence(effect, absence, "sickness", _absence_days(pay), length, ctx)
     return effect

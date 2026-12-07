@@ -626,6 +626,31 @@ def _long_sickness(stays: tuple[tuple[date, date], ...] | None) -> PeriodInput:
     return _march(PeriodState.zero(), episode)
 
 
+def _airport_convalescence(
+    convalescence: tuple[tuple[date, date], ...] | None,
+) -> PeriodInput:
+    """Return March 2026 of an Assaeroporti episode with a stay ending early.
+
+    Returns:
+        The March run of a level 9 worker, the convalescence given.
+    """
+    episode = SicknessEpisode(
+        "CONV",
+        date(2026, 3, 2),
+        date(2026, 3, 20),
+        hospital_stays=((date(2026, 3, 2), date(2026, 3, 5)),),
+        convalescence=convalescence,
+    )
+    run = _march(PeriodState.zero(), episode)
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="trasporto-aereo-assaeroporti",
+        level_code="9",
+        category=WorkerCategory.OPERAIO,
+    )
+    return replace(run, employment=employment)
+
+
 def _logistica_long(*, serious: bool | None) -> PeriodInput:
     """Return March 2026 of a Logistica episode past its 90 full-pay days.
 
@@ -950,6 +975,13 @@ def sickness_cases[C](
                 _long_sickness(()),
                 _long_sickness(None),
                 "hospital_stays",
+            ),
+        ),
+        "SicknessEpisode.convalescence": (
+            case(
+                _airport_convalescence(()),
+                _airport_convalescence(None),
+                "convalescence",
             ),
         ),
         "SicknessEpisode.daily_contributions": (
