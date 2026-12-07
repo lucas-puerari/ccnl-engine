@@ -20,6 +20,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.element.rules import _level_chain
 from ccnl_engine.compensation.individual.inputs import IndividualElement
+from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import (
     NoPensionFund,
     Permanent,
@@ -209,3 +210,35 @@ def test_a_percentage_supplement_reaches_twice_its_base(rate: str, valid: bool) 
     else:
         with pytest.raises(ValueError, match="less than or equal to 2"):
             Allowance.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "roles",
+    [
+        frozenset(),
+        frozenset({"cassone_fino_10_metri"}),
+        frozenset({"cash_handler_with_error_liability"}),
+        frozenset({"direttivo_senza_limitazione_orario", "lavori_galleria"}),
+    ],
+    ids=["none", "caisson", "cash", "directive_tunnel"],
+)
+def test_the_overtime_hour_keeps_the_art_44_elements(roles: frozenset[str]) -> None:
+    """Art. 54: (1,452.56 + 519.16 + 10.33) / 173 x 1.35 = 15.47, any role."""
+    result = regular_period(
+        employment=Employment(
+            ccnl_id="edilizia-ance-impiegati",
+            level_code="3",
+            category=WorkerCategory.IMPIEGATO,
+            seniority=SeniorityFact.since(
+                date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+            ),
+            pension_fund=NoPensionFund(),
+            contract_type=Permanent(),
+            roles=roles,
+        ),
+        month=3,
+        events=(OvertimeEvent(date(2026, 3, 10), Decimal(1)),),
+    )
+    (item,) = [i for i in result.pay_items if "evt0" in i.item_id]
+
+    assert item.amount == Decimal("15.47")

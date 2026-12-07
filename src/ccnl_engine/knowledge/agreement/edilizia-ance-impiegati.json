@@ -4848,7 +4848,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "81b879ee27d33e2890ef6495e0605d877b5388e32c36333e130814dfc65ec737",
+    "source_hash": "0311f72c9c029d72fc05c1dd04011cc99caeb3ed4ad4146fab9d6622fa1aa5e0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4870,7 +4870,7 @@
           "section": "Art. 54 - Lavoro straordinario, notturno e festivo; Art. 44 (pp. 66-67)",
           "quote": "Le percentuali di cui sopra vanno calcolate sulla quota oraria degli elementi di cui ai punti 1, 2, 3, 4, 5, 6, 8 e 9 dell’art. 44."
         },
-        "transformation": "Art. 44: 1) stipendio minimo, 2) superminimo collettivo, 3) superminimo ad personam di merito, 4) ex contingenza, 5) premio di produzione territoriale, 6) elemento economico territoriale, 8) scatti, 9) compensi e premi continuativi e determinati; the hourly quota is the monthly amount over 173 (art. 44, last paragraph). Base salary, seniority and the fixed allowances (the EDR read as a continuative fixed payment of point 9); the premio di produzione territoriale is provincial and not in the bundle.",
+        "transformation": "Art. 44: 1) stipendio minimo, 2) superminimo collettivo, 3) superminimo ad personam di merito, 4) ex contingenza, 5) premio di produzione territoriale, 6) elemento economico territoriale, 8) scatti, 9) compensi e premi continuativi e determinati; the hourly quota is the monthly amount over 173 (art. 44, last paragraph). Base salary, seniority and the fixed allowances (the EDR read as a continuative fixed payment of point 9); the premio di produzione territoriale is provincial and not in the bundle. The other allowances are not among the elements 1-6, 8 and 9 and stay out of the hourly base: the Art. 47 special allowance (n. 7), the cash handling of Art. 50 (n. 12), the tunnel and caisson allowances of Art. 52 (n. 13), the indennità di funzione of the quadri (Art. 76), the provincial mensa (n. 11) and trasporto, and the EVR, which has no incidence on any institute (Art. 46).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4882,6 +4882,19 @@
           "review_id": "2026-11-02-ai-ordinary-premiums"
         }
       },
+      "hourly_base_excluded": [
+        "DIRETTIVO",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "CASSONE_0_10",
+        "CASSONE_10_16",
+        "CASSONE_16_22",
+        "CASSONE_OLTRE_22",
+        "QUADRI_FUNZIONE",
+        "evr",
+        "mensa",
+        "trasporto"
+      ],
       "individual_elements": {
         "in_hourly_base": "included",
         "provenance": {
@@ -6548,6 +6561,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-impiegati-overtime-base",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The hourly base of the overtime and part-time premiums of the impiegati (Art. 54, Art. 78, Art. 44) against the FILLEA text of 2010 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "The hourly base took every allowance of the level: the Art. 47, 50 and 52 allowances, the quadri indennità di funzione and the provincial mensa, trasporto and EVR, which are not among the Art. 44 elements 1-6, 8 and 9, now stay out of it."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.hourly_base_excluded"
         ]
       }
     ],
