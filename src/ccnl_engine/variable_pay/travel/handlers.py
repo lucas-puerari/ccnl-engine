@@ -14,7 +14,7 @@ from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
-from ccnl_engine.variable_pay.travel.rules import divided_band, travel_hours_pay
+from ccnl_engine.variable_pay.travel.rules import capped, divided_band, travel_hours_pay
 from ccnl_engine.working_time.travel.night.rules import night_amount
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
@@ -250,9 +250,9 @@ def _handle_travel_allowance(
         msg = "the travel allowance rules of the tax year are not loaded"
         raise ValueError(msg)
     tfr_base = _tfr_base(event, ctx.ccnl_travel)
-    daily = _daily_amount(event, ctx.ccnl_travel)
+    paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
     assessment = TravelAllowanceAssessment(
-        event,
+        paid,
         ctx.travel_allowance,
         ctx.tax_year,
         daily + travel_hours_pay(event, ctx.ccnl_travel, daily),

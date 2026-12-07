@@ -179,9 +179,9 @@ when they drift.
 
 | Status | CCNL rules | Fiscal blocks | Total |
 |---|---:|---:|---:|
-| `verified` | 7 376 | 362 | 7 738 |
-| `derived` | 2 789 | 50 | 2 839 |
-| `assumed` | 40 | 132 | 172 |
+| `verified` | 7 405 | 362 | 7 767 |
+| `derived` | 2 785 | 50 | 2 835 |
+| `assumed` | 39 | 132 | 171 |
 | `missing` | 0 | 35 | 35 |
 
 <!-- /trust:provenance-table -->
