@@ -256,9 +256,6 @@
     }
   },
   "open_limitations": {
-    "agreement/chimica-farmaceutica-federchimica.json": [
-      "chimica-farmaceutica-federchimica/other_sector_tables"
-    ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/loyalty_premium",
       "edilizia-ance-impiegati/november_4_holiday",

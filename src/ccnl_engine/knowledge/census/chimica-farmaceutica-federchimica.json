@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "chimica-farmaceutica-federchimica",
-  "requirements": [
-    {
-      "id": "other_sector_tables",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Scope: the tables of the Fibre, Abrasivi, Lubrificanti e GPL and Ceramica sectors differ and are not modelled.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Add the tables of the other sectors.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/other_sector_tables"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
