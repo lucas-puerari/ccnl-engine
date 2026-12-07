@@ -54,7 +54,11 @@ def base_chain(
         The chain before any extra-month adjustment, and the apprenticeship
         scaling applied to it.
     """
-    months = seniority_months_at(request.seniority, contract.tctx.competence)
+    months = seniority_months_at(
+        request.seniority,
+        contract.tctx.competence,
+        contract.ccnl.parameters.seniority_increments.mid_month_days,
+    )
     if months is not None and seniority_conversion(contract.ccnl, request):
         months = kept_seniority_months(request)
     elif months is not None and request.seniority is not None:
