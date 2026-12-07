@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 121/136 CCNLs**; complete except declared residuals: 0. Bundle: 69 weak rules, 82 open limitations (82 with a monetary impact), 6 declared residuals.
+**Complete: 125/136 CCNLs**; complete except declared residuals: 0. Bundle: 41 weak rules, 64 open limitations (64 with a monetary impact), 6 declared residuals.
 
 ## Declared window
 
@@ -119,8 +119,8 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [distribuzione-cooperativa-ancc](../contracts/distribuzione-cooperativa-ancc.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [dmo-federdistribuzione](../contracts/dmo-federdistribuzione.md) | `commercio` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 48 rows | 48 open requirements; 35 shared weak rules; 3 monetary limitations; 10 outside_input limitations; 3 non-native capabilities |
-| [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 43 rows | 43 open requirements; 35 shared weak rules; 2 monetary limitations; 6 outside_input limitations; 3 non-native capabilities |
-| [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 1 non-native capability |
+| [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 42 rows | 42 open requirements; 35 shared weak rules; 1 monetary limitation; 6 outside_input limitations; 2 non-native capabilities |
+| [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation |
 | [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation |
 | [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 12 rows | 12 open requirements; 1 weak rule; 8 monetary limitations; 3 outside_input limitations; 8 non-native capabilities |
 | [elettrico-elettricita-futura](../contracts/elettrico-elettricita-futura.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -164,11 +164,11 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [metalmeccanico-confapi](../contracts/metalmeccanico-confapi.md) | `metalmeccanica` | reviewed | — | 12 rows | 12 open requirements; 12 outside_input limitations; 3 non-native capabilities |
 | [metalmeccanico-confimi-pmi](../contracts/metalmeccanico-confimi-pmi.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [metalmeccanico-federmeccanica](../contracts/metalmeccanico-federmeccanica.md) | `metalmeccanica` | production | — | 0 rows | complete; 3 limitations awaiting publication |
-| [multiservizi-anip](../contracts/multiservizi-anip.md) | `pulizia-multiservizi` | exploratory | — | 7 rows | 7 open requirements; 4 monetary limitations; 3 outside_input limitations; 4 non-native capabilities; 3 declared residuals |
+| [multiservizi-anip](../contracts/multiservizi-anip.md) | `pulizia-multiservizi` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability; 3 declared residuals |
 | [noleggio-autobus-conducente-anav](../contracts/noleggio-autobus-conducente-anav.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [occhiali-occhialeria-industria](../contracts/occhiali-occhialeria-industria.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ooss-unsic-confsal](../contracts/ooss-unsic-confsal.md) | `organizzazioni-associative` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [operai-agricoli-florovivaisti](../contracts/operai-agricoli-florovivaisti.md) | `agricoltura` | exploratory | — | 5 rows | tables from 2027-01-01; 5 open requirements; 2 monetary limitations; 3 outside_input limitations; 2 non-native capabilities |
+| [operai-agricoli-florovivaisti](../contracts/operai-agricoli-florovivaisti.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [orafi-argentieri-industria-federorafi](../contracts/orafi-argentieri-industria-federorafi.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [organizzazioni-allevatori-aia](../contracts/organizzazioni-allevatori-aia.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ortofrutticoli-agrumari](../contracts/ortofrutticoli-agrumari.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -179,7 +179,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [poste-italiane-k700](../contracts/poste-italiane-k700.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [pubblici-esercizi-fipe-angem](../contracts/pubblici-esercizi-fipe-angem.md) | `turismo` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | `turismo` | production | — | 0 rows | complete; 3 limitations awaiting publication |
-| [pulizia-artigianato-confartigianato](../contracts/pulizia-artigianato-confartigianato.md) | `pulizia-multiservizi` | exploratory | — | 30 rows | 30 open requirements; 28 weak rules; 1 monetary limitation; 1 outside_input limitation; 1 non-native capability |
+| [pulizia-artigianato-confartigianato](../contracts/pulizia-artigianato-confartigianato.md) | `pulizia-multiservizi` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [radiotelevisive-radiofonico](../contracts/radiotelevisive-radiofonico.md) | `spettacolo-media` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [radiotelevisive-televisivo](../contracts/radiotelevisive-televisivo.md) | `spettacolo-media` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [recapito-corrispondenza-fise](../contracts/recapito-corrispondenza-fise.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -196,7 +196,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [tabacco-apti](../contracts/tabacco-apti.md) | `alimentare` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [telecomunicazioni-asstel](../contracts/telecomunicazioni-asstel.md) | `ict-telecomunicazioni` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [terziario-confesercenti](../contracts/terziario-confesercenti.md) | `commercio` | reviewed | 2027-03-31 | 0 rows | complete; 3 limitations awaiting publication |
-| [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 0 rows | 1 non-native capability |
+| [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [tessile-pmi-uniontessile](../contracts/tessile-pmi-uniontessile.md) | `tessile-moda` | exploratory | 2027-03-31 | 10 rows | 10 open requirements; 5 weak rules; 3 monetary limitations; 2 outside_input limitations; 3 non-native capabilities; 1 declared residual |
 | [tessile-smi](../contracts/tessile-smi.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -211,4 +211,4 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [vigilanza-privata-assiv](../contracts/vigilanza-privata-assiv.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vigilanza-privata-assiv-sf](../contracts/vigilanza-privata-assiv-sf.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vigilanza-privata-federdat-gpg](../contracts/vigilanza-privata-federdat-gpg.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [vigilanza-privata-federdat-sf](../contracts/vigilanza-privata-federdat-sf.md) | `vigilanza` | exploratory | — | 3 rows | tables until 2026-06-30; 3 open requirements; 3 outside_input limitations; 2 non-native capabilities |
+| [vigilanza-privata-federdat-sf](../contracts/vigilanza-privata-federdat-sf.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

@@ -75,30 +75,8 @@ def test_bundled_missing_notes_and_limitations() -> None:
     assert limited == {
         "assicurazioni-ania": [],
         "ced-assoced": [],
-        "pulizia-artigianato-confartigianato": [
-            "base_salary",
-            "holiday_work",
-            "night_work",
-            "overtime",
-        ],
+        "pulizia-artigianato-confartigianato": [],
     }
-
-
-@pytest.mark.parametrize(
-    ("ccnl_id", "features"),
-    [
-        (
-            "pulizia-artigianato-confartigianato",
-            ("holiday_work", "night_work"),
-        ),
-    ],
-)
-def test_work_rules_partials_are_derived(
-    ccnl_id: str, features: tuple[str, ...]
-) -> None:
-    """The work-rule gaps these files once declared as flags are partial."""
-    rows = _by_feature(load_ccnl(ccnl_id))
-    assert all(rows[feature][0] is _IMPL.PARTIAL for feature in features)
 
 
 def test_a_missing_note_on_leave_lowers_it_to_partial() -> None:

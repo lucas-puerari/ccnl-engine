@@ -1,0 +1,135 @@
+"""Hand oracle: increments priced at the month each one matured.
+
+Multiservizi art. 22: each scatto is 6.25% of the tabellare "in vigore al
+momento della maturazione dello scatto" plus EUR 279.60, kept at later
+tranches.  Level 2 amounts: 61.18 (July 2021), 62.43 (July 2022), 64.30
+(July 2023), 65.55 (July 2024), 66.18 (July 2025).
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.seniority.maturation import matured_amount
+from ccnl_engine.seniority.repricing.rules import promoted_seniority
+from ccnl_engine.seniority.rules import _seniority_amount
+
+_RULES = load_ccnl("multiservizi-anip").parameters.seniority_increments
+
+
+def _amount(level: str, count: int, as_of: date, months: int | None) -> Decimal:
+    return _seniority_amount(
+        _RULES,
+        level,
+        count,
+        as_of,
+        worker_category=WorkerCategory.IMPIEGATO,
+        is_apprentice=False,
+        seniority_months=months,
+    )
+
+
+@pytest.mark.parametrize(
+    ("as_of", "months", "count", "expected"),
+    [
+        # One scatto due in August 2024 (24 months): the July 2024 amount.
+        (date(2024, 8, 1), 24, 1, "65.55"),
+        # The same scatto in March 2026 keeps 65.55, not 66.18.
+        (date(2026, 3, 1), 43, 1, "65.55"),
+        # Three scatti in March 2026, due in Mar 2024 (64.30), Mar 2026
+        # (66.18) and, from 2022, Mar 2022 (61.18): 191.66.
+        (date(2026, 3, 1), 72, 3, "191.66"),
+        # Due in June 2022 and June 2024, each before the July tranche:
+        # 61.18 + 64.30.
+        (date(2024, 6, 1), 48, 2, "125.48"),
+        # Due in January 2020, before the series: the first amount, 61.18.
+        (date(2022, 1, 1), 48, 2, "122.36"),
+    ],
+)
+def test_each_scatto_keeps_the_amount_of_its_month(
+    as_of: date, months: int, count: int, expected: str
+) -> None:
+    """Every scatto at the tranche of the month it started."""
+    assert _amount("2", count, as_of, months) == Decimal(expected)
+
+
+def test_without_the_service_every_scatto_takes_the_run_amount() -> None:
+    """Unknown months: 2 x 66.18 in March 2026."""
+    assert _amount("2", 2, date(2026, 3, 1), None) == Decimal("132.36")
+
+
+def test_a_ccnl_without_the_clause_prices_at_the_run() -> None:
+    """The same rules without the flag: 2 x 66.18 with 48 months."""
+    rules = _RULES.model_copy(update={"priced_at_maturation": False})
+    assert _seniority_amount(
+        rules,
+        "2",
+        2,
+        date(2026, 3, 1),
+        worker_category=WorkerCategory.IMPIEGATO,
+        is_apprentice=False,
+        seniority_months=48,
+    ) == Decimal("132.36")
+
+
+def test_first_cadence_and_cadence_set_the_months() -> None:
+    """First at 12 months then every 6: due 2 and 8 months before May."""
+    series = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2025, 1, 1),
+                valid_until=date(2025, 6, 1),
+                value=Decimal(10),
+            ),
+            ValidityPeriod(
+                valid_from=date(2025, 6, 1), valid_until=None, value=Decimal(20)
+            ),
+        )
+    )
+    # 14 months on 1 August 2025: due at 12 (June, 20) and at 18 (not yet).
+    assert matured_amount(
+        series, 1, date(2025, 8, 1), seniority_months=14, first_cadence=12, cadence=6
+    ) == Decimal(20)
+    # 20 months on 1 August 2025: due at 12 (December 2024, before the
+    # series: 10) and at 18 (June 2025: 20).
+    assert matured_amount(
+        series, 2, date(2025, 8, 1), seniority_months=20, first_cadence=12, cadence=6
+    ) == Decimal(30)
+    # Due at 12 in May 2025 (10) and at 18 in November 2025 (20).
+    assert matured_amount(
+        series, 2, date(2025, 11, 1), seniority_months=18, first_cadence=12, cadence=6
+    ) == Decimal(30)
+
+
+def test_operai_quota_is_the_fixed_sector_amount() -> None:
+    """Operaio level 6 at 60 months: one quota of 82.99."""
+    assert _seniority_amount(
+        _RULES,
+        "6",
+        1,
+        date(2026, 3, 1),
+        worker_category=WorkerCategory.OPERAIO,
+        is_apprentice=False,
+        seniority_months=60,
+    ) == Decimal("82.99")
+
+
+def test_promotion_keeps_the_matured_scatti_fixed() -> None:
+    """Two level-5 scatti at promotion to 6, a third later: 2 x 80.03 + 95.22."""
+    rule = _RULES.on_promotion
+    assert rule is not None
+    assert rule.kept_fixed
+    assert not rule.at_next_increment
+    assert promoted_seniority(
+        _RULES,
+        "6",
+        "5",
+        50,
+        72,
+        date(2026, 3, 1),
+        worker_category=WorkerCategory.IMPIEGATO,
+    ) == Decimal("255.28")

@@ -13,9 +13,9 @@ from ccnl_engine.working_time.travel.share import rules as share_rules
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
     from ccnl_engine.working_time.travel.models import (
         CcnlTravelAllowance,
-        TravelAllowanceBand,
         TravelQuotas,
     )
     from ccnl_engine.working_time.travel.share.models import TravelDailyShare
@@ -149,12 +149,13 @@ def _rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal:
 
     Returns:
         ``habitual_rate`` for habitual travel when the CCNL sets one, else
-        ``abroad_rate`` abroad, else ``rate``; for a day of fewer than 24
+        ``abroad_rate`` abroad, else the rate of the day of the mission
+        (:func:`share_rules.day_rate`) or ``rate``; for a day of fewer than 24
         hours away, ``partial_rate`` (``habitual_rate`` for habitual
         travel) past ``partial_from_hours`` and zero at or below them.
     """
     habitual = share.habitual_rate if event.habitual_travel else None
-    rate = share.rate
+    rate = share_rules.day_rate(event, share) or share.rate
     if event.abroad and share.abroad_rate is not None:
         rate = share.abroad_rate
     rate = habitual or rate

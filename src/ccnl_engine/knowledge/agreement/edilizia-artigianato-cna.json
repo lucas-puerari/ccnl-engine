@@ -158,23 +158,6 @@
         "kind": "info",
         "capability": "sickness",
         "text": "SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495, 1.0495, 0.3795, 0.1565, 0.5495 on one sixth of the weekly hours, six days a week), the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). Not modelled: the 4.95% on the waiting days of an illness of less than 7 days and the Cassa Edile accrual on the sick days (limitation cassa_edile_sickness_accrual)."
-      },
-      {
-        "kind": "simplification",
-        "capability": "sickness",
-        "text": "SICKNESS OF THE IMPIEGATI (Art. 66, PDF pp. 93-94): modelled per illness and its relapses by seniority (6 months in full; 9 months, the last 3 at 50%; 12 months, 3 at 75% and 3 at 50%) with the comporto of several illnesses over 12, 18 or 24 months. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): each illness takes its own schedule, so the days past the single comporto within the window are paid as the schedule of their illness says.",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "impiegati_sickness_extra_months",
-          "applies_when": {
-            "trigger": "run",
-            "worker_categories": [
-              "impiegato",
-              "quadro"
-            ]
-          },
-          "remediation": "Pay the three extra months of several illnesses of Art. 66 at 100% for the first and 50% for the others, counted across the illnesses of the window."
-        }
       }
     ]
   },
@@ -2962,7 +2945,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "f45ac1b0950bc658df7ca3dfab615c18c9ad2ee961a9719a156407564a770de1",
+    "source_hash": "67290fd55fb90a7b67169441b79c04322b038d1d16524e8b42c0556c511ef6df",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3828,7 +3811,19 @@
             "full_pay_days": 183,
             "comporto_days": 274,
             "single_comporto_days": 183,
-            "window_months": 12
+            "window_months": 12,
+            "extra_steps": [
+              {
+                "day_from": 184,
+                "day_until": 215,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 215,
+                "day_until": 275,
+                "integration_rate": "0.5"
+              }
+            ]
           },
           {
             "seniority_months_from": 25,
@@ -3840,6 +3835,18 @@
               {
                 "day_from": 184,
                 "day_until": 275,
+                "integration_rate": "0.5"
+              }
+            ],
+            "extra_steps": [
+              {
+                "day_from": 275,
+                "day_until": 306,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 306,
+                "day_until": 366,
                 "integration_rate": "0.5"
               }
             ]
@@ -3861,6 +3868,18 @@
                 "day_until": 366,
                 "integration_rate": "0.5"
               }
+            ],
+            "extra_steps": [
+              {
+                "day_from": 366,
+                "day_until": 397,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 397,
+                "day_until": 457,
+                "integration_rate": "0.5"
+              }
             ]
           }
         ]
@@ -3879,16 +3898,16 @@
           "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
           "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
         },
-        "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). A run of level 6, which holds both categories, that states no category takes the rule of the impiegati.",
+        "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). A run of level 6, which holds both categories, that states no category takes the rule of the impiegati. The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-07T15:00:00Z",
           "effective_from": "2025-05-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T15:00:00Z",
+          "verified_at": "2026-12-07T19:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-extra-months"
         }
       }
     },
@@ -3999,7 +4018,19 @@
               "full_pay_days": 183,
               "comporto_days": 274,
               "single_comporto_days": 183,
-              "window_months": 12
+              "window_months": 12,
+              "extra_steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 215,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 215,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ]
             },
             {
               "seniority_months_from": 25,
@@ -4011,6 +4042,18 @@
                 {
                   "day_from": 184,
                   "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 275,
+                  "day_until": 306,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 306,
+                  "day_until": 366,
                   "integration_rate": "0.5"
                 }
               ]
@@ -4032,6 +4075,18 @@
                   "day_until": 366,
                   "integration_rate": "0.5"
                 }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 366,
+                  "day_until": 397,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 397,
+                  "day_until": 457,
+                  "integration_rate": "0.5"
+                }
               ]
             }
           ]
@@ -4050,16 +4105,16 @@
             "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
           },
-          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78).",
+          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-12-07T15:00:00Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T15:00:00Z",
+            "verified_at": "2026-12-07T19:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
+            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-extra-months"
           }
         }
       },
@@ -4076,7 +4131,19 @@
               "full_pay_days": 183,
               "comporto_days": 274,
               "single_comporto_days": 183,
-              "window_months": 12
+              "window_months": 12,
+              "extra_steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 215,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 215,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ]
             },
             {
               "seniority_months_from": 25,
@@ -4088,6 +4155,18 @@
                 {
                   "day_from": 184,
                   "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 275,
+                  "day_until": 306,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 306,
+                  "day_until": 366,
                   "integration_rate": "0.5"
                 }
               ]
@@ -4109,6 +4188,18 @@
                   "day_until": 366,
                   "integration_rate": "0.5"
                 }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 366,
+                  "day_until": 397,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 397,
+                  "day_until": 457,
+                  "integration_rate": "0.5"
+                }
               ]
             }
           ]
@@ -4127,16 +4218,16 @@
             "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
           },
-          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78).",
+          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the bands count months of 30.4 to 31 days (183, 274, 365).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-12-07T15:00:00Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T15:00:00Z",
+            "verified_at": "2026-12-07T19:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
+            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-extra-months"
           }
         }
       }
@@ -4963,6 +5054,30 @@
         "independence": "separate_model",
         "checked": [
           "parameters.hourly_pay",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-extra-months",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay of the three extra months of several illnesses of the impiegati (Art. 66) against the FENEAL text of 22 December 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The days of several illnesses past the comporto of one illness were paid by the schedule of their illness: they are now paid in full for the first extra month and at 50% for the others, counted on the comporto of the window. The first month is 31 days (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).",
+          "The single comporto from two to six years of seniority is 9 months, as the text reads (maintainer decision of 2026-12-07)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
           "coverage.notes"
         ]
       }

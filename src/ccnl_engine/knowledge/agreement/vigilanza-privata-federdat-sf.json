@@ -57,7 +57,7 @@
       },
       {
         "kind": "simplification",
-        "text": "LEVEL F: the 2023 table pays level F until July 2026; the 2026 renewal prints no transition for F workers. The caller must restate the worker's level from July 2026. The caller must state F for the first 12 months of effective D duties, E for months 13-24 and D thereafter; progression is not automatic.",
+        "text": "LEVEL F: the 2023 table pays level F until June 2026; the 2026 renewal (from July 2026) drops it from the table (art. 156) and the classification, and gives E to the months 13-24 of D duties. From July 2026 a run at F asks the caller to restate the level: E for the first 24 months of D duties, D after them.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -65,12 +65,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Obtain a source for the classification of existing F workers at renewal; the published table gives no transition."
+          "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the F of the first 12 months of D duties is classified E from July 2026 (1188.57, 1207.14 from December 2026), the lowest level the 2026 table pays; the text prints no wage below E and keeps E as the step of months 13-24, so D for the first months would undo it. The level is stated by Employment.level_code; the F level ends on 30 June 2026 and a later run at F is rejected with the instruction to restate it.",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "ORDINARY HOURS (Art. 143): the premiums of 40% on ordinary Sunday and holiday work by day and 50% on holiday work by night are modelled (supplement_bands SF_*); not modelled: the 50% of ordinary Sunday work by night of a worker whose rest day is another day, and the indennità sesto giorno of 10%.",
+        "text": "ORDINARY HOURS (Art. 143): the premiums of 40% on ordinary Sunday and holiday work by day, 50% on Sunday and holiday work by night (SF_DOMENICA_NOTTURNO, SF_FESTIVO_NOTTURNO) and the indennità sesto giorno of 10% (SF_SESTO_GIORNO) are modelled as supplement bands.",
         "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
@@ -78,7 +79,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the Sunday night premium and the sixth-day allowance of art. 143."
+          "remediation": "Resolved (review of 2026-12-07). The 50% of ordinary Sunday work by night is the band SF_DOMENICA_NOTTURNO (HolidayWorkEvent kind night_sunday), the 10% of the sixth day the band SF_SESTO_GIORNO (kind saturday_sixth_day), both on the hourly quota of art. 142 (normale retribuzione over 173). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the sixth-day 10% is paid on each hour of the sixth day worked in the week and adds to the Sunday or holiday premium of the same hours.",
+          "status": "resolved"
         }
       },
       {
@@ -87,7 +89,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Arts. 21 and 64: the elements an employer owes when it does not pay EBILAV (25 EUR) or the health fund (15 EUR) are paid 'per 14 mensilità', while this CCNL has 13 monthly payments: the engine pays them on the 13 the contract has, one month less a year.",
+        "text": "Arts. 21 and 64: the elements an employer owes when it does not pay EBILAV (25 EUR) or the health fund (15 EUR) are paid 'per 14 mensilità', while this section has 13 monthly payments (art. 158): the engine pays the fourteenth in twelfths on the regular runs.",
         "capability": "contractual_funds",
         "monetary_impact": "yes",
         "limitation": {
@@ -95,7 +97,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Pay the two fund substitutes on a fourteenth payment, or source that they follow the 13 monthly payments of the CCNL."
+          "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the clause owes the elements on 14 payments whatever the monthly payments of the section, so each regular run pays a twelfth of the fourteenth on top (alternative_extra_payments 1: 25 x 13/12 = 27.08 and 15 x 13/12 = 16.25 a month, the full element on the tredicesima), which also accrues it in proportion to the months served.",
+          "status": "resolved"
         }
       },
       {
@@ -120,7 +123,7 @@
         "periods": [
           {
             "valid_from": "2023-06-01",
-            "valid_until": "2026-07-01",
+            "valid_until": null,
             "value": "865.68",
             "provenance": {
               "status": "verified",
@@ -138,39 +141,6 @@
                 "quote": "LIVELLO paga A 1.586,72 B 1.442,84 C 1.212,37 D 1.010,00 E 952,26 F 865,68"
               },
               "transformation": "Monthly consolidated base pay for level F in the 2023 table.",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-10T01:21:44Z",
-                "effective_from": "2023-06-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-10T01:21:44Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-10-ai-federdat-level-validity"
-              }
-            }
-          },
-          {
-            "valid_from": "2026-07-01",
-            "valid_until": null,
-            "value": null,
-            "gap_kind": "missing",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "cnel-hv51-245848-ccnl-2026",
-                  "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
-                  "kind": "cnel",
-                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-                  "published_on": "2026-07-09",
-                  "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
-                },
-                "page": "76",
-                "section": "Art. 156 - Paga tabellare conglobata",
-                "quote": "LIVELLO In vigore Dicembre 2026 A 2.003,05 2.032,24 B 1.822,65 1.849,18 C 1.534,00 1.556,29 D 1.281,43 1.300,00 E 1.188,57 1.207,14"
-              },
-              "transformation": "The 2026 table omits F; no salary is extrapolated after the level ceases to be valid.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -201,7 +171,7 @@
           "section": "Art. 139 - Paga tabellare conglobata",
           "quote": "LIVELLO paga A 1.586,72 B 1.442,84 C 1.212,37 D 1.010,00 E 952,26 F 865,68"
         },
-        "transformation": "The 2023 table lists level F and its monthly wage; the 2026 table omits F without stating a transition.",
+        "transformation": "The 2023 table lists level F and its monthly wage until June 2026. The 2026 text drops it: the table of art. 156 (PDF p. 76) prints A to E only, the classification (PDF p. 69) has no F declaratoria and gives E to 'mansioni ricomprese nel livello D dal 13° al 24° mese'. From July 2026 a run at F asks the caller to restate the level. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a worker in the first 12 months of D duties, F until June 2026, is classified E, the lowest level the 2026 table pays; no wage below E exists, and D would undo the step of E the text keeps for months 13-24. D from the 25th month.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -1085,7 +1055,7 @@
             "section": "Art. 21 - Ente bilaterale EBILAV (scanned page read on the image)",
             "quote": "Il contributo da destinare in favore dell'Ente Bilaterale EBILAV (cod. LAV1) è stabilito nella misura dello 0,30 % (0,20 % a carico del datore e 0,10 % a carico del lavoratore) calcolato su busta paga e contingenza. [...] corrispondere al lavoratore un elemento distinto della retribuzione pari a 25 euro/mese, corrisposto per 14 mensilità e rientrante nella retribuzione di fatto"
           },
-          "transformation": "0.20% employer and 0.10% worker on the monthly pay of the table, which conglobates the contingenza; not charged on the 13th (the clause names the 'busta paga' and is silent on the extra months). An employer that does not pay owes 25 EUR a month in the retribuzione di fatto, on the extra months too: this CCNL has 13 monthly payments, so the 14 of the clause are paid as 13 (limitation federdat_sf_fund_substitutes_fourteen). The same clause stands in the text of 4 May 2023 (art. 21, PDF p. 17).",
+          "transformation": "0.20% employer and 0.10% worker on the monthly pay of the table, which conglobates the contingenza; not charged on the 13th (the clause names the 'busta paga' and is silent on the extra months). An employer that does not pay owes 25 EUR a month in the retribuzione di fatto, on the extra months too: the section has 13 monthly payments (art. 158), so the fourteenth payment of the clause is paid in twelfths on the regular runs (alternative_extra_payments). The same clause stands in the text of 4 May 2023 (art. 21, PDF p. 17).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -1096,7 +1066,8 @@
             "verification_status": "verified",
             "review_id": "2026-11-13-ai-vigilanza-privata-federdat-sf-funds"
           }
-        }
+        },
+        "alternative_extra_payments": 1
       },
       {
         "code": "ebilav_sanitario",
@@ -1139,7 +1110,7 @@
             "section": "Art. 64 - Assistenza sanitaria integrativa (scanned pages read on the images)",
             "quote": "un contributo obbligatorio a carico dell'azienda, pari ad euro 144,00 (centoquarantaquattro/00) annuali per ogni lavoratore beneficiario da corrispondere alla mutua Cesare Pozzo anticipatamente in quote mensili uguali, pari a € 12,00 (euro dodici/00) per ogni lavoratore [...] ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 15,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto"
           },
-          "transformation": "12 EUR a month at the employer's charge, with the 10% INPS solidarity contribution of a health fund (L. 166/1991 art. 9-bis). An employer that does not pay owes 15 EUR a month in the retribuzione di fatto, or the same benefits; the 2023 text (art. 48, PDF p. 34) already set both from the month after its signature (June 2023).",
+          "transformation": "12 EUR a month at the employer's charge, with the 10% INPS solidarity contribution of a health fund (L. 166/1991 art. 9-bis). An employer that does not pay owes 15 EUR a month in the retribuzione di fatto, or the same benefits; the 2023 text (art. 48, PDF p. 34) already set both from the month after its signature (June 2023). The section has 13 monthly payments (art. 158): the fourteenth payment of the clause ('da corrispondere per 14 mensilità') is paid in twelfths on the regular runs (alternative_extra_payments).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -1150,7 +1121,8 @@
             "verification_status": "verified",
             "review_id": "2026-11-13-ai-vigilanza-privata-federdat-sf-funds"
           }
-        }
+        },
+        "alternative_extra_payments": 1
       }
     ],
     "accrual_rule": {
@@ -1212,7 +1184,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
     "verification_status": "unverified",
-    "source_hash": "00e1606b3f12ad7e5cfff8a2e5d270ca58fb82c877f890c606977eef238c79b5",
+    "source_hash": "145e6088c95d5a3f8c5228aac539254cca24e43053bb5670b52e92b495bd1cd3",
     "published_at": "2026-11-06",
     "source_type": "contracting_party"
   },
@@ -1569,6 +1541,90 @@
               "verified_at": "2026-11-06T16:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-federdat-hv51"
+            }
+          }
+        },
+        {
+          "code": "SF_DOMENICA_NOTTURNO",
+          "description": "Lavoro ordinario domenicale notturno (art. 143)",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-hv51-245848-ccnl-2026",
+                "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+                "published_on": "2026-07-09",
+                "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+              },
+              "page": "72",
+              "section": "Art. 143 - Lavoro straordinario e maggiorazioni",
+              "quote": "lavoro domenicale/festivo : - diurno 40% - notturno 50% lavoro starordinario domenicale/festivo: - diurno 50% - notturno 60% indennità sesto giorno: - diurno/notturno 10% Si intende per lavoro notturno, ai fini di quanto sopra previsto, quello compreso fra le ore 22 e le ore 6 del mattino."
+            },
+            "transformation": "The 'notturno 50%' of the lavoro domenicale/festivo on the ordinary Sunday hours from 22 to 6, also of a worker whose weekly rest falls on another day (art. 146: 'Per il personale operativo, potrà cadere, in un giorno diverso dalla domenica'): a HolidayWorkEvent of kind night_sunday; the Sunday hours before 22 are SF_DOMENICA. The hours are in the monthly pay. Art. 126 of the 2023 text is the same.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-vigilanza-privata-federdat-sf-completeness"
+            }
+          }
+        },
+        {
+          "code": "SF_SESTO_GIORNO",
+          "description": "Indennità sesto giorno (art. 143)",
+          "work": "saturday_sixth_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-hv51-245848-ccnl-2026",
+                "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+                "published_on": "2026-07-09",
+                "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+              },
+              "page": "72",
+              "section": "Art. 143 - Lavoro straordinario e maggiorazioni",
+              "quote": "lavoro domenicale/festivo : - diurno 40% - notturno 50% lavoro starordinario domenicale/festivo: - diurno 50% - notturno 60% indennità sesto giorno: - diurno/notturno 10% Si intende per lavoro notturno, ai fini di quanto sopra previsto, quello compreso fra le ore 22 e le ore 6 del mattino."
+            },
+            "transformation": "10% of the hourly quota (normale retribuzione over 173, art. 142) on the hours of the sixth day worked in the week, by day or by night ('diurno/notturno 10%'): a HolidayWorkEvent of kind saturday_sixth_day. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text names no base nor exclusion, so the 10% is paid per hour like the other premiums of the list and on top of the Sunday or holiday premium of the same hours, which the caller states as a second event. Art. 126 of the 2023 text is the same.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-vigilanza-privata-federdat-sf-completeness"
             }
           }
         }
@@ -2144,6 +2200,37 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-vigilanza-privata-federdat-sf-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 156 table from July 2026 and the end of level F, art. 143 ordinary-hour premiums, arts. 21 and 64 fund substitutes, on the page images of the CNEL scan.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167336",
+            "sha256": "40f3628a8d1cf28cf73f4445dd4c8013027c8e68933569ea36ae50c50061cb14"
+          }
+        ],
+        "findings": [
+          "Art. 156 (PDF p. 76): A-E 2003.05 / 1822.65 / 1534.00 / 1281.43 / 1188.57 in force from July 2026, 2032.24 / 1849.18 / 1556.29 / 1300.00 / 1207.14 from December 2026, as encoded; no F row.",
+          "Level F ends on 30 June 2026: a former F in the first months of D duties is classified E.",
+          "Art. 143 (PDF p. 72): Sunday night 50% and sixth-day 10% added as bands.",
+          "Arts. 21 and 64 (PDF pp. 16, 34): the two elements are owed on 14 payments in a 13-payment section."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels",
+          "work_rules.time_supplements.supplement_bands",
+          "parameters.health_funds",
+          "coverage.notes"
         ]
       }
     ]

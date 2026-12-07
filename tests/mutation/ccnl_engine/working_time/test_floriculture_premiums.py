@@ -74,7 +74,11 @@ def test_hand_computed_hours_by_subsector(
         rate = resolve_overtime_rate(event, bands)
         assert rate.derived
         assert rate.multiplier * event.hours * Decimal(10) == Decimal(expected)
-    ordinary = {band.work.value: band for band in supplements.supplement_bands}
+    ordinary = {
+        band.work.value: band
+        for band in supplements.supplement_bands
+        if band.service is None
+    }
     shifts = (
         {"night_shift", "night_holiday_shift"}
         if subsector == "agricoli"

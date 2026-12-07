@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["ContractualFund", "FundAmount"]
@@ -62,6 +62,9 @@ class ContractualFund(BaseModel):
         apprentices_permanent: Whether an apprentice counts as permanent for
             ``permanent_only``, when the CCNL calls apprenticeship a contract
             "a tempo indeterminato" (Cooperative sociali art. 28).
+        fixed_term_only: Whether only fixed-term workers are covered, when
+            the CCNL sets them a rate of their own (Operai agricoli art. 7:
+            EBAN 0.60% for the operai a tempo determinato).
         minimum_fixed_term_months: Months a fixed term must reach to be
             covered, when its end is stated (FASDA: "almeno pari a 12 mesi").
         fixed_term_months_in_year: Whether ``minimum_fixed_term_months``
@@ -105,6 +108,10 @@ class ContractualFund(BaseModel):
             (Studi professionali Art. 13: 43 EUR for CADIPROF and EBIPRO).
         alternative_extra_months: Whether the element is paid on the extra
             months too (e.g. "per 14 mensilità").
+        alternative_extra_payments: Payments a year the element is owed on
+            beyond the monthly payments of the CCNL, each regular run paying
+            a twelfth of them (Vigilanza FEDERDAT servizi fiduciari arts. 21
+            and 64: "per 14 mensilità" in a section with a tredicesima only).
         alternative_tfr: Whether the element enters the TFR base.
         alternative_scaled: Whether the element follows the minimo of the
             run (part time, partial month) like the pay it belongs to;
@@ -143,6 +150,7 @@ class ContractualFund(BaseModel):
     levels: frozenset[str] | None = None
     permanent_only: bool = False
     apprentices_permanent: bool = False
+    fixed_term_only: bool = False
     minimum_fixed_term_months: int | None = Field(default=None, ge=1)
     fixed_term_months_in_year: bool = False
     minimum_weekly_hours: Decimal | None = Field(default=None, gt=0)
@@ -161,6 +169,7 @@ class ContractualFund(BaseModel):
     alternative: FundAmount | None = None
     alternative_in: str | None = None
     alternative_extra_months: bool = False
+    alternative_extra_payments: int = Field(default=0, ge=0, le=2)
     alternative_tfr: bool = False
     alternative_scaled: bool = True
     charged_in_month: TimeSeries | None = None
@@ -210,13 +219,29 @@ class ContractualFund(BaseModel):
         period = self.charged_in_month.period_at(day)
         return period is not None and period.value == day.month
 
+    def element_share(self, *, extra_run: bool) -> Decimal:
+        """Return the share of the monthly element a run pays.
+
+        Returns:
+            On an extra month, 1 when the element is paid on it, else 0; on
+            a regular run, 1 plus a twelfth of each payment of
+            ``alternative_extra_payments``.
+        """
+        if extra_run:
+            return Decimal(1 if self.alternative_extra_months else 0)
+        return 1 + Decimal(self.alternative_extra_payments) / 12
+
     def excludes_contract(self, contract_type: object) -> bool:
-        """Whether ``permanent_only`` leaves out a worker on ``contract_type``.
+        """Whether the fund leaves out a worker on ``contract_type``.
 
         Returns:
             True when only permanent workers are covered and the contract is
-            neither permanent nor an apprenticeship the fund counts as such.
+            neither permanent nor an apprenticeship the fund counts as such,
+            or when only fixed-term workers are covered and the contract is
+            not a fixed term.
         """
+        if self.fixed_term_only and not isinstance(contract_type, FixedTerm):
+            return True
         covered = (
             (Permanent, Apprentice) if self.apprentices_permanent else (Permanent,)
         )

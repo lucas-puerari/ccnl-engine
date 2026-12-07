@@ -99,10 +99,15 @@ def _element() -> HourlyPercentage:
 def test_the_element_needs_three_years(
     contract: FixedTerm | Permanent, due: bool
 ) -> None:
-    """Three consecutive years of 150 days, from 1 January 2027."""
+    """Three consecutive years of 150 days, from 1 January 2027.
+
+    The rate is 0 from 2022 to 2026 and the series starts in 2022: before
+    either, nothing is due.
+    """
     element = _element()
     assert percentage_due(element, contract, date(2027, 3, 1)) is due
     assert not percentage_due(element, contract, date(2026, 12, 31))
+    assert not percentage_due(element, contract, date(2021, 1, 1))
 
 
 def test_unknown_years_are_a_missing_fact() -> None:
