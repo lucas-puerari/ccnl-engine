@@ -33,6 +33,11 @@ from ccnl_engine import (
 )
 from ccnl_engine.events import AbsenceEvent, HolidayWorkEvent, SickLeaveEvent
 from ccnl_engine.inputs import EmploymentPeriod, Permanent, WeeklyHours
+from tests.integration.ccnl_engine.period.degraded import (
+    DEGRADED,
+    DegradedRepository,
+    without_daily_quota,
+)
 
 _ENGINE = PayrollEngine.bundled()
 _EMPLOYER = EmployerProfile(headcount=Headcount(50))
@@ -293,18 +298,22 @@ def test_accruals_follow_the_employed_days(
 
 
 def test_ccnl_without_rule_never_pays_a_full_month() -> None:
-    """Tessile PMI records no daily quota: March is undetermined.
+    """A CCNL without a daily quota: March is undetermined.
 
     The run posts no pay, its ``base_salary`` decision carries no amount
     and the result is not payable.
     """
-    result = _run(
-        3,
-        _employment(
-            EmploymentPeriod(date(2026, 3, 15)),
-            ccnl="tessile-pmi-uniontessile",
-            level="3",
-        ),
+    engine = PayrollEngine(repository=DegradedRepository(without_daily_quota))
+    result = engine.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=_employment(
+                EmploymentPeriod(date(2026, 3, 15)), ccnl=DEGRADED, level="3"
+            ),
+            employer=_EMPLOYER,
+            facts=PeriodFacts(),
+        )
     )
 
     assert result.period_gross == Decimal("0.00")

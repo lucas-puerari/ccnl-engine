@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-01-12 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 125 (PDF p. 91) of the CCNL of 12 January 2024, text layer. | confirmed | Art. 125: the tredicesima accrues by whole months of service only; recorded as accrual_rule whole_month. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the signed texts leave open, settled by the maintainer decisions of 2026-12-05: level_v_first_semester_overpaid, level_vi_whole_track_at_destination. | corrected | A level below the lowest that exists reads as the lowest existing level (maintainer decision of 2026-12-05).<br>A level the 2024 renewal abolished reads as the lowest existing level, here the destination (maintainer decision of 2026-12-05). |
+| 2026-12-07 | claude-opus-5-5 (ai) | Overtime bands against the supplement bands of arts. 83-84. | corrected | LAVORO_NOTTURNO (10%, ordinary night work of art. 84) sat among the overtime bands, which the engine reads only by the OT_ prefix: dead data, duplicating the supplement band U_NIGHT_0 (10%). Removed. |
 
 ## Salary table
 
@@ -125,11 +126,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: work_rules.time_supplements.week_divisors holds 195 for a full_time_weekly_hours of 45 (Art. 120 lett. b, p. 90).
 
 !!! note "impianti-sportivi-sport/night_overtime_cumulation · overtime · impact unknown · resolved"
-    NIGHT OVERTIME (Artt. 83-84, p. 76): the night overtime is paid at 50% (OT_NOTTURNO); the 10% of art. 84 is for 'le ore di lavoro ordinario prestate di notte' (LAVORO_NOTTURNO, ordinary night work only), so the two do not add up on an overtime hour.
+    NIGHT OVERTIME (Artt. 83-84, p. 76): the night overtime is paid at 50% (OT_NOTTURNO); the 10% of art. 84 is for 'le ore di lavoro ordinario prestate di notte' (the supplement band U_NIGHT_0, ordinary night work only), so the two do not add up on an overtime hour.
 
     **Applies when:** `overtime` applies.
 
-    **Remediation:** Resolved: art. 84 covers ordinary night work only; LAVORO_NOTTURNO is not an overtime band, read on 2026-11-05.
+    **Remediation:** Resolved: art. 84 covers ordinary night work only; the ordinary night premium is the supplement band U_NIGHT_0, read on 2026-11-05.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).

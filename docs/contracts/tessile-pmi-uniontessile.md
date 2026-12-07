@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-7 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 51 verified / 0 derived / 5 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 61 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-18 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | The tredicesima articles of operai, intermedi, impiegati and quadri (PDF pp. 117, 122-123, 127) of the testo coordinato of 7 October 2013, OCR; renewals 2020 and 2025 checked. | corrected | Operai art. 13, intermedi art. 4, impiegati art. 5: a fraction of at least two weeks counts whole; recorded as accrual_rule. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Overtime, night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement or overtime band. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The hourly base of the supplements against arts. 40, 43 and 48 of the signed text (CNEL 101877). | corrected | The file had no hourly base method: the supplements are on the retribuzione di fatto over 173. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 50 seniority of every sub-sector, art. 40 overtime, art. 11 quadri, art. 13 tredicesima, Fondapi, arts. 12 bis and 12 ter, the parental leave by the hour and the penne table of the verbale of 21 February 2025, read on the cited PDFs by sha256. | corrected | The overtime bands were coded TEX_OT_*: the engine reads only OT_* codes, so no overtime event was priced. Renamed OT_TEX_*.<br>The weekly overtime tier read 5 hours and a 10% delta: the threshold counts the hours of the week, 45, and the tier pays 45% in place of 35%.<br>Seniority re-sourced on art. 50 (tessile at four decimals) with its own tables for calzature, pelli e cuoio, occhiali, penne and giocattoli, level 4S included; matured amounts kept on promotion.<br>Added the penne, spazzole e pennarelli table of the verbale of 21 February 2025.<br>Quadri allowance, tredicesima and Fondapi rates re-sourced on the signed texts; EGR settled at a termination before June; parental leave by the hour regulated by the 2020 accordo.<br>Absences deducted at the monthly pay over the working hours of the month (art. 48); trasferta: no daily allowance (art. 52). |
 
 ## Salary table
 
@@ -93,55 +94,20 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Increment (monthly) |
 |---|---:|
-| `1` | € 6.71 |
-| `2` | € 7.23 |
-| `2bis` | € 7.23 |
-| `3` | € 7.75 |
-| `3bis` | € 7.75 |
-| `4` | € 8.26 |
-| `5` | € 9.81 |
-| `6` | € 10.33 |
-| `7` | € 11.88 |
 | `8` | € 12.91 |
+| `7` | € 11.88 |
+| `6` | € 10.33 |
+| `5` | € 9.81 |
+| `4` | € 8.26 |
+| `3` | € 7.75 |
+| `2` | € 7.23 |
+| `1` | € 6.71 |
+| `2bis` | € 7.75 |
+| `3bis` | € 8.26 |
 
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "tessile-pmi-uniontessile/other_subsectors_tables · base_salary · impact yes · open"
-    SUB-SECTORS (Art. 46 of the renewal 2024-2027 signed 18 February 2025, pp. 21-22; verbale of 21 February 2025, pp. 24-25): the calzature, giocattoli, occhiali and pelli e cuoio tables are modelled as the base_salary_by_subsector calzature, giocattoli, occhiali and pelli_cuoio (EmployerProfile.subsector), the occhiali and pelli e cuoio ones from the replacement tables of the verbale; level 4s exists only in the last three. Not modelled: the penne, spazzole e pennarelli table (pp. 22 and 24, with a 4S level). The levels the tables of giocattoli, occhiali and pelli e cuoio do not print (2bis, 3bis and 8; 7 also for occhiali and pelli e cuoio) are paid the tessile table when requested with those sub-sectors, and every level of the four sub-sectors takes the tessile seniority amounts.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the penne, spazzole e pennarelli table, source the seniority of the sub-sectors and reject the levels their tables lack, then remove this note.
-
-!!! warning "tessile-pmi-uniontessile/level_8_function_allowance · base_salary · impact yes · open"
-    LEVEL 8 IDF: indennità di funzione 51.65 EUR modelled as fixed_allowance (unverified for period before Jan 2026). Function-conditional, not automatic for all L8 workers.
-
-    **Applies when:** `base_salary` applies; level in 8.
-
-    **Remediation:** Gate IND_FUN by a role (function holders) and source the pre-Jan 2026 amount, or record the limitation.
-
-!!! warning "tessile-pmi-uniontessile/level_4s_seniority · seniority · impact yes · unsourced"
-    LEVEL 4s (pelli e cuoio, occhiali, giocattoli): the seniority table of the file has no 4s row and the art. 46 tables read do not set one, so a 4s worker accrues no seniority increments. No fixed allowance is modelled for it (the tables read set none), and its category is left to Employment.category.
-
-    **Applies when:** `seniority` applies; level in 4s.
-
-    **Remediation:** Source the seniority increment of level 4s, add it to amount_by_level, then remove this note.
-
-!!! warning "tessile-pmi-uniontessile/egr_termination_before_june · base_salary · impact yes · open"
-    Art. 12 bis: the elemento di garanzia retributiva is owed to the worker in service on 1 January and paid with the June pay; the text does not say whether a worker who leaves between January and June is paid it with the final settlement. The engine pays it only in the regular run of June.
-
-    **Applies when:** `base_salary` applies; run kind in termination.
-
-    **Remediation:** Read an authoritative interpretation of art. 12 bis for a termination before June and settle the element there if owed.
-
-!!! warning "tessile-pmi-uniontessile/art_12_ter_top_up · base_salary · impact yes · open"
-    Art. 12 ter: the EUR 110 June element from 2020 is modelled for workers in service in June, in twelfths of the payment year and proportional to part-time hours, when EmployerProfile.second_level_premium is false. Not modelled: a company agreement paying less than EUR 110 must be topped up; no amount of that company payment is available to calculate the difference. The second-level premium flag does not distinguish agreements implementing art. 12 C from other company agreements.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Record the amount paid under a company agreement below EUR 110 and distinguish art. 12 C implementation before calculating the difference.
 
 !!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
     The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
@@ -206,8 +172,8 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved by the decision of 2026-11-15: the employer pays the whole rateo of the extra months.
 
-!!! warning "parental_hourly_ccnl_rule · parental_leave · impact unknown · open"
-    A parental leave by the hour follows the national CCNL rule on the hours of a day of leave (art. 32 c. 1-bis D.Lgs. 151/2001, work_rules.parental_hourly), or without one the general criterion of art. 32 c. 1-ter: half the average daily hours a day, two such days a day of leave, no cumulation with the nursing rests on the same day (INPS circ. 152/2015 par. 2.1-2.2). The run records this limitation while the bundle does not record the rule of the CCNL; a company or territorial agreement is the fact local_hourly_agreement of the event.
+!!! note "parental_hourly_ccnl_rule · parental_leave · impact unknown · resolved"
+    A parental leave by the hour follows the national CCNL rule on the hours of a day of leave (art. 32 c. 1-bis D.Lgs. 151/2001, work_rules.parental_hourly), or without one the general criterion of art. 32 c. 1-ter: half the average daily hours a day, two such days a day of leave, no cumulation with the nursing rests on the same day (INPS circ. 152/2015 par. 2.1-2.2). Every bundled CCNL records its rule (the last, Tessile PMI Uniontessile, the accordo of 24 January 2020, PDF p. 13); the run records this limitation only for a CCNL without one. A company or territorial agreement is the fact local_hourly_agreement of the event.
 
     **Applies when:** `parental_leave` applies; the run takes the engine code path.
 
@@ -308,13 +274,23 @@ Each simplification below is a model limitation of the registry. An open limitat
 | CCNL tessile PMI Confapi: tabelle retributive 2025-2027 — FISCOeTASSE | tabella_retributiva | — | [↗](https://www.fiscoetasse.com/approfondimenti/16754-ccnl-tessile-abbigliamento-moda-pmi-tabelle-retributive-2025-2027.html) |
 
 ??? note "Coverage notes"
+    SUB-SECTORS (Art. 46 of the renewal 2024-2027 signed 18 February 2025, pp. 21-22; verbale of 21 February 2025, pp. 24-25): the calzature, giocattoli, occhiali, pelli e cuoio and penne, spazzole e pennarelli tables are base_salary_by_subsector calzature, giocattoli, occhiali, pelli_cuoio and penne (EmployerProfile.subsector), the occhiali, penne and pelli e cuoio ones from the replacement tables of the verbale; level 4s exists only in the last four. Each sub-sector has its own seniority of art. 50 (seniority_increments_by_subsector, CCNL 2013 PDF pp. 64-68): calzature four biennial increments and a fifth after four years, pelli e cuoio four, occhiali, penne and giocattoli five. A level a sub-sector table does not print (2bis, 3bis and 8; 7 also for occhiali and pelli e cuoio) does not exist in it: the employer classifies the worker at a printed level, and a request with such a level is paid the tessile table and seniority.
+    
     SALARY MODEL: conglobated (single minimo mensile, no separate contingenza or EDR). Source: lavoro-economia.it explicitly divides monthly by 173 to derive hourly rate, no separate component columns.
     
     LEVEL 1: jumps to 1558.00 EUR/month at Jan 2025 (9.006 EUR/h, exceeds 9 EUR/h floor per CCNL art. 33bis). Frozen in Jan 2026 and Jan 2027 — excluded from standard tranche mechanism.
     
+    LEVEL 8: the quadri (level 8, CCNL 2013 parte impiegati e quadri art. 11, PDF p. 130) take the indennità di funzione of EUR 51.6456, paid at 51.65 (51.64 in the calzature text, 51.65 by maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Its absorption of the company amounts already paid acted when it was introduced; a company amount the worker still receives is an individual element.
+    
     FONDAPI: the contributions are computed on the contractual minimum of the level; the Fondapi base also counts the EDR, not in the bundle pay.
     
     FONDAPI BASE: Fondapi reads its rate on the 'elemento retributivo nazionale' (minimo tabellare + EDR, scheda 'I destinatari e i contributi' 2026, p. 2). The CCNL conglobated minimum, contingenza and EDR confederale into the ERN from 1 January 1996 (CNEL archive, agreement 610: 'il conglobamento sotto la voce "elemento retributivo nazionale" [...] minimo contrattuale, indennità di contingenza, EDR confederale (L.20.000), che pertanto non saranno più presenti in busta paga'), and the renewal of 2025 (art. 46, scanned p. 20) defines the ERN by its tables, which are the base salaries of this file (level 4: 1.962,56 from January 2026, p. 21): the fund base is the base salary, with no EDR to add.
+    
+    LEVEL 4s (pelli e cuoio, occhiali, giocattoli, penne): its seniority is printed by art. 50 of the CCNL 2013 (PDF pp. 66-68): pelli e cuoio EUR 8.65 ('4° livello S (dal 1/9/93)'), occhiali, penne and giocattoli the amount of level 4 ('4° e 4° livello S', '4° S e 4° livello'). Its category is left to Employment.category.
+    
+    Art. 12 bis: the elemento di garanzia retributiva (EUR 240) is owed to the worker in service on 1 January, in twelfths of the year before, and paid with the June pay; a worker who leaves between January and June is paid it with the final settlement (settled_on_termination): maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the text setting no condition of service in June for it, unlike art. 12 ter.
+    
+    Art. 12 ter: the EUR 110 June element from 2020 is paid to the workers in service in June, in twelfths of the payment year and proportional to part-time hours, in a firm without a company agreement implementing art. 12 C (EmployerProfile.second_level_premium false; the employer states true only for an agreement implementing art. 12 C). A company agreement of art. 12 C paying less than EUR 110 owes 'l'integrazione sino a concorrenza dei 110 euro lorde': a rare case of at most EUR 110 a year, the employer states the difference as a BonusEvent of June.
     
 
 ## Raw data
