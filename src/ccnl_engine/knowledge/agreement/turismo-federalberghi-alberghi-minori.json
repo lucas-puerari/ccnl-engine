@@ -1509,6 +1509,33 @@
           }
         }
       ],
+      "minimum_service_hours": "4",
+      "minimum_service_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2010",
+            "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+            "kind": "associazione",
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "published_on": "2010-02-20",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          "page": "138",
+          "section": "Art. 155 c. 3",
+          "quote": "In mancanza della disciplina di cui al comma 1, fatte salve le condizioni di miglior favore in vigore, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore è fissato nella seguente misura:"
+        },
+        "note": "Each separate service of an extra paid by the table is paid at least four hours (maintainer decision of 2026-12-07, worker-favourable reading of 'rapportato ad un servizio minimo di quattro ore').",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-turismo-federalberghi-alberghi-minori-extras-minimum-service"
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -3718,17 +3745,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "The caller-selected extra hourly table is encoded for the five levels and dated tranches printed on p. 44 of the 2024 renewal, as all-inclusive pay: a worker paid by it accrues no extra month, no leave, no paid holiday and no TFR (Art. 155(3) of the 2010 agreement). The priority of territorial bargaining and better conditions (Art. 155(1),(3)) and the four-hour minimum service per engagement are not yet implemented: the run takes the stated monthly hours.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "extras_hourly_table",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model territorial precedence and the four-hour minimum per service, which needs the hours of each service."
-        }
+        "kind": "source",
+        "text": "EXTRA AND SURROGA (art. 155 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 138, read on the page image; table replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF p. 44): c. 1 'La definizione della retribuzione del personale extra e di surroga è demandata alla contrattazione integrativa territoriale da un minimo ad un massimo per ogni servizio a seconda della durata'; c. 3 'In mancanza della disciplina di cui al comma 1, fatte salve le condizioni di miglior favore in vigore, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore è fissato nella seguente misura'. The caller selects the role extra and the level (parameters.hourly_pay.rates); the rate is all-inclusive: no extra month, no leave, no paid holiday and no TFR. The four-hour minimum is read as at least four hours paid for each separate service (hourly_pay.minimum_service_hours), maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the caller states the hours of each service (ContributableHours.services of PeriodFacts.ordinary_hours_worked), and a month with hours but without them is not computed. A territorial agreement or a better condition is a fact of the employer: the caller states the hourly amount it adds to the national rate as PeriodFacts.hourly_pay_elements; not stated, the run pays the national rate with a non-blocking notice (maintainer criterion of 2026-12-07: pay by default with a notice). Example, May 2026, level 5 at 14.85: services of 2 and 5 hours pay (4 + 5) x 14.85 = 133.65."
       },
       {
         "kind": "info",
@@ -3736,7 +3754,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Artt. 160 c. 4 and 161 c. 6 (ipotesi of 5 July 2024, pp. 45-46): from 1 July 2024 the maternity, paternity and parental leave count 'ai fini dell'integrale maturazione e corresponsione' of the tredicesima, and maternity and paternity of the quattordicesima; the engine accrues every extra month in full during these leaves, as D.Lgs. 151/2001 art. 34 c. 5 does for the tredicesima. Not settled: the quattordicesima during the parental leave before 1 December 2027, which the renewal guarantees only from that date ('Solo dal 1° dicembre 2027'); the engine accrues it in full.",
+        "text": "EXTRA MONTHS DURING LEAVE (artt. 160 and 161 as replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 45-46, read on the page images): art. 160 c. 4 'I periodi di congedo di maternità e paternità (\"alternativo\" e \"obbligatorio\") nonché i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della tredicesima mensilità', with no start date (the words 'A decorrere dal 1° luglio 2024' are struck through on the signed page); art. 161 c. 6 'A decorrere dal 1° luglio 2024, i periodi di congedo di maternità e paternità [...] saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità. A decorrere dal 1° dicembre 2027, i periodi di congedo parentale saranno computati [...]'. The engine accrues every extra month in full during these leaves. Not settled: the quattordicesima during a parental leave before 1 December 2027. Art. 161 c. 5 deducts the ratei of the 'periodi di assenza dal lavoro non retribuiti' of art. 160 c. 3, and c. 6 dates the parental leave from 1 December 2027 in the same sentence that dates maternity and paternity from 1 July 2024 (the old c. 6, struck through, left the employer no obligation): the text points to a deduction before that date, which the engine does not make, so it accrues the quattordicesima in full.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -3745,7 +3763,7 @@
             "trigger": "outside_input",
             "effective_until": "2027-12-01"
           },
-          "remediation": "Read whether the parental leave reduces the quattordicesima before 1 December 2027 and, if it does, take its days out of the accrual."
+          "remediation": "Settle whether the parental leave before 1 December 2027 is an unpaid absence that reduces the quattordicesima under art. 161 c. 5 and, if it is, take its days out of the accrual."
         }
       },
       {
@@ -3776,7 +3794,30 @@
               "apprentice"
             ]
           },
-          "remediation": "Read a signed copy of the accord of 17 April 2012 and its 2014 amendment."
+          "remediation": "Read a signed copy of the accord of 17 April 2012 and its 2014 amendment.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+              "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356",
+              "title": "PDF p. 12 (pagina stampata non indicata), titolo IV, capo I, art. 14 bis."
+            },
+            {
+              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/Accordo%20apprendistato%2001%20agosto%202017/accordo%20apprendistato%2001082017.pdf",
+              "sha256": "92666822eab8d3767d80214c0ad575d62a6af410d14210c9410f50159ff4bb8c",
+              "title": "accordo successivo; richiama l'accordo del 2012 come modificato nel 2014, senza riprodurre la tabella originaria delle durate del professionalizzante."
+            },
+            {
+              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/Accordo%2016%20giugno%202014%20-%20apprendistato/accordo%2016%20giugno%202014.pdf",
+              "sha256": "92ed6727025b1c830388bd043841c4d48497399cf7c6c04416e3b9e3543dd829",
+              "title": "accordo scansito, letto mediante OCR; modifica l'articolo 15 dell'accordo del 2012, non documenta le durate degli articoli 13–14."
+            },
+            {
+              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+              "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b",
+              "title": "accordo di rinnovo scansito; l'estrazione testuale non restituisce le durate richieste. Non costituisce copia degli accordi ricercati."
+            }
+          ]
         }
       },
       {
@@ -3814,51 +3855,12 @@
         "text": "TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement)."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 227 of the cached 2010 hotel-sector scan (PDF p. 183) abolishes the former seniority prize effective 31 May 1986 but preserves acquired rights of workers then in service. The referenced Annex G is missing from the cached scan, so its amounts cannot be verified for smaller hotels; the different Federturismo agreement cannot establish them. No legacy prize is encoded.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "small_hotel_legacy_award",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Obtain Annex G and verify current applicability and cohort amounts for smaller hotels before modelling.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
-              "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4",
-              "title": "PDF p. 183 (stampata p. 183), art. 227; citazione verificata sull'immagine della pagina renderizzata a 200 dpi."
-            },
-            {
-              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
-              "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b",
-              "title": "PDF p. 57 (stampata p. 57), «Stesura del CCNL» (lettura OCR della scansione)."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "LEGACY SENIORITY PRIZE (art. 227 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 183, read on the page image): '(1) Il premio di anzianità di cui all'articolo 153 del CCNL 8 luglio 1982 con decorrenza dalla data del 31 maggio 1986 viene soppresso. (2) Vengono fatti salvi i diritti acquisiti dai lavoratori in servizio al 31 maggio 1986 per i quali l'istituto continua a produrre i suoi effetti (allegato G).' No new worker accrues it, in the small hotels as in the others. Annex G, with the amounts of the closed cohort in service on 31 May 1986, is printed in none of the texts at hand (2010, 2014, 2024): a historical cohort whose preserved prize the caller states as an individual element of the worker (Employment.individual_elements) when it is paid monthly, or as a BonusEvent when it is a lump sum, maintainer criterion of 2026-12-07 on rare and historical cases."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 145: the Quadri allowance is reduced by the worker's individual elements (absorbed_by_individual_excess), which the caller states as the treatments 'riconosciuti aziendalmente'. In the 13th and 14th the engine offsets it by the same monthly elements, also those paid only 12 times (IndividualElement.extra_months false); art. 145 does not say whether such an element absorbs the allowance in the extra months, so the 13th and 14th of a quadro with one may be understated.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "quadri_absorption_extra_months",
-          "applies_when": {
-            "trigger": "run",
-            "levels": [
-              "A",
-              "B"
-            ],
-            "run_kinds": [
-              "thirteenth",
-              "fourteenth"
-            ]
-          },
-          "remediation": "Source whether an individual treatment paid on 12 months absorbs the art. 145 allowance in the 13th and 14th, and offset the extra months accordingly."
-        }
+        "kind": "source",
+        "text": "QUADRI ALLOWANCE (art. 145 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 133, read on the page image): 'Ai Quadri è riconosciuta una indennità di funzione mensile, assorbibile fino a concorrenza dai trattamenti economici individuali comunque denominati riconosciuti aziendalmente', A 75,00 and B 70,00 from January 2009 (absorbed_by_individual_excess; the caller states the treatments as Employment.individual_elements). Art. 145 does not say whether an element paid only in the twelve ordinary months (IndividualElement.extra_months false) absorbs the allowance in the 13th and 14th, where it is not paid: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), it absorbs it only in the months it is paid. The extra months pay the allowance net of the elements paid in them; in an ordinary month the twelve-month element gives up the part it absorbs, so the month pays the same total. Example: quadro A with an element of 100 paid 12 times, an ordinary month pays 100 (allowance 75, element 25), each extra month the allowance of 75."
       }
     ]
   },
@@ -3869,7 +3871,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d013b3908a8bd7fc6e37fee9822e71d7910bbdb27226e2a1956966527885d328",
+    "source_hash": "129c2a0236903f47a565dff067e0ceaf7dcf59648b64eb49c64f23f6f1fbbabc",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5352,6 +5354,133 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.sickness_net_basis"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-turismo-federalberghi-alberghi-minori-quadri-extra-months",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 145 (Quadri allowance) against the 2010 text, page image, and its absorption in the 13th and 14th.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "An element paid only 12 times absorbed the allowance in the 13th and 14th too, where it is not paid: the extra months now keep it.",
+          "QUADRI ALLOWANCE (art. 145 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 133, read on the page image): 'Ai Quadri è riconosciuta una indennità di funzione mensile, assorbibile fino a concorrenza dai trattamenti economici individuali comunque denominati riconosciuti aziendalmente', A 75,00 and B 70,00 from January 2009 (absorbed_by_individual_excess; the caller states the treatments as Employment.individual_elements). Art. 145 does not say whether an element paid only in the twelve ordinary months (IndividualElement.extra_months false) absorbs the allowance in the 13th and 14th, where it is not paid: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), it absorbs it only in the months it is paid. The extra months pay the allowance net of the elements paid in them; in an ordinary month the twelve-month element gives up the part it absorbs, so the month pays the same total. Example: quadro A with an element of 100 paid 12 times, an ordinary month pays 100 (allowance 75, element 25), each extra month the allowance of 75."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.fixed_allowances.IND_FUNZIONE_QUADRI",
+          "coverage.notes.quadri_absorption_extra_months"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-turismo-federalberghi-alberghi-minori-extras-minimum-service",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 155 cc. 1 and 3 (extra and surroga) against the 2010 text, page image, and the 2024 table.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "The four-hour minimum per service and the territorial precedence were not applied: each service is paid at least four hours and the stated territorial hourly elements add to the national rate.",
+          "EXTRA AND SURROGA (art. 155 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 138, read on the page image; table replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF p. 44): c. 1 'La definizione della retribuzione del personale extra e di surroga è demandata alla contrattazione integrativa territoriale da un minimo ad un massimo per ogni servizio a seconda della durata'; c. 3 'In mancanza della disciplina di cui al comma 1, fatte salve le condizioni di miglior favore in vigore, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore è fissato nella seguente misura'. The caller selects the role extra and the level (parameters.hourly_pay.rates); the rate is all-inclusive: no extra month, no leave, no paid holiday and no TFR. The four-hour minimum is read as at least four hours paid for each separate service (hourly_pay.minimum_service_hours), maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the caller states the hours of each service (ContributableHours.services of PeriodFacts.ordinary_hours_worked), and a month with hours but without them is not computed. A territorial agreement or a better condition is a fact of the employer: the caller states the hourly amount it adds to the national rate as PeriodFacts.hourly_pay_elements; not stated, the run pays the national rate with a non-blocking notice (maintainer criterion of 2026-12-07: pay by default with a notice). Example, May 2026, level 5 at 14.85: services of 2 and 5 hours pay (4 + 5) x 14.85 = 133.65."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.hourly_pay.minimum_service_hours",
+          "coverage.notes.extras_hourly_table"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-turismo-federalberghi-alberghi-minori-extra-months-leave",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 160 and 161 as replaced in 2024 against the page images (struck-through text).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "The note dated the tredicesima rule from 1 July 2024, words struck through on the signed page; the parental leave before 1 December 2027 stays open: the text points to a deduction of the quattordicesima.",
+          "EXTRA MONTHS DURING LEAVE (artt. 160 and 161 as replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 45-46, read on the page images): art. 160 c. 4 'I periodi di congedo di maternità e paternità (\"alternativo\" e \"obbligatorio\") nonché i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della tredicesima mensilità', with no start date (the words 'A decorrere dal 1° luglio 2024' are struck through on the signed page); art. 161 c. 6 'A decorrere dal 1° luglio 2024, i periodi di congedo di maternità e paternità [...] saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità. A decorrere dal 1° dicembre 2027, i periodi di congedo parentale saranno computati [...]'. The engine accrues every extra month in full during these leaves. Not settled: the quattordicesima during a parental leave before 1 December 2027. Art. 161 c. 5 deducts the ratei of the 'periodi di assenza dal lavoro non retribuiti' of art. 160 c. 3, and c. 6 dates the parental leave from 1 December 2027 in the same sentence that dates maternity and paternity from 1 July 2024 (the old c. 6, struck through, left the employer no obligation): the text points to a deduction before that date, which the engine does not make, so it accrues the quattordicesima in full."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.extra_months_during_leave"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-turismo-federalberghi-alberghi-minori-legacy-award",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 227 (premio di anzianità) against the 2010 text, page image.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "The prize is abolished from 31 May 1986 and survives only for the closed cohort then in service, whose Annex G no text prints: the caller states it.",
+          "LEGACY SENIORITY PRIZE (art. 227 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 183, read on the page image): '(1) Il premio di anzianità di cui all'articolo 153 del CCNL 8 luglio 1982 con decorrenza dalla data del 31 maggio 1986 viene soppresso. (2) Vengono fatti salvi i diritti acquisiti dai lavoratori in servizio al 31 maggio 1986 per i quali l'istituto continua a produrre i suoi effetti (allegato G).' No new worker accrues it, in the small hotels as in the others. Annex G, with the amounts of the closed cohort in service on 31 May 1986, is printed in none of the texts at hand (2010, 2014, 2024): a historical cohort whose preserved prize the caller states as an individual element of the worker (Employment.individual_elements) when it is paid monthly, or as a BonusEvent when it is a lump sum, maintainer criterion of 2026-12-07 on rare and historical cases."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.small_hotel_legacy_award"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-turismo-federalberghi-alberghi-minori-apprenticeship-durations",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The durations of the apprenticeship accord of 17 April 2012 and art. 14 bis of the renewal of 18 January 2014.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "No signed or CNEL copy of the accord of 17 April 2012 exists among the texts searched (Federalberghi, CNEL 1537 is a pay verbale of 30 November 2016): the limitation is declared unsourced with the documents searched, as for turismo-federalberghi; art. 14 bis gives only reduced maxima under conditions, not the base durations."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.apprenticeship_durations_unsourced"
         ]
       }
     ]

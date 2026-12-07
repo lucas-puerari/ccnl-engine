@@ -53,7 +53,10 @@ class PeriodFacts:
             ``None`` is unknown: a month with commissions is then blocked.
         hourly_pay_elements: Sum of additional hourly remuneration elements
             applicable to contractual hourly pay, excluding monthly elements
-            already in monthly pay. ``None`` means unknown, zero confirms none.
+            already in monthly pay: the permits paid at their deadline, and
+            the amount a territorial agreement or a better condition adds to
+            a national hourly rate the worker is paid by (Turismo extra, art.
+            155).  ``None`` means unknown, zero confirms none.
         paid_holiday_days: Caller-stated eligible holidays in this run, distinct
             from hours worked; ``None`` leaves holiday treatment unrequested.
         presence_days: Days actually present at work in this month; ``None``
