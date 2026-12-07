@@ -88,7 +88,7 @@ def post_absence(
     terms: AbsenceTerms | None,
     kind: Kind,
     days: tuple[tuple[date, int], ...],
-    length: int,
+    length: int | None,
     ctx: _EventHandlerCtx,
 ) -> None:
     """Add the percentages of the absence ``days`` of an event to its effect.
@@ -99,7 +99,8 @@ def post_absence(
         terms: The terms of the run, ``None`` when no percentage applies.
         kind: Whether the event is a sickness or an injury.
         days: Each absence day of the run with its index in the absence.
-        length: Days of the absence, its relapses counted.
+        length: Days of the illness, its relapses counted; ``None``
+            for an injury.
         ctx: Context of the event.
     """
     amounts = absence_amounts(terms, kind, days, length)

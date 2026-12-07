@@ -155,7 +155,7 @@ def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
     )
 
 
-def _band(bands: tuple[AbsenceBand, ...], index: int, length: int) -> int | None:
+def _band(bands: tuple[AbsenceBand, ...], index: int, length: int | None) -> int | None:
     """Return the position of the first band holding day ``index``.
 
     Returns:
@@ -169,7 +169,7 @@ def _counts(
     clause: AbsencePercentage,
     bands: tuple[AbsenceBand, ...],
     days: tuple[tuple[date, int], ...],
-    length: int,
+    length: int | None,
 ) -> list[int]:
     """Return the normal working days each band holds.
 
@@ -188,7 +188,7 @@ def absence_amounts(
     terms: AbsenceTerms | None,
     kind: Kind,
     days: Iterable[tuple[date, int]],
-    length: int,
+    length: int | None,
 ) -> tuple[AbsenceAmount, ...]:
     """Return the percentages earned on the absence ``days`` of one event.
 
@@ -196,7 +196,8 @@ def absence_amounts(
         terms: The terms of the run, ``None`` when no percentage applies.
         kind: Whether the days are sick or injury days.
         days: Each day with its index in the absence.
-        length: Days of the absence, its relapses counted.
+        length: Days of the illness, its relapses counted; ``None``
+            for an injury, which no band limits by length.
 
     Returns:
         One amount per clause and band holding a normal working day, in

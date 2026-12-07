@@ -63,17 +63,20 @@ class AbsenceBand(BaseModel):
             raise ValueError(msg)
         return self
 
-    def holds(self, index: int, length: int) -> bool:
+    def holds(self, index: int, length: int | None) -> bool:
         """Return whether the band applies to day ``index`` of an absence.
 
         Returns:
             Whether ``index`` is within the band and the absence, of
-            ``length`` days, is not longer than ``max_episode_days``.
+            ``length`` days, is not longer than ``max_episode_days``; an
+            absence without a length (an injury) is held only by a band
+            without that limit.
         """
         within = self.day_from <= index and (
             self.day_until is None or index < self.day_until
         )
-        short = self.max_episode_days is None or length <= self.max_episode_days
+        limit = self.max_episode_days
+        short = limit is None or (length is not None and length <= limit)
         return within and short
 
 
