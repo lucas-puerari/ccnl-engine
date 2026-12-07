@@ -2037,7 +2037,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "fd64e201b0499a59a48920807607c9233de48fbad113e8b72bd577db5b8416fb",
+    "source_hash": "26260208aca51fe9ea7495da9844acb4019cabcefe2c8b704dd016d4cea71091",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3029,6 +3029,49 @@
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5; https://a, sha256 d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710)."
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2010-fillea",
+            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "published_on": "2010-04-19",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          "page": "36-37",
+          "section": "Art. 17 Festività (operai)",
+          "quote": "3) le seguenti festività nazionali ed infrasettimanali: 1° gennaio – Capodanno; [...] Per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio nella misura di otto ore degli elementi della retribuzione di cui al punto 4) dell’art. 24. [...] Il trattamento economico per le festività di cui al punto 3) è dovuto anche nel caso in cui tali festività coincidano con il sabato o la domenica."
+        },
+        "transformation": "The operai are paid by the hour: each holiday of Art. 17 point 3 (1 and 6 January, Easter Monday, 25 April, 1 May, 2 June, 15 August, 1 November, 8, 25 and 26 December and the patron saint of the site or of the company), on a Saturday or Sunday too, is the 8 hours of the holiday treatment the run states (PeriodFacts.paid_holiday_days), with the 4.95% and the 18.5% on them: no daily quota is paid apart.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T23:45:00Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T23:45:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-ance-sunday-holidays"
+        }
+      }
     }
   },
   "verification": {
@@ -3935,6 +3978,27 @@
         "checked": [
           "work_rules.sickness_rules",
           "parameters.hourly_pay"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-sunday-holidays",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The holidays of the operai falling on a Sunday (Art. 17) against the FILLEA text of 2010 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "A holiday on a Sunday had no CCNL clause: Art. 17 pays the 8 holiday hours on a Saturday or Sunday too, which the hours of the holidays the run states already pay."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ],

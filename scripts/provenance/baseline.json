@@ -234,9 +234,6 @@
     ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
       "turismo-federalberghi-alberghi-minori/hires_2016_ramp"
-    ],
-    "limitation/engine.json": [
-      "sunday_holiday_ccnl_clause"
     ]
   }
 }

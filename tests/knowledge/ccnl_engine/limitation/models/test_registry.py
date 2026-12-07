@@ -108,15 +108,14 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         status: {lim.id for lim in load_engine_limitations() if lim.status is status}
         for status in LimitationStatus
     }
-    assert by_status[LimitationStatus.OPEN] == {
-        SUNDAY_CLAUSE,
-    }
+    assert by_status[LimitationStatus.OPEN] == set()
     assert by_status[LimitationStatus.AWAITING_PUBLICATION] == {
         PROVISIONAL_RULESET,
         PROVISIONAL_INPS_RULESET,
         PARENTAL_INCOME_LIMITATION,
     }
     assert by_status[LimitationStatus.RESOLVED] == {
+        SUNDAY_CLAUSE,
         CUMULATION_LIMITATION,
         "cassa_edile_net_without_work",
         "apprenticeship_pct_undeclared_components",
