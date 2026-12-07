@@ -3,114 +3,18 @@
   "ccnl_id": "multiservizi-anip",
   "requirements": [
     {
-      "id": "multiservizi_apprenticeship_destinations",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "APPRENTICESHIP (Allegato 8 of the 2021 compiled CCNL, reproducing the 19 July 2012 agreement): the tracks use the printed maximum duration. For destinations V-VII a relevant diploma shortens the term by 6 months and a relevant degree by 12 months; absence over 30 days extends the term by the absence duration. Individual term adjustments are not represented by the maximum-term tracks.",
-      "calculation": "ccnl/multiservizi-anip:coverage.notes",
-      "state": "absent",
-      "remediation": "Supply the individually agreed term and qualification or absence details before applying a shortened or extended progression; the tracks encode only the printed maximum terms.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "multiservizi-anip/multiservizi_apprenticeship_destinations"
-        ]
-      }
-    },
-    {
-      "id": "multiservizi_duty_allowances_and_edar",
+      "id": "multiservizi_hardship_allowance",
       "institute": "base_salary",
       "variant": "all",
       "discriminant": "applies_when.trigger = outside_input",
-      "rule": "VARIABLE ALLOWANCES (CNEL 105782 arts. 22 and 24): the 3% tabellare cash-handling allowance is modeled for a caller-stated role normally handling money with liability for errors. Hardship requires qualifying daily cleaning events and the correct daily tabellare base; collection requires qualifying collections above EUR 4.65 and a 5% retribuzione base; the hourly cleaning allowances require actual duty hours and non-cumulation where applicable. Personal EDAR retained under art. 22 requires an individual amount and absorption at the next qualifying seniority increment. No unsupported amounts or event counts are inferred.",
+      "rule": "HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 'Per ogni giornata in cui i lavoratori effettuino le pulizie con l’impiego di bilancino o ponte o di scala aerea o cosiddetta romana, sarà corrisposta una speciale indennità nella misura del 15% della retribuzione tabellare.' The base of a day is not settled: 15% of the daily tabellare (art. 19: monthly over 22 or 26) or 15% of the monthly tabellare for each day. The engine does not pay it.",
       "calculation": "ccnl/multiservizi-anip:coverage.notes",
       "state": "absent",
-      "remediation": "Route qualifying hardship days, collection events and hourly duty hours to their distinct bases; track individual EDAR and its absorption at the next qualifying increment. The cash-handling role supplement is modeled.",
+      "remediation": "Settle the base of the day (daily tabellare per art. 19 or monthly tabellare) and route the qualifying days to it.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "multiservizi-anip/multiservizi_duty_allowances_and_edar"
-        ]
-      }
-    },
-    {
-      "id": "multiservizi_part_time_supplements",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "PART-TIME SUPPLEMENTS (CNEL 139292 art. 33): supplementary hours and elastic clauses have distinct rates and eligibility. OT_SUPPLEMENTARE covers additional hours at ordinary global hourly pay plus 28% of tabellare and contingenza. The engine does not defer the 28% to the following month or include its incidence in indirect and deferred pay including TFR; it does not route the distinct elastic-clause hours, enforce part-time eligibility or the full-time ceiling.",
-      "calculation": "ccnl/multiservizi-anip:coverage.notes",
-      "state": "absent",
-      "remediation": "Route elastic clauses separately (10% on global pay for shifted hours, plus 1.5% for additional hours); enforce part-time eligibility and the full-time ceiling, next-month settlement and incidence on deferred pay including TFR.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "multiservizi-anip/multiservizi_part_time_supplements"
-        ]
-      }
-    },
-    {
-      "id": "multiservizi_pension_membership_eligibility",
-      "institute": "pension_fund_contribution",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "COMPLEMENTARY PENSION (CNEL 105782 art. 54, pp. 69-70): The frozen 1 January 2001 tabellare and contingenza bases, 1% employer and member shares and twelve monthly payments are modelled for enrolled workers. Fund eligibility still depends on the employer association (Previambiente for FISE, Fondapi for CONFAPI, Cooperlavoro for cooperatives, with a choice for non-affiliated employers); fixed-term membership requires six months of work within the calendar year. These eligibility facts are not established by the enrolment alone. ASIM and ONBSI are addressed by the separate health_and_bilateral_funds limitation.",
-      "calculation": "ccnl/multiservizi-anip:coverage.notes",
-      "state": "absent",
-      "remediation": "Verify the employer association and accumulated calendar-year fixed-term work before accepting the caller-selected fund and enrolment. No eligibility is inferred from the level or the fund code.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "multiservizi-anip/multiservizi_pension_membership_eligibility"
-        ]
-      }
-    },
-    {
-      "id": "multiservizi_seniority_maturation",
-      "institute": "seniority",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): Category-specific amounts now pay operai at levels 1-6 after four years (including levels 5 and 6), with at most one quota; levels 5-7 and Q pay impiegati up to eight biennial scatti. The impiegati scatti of levels 2-4 come from the appendix of the text signed on 8 June 2021 (PDF p. 85, https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0, sha256 ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f); its 1 July 2025 column is marked 'PROVVISORIO AI SENSI DELL'ART.73'. Without an EarnedIncrements worker fact, matured scatti are still repriced at the run date, including after promotion; the 50% ceiling of tabellare plus EUR 279.60 is not enforced. The worker must supply recognised sector service across contract changes and the correct category at mixed levels.",
-      "calculation": "ccnl/multiservizi-anip:coverage.notes",
-      "state": "absent",
-      "remediation": "Supply earned amounts and recognised sector service from worker records, and implement automatic maturation-date pricing and the 50% ceiling; confirm the provisional July 2025 column.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "multiservizi-anip/multiservizi_seniority_maturation"
-        ]
-      }
-    },
-    {
-      "id": "multiservizi_sickness_by_category_and_basis",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SICKNESS (CNEL 139292 art. 51, pp. 22-24): category routing, the 100% net-global-pay operai band through day 180, the 50% band through day 270, the impiegati 100% first five months and 50% next seven months, and the rolling 36-month comporto are represented. The operai 50% band of days 181-270 is of the gross global pay (gross_basis). Remaining: impiegati pay is stipendio plus contingenza, while the engine uses global pay. The operai first working day and the impiegati non-probation and serious-fault conditions are not represented. The clause does not state a daily gross/net conversion or an amount for the excluded pay components.",
-      "calculation": "ccnl/multiservizi-anip:coverage.notes",
-      "state": "absent",
-      "remediation": "Apply gross rather than net basis to operai days 181-270, restrict impiegati pay to stipendio plus contingenza, and respect the first-working-day and eligibility conditions; use the worker's actual category at mixed-category levels.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "multiservizi-anip/multiservizi_sickness_by_category_and_basis"
-        ]
-      }
-    },
-    {
-      "id": "multiservizi_variable_time_premiums",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "OVERTIME AND NIGHT WORK (CNEL 105782 art. 38, p. 57): ordinary overtime hours use global pay, whereas percentage supplements use base pay (tabellare and contingenza). Holiday work attracts 50%; ordinary night work attracts 20% in rotating shifts or 30% otherwise. The four overtime bands, the ordinary holiday band and the two night bands use the printed rates, with a separate tabellare-plus-contingenza premium base. Night work on a holiday takes the 50% alone (night_holiday bands: the higher absorbs the lower). The engine does not compute the incidence of continuous night supplements on deferred pay (ferie, festività, 13a and 14a, TFR).",
-      "calculation": "ccnl/multiservizi-anip:coverage.notes",
-      "state": "absent",
-      "remediation": "Account for continuous night premiums in deferred pay where applicable.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "multiservizi-anip/multiservizi_variable_time_premiums"
+          "multiservizi-anip/multiservizi_hardship_allowance"
         ]
       }
     }

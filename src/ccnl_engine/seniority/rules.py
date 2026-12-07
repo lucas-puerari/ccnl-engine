@@ -13,6 +13,7 @@ from ccnl_engine.seniority.ladder.rules import (
     count_from_tiers,
     resolve_tier_amount,
 )
+from ccnl_engine.seniority.maturation import matured_amount
 
 if TYPE_CHECKING:
     from datetime import date
@@ -237,12 +238,12 @@ def _seniority_amount(
             seniority_months=seniority_months,
             count_override=count if seniority_months is None else None,
         )
-    if worker_category is not None:
-        cat_amounts = seniority_rules.amount_by_level_by_category.get(worker_category)
-        if cat_amounts is not None and level_code in cat_amounts:
-            raw = cat_amounts[level_code].value_at(as_of)
-            return money(raw * count)
-    series = next(
+    by_category = seniority_rules.amount_by_level_by_category
+    series = (
+        by_category.get(worker_category, {}).get(level_code)
+        if worker_category is not None
+        else None
+    ) or next(
         (
             seniority_rules.amount_by_level_by_role[role][level_code]
             for role in sorted(roles)
@@ -250,9 +251,20 @@ def _seniority_amount(
         ),
         seniority_rules.amount_by_level.get(level_code),
     )
-    if series is not None:
-        return money(series.value_at(as_of) * count)
-    return _ZERO
+    if series is None:
+        return _ZERO
+    if seniority_rules.priced_at_maturation and seniority_months is not None:
+        return matured_amount(
+            series,
+            count,
+            as_of,
+            seniority_months=seniority_months,
+            first_cadence=seniority_first_cadence(
+                seniority_rules, level_code, worker_category
+            ),
+            cadence=seniority_rules.cadence_months,
+        )
+    return money(series.value_at(as_of) * count)
 
 
 def term_excluded(
