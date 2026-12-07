@@ -94,7 +94,9 @@ def capped(
 
     Comunicazione artigianato art. 53: "per un massimo di 10 giornate
     lavorative al mese".  The trasferta events of the run before ``event``
-    in the same month use the days first.
+    in the same month use the days first (the event itself, else an equal
+    one, else none); the cap is per run, a later run of the month does not
+    see the days of the earlier one.
 
     Returns:
         ``event`` and ``daily`` unchanged without a cap, a stated amount or
@@ -105,7 +107,11 @@ def capped(
     cap = None if rules is None else rules.max_days_per_month
     if cap is None or terms is None or event.daily_amount is not None:
         return event, daily
-    index = next(i for i, e in enumerate(terms.events) if e is event)
+    events = terms.events
+    index = next(
+        (i for i, e in enumerate(events) if e is event),
+        events.index(event) if event in events else 0,
+    )
     month = (event.event_date.year, event.event_date.month)
     used = sum(
         e.days

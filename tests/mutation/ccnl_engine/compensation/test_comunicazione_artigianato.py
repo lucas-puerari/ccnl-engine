@@ -10,6 +10,7 @@ and 2 days pay 60.00, 40.00 and nothing.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -23,6 +24,8 @@ from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.events import TravelAllowanceEvent
 from ccnl_engine.inputs import NoPensionFund, Permanent, WorkerCategory
+from ccnl_engine.variable_pay.travel.rules import capped
+from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
     employment_only,
 )
@@ -160,3 +163,17 @@ def test_an_absorption_share_needs_the_absorption() -> None:
                 "absorbed_by_absorbable_only": False,
             }
         )
+
+
+def test_a_copied_event_is_found_by_equality() -> None:
+    """An event equal to one of the run counts the days of those before it."""
+    rules = load_ccnl(_CCNL).work_rules
+    assert rules is not None
+    first, second = _trip(3, 8), _trip(17, 6)
+    terms = TravelTerms(rules.travel_allowance, _CCNL, events=(first, second))
+
+    paid, daily = capped(replace(second), terms, Decimal(10))
+    alone, _ = capped(_trip(20, 12), terms, Decimal(10))
+
+    assert (paid.days, daily) == (2, Decimal(10))
+    assert alone.days == 10
