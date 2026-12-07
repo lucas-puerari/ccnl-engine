@@ -1,6 +1,6 @@
 <!-- auto-generated; run: uv run python scripts/documentation/capability_matrix/generate.py -->
 
-<!-- generated: 2026-12-06 -->
+<!-- generated: 2026-12-07 -->
 
 # Capability Matrix
 
