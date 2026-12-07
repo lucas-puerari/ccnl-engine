@@ -333,11 +333,7 @@
       "edilizia-ance/provincial_travel_and_meal_conditions"
     ],
     "agreement/edilizia-artigianato-cna.json": [
-      "edilizia-artigianato-cna/cassa_edile_sickness_accrual",
       "edilizia-artigianato-cna/impiegati_sickness_extra_months"
-    ],
-    "agreement/edilizia-cooperative-ancpl.json": [
-      "edilizia-cooperative-ancpl/cassa_edile_sickness_accrual"
     ],
     "agreement/edilizia-pmi-confapi-aniem.json": [
       "edilizia-pmi-confapi-aniem/apprentice_its_evr_missing",
@@ -406,6 +402,7 @@
       "vigilanza-privata-federdat-sf/ordinary_hours_premiums"
     ],
     "limitation/engine.json": [
+      "cassa_edile_net_without_work",
       "parental_hourly_ccnl_rule",
       "sickness_cumulation_window",
       "sunday_holiday_ccnl_clause"
