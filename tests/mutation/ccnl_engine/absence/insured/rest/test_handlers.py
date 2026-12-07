@@ -15,6 +15,8 @@ from decimal import Decimal
 from ccnl_engine.events import LeaveHours, NursingRestEvent
 from ccnl_engine.pay_item.facade import AbsenceDeduction, MaternityItem
 from tests.mutation.ccnl_engine.absence.insured.permit.test_handlers import (
+    NO_HOURLY_BASE,
+    NoHourlyBase,
     _ivs_base,
     _run,
 )
@@ -51,7 +53,7 @@ def test_ten_hours_are_paid_back_out_of_the_inps_base() -> None:
 
 def test_without_a_verified_hourly_base_the_hours_post_nothing() -> None:
     """Chimica PMI: the rests are reported, not paid."""
-    result = _run(_RESTS, ccnl=("edilizia-pmi-confapi-aniem", "1"))
+    result = _run(_RESTS, ccnl=NO_HOURLY_BASE, repo=NoHourlyBase())
 
     assert not [
         i for i in result.pay_items if isinstance(i, AbsenceDeduction | MaternityItem)

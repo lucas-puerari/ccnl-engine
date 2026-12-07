@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 21 verified / 32 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 39 verified / 28 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -75,6 +75,7 @@ ritoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavor
 | 2026-12-07 | claude-opus-5-5 (ai) | The holidays falling on a Sunday and the 4 November (Art. 17, Art. 44, Art. 61) against the text of 15 April 2025 (text layer). | corrected | A holiday on a Sunday was paid by the statute alone: the impiegati now take 1/25 of the monthly pay for each holiday of Art. 61 lett. b) and c) on a Sunday, 4 October included, and 1/25 in November for 4 November; the operai take the 8 holiday hours of Art. 17 on a Sunday too. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The sick pay and the comporto of the impiegati (Art. 66) against the text of 15 April 2025 (text layer). | corrected | The impiegati were paid in full for every sick day of the comporto: one illness now takes 6 months in full and 3 at 50%, or 3 at 75% and 3 at 50%, by seniority, and the three extra months of several illnesses in 30 months the first in full and the others at 50%. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The apprenticeship tracks and the apprentice base (Art. 94 F, G, H) against the text of 15 April 2025 (text layer). | corrected | The operai of the 3rd group, who reach level 2 after 48 months, were paid by the 36-month track of the 4th group: they now have their own track, named by the caller.<br>The ITS and the EVR are in the apprentice base (maintainer decision of 2026-12-07: Art. 94 G prevails over Art. 39): the elements the employer states take the apprentice percentage.<br>The premio di fedeltà was not paid pro rata on a non-disciplinary dismissal: the whole months since the last award are now paid in twelfths (Art. 65). |
+| 2026-12-07 | claude-opus-5-5 (ai) | The overtime, night, holiday and shift percentages (Art. 19, Art. 54) and the trasferta (Art. 21, Art. 56) against the text of 15 April 2025 (text layer). | corrected | The time supplements had no verified source and were left to the caller, with one rate for both categories and the ordinary night and holiday rates as overtime: they are now the Art. 19 percentages of the operai and the Art. 54 percentages of the impiegati, on the hour of Art. 24 point 3 and Art. 45 without the EDR.<br>The trasferta was not modelled: the operai take 10% of the hourly elements for each hour worked away without an overnight stay, the impiegati 15% of the board and lodging. |
 
 ## Salary table
 

@@ -312,11 +312,7 @@
       "multiservizi-anip/multiservizi_hardship_allowance"
     ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
-      "turismo-federalberghi-alberghi-minori/extra_months_during_leave",
       "turismo-federalberghi-alberghi-minori/hires_2016_ramp"
-    ],
-    "agreement/turismo-federalberghi.json": [
-      "turismo-federalberghi/extra_months_during_leave"
     ],
     "limitation/engine.json": [
       "sunday_holiday_ccnl_clause"

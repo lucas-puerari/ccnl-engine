@@ -49,6 +49,13 @@ def test_default_terms_derive_nothing() -> None:
 def test_unsourced_hourly_base_is_not_read() -> None:
     """A CCNL whose hourly base carries no provenance is not derived."""
     ccnl = load_ccnl("edilizia-pmi-confapi-aniem")
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    bare = work.time_supplements.model_copy(update={"hourly_base_provenance": None})
+    ccnl = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"time_supplements": bare})}
+    )
 
     assert "has no verified hourly base" in _reject(_terms(ccnl=ccnl))
 

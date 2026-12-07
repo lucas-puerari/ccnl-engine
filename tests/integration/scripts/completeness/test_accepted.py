@@ -63,8 +63,22 @@ def test_alimentari_holds_its_working_time_rules(feature: str) -> None:
     [("night_work", False), ("shift_work", False), ("holiday_work", False)],
 )
 def test_a_supplement_without_its_band_stays_a_gap(feature: str, holds: bool) -> None:
-    """Edilizia PMI holds no supplement band: every such work is a gap."""
-    assert accepted(feature, load_ccnl("edilizia-pmi-confapi-aniem")) is holds
+    """Edilizia PMI without its supplement bands: every such work is a gap.
+
+    Every bundled CCNL now holds its bands: the test strips those of Art. 19
+    and Art. 54.
+    """
+    ccnl = load_ccnl("edilizia-pmi-confapi-aniem")
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    bare = work.time_supplements.model_copy(update={"supplement_bands": ()})
+    stripped = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"time_supplements": bare})}
+    )
+
+    assert accepted(feature, load_ccnl("edilizia-pmi-confapi-aniem")) is True
+    assert accepted(feature, stripped) is holds
 
 
 @pytest.mark.parametrize("feature", ["night_work", "shift_work", "holiday_work"])

@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "turismo-federalberghi-alberghi-minori",
-  "requirements": [
-    {
-      "id": "extra_months_during_leave",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "EXTRA MONTHS DURING LEAVE (artt. 160 and 161 as replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 45-46, read on the page images): art. 160 c. 4 'I periodi di congedo di maternità e paternità (\"alternativo\" e \"obbligatorio\") nonché i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della tredicesima mensilità', with no start date (the words 'A decorrere dal 1° luglio 2024' are struck through on the signed page); art. 161 c. 6 'A decorrere dal 1° luglio 2024, i periodi di congedo di maternità e paternità [...] saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità. A decorrere dal 1° dicembre 2027, i periodi di congedo parentale saranno computati [...]'. The engine accrues every extra month in full during these leaves. Not settled: the quattordicesima during a parental leave before 1 December 2027. Art. 161 c. 5 deducts the ratei of the 'periodi di assenza dal lavoro non retribuiti' of art. 160 c. 3, and c. 6 dates the parental leave from 1 December 2027 in the same sentence that dates maternity and paternity from 1 July 2024 (the old c. 6, struck through, left the employer no obligation): the text points to a deduction before that date, which the engine does not make, so it accrues the quattordicesima in full.",
-      "calculation": "ccnl/turismo-federalberghi-alberghi-minori:coverage.notes",
-      "state": "absent",
-      "remediation": "Settle whether the parental leave before 1 December 2027 is an unpaid absence that reduces the quattordicesima under art. 161 c. 5 and, if it is, take its days out of the accrual.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "turismo-federalberghi-alberghi-minori/extra_months_during_leave"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

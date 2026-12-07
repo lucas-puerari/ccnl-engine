@@ -34,11 +34,45 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 from ccnl_engine.pay_item.facade import AbsenceDeduction, MaternityItem
+from ccnl_engine.period.repositories import BundledKnowledgeRepository
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.results import PeriodResult
 
 _HIRED = date(2025, 1, 1)
+
+
+class NoHourlyBase(BundledKnowledgeRepository):
+    """The bundle with Edilizia PMI without the source of its hourly base.
+
+    Every bundled CCNL of the private sector sources its hourly base: the
+    tests of an unsourced one strip that of Edilizia PMI.
+    """
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Return the CCNL, Edilizia PMI without its hourly base source.
+
+        Returns:
+            The bundled CCNL, stripped for Edilizia PMI.
+        """
+        ccnl = super().load_ccnl(ccnl_id)
+        work = ccnl.work_rules
+        if (
+            ccnl_id != NO_HOURLY_BASE[0]
+            or work is None
+            or work.time_supplements is None
+        ):
+            return ccnl
+        supplements = work.time_supplements.model_copy(
+            update={"hourly_base_provenance": None}
+        )
+        work = work.model_copy(update={"time_supplements": supplements})
+        return ccnl.model_copy(update={"work_rules": work})
+
+
+#: The CCNL and level whose hourly base NoHourlyBase strips.
+NO_HOURLY_BASE = ("edilizia-pmi-confapi-aniem", "1")
 _PERMITS = DisabilityPermitEvent((date(2026, 3, 2), date(2026, 3, 3), date(2026, 3, 4)))
 
 
@@ -47,13 +81,15 @@ def _run(
     hired: date = _HIRED,
     individual: tuple[IndividualElement, ...] = (),
     ccnl: tuple[str, str] = ("metalmeccanico-federmeccanica", "C3"),
+    repo: BundledKnowledgeRepository | None = None,
 ) -> PeriodResult:
     """Return March 2026 with ``events``.
 
     Returns:
         The result of the run.
     """
-    return PayrollEngine.bundled().calculate_period(
+    engine = PayrollEngine.bundled() if repo is None else PayrollEngine(repository=repo)
+    return engine.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
             payment_date=date(2026, 3, 27),
@@ -177,7 +213,8 @@ def test_hours_without_a_verified_hourly_base_post_nothing() -> None:
     hours = (LeaveHours(date(2026, 3, 3), Decimal(4)),)
     result = _run(
         DisabilityPermitEvent((date(2026, 3, 2),), hours),
-        ccnl=("edilizia-pmi-confapi-aniem", "1"),
+        ccnl=NO_HOURLY_BASE,
+        repo=NoHourlyBase(),
     )
 
     assert set(_amounts(result)) == {"absence_deduction", "maternity_item"}
