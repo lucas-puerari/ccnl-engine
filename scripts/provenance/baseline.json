@@ -345,11 +345,6 @@
     "agreement/turismo-federalberghi.json": [
       "turismo-federalberghi/extra_months_during_leave"
     ],
-    "agreement/vigilanza-privata-federdat-sf.json": [
-      "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",
-      "vigilanza-privata-federdat-sf/level_f_transition_2026",
-      "vigilanza-privata-federdat-sf/ordinary_hours_premiums"
-    ],
     "limitation/engine.json": [
       "cassa_edile_net_without_work",
       "parental_hourly_ccnl_rule",

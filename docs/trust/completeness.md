@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 123/136 CCNLs**; complete except declared residuals: 0. Bundle: 41 weak rules, 67 open limitations (67 with a monetary impact), 6 declared residuals.
+**Complete: 124/136 CCNLs**; complete except declared residuals: 0. Bundle: 41 weak rules, 64 open limitations (64 with a monetary impact), 6 declared residuals.
 
 ## Declared window
 
@@ -211,4 +211,4 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [vigilanza-privata-assiv](../contracts/vigilanza-privata-assiv.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vigilanza-privata-assiv-sf](../contracts/vigilanza-privata-assiv-sf.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [vigilanza-privata-federdat-gpg](../contracts/vigilanza-privata-federdat-gpg.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [vigilanza-privata-federdat-sf](../contracts/vigilanza-privata-federdat-sf.md) | `vigilanza` | exploratory | — | 3 rows | tables until 2026-06-30; 3 open requirements; 3 outside_input limitations; 2 non-native capabilities |
+| [vigilanza-privata-federdat-sf](../contracts/vigilanza-privata-federdat-sf.md) | `vigilanza` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

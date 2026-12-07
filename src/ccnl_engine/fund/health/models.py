@@ -108,6 +108,10 @@ class ContractualFund(BaseModel):
             (Studi professionali Art. 13: 43 EUR for CADIPROF and EBIPRO).
         alternative_extra_months: Whether the element is paid on the extra
             months too (e.g. "per 14 mensilità").
+        alternative_extra_payments: Payments a year the element is owed on
+            beyond the monthly payments of the CCNL, each regular run paying
+            a twelfth of them (Vigilanza FEDERDAT servizi fiduciari arts. 21
+            and 64: "per 14 mensilità" in a section with a tredicesima only).
         alternative_tfr: Whether the element enters the TFR base.
         alternative_scaled: Whether the element follows the minimo of the
             run (part time, partial month) like the pay it belongs to;
@@ -165,6 +169,7 @@ class ContractualFund(BaseModel):
     alternative: FundAmount | None = None
     alternative_in: str | None = None
     alternative_extra_months: bool = False
+    alternative_extra_payments: int = Field(default=0, ge=0, le=2)
     alternative_tfr: bool = False
     alternative_scaled: bool = True
     charged_in_month: TimeSeries | None = None
@@ -213,6 +218,18 @@ class ContractualFund(BaseModel):
             return None
         period = self.charged_in_month.period_at(day)
         return period is not None and period.value == day.month
+
+    def element_share(self, *, extra_run: bool) -> Decimal:
+        """Return the share of the monthly element a run pays.
+
+        Returns:
+            On an extra month, 1 when the element is paid on it, else 0; on
+            a regular run, 1 plus a twelfth of each payment of
+            ``alternative_extra_payments``.
+        """
+        if extra_run:
+            return Decimal(1 if self.alternative_extra_months else 0)
+        return 1 + Decimal(self.alternative_extra_payments) / 12
 
     def excludes_contract(self, contract_type: object) -> bool:
         """Whether the fund leaves out a worker on ``contract_type``.

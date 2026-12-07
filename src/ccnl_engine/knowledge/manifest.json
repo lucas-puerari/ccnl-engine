@@ -2346,7 +2346,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-federdat-sf",
       "ruleset_version": "2026.1",
-      "source_hash": "00e1606b3f12ad7e5cfff8a2e5d270ca58fb82c877f890c606977eef238c79b5",
+      "source_hash": "145e6088c95d5a3f8c5228aac539254cca24e43053bb5670b52e92b495bd1cd3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-federdat-sf.json.gz"
@@ -5141,7 +5141,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "454ea5caa041522cde9c56c85fe47107c30d983cd5c8f37760f37d2a7a7a2aaa",
+      "source_hash": "c50f72ed284404ecbe02a9f7acf21bdecfb37346f7e0e6c564db6d29707df7cd",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/vigilanza-privata-federdat-sf.json.gz",
