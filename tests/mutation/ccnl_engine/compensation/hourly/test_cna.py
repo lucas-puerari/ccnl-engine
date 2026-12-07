@@ -1,0 +1,134 @@
+"""Operai and impiegati of the Edilizia artigianato CCNL (CNA).
+
+CCNL of 20 May 2025 (FENEAL text of 22 December 2025).  The operai are paid
+by the hour (Art. 25 point 1, Art. 14: the monthly elements over 173), with
+the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 accrued
+with the Cassa Edile, 14.20% of the base withheld from the net (Allegato B);
+both on the paga base and the ex contingenza (Art. 25 point 3), not on the
+EDR.  The impiegati are paid 14 months (Art. 63 and 64), the operai 12.
+
+March 2026.  Level 3 operaio, 173 hours: minimo 1,426.72, contingenza
+517.85; base 1,944.57, riposi 96.26, Cassa Edile 359.75, accrual 276.13;
+10 night hours at 28% (Art. 22): 1,944.57 / 173 x 0.28 x 10 = 31.47.
+Level 7 impiegato hired in January 2020: three scatti of 16.73 = 50.19; 10
+night hours at 34% (Art. 57) on Art. 48 items 1-4, 7, 8, without the scatti
+and the EDR: (2,218.96 + 534.28) / 173 x 0.34 x 10 = 54.11.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine import Employment
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.category_months.rules import with_category_months
+from ccnl_engine.events import NightShiftEvent
+from ccnl_engine.inputs import (
+    ContributableHours,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
+from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.ccnl_engine.support import regular_period
+
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
+
+pytestmark = pytest.mark.legal_scenario
+
+_CCNL = "edilizia-artigianato-cna"
+_HIRED = date(2020, 1, 1)
+
+
+def _march(
+    level: str, category: WorkerCategory, hours: Decimal | None = None
+) -> PeriodResult:
+    employment = Employment(
+        ccnl_id=_CCNL,
+        level_code=level,
+        category=category,
+        seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+        pension_fund=NoPensionFund(),
+        contract_type=Permanent(),
+        roles=frozenset(),
+    )
+    return regular_period(
+        employment=employment,
+        month=3,
+        current_year=employment_only(),
+        ordinary_hours_worked=None if hours is None else ContributableHours(hours),
+        events=(NightShiftEvent(date(2026, 3, 10), hours=Decimal(10)),),
+    )
+
+
+def _item(result: PeriodResult, prefix: str) -> Decimal:
+    (item,) = [i for i in result.pay_items if i.item_id.startswith(prefix)]
+    return item.amount
+
+
+def test_operaio_is_paid_the_riposi_and_the_cassa_edile() -> None:
+    """173 hours: riposi 96.26, Cassa Edile 359.75, accrual 276.13."""
+    result = _march("3", WorkerCategory.OPERAIO, Decimal(173))
+
+    assert _item(result, "base_salary_") == Decimal("1426.72")
+    assert _item(result, "riposi_annui_") == Decimal("96.26")
+    assert _item(result, "cassa_edile_2") == Decimal("359.75")
+    assert _item(result, "cassa_edile_accrual_") == Decimal("276.13")
+    assert _item(result, "2026-03-regular_evt0") == Decimal("31.47")
+
+
+def test_impiegato_night_base_leaves_out_the_scatti() -> None:
+    """Art. 57: the scatti are paid, not in the hour of the maggiorazione."""
+    result = _march("7", WorkerCategory.IMPIEGATO)
+
+    assert _item(result, "seniority_") == Decimal("50.19")
+    assert _item(result, "2026-03-regular_evt0") == Decimal("54.11")
+    assert not [i for i in result.pay_items if i.item_id.startswith("cassa_edile")]
+
+
+@pytest.mark.parametrize(
+    ("category", "rate"),
+    [
+        (WorkerCategory.OPERAIO, Decimal("0.40")),
+        (WorkerCategory.IMPIEGATO, Decimal("0.47")),
+    ],
+    ids=["operaio", "impiegato"],
+)
+def test_night_overtime_by_category(category: WorkerCategory, rate: Decimal) -> None:
+    """Art. 22 voce 9 for the operai, Art. 57 for the impiegati."""
+    rules = load_ccnl(_CCNL).work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    (band,) = [
+        b
+        for b in rules.time_supplements.overtime_bands
+        if "night" in b.applies_to_kinds and category in b.categories
+    ]
+    assert band.rate.value_at(date(2026, 3, 1)) == rate
+
+
+@pytest.mark.parametrize(
+    ("category", "months"),
+    [
+        (WorkerCategory.OPERAIO, Decimal(12)),
+        (WorkerCategory.IMPIEGATO, Decimal(14)),
+        (WorkerCategory.QUADRO, Decimal(14)),
+    ],
+    ids=["operaio", "impiegato", "quadro"],
+)
+def test_monthly_payments_by_category(
+    category: WorkerCategory, months: Decimal
+) -> None:
+    """Tredicesima and premio annuo for the impiegati; the operai via the Cassa."""
+    ccnl = with_category_months(load_ccnl(_CCNL), category)
+
+    assert ccnl.parameters.additional_months.value_at(date(2026, 3, 1)) == months

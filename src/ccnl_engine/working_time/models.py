@@ -163,7 +163,8 @@ class TimeSupplements(BaseModel):
     sub-sector's own table, rather than a monthly minimum divided by 169.
     ``hourly_base_excluded`` names the allowances a
     ``gross_incl_allowances`` base leaves out (Logistica art. 74: the EDR of
-    2021 has "nessuna incidenza su alcun istituto contrattuale").
+    2021 has "nessuna incidenza su alcun istituto contrattuale"), and
+    ``seniority`` the scatti (Edilizia artigianato art. 57).
 
     ``hourly_base_yearly_payments`` adds to the base of the overtime hour
     the rateo of the further monthly payments: the monthly elements times

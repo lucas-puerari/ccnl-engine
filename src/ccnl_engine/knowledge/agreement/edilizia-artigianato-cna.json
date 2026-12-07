@@ -117,19 +117,24 @@
         "text": "SENIORITY (Art. 56, testo integrale 20 maggio 2025, pp. 87-88): one scatto per biennio, at most five, for the impiegato only: level 7 16.73, 6 15.42, 5 12.55, 4 11.54, 3 10.78, 2 9.86 (7Q takes level 7). The operai accrue the Anzianità professionale edile of Art. 31 (p. 59) through the Fondo Unico APE, out of a territorial employer contribution: the engine pays them no scatti (excluded_categories operaio); a run that does not state the category is paid the scatti of the level."
       },
       {
-        "kind": "simplification",
-        "text": "For blue-collar workers in construction the Cassa Edile / EPR bilateral system provides additional accrual benefits (annual leave, Christmas bonus, seniority) that are separate from INPS seniority increments. These are not modelled; only the tabular seniority increments are implemented.",
+        "kind": "info",
         "capability": "bilateral_funds",
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The Cassa Edile contribution of Art. 43 and the APE contribution of Art. 31 are set by the territorial agreements: the employer states them with BilateralFundEvent."
+      },
+      {
+        "kind": "simplification",
+        "capability": "sickness",
+        "text": "CASSA EDILE DURING SICKNESS AND INJURY (Art. 21, p. 42; Allegato B): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), at the Allegato B rates for the injury days. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "cassa_edile_accruals_missing",
+          "variant": "cassa_edile_sickness_accrual",
           "applies_when": {
-            "trigger": "owed",
+            "trigger": "run",
             "worker_categories": [
               "operaio"
             ]
           },
-          "remediation": "Pass the Cassa Edile contributions as a bilateral fund event, or model the Cassa Edile system."
+          "remediation": "Accrue the Art. 21 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato B rates."
         }
       },
       {
@@ -138,11 +143,11 @@
       },
       {
         "kind": "info",
-        "text": "INPS contribution rates from 2026-artigianato.json (artigianato sector). No Cassa Edile contribution substitution modelled in the INPS rate; employer Cassa Edile contributions are additional and are out of scope."
+        "text": "INPS contribution rates from 2026-artigianato.json (artigianato sector). The 18.5% Cassa Edile accrual of the operai is in the INPS base (parameters.hourly_pay); the provincial Cassa Edile contributions are stated by the employer."
       },
       {
         "kind": "info",
-        "text": "Layer 3: overtime is modelled (work_rules.time_supplements.overtime_bands); the Cassa Edile contributions, the premiums on ordinary night and holiday hours and the accruals managed bilaterally are out of scope (review of 2026-10-30)"
+        "text": "Layer 3: overtime is modelled by category (Art. 22 operai, Art. 57 impiegati), with the premiums on ordinary night, shift and holiday hours (work_rules.time_supplements); the operai Cassa Edile accrual is parameters.hourly_pay."
       },
       {
         "kind": "info",
@@ -254,11 +259,32 @@
         {
           "valid_from": "2025-05-01",
           "valid_until": null,
-          "value": "13",
+          "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "92",
+              "section": "Art. 63 Tredicesima mensilità; Art. 64 Premio annuo",
+              "quote": "L’impresa deve corrispondere una tredicesima mensilità da computarsi sugli elementi di cui ai nn. dall’1 al 12 dell’Art. 48. Il pagamento di tale mensilità va normalmente effettuato non oltre il 20 dicembre. [...] Per l’anzianità di servizio maturata dal 1° luglio al 30 giugno dell’anno successivo è dovuto all’impiegato non in prova un premio annuo nella misura di una mensilità da computarsi sugli elementi di cui ai numeri dall’1 al 12 dell’Art. 48. Il premio annuo è erogato il 30 giugno di ogni anno."
+            },
+            "transformation": "Impiegati and quadri (art. 78 applies the rules of the impiegati): the tredicesima of Art. 63 and the premio annuo of one month of Art. 64, 14 monthly payments. The operai take the 12 of additional_months_by_category. Level 6, which holds both categories, is paid as an impiegato when the run states no category.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+            }
           }
         }
       ]
@@ -660,6 +686,263 @@
           "verified_at": "2026-11-08T09:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-edilizia-artigianato-cna-fsba"
+        }
+      }
+    },
+    "additional_months_by_category": {
+      "operaio": {
+        "periods": [
+          {
+            "valid_from": "2025-05-01",
+            "valid_until": null,
+            "value": "12",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "page": "42",
+                "section": "Art. 21 Accantonamenti presso la cassa edile artigiana",
+                "quote": "Il trattamento economico spettante agli operai per le ferie (Art. 18) e per la gratifica natalizia (Art. 19) è assolto dall’impresa con la corresponsione di una percentuale complessiva del 18,5% calcolata sugli elementi della retribuzione di cui al punto 3) dell’Art. 25 per tutte le ore di lavoro normale contrattuale di cui agli artt. 6 e 8 effettivamente prestate e sul trattamento economico per le festività di cui al punto 3 dell’Art. 20."
+              },
+              "transformation": "Operai: twelve monthly payments by the employer; the ferie (Art. 18) and the gratifica natalizia (Art. 19) are the 18.5% of Art. 21 accrued with the Cassa Edile (parameters.hourly_pay.percentages CASSA_EDILE).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "thirteenth_payment_day": {
+      "month": 12,
+      "day": 20,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "92",
+          "section": "Art. 63 Tredicesima mensilità",
+          "quote": "L’impresa deve corrispondere una tredicesima mensilità da computarsi sugli elementi di cui ai nn. dall’1 al 12 dell’Art. 48. Il pagamento di tale mensilità va normalmente effettuato non oltre il 20 dicembre."
+        },
+        "transformation": "The tredicesima of the impiegati is paid by 20 December.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 6,
+      "day": 28,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "92",
+          "section": "Art. 64 Premio annuo",
+          "quote": "Per l’anzianità di servizio maturata dal 1° luglio al 30 giugno dell’anno successivo è dovuto all’impiegato non in prova un premio annuo nella misura di una mensilità da computarsi sugli elementi di cui ai numeri dall’1 al 12 dell’Art. 48. Il premio annuo è erogato il 30 giugno di ogni anno."
+        },
+        "transformation": "The premio annuo of the impiegati accrues from 1 July to 30 June and is paid on 30 June; the payment day is held on 28 June, the last day every month has, in the June run.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+        }
+      }
+    },
+    "hourly_pay": {
+      "categories": [
+        "operaio"
+      ],
+      "holiday_hours": "8",
+      "holiday_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "41",
+          "section": "Art. 20 Festività",
+          "quote": "A decorrere dal 1° luglio 1985 per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio a norma di legge nella misura di 8 ore degli elementi della retribuzione di cui al punto 3) dell’Art. 25."
+        },
+        "transformation": "For each holiday of point 3 stated by the caller, pay eight hourly quotas of the Art. 25 point 3 elements apart from the hours worked; the 4.95% of Art. 7 and the 18.5% of Art. 21 are computed on this treatment too. Under part time the hours are proportioned like the hourly divisor. The ten hours of the discontinuous workers on a 48-hour week are not modelled.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+        }
+      },
+      "percentages": [
+        {
+          "code": "RIPOSI_ANNUI",
+          "description": "Percentuale per i riposi annui (art. 7)",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.0495"
+              }
+            ]
+          },
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "include_individual": true,
+          "include_territorial": true,
+          "settlement": "cash",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "32, 53-54",
+              "section": "Art. 7 Riposi annui; Art. 25 points 2-4",
+              "quote": "La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 4 dell’Art. 25 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall’impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui agli articoli 6 e 8 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3 dell’Art. 20. [...] a) per gli operai che lavorano ad economia: – paga base di fatto; – indennità di contingenza; – indennità territoriale di settore; [...] Si intende la paga attribuita all’operaio ad personam (minimo contrattuale più eventuale superminimo). [...] 4) Ai fini dell’applicazione degli artt. 21 e 22 oltre gli elementi retributivi di cui al punto 3) del presente articolo deve essere assunta a base di calcolo, per i capisquadra, anche la speciale maggiorazione riconosciuta per tale particolare incarico."
+            },
+            "transformation": "4.95% of the paga base di fatto (minimo plus superminimo), the ex contingenza and the indennità territoriale di settore (Art. 25 point 3 a, point 4) on the ordinary hours worked and the holiday treatment, paid with the pay of the period. Not on the EDR, which Art. 25 does not list (chiarimento a verbale: the EDR is ruled by the Protocol of 31 July 1992). The 88 hours of permits are covered by it and not paid as hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+            }
+          }
+        },
+        {
+          "code": "CASSA_EDILE",
+          "description": "Accantonamento per ferie e gratifica natalizia presso la Cassa Edile (art. 21, allegato B)",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.185"
+              }
+            ]
+          },
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "include_individual": true,
+          "include_territorial": true,
+          "settlement": "cassa_edile",
+          "net_rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.142"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "42, 157",
+              "section": "Art. 21 Accantonamenti presso la cassa edile artigiana; Allegato B point 2",
+              "quote": "Il trattamento economico spettante agli operai per le ferie (Art. 18) e per la gratifica natalizia (Art. 19) è assolto dall’impresa con la corresponsione di una percentuale complessiva del 18,5% calcolata sugli elementi della retribuzione di cui al punto 3) dell’Art. 25 per tutte le ore di lavoro normale contrattuale di cui agli artt. 6 e 8 effettivamente prestate e sul trattamento economico per le festività di cui al punto 3 dell’Art. 20. [...] La percentuale complessiva va imputata per l’8,50% al trattamento economico per ferie e per il 10% alla gratifica natalizia. [...] L’importo che deve essere accantonato presso la Cassa Edile è pari al 14,20%, computato sulla stessa retribuzione lorda su cui si calcola la maggiorazione di cui all’Art. 21."
+            },
+            "transformation": "18.5% (8.50% ferie, 10% gratifica natalizia) of the Art. 25 point 3 elements on the ordinary hours worked and the holiday treatment: a gross earning in the INPS, IRPEF and TFR bases, not paid to the worker; 14.20% of the same base is withheld from the net pay and accrued with the Cassa Edile. Not on the EDR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+            },
+            "note": "The accrual during sickness and injury (Art. 21; Allegato B point 1) is not modelled: limitation cassa_edile_sickness_accrual."
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "53, 36",
+          "section": "Art. 25 point 1; Art. 14",
+          "quote": "1) Minimi di paga base oraria. Si intendono i minimi di paga previsti dalla tabella allegata al presente contratto. [...] A. per gli operai di produzione: a 1/173 della contingenza mensile;"
+        },
+        "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 21 and the 4.95% of Art. 7 cover them. The discontinuous workers on 1/208 (Art. 14 B) are not modelled apart.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
         }
       }
     }
@@ -2609,7 +2892,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "fee2a5d9587c2e82018b953b2461d1a5c780de5f8d5a75026ed67de975f23b2a",
+    "source_hash": "e2c35b39e8053c87efec8f3bd33387413bacf43afe98f060d96043c5b0eeb641",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2619,15 +2902,14 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario diurno",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-01-01",
-                "value": 0.25,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.35"
               }
             ]
           },
@@ -2635,57 +2917,122 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-artigianato",
-                "title": "CCNL Edilizia - Artigianato (CNA / Confartigianato)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/"
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
               },
-              "section": "Art. straordinario — maggiorazione 25%"
+              "page": "44, 88",
+              "section": "Art. 22 Lavoro straordinario, notturno e festivo (operai), voce 1; Art. 57 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "1. Lavoro straordinario 35% [...] – lavoro straordinario diurno.....................................................................................35%"
             },
+            "transformation": "35% for the operai and the impiegati.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
             }
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "Straordinario notturno (operai)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.40"
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-artigianato",
-                "title": "CCNL Edilizia - Artigianato (CNA / Confartigianato)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/"
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
               },
-              "section": "Art. straordinario — maggiorazione 50%"
+              "page": "44",
+              "section": "Art. 22 Lavoro straordinario, notturno e festivo (operai), voce 9",
+              "quote": "9. Lavoro notturno straordinario 40%"
             },
+            "transformation": "40% for the operai.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_IMPIEGATI",
+          "description": "Straordinario notturno (impiegati)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.47"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "88",
+              "section": "Art. 57 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "– lavoro straordinario notturno................................................................................ 47%"
+            },
+            "transformation": "47% for the impiegati and quadri.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
             }
           }
         },
@@ -2696,10 +3043,9 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2024-01-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.55"
               }
             ]
           },
@@ -2707,21 +3053,72 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-artigianato",
-                "title": "CCNL Edilizia - Artigianato (CNA / Confartigianato)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/"
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
               },
-              "section": "Art. straordinario — maggiorazione 50%"
+              "page": "44, 88",
+              "section": "Art. 22 Lavoro straordinario, notturno e festivo (operai), voce 3; Art. 57 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "3. Lavoro festivo straordinario 55% [...] – lavoro festivo straordinario. ....................................................................................55%"
             },
+            "transformation": "55% for the operai and the impiegati.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.70"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "44, 88",
+              "section": "Art. 22 Lavoro straordinario, notturno e festivo (operai), voce 11; Art. 57 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "11. Lavoro festivo notturno straordinario 70% [...] – lavoro notturno festivo straordinario . ................................................................. 70%"
+            },
+            "transformation": "70% for the operai and the impiegati.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
             }
           }
         }
@@ -3260,28 +3657,32 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "lgc-we-azure-api-net-ricerca-api-ricerca-pubblica-accordi-scarica-accordi-224212",
-            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
             "kind": "associazione",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
-            "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95"
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
           },
-          "page": "43",
-          "section": "Art. 25, punto 3 lett. a",
-          "quote": "Ai fini dell'applicazione degli articoli 8, 10, 22, 23, 24, 30, 31, 43 e 77 (classificazione dei lavoratori) debbono essere assunti a base di calcolo i seguenti elementi della retribuzione: a) per gli operai che lavorano ad economia: - paga base di fatto; - Indennità di contingenza; - Indennità territoriale di settore;"
+          "page": "44, 53-54, 88, 84-85",
+          "section": "Art. 22 and Art. 25 point 3 a (operai); Art. 57 and Art. 48 (impiegati)",
+          "quote": "Le suddette percentuali vengono calcolate, per gli operai che lavorano in economia, sugli elementi della retribuzione di cui al punto 3 lettera a) dell’Art. 25; [...] a) per gli operai che lavorano ad economia: – paga base di fatto; – indennità di contingenza; – indennità territoriale di settore; [...] Si intende la paga attribuita all’operaio ad personam (minimo contrattuale più eventuale superminimo). [...] Le percentuali di cui sopra vanno calcolate sulla quota oraria degli elementi di cui ai punti 1, 2, 3, 4, 7 e 8 dell’Art. 48. [...] 1) stipendio mensile (Art. 49); 2) superminimi; 3) ex indennità di contingenza; 4) premio di produzione territoriale; [...] Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "Operai: paga base di fatto, ex contingenza and indennità territoriale di settore (Art. 25 point 3 a). Impiegati: Art. 48 items 1-4, 7 and 8 (stipendio, superminimi, ex contingenza, premio di produzione territoriale, continuous premiums), over 173: not the scatti (item 6) and not the EDR, which neither list names (hourly_base_excluded).",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2026-01-01",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2025-05-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
+          "verified_at": "2026-12-07T12:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-edilizia-artigianato-cna-time-supplements"
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
         }
-      }
+      },
+      "hourly_base_excluded": [
+        "EDR",
+        "seniority"
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -4007,6 +4408,38 @@
         "checked": [
           "parameters.solidarity_fund",
           "meta.cigo_activities"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Operai and impiegati of the artisan construction text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base and the overtime bands by category, against the signed text of 20 May 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 63 tredicesima, Art. 64 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 21.",
+          "The operai were paid by the month without the 4.95% riposi annui (Art. 7) and the 18.5% Cassa Edile accrual (Art. 21, net 14.20% of Allegato B): now paid by the hour like edilizia-ance.",
+          "The overtime bands (25% day, 50% night, 50% holiday, from a web page) were wrong: Art. 22 pays the operai 35%, 40% at night, 55% on holidays and 70% at night on holidays, Art. 57 the impiegati 35%, 47%, 55% and 70%.",
+          "The hourly base of the supplements took the scatti and the EDR: Art. 57 lists Art. 48 items 1-4, 7 and 8, without the scatti (item 6), and neither article lists the EDR."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.additional_months",
+          "parameters.additional_months_by_category",
+          "parameters.hourly_pay",
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_payment_day",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "coverage.notes"
         ]
       }
     ]

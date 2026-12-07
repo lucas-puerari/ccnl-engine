@@ -3,33 +3,18 @@
   "ccnl_id": "edilizia-artigianato-cna",
   "requirements": [
     {
-      "id": "cassa_edile_accruals_missing",
-      "institute": "bilateral_funds",
+      "id": "cassa_edile_sickness_accrual",
+      "institute": "sickness",
       "variant": "operaio",
-      "discriminant": "applies_when.trigger = owed",
-      "rule": "For blue-collar workers in construction the Cassa Edile / EPR bilateral system provides additional accrual benefits (annual leave, Christmas bonus, seniority) that are separate from INPS seniority increments. These are not modelled; only the tabular seniority increments are implemented.",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "CASSA EDILE DURING SICKNESS AND INJURY (Art. 21, p. 42; Allegato B): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), at the Allegato B rates for the injury days. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.",
       "calculation": "ccnl/edilizia-artigianato-cna:coverage.notes",
       "state": "absent",
-      "remediation": "Pass the Cassa Edile contributions as a bilateral fund event, or model the Cassa Edile system.",
+      "remediation": "Accrue the Art. 21 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato B rates.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "edilizia-artigianato-cna/cassa_edile_accruals_missing"
-        ]
-      }
-    },
-    {
-      "id": "rule_additional_months_2025_05_01",
-      "institute": "base_salary",
-      "variant": "all",
-      "rule": "agreement/edilizia-artigianato-cna.json#additional_months[2025-05-01]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
-      "origin": "seeded",
-      "links": {
-        "rules": [
-          "agreement/edilizia-artigianato-cna.json#additional_months[2025-05-01]"
+          "edilizia-artigianato-cna/cassa_edile_sickness_accrual"
         ]
       }
     },

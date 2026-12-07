@@ -13,6 +13,7 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.inputs import ContributableHours
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -43,6 +44,7 @@ def _run(
         seniority=new_hire(),
         opening_state=PeriodState.zero(),
         category=category,
+        ordinary_hours_worked=ContributableHours(Decimal(173)),
     )
     return calculate_period(
         request, repo=bundled_repository(), resolver=bundled_policies()
@@ -86,11 +88,11 @@ def _run(
             "edilizia-artigianato-cna",
             "1",
             EmployerActivity.CONSTRUCTION,
-            Decimal("443.55"),
-            Decimal("512.40"),
-            Decimal("1620.00"),
+            Decimal("547.05"),
+            Decimal("631.96"),
+            Decimal("1998.00"),
             Decimal("0.047"),
-            (Decimal("7.29"), Decimal("2.43")),
+            (Decimal("8.99"), Decimal("3.00")),
         ),
     ],
 )
@@ -104,15 +106,17 @@ def test_operai_activity_contributions(
     delta: Decimal,
     fund: tuple[Decimal, Decimal],
 ) -> None:
-    """Hand-computed CIGO: 1695 x 1.60% = 27.12; 1620 x 4.70% = 76.14.
+    """Hand-computed CIGO: 1695 x 1.60% = 27.12; 1998 x 4.70% = 93.91.
 
-    The other bases: 1631 x 1.60% = 26.10 and 2231 x 3.30% = 73.62.
-    Sector-only employer totals are 520.03, 500.39, 610.85, 443.55.  An
-    artisan under the CIGO leaves the FSBA (D.Lgs. 148/2015 art. 10 c. 1
-    lett. m and o, art. 26-27): 0.45% employer and 0.15% worker of the base,
-    2231 -> 10.04 and 3.35, 1620 -> 7.29 and 2.43.  The activity totals are
-    547.15, 526.49, 610.85 - 10.04 + 73.62 = 674.43, 443.55 - 7.29 + 76.14
-    = 512.40.
+    The other bases: 1631 x 1.60% = 26.10 and 2231 x 3.30% = 73.62.  The
+    edile operaio of 173 hours: 1097.30 + 512.58 + 10.33 + 4.95% and 18.5% of
+    1609.88 (79.69 and 297.83) = 1997.73.  Sector-only employer totals are
+    520.03, 500.39, 610.85, 547.05.  An artisan under the CIGO leaves the
+    FSBA (D.Lgs. 148/2015 art. 10 c. 1 lett. m and o, art. 26-27): 0.45%
+    employer and 0.15% worker of the base, 2231 -> 10.04 and 3.35, 1998 ->
+    8.99 and 3.00.  The activity totals are 547.15, 526.49, 610.85 - 10.04 +
+    73.62 = 674.43, and 475.72 + 1998 x 7.82% (156.24) = 631.96, the rates
+    rounded by component (a cent off the difference).
     """
     generic = _run(slug, level, EmployerActivity.OTHER)
     selected = _run(slug, level, activity)
@@ -122,7 +126,8 @@ def test_operai_activity_contributions(
         selected.contribution_breakdown.employee
         == generic.contribution_breakdown.employee - fund[1]
     )
-    assert after - before == (base * delta).quantize(Decimal("0.01")) - fund[0]
+    expected = (base * delta).quantize(Decimal("0.01")) - fund[0]
+    assert abs(after - before - expected) <= Decimal("0.01")
     assert selected.contribution_breakdown.components[0].base == base
 
 
