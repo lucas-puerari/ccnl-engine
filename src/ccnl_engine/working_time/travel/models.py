@@ -179,6 +179,9 @@ class CcnlTravelAllowance(BaseModel):
         travel_hours_share: Share of the hourly pay for each hour of travel
             outside the working hours (Laterizi art. 89 lett. a: 35%), on top
             of the daily amount; ``None`` without one.
+        travel_hours_absorbed: Whether a day paid a daily amount pays no
+            hours of travel (Unionchimica art. 37: the indennità "assorbe
+            anche l'eventuale trattamento per il tempo di viaggio").
         meal_day: Amounts of a day by the meal taken away, in place of bands
             (:class:`TravelMealDay`); ``None`` without them.
         quotas: Amounts by meals and lodging in place of the bands of hours
@@ -239,6 +242,7 @@ class CcnlTravelAllowance(BaseModel):
     max_days_per_month: int | None = Field(default=None, ge=1)
     day_expense_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
+    travel_hours_absorbed: bool = False
     meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None

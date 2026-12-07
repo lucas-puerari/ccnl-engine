@@ -300,7 +300,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
         "edilizia-pmi-confapi-aniem"
       ],
       "applies_when": {
@@ -1706,7 +1705,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
         "tessile-pmi-uniontessile"
       ],
       "applies_when": {
