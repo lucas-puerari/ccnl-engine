@@ -300,7 +300,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "bancari-abi",
         "chimica-affini-pmi-unionchimica",
         "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",

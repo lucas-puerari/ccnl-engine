@@ -11,6 +11,8 @@ episodes:
   in 20, twelve in 24 above three and a half years);
 - the comporto of one illness by the worker's seniority, in place of
   ``max_duration_days`` (ABI Art. 66 c. 1: 6 to 22 months);
+- past a comporto summed over windows, the statutory pay the last illness
+  keeps (ABI Art. 66 c. 3: R.D.L. 1825/1924);
 - the carenza: paid at a lower rate from the n-th event of the year
   (:class:`~ccnl_engine.sickness.integration.condition.models.CarenzaByEvent`).  A
   relapse continues its event; an event the CCNL exempts is not counted.
@@ -33,6 +35,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
+from ccnl_engine.sickness.cumulation.year.minimum import last_period
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.short.rules import doubled_days
 
@@ -248,11 +251,12 @@ class YearTreatment:
             window
         )
         serious = self._serious_rate(day, count)
-        return CcnlDay(
+        treatment = CcnlDay(
             beyond_comporto=count > limit or summed,
             rate=self.target_rate(index) if serious is None else serious,
             carenza_rate=self.carenza_rate if serious is None else serious,
         )
+        return last_period(self.rules, self._months, index, treatment)
 
     def _count(self, index: int, day: date) -> int:
         """Count the day against one illness, excluding qualifying treatment.

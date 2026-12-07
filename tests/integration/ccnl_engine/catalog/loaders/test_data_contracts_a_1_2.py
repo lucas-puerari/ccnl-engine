@@ -255,7 +255,7 @@ class TestLoadCooperativeSociali:
         t18 = by_name["professionalizzante_18m"]
         assert t18.destination_levels == ("A2", "C2")
         assert t18.periods[0].months_until == 9
-        assert t18.periods[0].percentage == Decimal("0.85")  # type: ignore[union-attr]
+        assert t18.periods[0].percentage == Decimal("0.85")
         # 24m track: B, C1, C3
         t24 = by_name["professionalizzante_24m"]
         assert set(t24.destination_levels) == {"B", "C1", "C3"}

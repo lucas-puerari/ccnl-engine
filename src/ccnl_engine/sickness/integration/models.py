@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.comporto.chain import ChainComporto
+from ccnl_engine.sickness.comporto.minimum import LastPeriodMinimum
 from ccnl_engine.sickness.comporto.models import (
     ComportoBand,
     ComportoWindow,
@@ -277,9 +278,14 @@ class SicknessRules(BaseModel):
         comporto_by_equity: The CCNL sets no window and the law none (art.
             2110 c. 2 c.c.: equity): separate episodes are a declared
             residual, ``sickness_cumulation_equity``.
+        comporto_per_illness: The comporto is of each illness and the
+            relapses it continues, separate illnesses never summed (ABI Art.
+            66 c. 1, whose c. 2 offers the summed counting instead).
         window_alternative: Windows the employer may count instead
             (``EmployerProfile.sickness_window_counting``, ABI Art. 66 c. 2:
             the 48 months before the last day of absence).
+        last_period_minimum: Statutory pay the last illness keeps past the
+            comporto of ``comporto_windows`` (ABI Art. 66 c. 3), if any.
         carenza_by_event: Lower carenza from the n-th event of the year.
         carenza_min_days: The carenza is paid only when the sickness lasts
             more than this many calendar days (Pubblici esercizi FIPE
@@ -356,7 +362,9 @@ class SicknessRules(BaseModel):
     comporto_windows: tuple[ComportoWindow, ...] = ()
     comporto_bands: tuple[ComportoBand, ...] = ()
     comporto_by_equity: bool = False
+    comporto_per_illness: bool = False
     window_alternative: tuple[ComportoWindow, ...] = ()
+    last_period_minimum: LastPeriodMinimum | None = None
     carenza_by_event: CarenzaByEvent | None = None
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)

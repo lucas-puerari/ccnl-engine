@@ -118,8 +118,8 @@ class TestLoadLegnoLapideiArtigianatoConfartigianato:
         by_name = {t.name: t for t in ccnl.apprenticeship}
         g1 = by_name["gruppo_1_legno"]
         assert set(g1.destination_levels) == {"AS", "A", "B"}
-        assert g1.periods[0].percentage == Decimal("0.70")  # type: ignore[union-attr]
-        assert g1.periods[-1].percentage == Decimal("1.00")  # type: ignore[union-attr]
+        assert g1.periods[0].percentage == Decimal("0.70")
+        assert g1.periods[-1].percentage == Decimal("1.00")
         assert g1.periods[-1].months_until is None
         g2 = by_name["gruppo_2_legno"]
         assert set(g2.destination_levels) == {"CS", "C", "D"}
@@ -134,7 +134,7 @@ class TestLoadLegnoLapideiArtigianatoConfartigianato:
             assert set(clerical.destination_levels) == levels
             assert clerical.periods[-1].months_from == (30 if group == 3 else 24)
             assert clerical.periods[-1].months_until is None
-            assert clerical.periods[-1].percentage == final_pct  # type: ignore[union-attr]
+            assert clerical.periods[-1].percentage == final_pct
 
 
 # ---------------------------------------------------------------------------

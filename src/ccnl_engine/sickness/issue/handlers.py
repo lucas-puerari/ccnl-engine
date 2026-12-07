@@ -272,9 +272,9 @@ def episode_limitations(
         ccnl is not None
         and (ccnl.comporto_calendar_year or bool(ccnl.comporto_windows))
     )
-    # A comporto the CCNL leaves to equity is counted over the episode and
-    # its relapses by the maintainer decision of 2026-12-05: no limitation.
-    equity = ccnl is not None and ccnl.comporto_by_equity
+    # A comporto left to equity (maintainer decision of 2026-12-05) or of each
+    # illness (ABI art. 66 c. 1) is counted over the episode: no limitation.
+    equity = ccnl is not None and (ccnl.comporto_by_equity or ccnl.comporto_per_illness)
     chain = _chain_ids(event, terms)
     if not (cumulated or equity) and any(
         e.episode_id not in chain for e in terms.history.earlier(event)

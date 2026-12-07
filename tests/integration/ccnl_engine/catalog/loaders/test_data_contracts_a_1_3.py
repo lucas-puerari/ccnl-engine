@@ -116,7 +116,7 @@ class TestLoadLogisticaTrasportoConfetra:
             "6",
             "6J",
         }
-        pcts = [p.percentage for p in track.periods]  # type: ignore[union-attr]
+        pcts = [p.percentage for p in track.periods]
         assert pcts[0] == Decimal("0.75")
         assert pcts[1] == Decimal("0.85")
         assert pcts[2] == Decimal("1.00")
