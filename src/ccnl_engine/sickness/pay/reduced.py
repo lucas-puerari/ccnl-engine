@@ -35,12 +35,10 @@ def reduced_integration(
         below zero; ``None`` when the CCNL rates are of the pay or the
         segment is paid in full.
     """
+    if not sick.rate_of_integration:
+        return None
     full = sick.full_pay_integration_rate
-    if (
-        not sick.rate_of_integration
-        or segment.worker_rate >= full
-        or segment.inps_rate >= full
-    ):
+    if segment.worker_rate >= full or segment.inps_rate >= full:
         return None
     part = (segment.worker_rate - segment.inps_rate) / (full - segment.inps_rate)
     return money(part * max(_ZERO, base * full - insurer))
