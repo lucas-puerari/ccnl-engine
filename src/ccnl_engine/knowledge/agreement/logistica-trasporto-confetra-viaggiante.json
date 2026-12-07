@@ -95,7 +95,7 @@
       },
       {
         "kind": "info",
-        "text": "TRAVELLING WEEKEND OVERTIME: Saturday and Sunday overtime of the travelling staff is 30% (art. 13 c. 6, p. 39): Saturday as weekday overtime, Sunday as rest_day overtime (OT_RIPOSO). Overtime on the festività of artt. 60 and 71 is holiday overtime at 65%, 75% at night. The rates do not add up and the higher absorbs the lower (c. 7): a weekend overtime hour at night is night overtime (50%), reported as night."
+        "text": "TRAVELLING WEEKEND OVERTIME: Saturday and Sunday overtime of the travelling staff is 30% (art. 13 c. 6, p. 39): Saturday as weekday overtime, Sunday as rest_day overtime (OT_RIPOSO). Overtime on the festività of artt. 60 and 71 is holiday overtime at 65%, 75% at night. The rates do not add up and the higher absorbs the lower (c. 7): a weekend overtime hour at night is night overtime (50%), reported as night. The ordinary night hours of the travelling staff take no maggiorazione (art. 12 c. 4: 'escluso il personale viaggiante'; band VIAG_NOTTE at 0%). A worker on trasferta takes no night maggiorazione on overtime either (art. 62 c. 11, p. 87: the hours from 22 to 6 'non danno luogo alla maggiorazione per lavoro notturno di cui ai precedenti artt. 12 e 13', paid by the night allowance of art. 16): the request states his night overtime by its day kind (weekday, rest_day or holiday), not as night."
       },
       {
         "kind": "source",
@@ -3548,7 +3548,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "4d3151dea2254670988e5eedfc88e584e4c664535d13868ef1b0cbc1f3d26e21",
+    "source_hash": "3f4bd5bc8fdf638d667f3f4833d5a73a1dbb4c1d40f3fbf7992393d59ba6fceb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3896,6 +3896,50 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-11-01T20:27:22Z",
               "review_id": "2026-11-01-ai-hourly-base"
+            }
+          }
+        },
+        {
+          "code": "VIAG_NOTTE",
+          "description": "Lavoro notturno ordinario del personale viaggiante (art. 12 c. 4, art. 62 c. 11): nessuna maggiorazione",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "38",
+              "section": "Art. 12 c. 2 and 4; art. 62 c. 11 p. 87; art. 16 p. 40",
+              "quote": "Per il lavoro notturno, il lavoro domenicale con riposo compensativo e il lavoro nelle festività nazionali e infrasettimanali, saranno corrisposte le seguenti maggiorazioni sulla retribuzione globale, determinata in base alle voci previste dagli artt. 61 e 74 del presente CCNL: – lavoro notturno (escluso il personale viaggiante)"
+            },
+            "transformation": "Art. 12 c. 4 pays the night maggiorazioni (20%, 15%, 25%) to every worker but the travelling staff: the ordinary night hours of a driver or rider (22 to 6, c. 2) take 0%, already paid by the monthly pay. Art. 62 c. 11 confirms it for the staff on trasferta, whose night hours give the indennità di lavoro notturno of art. 16 (0.93 per trasferta of 18 to 24 hours or overlapping the night, TravelAllowanceEvent) in place of any night maggiorazione.",
+            "note": "The rule holds in every section: the night clauses of the Sezione seconda (art. 76 c. 5, call-outs of the impiegati) and of the Sezione artigiana (art. 9, left to second-level bargaining) set no rate for the travelling staff.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "review_id": "2026-12-07-ai-logistica-trasporto-confetra-viaggiante-night-work"
             }
           }
         }
@@ -5011,6 +5055,29 @@
           "work_rules.leave_rules",
           "coverage.notes.travelling_allowances",
           "coverage.notes.patron_permit_accrual"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-logistica-trasporto-confetra-viaggiante-night-work",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The night work of the travelling staff: art. 12 c. 2 and 4, art. 13, art. 16, art. 62 c. 11 and the night clauses of the special sections, against the signed testo unico.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file had no night band: the night work was left to the caller. Art. 12 c. 4 excludes the travelling staff from the night maggiorazioni: band VIAG_NOTTE at 0%.",
+          "Art. 62 c. 11 removes the night part of the art. 13 overtime of a worker on trasferta: the weekend overtime note said a night hour is always night overtime at 50%; corrected."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "coverage.notes"
         ]
       }
     ],

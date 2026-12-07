@@ -30,6 +30,7 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.working_time.inputs import NightShiftEvent
 
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationDecision
@@ -112,3 +113,12 @@ def test_the_sunday_of_the_other_workers_is_left_to_the_caller() -> None:
                 date(2026, 3, 15), hours=_HOURS, kind=HolidayWorkKind.SUNDAY
             ),
         )
+
+
+def test_the_travelling_staff_take_no_night_maggiorazione() -> None:
+    """Art. 12 c. 4: the night rates exclude the travelling staff (0%)."""
+    result = _run(_VIAGGIANTE, "L110", NightShiftEvent(date(2026, 3, 10), hours=_HOURS))
+
+    assert _decision(result, "night_work", "ccnl_supplement_applied").amount == (
+        Decimal("0.00")
+    )
