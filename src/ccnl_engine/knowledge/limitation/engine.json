@@ -3278,8 +3278,7 @@
         "edilizia-ance",
         "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",
-        "legno-arredamento-federlegno",
-        "tessile-moda-artigianato-confartigianato"
+        "legno-arredamento-federlegno"
       ],
       "applies_when": {
         "trigger": "path"
