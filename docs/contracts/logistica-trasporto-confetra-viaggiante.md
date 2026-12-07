@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 61 verified / 30 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 62 verified / 30 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-06 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -87,6 +87,7 @@ minimo contrattuale. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: none.shift_work.<br>Left out: bands[0:night]: work/role/rate not applicable (personale viaggiante cui spetta l'indennità di trasferta). |
 | 2026-12-06 | claude-opus-5-5 (ai) | The employer option of art. 60 c. 7 (patron saint holiday or 10 hours of paid permits) and its default by the maintainer decision of 2026-12-06, against the signed testo unico. | corrected | The file paid the patron as a holiday with no way for the employer to state the art. 60 c. 7 replacement.<br>Art. 60 c. 7 pays the permits not taken as art. 9 c. 14 does (p. 28): they lapse at 31 December and are paid at the pay in force at that date by the next April; the accrual and the payout are not modelled. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The leave ledger of the travelling staff: ferie accrual (art. 24 c. 1-4), the 32 hours of the abolished festivities of art. 14, the 4.5 permit days of art. 11 c. 11, the 10 patron hours of art. 60 c. 7, their lapse and payout (art. 9 c. 14) and the daily and hourly pay of art. 61 c. 3, against the signed testo unico; closes travelling_allowances and patron_permit_accrual. | corrected | The file accrued no leave: ferie, the abolished festivities, the 4.5 days and the patron hours were neither accrued nor paid.<br>Art. 11 c. 11 (p. 32) states no lapse, payout, month fraction or part-time rule for the 4.5 days: lapse with the December pay as art. 9 c. 14, month fraction of art. 24 c. 2, whole days for a part time, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>Art. 60 c. 7 (p. 85) accrues the 10 hours on the patron day and pays those not taken as art. 9 c. 14 (p. 28): paid with the December pay at the pay in force at the lapse, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). |
+| 2026-12-07 | claude-opus-5-5 (ai) | The night work of the travelling staff: art. 12 c. 2 and 4, art. 13, art. 16, art. 62 c. 11 and the night clauses of the special sections, against the signed testo unico. | corrected | The file had no night band: the night work was left to the caller. Art. 12 c. 4 excludes the travelling staff from the night maggiorazioni: band VIAG_NOTTE at 0%.<br>Art. 62 c. 11 removes the night part of the art. 13 overtime of a worker on trasferta: the weekend overtime note said a night hour is always night overtime at 50%; corrected. |
 
 ## Salary table
 
@@ -334,7 +335,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     WORKING TIME: drivers work 39 hours a week (art. 11 c. 1) over up to 6 days, averaged over 4 weeks; the discontinuous drivers of art. 11 bis (qualifiche 3 A-C and 2 D-F, after the verification procedure) work 47 hours ordinary. The regime moves only the threshold beyond which an hour is overtime: the monthly pay is the same and the hourly pay divides it by 168 under every regime (art. 13 c. 8), so the request declares the overtime hours beyond the worker's own regime.
     
-    TRAVELLING WEEKEND OVERTIME: Saturday and Sunday overtime of the travelling staff is 30% (art. 13 c. 6, p. 39): Saturday as weekday overtime, Sunday as rest_day overtime (OT_RIPOSO). Overtime on the festività of artt. 60 and 71 is holiday overtime at 65%, 75% at night. The rates do not add up and the higher absorbs the lower (c. 7): a weekend overtime hour at night is night overtime (50%), reported as night.
+    TRAVELLING WEEKEND OVERTIME: Saturday and Sunday overtime of the travelling staff is 30% (art. 13 c. 6, p. 39): Saturday as weekday overtime, Sunday as rest_day overtime (OT_RIPOSO). Overtime on the festività of artt. 60 and 71 is holiday overtime at 65%, 75% at night. The rates do not add up and the higher absorbs the lower (c. 7): a weekend overtime hour at night is night overtime (50%), reported as night. The ordinary night hours of the travelling staff take no maggiorazione (art. 12 c. 4: 'escluso il personale viaggiante'; band VIAG_NOTTE at 0%). A worker on trasferta takes no night maggiorazione on overtime either (art. 62 c. 11, p. 87: the hours from 22 to 6 'non danno luogo alla maggiorazione per lavoro notturno di cui ai precedenti artt. 12 e 13', paid by the night allowance of art. 16): the request states his night overtime by its day kind (weekday, rest_day or holiday), not as night.
     
     CONGLOBATED MINIMUMS: base_salary values are the conglobated monthly minimum pay (minimum pay table + contingenza per Art. 61 note + EPA). Primary check: Art. 61 of the consolidated text September 2025 — 'From 1.1.2001 the indennità di contingenza has been conglobated into the minimum pay tables together with the EDR of EUR 10.33 per month'. fixed_allowances is empty for all levels.
     

@@ -34,10 +34,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 23 verified / 5 derived / 2 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 29 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-04 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Art. 7 - Inquadramento e retribuzione (PDF p. 33): A tutti gli apprendisti operai, in quanto lavoratori a tempo indeterminato, si applicano le norme del CCNL relative a tale categoria, pertanto agli stessi gli istituti contrattuali saranno corrisposti alle normali scadenze.<br>The apprentice_seniority limitation is replaced by the rule the text gives. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the agricultural apprentices against the INPS circulars 140/2012, 116/2013, 108/2018, 1/2023 and 43/2026. | corrected | The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement band. |
+| 2026-12-06 | claude-opus-5-5 (ai) | Arts. 7, 14, 41, 50 and 52 of the signed text and the renewal of 4 December 2025: apprenticeship tracks, extra months, seniority, the hourly base and the overtime bands; closes apprenticeship_duration_mapping. | corrected | Art. 7 is common to operai and impiegati and its table is by level: O3, O4 and O5 confirmed; O2 added at O1 for its 20 months (maintainer decision of 2026-12-06, general criterion).<br>Art. 14 (p. 43): 13th and 14th, 14 payments. Art. 52 (p. 88): the operai have no scatti, art. 41 gives them to the impiegati.<br>Art. 50 (pp. 86-87): the maggiorazioni on the minimo conglobato plus the salario integrativo regionale, divisor 169: the hourly base was the minimo alone and unverified; the overtime bands cited a payroll site instead of the text. |
 
 ## Salary table
 
@@ -99,6 +100,9 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
+**apprendistato_O2_20mesi** (type: `under_classification`)  
+Destination levels: `O2`
+
 **apprendistato_O3_22mesi** (type: `under_classification`)  
 Destination levels: `O3`
 
@@ -118,13 +122,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies.
 
     **Remediation:** Resolved: renewal of 4 December 2025 read on 2026-11-15.
-
-!!! warning "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping · base_salary · impact unknown · open"
-    Apprendistato durate: la tabella Art. 7 elenca livelli 2-6 (scala impiegati). Le durate sono mappate su O3/O4/O5 per corrispondenza di livello; la ripartizione per categoria non e confermata dal testo.
-
-    **Applies when:** `base_salary` applies; level in O3, O4, O5.
-
-    **Remediation:** Confirm the Art. 7 durations for the operai categories and fix the tracks, or record the limitation.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -285,9 +282,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 !!! note ""
     Serie retributiva starts 01/01/2026 (first tranche with primary-source data). Retroactive 2025 tabella not available in machine-readable form; pre-2026 amounts omitted.
 
-!!! note ""
-    Apprendistato: livelli O1 e O2 esclusi da destination_levels (engine requires at least 2 levels below minimum; O2 at order=2 cannot go 2 below). Only O3, O4, O5 supported.
-
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -303,6 +297,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (art. 7, PDF p. 33): the apprentice operai follow the rules of the operai, and the CCNL pays seniority increments to the impiegati only (art. 41); the operai OTI are paid the minimo conglobato and the regional salario integrativo (art. 52 c. 5, renewal of 4 December 2025): no increment (apprentice_amount 0).
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 62 - Conservazione del posto, PDF p. 75, https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf, sha256 fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461): 'L'operaio a tempo indeterminato, nel caso di malattia o di infortunio, ha diritto alla conservazione del posto per un periodo di 180 giorni, anche per più eventi, nell'arco degli ultimi 12 mesi.' Modelled as sickness_rules.comporto_windows: 180 days within the 12 months before the day; the fixed-term workers' 12 months in 24 are not modelled.
+    
+    APPRENTICESHIP (art. 7, PDF pp. 31-33): one article for operai and impiegati (it sets the sickness of 'OPERAI' and of 'IMPIEGATI' apart and then speaks of 'tutti gli apprendisti operai'), whose table is by final level: 2 = 20 months (10 + 10), 3 = 22 (10 + 6 + 6), 4 = 32 (12 + 12 + 8), 5 = 36 (12 + 12 + 12); the operai are classified in the levels 1 to 5 of art. 49 (pp. 82-84), so O2 to O5 read their own row; level 1 has none. First period two levels below the final level, second one below, third at the final level (p. 32-33). O2 has no level two below: its first period is at O1, the lowest level, as the second: 20 months at O1 (maintainer decision of 2026-12-06, general criterion: the only reading that does not go below the floor of the classification). The renewal of 4 December 2025 does not amend art. 7. The tracks hold the maximum durations; a shorter plan or the seasonal cycles of p. 35 (one level below for half the period) are stated by the caller through Apprentice.levels_below.
     
     APPRENTICE INPS RATES: the apprentice rates of the sector (agricoltura) apply the 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI, but no source found settles the disoccupazione and CISOA contributions of agricultural apprentices (INPS circ. 43/2026 gives no apprentice rates). The contributions of an apprentice may differ. The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL.
     

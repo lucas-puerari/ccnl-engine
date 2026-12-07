@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "4d3151dea2254670988e5eedfc88e584e4c664535d13868ef1b0cbc1f3d26e21",
+      "source_hash": "3f4bd5bc8fdf638d667f3f4833d5a73a1dbb4c1d40f3fbf7992393d59ba6fceb",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -2006,7 +2006,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-operai",
       "ruleset_version": "2026.1",
-      "source_hash": "9b6028e02ec05447b1a751dd27ea779e0e2fa342a3d80658eb48d7c6443c2d9e",
+      "source_hash": "55617db1e53e04c71076090bd815cc98ffec1dab9dcb0913eef7e3c18db77736",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-operai.json.gz"
@@ -4741,7 +4741,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "11ea2b00a345d07af26f5436b7e15a615ebad1a0425e3a1b83948b3c5edfbe14",
+      "source_hash": "d75cad3722338e0204c7e3ddd6592803511991259695756645be5eff0e4742b2",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/sistemazioni-idraulico-forestali-operai.json.gz",
