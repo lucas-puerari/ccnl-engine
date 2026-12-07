@@ -303,7 +303,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bancari-abi",
       "ruleset_version": "2026.2",
-      "source_hash": "9248660ed2e331a1a8f53f62336bfccc2d37b29f52782c80b1c3c1869584442b",
+      "source_hash": "9124ba77f00eff2ecdd8f761eb60325189329185e4196bdbfcef330b607dfbaa",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bancari-abi.json.gz"
@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "559c8a3a773118d139ef96b5ba938a70b4237b14ae1a3c69356e6192155085f0",
+      "source_hash": "398b94e67bef19beba209675828bcd3fef828f713ebf6fd7a5adbdfc305846a2",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
