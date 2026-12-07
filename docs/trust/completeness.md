@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 119/136 CCNLs**; complete except declared residuals: 0. Bundle: 69 weak rules, 90 open limitations (90 with a monetary impact), 6 declared residuals.
+**Complete: 120/136 CCNLs**; complete except declared residuals: 0. Bundle: 41 weak rules, 88 open limitations (88 with a monetary impact), 6 declared residuals.
 
 ## Declared window
 
@@ -179,7 +179,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [poste-italiane-k700](../contracts/poste-italiane-k700.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [pubblici-esercizi-fipe-angem](../contracts/pubblici-esercizi-fipe-angem.md) | `turismo` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | `turismo` | production | — | 0 rows | complete; 3 limitations awaiting publication |
-| [pulizia-artigianato-confartigianato](../contracts/pulizia-artigianato-confartigianato.md) | `pulizia-multiservizi` | exploratory | — | 30 rows | 30 open requirements; 28 weak rules; 1 monetary limitation; 1 outside_input limitation; 1 non-native capability |
+| [pulizia-artigianato-confartigianato](../contracts/pulizia-artigianato-confartigianato.md) | `pulizia-multiservizi` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [radiotelevisive-radiofonico](../contracts/radiotelevisive-radiofonico.md) | `spettacolo-media` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [radiotelevisive-televisivo](../contracts/radiotelevisive-televisivo.md) | `spettacolo-media` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [recapito-corrispondenza-fise](../contracts/recapito-corrispondenza-fise.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

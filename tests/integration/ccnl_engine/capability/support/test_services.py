@@ -75,12 +75,7 @@ def test_bundled_missing_notes_and_limitations() -> None:
     assert limited == {
         "assicurazioni-ania": [],
         "ced-assoced": [],
-        "pulizia-artigianato-confartigianato": [
-            "base_salary",
-            "holiday_work",
-            "night_work",
-            "overtime",
-        ],
+        "pulizia-artigianato-confartigianato": [],
     }
 
 
@@ -89,10 +84,6 @@ def test_bundled_missing_notes_and_limitations() -> None:
     [
         ("trasporto-aereo-assaeroporti", ("sickness",)),
         ("chimica-farmaceutica-federchimica", ("overtime",)),
-        (
-            "pulizia-artigianato-confartigianato",
-            ("holiday_work", "night_work"),
-        ),
     ],
 )
 def test_work_rules_partials_are_derived(

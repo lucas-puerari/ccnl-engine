@@ -3,36 +3,6 @@
     "agreement/edilizia-pmi-confapi-aniem.json": {
       "additional_months[2025-04-01]": "assumed"
     },
-    "agreement/pulizia-artigianato-confartigianato.json": {
-      "levels[1].base_salary[2022-11-01]": "assumed",
-      "levels[1].base_salary[2023-07-01]": "assumed",
-      "levels[1].base_salary[2024-07-01]": "assumed",
-      "levels[1].fixed_allowances[IND_FUN]": "assumed",
-      "levels[2].base_salary[2022-11-01]": "assumed",
-      "levels[2].base_salary[2023-07-01]": "assumed",
-      "levels[2].base_salary[2024-07-01]": "assumed",
-      "levels[3S].base_salary[2022-11-01]": "assumed",
-      "levels[3S].base_salary[2023-07-01]": "assumed",
-      "levels[3S].base_salary[2024-07-01]": "assumed",
-      "levels[3].base_salary[2022-11-01]": "assumed",
-      "levels[3].base_salary[2023-07-01]": "assumed",
-      "levels[3].base_salary[2024-07-01]": "assumed",
-      "levels[4].base_salary[2022-11-01]": "assumed",
-      "levels[4].base_salary[2023-07-01]": "assumed",
-      "levels[4].base_salary[2024-07-01]": "assumed",
-      "levels[5].base_salary[2022-11-01]": "assumed",
-      "levels[5].base_salary[2023-07-01]": "assumed",
-      "levels[5].base_salary[2024-07-01]": "assumed",
-      "levels[6].base_salary[2022-11-01]": "assumed",
-      "levels[6].base_salary[2023-07-01]": "assumed",
-      "levels[6].base_salary[2024-07-01]": "assumed",
-      "overtime_bands[OT_DIURNO]": "assumed",
-      "overtime_bands[OT_FESTIVO]": "assumed",
-      "overtime_bands[OT_NOTTURNO]": "assumed",
-      "overtime_bands[OT_NOTTURNO_FESTIVO]": "assumed",
-      "seniority_increments": "assumed",
-      "work_rules.absence_rules": "assumed"
-    },
     "agreement/tessile-pmi-uniontessile.json": {
       "additional_months[2024-04-01]": "assumed",
       "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
@@ -382,10 +352,6 @@
       "operai-agricoli-florovivaisti/eban_fisa_agrifondo",
       "operai-agricoli-florovivaisti/provincial_profile_scatti",
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
-    ],
-    "agreement/pulizia-artigianato-confartigianato.json": [
-      "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
-      "pulizia-artigianato-confartigianato/special_collection_allowance"
     ],
     "agreement/sanita-privata-aiop-aris.json": [
       "sanita-privata-aiop-aris/shift_on_call_allowances",
