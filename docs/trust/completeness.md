@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 106/136 CCNLs**; complete except declared residuals: 0. Bundle: 77 weak rules, 139 open limitations (139 with a monetary impact), 9 declared residuals.
+**Complete: 109/136 CCNLs**; complete except declared residuals: 0. Bundle: 77 weak rules, 133 open limitations (133 with a monetary impact), 8 declared residuals.
 
 ## Declared window
 
@@ -139,7 +139,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [gas-acqua-utilitalia](../contracts/gas-acqua-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [gomma-plastica-federazione-gomma-plastica](../contracts/gomma-plastica-federazione-gomma-plastica.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [grafica-editoria-aieg](../contracts/grafica-editoria-aieg.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 3 rows | tables from 2026-02-01; 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 4 non-native capabilities; 1 declared residual |
+| [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [impianti-sportivi-sport](../contracts/impianti-sportivi-sport.md) | `sport` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [impiegati-tecnici-agricoli](../contracts/impiegati-tecnici-agricoli.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [industria-turistica-federturismo](../contracts/industria-turistica-federturismo.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -155,7 +155,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [legno-arredamento-federlegno](../contracts/legno-arredamento-federlegno.md) | `legno-arredamento` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 1 non-native capability |
 | [legno-lapidei-artigianato-confartigianato](../contracts/legno-lapidei-artigianato-confartigianato.md) | `legno-arredamento` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [logistica-trasporto-confetra](../contracts/logistica-trasporto-confetra.md) | `trasporti-logistica` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
-| [logistica-trasporto-confetra-viaggiante](../contracts/logistica-trasporto-confetra-viaggiante.md) | `trasporti-logistica` | reviewed | — | 0 rows | 1 non-native capability |
+| [logistica-trasporto-confetra-viaggiante](../contracts/logistica-trasporto-confetra-viaggiante.md) | `trasporti-logistica` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [marittimi-industria-armatoriale](../contracts/marittimi-industria-armatoriale.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [materiali-costruzione-lapidei-confapi](../contracts/materiali-costruzione-lapidei-confapi.md) | `materiali-estrattive` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [metalmeccanica-cooperative](../contracts/metalmeccanica-cooperative.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
@@ -175,7 +175,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [panificazione-assipan](../contracts/panificazione-assipan.md) | `alimentare` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [pelli-cuoio-industria-assopellettieri](../contracts/pelli-cuoio-industria-assopellettieri.md) | `pelli-calzature` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [portieri-fabbricati-confedilizia](../contracts/portieri-fabbricati-confedilizia.md) | `servizi-immobiliari` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [poste-italiane-k700](../contracts/poste-italiane-k700.md) | `servizi-postali` | exploratory | — | 3 rows | 3 open requirements; 1 monetary limitation; 2 outside_input limitations; 3 non-native capabilities |
+| [poste-italiane-k700](../contracts/poste-italiane-k700.md) | `servizi-postali` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [pubblici-esercizi-fipe-angem](../contracts/pubblici-esercizi-fipe-angem.md) | `turismo` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | `turismo` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [pulizia-artigianato-confartigianato](../contracts/pulizia-artigianato-confartigianato.md) | `pulizia-multiservizi` | exploratory | — | 30 rows | 30 open requirements; 28 weak rules; 1 monetary limitation; 1 outside_input limitation; 1 non-native capability |

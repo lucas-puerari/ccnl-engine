@@ -98,6 +98,35 @@ class TestLevelSalaryNonDecreasing:
         with pytest.raises(ValidationError, match="non-decreasing over time"):
             _validate(data)
 
+    @pytest.mark.parametrize(
+        ("reparametrised_on", "valid"), [("2021-01-01", True), ("2021-02-01", False)]
+    )
+    def test_a_fall_only_on_the_reparametrisation_day(
+        self, reparametrised_on: str, valid: bool
+    ) -> None:
+        """Igiene ambientale Q: the minimum falls on the day of the new parametro."""
+        data = make_ccnl_dict()
+        data["levels"][2]["reparametrised_on"] = reparametrised_on
+        data["levels"][2]["base_salary"]["periods"] = [
+            {
+                "valid_from": "2020-01-01",
+                "valid_until": "2021-01-01",
+                "value": "1200.00",
+                "provenance": TEST_PROV,
+            },
+            {
+                "valid_from": "2021-01-01",
+                "valid_until": None,
+                "value": "1000.00",
+                "provenance": TEST_PROV,
+            },
+        ]
+        if valid:
+            assert _validate(data).levels[2].base_salary.periods[1].value == 1000
+        else:
+            with pytest.raises(ValidationError, match="non-decreasing over time"):
+                _validate(data)
+
     def test_gap_between_real_periods_is_skipped(self) -> None:
         """A gap period flanked by valid values is not compared; no error raised."""
         data = make_ccnl_dict()

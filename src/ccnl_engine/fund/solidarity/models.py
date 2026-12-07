@@ -26,6 +26,7 @@ the CIGO, or in place of the FIS); the run takes the one of its employer.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -84,6 +85,12 @@ class SolidarityFund(BaseModel):
         requires_employer_coverage: Whether the employer must confirm its
             eligibility for this fund independently of its choice of CCNL.
         covers_executives: Whether the ordinary contribution includes executives.
+        permanent_monthly: Fixed employer amount a month for each permanent
+            worker, apprentices included, out of the probation, on the
+            monthly runs (Fondo servizi ambientali, D.I. 103594/2019 art. 9
+            c. 4: "un ulteriore contributo in cifra fissa di euro 10 mensili
+            per dodici mensilità per ciascun dipendente a tempo
+            indeterminato non in prova"); ``None`` for none.
         wage_integration_permanent_only: Whether a fund in place of the FIS
             charges only the permanent workers and apprentices, not the
             fixed terms nor the executives, who then lose the FIS and CIGS
@@ -106,6 +113,7 @@ class SolidarityFund(BaseModel):
     covers_fixed_term: bool = False
     requires_employer_coverage: bool = False
     covers_executives: bool = True
+    permanent_monthly: Decimal | None = Field(default=None, gt=0)
     wage_integration_permanent_only: bool = False
     sectors: frozenset[TaxSector] | None = None
     valid_from: date | None = None

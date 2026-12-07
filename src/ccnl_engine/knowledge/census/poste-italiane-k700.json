@@ -1,54 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "poste-italiane-k700",
-  "requirements": [
-    {
-      "id": "edr_pre_privatization",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SIMPLIFICATION: EDR (elemento distintivo della retribuzione) omitted. Art. 65 I qualifies it as 'ove spettante'; amount not stated in Allegato 9 or CCNL body. Legacy entitlement for pre-privatization workers only.",
-      "calculation": "ccnl/poste-italiane-k700:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the EDR for pre-privatization workers once its amount is sourced.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "poste-italiane-k700/edr_pre_privatization"
-        ]
-      }
-    },
-    {
-      "id": "fondo_quiescenza_poste_rates",
-      "institute": "inps_employer",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SIMPLIFICATION: INPS industria rates applied. Poste Italiane employees are enrolled in the Fondo Quiescenza Poste (INPS special fund, Art. 7 L. 335/1995; merged from IPOST 2012). Correct rates differ from standard industria rates. Verify against INPS Fondo Quiescenza Poste documentation. Verified 2026-09-09: INPS website confirms Fondo Quiescenza Poste exists for Poste Italiane SpA but specific aliquote not publicly listed on INPS portal in machine-readable form.",
-      "calculation": "ccnl/poste-italiane-k700:coverage.notes",
-      "state": "unverified",
-      "remediation": "Source the Fondo Quiescenza Poste rates and apply them in place of the industria rates.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "poste-italiane-k700/fondo_quiescenza_poste_rates"
-        ]
-      }
-    },
-    {
-      "id": "legacy_individual_seniority",
-      "institute": "seniority",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 63 legacy individual seniority (RIA) is worker-specific: for a known monthly balance pass IndividualElement(code='legacy_ria', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Arts. 67–68 include it in both extra months and Art. 78 includes it in TFR. Differentiated economic positions are also worker-specific and belong to both extra months and TFR, but Art. 63 permits absorption only upon promotion to a higher level or pay position, not on every increase of the minimum; generic absorbable=True does not express this condition. No balance can be inferred from the agreement.",
-      "calculation": "ccnl/poste-italiane-k700:coverage.notes",
-      "state": "absent",
-      "remediation": "Supply the worker's RIA as the non-absorbable individual element described above. For differentiated economic positions, obtain the worker's balance and implement promotion-only absorption; do not use generic minimum-increase absorption.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "poste-italiane-k700/legacy_individual_seniority"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

@@ -27,6 +27,7 @@ from ccnl_engine.sickness.integration.condition.models import (
 )
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
 from ccnl_engine.sickness.integration.share import FixedTermDailyShare
+from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
 
@@ -337,6 +338,9 @@ class SicknessRules(BaseModel):
         daily_divisor_method: Daily quota of a sick day when not the
             absence rules' (lavoro domestico: calendar days, in thirtieths).
         holiday: The target of a national holiday in the sickness.
+        short_absence_deductions: Deductions and double counting of the
+            short events of a year (Igiene ambientale art. 43 G), applied
+            when the employer states the option; ``None`` for none.
         provenance: Links this rule to its CCNL article.
     """
 
@@ -373,6 +377,7 @@ class SicknessRules(BaseModel):
     inps_regime: str | None = None
     daily_divisor_method: DailyDivisorMethod | None = None
     holiday: SicknessHoliday | None = None
+    short_absence_deductions: ShortSicknessDeductions | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

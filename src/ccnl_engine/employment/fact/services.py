@@ -250,24 +250,30 @@ def sector_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the missing-fact issue of an INPS sector left open.
 
     Returns:
-        An incomplete issue naming ``inps_sector`` when the CCNL is applied
-        by employers of more than one INPS sector and the employer does not
-        state its own, else ``None``.
+        An issue naming ``inps_sector`` for an unstated sector of a CCNL of
+        several: a notice under ``inps_sector_default``; else ``None``.
     """
     sectors = ctx.contract.sector_unknown
     if not sectors:
         return None
+    meta = ctx.contract.ccnl.meta
+    default = meta.inps_sector_default
     return CalculationIssue(
         code="inps_sector_unknown",
         capability="inps_employer",
         message=(
             f"the employers of the CCNL are classified in {', '.join(sectors)} "
             "by the activity they carry out, and the employer does not state "
-            f"its own: the amounts shown read {ctx.contract.ccnl.meta.tax_sector}; "
-            "state EmployerProfile.inps_sector"
+            f"its own: the amounts shown read {meta.tax_sector}"
+            + (", the core activity of the CCNL" if default else "")
+            + "; state EmployerProfile.inps_sector"
+            + (" when the employer is classified otherwise" if default else "")
         ),
-        status=CalculationStatus.INCOMPLETE,
+        status=CalculationStatus.PROVISIONAL
+        if default
+        else CalculationStatus.INCOMPLETE,
         fact=SECTOR_FACT,
+        blocks=not default,
     )
 
 

@@ -151,6 +151,8 @@ class EventEffect:
             last processed day, to record in the accrual state.
         sick_units: Units of the monthly pay the sickness episode deducted.
         sick_days: Sick days within the comporto the episode paid.
+        paid_sick_gap: Deduction of the sick days the CCNL pays less what is
+            paid for them (``EpisodePay.paid_gap``).
         limitations: Ids of the engine limitations whose path it took.
     """
 
@@ -173,6 +175,7 @@ class EventEffect:
     sickness_episode: SicknessEpisode | None = None
     sick_units: Decimal = _ZERO
     sick_days: frozenset[date] = frozenset()
+    paid_sick_gap: Decimal = _ZERO
     limitations: tuple[str, ...] = ()
 
 

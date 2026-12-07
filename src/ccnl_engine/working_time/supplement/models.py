@@ -131,6 +131,11 @@ class SupplementBand(BaseModel):
             rather than a share of the worker's hourly base.
         per_shift: Whether the rate is an absolute EUR amount per turn
             worked (scuola Tabella E1.8), paid on the turns of the event.
+        shift_divisor: With ``per_shift``, the rate is instead a share of
+            the monthly base salary of the level, paid for each turn as that
+            share over this divisor (Igiene ambientale art. 32 lett. g: 3.65%
+            "della sola retribuzione base parametrale mensile", "nella misura
+            di 1/22 del loro valore mensile"); ``None`` for an amount.
         base: Monthly pay elements of its hourly base when the CCNL names
             others than those of :attr:`TimeSupplements.hourly_base_method`
             (Pubblici Esercizi art. 130: paga base and contingenza only);
@@ -170,6 +175,7 @@ class SupplementBand(BaseModel):
     rate: TimeSeries
     fixed_per_hour: bool = False
     per_shift: bool = False
+    shift_divisor: int | None = Field(default=None, ge=1)
     base: HourlyBaseMethod | None = None
     hours_paid_apart: bool | None
     service: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_]*$")
@@ -193,6 +199,9 @@ class SupplementBand(BaseModel):
         """
         if self.fixed_per_hour and self.per_shift:
             msg = f"supplement band {self.code} is paid per hour or per turn, not both"
+            raise ValueError(msg)
+        if self.shift_divisor is not None and not self.per_shift:
+            msg = f"supplement band {self.code} has a shift_divisor but no per_shift"
             raise ValueError(msg)
         if self.added and not (self.fixed_per_hour or self.per_shift):
             msg = f"added supplement band {self.code} is a fixed amount"

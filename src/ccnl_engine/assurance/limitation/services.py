@@ -18,7 +18,6 @@ from ccnl_engine.capability.results import CapabilityScope
 from ccnl_engine.fund.contractual.rules import contractual_paths
 from ccnl_engine.fund.health.rules import partial_year_paths
 from ccnl_engine.limitation.scope.models import LimitationFacts
-from ccnl_engine.pension_fund.decision.services import paid_month_paths
 from ccnl_engine.seniority.services import seniority_months_at
 
 if TYPE_CHECKING:
@@ -73,18 +72,12 @@ def run_limitations(
         ctx: Context of the run.
         report: Capability report of the run.
         events: Totals of the events of the run: the engine limitations
-            whose path they took, besides those of the pay chain, and the
-            INPS base they add (:func:`paid_month_paths`).
+            whose path they took, besides those of the pay chain.
 
     Returns:
         The applicable limitations, each once.
     """
-    traversed = (
-        events.limitations
-        | paid_month_paths(ctx, events.inps_base)
-        | provisional_paths(ctx)
-        | partial_year_paths(ctx)
-    )
+    traversed = events.limitations | provisional_paths(ctx) | partial_year_paths(ctx)
     facts = limitation_facts(ctx, report, traversed)
     candidates = (*ctx.repo.load_engine_limitations(), *ctx.contract.ccnl.limitations)
     return tuple(

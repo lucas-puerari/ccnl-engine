@@ -20,7 +20,7 @@ from ccnl_engine import (
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import ContributableHours, Permanent, WeeklyHours
-from ccnl_engine.working_time.overtime.weekly import weekly_rate
+from ccnl_engine.working_time.overtime.weekly import TierPosition, weekly_rate
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 
@@ -79,5 +79,5 @@ def test_uncovered_weekly_hours_cannot_be_guessed() -> None:
         Decimal(10),
         weekly_hours_before=Decimal(39),
     )
-    with pytest.raises(MissingRuleError, match="No weekly overtime band"):
-        weekly_rate(event, matching)
+    with pytest.raises(MissingRuleError, match="No overtime band"):
+        weekly_rate(event, matching, TierPosition(Decimal(39)))

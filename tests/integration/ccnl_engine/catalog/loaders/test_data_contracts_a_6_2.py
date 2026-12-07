@@ -7,6 +7,8 @@ Tecnici Agricoli.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
 
@@ -134,6 +136,23 @@ class TestLoadIgieneAmbientaleUtilitalia:
         ccnl = load_ccnl("igiene-ambientale-utilitalia")
         lv = next(lv for lv in ccnl.levels if lv.code == "C1s")
         assert lv.base_salary.value_at(date(2027, 1, 1)) == Decimal("2254.48")
+
+    @pytest.mark.parametrize(
+        ("code", "january", "february"),
+        [
+            ("Q", "3526.29", "3518.41"),
+            ("C1s", "2124.51", "2216.13"),
+            ("D2", "1355.01", "1439.36"),
+        ],
+    )
+    def test_igiene_ambientale_utilitalia_january_2026_old_levels(
+        self, code: str, january: str, february: str
+    ) -> None:
+        """January 2026: the 01-07-2025 value of the old level (Q, 4A, 1B)."""
+        ccnl = load_ccnl("igiene-ambientale-utilitalia")
+        lv = next(lv for lv in ccnl.levels if lv.code == code)
+        assert lv.base_salary.value_at(date(2026, 1, 1)) == Decimal(january)
+        assert lv.base_salary.value_at(date(2026, 2, 1)) == Decimal(february)
 
     def test_igiene_ambientale_utilitalia_level_ordering(self) -> None:
         """Level D2 is lowest-order (1); level Q is highest-order (16)."""
