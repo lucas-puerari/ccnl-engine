@@ -58,6 +58,8 @@ class SettlementTerms:
             employment.
         premiums: Premium the hours of a bucket are paid with on top of
             the quota (the overtime premium of the flexibility permits).
+        ferie_day_extra: Amount added to each residual day of ferie on top
+            of its share of the monthly pay (Assaeroporti G24 c. 4).
     """
 
     leave: LeaveTerms
@@ -72,6 +74,7 @@ class SettlementTerms:
     deadline: PermitDeadline | None = None
     hourly_pay_elements: Decimal | None = None
     premiums: Mapping[LeaveBucket, Decimal] = field(default_factory=dict)
+    ferie_day_extra: Decimal = Decimal(0)
 
 
 @dataclass(frozen=True)

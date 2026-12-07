@@ -38,6 +38,7 @@ def test_chimica_takes_its_increments_and_tracks() -> None:
         "gruppo_1_chimica",
         "gruppo_2_chimica",
         "gruppo_3_chimica",
+        "impiegati_amministrativi",
     ]
 
 
@@ -64,6 +65,7 @@ def test_without_a_subsector_the_tessile_rules_hold() -> None:
         "gruppo_1_abb",
         "gruppo_2_abb",
         "gruppo_3_abb",
+        "impiegati_amministrativi",
     ]
 
 

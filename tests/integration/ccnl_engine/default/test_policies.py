@@ -66,6 +66,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/compensation/equalisation/test_pay_above.py "
         "exercises the missing fact and the stated pay"
     ),
+    "PriorYearTaxFacts.unpaid_absence_days": (
+        "read only in November 2027 by the Turismo guarantee element of a firm "
+        "without second-level bargaining, which no registry pair reaches; "
+        "tests/mutation/ccnl_engine/compensation/test_turismo_guarantee_issues.py "
+        "exercises the missing fact and the stated days"
+    ),
     "OvertimeEvent.in_periodic_shift": (
         "read only by an overtime event in the Federmeccanica regime of the "
         "quote esenti in a firm up to 200 employees, which no registry pair "

@@ -2,8 +2,9 @@
 
 After 182 ordinary days and a two-day hospital stay, the next convalescence
 sick day is count 183: EUR 100 rather than the former count 185 (EUR 50).
-Convalescence itself still counts until certification is supported. After 365
-ordinary days, a documented oncological day 366 pays EUR 50 rather than EUR 0.
+A convalescence not stated as such counts. After 365 ordinary days, a
+documented oncological day 366 pays EUR 100 (the full pay is tripled too, to
+549 days) rather than EUR 0; day 550 of the count pays EUR 50.
 """
 
 from datetime import date, timedelta
@@ -79,7 +80,7 @@ def test_hospital_does_not_exhaust_comporto() -> None:
     ],
 )
 def test_documented_illness_extends_overall_limit(kind: SeriousIllnessKind) -> None:
-    """Day 366 of a documented condition pays EUR 50, versus EUR 0 ordinary."""
+    """Day 366 of a documented condition pays EUR 100, versus EUR 0 ordinary."""
     rules, cumulation = _rules()
     previous = (SicknessEpisode("prior", _START, _START + timedelta(days=364)),)
     day = _START + timedelta(days=365)
@@ -87,8 +88,14 @@ def test_documented_illness_extends_overall_limit(kind: SeriousIllnessKind) -> N
     treatment = CumulativeTreatment(rules, cumulation, special, previous)
     result = treatment.day(1, day)
     assert treatment.comporto_limit() == 1095
-    assert result.rate * Decimal(100) == Decimal(50)
+    assert treatment.full_pay_limit() == 549
+    assert result.rate * Decimal(100) == Decimal(100)
     assert not result.beyond_comporto
+    longer = (SicknessEpisode("prior", _START, _START + timedelta(days=548)),)
+    late = _START + timedelta(days=549)
+    later = SicknessEpisode("special", late, late, serious_illness_kind=kind)
+    tail = CumulativeTreatment(rules, cumulation, later, longer).day(1, late)
+    assert tail.rate * Decimal(100) == Decimal(50)
     ordinary = SicknessEpisode("ordinary", day, day)
     assert (
         CumulativeTreatment(rules, cumulation, ordinary, previous)

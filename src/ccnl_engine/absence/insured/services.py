@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.rules import MonthPay
+from ccnl_engine.compensation.hourly.absence.rules import absence_terms
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.leave.services import part_time_ratio
 from ccnl_engine.sickness.services import sickness_terms
@@ -22,6 +23,7 @@ if TYPE_CHECKING:
         ParentalHourlyClause,
     )
     from ccnl_engine.agreement.validity.rules import TimeSeries
+    from ccnl_engine.compensation.hourly.absence.rules import AbsenceTerms
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.period.context.services import RunContext
@@ -58,6 +60,11 @@ class InsuredTerms:
         hourly_clause: The CCNL rule on the parental leave by the hour,
             ``None`` when the bundle does not record one.
         part_time: Part-time ratio of the worker, ``None`` full time.
+        paid_by_the_hour: Whether the run pays the worker by the hour
+            worked: the absent hours are not among them, so the days
+            deduct nothing from the pay.
+        absence: The percentages the sick and injury hours of a worker
+            paid by the hour earn; ``None`` when none applies.
     """
 
     employed: tuple[date, date] | None
@@ -77,6 +84,8 @@ class InsuredTerms:
     apprentice: bool = False
     hourly_clause: ParentalHourlyClause | None = None
     part_time: Decimal | None = None
+    paid_by_the_hour: bool = False
+    absence: AbsenceTerms | None = None
 
 
 def insured_terms(ctx: RunContext) -> InsuredTerms:
@@ -126,4 +135,6 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         monthly_payments=sick.monthly_payments,
         vertical=ctx.request.work_pattern is not None,
         employer=ctx.request.employer,
+        paid_by_the_hour=sick.paid_by_the_hour,
+        absence=absence_terms(ctx),
     )

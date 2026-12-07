@@ -245,17 +245,34 @@ class ContributableHours:
 
     Attributes:
         value: Finite :class:`~decimal.Decimal` number of hours, ``>= 0``.
+        services: Hours of each separate service of the month, summing to
+            ``value``, for a worker a CCNL pays a minimum per service (the
+            extra of Turismo art. 155 c. 3); empty when not stated.
 
     Raises:
-        InvalidInputError: When ``value`` is not a finite Decimal or is negative.
+        InvalidInputError: When ``value`` is not a finite Decimal or is
+            negative, or a service is not positive or the services do not
+            sum to ``value``.
     """
 
     value: Decimal
+    services: tuple[Decimal, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         require_decimal(
             self.value, "ContributableHours.value", feature=FEATURE, minimum=_ZERO
         )
+        path = "ContributableHours.services"
+        services = tuple_of(self.services, path, _service, feature=FEATURE)
+        object.__setattr__(self, "services", services)
+        if services and sum(services, _ZERO) != self.value:
+            msg = f"{path} must sum to value {self.value}, got {sum(services)}"
+            raise InvalidInputError(msg, field=path, feature=FEATURE)
+
+
+def _service(value: object, path: str) -> Decimal:
+    require_decimal(value, path, feature=FEATURE, positive=True)
+    return cast("Decimal", value)
 
 
 def check_within_full_time(
