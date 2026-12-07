@@ -650,7 +650,7 @@
           "section": "Art. 3 Aliquote contributive",
           "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
         },
-        "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of the CCNL is charged, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+        "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, fixed terms included. An employer whose activity is construction (EmployerProfile.activity) is under the CIGO (D.Lgs. 148/2015 art. 10 c. 1 lett. m: 'imprese industriali e artigiane dell'edilizia e affini') and outside the funds of art. 26-27, which cover the sectors outside Title I: it pays the CIGO and, above 15 employees, the CIGS of art. 20 c. 3-bis in place of the FSBA. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2609,7 +2609,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "ab49d10effc1b9de7f763fa7d8bd38242f3df680c3d01863afe8b39e260ede4f",
+    "source_hash": "fee2a5d9587c2e82018b953b2461d1a5c780de5f8d5a75026ed67de975f23b2a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3964,6 +3964,49 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.inps_sector_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-artigianato-cna-fsba-cigo",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether the FSBA applies to an artisan construction employer, which pays the CIGO of the edili.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art10",
+            "sha256": "088f6201727a4d8e77a138dfe99da0020ff6cadc877219350e69c1d9db60def9"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art26",
+            "sha256": "4025c5126cff9e9a24c9feca93de9120f27abb07ac936924abd5bf0b8e05615e"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art27",
+            "sha256": "711643fd6c61609049feebbc0bcd69794dbc2166676b077729a4257d873ed054"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art20",
+            "sha256": "f9f732d07b200829ce2f8ddeb4e89f63e4a93fe6466c4557378cd074108e8056"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148~art23",
+            "sha256": "47cad5d8785d5321dd3c0c0c7d3d0e98ac0b1d4cb06a0753725a084d0432846c"
+          }
+        ],
+        "findings": [
+          "An employer of the construction activity paid both the CIGO of the edili (4.70% operai, 1.70% impiegati) and the FSBA (0.60%, 1.00% above 15). Art. 10 c. 1 lett. m puts 'imprese industriali e artigiane dell'edilizia e affini' under the CIGO; art. 26 c. 1 sets up the funds 'per i settori che non rientrano nell'ambito di applicazione del Titolo I' and art. 27 is its alternative for the artigianato: the run now drops the fund for an activity of meta.cigo_activities.",
+          "Above 15 employees such an employer, covered by no fund, owes the CIGS (art. 20 c. 3-bis: 'datori di lavoro non coperti dai fondi di cui agli articoli 26, 27 e 40 e che [...] abbiano occupato mediamente più di quindici dipendenti'), 0.90% with 0.30% on the worker (art. 23 c. 1-bis), absent from the artigianato tables: now added. Apprentices keep the CIGO only."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.solidarity_fund",
+          "meta.cigo_activities"
         ]
       }
     ]
