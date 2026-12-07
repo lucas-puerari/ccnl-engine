@@ -115,9 +115,8 @@ def _worker(ctx: RunContext) -> SicknessWorker:
     """Return the facts of the worker a cumulated treatment is counted with.
 
     Returns:
-        The seniority, the first day of the employment, the first day of
-        the known sickness history of the opening state and the end of the
-        probation.
+        The seniority, the employment, the known sickness history, the
+        probation, the week and the holidays.
     """
     request = ctx.request
     period = request.employment_period
@@ -129,6 +128,8 @@ def _worker(ctx: RunContext) -> SicknessWorker:
         probation_until=None if period is None else period.probation_until,
         apprentice=request.contract_type.type == "apprentice",
         programme_months=getattr(request.contract_type, "programme_months", None),
+        week_days=request.full_time_week_days,
+        holidays=ctx.repo.load_national_holidays(),
     )
 
 

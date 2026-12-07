@@ -27,6 +27,7 @@ from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.event.total.handlers import _EventTotals
 from ccnl_engine.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -37,20 +38,36 @@ from ccnl_engine.regime.models import EmploymentSector
 from ccnl_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.results import PeriodResult
 
 #: A CCNL without a Sunday-holiday clause, absences by 26.
-_NO_CLAUSE = ("tessile-moda-artigianato-confartigianato", "3")
+_NO_CLAUSE = ("edilizia-pmi-confapi-aniem", "4")
 _CHIMICA = ("chimica-farmaceutica-federchimica", "D1")
 _CONCIA = ("concia-unic", "D2")
 _ALIMENTARI = ("alimentari-federalimentare", "3")
 _EDILIZIA_OPERAI = ("edilizia-ance", "1")
-#: Tessile moda artigianato level 3 in April 2027: the monthly pay of the chain.
-_NO_CLAUSE_MONTHLY = Decimal("1606.03")
+#: Edilizia PMI level 4 in April 2027: minimo 1628.17, contingenza 522.15, EDR 10.33.
+_NO_CLAUSE_MONTHLY = Decimal("2160.65")
 #: Chimica D1 from 1 July 2026: minimo and IPO.
 _CHIMICA_MONTHLY = Decimal("2420.26")
 _COMMERCIO = ("commercio-confcommercio", "4")
 _DMO = ("dmo-federdistribuzione", "IV")
+
+
+class _NoHolidayHours(BundledKnowledgeRepository):
+    """The bundle with the operai edili paid by the hour without holiday hours."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        ccnl = load_ccnl(ccnl_id)
+        spec = ccnl.parameters.hourly_pay
+        if spec is None:
+            return ccnl
+        spec = spec.model_copy(
+            update={"holiday_hours": None, "holiday_provenance": None}
+        )
+        params = ccnl.parameters.model_copy(update={"hourly_pay": spec})
+        return ccnl.model_copy(update={"parameters": params})
 
 
 def _run(
@@ -61,6 +78,7 @@ def _run(
     sector: EmploymentSector = EmploymentSector.PRIVATE,
     employment_period: EmploymentPeriod | None = None,
     seniority: SeniorityFact | None = None,
+    repo: BundledKnowledgeRepository | None = None,
 ) -> PeriodResult:
     slug, level = ccnl
     return calculate_period(
@@ -77,7 +95,7 @@ def _run(
             employment_period=employment_period,
             seniority=seniority,
         ),
-        repo=bundled_repository(),
+        repo=repo or bundled_repository(),
         resolver=bundled_policies(),
     )
 
@@ -205,8 +223,8 @@ def test_the_ccnl_clause_pays_its_own_holidays() -> None:
         (_NO_CLAUSE, 2026, 11, "2026-11-01,2026-11-01"),
         # 4 November alone, on the first Sunday of November 2027.
         (_NO_CLAUSE, 2027, 11, "2027-11-07"),
-        # The statutory holiday of an hourly-paid worker, without a daily
-        # divisor the engine applies.
+        # The statutory holiday of an hourly-paid worker whose CCNL sets no
+        # holiday hours, without a daily divisor the engine applies.
         (_EDILIZIA_OPERAI, 2027, 4, "2027-04-25"),
     ],
     ids=["no-clause", "november-fourth", "no-divisor"],
@@ -215,13 +233,27 @@ def test_an_unsourced_holiday_records_the_limitation(
     ccnl: tuple[str, str], year: int, month: int, days: str
 ) -> None:
     """Nothing is paid, and the run records the limitation of the clause."""
-    result = _run(ccnl, year, month)
+    result = _run(ccnl, year, month, repo=_NoHolidayHours())
 
     assert _decisions(result) == [("not_paid", Decimal(0))]
     assert _quota(result) == 0
     assert _limited(result)
     (decision,) = (d for d in result.decisions if d.capability == CAPABILITY)
     assert dict(decision.inputs) == {"days": days}
+
+
+def test_holidays_paid_as_hours_take_no_sunday_quota() -> None:
+    """Edilizia art. 17: the holiday on a Sunday is in the holiday hours.
+
+    "Il trattamento economico per le festività di cui al punto 3) è dovuto
+    anche nel caso in cui tali festività coincidano con il sabato o la
+    domenica": 25 April 2027 is paid as 8 hours of the stated holidays.
+    """
+    result = _run(_EDILIZIA_OPERAI, 2027, 4)
+
+    assert _decisions(result) == []
+    assert _quota(result) == 0
+    assert not _limited(result)
 
 
 def test_a_holiday_the_clause_leaves_out_takes_the_law() -> None:

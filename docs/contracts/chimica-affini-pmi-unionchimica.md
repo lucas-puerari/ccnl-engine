@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 49 verified / 13 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 55 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -62,6 +62,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Overtime, night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement or overtime band. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Artt. 24, 25, 33, 37, 45 of the testo completo 2010 (Chimica - Concia e Settori accorpati), art. 46 of the renewal of 8 March 2019, art. 45 of the renewal of 5 December 2023 and the ipotesi of 23 February 2026, page images. | corrected | Art. 45: comporto of 215 or 260 working days over the last 1,095 days, paid 100% / 2/3 / 50% in working days; hospital stays out of the comporto up to 65 working days; the 2023 renewal leaves the life-saving therapies out of it. The file held a per-episode comporto of 365 days at 100%.<br>Art. 33: the tredicesima, the only additional month of the chimica-concia pay (art. 25).<br>Art. 46 (2019): the leave by the hour at half the average daily hours, the general criterion of art. 32 c. 1-ter.<br>Art. 17: overtime 10% from 38.5 to 48 weekly hours (from the average week from 1 May 2026), 30% beyond, holiday 50% and 70% past the 48th hour, night 50%, 60% the 49th hour and 75% the next; art. 24 divides the minimo, the scatti and the merit increases by 175. The file held 25%, 35% and 50% read from a secondary site.<br>Art. 37: 50% of the daily pay over 25 past 12 hours away, 35% after a month, 20% after two or for habitual travel, the level table without an overnight stay, travel hours at 50% absorbed by the indennità; coibenti diaria 46.48 / 77.47 from 2024. |
 
 ## Salary table
 
@@ -125,13 +126,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
 
-!!! warning "sickness_cumulation_window · sickness · impact unknown · open"
-    The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.
-
 !!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
     The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
 
@@ -194,13 +188,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `parental_leave` applies; the run takes the engine code path.
 
     **Remediation:** Resolved by the decision of 2026-11-15: the employer pays the whole rateo of the extra months.
-
-!!! warning "parental_hourly_ccnl_rule · parental_leave · impact unknown · open"
-    A parental leave by the hour follows the national CCNL rule on the hours of a day of leave (art. 32 c. 1-bis D.Lgs. 151/2001, work_rules.parental_hourly), or without one the general criterion of art. 32 c. 1-ter: half the average daily hours a day, two such days a day of leave, no cumulation with the nursing rests on the same day (INPS circ. 152/2015 par. 2.1-2.2). The run records this limitation while the bundle does not record the rule of the CCNL; a company or territorial agreement is the fact local_hourly_agreement of the event.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Source the collective rules on the leave by the hour of the CCNL (hours of a day of leave, cumulation) and apply them, then resolve this limitation.
 
 !!! note "disability_permit_tfr · disability_permits · impact unknown · resolved"
     The days of permit under L. 104/1992 art. 33 c. 3 keep the TFR base. Art. 33 c. 4 refers to art. 43 D.Lgs. 151/2001, which applies art. 34 c. 5: the days are paid and counted in the seniority; no primary source states their TFR base, and by the maintainer's decision of 2026-11-15 they stay in it, as payroll practice holds.
@@ -307,6 +294,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICESHIP. Apprendistato professionalizzante per sotto-inquadramento (D.Lgs. 81/2015). Durata massima 36 mesi, uniforme per tutti i livelli e sub-settori. Struttura: primo periodo (mesi 1-10) a 2 livelli sotto la destinazione; secondo periodo (mesi 11 a fine contratto) a 1 livello sotto la destinazione; al termine dell'apprendistato l'inquadramento finale è riconosciuto. Tre track modellati: professionalizzante_C_H (C-H, schema standard 2→1), professionalizzante_B (destinazione B: capped ad A per assenza di livelli inferiori, periodo unico), professionalizzante_A (destinazione A: resta ad A per tutta la durata). Fonte primaria: schede CNEL B018 direzionelavoro.it (ottobre 2023), voce (g) art. 1 Cap. I. Confermato invariato dal rinnovo 23/02/2026 (Confapi Padova circolare): apprendistato non oggetto di modifica.
     
     APPRENTICE SENIORITY (Art. 1 Disciplina dell'apprendistato, p. 4 of the renewal of 26 July 2016): the apprenticeship does not count for the institutes tied to seniority; no increment during it (seniority_increments.apprentice_amount 0.00).
+    
+    SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni, Durante tale ulteriore periodo di conservazione del posto di lavoro non decorrerà la retribuzione': the further 90 days keep the job and pay nothing, as the days past the comporto, which the engine pays with the INPS share alone. The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
     
 
 ## Raw data

@@ -17,8 +17,7 @@ silent), over the months of the period (or the clause's explicit accrual
 denominator); a part time is reduced by its
 hours; the absences of a month do not reduce it, though a text may pay the
 months "di effettiva prestazione"; a run whose employment period is not
-stated is paid none.  These readings are the engine limitation
-:data:`UNA_TANTUM`, unless the una tantum states the clause of each
+stated is paid none.  Every una tantum states the clause of each reading
 (:class:`~.models.UnaTantumReadings`).
 
 A clause that reduces the una tantum for the unpaid absences, the part
@@ -52,10 +51,9 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["UNA_TANTUM", "reductions_missing", "una_tantum_events", "unsourced"]
+__all__ = ["reductions_missing", "una_tantum_events"]
 
 #: Engine limitation of a run that pays, or would pay, an una tantum.
-UNA_TANTUM = "una_tantum_readings"
 _PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 _HALF_MONTH = 15
 _ZERO = Decimal(0)
@@ -83,6 +81,22 @@ def _months(first: date, last: date, days: int = _HALF_MONTH) -> list[tuple[int,
             months.append((year, month))
         year, month = (year + 1, 1) if month == 12 else (year, month + 1)
     return months
+
+
+def _served(una: UnaTantum, first: date, last: date) -> list[tuple[int, int]]:
+    """Return the months of the covered period the worker served.
+
+    Returns:
+        The months from ``first`` to ``last`` with
+        :attr:`UnaTantum.month_min_days` days of service; with
+        :attr:`UnaTantum.hired_by_day`, every month from the first, which
+        counts when the service starts by that day.
+    """
+    by_day = una.hired_by_day
+    if by_day is None:
+        return _months(first, last, una.month_min_days)
+    months = _months(first.replace(day=1), last, 1)
+    return months if first.day <= by_day else months[1:]
 
 
 def _ratio(request: PeriodCalculationRequest) -> Decimal:
@@ -167,7 +181,7 @@ def _installment(
     covered = _months(una.covers_from, una.covers_until, days)
     first = max(period.started_on, una.covers_from)
     last = min(period.ended_on or una.covers_until, una.covers_until)
-    served = _months(first, last, days) if first <= last else []
+    served = _served(una, first, last) if first <= last else []
     if not served:
         return ()
     months, ratio = Decimal(len(served)), _ratio(request)
@@ -233,12 +247,3 @@ def reductions_missing(
     return request.una_tantum_reduced_months is None and any(
         una.period_reductions for una in met
     )
-
-
-def unsourced(met: tuple[UnaTantum, ...]) -> bool:
-    """Return whether the run met an una tantum without its readings.
-
-    Returns:
-        ``True`` when the run takes the path of :data:`UNA_TANTUM`.
-    """
-    return any(una.readings is None for una in met)

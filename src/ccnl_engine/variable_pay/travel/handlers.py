@@ -14,7 +14,7 @@ from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
-from ccnl_engine.variable_pay.travel.rules import divided_band, travel_hours_pay
+from ccnl_engine.variable_pay.travel.rules import capped, divided_band, travel_hours_pay
 from ccnl_engine.working_time.travel.night.rules import night_amount
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
@@ -159,7 +159,8 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
         or (rules.outside_municipality_only and not event.outside_municipality)
     ):
         return _ZERO
-    special = fixed_amount(event, rules, terms.ruleset)
+    level = None if terms.hourly is None else terms.hourly.level_code
+    special = fixed_amount(event, rules, terms.ruleset, level)
     if special is not None:
         return special
     if rules.daily_share is not None:
@@ -249,12 +250,12 @@ def _handle_travel_allowance(
         msg = "the travel allowance rules of the tax year are not loaded"
         raise ValueError(msg)
     tfr_base = _tfr_base(event, ctx.ccnl_travel)
+    paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
     assessment = TravelAllowanceAssessment(
-        event,
+        paid,
         ctx.travel_allowance,
         ctx.tax_year,
-        _daily_amount(event, ctx.ccnl_travel)
-        + travel_hours_pay(event, ctx.ccnl_travel),
+        daily + travel_hours_pay(event, ctx.ccnl_travel, daily),
     )
     gross, taxable = assessment.gross, assessment.taxable
     tfr = {"none": _ZERO, "whole": gross, "above_exempt": taxable}[tfr_base]

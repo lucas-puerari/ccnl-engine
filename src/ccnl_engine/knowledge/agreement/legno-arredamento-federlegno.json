@@ -117,15 +117,21 @@
       },
       {
         "kind": "simplification",
-        "text": "RENEWAL 2026-2028 (ipotesi di accordo of 3 September 2026, pp. 52-53): the paga base from 1 September 2026 and the una tantum of 100.00 of December 2026 are modelled; the ipotesi is not yet a definitive text. Not modelled: the 39.00 a month at AS1 (parametro 134) from January 2027, to be riparametrato on the levels, and the IPCA increases of 1 January 2027 and 2028, which the parties will set in later meetings.",
         "capability": "base_salary",
         "monetary_impact": "yes",
+        "text": "RENEWAL 2026-2028 (ipotesi di accordo of 3 September 2026, https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf, sha256 3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68, pp. 52-53): the paga base from 1 September 2026, the una tantum of 100.00 of December 2026 and the 39.00 a month at AS1 (parametro 134) from January 2027, riparametrato on the levels into the paga base, are modelled. 'Nei mesi di gennaio 2027 e gennaio 2028, dopo la pubblicazione del dato IPCA generale dell'anno precedente da parte dell'ISTAT, le Parti si incontreranno e definiranno gli incrementi dei minimi contrattuali a valere dal 1° gennaio' (p. 52): the increases of 1 January 2027 and 2028 are not set yet.",
         "limitation": {
-          "variant": "renewal_2026_ipotesi",
+          "variant": "renewal_2026_ipca",
           "applies_when": {
-            "effective_from": "2026-09-01"
+            "trigger": "run",
+            "effective_from": "2027-01-01"
           },
-          "remediation": "Add the 39.00 riparametrato from January 2027 and the 2027 and 2028 IPCA tranches once set, check the definitive text, then remove this note."
+          "remediation": "Add the IPCA increases of the minimi the parties set in January 2027 (and January 2028) on paga base, contingenza, EDR and three aumenti periodici, with their source.",
+          "status": "awaiting_publication",
+          "awaited": {
+            "publication": "The increases of the minimi from 1 January 2027 that FederlegnoArredo and Feneal UIL, Filca CISL, Fillea CGIL set in January 2027 on the IPCA of 2026 published by ISTAT (ipotesi of 3 September 2026, p. 52)",
+            "expected_by": "2027-02-28"
+          }
         }
       },
       {
@@ -461,6 +467,36 @@
         "checked": [
           "work_rules.travel_allowance"
         ]
+      },
+      {
+        "id": "2026-12-07-ai-legno-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 21, 23 and 36 of the CCNL 2010 (FILCA CISL text layer) and the TRATTAMENTO ECONOMICO of the ipotesi of 3 September 2026, pp. 52-53 (page images).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+            "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+          }
+        ],
+        "findings": [
+          "The 39.00 at AS1 from January 2027, riparametrato as the 95.00 of September 2026, is added to the paga base; the IPCA increases of 2027 and 2028 await the parties' meeting.",
+          "Art. 23: a 26th of the monthly pay for the holidays of b), c) and d) on a Sunday, not on the compensatory rest day; 4 November absorbed in the reduction of hours (art. 21).",
+          "The una tantum of December 2026: hires by the 15th count their month, part time by the hours in force, no arrears; the tredicesima of art. 36 is the only additional month."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "work_rules.sunday_holidays",
+          "parameters.una_tantum",
+          "parameters.additional_months"
+        ]
       }
     ]
   },
@@ -481,9 +517,30 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-filca",
+                "title": "CCNL Legno, sughero, mobile, arredamento industria, testo 2010 (FILCA CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "85",
+              "section": "Art. 36 (ex 18) - Tredicesima mensilità",
+              "quote": "L'azienda è tenuta a corrispondere al lavoratore, in occasione della ricorrenza natalizia, una tredicesima mensilità di importo ragguagliato alla normale retribuzione percepita dal lavoratore stesso."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2023-07-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-legno-completeness"
+            },
+            "transformation": "13 monthly pays: twelve and the tredicesima of art. 36; the renewal of 20 June 2023 (in force 1 January 2023 - 31 December 2025) and the ipotesi of 3 September 2026 add no monthly pay. The una tantum of 2023 and 2026 are no monthly pay."
           }
         }
       ]
@@ -782,6 +839,7 @@
         "covers_from": "2026-01-01",
         "covers_until": "2026-08-31",
         "month_min_days": 16,
+        "hired_by_day": 15,
         "installments": [
           {
             "paid_in": "2026-12-01",
@@ -829,6 +887,89 @@
             "review_id": "2026-11-15-ai-legno-arredamento-federlegno-una-tantum"
           },
           "transformation": "100.00 at every level with the pay of December 2026, for January to August 2026; a hire 'fino al giorno 15 del mese' counts the month, approximated as 16 days of service in it."
+        },
+        "readings": {
+          "months": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+              },
+              "page": "52",
+              "section": "Trattamento economico, una tantum",
+              "quote": "Per i lavoratori assunti in tale periodo, l'importo sarà riparametrato sulla base dei mesi effettivamente lavorati e retribuiti (per i lavoratori assunti fino al giorno 15 del mese la quota afferente al mese è dovuta al 100%, per i lavoratori assunti dal giorno 16 non è dovuta)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-legno-completeness"
+            },
+            "transformation": "A worker hired before 1 January 2026 is owed the eight months whatever the absences; one hired in the period from the month of the hiring when hired by the 15th (hired_by_day 15), else from the next (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the reduction for the months not 'lavorati e retribuiti' concerns only the hires of the period, and a month of a hire is counted when paid)."
+          },
+          "part_time": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+              },
+              "page": "52",
+              "section": "Trattamento economico",
+              "quote": "Tutti gli importi come sopra determinati saranno riproporzionati, per i lavoratori con contratto di lavoro a tempo parziale, sulla base dell'orario effettivo in essere risultante dal contratto individuale."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-legno-completeness"
+            },
+            "transformation": "A part time is paid in proportion to the hours of the contract in force in the run of the payment."
+          },
+          "taxation": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+              },
+              "page": "52",
+              "section": "Trattamento economico, una tantum",
+              "quote": "Con la retribuzione del mese di dicembre 2026, ai lavoratori in forza alla data di erogazione, verrà erogata una somma una tantum, di medesimo importo per i vari livelli, omnicomprensiva di tutti gli istituti diretti ed indiretti ed esclusa dalla base di calcolo del TFR, del valore di € 100,00 lordi, a copertura del periodo 01.01.2026 – 31.08.2026."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-legno-completeness"
+            },
+            "transformation": "The months of January - August 2026, paid in December 2026: the same tax year, no arrears of earlier years; out of the TFR base."
+          }
         }
       }
     ]
@@ -929,7 +1070,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1301.59",
             "provenance": {
               "status": "verified",
@@ -957,6 +1098,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "1330.69",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1301.59 + 39.00 x 100 / 134 = 29.10 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -1190,7 +1363,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1540.24",
             "provenance": {
               "status": "verified",
@@ -1218,6 +1391,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "1574.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1540.24 + 39.00 x 119 / 134 = 34.63 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -1451,7 +1656,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1634.62",
             "provenance": {
               "status": "verified",
@@ -1479,6 +1684,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "1671.44",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1634.62 + 39.00 x 126.5 / 134 = 36.82 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -1706,7 +1943,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1728.95",
             "provenance": {
               "status": "verified",
@@ -1734,6 +1971,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "1767.95",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1728.95 + 39.00 x 134 / 134 = 39.00 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -1961,7 +2230,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1728.95",
             "provenance": {
               "status": "verified",
@@ -1989,6 +2258,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "1767.95",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1728.95 + 39.00 x 134 / 134 = 39.00 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -2221,7 +2522,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1804.61",
             "provenance": {
               "status": "verified",
@@ -2249,6 +2550,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "1845.36",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1804.61 + 39.00 x 140 / 134 = 40.75 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -2481,7 +2814,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1804.61",
             "provenance": {
               "status": "verified",
@@ -2509,6 +2842,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "1845.36",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1804.61 + 39.00 x 140 / 134 = 40.75 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -2735,7 +3100,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1899.74",
             "provenance": {
               "status": "verified",
@@ -2763,6 +3128,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "1942.67",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1899.74 + 39.00 x 147.5 / 134 = 42.93 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -2995,7 +3392,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1993.55",
             "provenance": {
               "status": "verified",
@@ -3023,6 +3420,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2038.66",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1993.55 + 39.00 x 155 / 134 = 45.11 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -3255,7 +3684,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1993.55",
             "provenance": {
               "status": "verified",
@@ -3283,6 +3712,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2038.66",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1993.55 + 39.00 x 155 / 134 = 45.11 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -3515,7 +3976,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1993.55",
             "provenance": {
               "status": "verified",
@@ -3543,6 +4004,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2038.66",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 1993.55 + 39.00 x 155 / 134 = 45.11 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -3775,7 +4268,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "2182.35",
             "provenance": {
               "status": "verified",
@@ -3803,6 +4296,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2231.83",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 2182.35 + 39.00 x 170 / 134 = 49.48 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -4035,7 +4560,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "2371.09",
             "provenance": {
               "status": "verified",
@@ -4063,6 +4588,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2424.93",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 2371.09 + 39.00 x 185 / 134 = 53.84 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -4296,7 +4853,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "2496.99",
             "provenance": {
               "status": "verified",
@@ -4324,6 +4881,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2553.74",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 2496.99 + 39.00 x 195 / 134 = 56.75 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -4557,7 +5146,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "2623.56",
             "provenance": {
               "status": "verified",
@@ -4585,6 +5174,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2683.22",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 2623.56 + 39.00 x 205 / 134 = 59.66 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -4818,7 +5439,7 @@
           },
           {
             "valid_from": "2026-09-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "2685.16",
             "provenance": {
               "status": "verified",
@@ -4846,6 +5467,38 @@
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2746.28",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "legno-ipotesi-2026-09-03",
+                  "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                  "published_on": "2026-09-03",
+                  "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                },
+                "page": "52-53",
+                "section": "Trattamento economico - importo dal gennaio 2027; parametri della tabella",
+                "quote": "A fronte degli incrementi di produttività e di flessibilità derivanti dalle innovazioni normative sviluppate nel presente Accordo, verrà riconosciuto, con decorrenza dal mese di gennaio 2027, un importo mensile di € 39,00 lordi al livello AS1 – parametro 134, da riparametrare su tutti i livelli."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T12:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-legno-completeness"
+              },
+              "transformation": "Paga base of 1 September 2026 2685.16 + 39.00 x 210 / 134 = 61.12 (riparametrato and rounded to the cent as the table of p. 53 rounds the 95.00 of September 2026: 70.90 at parametro 100). Added to the paga base (maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text does not place it, and in the paga base it enters every institute and the IPCA base of 2028)."
             }
           }
         ]
@@ -5371,7 +6024,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "ce362f61cd4524c79607ebf4e2dd473fe9fd3741711f00b2bb421e7fd2df0ad0",
+    "source_hash": "d2ff620917777bf3979507009f604bd280eb684a513840172971feeb04ebb3af",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6095,6 +6748,58 @@
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-legno-arredamento-federlegno-travel"
         }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "04-25",
+        "05-01",
+        "06-02",
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
+      ],
+      "divisor": "26",
+      "exclude_compensatory_rest_day": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-legno-industria-2010-filca",
+            "title": "CCNL Legno, sughero, mobile, arredamento industria, testo 2010 (FILCA CISL)",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          },
+          "page": "68",
+          "section": "Art. 23 (ex 9) - Festività nazionali e giorni festivi",
+          "quote": "Qualora una delle festività elencate ai punti b), c) e d) del primo comma cada di domenica, ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera pari a 1/26 della normale retribuzione mensile."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2010-05-12",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-legno-completeness"
+        },
+        "transformation": "The holidays of b) (25 April, 1 May, 2 June), c) (1 and 6 January, 15 August, 1 November, 8, 25 and 26 December, Easter Monday) and d) (the Santo Patrono of the place of the plant, EmployerProfile) on a Sunday: a 26th of the monthly pay; 'non è dovuto alcun compenso nel caso di coincidenza della festività col giorno di riposo compensativo'. The list is of the days 'considerati giorni festivi, salvo eventuali modifiche di legge': 4 October, a national holiday from 2026 (L. 151/2025), is in it (maintainer decision of 2026-11-17 on 4 October, read with the clause). 4 November is not paid on the Sunday: art. 21 (p. 66) pays its 1/26 'assorbito e ricompreso, nella retribuzione relativa al godimento della riduzione di orario'. The renewals of 2016, 2020, 2023 and 2026 do not change art. 23."
       }
     }
   }

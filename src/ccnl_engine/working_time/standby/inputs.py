@@ -36,6 +36,8 @@ class StandbyKind(StrEnum):
         WEEK_HOLIDAY: Week of 6 days with a public holiday.
         WEEK_HOLIDAY_REST_DAY: Week of 6 days with a public holiday and a
             rest day.
+        NIGHT: Night of standby spent at the workplace, paid a flat amount
+            each (``StandbyRules.night_rate``).
     """
 
     HOURS = "hours"
@@ -45,6 +47,7 @@ class StandbyKind(StrEnum):
     WEEK = "week"
     WEEK_HOLIDAY = "week_holiday"
     WEEK_HOLIDAY_REST_DAY = "week_holiday_rest_day"
+    NIGHT = "night"
 
 
 @dataclass(frozen=True)

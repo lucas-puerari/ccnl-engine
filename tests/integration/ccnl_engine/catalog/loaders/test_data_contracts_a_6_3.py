@@ -59,7 +59,7 @@ class TestLoadForzePoliziaOrdinamentoCivile:
         """Agente T3 monthly from 2024-01-01 = 1714.70 (param 105,25 x 195,50/12)."""
         ccnl = load_ccnl("forze-polizia-ordinamento-civile")
         lv = ccnl.level_by_code("AGENTE")
-        assert lv.base_salary.value_at(date(2026, 1, 1)) == Decimal("1714.70")
+        assert lv.base_salary.value_at(date(2024, 12, 31)) == Decimal("1714.70")
 
     def test_forze_polizia_ordinamento_civile_level_ordering(self) -> None:
         """AGENTE order 1, COMM_CAPO order 21; VICE_SOV > ASSISTENTE_CAPO."""
@@ -97,9 +97,8 @@ class TestLoadForzePoliziaOrdinamentoCivile:
                 assert len(lv.fixed_allowances) == 3
                 assert all(a.months_per_year == 13 for a in lv.fixed_allowances)
             if lv.code == "SOST_COMM_COORD":
-                assert (
-                    lv.fixed_allowances == ()
-                )  # Specific coordinator increment needs eligibility.
+                # The ruolo row plus the 12 euro of D.P.R. 57/2022 art. 5.
+                assert len(lv.fixed_allowances) == 3
 
     def test_forze_polizia_ordinamento_civile_tax_sector(self) -> None:
         """Contract declares PUBBLICA_AMMINISTRAZIONE tax sector."""

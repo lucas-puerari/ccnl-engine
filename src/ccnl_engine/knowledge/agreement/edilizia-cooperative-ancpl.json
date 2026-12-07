@@ -58,53 +58,22 @@
         "text": "10 LEVELS: 1-8 plus 7Q and 8Q (quadri). Levels 7Q/8Q share paga base with 7/8 but add Indennita' di Funzione = EUR 170.00/month (fixed, not varying by tranche)."
       },
       {
-        "kind": "simplification",
-        "text": "SENIORITY: Art. 83 (CCNL text 2000, p. 89) gives the scatti to 'l'impiegato' only (levels 2 to 8, 5 biennial scatti); the operai accrue the Anzianità professionale edile of Art. 69 (p. 78) through the Cassa Edile instead, paid out of a contribution 'a carico dei datori di lavoro, la cui misura sarà stabilita [...] con accordo tra le Organizzazioni territoriali'. The engine pays no scatti to a worker stated as operaio (seniority excluded_categories); the territorial APE contribution is not modelled, and a run of levels 1-4 that does not state the category still pays the impiegato scatti.",
+        "kind": "info",
         "capability": "seniority",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "operai_seniority_ape",
-          "applies_when": {
-            "trigger": "outside_input",
-            "levels": [
-              "1",
-              "2",
-              "3",
-              "4"
-            ],
-            "worker_categories": [
-              "operaio"
-            ]
-          },
-          "remediation": "Add the territorial APE contribution of the province (Cassa Edile) as an employer cost."
-        }
+        "text": "SENIORITY: Art. 83 (CCNL text 2000, p. 89) gives the scatti to 'l'impiegato' only (levels 2 to 8, 5 biennial scatti); the operai accrue the Anzianità professionale edile of Art. 69 (p. 78) through the Cassa Edile, paid out of a contribution 'a carico dei datori di lavoro, la cui misura sarà stabilita [...] con accordo tra le Organizzazioni territoriali'. The engine pays no scatti to a worker stated as operaio (seniority excluded_categories). The APE contribution is an employer contribution to the provincial Cassa Edile at the rate of the territorial agreement: a territorial fund the employer states with BilateralFundEvent (bilateral_funds), like the other provincial Cassa Edile contributions; the bundle holds no cooperative territorial agreement. A run of levels 1-4 that does not state the category pays the impiegato scatti."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL_MONTHS: 13 (Christmas bonus). The cooperative sector has a gratifica feriale component administered through the Cassa Edile (~8.5% of gross), not modelled. Engine uses 13 months consistent with the edilizia framework (review of 2026-10-30)"
+        "text": "ADDITIONAL_MONTHS: the impiegati and quadri are paid 14 months, the tredicesima of Art. 96 (by 20 December) and the premio annuo of Art. 97 (1 July to 30 June, paid on 30 June); the operai 12, their ferie and gratifica natalizia being the 18.5% accrued with the Cassa Edile (Art. 58). A run that states no category is paid as an impiegato."
       },
       {
-        "kind": "simplification",
-        "text": "CASSA EDILE: for blue-collar workers, holidays (8.5%) and Christmas bonus (10%) accrue through the Cassa Edile system. The employer_cost_annual underestimates by ~18.5% of gross for blue-collar workers.",
+        "kind": "info",
         "capability": "bilateral_funds",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "cassa_edile_accruals_missing",
-          "applies_when": {
-            "trigger": "owed",
-            "levels": [
-              "1",
-              "2",
-              "3",
-              "4"
-            ]
-          },
-          "remediation": "Model the operai with 12 monthly payments and the 18.5% Cassa Edile accrual (plus the provincial Cassa Edile contribution), as edilizia-ance does, then remove this limitation."
-        }
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 51: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 46 bis in cash and the 18.5% of Art. 58 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.2% of the base withheld from the net pay (Allegato C); both on the Art. 64 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 57 point 3. The provincial Cassa Edile contribution (Art. 73) and the APE contribution are set by the territorial agreements: the employer states them with BilateralFundEvent."
       },
       {
         "kind": "info",
-        "text": "INPS: reuses 2026-edilizia.json (proxy rates). Cassa Edile contribution (~18.5%) is separate and not included."
+        "text": "INPS: reuses 2026-edilizia.json. The 18.5% Cassa Edile accrual of the operai is in the INPS base (parameters.hourly_pay); the provincial Cassa Edile contributions are stated by the employer."
       },
       {
         "kind": "info",
@@ -125,42 +94,24 @@
         "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       },
       {
-        "kind": "simplification",
-        "text": "The 2000 text, Art. 98 (PDF p. 97), preserves an annual one-month award for clerical employees with 20 years of actual uninterrupted service at the same company or group by 30 April 1982 (hired no later than 30 April 1962). A worker still employed in 2026 could belong to this cohort; the rule cannot be dismissed solely for age. The award uses Art. 80 items 1–14 at their 30 April 1982 values and pays whole-month fractions on non-disciplinary departure. Continued force in the current agreement is not established by the cached 2000 text. The missing calculation is cohort eligibility, worker-specific frozen pay and annual/departure payment; current salary cannot replace the frozen base.",
+        "kind": "info",
         "capability": "base_salary",
+        "text": "PREMIO FEDELTÀ: Art. 98 (CCNL text 2000, p. 97) keeps 'ad personam' an annual month, on the Art. 80 items 1-14 at their values of 30 April 1982, for the impiegati who by then had 20 years of uninterrupted service with the same company or group (hired by 30 April 1962), with twelfths on a non-disciplinary termination. A rare historical cohort: the employer states the award as a BonusEvent in the month of the hiring anniversary, from the frozen 1982 base of its records (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case))."
+      },
+      {
+        "kind": "simplification",
+        "capability": "sickness",
+        "text": "CASSA EDILE DURING SICKNESS AND INJURY (Art. 58, p. 63; Allegato C, p. 104): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all'operaio anche durante l'assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), 18.5% gross and 14.2% net for sickness, 7.4% and 5.7% on injury days 4-90, 4.6% and 3.6% from day 91. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "cooperative_legacy_loyalty",
+          "variant": "cassa_edile_sickness_accrual",
           "applies_when": {
-            "trigger": "outside_input"
+            "trigger": "run",
+            "worker_categories": [
+              "operaio"
+            ]
           },
-          "remediation": "Confirm continued force against the current agreement; for qualifying clerical workers supply the 30 April 1982 Art. 80 items 1–14 pay base and implement annual anniversary payment and whole-month pro rata on non-disciplinary departure."
-        },
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
-              "title": "Construction cooperatives collective agreement (2000)",
-              "kind": "associazione",
-              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
-              "published_on": "2000-02-09",
-              "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
-            },
-            "page": "97",
-            "section": "Art. 98 - Premio fedeltà",
-            "quote": "resta confermato il diritto al \"premio fedeltà\" per gli impiegati che al 30.4.82 avevano conseguito la prescritta anzianità ininterrotta ed effettiva di servizio di 20 anni presso la stessa azienda o gruppo aziendale"
-          },
-          "transformation": "A worker eligible in 1982 could still be employed in 2026; no present-day validity or worker-specific 1982 pay is established by this historical text.",
-          "extraction": {
-            "method": "ai",
-            "model": "claude-opus-5-5",
-            "verified_by": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-10T00:18:39Z",
-            "verified_at": "2026-11-10T00:18:39Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-10-ai-legacy-loyalty"
-          }
+          "remediation": "Accrue the Art. 58 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato C rates."
         }
       }
     ]
@@ -435,6 +386,42 @@
         "checked": [
           "work_rules.time_supplements.supplement_bands.hours_paid_apart"
         ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Operai and impiegati of the cooperative text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base, the overtime and supplement bands by category, the absence days, the APE and the premio fedeltà, against the signed 2000 text and the 2008 renewal.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          {
+            "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+            "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+          }
+        ],
+        "findings": [
+          "additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 96 tredicesima, Art. 97 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 58.",
+          "The operai were paid by the month without the 4.95% riposi annui (Art. 46 bis) and the 18.5% Cassa Edile accrual (Art. 58, net 14.2% of Allegato C): now paid by the hour like edilizia-ance.",
+          "The overtime bands rested on a secondary web page and the supplement bands on corrupted OCR quotes scoped to levels 1-4, which pay the operai rates to the impiegati of those levels: the bands are now by category, the operai rates of Art. 59 (2008, read from the page image) and the impiegati rates of Art. 90 (night 34%, night overtime 47%, shift 11%).",
+          "The APE and the provincial Cassa Edile contributions are territorial funds the employer states; the premio fedeltà of Art. 98 is a 1982 cohort the employer states as a bonus (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case))."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.additional_months",
+          "parameters.additional_months_by_category",
+          "parameters.hourly_pay",
+          "parameters.accrual_rule",
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_payment_day",
+          "work_rules.time_supplements",
+          "work_rules.absence_rules",
+          "coverage.notes"
+        ]
       }
     ]
   },
@@ -453,11 +440,33 @@
         {
           "valid_from": "2025-02-01",
           "valid_until": null,
-          "value": "13",
+          "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              },
+              "page": "96",
+              "section": "Art. 96 Tredicesima mensilità; Art. 97 Premio annuo",
+              "quote": "L'impresa deve corrispondere all'impiegato una 13a mensilità da computarsi sugli elementi di cui ai numeri dall'1 al 14 dell'art. 80. [...] Per l'anzianità di servizio maturata dal 1° luglio al 30 giugno dell'anno successivo è dovuta all'impiegato, non in prova, un premio annuo nella misura di 1 mensilità da computarsi sugli elementi di cui ai numeri da 1 a 14, art. 80. Il premio è erogato il 30 giugno d'ogni anno."
+            },
+            "transformation": "Impiegati and quadri: the tredicesima of Art. 96 and the premio annuo of one month of Art. 97, 14 monthly payments. The operai take the 12 of additional_months_by_category. A run that states no category is paid as an impiegato.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            }
           }
         }
       ]
@@ -595,19 +604,284 @@
             "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
           },
           "page": "96",
-          "section": "Art. 96 - Tredicesima mensilità",
-          "quote": "Nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno devono essere corrisposti tanti dodicesimi dell'ammontare della 13a mensilità per quanti sono i mesi di servizio prestato presso l'impresa. La frazione di mese non superiore ai 15 giorni non va considerata mentre deve essere considerata come mese intero la frazione di mese superiore ai 15 giorni."
+          "section": "Art. 96 and Art. 97, last comma",
+          "quote": "La frazione di mese non superiore ai 15 giorni non va considerata mentre deve essere considerata come mese intero la frazione di mese superiore ai 15 giorni."
         },
-        "transformation": "Fractions of a month of more than 15 days count as a whole month.",
+        "transformation": "A fraction of a month above 15 days counts as a whole month of the tredicesima and of the premio annuo; 15 days or fewer do not count.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-12-07T09:00:00Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-12-07T09:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-10-18-ai-accrual-rule"
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+        }
+      }
+    },
+    "additional_months_by_category": {
+      "operaio": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "12",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                  "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                  "published_on": "2000-02-09",
+                  "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+                },
+                "page": "62-63",
+                "section": "Art. 58 Accantonamenti presso la Cassa edile",
+                "quote": "Il trattamento economico spettante agli operai per le ferie (art. 55) e per la gratifica natalizia (art. 56) è assolto dall'impresa con la corresponsione di una percentuale complessiva del 18,5% calcolata sugli elementi della retribuzione di cui al punto 3) dell'art. 64, per tutte le ore di lavoro normale contrattuale [...] Tali importi sono accantonati al netto delle ritenute di legge secondo il criterio convenzionale individuato nell'allegato E al presente contratto."
+              },
+              "transformation": "Operai: twelve monthly payments by the employer; the ferie (Art. 55) and the gratifica natalizia (Art. 56) are the 18.5% of Art. 58 accrued with the Cassa Edile (parameters.hourly_pay.percentages CASSA_EDILE).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T09:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T09:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "thirteenth_payment_day": {
+      "month": 12,
+      "day": 20,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "published_on": "2000-02-09",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "96",
+          "section": "Art. 96 Tredicesima mensilità",
+          "quote": "Il pagamento di tale mensilità va, normalmente, effettuato non oltre il 20 dicembre."
+        },
+        "transformation": "The tredicesima of the impiegati is paid by 20 December.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T09:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 6,
+      "day": 28,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "published_on": "2000-02-09",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "96",
+          "section": "Art. 97 Premio annuo",
+          "quote": "Per l'anzianità di servizio maturata dal 1° luglio al 30 giugno dell'anno successivo è dovuta all'impiegato, non in prova, un premio annuo nella misura di 1 mensilità da computarsi sugli elementi di cui ai numeri da 1 a 14, art. 80. Il premio è erogato il 30 giugno d'ogni anno."
+        },
+        "transformation": "The premio annuo of the impiegati accrues from 1 July to 30 June and is paid on 30 June; the payment day is held on 28 June, the last day every month has, in the June run.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T09:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+        }
+      }
+    },
+    "hourly_pay": {
+      "categories": [
+        "operaio"
+      ],
+      "holiday_hours": "8",
+      "holiday_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "published_on": "2000-02-09",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "62",
+          "section": "Art. 57 Festività",
+          "quote": "Il trattamento economico per le festività di cui al punto 3), spettante all'operaio a norma di legge, è corrisposto direttamente dall'impresa, unitamente alla retribuzione del mese in cui cade la festività, nella misura di 8 ore degli emolumenti di cui al punto 3), art. 64, del presente contratto di lavoro."
+        },
+        "transformation": "For each holiday of point 3 stated by the caller, pay eight hourly quotas of the Art. 64 point 3 elements apart from the hours worked; the 4.95% of Art. 46 bis and the 18.5% of Art. 58 are computed on this treatment too. Under part time the hours are proportioned like the hourly divisor.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T09:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+        }
+      },
+      "percentages": [
+        {
+          "code": "RIPOSI_ANNUI",
+          "description": "Percentuale per i riposi annui (art. 46 bis)",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.0495"
+              }
+            ]
+          },
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "include_individual": true,
+          "include_territorial": true,
+          "settlement": "cash",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              },
+              "page": "54-55, 74",
+              "section": "Art. 46 bis Riposi annui; Art. 64 point 3",
+              "quote": "La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 3), art. 64 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall'impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui all'art. 46 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3), art. 57. [...] a) per gli operai che lavorano ad economia: - paga base di fatto; - indennità di contingenza; - ex-indennità territoriale di settore; [...] Paga base oraria di fatto: S'intende la paga attribuita all'operaio 'ad personam' (minimo contrattuale più eventuale superminimo)."
+            },
+            "transformation": "4.95% of the paga base di fatto (minimo plus superminimo), the ex contingenza and the territorial element (Art. 64 point 3 a) on the ordinary hours worked and the holiday treatment, paid with the pay of the period. Not on the EDR, which Art. 64 does not list. The 88 hours of permits are covered by it and not paid as hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "The 2008 renewal (p. 10) replaced only comma 9 of Art. 46 bis (when the permits are taken); the 2010 renewal (allegato 17) the same comma again."
+          }
+        },
+        {
+          "code": "CASSA_EDILE",
+          "description": "Accantonamento per ferie e gratifica natalizia presso la Cassa Edile (art. 58, allegato C)",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.185"
+              }
+            ]
+          },
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "include_individual": true,
+          "include_territorial": true,
+          "settlement": "cassa_edile",
+          "net_rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.142"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              },
+              "page": "62-63, 104, 74",
+              "section": "Art. 58 Accantonamenti presso la Cassa edile; Allegato C point 2; Art. 64 point 3",
+              "quote": "Il trattamento economico spettante agli operai per le ferie (art. 55) e per la gratifica natalizia (art. 56) è assolto dall'impresa con la corresponsione di una percentuale complessiva del 18,5% calcolata sugli elementi della retribuzione di cui al punto 3) dell'art. 64, per tutte le ore di lavoro normale contrattuale [...] Tali importi sono accantonati al netto delle ritenute di legge secondo il criterio convenzionale individuato nell'allegato E al presente contratto. [...] La percentuale complessiva va imputata per l'8,50% al trattamento economico per ferie e per il 10% alla gratifica natalizia. [...] L'importo che deve essere accantonato presso la Cassa edile è pari al 14,2%, computato sulla stessa retribuzione lorda su cui si calcola la maggiorazione di cui all'art. 58."
+            },
+            "transformation": "18.5% (8.50% ferie, 10% gratifica natalizia) of the Art. 64 point 3 elements on the ordinary hours worked and the holiday treatment: a gross earning in the INPS, IRPEF and TFR bases, not paid to the worker; 14.2% of the same base is withheld from the net pay and accrued with the Cassa Edile (Allegato C, which Art. 58 calls allegato E). Not on the EDR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "The 2008 renewal (p. 13) restates Art. 58 with the same 18.5% and the same split; the 2010-2025 renewals do not amend it. The accrual during sickness and injury (Allegato C point 1) is not modelled apart."
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "published_on": "2000-02-09",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "59",
+          "section": "Art. 51 Minimi di paga base oraria e indennità di contingenza",
+          "quote": "Agli operai il cui rapporto di lavoro è disciplinato dal presente contratto sono applicabili, senza distinzione di sesso, i minimi di paga base oraria di cui alla tabella allegato A che forma parte integrante del presente contratto. I valori orari di paga base e della indennità di contingenza si ottengono dividendo per 173."
+        },
+        "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 58 and the 4.95% of Art. 46 bis cover them.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T09:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
         }
       }
     }
@@ -2847,13 +3121,13 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "ec9118f2de18015e8a74c0882b5ecb7cdc01c44458ced97efd2369d9099cb3c3",
+    "source_hash": "f075d1d2814624b9a93ed96c5777b124c3c4534edd98e02e656d1b6a9bc96676",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2863,9 +3137,8 @@
             "periods": [
               {
                 "valid_from": "2025-02-01",
-                "value": 0.35,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.35"
               }
             ]
           },
@@ -2873,57 +3146,126 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
               },
-              "section": "Art. straordinario — maggiorazione 35%"
+              "page": "64-65, 93",
+              "section": "Art. 59 (operai), voce 1; Art. 90 (impiegati)",
+              "quote": "1) lavoro straordinario diurno 35% [...] lavoro straordinario diurno 35%"
             },
+            "transformation": "35% for the operai (2008, Art. 59) and the impiegati (2000, Art. 90).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Same rate in the renewal of 24 June 2008 (Art. 59, p. 15) and in the later renewals, which amend only the second comma of Art. 59."
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "code": "OT_NOTTURNO_OPERAI",
+          "description": "Straordinario notturno (operai)",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2025-02-01",
-                "value": 0.4,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.40"
               }
             ]
           },
           "applies_to_kinds": [
             "night"
           ],
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
               },
-              "section": "Art. straordinario — maggiorazione 40%"
+              "page": "15",
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 9",
+              "quote": "9) lavoro notturno straordinario: 40%"
             },
+            "transformation": "40% for the operai.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_IMPIEGATI",
+          "description": "Straordinario notturno (impiegati)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.47"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              },
+              "page": "92-93",
+              "section": "Art. 90 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "lavoro straordinario notturno 47%"
+            },
+            "transformation": "47% for the impiegati and quadri.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
             }
           }
         },
@@ -2935,9 +3277,8 @@
             "periods": [
               {
                 "valid_from": "2025-02-01",
-                "value": 0.55,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.55"
               }
             ]
           },
@@ -2945,22 +3286,32 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
               },
-              "section": "Art. straordinario — maggiorazione 55%"
+              "page": "64-65, 93",
+              "section": "Art. 59 (operai), voce 3; Art. 90 (impiegati)",
+              "quote": "3) lavoro festivo straordinario 55% [...] lavoro festivo straordinario 55%"
             },
+            "transformation": "55% for the operai and the impiegati.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Same rate in the renewal of 24 June 2008 (Art. 59, p. 15) and in the later renewals, which amend only the second comma of Art. 59."
           }
         },
         {
@@ -2971,9 +3322,8 @@
             "periods": [
               {
                 "valid_from": "2025-02-01",
-                "value": 0.7,
-                "provenance": null,
-                "valid_until": null
+                "valid_until": null,
+                "value": "0.70"
               }
             ]
           },
@@ -2981,40 +3331,53 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-cooperative-rinnovo-21022025",
-                "title": "CCNL Edilizia Cooperative — Rinnovo 21/02/2025 (Legacoop/Confcooperative/AGCI + FILLEA/FILCA/FENEAL)",
-                "kind": "tabella_retributiva",
-                "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/"
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
               },
-              "section": "Art. straordinario — maggiorazione 70%"
+              "page": "64-65, 93",
+              "section": "Art. 59 (operai), voce 11; Art. 90 (impiegati)",
+              "quote": "11) lavoro festivo notturno straordinario 70% [...] lavoro notturno festivo straordinario 70%"
             },
+            "transformation": "70% for the operai and the impiegati.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-18T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Same rate in the renewal of 24 June 2008 (Art. 59, p. 15) and in the later renewals, which amend only the second comma of Art. 59."
           }
         }
       ],
       "supplement_bands": [
         {
-          "code": "U_DAY_SHIFT_1",
-          "description": "Operai: lavoro diurno in turni regolari avvicendati.",
-          "work": "day_shift",
+          "code": "OP_NOTTURNO",
+          "description": "Operai: lavoro notturno non compreso in turni regolari avvicendati (ore 22-6)",
+          "work": "night",
           "rate": {
             "periods": [
               {
-                "valid_from": "2008-06-24",
+                "valid_from": "2025-02-01",
                 "valid_until": null,
-                "value": "0.09"
+                "value": "0.28"
               }
             ]
           },
           "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
             "status": "verified",
             "location": {
@@ -3026,183 +3389,41 @@
                 "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
               },
               "page": "15",
-              "section": "Allegato 9, Art. 59, operai, voce 5",
-              "quote": "5 ) avorodiurnocomoreso in tumi resolariavvicendati: 9%"
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 4",
+              "quote": "4) lavoro notturno non compreso in turni regolari avvicendati: 28%"
             },
-            "transformation": "Operai: lavoro diurno in turni regolari avvicendati. The rates are those of the operai (levels 1 to 4). Hours paid apart: false (p. 15; 13: \"5) lavoro diurno compreso in turni regolari avvicendati: 9% […] le maggiorazioni sulla retribuzione per lavoro normale o notturno;\").",
+            "transformation": "28%. Ordinary hours: the pay of the hours is the hourly or monthly pay itself, the band adds the maggiorazione only.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2008-06-24",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "verified_at": "2026-12-07T09:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-edilizia-cooperative-ancpl-time-supplements"
-            }
-          },
-          "levels": [
-            "1",
-            "2",
-            "3",
-            "4"
-          ]
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
         },
         {
-          "code": "U_NIGHT_SHIFT_2",
-          "description": "Operai: lavoro notturno in turni regolari avvicendati; OCR del PDF legge 't2%' per 12%.",
-          "work": "night_shift",
+          "code": "OP_NOTTURNO_GUARDIANO",
+          "description": "Operai: lavoro notturno del guardiano",
+          "work": "night",
           "rate": {
             "periods": [
               {
-                "valid_from": "2008-06-24",
-                "valid_until": null,
-                "value": "0.12"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
-                "title": "rinnovo edilizia coop 24 06 08",
-                "kind": "associazione",
-                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
-                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
-              },
-              "page": "15",
-              "section": "Allegato 9, Art. 59, operai, voce 6",
-              "quote": "avoronotturnocolÌpresoin turni regolariawicendati: t2%"
-            },
-            "transformation": "Operai: lavoro notturno in turni regolari avvicendati; OCR del PDF legge 't2%' per 12%. The rates are those of the operai (levels 1 to 4). Hours paid apart: false (p. 15; 13: \"6) lavoro notturno compreso in turni regolari avvicendati: 12% […] le maggiorazioni sulla retribuzione per lavoro normale o notturno;\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2008-06-24",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-edilizia-cooperative-ancpl-time-supplements"
-            }
-          },
-          "levels": [
-            "1",
-            "2",
-            "3",
-            "4"
-          ]
-        },
-        {
-          "code": "U_HOLIDAY_5",
-          "description": "Operai: lavoro festivo ordinario.",
-          "work": "holiday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2008-06-24",
-                "valid_until": null,
-                "value": "0.45"
-              }
-            ]
-          },
-          "hours_paid_apart": true,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
-                "title": "rinnovo edilizia coop 24 06 08",
-                "kind": "associazione",
-                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
-                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
-              },
-              "page": "15",
-              "section": "Allegato 9, Art. 59, operai, voce 2",
-              "quote": "2) lavorofcstivo: 45%"
-            },
-            "transformation": "Operai: lavoro festivo ordinario. The rates are those of the operai (levels 1 to 4). Hours paid apart: true (p. 13: \"la retribuzione e la maggiorazione per lavoro normale festivo;\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2008-06-24",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-edilizia-cooperative-ancpl-time-supplements"
-            }
-          },
-          "levels": [
-            "1",
-            "2",
-            "3",
-            "4"
-          ]
-        },
-        {
-          "code": "U_NIGHT_HOLIDAY_6",
-          "description": "Operai: lavoro festivo notturno ordinario.",
-          "work": "night_holiday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2008-06-24",
-                "valid_until": null,
-                "value": "0.50"
-              }
-            ]
-          },
-          "hours_paid_apart": true,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
-                "title": "rinnovo edilizia coop 24 06 08",
-                "kind": "associazione",
-                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
-                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
-              },
-              "page": "15",
-              "section": "Allegato 9, Art. 59, operai, voce 10",
-              "quote": "l0) lavorofèstvo notturno: 50%"
-            },
-            "transformation": "Operai: lavoro festivo notturno ordinario. The rates are those of the operai (levels 1 to 4). Hours paid apart: true (p. 15; 13: \"10) lavoro festivo notturno: 50% […] la retribuzione e la maggiorazione per lavoro normale festivo;\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2008-06-24",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-edilizia-cooperative-ancpl-time-supplements"
-            }
-          },
-          "levels": [
-            "1",
-            "2",
-            "3",
-            "4"
-          ]
-        },
-        {
-          "code": "U_SUNDAY_7",
-          "description": "Operai: domenica con riposo compensativo, esclusi i turnisti.",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2008-06-24",
+                "valid_from": "2025-02-01",
                 "valid_until": null,
                 "value": "0.08"
               }
             ]
           },
           "hours_paid_apart": false,
+          "role": "guardiano",
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
             "status": "verified",
             "location": {
@@ -3214,29 +3435,540 @@
                 "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
               },
               "page": "15",
-              "section": "Allegato 9, Art. 59, operai, voce 12",
-              "quote": "l2) larorodorncnicalc csclucii lumi\\li: cL'nrino\\ocompcn5drivo, 8%"
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 7",
+              "quote": "7) lavoro notturno del guardiano: 8%"
             },
-            "transformation": "Operai: domenica con riposo compensativo, esclusi i turnisti. The rates are those of the operai (levels 1 to 4). Hours paid apart: false (p. 15: \"Per lavoro festivo si intende quello prestato nei giorni festivi di cui all'art. 57, escluso il lavoro domenicale con riposo compensativo. […] 12) lavoro domenicale con riposo compensativo, esclusi i turnisti: 8%\").",
+            "transformation": "8% for the guardiano (Employment.roles 'guardiano'). Ordinary hours: the pay of the hours is the hourly or monthly pay itself, the band adds the maggiorazione only.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2008-06-24",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "verified_at": "2026-12-07T09:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-edilizia-cooperative-ancpl-time-supplements"
-            }
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
+        },
+        {
+          "code": "OP_NOTTURNO_CONTINUATIVO",
+          "description": "Operai: lavoro notturno continuativo di costruzione o riparazione eseguibile solo di notte",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.16"
+              }
+            ]
           },
-          "levels": [
-            "1",
-            "2",
-            "3",
-            "4"
-          ]
+          "hours_paid_apart": false,
+          "role": "notturno_continuativo",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "15",
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 8",
+              "quote": "8) lavoro notturno a carattere continuativo di operai che compiono lavori di costruzione o di riparazione che possono eseguirsi esclusivamente di notte 16%"
+            },
+            "transformation": "16% for the operai on continuous night work (Employment.roles 'notturno_continuativo'). Ordinary hours: the pay of the hours is the hourly or monthly pay itself, the band adds the maggiorazione only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
+        },
+        {
+          "code": "OP_TURNO_DIURNO",
+          "description": "Operai: lavoro diurno in turni regolari avvicendati",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.09"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "15",
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 5",
+              "quote": "5) lavoro diurno compreso in turni regolari avvicendati: 9%"
+            },
+            "transformation": "9%. Ordinary hours: the pay of the hours is the hourly or monthly pay itself, the band adds the maggiorazione only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
+        },
+        {
+          "code": "OP_TURNO_NOTTURNO",
+          "description": "Operai: lavoro notturno in turni regolari avvicendati",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.12"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "15",
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 6",
+              "quote": "6) lavoro notturno compreso in turni regolari avvicendati: 12%"
+            },
+            "transformation": "12%. Ordinary hours: the pay of the hours is the hourly or monthly pay itself, the band adds the maggiorazione only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
+        },
+        {
+          "code": "OP_FESTIVO",
+          "description": "Operai: lavoro festivo",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "15",
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 2",
+              "quote": "2) lavoro festivo: 45%"
+            },
+            "transformation": "45%. The hours worked on a holiday are paid on top of the treatment of the festività (Art. 57, 8 hours) and outside the 18.5% and 4.95% bases (Art. 58: 'retribuzione e maggiorazione per lavoro normale festivo').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
+        },
+        {
+          "code": "OP_FESTIVO_NOTTURNO",
+          "description": "Operai: lavoro festivo notturno",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "15",
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 10",
+              "quote": "10) lavoro festivo notturno: 50%"
+            },
+            "transformation": "50%. The hours worked on a holiday are paid on top of the treatment of the festività (Art. 57, 8 hours) and outside the 18.5% and 4.95% bases (Art. 58: 'retribuzione e maggiorazione per lavoro normale festivo').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
+        },
+        {
+          "code": "OP_DOMENICA_RIPOSO",
+          "description": "Operai: lavoro domenicale con riposo compensativo, esclusi i turnisti",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.08"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "excludes_periodic_shift": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-fenealuil-it-sites-default-files-rinnovo-edilizia-coop-24-06-08-pdf",
+                "title": "rinnovo edilizia coop 24 06 08",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+                "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+              },
+              "page": "15",
+              "section": "Art. 59 Lavoro straordinario, notturno e festivo (operai), voce 12",
+              "quote": "12) lavoro domenicale con riposo compensativo, esclusi i turnisti: 8%"
+            },
+            "transformation": "8% on the Sunday worked with a compensatory rest, not for the shift workers; Art. 59 does not count it as lavoro festivo ('escluso il lavoro domenicale con riposo compensativo'). Ordinary hours: the pay of the hours is the hourly or monthly pay itself, the band adds the maggiorazione only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            },
+            "note": "Quote transcribed from the page image: the text layer of the scan is a corrupted OCR. Rates unchanged by the 2010, 2014, 2018, 2022 and 2025 renewals, which amend only the second comma of Art. 59 (2025, allegato 6: the 250 yearly hours)."
+          }
+        },
+        {
+          "code": "IMP_NOTTURNO",
+          "description": "Impiegati: lavoro notturno non compreso in turni periodici (ore 22-6)",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.34"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              },
+              "page": "92-93",
+              "section": "Art. 90 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "lavoro notturno non compreso in turni periodici 34%"
+            },
+            "transformation": "34%. Ordinary hours: the pay of the hours is the hourly or monthly pay itself, the band adds the maggiorazione only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            }
+          }
+        },
+        {
+          "code": "IMP_TURNO_NOTTURNO",
+          "description": "Impiegati: lavoro notturno compreso in turni periodici",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.11"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              },
+              "page": "92-93",
+              "section": "Art. 90 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "lavoro notturno compreso in turni periodici 10% [...] A decorrere dall'1.7.01 la percentuale di cui al punto 5 è pari all'11%."
+            },
+            "transformation": "11% since 1 July 2001 (point 5). Ordinary hours: the pay of the hours is the hourly or monthly pay itself, the band adds the maggiorazione only.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            }
+          }
+        },
+        {
+          "code": "IMP_FESTIVO",
+          "description": "Impiegati: lavoro festivo",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              },
+              "page": "92-93",
+              "section": "Art. 90 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "lavoro festivo 45%"
+            },
+            "transformation": "45%; the hours themselves are paid on top by L. 260/1949 art. 5, the text being silent.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            }
+          }
+        },
+        {
+          "code": "IMP_FESTIVO_NOTTURNO",
+          "description": "Impiegati: lavoro festivo notturno escluso quello in turni periodici",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                "published_on": "2000-02-09",
+                "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              },
+              "page": "92-93",
+              "section": "Art. 90 Lavoro straordinario, notturno e festivo (impiegati)",
+              "quote": "lavoro festivo notturno escluso quello compreso in turni periodici 50%"
+            },
+            "transformation": "50%; the hours themselves are paid on top by L. 260/1949 art. 5, the text being silent.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T09:00:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+            }
+          }
         }
-      ]
+      ],
+      "hourly_base_excluded": [
+        "EDR"
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "published_on": "2000-02-09",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "65, 74, 93, 88",
+          "section": "Art. 59, Art. 64 point 3 (operai); Art. 90, Art. 80 (impiegati)",
+          "quote": "Le suddette percentuali vengono calcolate, per gli operai che lavorano ad economia, sugli elementi della retribuzione di cui al punto 3), art. 64; [...] a) per gli operai che lavorano ad economia: - paga base di fatto; - indennità di contingenza; - ex-indennità territoriale di settore; [...] Paga base oraria di fatto: S'intende la paga attribuita all'operaio 'ad personam' (minimo contrattuale più eventuale superminimo). [...] Le percentuali di cui sopra vanno calcolate sulla quota oraria degli elementi di cui ai punti 1, 2, 3, 4, 5, 7, 8 e 9 dell'art. 80. [...] Per determinare la quota oraria dei singoli elementi del trattamento economico globale, assunti a base di calcolo per i vari istituti contrattuali, si divide l'importo mensile degli elementi stessi per 173."
+        },
+        "transformation": "Operai: paga base di fatto, ex contingenza and the territorial element over 173. Impiegati: Art. 80 items 1-5, 7-9 (minimo, contingenza, ex premio di produzione territoriale, superminimi, indennità di funzione, scatti, continuous premiums) over 173. Both are the monthly pay chain without the EDR, which neither list names; the operai have no scatti.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T09:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+        }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+              "published_on": "2000-02-09",
+              "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+            },
+            "page": "74, 93",
+            "section": "Art. 64 point 2; Art. 90",
+            "quote": "Paga base oraria di fatto: S'intende la paga attribuita all'operaio 'ad personam' (minimo contrattuale più eventuale superminimo). [...] Le percentuali di cui sopra vanno calcolate sulla quota oraria degli elementi di cui ai punti 1, 2, 3, 4, 5, 7, 8 e 9 dell'art. 80."
+          },
+          "transformation": "The superminimo ad personam is in the paga base di fatto of the operai and in Art. 80 item 5 of the impiegati: the individual elements enter the hour.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T09:00:00Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T09:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+          }
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -3331,6 +4063,37 @@
             "verification_status": "verified",
             "review_id": "2026-12-05-ai-edilizia-cooperative-ancpl-travel-basis"
           }
+        }
+      }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "published_on": "2000-02-09",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "88, 59",
+          "section": "Art. 80 last comma; Art. 51",
+          "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale, assunti a base di calcolo per i vari istituti contrattuali, si divide l'importo mensile degli elementi stessi per 173. [...] I valori orari di paga base e della indennità di contingenza si ottengono dividendo per 173."
+        },
+        "transformation": "The hourly quota is 1/173 of the monthly elements for the impiegati (Art. 80) and the operai (Art. 51); an unjustified absence of a day takes 8 hours of the 40-hour week (Art. 46).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T09:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
         }
       }
     }

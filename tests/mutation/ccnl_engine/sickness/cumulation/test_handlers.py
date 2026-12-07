@@ -25,7 +25,7 @@ from ccnl_engine.sickness.cumulation.handlers import (
     year_issues,
 )
 from ccnl_engine.sickness.cumulation.results import CumulationReport
-from ccnl_engine.sickness.integration.models import SicknessSeniorityBand
+from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.term.rules import SicknessTerms
 

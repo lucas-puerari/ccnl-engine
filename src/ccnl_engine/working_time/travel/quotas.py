@@ -121,7 +121,8 @@ def share_amount(
         times ``monthly`` over the divisor, less the discount of a day
         without an overnight stay; zero when the hiring letter provides for
         the travel and the CCNL then pays none; times the quotas of the
-        mission when the CCNL counts them.  An event that does not
+        mission when the CCNL counts them; nothing for a day with an
+        overnight stay of a CCNL that pays the day trips only.  An event that does not
         state a fact the diaria depends on (``agreed_at_hiring``,
         ``overnight``, ``hours_away``) is rejected by :func:`_require`.
     """
@@ -130,8 +131,8 @@ def share_amount(
         if event.agreed_at_hiring:
             return _ZERO
     short = share_rules.short_trip(event, share, monthly)
-    if short is not None:
-        return short
+    if short is not None or share.overnight_pays_none:
+        return short or _ZERO
     rate = _rate(event, share)
     daily = rate * monthly / share.divisor
     if share.mission_quotas is not None:
@@ -267,13 +268,17 @@ def band_series(band: TravelAllowanceBand, event: TravelAllowanceEvent) -> TimeS
 
 
 def fixed_amount(
-    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, ruleset: str
+    event: TravelAllowanceEvent,
+    rules: CcnlTravelAllowance,
+    ruleset: str,
+    level: str | None = None,
 ) -> Decimal | None:
     """Return the amount of a day that bands and shares do not price.
 
     Returns:
         The overnight amount, else the share of the documented expenses,
-        else the quotas by meals and lodging; ``None`` when the CCNL has
+        else the quotas by meals and lodging, else the amount of the level
+        for a mission without an overnight stay; ``None`` when the CCNL has
         none of them, and the day is read on its bands or daily share.
     """
     amount = overnight_amount(event, rules, ruleset)
@@ -283,4 +288,6 @@ def fixed_amount(
         amount = share_rules.meal_day_amount(event, rules, ruleset)
     if amount is None and rules.quotas is not None:
         amount = quota_amount(event, rules.quotas, ruleset)
+    if amount is None and rules.daily_share is not None:
+        amount = share_rules.day_trip_amount(event, rules.daily_share, level)
     return amount

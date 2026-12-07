@@ -16,11 +16,7 @@ from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.hourly.services import upcoming_percentages
 from ccnl_engine.compensation.presence.rules import add_daily_presence
 from ccnl_engine.compensation.proration.services import run_proration
-from ccnl_engine.compensation.una_tantum.rules import (
-    UNA_TANTUM,
-    una_tantum_events,
-    unsourced,
-)
+from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.category.rules import resolve_worker_category
 from ccnl_engine.employment.contract.types import Permanent
@@ -119,9 +115,7 @@ def build_context(
     ratei = ratei_chain(
         request, contract, worker_category, change, (chain, settlements)
     )
-    una_tantum, met = una_tantum_events(request, contract.ccnl, payment.run_id.kind)
-    if unsourced(met):
-        chain = replace(chain, limitations=(*chain.limitations, UNA_TANTUM))
+    una_tantum, _ = una_tantum_events(request, contract.ccnl, payment.run_id.kind)
     if una_tantum:
         request = replace(request, events=(*request.events, *una_tantum))
     request, contract = _with_equalisation(request, contract, payment.run_id.kind)

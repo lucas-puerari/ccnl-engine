@@ -12,6 +12,7 @@ import pytest
 
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
 
 
 class TestLoadEdiliziaPmiConfapiAniem:
@@ -158,10 +159,12 @@ class TestLoadEdiliziaCooperativeAncpl:
         assert sorted_lvs[-1].code == "8Q"
 
     def test_edilizia_cooperative_ancpl_additional_months(self) -> None:
-        """Additional months is 13."""
+        """Impiegati 14 (Art. 96 and 97), operai 12 (Art. 58, Cassa Edile)."""
         ccnl = load_ccnl("edilizia-cooperative-ancpl")
         val = ccnl.parameters.additional_months.value_at(date(2026, 1, 1))
-        assert val == Decimal(13)
+        assert val == Decimal(14)
+        operai = ccnl.parameters.additional_months_by_category[WorkerCategory.OPERAIO]
+        assert operai.value_at(date(2026, 1, 1)) == Decimal(12)
 
     def test_edilizia_cooperative_ancpl_hourly_divisor(self) -> None:
         """Hourly divisor is 173."""
