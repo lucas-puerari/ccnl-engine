@@ -204,8 +204,10 @@ def _classify(
         return _Day(SickDayKind.BEYOND_COMPORTO, rate, rate, direct)
     if on_probation:
         return _Day(SickDayKind.INDEMNIFIED, rate, rate, direct, daily_share)
-    share = rules.ccnl.employer_share
+    share, sick = rules.ccnl.employer_share, rules.ccnl
     worker = max(ccnl.rate, rate) if share is None else rate + share * paid
+    if sick.rate_of_integration and ccnl.rate < sick.full_pay_integration_rate:
+        worker = rate + ccnl.rate * max(_ZERO, sick.full_pay_integration_rate - rate)
     worker = max(worker, rate + stay)
     return _Day(SickDayKind.INDEMNIFIED, rate, worker, direct, daily_share)
 

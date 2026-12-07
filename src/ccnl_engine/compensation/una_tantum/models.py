@@ -44,9 +44,9 @@ class UnaTantumReadings(BaseModel):
     The engine counts a month of the covered period from
     :attr:`UnaTantum.month_min_days` days of service, whatever the absences;
     reduces a part time by its hours; and taxes the share of the covered
-    months of earlier years apart, as arrears.  An una tantum that states
-    the clause of each reading is paid without the engine limitation
-    :data:`~ccnl_engine.compensation.una_tantum.rules.UNA_TANTUM`.
+    months of earlier years apart, as arrears.  Every una tantum states the
+    clause of each reading (the resolved engine limitation
+    ``una_tantum_readings``).
 
     Attributes:
         months: The counting of the months of service.
@@ -80,6 +80,12 @@ class UnaTantum(BaseModel):
         covers_until: Last day of the vacancy it pays for.
         month_min_days: Days of service that make a month of the covered
             period (ANAV: "la frazione superiore ai 15 giorni", 16).
+        hired_by_day: Day of the month by which a worker hired in the
+            covered period must start for that month to count (Legno
+            Federlegno 3 September 2026: "per i lavoratori assunti fino al
+            giorno 15 del mese la quota afferente al mese è dovuta al 100%,
+            per i lavoratori assunti dal giorno 16 non è dovuta"), in place
+            of :attr:`month_min_days`; ``None`` without such a rule.
         accrual_denominator: Divisor for each qualifying month, when the
             clause specifies fixed twelfths instead of the covered-month share.
             ``None`` uses the number of covered months.
@@ -100,8 +106,7 @@ class UnaTantum(BaseModel):
             and the hours of the run do not reduce it.
         installments: Its payments, in date order.
         provenance: The clause.
-        readings: The clauses of the readings the engine pays it with,
-            ``None`` while they are the open engine limitation.
+        readings: The clauses of the readings the engine pays it with.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -110,6 +115,7 @@ class UnaTantum(BaseModel):
     covers_from: date
     covers_until: date
     month_min_days: int = Field(default=15, ge=1, le=31)
+    hired_by_day: int | None = Field(default=None, ge=1, le=31)
     accrual_denominator: int | None = Field(default=None, ge=1)
     in_service_on: date | None = None
     permanent_only: bool = False
@@ -117,7 +123,7 @@ class UnaTantum(BaseModel):
     period_reductions: bool = False
     installments: tuple[UnaTantumInstallment, ...] = Field(min_length=1)
     provenance: RuleProvenance
-    readings: UnaTantumReadings | None = None
+    readings: UnaTantumReadings
 
     @model_validator(mode="after")
     def _check(self) -> Self:

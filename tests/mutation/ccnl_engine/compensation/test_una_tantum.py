@@ -39,13 +39,8 @@ from ccnl_engine import (
     PeriodResult,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.una_tantum.decisions import _status
-from ccnl_engine.compensation.una_tantum.rules import (
-    UNA_TANTUM,
-    una_tantum_events,
-    unsourced,
-)
-from ccnl_engine.decision.models import CalculationStatus, DecisionOrigin
+from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
+from ccnl_engine.decision.models import DecisionOrigin
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     Permanent,
@@ -59,6 +54,7 @@ from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
+_READINGS = "una_tantum_readings"
 _ENGINE = PayrollEngine.bundled()
 _BIENNIO = (Decimal(30_000), Decimal(32_000))
 
@@ -103,7 +99,7 @@ def test_may_2026_pays_the_whole_installment_apart() -> None:
     """Every covered month is of an earlier year."""
     result = _run(2026, 5)
     assert _arrears(result) == [("2025-04", "separate_taxation", Decimal("100.00"))]
-    assert UNA_TANTUM not in {lim.id for lim in result.limitations}
+    assert _READINGS not in {lim.id for lim in result.limitations}
 
 
 def test_september_2025_splits_2024_from_2025() -> None:
@@ -160,7 +156,7 @@ def test_no_payment_after_the_vacancy_or_without_the_period(
     """Hired after April 2025: owed nothing; not stated: incomplete, not zero."""
     result = _run(2026, 5, hired)
     assert _arrears(result) == []
-    assert UNA_TANTUM not in {lim.id for lim in result.limitations}
+    assert _READINGS not in {lim.id for lim in result.limitations}
     (decision,) = (d for d in result.decisions if d.capability == "una_tantum")
     assert (decision.status.value, decision.reason_code) == (status, reason)
     assert decision.amount == Decimal(0)
@@ -170,7 +166,7 @@ def test_a_month_without_an_installment_pays_none() -> None:
     """June 2026: no installment, no path."""
     result = _run(2026, 6)
     assert _arrears(result) == []
-    assert UNA_TANTUM not in {lim.id for lim in result.limitations}
+    assert _READINGS not in {lim.id for lim in result.limitations}
 
 
 def test_the_run_traces_the_una_tantum_it_pays() -> None:
@@ -184,17 +180,3 @@ def test_the_run_traces_the_una_tantum_it_pays() -> None:
     code = str(decision.inputs["una_tantum"])
     assert decision.rule.endswith(f"parameters.una_tantum[{code}]")
     assert decision.source is not None
-
-
-def test_an_una_tantum_without_its_readings_stays_provisional() -> None:
-    """The same una tantum without its readings is the path, provisional."""
-    una = load_ccnl("agenti-immobiliari-fiaip").parameters.una_tantum[0]
-    unread = una.model_copy(update={"readings": None})
-    request = cast(
-        "PeriodCalculationRequest",
-        SimpleNamespace(employment_period=None),
-    )
-
-    assert _status(request, (una, unread)) == (CalculationStatus.PROVISIONAL, None)
-    assert unsourced((una, unread))
-    assert not unsourced((una,))

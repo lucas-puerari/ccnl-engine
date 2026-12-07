@@ -141,7 +141,7 @@
       "variant": "apprenticeship_pct_components",
       "summary": "A percentage apprenticeship reduces every fixed allowance whose apprenticeship_pct_relevant flag the data leaves at its default, together with the base salary. Whether the CCNL applies the percentage to that allowance (an EDR, a contingenza, a function allowance) was not sourced. The run is affected when such an allowance is in the apprentice's pay.",
       "monetary_impact": "unknown",
-      "status": "open",
+      "status": "resolved",
       "rulesets": [
         "lapidei-industria"
       ],
@@ -152,7 +152,7 @@
         ]
       },
       "source": "ccnl_engine.apprenticeship.rules (percentage track chain)",
-      "remediation": "Source, for each CCNL, the elements the apprenticeship percentage applies to and set apprenticeship_pct_relevant on every allowance; the limitation then no longer applies to its runs."
+      "remediation": "Resolved on 2026-12-07: no bundled CCNL pays a percentage apprenticeship with an allowance whose apprenticeship_pct_relevant flag is left at its default; Lapidei industria, the last one, pays the under-classification of its 2013 renewal. A CCNL that adds such a track declares the flags of its allowances."
     },
     {
       "id": "sickness_inps_daily_base",
@@ -3254,7 +3254,7 @@
       "variant": "una_tantum_readings",
       "summary": "The una tantum of a renewal is paid from the CCNL data with readings no text read settles in full: a month of service in the covered period counts with the days of the una tantum (15 when the text is silent), over the months of the period; the absences of a month do not reduce it, though a text may pay the months 'di effettiva prestazione'; a part time is paid in proportion to its hours; a run without the employment period is paid none; the share of the covered months of earlier years is taxed apart as arrears.",
       "monetary_impact": "unknown",
-      "status": "open",
+      "status": "resolved",
       "rulesets": [
         "legno-arredamento-federlegno"
       ],
@@ -3262,7 +3262,7 @@
         "trigger": "path"
       },
       "source": "ccnl_engine.compensation.una_tantum.rules.una_tantum_events; CCNL agenti immobiliari FIAIP 19 May 2025 art. 163 (pp. 97-98, sha256 560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5)",
-      "remediation": "Source the counting of the months, the part time and the taxation of each una tantum from its agreement, then resolve this limitation."
+      "remediation": "Resolved on 2026-12-07: every bundled una tantum states the clause of each reading (UnaTantum.readings is required); Legno arredamento Federlegno, the last one without them, states those of the ipotesi of 3 September 2026."
     },
     {
       "id": "sunday_holiday_ccnl_clause",
@@ -3273,8 +3273,7 @@
       "status": "open",
       "rulesets": [
         "edilizia-ance",
-        "edilizia-pmi-confapi-aniem",
-        "legno-arredamento-federlegno"
+        "edilizia-pmi-confapi-aniem"
       ],
       "applies_when": {
         "trigger": "path"

@@ -17,6 +17,7 @@ from ccnl_engine.sickness.comporto.models import (
     ProlongedComporto,
     check_windows,
 )
+from ccnl_engine.sickness.cumulation.exclusions import CountExclusions
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.integration.band.models import (
@@ -31,34 +32,10 @@ from ccnl_engine.sickness.integration.condition.models import (
 )
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
 from ccnl_engine.sickness.integration.share import FixedTermDailyShare
+from ccnl_engine.sickness.integration.tier import SicknessTier
 from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
-
-
-class SicknessTier(BaseModel):
-    """One month-gated sick-pay integration tier.
-
-    When the total sick days in the episode fall within
-    ``[month_from, month_until)`` calendar months (30 days each), the
-    ``integration_rate`` applies instead of ``full_pay_integration_rate``.
-    Tiers are evaluated in descending order of ``month_from``; the first
-    matching tier wins.  Use :attr:`SicknessRules.full_pay_integration_rate`
-    as the flat fallback when no tier matches or when cumulative context is
-    not available.
-
-    Attributes:
-        month_from: First month (1-indexed) in which this tier applies.
-        month_until: First month in which this tier no longer applies
-            (exclusive upper bound).  ``None`` means open-ended.
-        integration_rate: Target fraction of gross daily pay for this tier.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    month_from: int = Field(ge=1)
-    month_until: int | None = Field(default=None, ge=2)
-    integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
 
 
 class SicknessCumulation(BaseModel):
@@ -99,6 +76,8 @@ class SicknessCumulation(BaseModel):
             limits grow for an episode of an attested disability
             (``SeriousIllnessKind.ATTESTED_DISABILITY``; Assaeroporti G34
             point 10: 0.30), the days rounded up; ``None`` for none.
+        excluded_from_counts: The other absences both counts leave out, if
+            the CCNL says so (Esercizi cinematografici art. 64).
         fixed_term_comporto_days: Comporto of a fixed-term worker, when the
             CCNL caps it below the band's (Alimentari art. 47: 4 months).
         hospital_restart_day: Day of a hospital stay from which the
@@ -137,6 +116,7 @@ class SicknessCumulation(BaseModel):
     hospital_excluded_from_counts: bool = False
     convalescence_max_days: int | None = Field(default=None, ge=1)
     disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
+    excluded_from_counts: CountExclusions | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
     restart_after_full_pay_months: int | None = Field(default=None, ge=1)
@@ -275,6 +255,9 @@ class SicknessRules(BaseModel):
             INPS indemnity it pays, in place of a target rate (Pubblici
             esercizi art. 250: 'una integrazione [...] pari al 28 per cento
             della retribuzione'); none when INPS pays nothing.
+        rate_of_integration: Whether a rate below the full pay is a share of
+            the integration up to the full pay, not of the pay (Esercizi
+            cinematografici art. 64: "il 50% della integrazione datoriale").
         annual_daily_share: Additional employer fraction of the contractual
             daily wage, including waiting days, if illness is recognized and
             exceeds ``daily_share_min_days``. The episode states the wage on
@@ -325,6 +308,7 @@ class SicknessRules(BaseModel):
     after_probation: bool = False
     permanent_only: bool = False
     employer_share: Decimal | None = Field(default=None, ge=0, le=1)
+    rate_of_integration: bool = False
     hourly_employer_integration: HourlyEmployerIntegration | None = None
     annual_daily_share: Decimal | None = Field(default=None, ge=0, le=1)
     daily_share_min_days: int | None = Field(default=None, ge=1)

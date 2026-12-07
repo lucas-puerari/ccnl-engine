@@ -19,8 +19,8 @@ from ccnl_engine.sickness.integration.condition.models import ShortAbsenceReduct
 from ccnl_engine.sickness.integration.models import (
     SicknessCumulation,
     SicknessRules,
-    SicknessTier,
 )
+from ccnl_engine.sickness.integration.tier import SicknessTier
 
 _ONE = Decimal(1)
 _BANDS = (
