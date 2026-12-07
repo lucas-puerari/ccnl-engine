@@ -67,22 +67,6 @@
       }
     },
     {
-      "id": "participation_premiums",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14: '1)Premio di partecipazione (art.48)', '3)Premio variabile in assenza di PdP (art.49)', '4)Elemento perequativo in assenza di PdP (art.50)'). The premio di partecipazione is set by the company agreement ('La realizzazione dei suddetti obiettivi determinerà a consuntivo l'entità dell'erogazione', renewal of 2009 p. 39) and the premio variabile PMI by an agreement with the RSU on company parameters ('La formula sarà resa operativa tramite accordo da realizzarsi tra Direzione aziendale e Rsu', p. 43): both are facts of the employer (EmployerProfile.second_level_elements). Open: the elemento perequativo due to the workers of a company without PdP, whose amounts no signed text read states (the 2009 text refers to the table of its Appendice 2; the renewals of 2018 and 2025 name the element without amounts).",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Source the amounts of the elemento perequativo of art. 50 (the table of the Appendice 2 and its later updates) and model it for the employers without a premio di partecipazione.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/participation_premiums"
-        ]
-      }
-    },
-    {
       "id": "sickness_scales_and_comporto",
       "institute": "sickness",
       "variant": "all",

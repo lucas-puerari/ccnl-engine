@@ -274,6 +274,7 @@ def test_the_stated_funds_make_a_run_payable(
             employer=EmployerProfile(
                 headcount=Headcount(60),
                 provincial_pay_element=False,
+                second_level_premium=True,
                 contractual_funds=funds,
             ),
             facts=PeriodFacts(

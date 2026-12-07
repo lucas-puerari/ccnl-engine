@@ -1,9 +1,8 @@
-"""Chimica art. 8 E-G and art. 9 punti 1, 9, 11 on the hourly base of E2.
+"""Chimica art. 8 E and art. 9 punti 1 and 9 on the hourly base of E2.
 
 March 2026, E2: 1981.14 / 175 = 11.3208 an hour.  The multi-period hours
-beyond the 8th or on Saturday are already paid: 10% only; the premio
-presenza pays 30% on the first 120 hours beyond 2,024, premium only; the
-excess hours 5%; a rested hour keeps the whole premium (art. 8 E 2).
+beyond the 8th or on Saturday are already paid: 10% only; the excess
+hours 5%; a rested hour keeps the whole premium (art. 8 E 2).
 """
 
 from __future__ import annotations
@@ -14,6 +13,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.event.facade import OvertimeEvent
 from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -64,26 +64,6 @@ def test_the_multi_period_hours_take_the_premium_only(
     assert _gross(event) == Decimal(amount)
 
 
-@pytest.mark.parametrize(
-    ("hours", "before", "amount"),
-    [
-        ("16", "0", "54.34"),  # 16 x 11.3208 x 30%
-        ("16", "110", "33.96"),  # 10 x 30%, 6 beyond the 120th at 0
-    ],
-)
-def test_the_premio_presenza_stops_at_120_hours(
-    hours: str, before: str, amount: str
-) -> None:
-    """Point 11: 30% on the first 120 hours of presence beyond 2,024."""
-    event = OvertimeEvent(
-        _DAY,
-        Decimal(hours),
-        kind=OvertimeKind.ANNUAL_PRESENCE,
-        yearly_overtime_hours_before=Decimal(before),
-    )
-    assert _gross(event) == Decimal(amount)
-
-
 def test_the_excess_hours_take_five_percent() -> None:
     """Point 1: 2 x 11.3208 x 1.05."""
     event = OvertimeEvent(_DAY, Decimal(2), weekly_hours_before=Decimal("37.75"))
@@ -96,3 +76,12 @@ def test_a_rested_hour_keeps_the_whole_premium() -> None:
         _DAY, Decimal(2), weekly_hours_before=Decimal("37.75"), banked=True
     )
     assert _gross(event) == Decimal("1.13")  # 2 x 11.3208 x 5%
+
+
+def test_the_premio_presenza_is_gone() -> None:
+    """Renewal of 2015, p. 9: art. 8 G abolished from 31/12/2016: no band."""
+    work = load_ccnl("chimica-farmaceutica-federchimica").work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    codes = {b.code for b in work.time_supplements.overtime_bands}
+    assert not any("PRESENZA" in code for code in codes)

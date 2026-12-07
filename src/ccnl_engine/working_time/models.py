@@ -58,7 +58,6 @@ class WorkKind(StrEnum):
     CORSO_RECUPERO = "corso_recupero"
     INSEGNAMENTO_AGGIUNTIVO = "insegnamento_aggiuntivo"
     NON_INSEGNAMENTO_AGGIUNTIVO = "non_insegnamento_aggiuntivo"
-    PRESENZA_ANNUA = "presenza_annua"
 
 
 class OvertimeBand(BaseModel):

@@ -204,8 +204,7 @@ def resolve_overtime_rate(
         The caller's multiplier, a weighted weekly-tier multiplier when
         preceding weekly hours are stated, or ``1 + band`` of the first tier;
         the bands alone for hours already in the pay (moved under an elastic
-        clause, above the normal week of a multi-week schedule, of presence
-        beyond the annual threshold).
+        clause, or above the normal week of a multi-week schedule).
 
     Raises:
         MissingRuleError: When the event has no multiplier and the CCNL
