@@ -3,38 +3,6 @@
   "ccnl_id": "edilizia-ance",
   "requirements": [
     {
-      "id": "ape_cassa_edile",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 29: the APE paid by the Cassa Edile.",
-      "calculation": "ccnl/edilizia-ance:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the APE as a Cassa Edile payment.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance/ape_cassa_edile"
-        ]
-      }
-    },
-    {
-      "id": "capisquadra_supplement",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra'), in the base of the riposi annui and Cassa Edile percentages. The provincial ITS joins the base from the edilizia-industria table (include_territorial). Not modelled: the piecework minimum in the percentage base; assignment duration is supplied by the role input.",
-      "calculation": "ccnl/edilizia-ance:coverage.notes",
-      "state": "absent",
-      "remediation": "Supply the piecework components of the percentage base and the assignment duration.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance/capisquadra_supplement"
-        ]
-      }
-    },
-    {
       "id": "cassa_edile_contribution_partial",
       "institute": "bilateral_funds",
       "variant": "all",
@@ -67,38 +35,6 @@
       }
     },
     {
-      "id": "edilizia_operai_sickness",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SICKNESS (Art. 26): direct employer integration uses hourly minimum and ex contingenza (plus territorial allowance where available), excluding EDR, times one sixth of contracted weekly hours on six days a week excluding holidays. Waiting days 1-3 are unpaid for episodes of at most six days, paid at 0.5495 above six and 1.0495 above twelve; INPS-covered days 4-20 use 0.3795 and days 21-180 use 0.1565; non-INPS-covered days 181-365 use 0.5495. Not modelled: the 4.95% annual-rest payment for waiting days of episodes up to six days and on the injury day (60% on injury days 1-3); Cassa Edile sickness and injury accruals (18.5% gross, 14.2% net for sickness waiting days and from day 4; 7.4% and 5.7% on injury days 4-90; 4.6% and 3.6% from day 91) and the no-direct-pay exception of Allegato D point 4. The indennità territoriale di settore the edilizia-industria table pays is not added to this base, which reads the national elements only; actual site hours are not modelled. Sick hours do not deduct from hourly worked pay.",
-      "calculation": "ccnl/edilizia-ance:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the short-episode annual-rest payment and Cassa Edile accruals on sickness and injury, including site-hour and no-direct-pay rules.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance/edilizia_operai_sickness"
-        ]
-      }
-    },
-    {
-      "id": "entry_premium_2022",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Verbale of 3 March 2022, Allegato 5: the una tantum premio di ingresso of EUR 100 to operai under 29.",
-      "calculation": "ccnl/edilizia-ance:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the premio di ingresso with the age of the worker.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance/entry_premium_2022"
-        ]
-      }
-    },
-    {
       "id": "hardship_allowances",
       "institute": "base_salary",
       "variant": "all",
@@ -111,22 +47,6 @@
       "links": {
         "limitations": [
           "edilizia-ance/hardship_allowances"
-        ]
-      }
-    },
-    {
-      "id": "holiday_hours",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 17 point 3: eight hours of pay, with 4.95% and 18.5% on the holiday treatment, are included when the caller supplies paid_holiday_days; horizontal part time scales the hours by agreed weekly hours. An unknown count raises a missing-fact issue; zero confirms none. Not modelled: 9.6 hours for discontinuous workers, the separate 4 November treatment and holiday placement in vertical or mixed part-time schedules. The caller must resolve local patron saint dates, employment eligibility and any suspension; no automatic holiday calendar is applied.",
-      "calculation": "ccnl/edilizia-ance:coverage.notes",
-      "state": "absent",
-      "remediation": "Resolve eligible holiday dates, discontinuous work and vertical or mixed schedules; supply the eligible count after checking employment and suspension conditions. Model the distinct 4 November treatment.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance/holiday_hours"
         ]
       }
     },

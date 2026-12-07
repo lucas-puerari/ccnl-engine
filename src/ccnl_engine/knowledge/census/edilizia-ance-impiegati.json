@@ -3,38 +3,6 @@
   "ccnl_id": "edilizia-ance-impiegati",
   "requirements": [
     {
-      "id": "loyalty_premium",
-      "institute": "base_salary",
-      "variant": "impiegato_quadro",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "Art. 65: the annual loyalty award is paid on the hire-anniversary month after 20 years of uninterrupted actual service, using the run-chain monthly pay as an approximation of Art. 44 items 1-15. Not modelled: the whole-month twelfths due after a non-disciplinary dismissal, conventional seniority and interruptions or group-company service not represented by the hire date, and the exact Art. 44 elements (including territorial and individual components) actually summed in the award.",
-      "calculation": "ccnl/edilizia-ance-impiegati:coverage.notes",
-      "state": "absent",
-      "remediation": "Represent qualifying actual service and the Art. 44 items 1-15 individually, and pay whole-month twelfths on eligible non-disciplinary dismissal.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance-impiegati/loyalty_premium"
-        ]
-      }
-    },
-    {
-      "id": "november_4_holiday",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 43: the 1/25 for the festività of 4 November is paid with every November pay, as the quota of '11-04' on the first Sunday of November (work_rules.sunday_holidays, divisor 25), in addition to a holiday of art. 61 on the same Sunday. Approximated: the text owes it 'per il mese di novembre'; the engine pays it to a worker employed on the first Sunday of November, not to one hired after it or leaving before it.",
-      "calculation": "ccnl/edilizia-ance-impiegati:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the 1/25 of art. 43 to every impiegato employed in November, whatever the first Sunday.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance-impiegati/november_4_holiday"
-        ]
-      }
-    },
-    {
       "id": "ordinary_hours_premiums",
       "institute": "overtime",
       "variant": "all",
@@ -79,22 +47,6 @@
       "links": {
         "limitations": [
           "edilizia-ance-impiegati/provincial_travel_and_meal_conditions"
-        ]
-      }
-    },
-    {
-      "id": "quadri_absorption",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 76: the absorption of a superminimo into the quadri function allowance. The una tantum premio di ingresso of the verbale of 3 March 2022 and the riduzione contributiva edile concern the operai only.",
-      "calculation": "ccnl/edilizia-ance-impiegati:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the absorption of Art. 76.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance-impiegati/quadri_absorption"
         ]
       }
     },

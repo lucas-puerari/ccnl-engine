@@ -113,56 +113,24 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra'), in the base of the riposi annui and Cassa Edile percentages. The provincial ITS joins the base from the edilizia-industria table (include_territorial). Not modelled: the piecework minimum in the percentage base; assignment duration is supplied by the role input.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "capisquadra_supplement",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Supply the piecework components of the percentage base and the assignment duration."
-        }
+        "text": "CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra', stated for the months of the assignment), in the base of the riposi annui and Cassa Edile percentages; the provincial ITS joins the base from the edilizia-industria table. The utile di cottimo of a pieceworker is an individual element the caller states (include_individual: it enters the percentage base), by the general criterion of 2026-12-06."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 17 point 3: eight hours of pay, with 4.95% and 18.5% on the holiday treatment, are included when the caller supplies paid_holiday_days; horizontal part time scales the hours by agreed weekly hours. An unknown count raises a missing-fact issue; zero confirms none. Not modelled: 9.6 hours for discontinuous workers, the separate 4 November treatment and holiday placement in vertical or mixed part-time schedules. The caller must resolve local patron saint dates, employment eligibility and any suspension; no automatic holiday calendar is applied.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "holiday_hours",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Resolve eligible holiday dates, discontinuous work and vertical or mixed schedules; supply the eligible count after checking employment and suspension conditions. Model the distinct 4 November treatment."
-        }
+        "kind": "info",
+        "capability": "holiday_work",
+        "text": "HOLIDAYS (Art. 17 point 3): eight hours of the Art. 24 point 3 elements for each holiday the caller states (PeriodFacts.paid_holiday_days), on a Sunday too, with the 4.95% and the 18.5% on them; horizontal part time scales the hours by the agreed weekly hours. The 4 November of the operai (Art. 17: 8 hours) is one more paid holiday the caller states in November. The 9.6 hours of the discontinuous workers (Art. 17: 'pari a 9,6 ore', a category the engine does not pay apart, hourly divisor 208), whose extra 1.6 hours the caller adds to the hours of the month, and the placement of the holidays in a vertical or mixed part-time week are stated by the caller through the paid holiday days (general criterion of 2026-12-06: rare cases through the closest existing input)."
       },
       {
-        "kind": "simplification",
-        "text": "Verbale of 3 March 2022, Allegato 5: the una tantum premio di ingresso of EUR 100 to operai under 29.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "entry_premium_2022",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the premio di ingresso with the age of the worker."
-        }
+        "text": "PREMIO DI INGRESSO (verbale of 3 March 2022, Allegato 5): a one-off 100 EUR to the operai under 29 hired in the window of the verbale, a closed historical cohort: the caller states it with a BonusEvent in the month it is due (general criterion of 2026-12-06: rare or historical cases through the closest existing input)."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 29: the APE paid by the Cassa Edile.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "ape_cassa_edile",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the APE as a Cassa Edile payment."
-        }
+        "kind": "info",
+        "capability": "bilateral_funds",
+        "text": "APE (Art. 29): the Anzianità professionale edile is paid to the operaio by the Cassa Edile out of the provincial APE contribution of the employer, not by the employer on the payslip: the contribution is the fund_rate 'ape' of the edilizia-industria table of the province, or a BilateralFundEvent where no table is bundled."
       },
       {
         "kind": "simplification",
@@ -242,17 +210,9 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (Art. 26): direct employer integration uses hourly minimum and ex contingenza (plus territorial allowance where available), excluding EDR, times one sixth of contracted weekly hours on six days a week excluding holidays. Waiting days 1-3 are unpaid for episodes of at most six days, paid at 0.5495 above six and 1.0495 above twelve; INPS-covered days 4-20 use 0.3795 and days 21-180 use 0.1565; non-INPS-covered days 181-365 use 0.5495. Not modelled: the 4.95% annual-rest payment for waiting days of episodes up to six days and on the injury day (60% on injury days 1-3); Cassa Edile sickness and injury accruals (18.5% gross, 14.2% net for sickness waiting days and from day 4; 7.4% and 5.7% on injury days 4-90; 4.6% and 3.6% from day 91) and the no-direct-pay exception of Allegato D point 4. The indennità territoriale di settore the edilizia-industria table pays is not added to this base, which reads the national elements only; actual site hours are not modelled. Sick hours do not deduct from hourly worked pay.",
+        "kind": "info",
         "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "edilizia_operai_sickness",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Model the short-episode annual-rest payment and Cassa Edile accruals on sickness and injury, including site-hour and no-direct-pay rules."
-        }
+        "text": "SICKNESS (Art. 26, PDF pp. 50-51): the employer pays the hourly minimo, ex contingenza and provincial indennità territoriale di settore (excluding EDR) times one sixth of the contracted weekly hours, six days a week without holidays, at 0.5495 or 1.0495 for waiting days 1-3 of an illness of more than 6 or 12 days, 0.3795 for INPS days 4-20, 0.1565 for days 21-180, 0.5495 for days 181-365 without INPS. The 4.95% riposi on the waiting days of an illness of at most 6 days, the 18.5% Cassa Edile accrual (14.2% net) on every sick day within the comporto, and in a month without work the accrual net of its real withholdings (Allegato D point 4): parameters.hourly_pay absence bands."
       },
       {
         "kind": "info",
@@ -647,11 +607,11 @@
                   "published_on": "2010-04-19",
                   "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
                 },
-                "page": "53",
-                "section": "Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale",
-                "quote": "Per il giorno dell’infortunio, la percentuale del 4,95% per i riposi annui di cui all’art. 5 è erogata per intero direttamente dall’impresa all’operaio. Per il 1°, il 2° ed il 3° giorno successivi al giorno dell’infortunio o alla data di inizio della malattia professionale, tale percentuale è erogata nella misura del 60% (2,97%)."
+                "page": "51, 53",
+                "section": "Art. 26 Trattamento in caso di malattia; Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale",
+                "quote": "Per i giorni di carenza in caso di assenza per malattia di durata non superiore a 6 giorni la percentuale per i riposi annui del 4,95% di cui all’articolo 5, è erogata per intero direttamente dall’impresa all’operaio. [...] Per il giorno dell’infortunio, la percentuale del 4,95% per i riposi annui di cui all’art. 5 è erogata per intero direttamente dall’impresa all’operaio. Per il 1°, il 2° ed il 3° giorno successivi al giorno dell’infortunio o alla data di inizio della malattia professionale, tale percentuale è erogata nella misura del 60% (2,97%)."
               },
-              "transformation": "The 4.95% of the Art. 5 base on the normal hours of the injury day, 2.97% on the three days after it, Monday to Friday and not a national holiday, in cash with the pay. The 4.95% on the waiting days of a short illness is not modelled here.",
+              "transformation": "The 4.95% of the Art. 5 base on the normal hours of the three carenza days of an illness of at most six days, and of the injury day; 2.97% on the three days after the injury; in cash with the pay, Monday to Friday and not a national holiday.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -660,9 +620,17 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-12-07T20:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-edilizia-ance-injury"
+                "review_id": "2026-12-07-ai-edilizia-ance-operai-sickness"
               }
-            }
+            },
+            "sickness": [
+              {
+                "day_from": 1,
+                "day_until": 4,
+                "rate": "0.0495",
+                "max_episode_days": 6
+              }
+            ]
           }
         },
         {
@@ -754,11 +722,11 @@
                   "published_on": "2010-04-19",
                   "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
                 },
-                "page": "38, 172",
-                "section": "Art. 18 Ferie e gratifica natalizia; Allegato D points 1-2",
-                "quote": "La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro e per congedo di maternità nei limiti della conservazione del posto con decorrenza dell’anzianità. [...] Durante l’assenza dal lavoro per malattia professionale o infortunio sul lavoro l’impresa è tenuta ad accantonare presso la Cassa Edile la differenza fra l’importo della percentuale e il trattamento economico corrisposto per lo stesso titolo dall’Istituto assicuratore (allegato D). [...] Giornate di carenza INPS e INAIL 18,5% [...] Dal 4° al 90° giorno di infortunio o malattia professionale 7,4% Dal 91° giorno d’infortunio o malattia professionale in poi 4,6% [...] Giornate di carenza INPS e INAIL 14,2% [...] Dal 4° al 90° giorno di infortunio o malattia professionale 5,7% Dal 91° giorno d’infortunio o malattia professionale in poi 3,6%"
+                "page": "38, 51, 172",
+                "section": "Art. 18 Ferie e gratifica natalizia; Art. 26 Trattamento in caso di malattia; Allegato D points 1-2",
+                "quote": "La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro e per congedo di maternità nei limiti della conservazione del posto con decorrenza dell’anzianità. Durante l’assenza dal lavoro per malattia l’impresa è tenuta, nei limiti di cui all’art. 26, penultimo comma, ad accantonare presso la Cassa Edile la percentuale nella misura del 18,5% lordo (allegato D). [...] Durante l’assenza dal lavoro per malattia professionale o infortunio sul lavoro l’impresa è tenuta ad accantonare presso la Cassa Edile la differenza fra l’importo della percentuale e il trattamento economico corrisposto per lo stesso titolo dall’Istituto assicuratore (allegato D). [...] Giornate di carenza INPS e INAIL 18,5% Dal 4° giorno di malattia in poi 18,5% Dal 4° al 90° giorno di infortunio o malattia professionale 7,4% Dal 91° giorno d’infortunio o malattia professionale in poi 4,6% [...] Giornate di carenza INPS e INAIL 14,2% Dal 4° giorno di malattia in poi 14,2% Dal 4° al 90° giorno di infortunio o malattia professionale 5,7% Dal 91° giorno d’infortunio o malattia professionale in poi 3,6%"
               },
-              "transformation": "On each day of the inability after a work injury, Monday to Friday and not a national holiday, the hours of a normal day (the contracted weekly hours, else 40, over 5 days) earn the gross percentage accrued with the Cassa Edile: 18.5% gross and 14.2% net on the injury day and the three INAIL waiting days, 7.4% and 5.7% on days 4-90, 4.6% and 3.6% from day 91, counted from the injury. The sick days are not modelled here.",
+              "transformation": "On each sick day within the comporto and each day of the inability after a work injury, Monday to Friday and not a national holiday, the hours of a normal day (the contracted weekly hours, else 40, over 5 days) earn the gross percentage accrued with the Cassa Edile: sickness 18.5% and 14.2% on every day; injury 18.5% and 14.2% on the injury day and the three INAIL waiting days, 7.4% and 5.7% on days 4-90, 4.6% and 3.6% from day 91, counted from the injury. A pay period without any hour worked accrues the gross less its real withholdings (Allegato D point 4).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -767,9 +735,16 @@
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-12-07T20:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-07-ai-edilizia-ance-injury"
+                "review_id": "2026-12-07-ai-edilizia-ance-operai-sickness"
               }
-            }
+            },
+            "sickness": [
+              {
+                "day_from": 1,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              }
+            ]
           }
         }
       ],
@@ -2062,7 +2037,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "67047716bcb2de5704d753d5e71d928e0fc6c8a2d7aa1b0580dc7e502285d88c",
+    "source_hash": "fd64e201b0499a59a48920807607c9233de48fbad113e8b72bd577db5b8416fb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2819,7 +2794,8 @@
       "carenza_min_days": 6,
       "hourly_employer_integration": {
         "base_allowances": [
-          "CONTINGENZA"
+          "CONTINGENZA",
+          "its"
         ],
         "weekly_days": 6,
         "standard_weekly_hours": "40",
@@ -2879,9 +2855,9 @@
           },
           "page": "50-51",
           "section": "Art. 26 Trattamento in caso di malattia (operai)",
-          "quote": "In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi (pari a 270 giorni di calendario), senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi (pari a 365 giorni di calendario), senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza, per il numero di ore corrispondente alla divisione per sei dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per malattia. [...] a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall’INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall’INPS: 0,5495. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività."
+          "quote": "In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi (pari a 270 giorni di calendario), senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi (pari a 365 giorni di calendario), senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza, per il numero di ore corrispondente alla divisione per sei dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per malattia. [...] a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall’INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall’INPS: 0,5495. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza"
         },
-        "transformation": "Direct employer coefficients on hourly minimum plus ex contingenza (and territorial allowance only when known), excluding EDR, times one sixth of contracted weekly hours. Art. 5 (PDF p. 26) sets the standard 40-hour week. Waiting days 1-3: 0 up to 6 days, 0.5495 above 6, 1.0495 above 12; INPS-covered days 4-20: 0.3795, days 21-180: 0.1565; days 181-365 without INPS: 0.5495. Six payable days weekly excluding holidays; direct employer payment independent of the INPS indemnity; zero target rates retain day segmentation without treating the employer coefficients as combined INPS targets. Comporto: the sick days of every illness within the 20 months that end on the day, at most 270 (nine months, the CCNL's own 270 calendar days), and within 24 months at most 365 past three and a half years of seniority; the band from 42 completed months reads 'superiore a tre anni e mezzo' as three and a half completed years. The comporto of one illness (270 and 365 days) is held by the same windows. Read on 2026-10-31.",
+        "transformation": "Direct employer coefficients on the hourly minimum, ex contingenza and the indennità territoriale di settore of the provincial table (its, paid by the hour), excluding EDR, times one sixth of contracted weekly hours. Art. 5 (PDF p. 26) sets the standard 40-hour week. Waiting days 1-3: 0 up to 6 days, 0.5495 above 6, 1.0495 above 12; INPS-covered days 4-20: 0.3795, days 21-180: 0.1565; days 181-365 without INPS: 0.5495. Six payable days weekly excluding holidays; direct employer payment independent of the INPS indemnity; zero target rates retain day segmentation without treating the employer coefficients as combined INPS targets. Comporto: the sick days of every illness within the 20 months that end on the day, at most 270 (nine months, the CCNL's own 270 calendar days), and within 24 months at most 365 past three and a half years of seniority; the band from 42 completed months reads 'superiore a tre anni e mezzo' as three and a half completed years. The comporto of one illness (270 and 365 days) is held by the same windows. Read on 2026-10-31.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2890,7 +2866,7 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-11-09T17:08:28Z",
           "verification_status": "verified",
-          "review_id": "2026-11-09-ai-hourly-sickness"
+          "review_id": "2026-12-07-ai-edilizia-ance-operai-sickness"
         }
       }
     },
@@ -3935,6 +3911,29 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.insured_absence.injury",
+          "parameters.hourly_pay"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-operai-sickness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sick pay of the operai, the riposi and the Cassa Edile on the sick days (Art. 18, Art. 26, Allegato D) against the FILLEA text of 2010 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "The sick days earned no riposi and no Cassa Edile accrual: the 4.95% is paid on the waiting days of a short illness and the 18.5% (14.2% net) accrues on every sick day within the comporto.",
+          "The sick pay left out the indennità territoriale di settore: the provincial ITS paid by the hour now joins the hourly base of Art. 26."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
           "parameters.hourly_pay"
         ]
       }

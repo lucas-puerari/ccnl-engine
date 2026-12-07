@@ -269,23 +269,15 @@
       "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
     ],
     "agreement/edilizia-ance-impiegati.json": [
-      "edilizia-ance-impiegati/loyalty_premium",
-      "edilizia-ance-impiegati/november_4_holiday",
       "edilizia-ance-impiegati/ordinary_hours_premiums",
       "edilizia-ance-impiegati/provincial_evr_company_verification",
       "edilizia-ance-impiegati/provincial_travel_and_meal_conditions",
-      "edilizia-ance-impiegati/quadri_absorption",
       "edilizia-ance-impiegati/special_allowances"
     ],
     "agreement/edilizia-ance.json": [
-      "edilizia-ance/ape_cassa_edile",
-      "edilizia-ance/capisquadra_supplement",
       "edilizia-ance/cassa_edile_contribution_partial",
       "edilizia-ance/contribution_reduction",
-      "edilizia-ance/edilizia_operai_sickness",
-      "edilizia-ance/entry_premium_2022",
       "edilizia-ance/hardship_allowances",
-      "edilizia-ance/holiday_hours",
       "edilizia-ance/modena_accrual_split",
       "edilizia-ance/part_time_supplementary_rate",
       "edilizia-ance/provincial_evr_company_verification",

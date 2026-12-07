@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, bilateral_funds, overtime, sickness, territorial_supplement |
+| **Limits of this contract** | base_salary, bilateral_funds, overtime, territorial_supplement |
 
-12 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+7 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -91,6 +91,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of five more Casse Edili (Ancona, Cagliari with Sud Sardegna, Perugia, Salerno, and the C.E.I.V. for Treviso and Rovigo beside Padova), each value checked on the cited page of the downloaded document (sha256 checked; scanned pages read on the image). | corrected | The ITS, EVR, mensa, trasporto and Cassa Edile contributions of the operai are read from the provincial table of the work province; funds only where the Cassa states their base (none for Ancona, Cagliari, Perugia; only the Gestione for Salerno).<br>Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero; an amount a later Cassa table still prints as in force is paid (Perugia, Salerno).<br>Salerno EVR from the signed verbali of 12 February 2025 and 9 February 2026, not from the Cassa tables, which print 55.240 for impiegati level 4 in 2025 and 85.350 for level 7 in 2026.<br>The C.E.I.V. impiegati tables of Treviso differ from those of Padova, so Treviso and Rovigo have their own tables; Rovigo has no impiegati table and no mensa (premio and mensa missing gaps), and its own rate column. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of six more Casse Edili (Varese, Como, Reggio Emilia, Parma, Lecce, Udine), each value checked on the cited page of the downloaded document (sha256 checked against a fresh download; scanned pages read on the image). | corrected | The ITS, EVR, mensa and Cassa Edile contributions of the operai are read from the provincial table of the work province; funds only where the Cassa or the provincial contract states their base (Como from the adempimenti contributivi, Lecce from the CIPL; none for Varese, Reggio Emilia, Parma, Udine).<br>Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero (Udine mensa; Reggio Emilia mensa from June to December 2026); the Varese contratto provinciale keeps its effects until renewed and is paid.<br>Reggio Emilia: the ITS and the premio are the composite column PP-ITS-ex EET; the EVR unitario of the provincial accordi is applied by level number as the worked examples of the circolari do, its eighth impiegati row and fifth operai row not applied; the mensa is 5.50 EUR from 1 June 2024, not the 5.00 EUR of 2023.<br>Lecce: the EVR follows the signed CIPL 6 dicembre 2024 art. 4 and the Confindustria tables (operai 0.17 to 0.24 an hour), not the Cassa table of 1 February 2025 (0.120 to 0.170).<br>Parma: the EVR 2025 paid in four rate from June to September 2026 is a missing gap in those months under the once-a-year rule; Udine: the June EVR (January to June summed) is a gap, July to December are paid. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The daily injury treatment of the operai (Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale) against the text (text layer). | corrected | An injury of an operaio paid by the hour paid the statutory amounts only: the coefficients 0.2538 (from day 1 to day 90) and 0.0574 (from day 91) of the hourly base, on the weekly hours over seven for every day INAIL indemnifies, are now paid by the employer.<br>The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the injury days now earn them at the Allegato D rates (Art. 18, Art. 27) on the normal hours of the day. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The sick pay of the operai, the riposi and the Cassa Edile on the sick days (Art. 18, Art. 26, Allegato D) against the FILLEA text of 2010 (text layer). | corrected | The sick days earned no riposi and no Cassa Edile accrual: the 4.95% is paid on the waiting days of a short illness and the 18.5% (14.2% net) accrues on every sick day within the comporto.<br>The sick pay left out the indennità territoriale di settore: the provincial ITS paid by the hour now joins the hourly base of Art. 26. |
 
 ## Salary table
 
@@ -129,34 +130,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Add the outcome of the company verification of art. 38 as an input and the substitute tax of the EVR.
 
-!!! warning "edilizia-ance/capisquadra_supplement · base_salary · impact yes · open"
-    CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra'), in the base of the riposi annui and Cassa Edile percentages. The provincial ITS joins the base from the edilizia-industria table (include_territorial). Not modelled: the piecework minimum in the percentage base; assignment duration is supplied by the role input.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Supply the piecework components of the percentage base and the assignment duration.
-
-!!! warning "edilizia-ance/holiday_hours · base_salary · impact yes · open"
-    Art. 17 point 3: eight hours of pay, with 4.95% and 18.5% on the holiday treatment, are included when the caller supplies paid_holiday_days; horizontal part time scales the hours by agreed weekly hours. An unknown count raises a missing-fact issue; zero confirms none. Not modelled: 9.6 hours for discontinuous workers, the separate 4 November treatment and holiday placement in vertical or mixed part-time schedules. The caller must resolve local patron saint dates, employment eligibility and any suspension; no automatic holiday calendar is applied.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolve eligible holiday dates, discontinuous work and vertical or mixed schedules; supply the eligible count after checking employment and suspension conditions. Model the distinct 4 November treatment.
-
-!!! warning "edilizia-ance/entry_premium_2022 · base_salary · impact yes · open"
-    Verbale of 3 March 2022, Allegato 5: the una tantum premio di ingresso of EUR 100 to operai under 29.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the premio di ingresso with the age of the worker.
-
-!!! warning "edilizia-ance/ape_cassa_edile · base_salary · impact yes · open"
-    Art. 29: the APE paid by the Cassa Edile.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the APE as a Cassa Edile payment.
-
 !!! warning "edilizia-ance/hardship_allowances · base_salary · impact yes · open"
     Art. 20-21: the indennità for lavori speciali disagiati, alta montagna and cantiere ferroviario.
 
@@ -191,13 +164,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Model the provincial split of the Cassa Edile accrual of Modena.
-
-!!! warning "edilizia-ance/edilizia_operai_sickness · sickness · impact yes · open"
-    SICKNESS (Art. 26): direct employer integration uses hourly minimum and ex contingenza (plus territorial allowance where available), excluding EDR, times one sixth of contracted weekly hours on six days a week excluding holidays. Waiting days 1-3 are unpaid for episodes of at most six days, paid at 0.5495 above six and 1.0495 above twelve; INPS-covered days 4-20 use 0.3795 and days 21-180 use 0.1565; non-INPS-covered days 181-365 use 0.5495. Not modelled: the 4.95% annual-rest payment for waiting days of episodes up to six days and on the injury day (60% on injury days 1-3); Cassa Edile sickness and injury accruals (18.5% gross, 14.2% net for sickness waiting days and from day 4; 7.4% and 5.7% on injury days 4-90; 4.6% and 3.6% from day 91) and the no-direct-pay exception of Allegato D point 4. The indennità territoriale di settore the edilizia-industria table pays is not added to this base, which reads the national elements only; actual site hours are not modelled. Sick hours do not deduct from hourly worked pay.
-
-    **Applies when:** `sickness` applies.
-
-    **Remediation:** Model the short-episode annual-rest payment and Cassa Edile accruals on sickness and injury, including site-hour and no-direct-pay rules.
 
 !!! warning "edilizia-ance/part_time_supplementary_rate · overtime · impact yes · open"
     PART-TIME SUPPLEMENTARY HOURS: Art. 78 pays horizontal part-time operai 20% on the direct hourly remuneration up to 40 weekly hours. OT_SUPPLEMENTARE applies only to operai; the engine does not apply its incidence to deferred pay, TFR or Cassa Edile accruals. For impiegati Art. 78 also sets 20%, but on different Art. 44 elements, all-inclusive and without TFR incidence; that base is not derived here. The 10% for flexible clauses is separate and not modelled.
@@ -402,6 +368,16 @@ Each simplification below is a model limitation of the registry. An open limitat
     OPERAI: twelve monthly payments; paid by the hour worked (Allegato A, parameters.hourly_pay; state PeriodFacts.ordinary_hours_worked); ferie and gratifica natalizia are the 18.5% of the paga base and ex contingenza accrued with the Cassa Edile net of the withholdings (Art. 16 and 18, Allegato D: 14.2% withheld from the net pay), not extra months; the riposi annui are the 4.95% paid with the pay (Art. 5 B). No scatti di anzianità: the operai receive the APE through the Cassa Edile (Art. 29). The TFR is paid by the employer under L. 297/1982 (Art. 33). Prevedi: the contractual contribution of an operaio is an amount per ordinary hour worked (state PeriodFacts.ordinary_hours_worked).
     
     FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions.
+    
+    CAPISQUADRA (classification, p. 103; Art. 24 point 4): the 10% maggiorazione of the operaio put in charge of at least five operai is the allowance CAPOSQUADRA (role 'caposquadra', stated for the months of the assignment), in the base of the riposi annui and Cassa Edile percentages; the provincial ITS joins the base from the edilizia-industria table. The utile di cottimo of a pieceworker is an individual element the caller states (include_individual: it enters the percentage base), by the general criterion of 2026-12-06.
+    
+    HOLIDAYS (Art. 17 point 3): eight hours of the Art. 24 point 3 elements for each holiday the caller states (PeriodFacts.paid_holiday_days), on a Sunday too, with the 4.95% and the 18.5% on them; horizontal part time scales the hours by the agreed weekly hours. The 4 November of the operai (Art. 17: 8 hours) is one more paid holiday the caller states in November. The 9.6 hours of the discontinuous workers (Art. 17: 'pari a 9,6 ore', a category the engine does not pay apart, hourly divisor 208), whose extra 1.6 hours the caller adds to the hours of the month, and the placement of the holidays in a vertical or mixed part-time week are stated by the caller through the paid holiday days (general criterion of 2026-12-06: rare cases through the closest existing input).
+    
+    PREMIO DI INGRESSO (verbale of 3 March 2022, Allegato 5): a one-off 100 EUR to the operai under 29 hired in the window of the verbale, a closed historical cohort: the caller states it with a BonusEvent in the month it is due (general criterion of 2026-12-06: rare or historical cases through the closest existing input).
+    
+    APE (Art. 29): the Anzianità professionale edile is paid to the operaio by the Cassa Edile out of the provincial APE contribution of the employer, not by the employer on the payslip: the contribution is the fund_rate 'ape' of the edilizia-industria table of the province, or a BilateralFundEvent where no table is bundled.
+    
+    SICKNESS (Art. 26, PDF pp. 50-51): the employer pays the hourly minimo, ex contingenza and provincial indennità territoriale di settore (excluding EDR) times one sixth of the contracted weekly hours, six days a week without holidays, at 0.5495 or 1.0495 for waiting days 1-3 of an illness of more than 6 or 12 days, 0.3795 for INPS days 4-20, 0.1565 for days 21-180, 0.5495 for days 181-365 without INPS. The 4.95% riposi on the waiting days of an illness of at most 6 days, the 18.5% Cassa Edile accrual (14.2% net) on every sick day within the comporto, and in a month without work the accrual net of its real withholdings (Allegato D point 4): parameters.hourly_pay absence bands.
     
     FIRST-LEVEL FAILED-TITLE EXTENSION (Art. 92, p. 6): for up to one year after failing the qualification, use the previous year's apprenticeship pay phase. Set Apprentice.failed_title_extension_start_month to the first month of the extension; leave it unset for ordinary or competence-consolidation pay.
     

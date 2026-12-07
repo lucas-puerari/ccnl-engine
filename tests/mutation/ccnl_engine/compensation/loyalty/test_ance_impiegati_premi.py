@@ -1,0 +1,84 @@
+"""Edilizia ANCE impiegati: the premio di fedeltà and the 4 November.
+
+Level 5: minimo 1,676.02, contingenza 523.35, EDR 10.33, 2,209.70.
+Art. 65: hired 15 April 2000, dismissed 14 October 2026 not for
+disciplinary reasons, five whole months since the April award: 2,209.70 x
+5 / 12 = 920.71.  Art. 43: 1/25 of the monthly pay for 4 November with the
+November pay, also to a worker hired on 10 November: 88.39.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.models import PayrollRun, RunKind
+from ccnl_engine.run.types import PeriodId
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
+
+
+def _run(month: int, period: EmploymentPeriod, kind: RunKind) -> PeriodResult:
+    return calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(
+                headcount=Headcount(20), provincial_pay_element=False
+            ),
+            period_id=PeriodId(2026, month),
+            payment_date=date(2026, month, 27),
+            ccnl_id="edilizia-ance-impiegati",
+            level_code="5",
+            opening_state=PeriodState.zero(),
+            roles=frozenset(),
+            events=(),
+            employment_period=period,
+            run=PayrollRun(run_kind=kind, year=2026, month=month),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+
+
+@pytest.mark.parametrize(
+    ("disciplinary", "awards"),
+    [(False, [Decimal("920.71")]), (True, [])],
+    ids=["dismissal", "disciplinary"],
+)
+def test_a_dismissal_pays_the_twelfths_of_the_premio(
+    disciplinary: bool, awards: list[Decimal]
+) -> None:
+    """Five twelfths of 2,209.70; nothing on a disciplinary dismissal."""
+    period = EmploymentPeriod(
+        started_on=date(2000, 4, 15),
+        ended_on=date(2026, 10, 14),
+        ended_by=TerminationCause.DISMISSAL,
+        disciplinary_dismissal=disciplinary,
+    )
+    result = _run(10, period, RunKind.TERMINATION)
+
+    assert [
+        i.amount for i in result.pay_items if i.kind == "loyalty_premium_earning"
+    ] == awards
+
+
+def test_the_fourth_of_november_is_paid_with_november() -> None:
+    """Hired after the first Sunday of November: 1/25 of 2,209.70 all the same."""
+    result = _run(11, EmploymentPeriod(date(2026, 11, 10), None), RunKind.REGULAR)
+    (decision,) = [d for d in result.decisions if d.capability == "sunday_holiday"]
+
+    assert decision.reason_code == "ex_november_fourth"
+    assert decision.amount == Decimal("88.39")
+    assert decision.inputs["hourly_divisor"] == Decimal(25)
