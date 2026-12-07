@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "1e69aa25228bdcdddb6f7b0ab0a48287909e76558e6163ef006f314b42e9c699",
+      "source_hash": "83e2b47e86c1c8f2bcbeaa132b3423d5e2ba3afa77e65dcd9bf3765bd7164eae",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "26260208aca51fe9ea7495da9844acb4019cabcefe2c8b704dd016d4cea71091",
+      "source_hash": "ff04c646e907c1892ad36efec70e33b15aa5484664762829dae6f75dd4973167",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -3281,7 +3281,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6db3e1022ffb747cb573a7f7e51154ee8c1b5577fdeb7e82518eba23418bfaa9",
+      "source_hash": "81d681c8bcd189b7b154e68906f5c45d4ac2383b0d1b56c0ae41657517ed7f79",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/edilizia-ance-impiegati.json.gz",

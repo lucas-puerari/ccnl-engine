@@ -2037,7 +2037,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "26260208aca51fe9ea7495da9844acb4019cabcefe2c8b704dd016d4cea71091",
+    "source_hash": "ff04c646e907c1892ad36efec70e33b15aa5484664762829dae6f75dd4973167",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3072,6 +3072,84 @@
           "review_id": "2026-12-07-ai-edilizia-ance-sunday-holidays"
         }
       }
+    },
+    "travel_allowance": {
+      "expense_share": "0.15",
+      "day_expense_share": "0.15",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_base": "none",
+      "by_category": {
+        "operaio": {
+          "daily_share": {
+            "rate": "0.10",
+            "base": "pay",
+            "divisor": "173",
+            "excluded": [
+              "EDR"
+            ],
+            "day_trip_hour_rate": "0.10",
+            "day_trip_hour_divisor": "173",
+            "overnight_pays_none": true
+          },
+          "tfr_base": "none",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "45, 56",
+              "section": "Art. 21 Trasferta (operai); Art. 33",
+              "quote": "L’operaio in servizio, comandato a prestare la propria opera in un cantiere diverso da quello per il quale è stato assunto e situato oltre i limiti territoriali stabiliti dall’accordo locale di cui all’art. 38 ha diritto a percepire una diaria del 10% da calcolarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24, oltre al rimborso delle spese di viaggio. [...] In caso di pernottamento in luogo, l’operaio non ha diritto alla diaria [...] esclusivamente dai seguenti elementi"
+            },
+            "transformation": "Operai: 10% of the Art. 24 point 3 elements (minimo, ex contingenza, indennità territoriale; not the EDR) over 173 for each hour worked on a day of trasferta without an overnight stay (TravelAllowanceEvent.worked_hours), nothing on a day with one, the board and lodging refunded; the greater local percentages and the provincial kilometric rules are stated by the caller. The text says 'diaria del 10%' of hourly elements without the unit: each hour worked, as for the other edilizia CCNLs (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Not in the TFR base, which Art. 33 lists 'esclusivamente'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-08T01:00:00Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-08T01:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-travel"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2010-fillea",
+            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "published_on": "2010-04-19",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          "page": "72, 81",
+          "section": "Art. 56 Trasferta (impiegati); Art. 72",
+          "quote": "All’impiegato occasionalmente e temporaneamente comandato in missione per esigenze di servizio vanno rimborsate, entro i limiti della normalità, a pié di lista, le spese che lo stesso ha incontrate per trasporto, vitto e alloggio. Inoltre, all’impiegato deve essere corrisposto: –– nel caso di pernottamento fuori sede, una indennità giornaliera del quindici per cento sull’ammontare delle spese di soggiorno (spese di vitto ed alloggio); –– nel caso che non sia costretto a pernottare fuori sede e la missione si protragga per l’intera giornata, una indennità del quindici per cento sull’ammontare delle spese di vitto."
+        },
+        "transformation": "Impiegati and quadri: 15% of the board and lodging expenses of each day with an overnight stay, 15% of the board of a whole day without one, the expenses refunded at cost; a flat amount agreed in their place is stated by the caller. Not in the TFR base: Art. 72 lists the elements of the TFR and no indemnity of trasferta.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-08T01:00:00Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-08T01:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-ance-travel"
+        }
+      }
     }
   },
   "verification": {
@@ -3999,6 +4077,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-travel",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta (Art. 21, Art. 56) against the FILLEA text of 2010 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "The trasferta was left to the caller: the operai take 10% of the hourly elements for each hour worked away without an overnight stay, the impiegati 15% of the board and lodging."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ],

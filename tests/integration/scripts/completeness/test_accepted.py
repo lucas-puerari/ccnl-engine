@@ -36,7 +36,8 @@ def test_every_accepted_capability_is_caller_supplied_with_a_reason() -> None:
         ("commercio-confcommercio", True),
         ("logistica-trasporto-confetra", True),
         ("anas", True),
-        ("edilizia-ance", False),
+        ("edilizia-ance", True),
+        ("chimica-farmaceutica-federchimica", False),
     ],
 )
 def test_the_travel_allowance_is_a_gap_where_the_ccnl_holds_no_amounts(
