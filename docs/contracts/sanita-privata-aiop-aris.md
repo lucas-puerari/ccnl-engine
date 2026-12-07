@@ -31,10 +31,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, overtime |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 39 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 73 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday_compensatory_rest]: more holiday_compensatory_rest bands the engine cannot tell apart; bands[2:holiday_compensatory_rest]: more holiday_compensatory_rest bands the engine cannot tell apart; bands[3:sunday]: more sunday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; bands[5:day_shift]: work/role/rate not applicable (ausiliari specializzati e personale sanitario/tecnico destinato esclusivamente a diagnosi, cura e riabilitazione, con rotazione su tre turni); bands[6:day_shift]: work/role/rate not applicable (operatori su almeno due turni antimeridiano e pomeridiano con effettiva rotazione); travel: kind quotas applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 56 frozen RIA, art. 61 c) rotating-shift roles and art. 60 adoption of the pronta disponibilità: what the caller states. | confirmed | The three amounts are facts of the worker or of the employer's roster the caller states; no CCNL amount is missing.<br>The statutory IPCA adjustment of the coverage note has no official text in four searches: left open and escalated. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Arts. 30, 31, 60, 61(a)-(b), 66 and 73: holiday and Sunday turns, radiation risk, on-call TFR; the statutory IPCA note. | corrected | Art. 61(b) pp. 90-91: the indennità festiva of EUR 17.82 (more than half of the turn) or EUR 8.91 (at least two hours, at most half) per turn, one per festività; art. 30 p. 41 pays it on a Sunday worked by a worker resting on another day; art. 31 p. 42 gives a corresponding rest within four months, or the hours paid apart when it cannot be taken. Modelled as per-turn bands by service.<br>Art. 61(a) p. 90: radiation risk EUR 1,239.50 a year, fractioned by actual service, to radiation-protection category A and to the TSRM; art. 66 p. 98 leaves it out of the tredicesima; art. 73 p. 99 'indennità specifiche' puts it in the TFR. Modelled as a role allowance of 103.29 a month on every level.<br>Art. 60 p. 90: the pronta disponibilità enters the TFR base as an indennità specifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading); the previous non-TFR choice was unverified.<br>The statutory IPCA adjustment note cited a 'Decreto Lavoro 2026' with no official text: deleted by the maintainer's decision of 2026-12-07, to reopen only if a text appears. |
 
 ## Salary table
 
@@ -141,19 +142,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the RIA frozen at 31 December 1993 (art. 56, AIOP PDF p. 125) is a historical balance of the worker, not a CCNL amount; the caller states it as IndividualElement(code='frozen_ria', absorbable=False, extra_months=True, tfr_relevant=True), which the engine adds to the daily and hourly base (art. 58), the thirteenth (art. 66) and the TFR base (art. 73). Art. 49 names the superminimi and the mansioni superiori as absorbable, not the RIA: the worker-favourable reading keeps it whole.
 
-!!! warning "sanita-privata-aiop-aris/statutory_ipca_adjustment · base_salary · impact unknown · open"
-    CCNL applied in ultrattività; Decreto Lavoro 2026 introduced a statutory 30% IPCA auto-adjustment if no renewal within 12 months of expiry. If triggered, legally applicable 2026 minimums may exceed the 2020 Tabella 1 values modelled here. Engine models contractual tables only.
-
-    **Applies when:** `base_salary` applies.
-
-    **Remediation:** Verify whether the statutory IPCA adjustment applies to T011 under ultrattività and model it, or record the limitation.
-
-!!! warning "sanita-privata-aiop-aris/shift_on_call_allowances · overtime · impact yes · open"
+!!! note "sanita-privata-aiop-aris/shift_on_call_allowances · overtime · impact yes · resolved"
     SHIFT AND RISK ALLOWANCES (Arts. 60-61, pp. 90-91): night hours between 22:00 and 06:00 and on-call turns of 4 to 12 hours are paid from event facts. Holiday shifts (€17.82 above half the scheduled shift, €8.91 for at most half with at least two hours) remain unmodelled: scheduled shift length, night-holiday overlap and the one-per-holiday-day cap are not captured. Radiation risk (€1,239.50 annually) requires category A or medical radiology technician status and actual service time. On-call interventions, compensatory rest and the usual eight-day monthly limit are not inferred from standby turns. The source does not settle whether on-call pay enters the TFR base; the current non-TFR treatment needs independent verification.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Supply scheduled holiday shift duration, eligibility and radiation service facts and apply the holiday cap, night overlap, compensatory rest and on-call intervention rules before paying the remaining allowances.
+    **Remediation:** Resolved (review of 2026-12-07). Art. 61(b) holiday turns: per-turn bands of EUR 17.82 and EUR 8.91 for the holiday with and without the compensatory rest of art. 31 and the Sunday of art. 30, the service stating the share of the scheduled turn worked, one per festività (the higher one: maintainer decision of 2026-12-07, general criterion: worker-favourable reading), night hours apart at EUR 2.74. Art. 61(a) radiation risk: EUR 1,239.50 a year as a monthly allowance of 103.29 to the role radiation_risk, in the TFR, out of the tredicesima. Art. 60 on-call: in the TFR base (worker-favourable reading of 'indennità specifiche'); calls are work events; rests and the eight-day norm change no pay.
 
 !!! note "sanita-privata-aiop-aris/daily_rotating_shift_allowances · overtime · impact yes · resolved"
     DAILY ROTATING SHIFT ALLOWANCES (Art. 61(c), p. 91): EUR 4.50 per counted actual service day for eligible staff stably rotating across three shifts, or EUR 2.06 for eligible staff stably alternating scheduled morning and afternoon shifts; these rates are mutually exclusive. Caller-stated roles assert both the qualifying profile and stable monthly rotation; night-hour facts do not establish either. The PDF cover prints 8 October 2020 and Art. 4 makes effects start the following day, 9 October 2020.

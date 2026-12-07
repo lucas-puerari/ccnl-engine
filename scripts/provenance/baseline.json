@@ -387,10 +387,6 @@
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
     ],
-    "agreement/sanita-privata-aiop-aris.json": [
-      "sanita-privata-aiop-aris/shift_on_call_allowances",
-      "sanita-privata-aiop-aris/statutory_ipca_adjustment"
-    ],
     "agreement/tessile-moda-artigianato-confartigianato.json": [
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors"

@@ -1904,7 +1904,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "3a5a3f68f6d3790289ac80bc09a75c2235ca25441ad165754a8e9c25df806c64",
+      "source_hash": "81bdcb5ef6c51a3ab8d0852a8a18f51658d57b1d341ec9d0da883f1bb45ccf5d",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
@@ -4621,7 +4621,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "91e0d60af7e7a6acea92e3006f75ea8afef64161ba57aa0a5319a5be5e44d61c",
+      "source_hash": "618c1011d59d2378dcc5f4d85a44e753a2e4d8be63b63f0abfa132bd92f86589",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/sanita-privata-aiop-aris.json.gz",
