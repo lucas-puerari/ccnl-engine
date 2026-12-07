@@ -185,6 +185,9 @@ def engine() -> PayrollEngine:
     return PayrollEngine.bundled(mode="operational")
 
 
+_CHIMICA = "chimica-farmaceutica-federchimica"
+
+
 def _base_case(
     engine: PayrollEngine, ccnl_id: str, income: Decimal, comune: str
 ) -> CompetenceYearResult:
@@ -212,6 +215,9 @@ def _base_case(
             employer=EmployerProfile(
                 headcount=Headcount(60),
                 provincial_pay_element=False,
+                # Chimica: the premio di partecipazione in place of the
+                # elemento perequativo (renewal of 2015, p. 9).
+                second_level_premium=True if ccnl_id == _CHIMICA else None,
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
             ),

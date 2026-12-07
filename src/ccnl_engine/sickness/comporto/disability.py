@@ -1,0 +1,78 @@
+"""The longer comporto of a worker with a certified disability.
+
+Unionmeccanica-Confapi art. 55 point 3 (ipotesi of 4 June 2026, PDF pp.
+27-28): for the workers with a certified disability (D.Lgs. 62/2024, L.
+104/1992, L. 68/1999) "al momento del superamento del periodo di comporto
+[...] (sia esso breve o prolungato) lo stesso verrà prolungato in base
+all'anzianità di servizio maturata", by one month up to 3 years, one and a
+half up to 6, two over 6; "Per tali periodi sarà riconosciuta una
+integrazione a carico dell'azienda fino al raggiungimento del 50% della
+normale retribuzione".
+
+The worker's disability is ``SicknessWorker.disabled`` (the role
+``certified_disability`` of ``Employment.roles``).
+"""
+
+from __future__ import annotations
+
+import itertools
+from datetime import date
+from decimal import Decimal
+from typing import Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+__all__ = ["DisabilityBand", "DisabilityExtension"]
+
+
+class DisabilityBand(BaseModel):
+    """The days a disability adds to the comporto from a seniority.
+
+    Attributes:
+        seniority_months_from: Completed months of seniority from which the
+            band applies.
+        extra_days: Calendar days added to the comporto reached.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    seniority_months_from: int = Field(ge=0)
+    extra_days: int = Field(ge=1)
+
+
+class DisabilityExtension(BaseModel):
+    """The comporto a certified disability extends, and the pay of the days.
+
+    Attributes:
+        valid_from: First day a comporto exceeded is extended.
+        bands: Days added by seniority on the day, the first from 0 months.
+        rate: Integration target of the added days, a share of the normal
+            pay.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    valid_from: date
+    bands: tuple[DisabilityBand, ...] = Field(min_length=1)
+    rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+
+    @model_validator(mode="after")
+    def _increasing(self) -> Self:
+        starts = [b.seniority_months_from for b in self.bands]
+        if starts[0] != 0 or any(b <= a for a, b in itertools.pairwise(starts)):
+            msg = f"disability bands must start at 0 months and increase; got {starts}"
+            raise ValueError(msg)
+        return self
+
+    def extra_days(self, months: int, day: date) -> int:
+        """Return the days added to a comporto exceeded on ``day``.
+
+        Returns:
+            The days of the last band ``months`` reaches; zero before
+            ``valid_from``.
+        """
+        if day < self.valid_from:
+            return 0
+        return [b for b in self.bands if b.seniority_months_from <= months][
+            -1
+        ].extra_days

@@ -307,6 +307,7 @@ _COMPLETE_CCNLS = [
     "materiali-costruzione-lapidei-confapi",
     "metalmeccanica-cooperative",
     "metalmeccanico-artigianato",
+    "metalmeccanico-confapi",
     "metalmeccanico-confimi-pmi",
     "metalmeccanico-federmeccanica",
     "noleggio-autobus-conducente-anav",

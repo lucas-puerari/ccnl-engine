@@ -1,0 +1,55 @@
+"""When the permits of a year not taken by their deadline are paid."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from ccnl_engine.leave.types import LeaveBucket  # noqa: TC001
+from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+
+__all__ = ["PermitDeadline"]
+
+
+class PermitDeadline(BaseModel):
+    """When the permits not taken within their year are paid.
+
+    Commercio Art. 158: "I permessi non fruiti entro l'anno di maturazione
+    decadranno e verranno pagati con la retribuzione di fatto [...] oppure
+    potranno essere fruiti entro e non oltre il 30 giugno dell'anno
+    successivo".  The employer chooses (``EmployerProfile.permit_carryover``):
+    the residual of a year is paid with the December pay, or with the pay of
+    :attr:`carry_until_month` of the next year.
+
+    Attributes:
+        carry_until_month: Month of the next year by whose end the permits of
+            a year may still be taken (Commercio 6, 30 June; Studi 7).
+        buckets: Permit buckets the deadline covers.
+        carry_fixed: Whether the CCNL itself carries the permits to the
+            deadline, with no choice of the employer (Pulizia artigianato
+            Art. 23: "potranno essere utilizzati entro il 30 settembre
+            dell'anno successivo; qualora ciò non avvenga decadranno e
+            saranno pagati"); ``EmployerProfile.permit_carryover`` is then
+            not read.
+        permits_hourly: Whether the hours left at the deadline are paid at
+            the hourly quota of the monthly pay whatever the basis of the
+            termination (Federmeccanica: "liquidate con la retribuzione in
+            atto", the hourly pay of Tit. IV art. 3 "ai fini dei vari
+            istituti contrattuali").
+        hourly_elements: Whether the hourly quota also includes caller-stated
+            hourly remuneration elements at the deadline.
+        carry_years: Years after the year of the permits whose
+            ``carry_until_month`` ends the carry (Federmeccanica Sez. IV Tit.
+            III art. 5: "un ulteriore periodo di 24 mesi", 2); 0 pays them
+            with the pay of that month of their own year (Logistica art. 9).
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    carry_until_month: int = Field(ge=1, le=12)
+    carry_years: int = Field(default=1, ge=0, le=3)
+    permits_hourly: bool = False
+    hourly_elements: bool = False
+    buckets: tuple[LeaveBucket, ...] = Field(min_length=1)
+    carry_fixed: bool = False
+    provenance: RuleProvenance | None = None

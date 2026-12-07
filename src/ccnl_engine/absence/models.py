@@ -5,6 +5,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.absence.paid import PaidAbsence
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -72,7 +73,8 @@ class AbsenceRules(BaseModel):
     ``half_month_categories`` the worker categories whose partly employed
     month of at least half its payable days is paid the monthly pay less
     the quotas of the days not covered (Attività minerarie operai art. 9
-    c. 5), the others being paid the quotas of the days covered.
+    c. 5), the others being paid the quotas of the days covered;
+    ``paid_reasons`` the absences of a reason the employer pays a share of.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -82,3 +84,4 @@ class AbsenceRules(BaseModel):
     provenance: RuleProvenance | None = None
     week_days_methods: tuple[WeekDaysMethod, ...] = ()
     half_month_categories: tuple[WorkerCategory, ...] = ()
+    paid_reasons: tuple[PaidAbsence, ...] = ()
