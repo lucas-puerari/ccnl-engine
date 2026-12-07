@@ -355,8 +355,6 @@
     ],
     "agreement/metalmeccanico-confapi.json": [
       "metalmeccanico-confapi/child_sickness_and_oncological_permits",
-      "metalmeccanico-confapi/flexibility_and_hours_bank",
-      "metalmeccanico-confapi/ordinary_hours_premiums",
       "metalmeccanico-confapi/par_2027_large_units",
       "metalmeccanico-confapi/par_conto_ore_payout",
       "metalmeccanico-confapi/par_sector_shift_and_renewal_hours",

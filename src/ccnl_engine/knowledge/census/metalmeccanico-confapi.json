@@ -19,38 +19,6 @@
       }
     },
     {
-      "id": "flexibility_and_hours_bank",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 23 flexible hours above 40 per week (15% weekday, 20% Saturday) remain outside the model: they are not overtime. Art. 29 banked overtime pays half the applicable overtime premium now; the elected rest balance and eventual payout at current pay are not tracked. The election covers all overtime in the month and must be declared by the next month; callers must supply a consistent banked choice for each month's events.",
-      "calculation": "ccnl/metalmeccanico-confapi:coverage.notes",
-      "state": "absent",
-      "remediation": "Model flexible schedule hours and compensation windows separately from overtime, and track elected overtime rest balances and their later liquidation.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-confapi/flexibility_and_hours_bank"
-        ]
-      }
-    },
-    {
-      "id": "ordinary_hours_premiums",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 29 row i and the shift-worker column of the overtime rows: night holiday work with compensatory rest (35%, 30%), night overtime 40%/45% and night holiday overtime 65% of shift workers. The ordinary night (25% until 22, 35% after; 25% for shift workers), holiday (55%), compensatory-rest (10%) and night holiday (60%, 55%) premiums are modelled.",
-      "calculation": "ccnl/metalmeccanico-confapi:coverage.notes",
-      "state": "absent",
-      "remediation": "Model row i and the shift-worker column of the Art. 29 overtime rows.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-confapi/ordinary_hours_premiums"
-        ]
-      }
-    },
-    {
       "id": "par_2027_large_units",
       "institute": "leave",
       "variant": "all",

@@ -59,7 +59,8 @@ class OvertimeEvent:
             OTD: 10%); ``False`` is occasional overtime.
         banked: Whether the worker elected compensatory rest for these hours.
             Only an agreement with an overtime bank rule can pay the premium
-            alone; the hours remain a separate rest balance outside this event.
+            alone; the hours accrue to the permit bucket the leave rules name
+            (``LeaveRules.banked_overtime``), else they stay outside the run.
         weekly_hours_before: Total hours already worked in the week before
             this event; when supplied, weekly overtime tiers can be split
             across the event. Does not include the hours of this event.

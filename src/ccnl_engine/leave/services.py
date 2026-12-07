@@ -30,6 +30,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
+from ccnl_engine.leave.accrual.banked import accrue_banked
 from ccnl_engine.leave.accrual.patron import patron_permit_day
 from ccnl_engine.leave.accrual.rules import AccrualFacts, accrue_month, month_service
 from ccnl_engine.leave.balance.models import LeaveAccount
@@ -184,6 +185,7 @@ def run_leave(ctx: RunContext) -> RunLeave:
     rules = terms.rules
     if ctx.run_kind is RunKind.REGULAR and rules is not None and rules.buckets:
         account = accrue_month(account, rules, _accrual_facts(ctx))
+        account = accrue_banked(account, rules, ctx.request.events)
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)

@@ -13,11 +13,11 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from ccnl_engine.leave.deadline.models import PermitDeadline
 from ccnl_engine.leave.models import (
     FerieAccrual,
     LeaveEntitlementTier,
     LeaveRules,
-    PermitDeadline,
 )
 from ccnl_engine.leave.permit.models import (
     NewHireRamp,

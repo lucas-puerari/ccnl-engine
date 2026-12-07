@@ -18,12 +18,12 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.event.total.handlers import _EventTotals
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from ccnl_engine.leave.deadline.models import PermitDeadline
 from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.models import (
     FerieAccrual,
     LeaveRules,
     LeaveTermination,
-    PermitDeadline,
 )
 from ccnl_engine.leave.permit.models import PermitHours, PermitRules
 from ccnl_engine.leave.services import RunLeave, part_time_ratio

@@ -12,8 +12,8 @@ if TYPE_CHECKING:
 
     from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
     from ccnl_engine.leave.balance.models import LeaveAccount
+    from ccnl_engine.leave.deadline.models import PermitDeadline
     from ccnl_engine.leave.handlers import LeaveTerms
-    from ccnl_engine.leave.models import PermitDeadline
     from ccnl_engine.leave.types import LeaveBucket
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.pay_item.facade import CompetencePeriod, PayItem

@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, leave, overtime, sickness |
+| **Limits of this contract** | base_salary, leave, sickness |
 
 14 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 75 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 81 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -148,12 +148,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (2026-12-07): standby_rules (StandbyEvent) and travel_allowance.
 
-!!! warning "metalmeccanico-confapi/ordinary_hours_premiums · overtime · impact yes · open"
-    Art. 29 row i and the shift-worker column of the overtime rows: night holiday work with compensatory rest (35%, 30%), night overtime 40%/45% and night holiday overtime 65% of shift workers. The ordinary night (25% until 22, 35% after; 25% for shift workers), holiday (55%), compensatory-rest (10%) and night holiday (60%, 55%) premiums are modelled.
+!!! note "metalmeccanico-confapi/ordinary_hours_premiums · overtime · impact yes · resolved"
+    Art. 29 (p. 101): every row of the table is modelled, both columns: night overtime of a turnista 40% for the first two hours and 45% after (row g), night holiday overtime 65% (row l), night holiday work with a compensatory rest 35% and 30% (row i); the overtime columns follow OvertimeEvent.in_periodic_shift, the work columns Employment.roles turnista.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model row i and the shift-worker column of the Art. 29 overtime rows.
+    **Remediation:** Resolved (2026-12-07): bands OT_NOTTURNO_TURNI(_EXTRA), OT_NOTTURNO_FESTIVO_TURNI and CONFAPI_NOTTURNO_FESTIVO_RIPOSO(_TURNI).
 
 !!! warning "metalmeccanico-confapi/sunday_holiday_and_ex_operai · base_salary · impact yes · open"
     The Sunday holiday quota is modelled. Art. 32 former legal operai hours cover national and stated local patron weekday holidays from 2009; Art. 38 December annual payment is separate. Unstated patron days, hourly elements beyond fixed monthly pay and nonstandard company holiday arrangements not specified by the caller remain outside the calculation.
@@ -211,12 +211,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** State whether the conto ore of the firm is active (the INPS check of art. 22) and, if not, pay the residual PAR at the end of their year.
 
-!!! warning "metalmeccanico-confapi/flexibility_and_hours_bank · overtime · impact yes · open"
-    Art. 23 flexible hours above 40 per week (15% weekday, 20% Saturday) remain outside the model: they are not overtime. Art. 29 banked overtime pays half the applicable overtime premium now; the elected rest balance and eventual payout at current pay are not tracked. The election covers all overtime in the month and must be declared by the next month; callers must supply a consistent banked choice for each month's events.
+!!! note "metalmeccanico-confapi/flexibility_and_hours_bank · overtime · impact yes · resolved"
+    Art. 23: hours of a flexible week past 40 take only the all-inclusive premium of 15% (Monday to Friday) or 20% (Saturday) on the minimi conglobati (OvertimeEvent kind plurisettimanale, plurisettimanale_sabato). Art. 29: banked overtime pays half the premium now and its hours accrue to the PAR account of the year (leave_rules.banked_overtime), used and paid at the end of the conto ore like the PAR; the election covers all the overtime of the month and is stated on each event (OvertimeEvent.banked).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model flexible schedule hours and compensation windows separately from overtime, and track elected overtime rest balances and their later liquidation.
+    **Remediation:** Resolved (2026-12-07): OT_FLESSIBILITA(_SABATO) bands and banked hours in the rol account (LeaveRules.banked_overtime).
 
 !!! note "metalmeccanico-confapi/holiday_outside_calendar · sickness · impact yes · resolved"
     Art. 32(b,c) holiday top-ups are modelled for sickness, compulsory maternity and injury, excluding letter a); 4 October is in letter b) from the renewal of 4 June 2026 (PDF p. 20). The local holiday of letter c) is the stated EmployerProfile.patron_saint_day: the patron day, its locally agreed substitute, or 29 June in Rome.
