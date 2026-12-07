@@ -119,7 +119,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [dmo-federdistribuzione](../contracts/dmo-federdistribuzione.md) | `commercio` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 48 rows | 48 open requirements; 35 shared weak rules; 3 monetary limitations; 10 outside_input limitations; 3 non-native capabilities |
 | [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 43 rows | 43 open requirements; 35 shared weak rules; 2 monetary limitations; 6 outside_input limitations; 3 non-native capabilities |
-| [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 3 rows | 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 2 non-native capabilities |
+| [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 2 rows | 2 open requirements; 2 monetary limitations; 2 non-native capabilities |
 | [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 1 monetary limitation; 2 outside_input limitations; 7 non-native capabilities |
 | [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 12 rows | 12 open requirements; 1 weak rule; 8 monetary limitations; 3 outside_input limitations; 8 non-native capabilities |
 | [elettrico-elettricita-futura](../contracts/elettrico-elettricita-futura.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

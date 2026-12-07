@@ -172,23 +172,24 @@
       },
       {
         "kind": "info",
-        "text": "COMPORTO OF SEVERAL ILLNESSES, OPERAI (Operai, malattia (CNEL 224212, scanned), PDF p. 44, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212, sha256 2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati keep the base rule: their 9, 12 and 15 months within 30 months by seniority and their pay steps are not modelled (engine limitation sickness_cumulation_window)."
+        "capability": "sickness",
+        "text": "SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495, 1.0495, 0.3795, 0.1565, 0.5495 on one sixth of the weekly hours, six days a week), the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). Not modelled: the 4.95% on the waiting days of an illness of less than 7 days and the Cassa Edile accrual on the sick days (limitation cassa_edile_sickness_accrual)."
       },
       {
         "kind": "simplification",
-        "text": "SICKNESS OF THE IMPIEGATI (Art. 66, scanned PDF p. 76): the comporto of one illness is 6 months up to 2 years of seniority and 12 above 6 years, while point 2) (2 to 6 years) states no number of months; pay is in full for 6 months, then 50% (2 to 6 years) or 75% for 3 months and 50% (above 6 years), and the relapse sums with the episode it continues. The engine keeps 180 days for one illness, applies the windows of several illnesses and pays every day of the comporto in full.",
         "capability": "sickness",
+        "text": "SICKNESS OF THE IMPIEGATI (Art. 66, PDF pp. 93-94): modelled per illness and its relapses by seniority (6 months in full; 9 months, the last 3 at 50%; 12 months, 3 at 75% and 3 at 50%) with the comporto of several illnesses over 12, 18 or 24 months. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): each illness takes its own schedule, so the days past the single comporto within the window are paid as the schedule of their illness says.",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "sickness_pay_bands",
+          "variant": "impiegati_sickness_extra_months",
           "applies_when": {
-            "trigger": "outside_input",
+            "trigger": "run",
             "worker_categories": [
               "impiegato",
               "quadro"
             ]
           },
-          "remediation": "Model the comporto of one illness and the 75%/50% months of art. 66 by seniority; point 2) needs the months it does not state."
+          "remediation": "Pay the three extra months of several illnesses of Art. 66 at 100% for the first and 50% for the others, counted across the illnesses of the window."
         }
       }
     ]
@@ -2871,7 +2872,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "508c4c91c12f27653a68d9662efe505d61c44107b234a90746fb326965c0e071",
+    "source_hash": "9357e6b552e303fa51dac24562a230efd01cff7d426185070b0882694d390605",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3664,24 +3665,32 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-artigianato",
-            "title": "CCNL Edilizia - Artigianato (CNA / Confartigianato)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/"
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
           },
-          "section": "Art. orario — divisore giornaliero"
+          "page": "85, 36",
+          "section": "Art. 48 last comma; Art. 14",
+          "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] A. per gli operai di produzione: a 1/173 della contingenza mensile;"
         },
+        "transformation": "The hourly quota is 1/173 of the monthly elements for the impiegati (Art. 48) and the operai of production (Art. 14); a day is 8 hours of the 40-hour week (Art. 6 and 47).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T15:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
         }
       }
     },
@@ -3719,49 +3728,85 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
+      "cumulation": {
+        "window_years": 2,
+        "reset_after_days": 1,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 183,
+            "comporto_days": 274,
+            "single_comporto_days": 183,
+            "window_months": 12
+          },
+          {
+            "seniority_months_from": 25,
+            "full_pay_days": 183,
+            "comporto_days": 365,
+            "single_comporto_days": 274,
+            "window_months": 18,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 275,
+                "integration_rate": "0.5"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 73,
+            "full_pay_days": 183,
+            "comporto_days": 456,
+            "single_comporto_days": 365,
+            "window_months": 24,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 275,
+                "integration_rate": "0.75"
+              },
+              {
+                "day_from": 275,
+                "day_until": 366,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ]
+      },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-artigianato",
-            "title": "CCNL Edilizia - Artigianato (CNA / Confartigianato)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/"
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
           },
-          "section": "Art. malattia — integrazione datoriale al 100% per 180 giorni"
+          "page": "93-94",
+          "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
+          "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
         },
+        "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78). A run of level 6, which holds both categories, that states no category takes the rule of the impiegati.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T15:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
         }
       }
     },
     "sickness_rules_by_category": {
       "operaio": {
-        "carenza_integration_rate": "1",
-        "full_pay_integration_rate": "1",
-        "max_duration_days": 180,
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "ccnl-edilizia-artigianato",
-              "title": "CCNL Edilizia - Artigianato (CNA / Confartigianato)",
-              "kind": "tabella_retributiva",
-              "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/"
-            },
-            "section": "Art. malattia — integrazione datoriale al 100% per 180 giorni"
-          },
-          "extraction": {
-            "method": "manual",
-            "extraction_timestamp": "2026-09-08T00:00:00",
-            "verification_status": "unverified",
-            "effective_from": "2024-01-01"
-          }
-        },
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "max_duration_days": 365,
         "comporto_windows": [
           {
             "seniority_months_from": 0,
@@ -3773,100 +3818,236 @@
             "window_months": 24,
             "comporto_days": 365
           }
-        ]
-      },
-      "impiegato": {
-        "carenza_integration_rate": "1",
-        "full_pay_integration_rate": "1",
-        "max_duration_days": 180,
-        "comporto_windows": [
+        ],
+        "carenza_min_days": 6,
+        "hourly_employer_integration": {
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "weekly_days": 6,
+          "standard_weekly_hours": "40",
+          "waiting_days": 3,
+          "waiting_tiers": [
+            {
+              "more_than_days": 6,
+              "coefficient": "0.5495"
+            },
+            {
+              "more_than_days": 12,
+              "coefficient": "1.0495"
+            }
+          ],
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 21,
+              "coefficient": "0.3795",
+              "requires_inps": true
+            },
+            {
+              "day_from": 21,
+              "day_until": 181,
+              "coefficient": "0.1565",
+              "requires_inps": true
+            },
+            {
+              "day_from": 181,
+              "day_until": 366,
+              "coefficient": "0.5495"
+            }
+          ]
+        },
+        "day_bands": [
           {
-            "seniority_months_from": 0,
-            "window_months": 12,
-            "comporto_days": 274
+            "day_from": 4,
+            "day_until": 21,
+            "integration_rate": "0"
           },
           {
-            "seniority_months_from": 24,
-            "window_months": 18,
-            "comporto_days": 365
-          },
-          {
-            "seniority_months_from": 72,
-            "window_months": 24,
-            "comporto_days": 456
+            "day_from": 21,
+            "day_until": 181,
+            "integration_rate": "0"
           }
         ],
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-edilizia-artigianato-2025-10-15",
-              "title": "CCNL edilizia artigianato e PMI, stesura definitiva 15 ottobre 2025 (CNEL F015, PDF in base64)",
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
               "kind": "associazione",
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
-              "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95"
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
             },
-            "page": "76",
-            "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
-            "quote": "Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
+            "page": "55-56",
+            "section": "Art. 27 Trattamento in caso di malattia (operai)",
+            "quote": "In caso di malattia l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi, senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi, senza interruzione dell’anzianità. [...] a) per il 1°, 2°, 3° giorno nel caso la malattia superi 6 giorni:............................ 0,5495; b) per il 1°, 2°, 3° giorno nel caso la malattia superi 12 giorni:.......................... 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate, dall’I.N.P.S.:................... 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’I.N.P.S.:................ 0,1565; e) dal 181° al 365° giorno, per le sole giornate non indennizzate dall’I.N.P.S.:.......0,5495; [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività."
           },
+          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. Job kept 9 consecutive months (274 days), 12 above three and a half years; several illnesses 274 days in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode).",
           "extraction": {
-            "method": "manual",
-            "extraction_timestamp": "2026-11-15T00:00:00",
-            "verification_status": "verified",
-            "effective_from": "2025-05-20",
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T15:00:00Z",
+            "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-15T00:00:00Z",
-            "review_id": "2026-11-15-ai-edilizia-artigianato-cna-impiegati-comporto"
+            "verified_at": "2026-12-07T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
+          }
+        }
+      },
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 274,
+              "single_comporto_days": 183,
+              "window_months": 12
+            },
+            {
+              "seniority_months_from": 25,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "single_comporto_days": 274,
+              "window_months": 18,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 73,
+              "full_pay_days": 183,
+              "comporto_days": 456,
+              "single_comporto_days": 365,
+              "window_months": 24,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.75"
+                },
+                {
+                  "day_from": 275,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "93-94",
+            "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
+            "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
           },
-          "transformation": "Several illnesses: 9, 12 or 15 months (274, 365, 456 days) within 12, 18 or 24 months, up to 2 years of seniority, to 6, above 6; full pay from the first day. Quadri: art. 78 applies the rules of the impiegati."
+          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T15:00:00Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
+          }
         }
       },
       "quadro": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
-        "max_duration_days": 180,
-        "comporto_windows": [
-          {
-            "seniority_months_from": 0,
-            "window_months": 12,
-            "comporto_days": 274
-          },
-          {
-            "seniority_months_from": 24,
-            "window_months": 18,
-            "comporto_days": 365
-          },
-          {
-            "seniority_months_from": 72,
-            "window_months": 24,
-            "comporto_days": 456
-          }
-        ],
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 274,
+              "single_comporto_days": 183,
+              "window_months": 12
+            },
+            {
+              "seniority_months_from": 25,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "single_comporto_days": 274,
+              "window_months": 18,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 73,
+              "full_pay_days": 183,
+              "comporto_days": 456,
+              "single_comporto_days": 365,
+              "window_months": 24,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.75"
+                },
+                {
+                  "day_from": 275,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-edilizia-artigianato-2025-10-15",
-              "title": "CCNL edilizia artigianato e PMI, stesura definitiva 15 ottobre 2025 (CNEL F015, PDF in base64)",
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
               "kind": "associazione",
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
-              "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95"
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
             },
-            "page": "76",
+            "page": "93-94",
             "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
-            "quote": "Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
+            "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi; 2) per anzianità di servizio fino a sei anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per mesi dodici e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. In caso di ricaduta, ai soli fini del trattamento economico, il periodo di assenza per ricaduta si somma a quello precedente. [...] a) mesi nove in un periodo di 12 mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il primo mese e del 50% per i mesi restanti."
           },
+          "transformation": "The employer pays the Art. 48 items 1-8 (the INPS pays no indemnity to the impiegati). One illness and its relapses (reset_after_days 1, the relapse summed 'ai soli fini del trattamento economico'): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 12, 12 in 18, 15 in 24 (274, 365, 456 days). Point 2) states no number of months: the 'tre mesi aggiuntivi di cui alle lettere a), b) e c)' make each aggregate the single comporto plus three months (6 + 3, 9 + 3, 12 + 3), so the single comporto of point 2) is 9 months, as edilizia-ance-impiegati reads the same clause. The quadri take the rules of the impiegati (Art. 78).",
           "extraction": {
-            "method": "manual",
-            "extraction_timestamp": "2026-11-15T00:00:00",
-            "verification_status": "verified",
-            "effective_from": "2025-05-20",
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T15:00:00Z",
+            "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-15T00:00:00Z",
-            "review_id": "2026-11-15-ai-edilizia-artigianato-cna-impiegati-comporto"
-          },
-          "transformation": "Several illnesses: 9, 12 or 15 months (274, 365, 456 days) within 12, 18 or 24 months, up to 2 years of seniority, to 6, above 6; full pay from the first day. Quadri: art. 78 applies the rules of the impiegati."
+            "verified_at": "2026-12-07T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
+          }
         }
       }
     },
@@ -4544,6 +4725,32 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-artigianato-cna-sickness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness of the operai (Art. 27) and of the impiegati (Art. 66) against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The operai took a full employer integration for 180 days from a web page: Art. 27 pays the hourly coefficients of the edili on top of the INPS indemnity, as edilizia-ance.",
+          "The impiegati kept 180 days in full for every seniority: Art. 66 keeps 6, 9 or 12 months with 50% and 75% steps; point 2) is 9 months, the single comporto under the 12 months of several illnesses less the three extra months.",
+          "The pay of the three extra months of several illnesses is not modelled (limitation impiegati_sickness_extra_months).",
+          "The absences were counted by 26 days from a web page: Art. 48 and Art. 14 set the hourly quota at 1/173, the day at 8 hours."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.absence_rules"
         ]
       }
     ]

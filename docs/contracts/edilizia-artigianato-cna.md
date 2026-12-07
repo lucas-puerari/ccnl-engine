@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 51 verified / 42 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 53 verified / 40 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -85,6 +85,7 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
 | 2026-12-07 | claude-opus-5-5 (ai) | Operai and impiegati of the artisan construction text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base and the overtime bands by category, against the signed text of 20 May 2025. | corrected | additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 63 tredicesima, Art. 64 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 21.<br>The operai were paid by the month without the 4.95% riposi annui (Art. 7) and the 18.5% Cassa Edile accrual (Art. 21, net 14.20% of Allegato B): now paid by the hour like edilizia-ance.<br>The overtime bands (25% day, 50% night, 50% holiday, from a web page) were wrong: Art. 22 pays the operai 35%, 40% at night, 55% on holidays and 70% at night on holidays, Art. 57 the impiegati 35%, 47%, 55% and 70%.<br>The hourly base of the supplements took the scatti and the EDR: Art. 57 lists Art. 48 items 1-4, 7 and 8, without the scatti (item 6), and neither article lists the EDR. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The anniversary of a hire on 29 February for the premio fedeltà of Art. 65. | confirmed | The CCNL is silent; art. 2963 c.c., to which art. 1187 c.c. sends the terms of the obligations, ends a term on the last day of a month that lacks the day: 28 February, the earlier payment, as the engine already does (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). |
 | 2026-12-07 | claude-opus-5-5 (ai) | The holidays falling on a Sunday and 4 November, impiegati and operai. | corrected | The file had no clause for the holidays on a Sunday: Art. 61 pays the impiegati 1/25 of the monthly pay for each holiday of lett. b) and c) on a Sunday, Art. 47 lett. B 1/25 in November for 4 November.<br>The operai paid by the hour are paid each holiday as hours (Art. 20: 8 hours 'a norma di legge', on a Sunday too in the worker-favourable reading; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)): the engine no longer adds the Sunday quota of the monthly pay on top of the hours of the holiday treatment. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The sickness of the operai (Art. 27) and of the impiegati (Art. 66) against the signed text. | corrected | The operai took a full employer integration for 180 days from a web page: Art. 27 pays the hourly coefficients of the edili on top of the INPS indemnity, as edilizia-ance.<br>The impiegati kept 180 days in full for every seniority: Art. 66 keeps 6, 9 or 12 months with 50% and 75% steps; point 2) is 9 months, the single comporto under the 12 months of several illnesses less the three extra months.<br>The pay of the three extra months of several illnesses is not modelled (limitation impiegati_sickness_extra_months).<br>The absences were counted by 26 days from a web page: Art. 48 and Art. 14 set the hourly quota at 1/173, the day at 8 hours. |
 
 ## Salary table
 
@@ -150,12 +151,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Accrue the Art. 21 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato B rates.
 
-!!! warning "edilizia-artigianato-cna/sickness_pay_bands · sickness · impact yes · open"
-    SICKNESS OF THE IMPIEGATI (Art. 66, scanned PDF p. 76): the comporto of one illness is 6 months up to 2 years of seniority and 12 above 6 years, while point 2) (2 to 6 years) states no number of months; pay is in full for 6 months, then 50% (2 to 6 years) or 75% for 3 months and 50% (above 6 years), and the relapse sums with the episode it continues. The engine keeps 180 days for one illness, applies the windows of several illnesses and pays every day of the comporto in full.
+!!! warning "edilizia-artigianato-cna/impiegati_sickness_extra_months · sickness · impact yes · open"
+    SICKNESS OF THE IMPIEGATI (Art. 66, PDF pp. 93-94): modelled per illness and its relapses by seniority (6 months in full; 9 months, the last 3 at 50%; 12 months, 3 at 75% and 3 at 50%) with the comporto of several illnesses over 12, 18 or 24 months. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): each illness takes its own schedule, so the days past the single comporto within the window are paid as the schedule of their illness says.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Applies when:** `sickness` applies; category in impiegato, quadro.
 
-    **Remediation:** Model the comporto of one illness and the 75%/50% months of art. 66 by seniority; point 2) needs the months it does not state.
+    **Remediation:** Pay the three extra months of several illnesses of Art. 66 at 100% for the first and 50% for the others, counted across the illnesses of the window.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -170,13 +171,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
-
-!!! warning "sickness_cumulation_window · sickness · impact unknown · open"
-    The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.
 
 !!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
     The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
@@ -352,7 +346,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     PREMIO FEDELTÀ OF A HIRE ON 29 FEBRUARY: Art. 65 (PDF p. 93) pays the premio 'nella ricorrenza della data di assunzione in servizio dell’impiegato' and does not say when that falls in a common year. The engine pays it on 28 February: art. 2963 c.c. ('Se nel mese di scadenza manca tale giorno, il termine si compie con l'ultimo giorno dello stesso mese', Normattiva page sha256 538cecb65f66f35e66d6f4a6d2db89f6fac0ef0cd96b4be3a3947869fe879da7), to which art. 1187 c.c. sends the terms of the obligations, ends a term in months on the last day of the month that lacks the day; it is also the earlier payment (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).
     
-    COMPORTO OF SEVERAL ILLNESSES, OPERAI (Operai, malattia (CNEL 224212, scanned), PDF p. 44, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212, sha256 2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati keep the base rule: their 9, 12 and 15 months within 30 months by seniority and their pay steps are not modelled (engine limitation sickness_cumulation_window).
+    SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495, 1.0495, 0.3795, 0.1565, 0.5495 on one sixth of the weekly hours, six days a week), the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). Not modelled: the 4.95% on the waiting days of an illness of less than 7 days and the Cassa Edile accrual on the sick days (limitation cassa_edile_sickness_accrual).
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     

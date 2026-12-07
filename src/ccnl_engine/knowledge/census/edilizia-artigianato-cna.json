@@ -19,34 +19,18 @@
       }
     },
     {
-      "id": "sickness_cumulation_window",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = path",
-      "rule": "The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.",
-      "calculation": "ccnl_engine.sickness.day.rules (CCNL tier of a sick day)",
-      "state": "unverified",
-      "remediation": "Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "sickness_cumulation_window"
-        ]
-      }
-    },
-    {
-      "id": "sickness_pay_bands",
+      "id": "impiegati_sickness_extra_months",
       "institute": "sickness",
       "variant": "impiegato_quadro",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SICKNESS OF THE IMPIEGATI (Art. 66, scanned PDF p. 76): the comporto of one illness is 6 months up to 2 years of seniority and 12 above 6 years, while point 2) (2 to 6 years) states no number of months; pay is in full for 6 months, then 50% (2 to 6 years) or 75% for 3 months and 50% (above 6 years), and the relapse sums with the episode it continues. The engine keeps 180 days for one illness, applies the windows of several illnesses and pays every day of the comporto in full.",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "SICKNESS OF THE IMPIEGATI (Art. 66, PDF pp. 93-94): modelled per illness and its relapses by seniority (6 months in full; 9 months, the last 3 at 50%; 12 months, 3 at 75% and 3 at 50%) with the comporto of several illnesses over 12, 18 or 24 months. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): each illness takes its own schedule, so the days past the single comporto within the window are paid as the schedule of their illness says.",
       "calculation": "ccnl/edilizia-artigianato-cna:coverage.notes",
       "state": "absent",
-      "remediation": "Model the comporto of one illness and the 75%/50% months of art. 66 by seniority; point 2) needs the months it does not state.",
+      "remediation": "Pay the three extra months of several illnesses of Art. 66 at 100% for the first and 50% for the others, counted across the illnesses of the window.",
       "origin": "seeded",
       "links": {
         "limitations": [
-          "edilizia-artigianato-cna/sickness_pay_bands"
+          "edilizia-artigianato-cna/impiegati_sickness_extra_months"
         ]
       }
     }

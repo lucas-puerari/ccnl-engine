@@ -301,7 +301,6 @@
       "status": "open",
       "rulesets": [
         "chimica-affini-pmi-unionchimica",
-        "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",
         "forze-polizia-ordinamento-civile"
       ],

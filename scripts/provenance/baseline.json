@@ -373,7 +373,7 @@
     ],
     "agreement/edilizia-artigianato-cna.json": [
       "edilizia-artigianato-cna/cassa_edile_sickness_accrual",
-      "edilizia-artigianato-cna/sickness_pay_bands"
+      "edilizia-artigianato-cna/impiegati_sickness_extra_months"
     ],
     "agreement/edilizia-cooperative-ancpl.json": [
       "edilizia-cooperative-ancpl/cassa_edile_accruals_missing",

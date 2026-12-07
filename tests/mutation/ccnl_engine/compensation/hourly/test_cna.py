@@ -26,7 +26,7 @@ import pytest
 from ccnl_engine import Employment
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
-from ccnl_engine.events import NightShiftEvent
+from ccnl_engine.events import NightShiftEvent, SicknessEpisode
 from ccnl_engine.inputs import (
     ContributableHours,
     NoPensionFund,
@@ -176,3 +176,60 @@ def test_operaio_paid_by_the_hour_takes_no_sunday_quota() -> None:
         if i.item_id.startswith(("sunday_holiday_", "ex_november_fourth_"))
     ]
     assert not result.limitations
+
+
+def test_operaio_sickness_is_the_hourly_integration_of_art_27() -> None:
+    """12 days from Monday 9 March 2026, 120 hours worked.
+
+    Hourly base (1,426.72 + 517.85) / 173 = 11.2403; a day is 40 / 6 hours:
+    74.935.  Days 1-3 of an illness of more than 6 days: 3 x 74.935 x
+    0.5495 = 123.53; days 4-12 paid by the INPS, Sundays out (8 days): 8 x
+    74.935 x 0.3795 = 227.50.
+    """
+    episode = SicknessEpisode(
+        episode_id="e1", started_on=date(2026, 3, 9), ended_on=date(2026, 3, 20)
+    )
+    employment = Employment(
+        ccnl_id=_CCNL,
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+        seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+        pension_fund=NoPensionFund(),
+        contract_type=Permanent(),
+        roles=frozenset(),
+    )
+    result = regular_period(
+        employment=employment,
+        month=3,
+        current_year=employment_only(),
+        ordinary_hours_worked=ContributableHours(Decimal(120)),
+        events=(episode,),
+    )
+
+    assert _item(result, "2026-03-regular_evt0_crnz") == Decimal("123.53")
+    assert _item(result, "2026-03-regular_evt0_intg") == Decimal("227.50")
+
+
+@pytest.mark.parametrize(
+    ("months", "single", "comporto", "rates"),
+    [
+        (12, 183, 274, (None, None)),
+        (48, 274, 365, (Decimal("0.5"), None)),
+        (80, 365, 456, (Decimal("0.75"), Decimal("0.5"))),
+    ],
+    ids=["two_years", "six_years", "above_six"],
+)
+def test_impiegato_sickness_bands_of_art_66(
+    months: int, single: int, comporto: int, rates: tuple[Decimal | None, ...]
+) -> None:
+    """6 months in full; 9 with 3 at 50%; 12 with 3 at 75% and 3 at 50%."""
+    rules = load_ccnl(_CCNL).work_rules
+    assert rules is not None
+    cumulation = rules.sickness_rules_by_category[WorkerCategory.IMPIEGATO].cumulation
+    assert cumulation is not None
+    band = cumulation.band_of(months)
+
+    assert band.full_pay_days == 183
+    assert band.single_comporto_days == single
+    assert band.comporto_days == comporto
+    assert (band.step_rate(200), band.step_rate(300)) == rates
