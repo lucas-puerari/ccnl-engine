@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -13,7 +14,7 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["divided_band", "travel_hours_pay"]
+__all__ = ["capped", "divided_band", "travel_hours_pay"]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
@@ -84,3 +85,34 @@ def divided_band(
             raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
         share += overnight if event.overnight else _ZERO
     return money(share * monthly / (rules.bands_divisor or Decimal(1)))
+
+
+def capped(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> tuple[TravelAllowanceEvent, Decimal]:
+    """Return the days of ``event`` the CCNL pays in the month, and their amount.
+
+    Comunicazione artigianato art. 53: "per un massimo di 10 giornate
+    lavorative al mese".  The trasferta events of the run before ``event``
+    in the same month use the days first.
+
+    Returns:
+        ``event`` and ``daily`` unchanged without a cap, a stated amount or
+        days left over; else the event of the days left and ``daily``, or
+        ``event`` and zero when none is left.
+    """
+    rules = None if terms is None else terms.resolved(event.event_date)
+    cap = None if rules is None else rules.max_days_per_month
+    if cap is None or terms is None or event.daily_amount is not None:
+        return event, daily
+    index = next(i for i, e in enumerate(terms.events) if e is event)
+    month = (event.event_date.year, event.event_date.month)
+    used = sum(
+        e.days
+        for e in terms.events[:index]
+        if (e.event_date.year, e.event_date.month) == month
+    )
+    left = max(0, cap - used)
+    if left >= event.days:
+        return event, daily
+    return (replace(event, days=left), daily) if left else (event, _ZERO)
