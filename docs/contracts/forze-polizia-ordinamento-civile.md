@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ✅ |
 | **Limits of this contract** | — |
 
-6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -278,9 +278,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 !!! note ""
     valori mensili arrotondati col metodo a due passi (annual = round(param × punto, 2); monthly = round(annual / 12, 2)) per allineamento con le tavole dell'ipotesi di accordo 18/12/2024. Differenza massima da calcolo diretto: 1 centesimo.
 
-!!! note ""
-    Sickness (aspettativa per infermità, D.P.R. 395/1995 art. 16 and D.P.R. 3/1957 artt. 68 and 70): the 30 months of aspettativa for health and family reasons in a quinquennio (art. 70 c. 3) and the service-related wounds left out of the maximum (art. 16 cc. 2-3) are not counted by the engine. Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the cap binds only after two separate 18-month chains or with family aspettativa, which the administration records by provvedimento; the caller states the episodes the administration counts.
-
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -311,6 +308,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Firmatari Polizia di Stato: SIULP, SAP, SIAP, FSP Polizia di Stato (ES-LS-CONSAP-M.P.), Federazione COISP-MOSAP, SILP CGIL. Firmatari Polizia Penitenziaria: SAPPE, SINAPPE, OSAPP, UILPA PP, USPP, CISL FNS. Fonte: testo DPR 53/2025.
     
     ASSICURAZIONE SOCIALE VITA. The employers of this CCNL are Amministrazioni dello Stato (the State schools; the forze di polizia), which INPS circ. 104/2014 leaves out of the Assicurazione Sociale Vita (ex ENPDEP): meta.public_life_insurance is false.
+    
+    Sickness (aspettativa per infermità, D.P.R. 395/1995 art. 16 and D.P.R. 3/1957 artt. 68 and 70): the 30 months of aspettativa for health and family reasons in a quinquennio (art. 70 c. 3) and the service-related wounds left out of the maximum (art. 16 cc. 2-3) are not applied by the engine: it does not stop at the 30 months, and it counts the service-wound days in the 18 months unless the caller leaves them out of the episodes. Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the cap binds only after two separate 18-month chains or with family aspettativa, which the administration records by provvedimento; the caller states the episodes the administration counts.
     
 
 ## Raw data
