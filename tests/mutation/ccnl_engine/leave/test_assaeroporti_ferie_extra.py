@@ -1,0 +1,95 @@
+"""Assaeroporti G24 c. 4: the daily allowance on the residual ferie at the end.
+
+The settlement terms of a run carry the allowance the worker's roles select,
+from 1 July 2025: 5.73 on rotating shifts, 6.97 otherwise (no role stated).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.leave.handlers import LeaveTerms
+from ccnl_engine.leave.services import _settlement_terms
+from ccnl_engine.pay_item.facade import CompetencePeriod
+from ccnl_engine.pay_item.loaders import load_policy_resolver
+from ccnl_engine.pay_item.policies import PolicyContext
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
+
+_CCNL = load_ccnl("trasporto-aereo-assaeroporti")
+_RESOLVER = load_policy_resolver()
+_SHIFT = "rotating_shift_h16_h24"
+
+
+def _ctx(competence: date, roles: frozenset[str] | None) -> RunContext:
+    request = SimpleNamespace(
+        roles=roles,
+        hourly_pay_elements=Decimal("1.50"),
+        weekly_hours=None,
+        full_time_weekly_hours=None,
+    )
+    contract = SimpleNamespace(
+        ccnl=_CCNL,
+        tctx=SimpleNamespace(competence=competence, payment=date(2026, 1, 27)),
+    )
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=contract,
+            request=request,
+            regular_gross=Decimal("2100.00"),
+            cp=CompetencePeriod(year=competence.year, month=competence.month),
+            run_id="run-x",
+            resolver=_RESOLVER,
+            policy_context=PolicyContext(year=competence.year, as_of=competence),
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("competence", "roles", "extra"),
+    [
+        (date(2025, 7, 1), None, Decimal("6.97")),
+        (date(2025, 7, 1), frozenset(), Decimal("6.97")),
+        (date(2025, 7, 1), frozenset({_SHIFT}), Decimal("5.73")),
+        (date(2025, 6, 30), None, Decimal(0)),
+        (date(2025, 6, 30), frozenset({_SHIFT}), Decimal(0)),
+        (date(2026, 12, 1), frozenset({"other"}), Decimal("6.97")),
+    ],
+)
+def test_the_ferie_day_extra_follows_role_and_date(
+    competence: date, roles: frozenset[str] | None, extra: Decimal
+) -> None:
+    """Shift 5.73, non-shift 6.97, nothing before July 2025."""
+    terms = LeaveTerms(None, "ccnl/x", "1")
+
+    settlement = _settlement_terms(_ctx(competence, roles), terms)
+
+    assert settlement.ferie_day_extra == extra
+
+
+def test_the_other_terms_come_from_the_context() -> None:
+    """Pay, divisor (G-part 173), period, payment, tag and policy are the run's."""
+    ctx = _ctx(date(2026, 3, 1), None)
+    terms = LeaveTerms(None, "ccnl/x", "1")
+
+    settlement = _settlement_terms(ctx, terms)
+
+    assert settlement.leave is terms
+    assert settlement.monthly_pay == Decimal("2100.00")
+    assert settlement.hourly_divisor == Decimal(173)
+    assert settlement.hourly_pay_elements == Decimal("1.50")
+    assert settlement.part_time_ratio is None
+    assert settlement.competence_period == CompetencePeriod(year=2026, month=3)
+    assert settlement.payment_date == date(2026, 1, 27)
+    assert settlement.tag == "run-x"
+    assert settlement.resolver is _RESOLVER
+    assert settlement.context == PolicyContext(year=2026, as_of=date(2026, 3, 1))
+    assert settlement.premiums == {}

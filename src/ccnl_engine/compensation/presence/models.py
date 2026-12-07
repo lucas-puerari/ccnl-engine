@@ -1,5 +1,6 @@
 """Contractual allowances paid for counted days of actual presence."""
 
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -15,6 +16,9 @@ class DailyPresenceAllowance(BaseModel):
     worker holding it. Both are generic role codes supplied by the agreement.
     ``day_kind`` selects days at work or the subset worked at the work site.
     ``exclusive_group`` prevents simultaneously paying incompatible brackets.
+    ``ferie_from`` also pays the rate on each working day of ferie taken
+    from that date (Assaeroporti G24 c. 4: from 1 July 2025 the allowance
+    "concorre alla determinazione della retribuzione dei giorni di ferie").
     Daily earnings have no additional-month payment and are not scaled by
     the worker's part-time fraction: the count already reflects attendance.
     """
@@ -29,6 +33,7 @@ class DailyPresenceAllowance(BaseModel):
     day_kind: Literal["work", "site"] = "work"
     exclusive_group: str | None = None
     tfr_relevant: bool = True
+    ferie_from: date | None = None
     provenance: RuleProvenance | None = None
 
     def applies(self, roles: frozenset[str]) -> bool:

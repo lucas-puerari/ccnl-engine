@@ -401,11 +401,6 @@
       "tessile-pmi-uniontessile/level_8_function_allowance",
       "tessile-pmi-uniontessile/other_subsectors_tables"
     ],
-    "agreement/trasporto-aereo-assaeroporti.json": [
-      "trasporto-aereo-assaeroporti/art_g6_reclassification",
-      "trasporto-aereo-assaeroporti/role_conditional_allowances",
-      "trasporto-aereo-assaeroporti/sickness_hospital_and_serious_illness"
-    ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
       "turismo-federalberghi-alberghi-minori/extra_months_during_leave",
       "turismo-federalberghi-alberghi-minori/hires_2016_ramp"

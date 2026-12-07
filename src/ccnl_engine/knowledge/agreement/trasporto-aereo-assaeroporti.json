@@ -39,6 +39,14 @@
         "url": "https://assaeroporti.com/ccnl-del-trasporto-aereo/",
         "pages": [],
         "published_on": "2025-06-04"
+      },
+      {
+        "document_id": "assaeroporti-ccnl-2025-2027-accessibile",
+        "title": "CCNL Trasporto Aereo, Parte Specifica Gestori Aeroportuali 2025-2027 (March 2026 text): verbale di accordo of 23 March 2026 and the new Art. G6, G20 tables, G34 sickness.",
+        "kind": "altro",
+        "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+        "pages": [],
+        "published_on": "2026-03-23"
       }
     ],
     "extraction": {
@@ -81,43 +89,19 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "DAILY PRESENCE ALLOWANCES. Artt. G24-G26 pay the sourced rates per stated presence day in regular runs, selected by shift, airport-distance and company-absorption role facts. Art. G24 also contributes to holiday pay from 1 July 2025, but the engine does not yet calculate its holiday-day portion; the daily rate is not paid for those absent days. The amount of the existing company shift allowance that absorbs G25 at SEA and Aeroporto Friuli Venezia Giulia is not stated by this source and is not paid. The G20 one-off of July 2025 precedes the engine window; G27 cash handling and G37 ter DPI are already role allowances.",
+        "kind": "source",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "role_conditional_allowances",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Compute the G24 holiday-day pay for leave taken from July 2025 and source the existing company shift allowance where G25 is absorbed; the regular-run actual-presence daily rates are modelled."
-        }
+        "text": "DAILY PRESENCE ALLOWANCES (Artt. G24-G26, Parte specifica of 4 June 2025, https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf, sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de, PDF pp. 41-42): the sourced rates are paid per stated presence day in regular runs, selected by shift, airport-distance and company-absorption role facts. G24 c. 4: 'A decorrere dal 1° luglio 2025 le indennità di cui ai commi 1 e 2 concorrono alla determinazione della retribuzione dei giorni di ferie': from that date the G24 rate of the worker is also paid on each working day of ferie taken in the month (LeaveTakenEvent of the ferie bucket, counted on the worker's own week as G18 counts the ferie: 20 days on five, coefficient 1.2 on six), never on a day already counted as presence; excluded from the TFR (c. 3). The indemnity of the ferie not taken at the end of the employment takes it too, the rate added to each residual day (SettlementTerms.ferie_day_extra): c. 3 makes the allowance 'omnicomprensiva' of the indirect institutes and c. 4 lifts that for 'la retribuzione dei giorni di ferie' 'nel rispetto dei principi europei e nazionali di riferimento', under which the indemnity in lieu equals the pay of the ferie (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The indemnity enters the TFR base whole, as the CCNL treats it; its G24 share, at most 23 x 6.97 = 160.31, is not taken out of it. G25 Nota a verbale: 'Per le Società SEA e Aeroporto Friuli Venezia Giulia S.p.A., l'indennità di cui al presente articolo si intende assorbita nella corrispondente indennità aziendale già in atto': the national 0.26 is not paid there (role shift_allowance_absorbed) and the company allowance, set by the company agreement and not by this CCNL, is stated by the caller as an individual element (Employment.individual_elements), the closest existing input (maintainer criterion of 2026-12-07 on rare cases). The G20 one-off of July 2025 precedes the engine window; G27 cash handling and G37 ter DPI are role allowances."
       },
       {
-        "kind": "simplification",
-        "text": "ART. G6 RECLASSIFICATION. A supplementary agreement of 23 March 2026 reportedly amended Art. G6 (professional classification). The amendment text was not retrieved; its effect on level codes and salary tables for as_of dates from 2026-03-01 onward is unverified. Hourly divisor taken from Art. G28 text; no official hourly-rate column available in the source for back-calculation cross-check.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "art_g6_reclassification",
-          "applies_when": {
-            "effective_from": "2026-03-01"
-          },
-          "remediation": "Retrieve the 23 March 2026 agreement and apply its effect on levels and salary tables."
-        }
+        "kind": "source",
+        "text": "ART. G6 RECLASSIFICATION (verbale di accordo of 23 March 2026 and the new Art. G6, CCNL 2025-2027 text of March 2026, https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf, sha256 350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b): point 1, 'A partire dal 1° marzo 2026 l’art. G6 allegato al presente verbale sostituisce la versione dell’art. G6 sottoscritta il 4 giugno 2025' (PDF p. 71); point 3, the new system 'non comporta una modificazione delle mansioni già assegnate al personale né introduce modifiche di inquadramento per le figure professionali già presenti nel sistema di inquadramento, trattandosi di una mera variazione delle relative denominazioni (naming)' (p. 71). The levels stay 1S, 1, 2A, 2B and 3 to 9 (p. 73), level 9 'non utilizzabile ai fini inquadramentali ma esclusivamente per l’applicazione dei parametri di cui all’articolo G20' (p. 82), and the G20 table of the 2026 text (p. 38) prints the same amounts as the 2025 one: no level code or salary value changes. The shorter attestazione paths of point 5 (p. 82, from 1 March 2026, earlier months counted, effects never before that day, p. 72) depend on the job title and the months already served in it: the caller states the level reached and the date of the change (Employment.level_code, EmploymentChange.level_code and effective_on), the closest existing input (maintainer criterion of 2026-12-07 on rare cases and minimal caller input). Hourly divisor 173 from Art. G28 (p. 42); the text prints no hourly column.",
+        "capability": "base_salary"
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (G34 points 6 and 9-10): hospital days are excluded from both counts and documented oncological illness, multiple sclerosis and muscular dystrophy have triple the overall limit. Certified continuous convalescence after admission (up to 120 days overall) is still counted because its certification and interval are not modelled. The 30% increase for absences attributable to a previously certified disability is not modelled.",
+        "kind": "source",
         "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "sickness_hospital_and_serious_illness",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Add certified continuous post-admission convalescence dates with the 120-day overall cap and documented disability-attributable absence with prior certification for the 30% increase."
-        }
+        "text": "SICKNESS (Art. G34 points 6, 9 and 10, Parte specifica of 4 June 2025, https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf, sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de, PDF pp. 45-46): hospital days are left out of both counts; 'il periodo di convalescenza continuativa successiva al ricovero ospedaliero, anche se trascorso senza ricovero, parimenti non viene preso in considerazione per il periodo di comporto e per gli aspetti retributivi, purché debitamente certificato dal proprio medico di base e a condizione che non superi complessivamente la durata di 120 giorni' (point 6): the caller states the certified convalescence (SicknessEpisode.convalescence) and its first 120 days are left out, the days past them counted (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Point 9 triples both limits for documented oncological illness, multiple sclerosis and muscular dystrophy (1095 days of comporto, 549 at full pay). Point 10: 'Ove, invece, le assenze siano riconducibili a condizioni qualificabili come disabilità ai sensi della normativa europea e nazionale di riferimento, i limiti complessivi di assenza di cui ai punti 6 e 8 sono aumentati del 30%, a condizione che la disabilità sia preventivamente attestata': an episode of SeriousIllnessKind.attested_disability has 238 days of full pay and 475 of comporto (183 and 365 plus 30%, rounded up). The 12-month unpaid aspettativa of point 12 pays nothing."
       },
       {
         "kind": "info",
@@ -306,6 +290,39 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-07-ai-assaeroporti-sickness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. G34 points 6, 9, 10 and 12, Artt. G18, G24 and G25 of the Parte specifica of 4 June 2025, and the verbale of 23 March 2026 with the new Art. G6 and the G20 table of the 2025-2027 text, text layer.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          },
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2026/03/CCNL-2025-2027-accessibile.pdf",
+            "sha256": "350fe520f50eda3ac9cf61b4c4ae0d820b0e483332bdc354f8c9944646048c7b"
+          }
+        ],
+        "findings": [
+          "G34 point 9 triples the limits 'aventi effetti sia sulla conservazione del posto di lavoro che sul relativo trattamento economico': the full pay of a qualifying illness is 549 days, not 183.",
+          "G34 point 6 leaves the certified continuous convalescence after a stay out of both counts up to 120 days: modelled per convalescence, the days past 120 counted (worker-favourable reading of 2026-12-07).",
+          "G34 point 10 raises both limits by 30% for absences attributable to a disability attested beforehand: 238 and 475 days, rounded up.",
+          "G24 c. 4 adds the daily allowance to the pay of each day of ferie taken from 1 July 2025 and to each residual day paid at the end of the employment; G25 is absorbed at SEA and Aeroporto FVG by a company allowance the caller states.",
+          "The verbale of 23 March 2026 renames the profiles and shortens the attestazione paths; levels and the G20 amounts are unchanged.",
+          "G31 c. 4 pays 10% of the hourly quota of minimo and contingenza for each hour of travel outside the working hours; no diaria, the costs refunded by company rules; not in the TFR (G19 c. 4)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.cumulation",
+          "parameters.daily_presence_allowances",
+          "coverage.notes",
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -330,6 +347,7 @@
         },
         "role": "rotating_shift_h16_h24",
         "tfr_relevant": false,
+        "ferie_from": "2025-07-01",
         "provenance": {
           "status": "verified",
           "location": {
@@ -375,6 +393,7 @@
         },
         "excluded_role": "rotating_shift_h16_h24",
         "tfr_relevant": false,
+        "ferie_from": "2025-07-01",
         "provenance": {
           "status": "verified",
           "location": {
@@ -4919,7 +4938,7 @@
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
     "verification_status": "unverified",
-    "source_hash": "1ead725dc8da810637e51895aea29054a2fa41355ffb82325581d05302d9e2f5",
+    "source_hash": "29290423466eca45e05742cfc851447450315bf586220672efd5369a195944d1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5410,6 +5429,8 @@
         "reset_after_days": null,
         "reduced_integration_rate": "0.50",
         "hospital_excluded_from_counts": true,
+        "convalescence_max_days": 120,
+        "disability_increase": "0.30",
         "qualifying_kinds": [
           "oncological",
           "multiple_sclerosis",
@@ -5420,7 +5441,8 @@
             "seniority_months_from": 0,
             "full_pay_days": 183,
             "comporto_days": 365,
-            "serious_comporto_days": 1095
+            "serious_comporto_days": 1095,
+            "serious_full_pay_days": 549
           }
         ]
       },
@@ -5441,13 +5463,13 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-09T22:46:22Z",
-          "verified_at": "2026-11-09T22:46:22Z",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "verified_at": "2026-12-07T12:00:00Z",
           "verified_by": "claude-opus-5-5",
           "verification_status": "verified",
-          "review_id": "2026-11-09-ai-sickness-counts"
+          "review_id": "2026-12-07-ai-assaeroporti-sickness"
         },
-        "transformation": "Point 6: the sick days of the rolling three years are summed; the whole monthly pay for the first 6 months (183 days), 50% for the next 6, up to the comporto of 12 months (365 days). Stored as a cumulation of one band over a three-year window. Read on 2026-10-30. Exclude hospital days from both counts; for the three documented pathologies in point 9, triple the overall 365-day limit to 1095 days, retaining the original full-pay tier. Convalescence and disability-related limits remain limited."
+        "transformation": "Point 6: the sick days of the rolling three years are summed; the whole monthly pay for the first 6 months (183 days), 50% for the next 6, up to the comporto of 12 months (365 days). Stored as a cumulation of one band over a three-year window. Read on 2026-10-30. Hospital days are left out of both counts, and so is the certified continuous convalescence after a stay up to 120 days from its first day (SicknessEpisode.convalescence; maintainer decision of 2026-12-07, general criterion: worker-favourable reading: the text sets neither the horizon of the 120 days nor what follows past them, so the limit is of each convalescence and only the days past it count). Point 9: for the absences documentally attributable to an oncological illness, multiple sclerosis or a muscular dystrophy 'i limiti complessivi di assenze aventi effetti sia sulla conservazione del posto di lavoro che sul relativo trattamento economico' are tripled: comporto 1095 days, full pay 549 days (3 x 183), 50% after (corrected on 2026-12-07: the full-pay limit was kept at 183). Point 10: absences attributable to a disability attested beforehand (SeriousIllnessKind.attested_disability) raise both limits by 30%, rounded up: full pay 238 days, comporto 475 (worker-favourable rounding, maintainer decision of 2026-12-07); 'Ove, invece' makes it an alternative to the triple, not cumulative, which one kind per episode keeps."
       }
     },
     "sunday_holidays": {
@@ -5512,6 +5534,37 @@
           "quote": "5. Per quanto riguarda la possibilità di fruizione di congedi parentali ad ore prevista dall’art. 32 del\nD.Lgs. n. 151/2001 e ss.mm.ii., in considerazione dei riflessi dell’istituto sull’operatività aziendale,\nsi rinvia alla contrattazione di secondo livello ovvero, ove assente, alla normativa in vigore, la\n\n                                                                                                          5\n\fdefinizione dei criteri di calcolo della base oraria, l'equiparazione di un determinato monte ore alla\nsingola giornata lavorativa e le modalità di fruizione del congedo stesso."
         },
         "transformation": "Il comma 5 demanda l'equiparazione ore/giornata alla contrattazione di secondo livello o, in sua assenza, alla normativa vigente: il CCNL non stabilisce espressamente un numero di ore per giornata (day_hours=null). Non prevede un riproporzionamento per il part-time (part_time_scaled=false) né una decorrenza specifica della clausola (effective_from=null)."
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "travel_hours_share": "0.10",
+      "travel_hours_base": "minimo_e_contingenza",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "assaeroporti-parte-specifica-2025",
+            "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025",
+            "kind": "associazione",
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          },
+          "page": "43-44",
+          "section": "Art. G31 cc. 1-4 (Missioni e trasferte); art. G19 c. 4",
+          "quote": "4. Al personale in missione compete inoltre un'indennità di trasferta commisurata al 10% della quota oraria del minimo tabellare mensile e dell'indennità di contingenza, moltiplicata per ciascuna ora effettivamente impiegata in viaggio al di fuori del normale orario di lavoro."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-assaeroporti-sickness"
+        },
+        "transformation": "G31 c. 4: each hour of travel outside the normal working hours (TravelAllowanceEvent.travel_hours) is paid 10% of the hourly quota of the minimo tabellare and the contingenza, their sum over the divisor 173 of Art. G28 (p. 42). No daily amount: the meals, the overnight stay and the travel are refunded 'secondo le regolamentazioni aziendali' (c. 1) and the 10% or 5% of the ticket (c. 2) are refunds of costs, not pay. Not in the TFR: art. G19 c. 4 (p. 37) counts for it 'la 13a e la 14a mensilità e tutte le indennità continuative di ammontare determinato', which an hourly travel amount is not."
       }
     }
   }
