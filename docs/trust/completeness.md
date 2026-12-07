@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 111/136 CCNLs**; complete except declared residuals: 0. Bundle: 76 weak rules, 128 open limitations (128 with a monetary impact), 8 declared residuals.
+**Complete: 112/136 CCNLs**; complete except declared residuals: 0. Bundle: 75 weak rules, 126 open limitations (126 with a monetary impact), 8 declared residuals.
 
 ## Declared window
 
@@ -59,6 +59,7 @@ Limitations awaiting a publication due by a known date (`awaiting_publication`):
 - `lavoro-domestico-convivente/tranches_from_2027`: The 2027 tables of the Commissione nazionale (art. 38), which add to each level the 2027 increase of art. 55 c. 1 (EUR 30 on level BS convivente, the others in proportion) together with the ISTAT adjustment (Appendice n. 1), by 2027-01-31
 - `lavoro-domestico-non-convivente/annual_minimi_not_updated`: The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027, by 2027-01-31
 - `lavoro-domestico-non-convivente/tranches_from_2027`: The 2027 tables of the Commissione nazionale (art. 38), which add to each level the 2027 increase of art. 55 c. 1 (EUR 30 on level BS convivente, the others in proportion) together with the ISTAT adjustment (Appendice n. 1), by 2027-01-31
+- `legno-arredamento-federlegno/renewal_2026_ipca`: The increases of the minimi from 1 January 2027 that FederlegnoArredo and Feneal UIL, Filca CISL, Fillea CGIL set in January 2027 on the IPCA of 2026 published by ISTAT (ipotesi of 3 September 2026, p. 52), by 2027-02-28
 - `parental_income_condition`: The INPS circular on the trattamento minimo di pensione of 2027 (published every year in January), by 2027-02-28
 - `provisional_inps_ruleset`: The INPS circulars on the 2027 contribution rates, massimale, minimale and domestic hourly contributions (published every year between January and February), by 2027-02-28
 - `provisional_ruleset`: The Legge di bilancio 2027 (Gazzetta Ufficiale, by 31 December 2026) and the regional and municipal IRPEF surtax resolutions of 2027 (MEF, Dipartimento delle Finanze, by the end of March 2027), by 2027-03-31
@@ -152,7 +153,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [lavoro-domestico-convivente](../contracts/lavoro-domestico-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete; 5 limitations awaiting publication |
 | [lavoro-domestico-convivente-orario-ridotto](../contracts/lavoro-domestico-convivente-orario-ridotto.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete; 4 limitations awaiting publication |
 | [lavoro-domestico-non-convivente](../contracts/lavoro-domestico-non-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | complete; 5 limitations awaiting publication |
-| [legno-arredamento-federlegno](../contracts/legno-arredamento-federlegno.md) | `legno-arredamento` | exploratory | — | 4 rows | 4 open requirements; 1 weak rule; 3 monetary limitations; 1 non-native capability |
+| [legno-arredamento-federlegno](../contracts/legno-arredamento-federlegno.md) | `legno-arredamento` | exploratory | — | 0 rows | complete; 4 limitations awaiting publication |
 | [legno-lapidei-artigianato-confartigianato](../contracts/legno-lapidei-artigianato-confartigianato.md) | `legno-arredamento` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [logistica-trasporto-confetra](../contracts/logistica-trasporto-confetra.md) | `trasporti-logistica` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
 | [logistica-trasporto-confetra-viaggiante](../contracts/logistica-trasporto-confetra-viaggiante.md) | `trasporti-logistica` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |

@@ -43,7 +43,6 @@ from ccnl_engine.capability.loaders import (
 from ccnl_engine.compensation.sunday_holiday.services import (
     CLAUSE_LIMITATION as SUNDAY_CLAUSE,
 )
-from ccnl_engine.compensation.una_tantum.rules import UNA_TANTUM
 from ccnl_engine.limitation.loaders import load_engine_limitations
 from ccnl_engine.limitation.models import HOLDING, LimitationStatus, MonetaryImpact
 from ccnl_engine.period.repositories import (
@@ -116,7 +115,6 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         PCT_UNDECLARED,
         CUMULATION_LIMITATION,
         HOURLY_CCNL_LIMITATION,
-        UNA_TANTUM,
         SUNDAY_CLAUSE,
     }
     assert by_status[LimitationStatus.AWAITING_PUBLICATION] == {
@@ -126,6 +124,7 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
     }
     assert by_status[LimitationStatus.RESOLVED] == {
         "arrears_unused_deductions",
+        "una_tantum_readings",
         "inps_minimum_base_exempt_category",
         "dual_apprenticeship_contributions",
         "dual_final_settlement_hours",
@@ -185,11 +184,6 @@ def test_engine_limitation_rulesets_are_derived_from_data(
     assert rulesets[_MIDPOINT] == {c.meta.ccnl_id for c in ccnls if _has_midpoint(c)}
     assert rulesets[_APPRENTICE_SENIORITY] == {
         c.meta.ccnl_id for c in ccnls if _has_level_seniority_for_apprentices(c)
-    }
-    assert rulesets[UNA_TANTUM] == {
-        c.meta.ccnl_id
-        for c in ccnls
-        if any(una.readings is None for una in c.parameters.una_tantum)
     }
 
 

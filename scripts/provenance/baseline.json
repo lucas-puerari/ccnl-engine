@@ -15,9 +15,6 @@
     "agreement/lapidei-industria.json": {
       "additional_months[2022-12-31]": "assumed"
     },
-    "agreement/legno-arredamento-federlegno.json": {
-      "additional_months[2023-07-01]": "assumed"
-    },
     "agreement/noleggio-autobus-conducente-anav.json": {
       "levels[Q1].fixed_allowances[INDENNITA_FUNZIONE]": "assumed",
       "levels[Q2].fixed_allowances[INDENNITA_FUNZIONE]": "assumed"
@@ -401,9 +398,6 @@
       "lapidei-industria/apprenticeship_passthrough",
       "lapidei-industria/daily_divisor_25"
     ],
-    "agreement/legno-arredamento-federlegno.json": [
-      "legno-arredamento-federlegno/renewal_2026_ipotesi"
-    ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
@@ -491,8 +485,7 @@
       "apprenticeship_pct_undeclared_components",
       "parental_hourly_ccnl_rule",
       "sickness_cumulation_window",
-      "sunday_holiday_ccnl_clause",
-      "una_tantum_readings"
+      "sunday_holiday_ccnl_clause"
     ]
   }
 }
