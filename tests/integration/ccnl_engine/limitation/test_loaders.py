@@ -43,6 +43,7 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
         "parental_income_condition",
         "parental_hourly_ccnl_rule",
         "sunday_holiday_ccnl_clause",
+        "cassa_edile_net_without_work",
     }
     assert {lim.id for lim in limitations} - blocking == {
         "sickness_cumulation_equity",

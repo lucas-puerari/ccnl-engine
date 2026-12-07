@@ -254,7 +254,8 @@ class CumulativeTreatment:
         serious = extended is not None and self.special_eligible()
         limit = extended if serious and extended is not None else band.comporto_days
         limit = max(
-            limit + lim.extra_days(self.cumulation, self.episode),
+            lim.increased(self.cumulation, self.episode, limit)
+            + lim.extra_days(self.cumulation, self.episode),
             self.prolonged_limit(),
         )
         return lim.capped(self.cumulation, self.worker, limit)
@@ -294,7 +295,7 @@ class CumulativeTreatment:
         extended = self.band.serious_full_pay_days
         if extended is not None and self.special_eligible():
             return extended + lim.extra_days(self.cumulation, self.episode)
-        return self.band.full_pay_days
+        return lim.increased(self.cumulation, self.episode, self.band.full_pay_days)
 
     def _counted(self, episode: SicknessEpisode) -> bool:
         """Return whether ``episode`` counts toward the comporto.

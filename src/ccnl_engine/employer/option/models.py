@@ -22,6 +22,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
+    "GUARANTEE",
+    "GUARANTEE_CASH",
+    "GUARANTEE_NOT_DUE",
+    "GUARANTEE_WELFARE",
     "KNOWN_OPTIONS",
     "PATRON_HOLIDAY",
     "PATRON_PERMITS",
@@ -50,10 +54,23 @@ SHORT_APPLIED = "applied"
 #: Choice of :data:`SHORT_SICKNESS`: the deductions do not apply.
 SHORT_NOT_APPLIED = "not_applied"
 
+#: How the employer settles a guarantee element without second-level pay
+#: (Turismo art. 13 cc. 10, 11 and 13).
+GUARANTEE = "guarantee_element"
+#: Choice of :data:`GUARANTEE`: paid in cash with the pay of its month.
+GUARANTEE_CASH = "cash"
+#: Choice of :data:`GUARANTEE`: a company or territorial agreement turns it
+#: into welfare (c. 11).
+GUARANTEE_WELFARE = "welfare"
+#: Choice of :data:`GUARANTEE`: not owed (no platform presented, or the
+#: crisis exemption the signatories assessed, c. 13).
+GUARANTEE_NOT_DUE = "not_due"
+
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
     SHORT_SICKNESS: frozenset({SHORT_APPLIED, SHORT_NOT_APPLIED}),
+    GUARANTEE: frozenset({GUARANTEE_CASH, GUARANTEE_WELFARE, GUARANTEE_NOT_DUE}),
 })
 
 

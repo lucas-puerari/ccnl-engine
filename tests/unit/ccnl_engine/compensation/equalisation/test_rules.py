@@ -22,6 +22,7 @@ from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.variable_pay.inputs import BonusEvent, WelfareEvent
 
 if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -55,7 +56,7 @@ def _request(
             weekly_hours=weekly,
             full_time_weekly_hours=full,
             employer=SimpleNamespace(
-                second_level_premium=premium, second_level_elements=company
+                second_level_premium=premium, second_level_elements=company, options={}
             ),
         ),
     )
@@ -65,7 +66,11 @@ def _paid(
     request: PeriodCalculationRequest, kind: RunKind = RunKind.REGULAR
 ) -> list[tuple[date, Decimal, str]]:
     outcome = equalisation_outcome(request, _CONFAPI, kind)
-    return [(e.event_date, e.amount, e.kind) for e in outcome.events]
+    return [
+        (e.event_date, e.amount, e.kind)
+        for e in outcome.events
+        if isinstance(e, BonusEvent)
+    ]
 
 
 def test_a_full_year_is_paid_in_june_as_an_ordinary_bonus() -> None:
@@ -268,14 +273,44 @@ def _turismo(
     level: str = "2",
     hours: tuple[int, int] | None = None,
     kind: RunKind = RunKind.REGULAR,
+    options: dict[str, str] | None = None,
+    unpaid: int | None = 0,
 ) -> list[Decimal]:
+    return [
+        e.amount
+        for e in _turismo_events(
+            hired,
+            year=year,
+            month=month,
+            ended=ended,
+            level=level,
+            hours=hours,
+            kind=kind,
+            options=options,
+            unpaid=unpaid,
+        )
+    ]
+
+
+def _turismo_events(
+    hired: date,
+    *,
+    year: int,
+    month: int,
+    ended: date | None,
+    level: str,
+    hours: tuple[int, int] | None,
+    kind: RunKind,
+    options: dict[str, str] | None,
+    unpaid: int | None,
+) -> tuple[BonusEvent | WelfareEvent, ...]:
     weekly = full = None
     if hours is not None:
         weekly, full = (WeeklyHours(Decimal(h)) for h in hours)
     request = cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
-            prior_year=PriorYearTaxFacts(),
+            prior_year=PriorYearTaxFacts(unpaid_absence_days=unpaid),
             period_id=PeriodId(year=year, month=month),
             level_code=level,
             employment_period=EmploymentPeriod(hired, ended),
@@ -283,11 +318,13 @@ def _turismo(
             weekly_hours=weekly,
             full_time_weekly_hours=full,
             employer=SimpleNamespace(
-                second_level_premium=False, second_level_elements=()
+                second_level_premium=False,
+                second_level_elements=(),
+                options=options or {},
             ),
         ),
     )
-    return [e.amount for e in equalisation_outcome(request, _TURISMO, kind).events]
+    return equalisation_outcome(request, _TURISMO, kind).events
 
 
 @pytest.mark.parametrize(
@@ -334,6 +371,37 @@ def test_an_element_has_one_amount_rule() -> None:
 def test_a_level_without_an_amount_is_owed_nothing() -> None:
     """A level the table does not name pays no guarantee element."""
     assert _turismo(level="Z") == []
+
+
+def test_the_guarantee_element_follows_the_days_worked_in_2026() -> None:
+    """C. 5: hired on 1 July 2026, 184 days of 365: 158 x 184 / 365 = 79.65.
+
+    With 30 unpaid absence days: 158 x 154 / 365 = 66.66.
+    """
+    hired = date(2026, 7, 1)
+    assert _turismo(hired) == [Decimal("79.65")]
+    assert _turismo(hired, unpaid=30) == [Decimal("66.66")]
+    assert _turismo(hired, unpaid=None) == [Decimal("79.65")]
+    assert _turismo(hired, unpaid=200) == []
+
+
+def test_the_welfare_alternative_and_the_exemption() -> None:
+    """C. 11: 140 of welfare, half for half time; c. 13 and no platform: none."""
+    welfare = {"guarantee_element": "welfare"}
+    events = _turismo_events(
+        date(2025, 1, 1),
+        year=2027,
+        month=11,
+        ended=None,
+        level="A",
+        hours=(20, 40),
+        kind=RunKind.REGULAR,
+        options=welfare,
+        unpaid=0,
+    )
+    assert [(type(e), e.amount) for e in events] == [(WelfareEvent, Decimal("70.00"))]
+    assert _turismo(options={"guarantee_element": "not_due"}) == []
+    assert _turismo(options={"guarantee_element": "cash"}) == [Decimal("158.00")]
 
 
 _UNIONTESSILE = load_ccnl("tessile-pmi-uniontessile")
@@ -422,7 +490,7 @@ def test_the_fipe_guarantee_premium_of_november_2027(
             weekly_hours=None,
             full_time_weekly_hours=None,
             employer=SimpleNamespace(
-                second_level_premium=False, second_level_elements=()
+                second_level_premium=False, second_level_elements=(), options={}
             ),
         ),
     )

@@ -349,3 +349,13 @@ def test_the_bundled_rules_pay_the_residual_at_termination(slug: str) -> None:
         Decimal("800.40"),
         Decimal("113.25"),
     ]
+
+
+def test_the_ferie_daily_extra_adds_to_each_residual_day() -> None:
+    """Assaeroporti G24: 140/12 days at (1,783.75 + 5.73 x 26) / 26 = 867.25."""
+    terms = replace(_terms(), ferie_day_extra=Decimal("5.73"))
+    settlement = settle_leave(_account(), terms)
+    assert [i.amount for i in settlement.items] == [
+        Decimal("867.25"),
+        Decimal("113.25"),
+    ]
