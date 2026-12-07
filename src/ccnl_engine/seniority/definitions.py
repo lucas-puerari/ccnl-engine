@@ -20,12 +20,18 @@ class PromotionRepricing(BaseModel):
             amounts from the promotion (Federmeccanica art. 6: "il cui valore
             sarà ragguagliato agli importi previsti per la categoria di
             arrivo").
+        kept_fixed: ``True`` when the increments matured before the
+            promotion keep the amounts of the level of origin for good and
+            only the later ones take the new amounts (Noleggio autobus art.
+            47 c. 5: "mantiene l'importo in cifra fissa degli aumenti
+            maturati nel livello di provenienza").
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     at_next_increment: bool
+    kept_fixed: bool = False
     provenance: RuleProvenance
 
 

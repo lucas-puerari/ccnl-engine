@@ -14,7 +14,9 @@ incomplete issue names the missing fact, so the result is not payable.
 
 from __future__ import annotations
 
+import calendar
 from dataclasses import dataclass
+from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.capability.rule.services import contract_rules
@@ -33,7 +35,6 @@ from ccnl_engine.seniority.rules import (
 )
 
 if TYPE_CHECKING:
-    from datetime import date
     from decimal import Decimal
 
     from ccnl_engine.period.context.services import RunContext
@@ -71,17 +72,28 @@ REASONS = frozenset({
 _NONE = "none"
 
 
-def seniority_months_at(fact: SeniorityFact | None, competence: date) -> int | None:
+def seniority_months_at(
+    fact: SeniorityFact | None, competence: date, mid_month_days: int | None = None
+) -> int | None:
     """Return the months of recognised service a run counts.
+
+    With ``mid_month_days``, a month completed in the competence month with
+    more than those days of it left counts from its first day.
 
     Returns:
         The months completed by ``competence``, the first day of the
-        competence month, zero when the service starts within the month;
-        ``None`` when the seniority is not known.
+        competence month, zero when the service starts within the month, or
+        by the last day that leaves more than ``mid_month_days``; ``None``
+        when the seniority is not known.
     """
     if fact is None:
         return None
-    return fact.months_in_month(competence.year, competence.month)
+    months = fact.months_in_month(competence.year, competence.month)
+    if mid_month_days is None:
+        return months
+    last = calendar.monthrange(competence.year, competence.month)[1]
+    day = date(competence.year, competence.month, last - mid_month_days - 1)
+    return max(months, fact.service_months_on(day) or 0)
 
 
 @dataclass(frozen=True)
@@ -176,7 +188,9 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
     ccnl, level = ctx.contract.ccnl, ctx.contract.level
     rules = ccnl.parameters.seniority_increments
     request = ctx.request
-    months = seniority_months_at(request.seniority, ctx.contract.tctx.competence)
+    months = seniority_months_at(
+        request.seniority, ctx.contract.tctx.competence, rules.mid_month_days
+    )
     credited = credited_increment_months(months, rules, request)
     return RunSeniority(
         fact=request.seniority,
