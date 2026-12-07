@@ -48,6 +48,11 @@ class ChainComporto(BaseModel):
         pay_over_comporto: Whether the full-pay days are counted like the
             comporto, without the hospital stays it leaves out and within
             its window, so the pay follows the job keeping.
+        pay_per_episode: Whether the full-pay days start anew with each
+            episode while the comporto sums the chain (D.P.R. 3/1957 art.
+            70: the periods "si sommano, agli effetti della determinazione
+            del limite massimo di durata", the pay of art. 68 "per i primi
+            dodici mesi" of each aspettativa).
         therapy_days: Days added to the comporto and the full pay of a
             serious illness treated with life-saving therapies
             (``SicknessEpisode.serious_illness_kind`` of
@@ -65,6 +70,7 @@ class ChainComporto(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     pay_over_comporto: bool = False
+    pay_per_episode: bool = False
     therapy_days: int | None = Field(default=None, ge=1)
     serious_hospital: HospitalComportoRule | None = None
     serious_from: date | None = None
