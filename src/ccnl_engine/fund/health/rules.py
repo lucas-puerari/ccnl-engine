@@ -7,6 +7,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.hourly.services import run_percentages
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.period.causes import TerminationCause
@@ -22,6 +23,7 @@ if TYPE_CHECKING:
 __all__ = [
     "PARTIAL_YEAR_VARIANT",
     "excluded",
+    "fund_rate_base",
     "partial_year_paths",
     "with_opt_ins",
     "yearly_share",
@@ -75,6 +77,27 @@ def excluded(fund: ContractualFund, ctx: RunContext) -> bool:
         year = ctx.contract.tctx.competence.year
         start, end = max(start, date(year, 1, 1)), min(end, date(year, 12, 31))
     return ends_within(start, end, months)
+
+
+def fund_rate_base(ctx: RunContext, fund: ContractualFund) -> Decimal:
+    """Return the pay a rate of ``fund`` is read on.
+
+    ``minimum``: the paid minimo and the allowances the fund names in
+    ``rate_allowances``.  ``monthly_pay``: the whole cash pay of the run,
+    seniority, every cash allowance and the percentages a worker paid by
+    the hour earns on the hours (Operai agricoli art. 7: EBAN on the
+    "retribuzione imponibile ai fini previdenziali", which holds the terzo
+    elemento of the OTD).
+
+    Returns:
+        The base, not rounded.
+    """
+    chain = ctx.chain
+    if fund.rate_base == "monthly_pay":
+        hourly = sum((p.amount for p in run_percentages(ctx)), Decimal(0))
+        return chain.base + chain.seniority + chain.allowances_total + hourly
+    named = (v for a, v in chain.allowances if a.code in fund.rate_allowances)
+    return chain.base + sum(named, Decimal(0))
 
 
 def _opted_in(fund: ContractualFund, ctx: RunContext) -> bool | None:

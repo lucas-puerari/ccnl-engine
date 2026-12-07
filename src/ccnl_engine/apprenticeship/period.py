@@ -39,7 +39,8 @@ def period_index(ccnl: CCNL, track: ApprenticeshipTrack, apprentice: Apprentice)
     A track whose periods name the half of the programme (Ortofrutticoli
     art. 42: "per la prima metà del periodo e [...] per la seconda metà")
     reads the half from ``Apprentice.programme_months``; any other track
-    reads the months elapsed.
+    reads the months elapsed, scaled to its printed ``term_months`` when
+    the contract states a programme of another length.
 
     Returns:
         The index of the period.
@@ -50,9 +51,13 @@ def period_index(ccnl: CCNL, track: ApprenticeshipTrack, apprentice: Apprentice)
     """
     halves = [getattr(p, "half", None) for p in track.periods]
     if all(h is None for h in halves):
+        months = apprentice.months_elapsed
+        term = getattr(track, "term_months", None)
+        if term is not None and apprentice.programme_months is not None:
+            months = months * term // apprentice.programme_months
         return _find_period_index(
             track.periods,  # type: ignore[arg-type]
-            apprentice.months_elapsed,
+            months,
         )
     length = apprentice.programme_months
     if length is None:

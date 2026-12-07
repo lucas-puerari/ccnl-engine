@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from ccnl_engine.event.facade import OvertimeEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
@@ -45,10 +49,11 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the notice of a trasferta priced without the employer's sub-sector.
 
     Returns:
-        A provisional notice that does not block the payment when the CCNL
-        pays the trasferta of some sub-sectors apart
-        (``CcnlTravelAllowance.by_subsector``), the employer does not state
-        its own and the run prices a trasferta from the CCNL, else ``None``.
+        A provisional notice that does not block the payment when the run
+        prices a trasferta from the CCNL and either the employer's sector
+        agrees its diaria (:func:`_agreed_issue`) or the CCNL pays the
+        trasferta of some sub-sectors apart (``by_subsector``) and the
+        employer states none; else ``None``.
     """
     work = ctx.contract.ccnl.work_rules
     rules = None if work is None else work.travel_allowance
@@ -56,9 +61,12 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
         isinstance(e, TravelAllowanceEvent) and e.daily_amount is None
         for e in ctx.request.events
     )
-    if rules is None or not rules.by_subsector or not priced:
+    if rules is None or not priced:
         return None
-    if ctx.request.employer.subsector is not None:
+    subsector = ctx.request.employer.subsector
+    if rules.others_agreed and subsector not in rules.subsectors:
+        return _agreed_issue()
+    if not rules.by_subsector or subsector is not None:
         return None
     others = ", ".join(sorted(rules.by_subsector))
     return CalculationIssue(
@@ -71,6 +79,28 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
         ),
         status=CalculationStatus.PROVISIONAL,
         fact=SUBSECTOR_FACT,
+        blocks=False,
+    )
+
+
+def _agreed_issue() -> CalculationIssue:
+    """Return the notice of a diaria the employer's sector agrees locally.
+
+    Returns:
+        The notice that the trasferta was paid no diaria: the CCNL leaves
+        its amount to company or territorial agreement, which the caller
+        states as ``TravelAllowanceEvent.daily_amount``.
+    """
+    return CalculationIssue(
+        code="travel_diaria_agreed",
+        capability="travel_allowance",
+        message=(
+            "the CCNL leaves the diaria of the employer's sector to company or "
+            "territorial agreement: the trasferta is paid no diaria; state the "
+            "agreed amount as TravelAllowanceEvent.daily_amount"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.CONDITION,
         blocks=False,
     )
 

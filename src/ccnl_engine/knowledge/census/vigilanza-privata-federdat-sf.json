@@ -1,54 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "vigilanza-privata-federdat-sf",
-  "requirements": [
-    {
-      "id": "federdat_sf_fund_substitutes_fourteen",
-      "institute": "contractual_funds",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Arts. 21 and 64: the elements an employer owes when it does not pay EBILAV (25 EUR) or the health fund (15 EUR) are paid 'per 14 mensilità', while this CCNL has 13 monthly payments: the engine pays them on the 13 the contract has, one month less a year.",
-      "calculation": "ccnl/vigilanza-privata-federdat-sf:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the two fund substitutes on a fourteenth payment, or source that they follow the 13 monthly payments of the CCNL.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen"
-        ]
-      }
-    },
-    {
-      "id": "level_f_transition_2026",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "LEVEL F: the 2023 table pays level F until July 2026; the 2026 renewal prints no transition for F workers. The caller must restate the worker's level from July 2026. The caller must state F for the first 12 months of effective D duties, E for months 13-24 and D thereafter; progression is not automatic.",
-      "calculation": "ccnl/vigilanza-privata-federdat-sf:coverage.notes",
-      "state": "absent",
-      "remediation": "Obtain a source for the classification of existing F workers at renewal; the published table gives no transition.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "vigilanza-privata-federdat-sf/level_f_transition_2026"
-        ]
-      }
-    },
-    {
-      "id": "ordinary_hours_premiums",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "ORDINARY HOURS (Art. 143): the premiums of 40% on ordinary Sunday and holiday work by day and 50% on holiday work by night are modelled (supplement_bands SF_*); not modelled: the 50% of ordinary Sunday work by night of a worker whose rest day is another day, and the indennità sesto giorno of 10%.",
-      "calculation": "ccnl/vigilanza-privata-federdat-sf:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the Sunday night premium and the sixth-day allowance of art. 143.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "vigilanza-privata-federdat-sf/ordinary_hours_premiums"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

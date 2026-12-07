@@ -34,6 +34,7 @@ def test_the_subsectors_of_the_levels_are_accepted() -> None:
         "lavorazioni_a_mano",
         "occhialeria",
         "pulitintolavanderie",
+        "vetro",
     }
 
 
