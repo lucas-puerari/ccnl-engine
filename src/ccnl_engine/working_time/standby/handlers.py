@@ -93,6 +93,32 @@ def _turn_pay(
     return rate, money(rate * event.quantity * multiplier)
 
 
+def _night_pay(
+    event: StandbyEvent, rules: StandbyRules, ruleset: str
+) -> tuple[Decimal, Decimal]:
+    """Return the flat rate of a night at the workplace and the nights' pay.
+
+    Returns:
+        The rate of one night and the rounded pay of the nights.
+
+    Raises:
+        MissingRuleError: When the CCNL pays no night of standby or the
+            event states calls.
+    """
+    if rules.night_rate is None or event.calls:
+        msg = "the CCNL pays no flat amount for a night of standby with no calls"
+        raise MissingRuleError(
+            msg,
+            as_of=event.event_date,
+            feature=_FEATURE,
+            ruleset=ruleset,
+            remediation="report the work of a call as overtime with its own event",
+        )
+    with rule_scope(ruleset=ruleset, feature=_FEATURE):
+        rate = rules.night_rate.value_at(event.event_date)
+    return rate, money(rate * event.quantity)
+
+
 def _rules_of(
     event: StandbyEvent, terms: StandbyTerms | None
 ) -> tuple[StandbyRules, StandbyBand | None]:
@@ -153,12 +179,17 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
     terms = ctx.standby
     rules, band = _rules_of(event, terms)
     assert terms is not None
-    if band is None:
+    if event.kind is StandbyKind.NIGHT:
+        rate, standby = _night_pay(event, rules, terms.ruleset)
+        fee = _ZERO
+    elif band is None:
         rate, standby = _turn_pay(event, rules, terms.ruleset)
         fee = _ZERO
     else:
         rate, standby, fee = _band_pay(event, rules, band, terms.ruleset)
     call_pay = money(fee * event.calls)
+    night = event.kind is StandbyKind.NIGHT
+    provenance = rules.night_provenance if night else rules.provenance
     gross = standby + call_pay
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = StandbyEarning(
@@ -183,7 +214,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
             "call_fee": fee,
             "in_tfr_base": str(rules.in_tfr_base).lower(),
         },
-        source=None if rules.provenance is None else rules.provenance.location,
+        source=None if provenance is None else provenance.location,
         amount=gross,
     )
     return EventEffect(

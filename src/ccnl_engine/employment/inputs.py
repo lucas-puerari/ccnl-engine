@@ -155,9 +155,8 @@ class Employment:
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
         individual_elements: Pay agreed above the CCNL minimum (superminimo, assegno
             ad personam), each with its own code.
-        personal_withholdings: Garnishments and salary assignments notified to the
-            employer, each a :class:`~ccnl_engine.personal_withholding.inputs.
-            PersonalWithholding` with its own id; a list is stored as a tuple.
+        personal_withholdings: Garnishments and salary assignments notified, each a
+            :class:`~ccnl_engine.personal_withholding.inputs.PersonalWithholding`.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA,
             FIA unless waived in writing); empty for none, ``None`` unknown.
         tax_returns: The 730-4 statements the payslips settle.
@@ -166,7 +165,7 @@ class Employment:
         contribution_exemption: The exemption of the employer contributions
             (:mod:`~ccnl_engine.contribution.exemption.inputs`);
             ``mothers_exemption`` that of the worker's own IVS share;
-            ``type_b_disadvantaged`` the zero contributions of L. 381/1991.
+            ``type_b_disadvantaged`` and ``type_b_detainee`` L. 381/1991 art. 4.
 
     Raises:
         InvalidInputError: When a field is not of its type, a role or fund code
@@ -210,6 +209,7 @@ class Employment:
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
     type_b_disadvantaged: bool | None = None
+    type_b_detainee: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
     service_lodging: ServiceLodging | None = None
 
