@@ -73,6 +73,7 @@ def regular_period(
     contributable_hours: ContributableHours | None = None,
     current_year: CurrentYearTaxFacts | None = None,
     ordinary_hours_worked: ContributableHours | None = None,
+    engine: PayrollEngine | None = None,
 ) -> PeriodResult:
     """Compute one regular payroll run through the public facade.
 
@@ -84,11 +85,12 @@ def regular_period(
     whose TFR
     accrues in the company, not enrolled in a pension fund.  ``prior_year`` defaults to
     :data:`~tests.integration.ccnl_engine.irpef.declaration.builders.RENEWAL_WAIVED`.
+    ``engine`` replaces the bundled one (:data:`ENGINE`).
 
     Returns:
         The engine result for the requested run.
     """
-    return ENGINE.calculate_period(
+    return (engine or ENGINE).calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year=year, month=month),
             payment_date=payment_date or date(year, month, 27),

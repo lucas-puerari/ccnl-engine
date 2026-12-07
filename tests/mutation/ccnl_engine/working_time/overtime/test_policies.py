@@ -52,6 +52,11 @@ from ccnl_engine.working_time.overtime.policies import (
 from tests.integration.ccnl_engine.irpef.declaration.builders import (
     RENEWAL_WAIVED,
 )
+from tests.integration.ccnl_engine.period.degraded import (
+    DEGRADED,
+    DegradedRepository,
+    without_overtime_bands,
+)
 from tests.integration.ccnl_engine.surtax.residence.builders import (
     COMUNE_BELFIORE,
     REGIONE,
@@ -62,6 +67,7 @@ from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
+    from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.results import PeriodResult
 
 _DAY = date(2026, 3, 10)
@@ -78,7 +84,11 @@ def _overtime(
 
 
 def _run(
-    event: OvertimeEvent, slug: str = _METAL, level: str = "C3", month: int = 3
+    event: OvertimeEvent,
+    slug: str = _METAL,
+    level: str = "C3",
+    month: int = 3,
+    repo: KnowledgeRepository | None = None,
 ) -> PeriodResult:
     """Return the March 2026 run with ``event``, the renewal regime waived.
 
@@ -105,7 +115,7 @@ def _run(
             comune_belfiore=COMUNE_BELFIORE,
             prior_year=RENEWAL_WAIVED,
         ),
-        repo=bundled_repository(),
+        repo=repo or bundled_repository(),
         resolver=bundled_policies(),
     )
 
@@ -172,15 +182,18 @@ def test_explicit_multiplier_different_from_the_band_prevails() -> None:
     assert result.assurance.calculation is CalculationStatus.PROVISIONAL
 
 
+_NO_BANDS = DegradedRepository(without_overtime_bands)
+
+
 def test_no_band_and_no_multiplier_is_rejected() -> None:
     """A CCNL with no overtime band gives no multiplier: fail closed."""
     with pytest.raises(MissingRuleError, match="leaves the rate to the CCNL"):
-        _run(_overtime(), "tessile-pmi-uniontessile", "1")
+        _run(_overtime(), DEGRADED, "1", repo=_NO_BANDS)
 
 
 def test_no_band_with_explicit_multiplier_has_nothing_to_compare() -> None:
     """Without a CCNL band the caller multiplier is applied with no issue."""
-    result = _run(_overtime(Decimal("1.30")), "tessile-pmi-uniontessile", "1")
+    result = _run(_overtime(Decimal("1.30")), DEGRADED, "1", repo=_NO_BANDS)
     assert _overtime_paid(result) == Decimal("195.00")
     assert CALLER_MULTIPLIER_DIFFERS not in _codes(result)
 
